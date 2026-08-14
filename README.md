@@ -5,13 +5,21 @@ dari buku David Austin, *Understanding Linear Algebra*.
 
 ## Baca dan unduh
 
-1. **[Baca pembaca PDF Bahasa Indonesia](https://zenodo.org/records/21935111/files/00_UNDERSTANDING_LINEAR_ALGEBRA_BAHASA_INDONESIA_READER_2026.08.14.1.pdf)**
+1. **[Baca pembaca HTML interaktif Bahasa Indonesia](https://kokunoyumeto.github.io/understanding-linear-algebra-id/)**.
+   Sel Sage di dalamnya dapat disunting dan dijalankan melalui layanan
+   SageCell; koneksi Internet diperlukan dan pekerjaan hilang ketika halaman
+   dimuat ulang.
+2. **[Baca pembaca PDF Bahasa Indonesia](https://zenodo.org/records/21935111/files/00_UNDERSTANDING_LINEAR_ALGEBRA_BAHASA_INDONESIA_READER_2026.08.14.1.pdf)**
    (543 halaman).
-2. **[Kutip versi persis ini](https://doi.org/10.5281/zenodo.21935111)**;
+3. **[Kutip versi persis ini](https://doi.org/10.5281/zenodo.21935111)**;
    DOI konsep untuk seluruh versi adalah
    **[10.5281/zenodo.21934140](https://doi.org/10.5281/zenodo.21934140)**.
-3. **[Unduh pembaca HTML dan sumber yang dapat disunting](https://zenodo.org/records/21935111)**.
-4. **[Audit keputusan terjemahan, provenance, pemeriksaan, dan hash](https://zenodo.org/records/21935111/files/UNDERSTANDING_LINEAR_ALGEBRA_BAHASA_INDONESIA_PROVENANCE_2026.08.14.1.zip)**.
+4. **[Unduh paket HTML persis dan sumber yang dapat disunting](https://zenodo.org/records/21935111)**.
+5. **[Audit keputusan terjemahan, provenance, pemeriksaan, dan hash](https://zenodo.org/records/21935111/files/UNDERSTANDING_LINEAR_ALGEBRA_BAHASA_INDONESIA_PROVENANCE_2026.08.14.1.zip)**.
+
+Situs interaktif diterbitkan langsung dari paket HTML rilis
+`v2026.08.14.1` setelah SHA-256 paket dan setiap berkas internal diverifikasi;
+situs tersebut bukan build terpisah yang menyimpang dari versi DOI.
 
 Versi 2026.08.14.1 ini menggantikan
 [versi 2026.08.14](https://doi.org/10.5281/zenodo.21934141) sambil tetap
