@@ -46,6 +46,10 @@
     <xsl:text>\global\let\znewpage\clearpage}\oldchapter}&#xa;</xsl:text>
     <xsl:text>&#xa;</xsl:text>
     <xsl:text>\global\let\znewpage\clearpage &#xa;</xsl:text>
+    <!-- PreTeXt 2.39 only breaks Sage listings at whitespace.  Long URLs
+         therefore run past the print margin.  Append (rather than replace)
+         the one listings option so every original Sage option is retained. -->
+    <xsl:text>\tcbset{sagestyle/.append style={listing options app={breaklines=true,breakatwhitespace=false}}}&#xa;</xsl:text>
 </xsl:param>
 
 <xsl:param name="latex.preamble.late">

@@ -1,25 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="chap5" xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title> Linear algebra and computing </title>
+  <title> Aljabar linear dan komputasi </title>
 
   <introduction>
-    <p> Our principal tool for finding solutions to linear
-    systems has been Gaussian elimination, which we first met back
-    in <xref ref="sec-finding-solutions" />.  When presented with a
-    linear system, we frequently find the reduced row echelon form of
-    the system's augmented matrix to read off the solution. </p>
+    <p> Alat utama kita untuk mencari solusi sistem linear adalah
+    eliminasi Gauss, yang pertama kali kita jumpai dalam
+    <xref ref="sec-finding-solutions" />. Ketika diberikan suatu
+    sistem linear, kita sering mencari bentuk eselon baris tereduksi dari
+    matriks diperbesar sistem tersebut untuk membaca solusinya. </p>
 
-    <p> While this is a convenient approach for learning linear
-    algebra, people rarely use the reduced row echelon form of a
-    matrix.  In fact, many linear algebra software packages do not
-    include functions for finding the reduced row echelon form.  In
-    this chapter, we will describe why this is the case and then
-    explore some alternatives.  The intent of this chapter is to
-    demonstrate how linear algebraic computations are handled in
-    practice.  More specifically, we will improve our techniques for
-    solving linear systems and for finding eigenvectors through
-    Gaussian elimination. </p>
+    <p> Meskipun pendekatan ini memudahkan pembelajaran aljabar linear,
+    dalam praktiknya orang jarang menggunakan bentuk eselon baris
+    tereduksi suatu matriks. Bahkan, banyak paket perangkat lunak aljabar
+    linear tidak menyediakan fungsi untuk mencari bentuk eselon baris
+    tereduksi. Dalam bab ini, kita akan menjelaskan alasannya, lalu
+    menelaah beberapa pendekatan lain. Bab ini bertujuan menunjukkan cara
+    komputasi aljabar linear ditangani dalam praktik. Secara lebih khusus,
+    kita akan menyempurnakan teknik untuk menyelesaikan sistem linear dan
+    mencari vektor eigen melalui eliminasi Gauss. </p>
 
   </introduction>
   

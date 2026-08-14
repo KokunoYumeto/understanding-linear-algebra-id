@@ -3,7 +3,7 @@
 <exercises xmlns:xi="http://www.w3.org/2001/XInclude">
   <exercise>
     <statement>
-      <p> Consider the vectors
+      <p> Perhatikan vektor-vektor
       <md>
 	\vvec = \left[\begin{array}{r} 1 \\ -1 \end{array}\right],
 	\wvec = \left[\begin{array}{r} 3 \\ 1 \end{array}\right]
@@ -11,21 +11,21 @@
       <ol marker="a.">
 	<li xml:id="ex2-1-1-a">
           <p>
-            Sketch these vectors below.
+            Buatlah sketsa vektor-vektor ini di bawah.
           </p>
           <figure>
-            <caption>A coordinate grid and axes for sketching vectors.</caption>
+            <caption>Kisi koordinat dan sumbu untuk membuat sketsa vektor.</caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and axes for
-                sketching vectors.
+                Kisi koordinat dan sumbu untuk
+                membuat sketsa vektor.
               </shortdescription>
               <description>
                 <p>
-                  A coordinate grid and axes where the horizontal and
-                  vertical coordinates range from -6 to 6.  There are
-                  no other features as the reader is asked to sketch a
-                  set of vectors.
+                  Kisi koordinat dan sumbu dengan koordinat horizontal dan
+                  vertikal yang berkisar dari -6 hingga 6. Tidak terdapat
+                  fitur lain karena pembaca diminta membuat sketsa
+                  sekumpulan vektor.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -36,30 +36,31 @@
           </figure>
         </li>
 
-	<li xml:id="ex2-1-1-b"><p> Compute the vectors <m>-3\vvec</m>,
+	<li xml:id="ex2-1-1-b"><p> Hitunglah vektor-vektor <m>-3\vvec</m>,
 	<m>2\wvec</m>,  
-	<m>\vvec + \wvec</m>, and <m>\vvec - \wvec</m> and add them into
-	the sketch above. 
+	<m>\vvec + \wvec</m>, dan <m>\vvec - \wvec</m>, lalu tambahkan
+	vektor-vektor tersebut ke sketsa di atas.
 	</p></li>
 
 	<li>
           <p>
-            Sketch below the set of vectors having the form <m>2\vvec +
-	    c\wvec</m> where <m>c</m> is any scalar.
+            Buatlah sketsa di bawah untuk himpunan vektor yang berbentuk
+            <m>2\vvec +
+	    c\wvec</m>, dengan <m>c</m> sembarang skalar.
           </p>
           <figure>
-            <caption>A coordinate grid and axes for sketching vectors.</caption>
+            <caption>Kisi koordinat dan sumbu untuk membuat sketsa vektor.</caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and axes for
-                sketching vectors.
+                Kisi koordinat dan sumbu untuk
+                membuat sketsa vektor.
               </shortdescription>
               <description>
                 <p>
-                  A coordinate grid and axes where the horizontal and
-                  vertical coordinates range from -6 to 6.  There are
-                  no other features as the reader is asked to sketch a
-                  set of vectors.
+                  Kisi koordinat dan sumbu dengan koordinat horizontal dan
+                  vertikal yang berkisar dari -6 hingga 6. Tidak terdapat
+                  fitur lain karena pembaca diminta membuat sketsa
+                  sekumpulan vektor.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -72,24 +73,25 @@
 
 	<li>
           <p>
-            Sketch below the line <m>y=3x - 2</m>.  Then identify
-	    two vectors <m>\vvec</m> and <m>\wvec</m> so that this line
-	    is described by <m>\vvec + c\wvec</m>.  Are there other
-	    choices for the vectors <m>\vvec</m> and <m>\wvec</m>?
+            Buatlah sketsa garis <m>y=3x - 2</m> di bawah. Kemudian,
+	    tentukan dua vektor <m>\vvec</m> dan <m>\wvec</m> sedemikian
+	    sehingga garis ini dideskripsikan oleh <m>\vvec + c\wvec</m>.
+	    Apakah terdapat pilihan lain untuk vektor <m>\vvec</m> dan
+	    <m>\wvec</m>?
           </p>
           <figure>
-            <caption>A coordinate grid and axes for sketching vectors.</caption>
+            <caption>Kisi koordinat dan sumbu untuk membuat sketsa vektor.</caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and axes for
-                sketching vectors.
+                Kisi koordinat dan sumbu untuk
+                membuat sketsa vektor.
               </shortdescription>
               <description>
                 <p>
-                  A coordinate grid and axes where the horizontal and
-                  vertical coordinates range from -6 to 6.  There are
-                  no other features as the reader is asked to sketch a
-                  set of vectors.
+                  Kisi koordinat dan sumbu dengan koordinat horizontal dan
+                  vertikal yang berkisar dari -6 hingga 6. Tidak terdapat
+                  fitur lain karena pembaca diminta membuat sketsa
+                  sekumpulan vektor.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -125,13 +127,13 @@
 	</li>
 
 	<li><p>
-	  This forms the line passing through <m>2\vvec</m> parallel
-	  to <m>\wvec</m>.
+	  Himpunan ini membentuk garis yang melalui <m>2\vvec</m> dan
+	  sejajar dengan <m>\wvec</m>.
 	</p></li>
 
 	<li><p>
-	  There are many possibilities.  One is
-	  <m>\vvec=\twovec{0}{-2}</m> and <m>\wvec=\twovec{1}{3}</m>.
+	  Terdapat banyak kemungkinan. Salah satunya adalah
+	  <m>\vvec=\twovec{0}{-2}</m> dan <m>\wvec=\twovec{1}{3}</m>.
 	</p></li>
       </ol></p>
     </answer>
@@ -156,13 +158,13 @@
 	</li>
 
 	<li><p>
-	  This forms the line passing through <m>2\vvec</m> parallel
-	  to <m>\wvec</m>.
+	  Himpunan ini membentuk garis yang melalui <m>2\vvec</m> dan
+	  sejajar dengan <m>\wvec</m>.
 	</p></li>
 
 	<li><p>
-	  There are many possibilities.  One is
-	  <m>\vvec=\twovec{0}{-2}</m> and <m>\wvec=\twovec{1}{3}</m>.
+	  Terdapat banyak kemungkinan. Salah satunya adalah
+	  <m>\vvec=\twovec{0}{-2}</m> dan <m>\wvec=\twovec{1}{3}</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -173,27 +175,30 @@
   <exercise>
     <statement>
       <p>
-        Shown below are two vectors <m>\vvec</m> and <m>\wvec</m>.
+        Di bawah ini ditampilkan dua vektor <m>\vvec</m> dan <m>\wvec</m>.
       </p>
       <figure>
         <caption>
-          Two vectors <m>\vvec</m> and <m>\wvec</m>.
+          Dua vektor <m>\vvec</m> dan <m>\wvec</m>.
         </caption>
 	<image width="50%">
           <shortdescription>
-            Two vectors and the skewed grid of parallel lines they
-            define with a set of points on the grid lines.
+            Dua vektor dan kisi miring berupa garis-garis sejajar yang
+            ditentukannya, beserta sekumpulan titik pada garis-garis kisi.
           </shortdescription>
           <description>
-            <p>Two vectors <m>\vvec</m> and <m>\wvec</m> are shown
-            as arrows starting at the origin.  The skewed grid that
-            they define is also show.  This grid consists of two sets
-            of parallel lines.  One set is parallel to <m>\vvec</m>
-            and passes through integer multiples of <m>\wvec</m>.  The
-            other set consists of lines parallel to <m>\wvec</m> and
-            passing through integer multiples of <m>\vvec</m>.</p>
-            <p>There is also a set of eight points at various
-            locations on the the grid lines.</p>
+            <p>Dua vektor <m>\vvec</m> dan <m>\wvec</m> ditampilkan
+            sebagai anak panah yang berpangkal di titik asal. Kisi miring
+            yang ditentukan oleh keduanya juga ditampilkan. Kisi ini terdiri
+            atas dua kelompok garis sejajar. Kelompok pertama sejajar dengan
+            <m>\vvec</m> dan melalui kelipatan bilangan bulat dari
+            <m>\wvec</m>.
+            Kelompok lainnya terdiri atas garis-garis yang sejajar dengan
+            <m>\wvec</m> dan melalui kelipatan bilangan bulat dari
+            <m>\vvec</m>.</p>
+            <p>Terdapat pula tujuh titik berlabel <m>p</m>, <m>q</m>,
+            <m>r</m>, <m>s</m>, <m>t</m>, <m>u</m>, dan <m>v</m> pada
+            berbagai lokasi di garis-garis kisi tersebut.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-ex-linear-combs-2-1">
@@ -203,10 +208,11 @@
       </figure>
       <p>
         <ol marker="a.">
-	  <li> <p> Express the labeled points as linear combinations of
-	  <m>\vvec</m> and <m>\wvec</m>. </p></li>
+	  <li> <p> Nyatakan titik-titik berlabel sebagai kombinasi linear
+	  dari <m>\vvec</m> dan <m>\wvec</m>. </p></li>
 
-	  <li> <p> Sketch the line described parametrically as <m> -2\vvec +
+	  <li> <p> Buatlah sketsa garis yang dideskripsikan secara parametrik
+	  sebagai <m> -2\vvec +
 	  c\wvec</m>. </p></li>
         </ol>
       </p>
@@ -215,7 +221,7 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  We have
+	  Kita peroleh
 	  <md>
 	    \begin{array}{lll}
 	    p = -\vvec, \amp q = 3\wvec, \amp r=2\vvec+3\wvec, \\
@@ -226,15 +232,15 @@
 	  </md>
 	</p></li>
 
-	<li><p> This is the line passing through <m>-2\vvec</m>
-	parallel to <m>\wvec</m>.
+	<li><p> Ini adalah garis yang melalui <m>-2\vvec</m> dan
+	sejajar dengan <m>\wvec</m>.
 	</p></li>
 	</ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  We have
+	  Kita peroleh
 	  <md>
 	    \begin{array}{lll}
 	    p = -\vvec, \amp q = 3\wvec, \amp r=2\vvec+3\wvec, \\
@@ -245,8 +251,8 @@
 	  </md>
 	</p></li>
 
-	<li><p> This is the line passing through <m>-2\vvec</m>
-	parallel to <m>\wvec</m>.
+	<li><p> Ini adalah garis yang melalui <m>-2\vvec</m> dan
+	sejajar dengan <m>\wvec</m>.
 	</p></li>
 	</ol></p>
     </solution>
@@ -256,41 +262,41 @@
   
   <exercise>
     <statement>
-      <p> Consider the vectors
+      <p> Perhatikan vektor-vektor
       <md>
 	\vvec_1 = \left[\begin{array}{r} 2 \\ 1 \end{array} \right],
 	\vvec_2 = \left[\begin{array}{r} -1 \\ 1 \end{array} \right],
 	\vvec_3 = \left[\begin{array}{r} -2 \\ 0 \end{array} \right]
       </md>
       <ol marker="a.">
-	<li> <p> Find the linear combination with weights <m>c_1 =
-	2</m>, <m>c_2=-3</m>, and <m>c_3=1</m>. </p></li>
+	<li> <p> Tentukan kombinasi linear dengan bobot <m>c_1 =
+	2</m>, <m>c_2=-3</m>, dan <m>c_3=1</m>. </p></li>
 
-	<li> <p> Can you write the vector <m>{\mathbf 0} =
-	\left[\begin{array}{r} 0 \\ 0 \end{array}\right]</m> as a
-	linear combination of <m>\vvec_1</m>, <m>\vvec_2</m>, and
-	<m>\vvec_3</m>? If so, describe all the ways in which you can
-	do so.</p>
+	<li> <p> Dapatkah Anda menyatakan vektor <m>{\mathbf 0} =
+	\left[\begin{array}{r} 0 \\ 0 \end{array}\right]</m> sebagai
+	kombinasi linear dari <m>\vvec_1</m>, <m>\vvec_2</m>, dan
+	<m>\vvec_3</m>? Jika dapat, deskripsikan semua cara untuk
+	melakukannya.</p>
 	<sage>
 	  <input>
 	  </input>
 	</sage>
 	</li>
 
-	<li> <p> Can you write the vector <m>{\mathbf 0} =
-	\left[\begin{array}{r} 0 \\ 0 \end{array}\right]</m> as a
-	linear combination using just the first two vectors
-	<m>\vvec_1</m> <m>\vvec_2</m>?  If so, describe all the ways
-	in which you can do so. </p>
+	<li> <p> Dapatkah Anda menyatakan vektor <m>{\mathbf 0} =
+	\left[\begin{array}{r} 0 \\ 0 \end{array}\right]</m> sebagai
+	kombinasi linear dengan hanya menggunakan dua vektor pertama,
+	<m>\vvec_1</m> dan <m>\vvec_2</m>? Jika dapat, deskripsikan semua
+	cara untuk melakukannya. </p>
 	<sage>
 	  <input>
 	  </input>
 	</sage>
 	</li>
 
-	<li> <p> Can you write <m>\vvec_3</m> as a linear combination
-	of <m>\vvec_1</m> and <m>\vvec_2</m>?  If so, in how many
-	ways?</p>
+	<li> <p> Dapatkah Anda menyatakan <m>\vvec_3</m> sebagai kombinasi
+	linear dari <m>\vvec_1</m> dan <m>\vvec_2</m>? Jika dapat, ada
+	berapa cara?</p>
 	<sage>
 	  <input>
 	  </input>
@@ -301,14 +307,14 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> The linear combination
+	<li><p> Kombinasi linearnya adalah
 	<md>
 	  2\vvec_1-3\vvec_2+\vvec_3 = \twovec{5}{-1}\text{.}
 	</md>
 	</p></li>
 
 	<li><p>
-	  <m>c_1 = \frac23 c_3</m> and
+	  <m>c_1 = \frac23 c_3</m> dan
 	  <m>c_2 = -\frac23 c_3</m>.
 	</p></li>
 
@@ -323,14 +329,14 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The linear combination
+	<li><p> Kombinasi linearnya adalah
 	<md>
 	  2\vvec_1-3\vvec_2+\vvec_3 = \twovec{5}{-1}\text{.}
 	</md>
 	</p></li>
 
-	<li><p> The appropriate linear system corresponds to the
-	augmented matrix
+	<li><p> Sistem linear yang sesuai direpresentasikan oleh matriks
+	diperbesar
 	<md>
 	  \left[\begin{array}{rrr|r}
 	  2 \amp -1 \amp -2 \amp 0 \\
@@ -342,8 +348,8 @@
 	  0 \amp 1 \amp \frac{2}{3} \amp 0 \\
 	  \end{array}\right]\text{.}
 	</md>
-	This shows we obtain <m>{\mathbf 0}</m> when the weights are
-	chosen so that
+	Ini menunjukkan bahwa kita memperoleh <m>{\mathbf 0}</m> ketika
+	bobot-bobot dipilih sedemikian sehingga
 	<md>
 	  \begin{alignedat}{2}
 	  c_1 \amp {}={} \frac23 c_3 \\
@@ -353,12 +359,12 @@
 	</p></li>
 
 	<li><p>
-	  In this case, we want <m>c_3=0</m>, which means that
+	  Dalam kasus ini, kita menginginkan <m>c_3=0</m>, yang berarti
 	  <m>c_1=c_2=0</m>.
 	</p></li>
 
 	<li><p>
-	  We see that <m>\vvec_3=-\frac23\vvec_1 + \frac23\vvec_2</m>.
+	  Kita melihat bahwa <m>\vvec_3=-\frac23\vvec_1 + \frac23\vvec_2</m>.
 	</p></li>
 	</ol></p>
     </solution>
@@ -368,15 +374,15 @@
 
   <exercise>
     <statement>
-      <p> Nutritional information about a breakfast cereal is
-      printed on the box.  For instance, one serving of Frosted Flakes
-      has 111 calories, 140 milligrams of sodium, and 1.2 grams of
-      protein.  We may represent this as a vector
+      <p> Informasi gizi tentang sereal sarapan dicetak pada kemasannya.
+      Sebagai contoh, satu porsi Frosted Flakes mengandung 111 kalori,
+      140 miligram natrium, dan 1,2 gram protein. Kita dapat
+      merepresentasikannya sebagai vektor
       <md>
 	\left[\begin{array}{r} 111 \\ 140 \\ 1.2 \\ \end{array}\right]
       </md>.
-      One serving of Cocoa Puffs has 120 calories, 105 milligrams of
-      sodium, and 1.0 grams of protein.</p>
+      Satu porsi Cocoa Puffs mengandung 120 kalori, 105 miligram
+      natrium, dan 1,0 gram protein.</p>
 
       <sage>
 	<input>
@@ -384,21 +390,21 @@
       </sage>
       <p>
       <ol marker="a.">
-	<li> <p> Write the vector describing the nutritional content of
+	<li> <p> Tuliskan vektor yang mendeskripsikan kandungan gizi
 	Cocoa Puffs. </p></li>
 
-	<li> <p> Suppose you eat <m>c</m> servings of Frosted Flakes
-	and <m>d</m> servings of Cocoa Puffs.  Use the language of
-	vectors and linear combinations to express the quantities of
-	calories, sodium, and protein you have consumed. </p></li>
+	<li> <p> Misalkan Anda memakan <m>c</m> porsi Frosted Flakes
+	dan <m>d</m> porsi Cocoa Puffs. Gunakan bahasa vektor dan
+	kombinasi linear untuk menyatakan jumlah kalori, natrium, dan
+	protein yang telah Anda konsumsi. </p></li>
 
-	<li> <p> How many servings of each cereal have you eaten if
-	you have consumed 342 calories, 385 milligrams of sodium, and
-	3.4 grams of protein. </p></li>
+	<li> <p> Berapa porsi masing-masing sereal yang telah Anda makan
+	jika Anda mengonsumsi 342 kalori, 385 miligram natrium, dan
+	3,4 gram protein? </p></li>
 
-	<li> <p> Suppose your sister consumed 250 calories, 200
-	milligrams of sodium, and 4 grams of protein.  What can you
-	conclude about her breakfast? </p></li>
+	<li> <p> Misalkan saudari Anda mengonsumsi 250 kalori, 200
+	miligram natrium, dan 4 gram protein. Apa yang dapat Anda
+	simpulkan tentang sarapannya? </p></li>
       </ol></p>
     </statement>
 
@@ -409,7 +415,7 @@
 	</p></li>
 
 	<li><p>
-	  The totals consumed are expressed by the vector
+	  Jumlah total yang dikonsumsi dinyatakan oleh vektor
 	  <md>
 	    c\threevec{111}{140}{1.2} +
 	    d\threevec{120}{105}{1.0}\text{.}
@@ -417,12 +423,12 @@
 	</p></li>
 
 	<li><p>
-	  You had two servings of Frosted Flakes and
-	  one serving of Cocoa Puffs.
+	  Anda memakan dua porsi Frosted Flakes dan satu porsi
+	  Cocoa Puffs.
 	</p></li>
 
 	<li><p>
-	  Your sister must have eaten something else.
+	  Saudari Anda pasti memakan sesuatu yang lain.
 	</p></li>
 	</ol></p>
     </answer>
@@ -433,7 +439,7 @@
 	</p></li>
 
 	<li><p>
-	  The totals consumed are expressed by the vector
+	  Jumlah total yang dikonsumsi dinyatakan oleh vektor
 	  <md>
 	    c\threevec{111}{140}{1.2} +
 	    d\threevec{120}{105}{1.0}\text{.}
@@ -441,9 +447,9 @@
 	</p></li>
 
 	<li><p>
-	  We ask to write the vector <m>\threevec{342}{385}{3.4}</m>
-	  as a linear combination of the two cereal vectors.  This
-	  leads to the augmented matrix
+	  Kita diminta menyatakan vektor <m>\threevec{342}{385}{3.4}</m>
+	  sebagai kombinasi linear dari dua vektor sereal. Ini menghasilkan
+	  matriks diperbesar
 	  <md>
 	    \left[\begin{array}{rr|r}
 	    111 \amp 120 \amp 342 \\
@@ -457,12 +463,12 @@
 	    0 \amp 0 \amp 0 \\
 	    \end{array}\right]\text{.}
 	  </md>
-	  This means that you had two servings of Frosted Flakes and
-	  one serving of Cocoa Puffs.
+	  Ini berarti bahwa Anda memakan dua porsi Frosted Flakes dan
+	  satu porsi Cocoa Puffs.
 	</p></li>
 
 	<li><p>
-	  Now the augmented matrix is
+	  Sekarang matriks diperbesarnya adalah
 	  <md>
 	    \left[\begin{array}{rr|r}
 	    111 \amp 120 \amp 250 \\
@@ -476,8 +482,8 @@
 	    0 \amp 0 \amp 1 \\
 	    \end{array}\right]\text{,}
 	  </md>
-	  which represents an inconsistent system.  This means that
-	  your sister must have eaten something else.
+	  yang merepresentasikan sistem tak konsisten. Ini berarti bahwa
+	  saudari Anda pasti memakan sesuatu yang lain.
 	</p></li>
 	</ol></p>
     </solution>
@@ -486,7 +492,7 @@
   
   <exercise>
     <statement>
-      <p> Consider the vectors
+      <p> Perhatikan vektor-vektor
       <md>
 	\vvec_1 = \left[\begin{array}{r} 2 \\ -1 \\ -2
 	\end{array}\right],
@@ -501,28 +507,28 @@
       </sage>
       <p>
       <ol marker="a.">
-	<li> <p> Can you express the vector
+	<li> <p> Dapatkah Anda menyatakan vektor
 	<m>\bvec=\left[\begin{array}{r} 10 \\ 1 \\ -8
-	\end{array}\right]</m> as a linear combination of
-	<m>\vvec_1</m>, <m>\vvec_2</m>, and <m>\vvec_3</m>?
-	If so, describe all the ways in which you can do so. </p></li>
+	\end{array}\right]</m> sebagai kombinasi linear dari
+	<m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>?
+	Jika dapat, deskripsikan semua cara untuk melakukannya. </p></li>
 
-	<li> <p> Can you express the vector
+	<li> <p> Dapatkah Anda menyatakan vektor
 	<m>\bvec=\left[\begin{array}{r} 3 \\ 7 \\ 1
-	\end{array}\right]</m> as a linear combination of
-	<m>\vvec_1</m>, <m>\vvec_2</m>, and <m>\vvec_3</m>?
-	If so, describe all the ways in which you can do so. </p></li>
+	\end{array}\right]</m> sebagai kombinasi linear dari
+	<m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>?
+	Jika dapat, deskripsikan semua cara untuk melakukannya. </p></li>
 
-	<li> <p> Show that <m>\vvec_3</m> can be written as a linear
-	combination of <m>\vvec_1</m> and <m>\vvec_2</m>. </p></li>
+	<li> <p> Tunjukkan bahwa <m>\vvec_3</m> dapat dinyatakan sebagai
+	kombinasi linear dari <m>\vvec_1</m> dan <m>\vvec_2</m>. </p></li>
 
-	<li> <p> Explain why any linear combination of 
-	<m>\vvec_1</m>, <m>\vvec_2</m>, and <m>\vvec_3</m>,
+	<li> <p> Jelaskan mengapa setiap kombinasi linear dari
+	<m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>,
 	<md>
 	  a\vvec_1 + b\vvec_2 + c\vvec_3,
 	</md>
-	can be rewritten as a linear combination of just
-	<m>\vvec_1</m> and <m>\vvec_2</m>. </p></li>
+	dapat ditulis ulang sebagai kombinasi linear yang hanya melibatkan
+	<m>\vvec_1</m> dan <m>\vvec_2</m>. </p></li>
 
       </ol></p>
 	
@@ -531,16 +537,15 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  The vector <m>\bvec</m> may be expressed as
-	  a linear combination of <m>\vvec_1</m>, <m>\vvec_2</m>, and
-	  <m>\vvec_3</m> provided that the weights are related by
-	  <m>c_1=5-2c_3</m> and <m>c_2=2-2c_3</m>.
+	  Vektor <m>\bvec</m> dapat dinyatakan sebagai kombinasi linear
+	  dari <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>, asalkan
+	  bobot-bobotnya memenuhi <m>c_1=5-2c_3</m> dan
+	  <m>c_2=2-2c_3</m>.
 	</p></li>
 
 	<li><p>
-	  The vector
-	  <m>\bvec</m> cannot be written as a linear combination of
-	  <m>\vvec_1</m>, <m>\vvec_2</m>, and
+	  Vektor <m>\bvec</m> tidak dapat dinyatakan sebagai kombinasi
+	  linear dari <m>\vvec_1</m>, <m>\vvec_2</m>, dan
 	  <m>\vvec_3</m>.
 	</p></li>
 
@@ -557,7 +562,7 @@
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  We have the system corresponding to the augmented matrix
+	  Kita memiliki sistem yang direpresentasikan oleh matriks diperbesar
 	  <md>
 	    \left[\begin{array}{rrr|r}
 	    2 \amp 0 \amp 4 \amp 10 \\
@@ -571,14 +576,14 @@
 	    0 \amp 0 \amp 0 \amp 0 \\
 	    \end{array}\right]
 	  </md>
-	  from which we conclude that <m>\bvec</m> may be expressed as
-	  a linear combination of <m>\vvec_1</m>, <m>\vvec_2</m>, and
-	  <m>\vvec_3</m> provided that the weights are related by
-	  <m>c_1=5-2c_3</m> and <m>c_2=2-2c_3</m>.
+	  sehingga kita menyimpulkan bahwa <m>\bvec</m> dapat dinyatakan
+	  sebagai kombinasi linear dari <m>\vvec_1</m>, <m>\vvec_2</m>,
+	  dan <m>\vvec_3</m>, asalkan bobot-bobotnya memenuhi
+	  <m>c_1=5-2c_3</m> dan <m>c_2=2-2c_3</m>.
 	</p></li>
 
 	<li><p>
-	  Here we have
+	  Di sini kita memiliki
 	  <md>
 	  \left[\begin{array}{rrr|r}
 	  2 \amp 0 \amp 4 \amp 3 \\
@@ -592,14 +597,13 @@
 	  0 \amp 0 \amp 0 \amp 1
 	  \end{array}\right]\text{,}
 	  </md>
-	  which represents an inconsistent system and shows that
-	  <m>\bvec</m> cannot be written as a linear combination of 
-	  <m>\vvec_1</m>, <m>\vvec_2</m>, and
-	  <m>\vvec_3</m>.
+	  yang merepresentasikan sistem tak konsisten dan menunjukkan bahwa
+	  <m>\bvec</m> tidak dapat dinyatakan sebagai kombinasi linear dari
+	  <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>.
 	</p></li>
 
 	<li><p>
-	  The augmented matrix is
+	  Matriks diperbesarnya adalah
 	  <md>
 	  \left[\begin{array}{rr|r}
 	  2 \amp 0 \amp 4 \\
@@ -613,7 +617,7 @@
 	  0 \amp 0 \amp 0 \\
 	  \end{array}\right]\text{,}
 	  </md>
-	  which shows that <m>\vvec_3=2\vvec_1+2\vvec_2</m>.
+	  yang menunjukkan bahwa <m>\vvec_3=2\vvec_1+2\vvec_2</m>.
 	</p></li>
 
 	<li><p>
@@ -628,14 +632,14 @@
 
   <exercise>
     <statement>
-      <p> Consider the vectors
+      <p> Perhatikan vektor-vektor
       <md>
 	\vvec_1=\left[\begin{array}{r} 3 \\ -1 \\ 1 \end{array}\right],
 	\vvec_2=\left[\begin{array}{r} 1 \\ 1 \\ 2 \end{array}\right].
       </md>
-      For what value(s) of <m>k</m>, if any, can the vector
-      <m>\left[\begin{array}{r} k \\ -2 \\ 5 \end{array}\right]</m> be
-      written as a linear combination of <m>\vvec_1</m> and
+      Untuk nilai <m>k</m> manakah, jika ada, vektor
+      <m>\left[\begin{array}{r} k \\ -2 \\ 5 \end{array}\right]</m>
+      dapat dinyatakan sebagai kombinasi linear dari <m>\vvec_1</m> dan
       <m>\vvec_2</m>?
       </p>
     </statement>
@@ -646,8 +650,8 @@
       </p>
     </answer>
     <solution>
-      <p> We form the augmented matrix and find a triangular matrix
-      that is row equivalent:
+      <p> Kita membentuk matriks diperbesar dan menentukan matriks segitiga
+      yang ekuivalen baris dengannya:
       <md>
 	\left[\begin{array}{rr|r}
 	3 \amp 1 \amp k \\
@@ -661,7 +665,7 @@
 	0 \amp 0 \amp k-10 \\
 	\end{array}\right]\text{.}
       </md>
-      This represents a consistent system when <m>k=10</m>.
+      Matriks ini merepresentasikan sistem konsisten ketika <m>k=10</m>.
       </p>
     </solution>
 
@@ -669,91 +673,86 @@
   
   <exercise>
     <statement>
-      <p> Determine whether the following statements are true or false
-      and provide a justification for your response. 
+      <p> Tentukan apakah pernyataan-pernyataan berikut benar atau salah,
+      dan berikan alasan untuk jawaban Anda.
       <ol marker="a.">
-	<li><p> Given two vectors <m>\vvec</m> and
-	<m>\wvec</m>, the vector <m>2\vvec</m> is a linear combination
-	of <m>\vvec</m> and <m>\wvec</m>. </p></li>
+	<li><p> Diberikan dua vektor <m>\vvec</m> dan
+	<m>\wvec</m>, vektor <m>2\vvec</m> merupakan kombinasi linear
+	dari <m>\vvec</m> dan <m>\wvec</m>. </p></li>
 
-	<li><p> Suppose
-	<m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> is a 
-	collection of <m>m</m>-dimensional vectors and 
-	that the matrix
+	<li><p> Misalkan
+	<m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> merupakan
+	kumpulan vektor berdimensi <m>m</m> dan matriks
 	<m>\left[\begin{array}{rrrr}
 	\vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n
 	\end{array}\right]
 	</m>
-	has a pivot position in every row.  If <m>\bvec</m> is any
-	<m>m</m>-dimensional vector, then <m>\bvec</m> can be written
-	as a linear combination of
+	memiliki posisi pivot pada setiap baris. Jika <m>\bvec</m> adalah
+	sembarang vektor berdimensi <m>m</m>, maka <m>\bvec</m> dapat
+	dinyatakan sebagai kombinasi linear dari
 	<m>\vvec_1,\vvec_2,\ldots,\vvec_n</m>. </p></li>
 
-	<li><p> Suppose
-	<m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> is a 
-	collection of <m>m</m>-dimensional vectors and 
-	that the matrix
+	<li><p> Misalkan
+	<m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> merupakan
+	kumpulan vektor berdimensi <m>m</m> dan matriks
 	<m>\left[\begin{array}{rrrr}
 	\vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n
 	\end{array}\right]
 	</m>
-	has a pivot position in every row and every column.  If
-	<m>\bvec</m> is any <m>m</m>-dimensional vector, then
-	<m>\bvec</m> can be written as a linear combination of
-	<m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> in exactly one way. </p></li>
+	memiliki posisi pivot pada setiap baris dan setiap kolom. Jika
+	<m>\bvec</m> adalah sembarang vektor berdimensi <m>m</m>, maka
+	<m>\bvec</m> dapat dinyatakan sebagai kombinasi linear dari
+	<m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> dengan tepat satu cara. </p></li>
 
-	<li><p> It is possible to find two
-	3-dimensional vectors
-	<m>\vvec_1</m> and  
-	<m>\vvec_2</m> such that every 3-dimensional vector can be
-	written as a linear combination of <m>\vvec_1</m> and
-	<m>\vvec_2</m>. </p></li>
+	<li><p> Kita dapat menentukan dua vektor berdimensi 3,
+	<m>\vvec_1</m> dan <m>\vvec_2</m>, sedemikian sehingga setiap
+	vektor berdimensi 3 dapat dinyatakan sebagai kombinasi linear dari
+	<m>\vvec_1</m> dan <m>\vvec_2</m>. </p></li>
       </ol>
       </p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> True </p></li>
-	<li><p> True </p></li>
-	<li><p> True </p></li>
-	<li><p> False </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Salah </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  True, because we can choose the weights <m>c=2</m> and
+	  Benar, karena kita dapat memilih bobot <m>c=2</m> dan
 	  <m>d=0</m>.
 	</p></li>
 
 	<li><p>
-	  True, because the augmented matrix
+	  Benar, karena matriks diperbesar
 	  <m>\left[\begin{array}{rrrr|r}
 	  \vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n \amp \bvec
 	  \end{array}\right]
 	  </m>
-	  can never have a pivot position in the rightmost column.
+	  tidak mungkin memiliki posisi pivot pada kolom paling kanan.
 	</p></li>
 
 	<li><p>
-	  True, because the augmented matrix
+	  Benar, karena matriks diperbesar
 	  <m>\left[\begin{array}{rrrr|r}
 	  \vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n \amp \bvec
 	  \end{array}\right]
 	  </m>
-	  can never have a pivot position in the rightmost column and
-	  the corresponding linear 
-	  system cannot have a free variable.
+	  tidak mungkin memiliki posisi pivot pada kolom paling kanan dan
+	  sistem linear yang bersesuaian tidak dapat memiliki variabel bebas.
 	</p></li>
 
 	<li><p>
-	  False, because it is possible to choose a vector <m>\bvec</m>
-	  such that the augmented matrix
+	  Salah, karena kita dapat memilih vektor <m>\bvec</m> sedemikian
+	  sehingga matriks diperbesar
 	  <m>\left[\begin{array}{rr|r}
 	  \vvec_1 \amp \vvec_2 \amp \bvec
 	  \end{array}\right]
-	  </m> has a pivot in the rightmost column.
+	  </m> memiliki pivot pada kolom paling kanan.
 	</p></li>
       </ol></p>
     </solution>
@@ -765,46 +764,44 @@
   <exercise>
     <statement>
       <p>
-	A theme that will later unfold concerns the use of
-	coordinate systems.  We can identify the point <m>(x,y)</m> with
-	the tip of the vector
-	<m>\left[\begin{array}{r}x\\y\end{array}\right]</m>, drawn
-	emanating from the origin.
-	We can then think of the usual
-	Cartesian coordinate system in terms of linear combinations of
-	the vectors
+	Salah satu tema yang akan dikembangkan kemudian berkaitan dengan
+	penggunaan sistem koordinat. Kita dapat mengidentifikasi titik
+	<m>(x,y)</m> dengan ujung vektor
+	<m>\left[\begin{array}{r}x\\y\end{array}\right]</m> yang digambar
+	dengan pangkal di titik asal.
+	Dengan demikian, kita dapat memandang sistem koordinat Kartesius
+	yang biasa digunakan melalui kombinasi linear dari vektor-vektor
 	<md>
 	  \evec_1 = \left[\begin{array}{r} 1 \\ 0 \end{array}\right],
 	  \evec_2 = \left[\begin{array}{r} 0 \\ 1 \end{array}\right].
 	</md>
-	For instance, the point <m>(2,-3)</m> is identified with the vector
+	Sebagai contoh, titik <m>(2,-3)</m> diidentifikasi dengan vektor
 	<md>\left[\begin{array}{r} 2 \\ -3 
 	\end{array}\right] = 2\evec_1 - 3\evec_2,
 	</md>
-	as shown on the left in <xref ref="fig-ex-coords-1"/>.
+	seperti ditampilkan di sebelah kiri <xref ref="fig-ex-coords-1"/>.
       </p>
 
       <figure xml:id="fig-ex-coords-1">
 	<caption>
-	  The usual Cartesian coordinate system, defined by the
-	  vectors <m>\evec_1</m> and <m>\evec_2</m>, is shown on the
-	  left along with the representation of the point
-	  <m>(2,-3)</m>.  The right shows a nonstandard coordinate
-	  system defined
-	  by vectors <m>\vvec_1</m> and <m>\vvec_2</m>.
+	  Sistem koordinat Kartesius yang biasa digunakan, yang ditentukan
+	  oleh vektor <m>\evec_1</m> dan <m>\evec_2</m>, ditampilkan di
+	  sebelah kiri beserta representasi titik <m>(2,-3)</m>. Di sebelah
+	  kanan ditampilkan sistem koordinat tak standar yang ditentukan
+	  oleh vektor <m>\vvec_1</m> dan <m>\vvec_2</m>.
 	</caption>
 	<sidebyside widths="45% 45%">
 	  <image>
             <shortdescription>
-             The standard coordinate grid with two vectors and a
-             linear combination of those vectors.
+             Kisi koordinat standar dengan dua vektor dan sebuah
+             kombinasi linear dari kedua vektor tersebut.
             </shortdescription>
             <description>
-              <p>The vectors <m>\evec_1=\twovec10</m> and
-              <m>\evec_2=\twovec01</m> are shown as well as the
-              standard horizontal and vertical coordinate grid.
-              A third vector, which is the linear combination
-              <m>2\evec_1 - 3\evec_2</m>, is also shown.</p>
+              <p>Vektor <m>\evec_1=\twovec10</m> dan
+              <m>\evec_2=\twovec01</m> ditampilkan bersama kisi koordinat
+              horizontal dan vertikal standar. Vektor ketiga, yaitu
+              kombinasi linear <m>2\evec_1 - 3\evec_2</m>, juga
+              ditampilkan.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-coord-std">
@@ -813,14 +810,14 @@
           </image>
 	  <image>
             <shortdescription>
-              Two vectors, the skewed grid of parallel lines they
-              define, and a linear combination of the vectors.
+              Dua vektor, kisi miring berupa garis-garis sejajar yang
+              ditentukannya, dan sebuah kombinasi linear dari kedua vektor.
             </shortdescription>
             <description>
-              <p>Two vectors <m>\vvec_1</m> and <m>\vvec_2</m> are
-              shown as arrows starting at the origin.  The grid formed
-              by lines parallel to these two vectors is also shown as
-              well as the linear combination
+              <p>Dua vektor <m>\vvec_1</m> dan <m>\vvec_2</m> ditampilkan
+              sebagai anak panah yang berpangkal di titik asal. Kisi yang
+              dibentuk oleh garis-garis yang sejajar dengan kedua vektor ini
+              juga ditampilkan, bersama kombinasi linear
               <m>2\vvec_1-3\vvec_2</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
@@ -831,41 +828,40 @@
 	</sidebyside>
       </figure>
 
-      <p> If instead we have vectors
+      <p> Jika sebagai gantinya kita memiliki vektor-vektor
 	<md>
 	  \vvec_1 = \left[\begin{array}{r} 2 \\ 1 \end{array}\right],
 	  \vvec_2 = \left[\begin{array}{r} 1 \\ 2 \end{array}\right]
 	</md>,
-	we may define a new coordinate system in which a point
-	<m>\{c,d\}</m> will correspond to the vector
+	kita dapat mendefinisikan sistem koordinat baru, dengan titik
+	<m>\{c,d\}</m> yang bersesuaian dengan vektor
 	<md> c\vvec_1 + d\vvec_2
 	</md>.
-	For instance, the point <m>\{2,-3\}</m> is shown on the right
-	side of <xref ref="fig-ex-coords-1" />.
+	Sebagai contoh, titik <m>\{2,-3\}</m> ditampilkan di sebelah kanan
+	<xref ref="fig-ex-coords-1" />.
 
       <ol marker="a.">
-	<li><p> Write the point <m>\{2,-3\}</m> in standard
-	coordinates;  that is, find <m>x</m> and <m>y</m> such that
+	<li><p> Nyatakan titik <m>\{2,-3\}</m> dalam koordinat standar;
+	dengan kata lain, tentukan <m>x</m> dan <m>y</m> sedemikian sehingga
 	<md>
 	  (x,y) = \{2,-3\}
 	</md>. </p></li>
 
-	<li> <p> Write the point <m>(2,-3)</m> in the new coordinate
-	system;  that is, find <m>c</m> and <m>d</m> such that
+	<li> <p> Nyatakan titik <m>(2,-3)</m> dalam sistem koordinat baru;
+	dengan kata lain, tentukan <m>c</m> dan <m>d</m> sedemikian sehingga
 	<md>
 	  \{c,d\} = (2,-3)
 	</md>. </p></li>
 
-	<li> <p> Convert a general point <m>\{c,d\}</m>, expressed in
-	the new coordinate system, into standard
-	Cartesian coordinates <m>(x,y)</m>. </p></li>
+	<li> <p> Konversikan titik umum <m>\{c,d\}</m>, yang dinyatakan
+	dalam sistem koordinat baru, ke koordinat Kartesius standar
+	<m>(x,y)</m>. </p></li>
 
-	<li> <p> What is the general strategy for converting a point
-	from standard Cartesian coordinates <m>(x,y)</m> to the new
-	coordinates <m>\{c,d\}</m>?  Actually implementing this
-	strategy in general may take a bit of work so just describe
-	the strategy.  We will study this in more detail
-	later. </p></li> 
+	<li> <p> Apa strategi umum untuk mengonversi suatu titik dari
+	koordinat Kartesius standar <m>(x,y)</m> ke koordinat baru
+	<m>\{c,d\}</m>? Penerapan strategi ini secara umum mungkin memerlukan
+	beberapa langkah, jadi cukup deskripsikan strateginya. Kita akan
+	mempelajari hal ini secara lebih terperinci nanti. </p></li> 
       </ol></p>
 	
     </statement>
@@ -890,7 +886,8 @@
 	</p></li>
 
 	<li><p>
-	  Solve the linear system corresponding to the augmented matrix
+	  Selesaikan sistem linear yang direpresentasikan oleh matriks
+	  diperbesar
 	  <md>
 	    \left[\begin{array}{rr|r}
 	    2 \amp 1 \amp x \\
@@ -903,7 +900,7 @@
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  We have
+	  Kita peroleh
 	  <md>
 	    \twovec{x}{y} = 2\vvec_1 -3\vvec_2 =
 	    \twovec{1}{-4}\text{.}
@@ -911,16 +908,17 @@
 	</p></li>
 
 	<li><p>
-	  We have
+	  Kita memiliki
 	  <m>
 	    \twovec{2}{-3} = c\vvec_1 + d\vvec_2
-	  </m>.  Solving this equation, we find <m>c=7/3</m> and
-	  <m>d=-8/3</m>, which means that
-	  <m>(c,d) = \{7/3, -8/3\}</m>.
+	  </m>. Dengan menyelesaikan persamaan ini, kita memperoleh
+	  <m>c=7/3</m> dan <m>d=-8/3</m>, yang berarti bahwa titik
+	  <m>(2,-3)</m> mempunyai koordinat baru
+	  <m>\{7/3,-8/3\}</m>.
 	</p></li>
 
 	<li><p>
-	  As in the first part of this problem, we write
+	  Seperti pada bagian pertama soal ini, kita menuliskan
 	  <md>
 	    \begin{alignedat}{2}
 	    x \amp {}={} \amp 2c+d \\
@@ -930,11 +928,11 @@
 	</p></li>
 
 	<li><p>
-	  We want to solve 
+	  Kita ingin menyelesaikan
 	  <m>
 	    \twovec{x}{y} = c\vvec_1 + d\vvec_2
-	  </m> by constructing the augmented matrix and finding its
-	  reduced row echelon form.
+	  </m> dengan menyusun matriks diperbesar dan menentukan bentuk
+	  eselon baris tereduksinya.
 	  <md>
 	    \left[\begin{array}{rr|r}
 	    2 \amp 1 \amp x \\

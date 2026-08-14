@@ -5,8 +5,8 @@
   <exercise>
     <statement>
       <p>
-	Suppose that a subspace <m>W</m> of <m>\real^3</m> has a basis
-	formed by
+	Misalkan subruang <m>W</m> dari <m>\real^3</m> memiliki basis
+	yang dibentuk oleh
 	<md>
 	  \vvec_1=\threevec111, \hspace{24pt}
 	  \vvec_2=\threevec1{-2}{-2}.
@@ -14,24 +14,24 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find an orthogonal basis for <m>W</m>.
+	      Tentukan basis ortogonal untuk <m>W</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find an orthonormal basis for <m>W</m>.
+	      Tentukan basis ortonormal untuk <m>W</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the matrix <m>P</m> that projects vectors
-	      orthogonally onto <m>W</m>.
+	      Tentukan matriks <m>P</m> yang memproyeksikan vektor
+	      secara ortogonal ke <m>W</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the orthogonal projection of <m>\threevec34{-2}</m>
-	      onto <m>W</m>.
+	      Tentukan proyeksi ortogonal <m>\threevec34{-2}</m>
+	      ke <m>W</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -43,14 +43,14 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>\wvec_1=\threevec111</m> and <m>\wvec_2 =
+	      <m>\wvec_1=\threevec111</m> dan <m>\wvec_2 =
 	      \threevec2{-1}{-1}</m>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
 	      <m>\uvec_1=\threevec{1/\sqrt{3}}{1/\sqrt{3}}{1/\sqrt{3}}</m>
-	      and <m>\uvec_2 =
+	      dan <m>\uvec_2 =
 	      \threevec{2/\sqrt{6}}{-1/\sqrt{6}}{-1/\sqrt{6}}</m>
 	    </p>
 	  </li>
@@ -77,14 +77,14 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>\wvec_1=\threevec111</m> and <m>\wvec_2 =
+	      <m>\wvec_1=\threevec111</m> dan <m>\wvec_2 =
 	      \threevec2{-1}{-1}</m>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
 	      <m>\uvec_1=\threevec{1/\sqrt{3}}{1/\sqrt{3}}{1/\sqrt{3}}</m>
-	      and <m>\uvec_2 =
+	      dan <m>\uvec_2 =
 	      \threevec{2/\sqrt{6}}{-1/\sqrt{6}}{-1/\sqrt{6}}</m>
 	    </p>
 	  </li>
@@ -113,7 +113,7 @@
   <exercise>
     <statement>
       <p>
-	Find the <m>QR</m> factorization of 
+	Tentukan faktorisasi <m>QR</m> dari 
 	<m>A=\begin{bmatrix}
 	4 \amp 7 \\
 	-2 \amp 4 \\
@@ -130,7 +130,7 @@
 	-1/3 \amp 2/\sqrt{5} \\
 	2/3 \amp 0
 	\end{bmatrix}</m>
-	and <m>R = \begin{bmatrix}
+	dan <m>R = \begin{bmatrix}
 	6 \amp 6 \\
 	0 \amp 3\sqrt{5}
 	\end{bmatrix}
@@ -139,24 +139,24 @@
     </answer>
     <solution>
       <p>
-	Applying Gram-Schmidt, we have
-	<m>\wvec_1=\threevec4{-2}4</m> and
-	<m>\wvec_2=\threevec360</m>, which
-	leads to
+	Dengan menerapkan Gram–Schmidt, kita memperoleh
+	<m>\wvec_1=\threevec4{-2}4</m> dan
+	<m>\wvec_2=\threevec360</m>, yang
+	menghasilkan
 	<m>\uvec_1=\threevec{2/3}{-1/3}{2/3}</m>
-	and
+	dan
 	<m>\uvec_2=\threevec{1/\sqrt{5}}{2/\sqrt{5}}0</m>.
-	It therefore follows that
-	<m>\vvec_1 = 6\uvec_1</m> and 
+	Dengan demikian,
+	<m>\vvec_1 = 6\uvec_1</m> dan 
 	<m>\vvec_2 = 6\uvec_1 + 3\sqrt{5}\uvec_2</m>.
       </p>
       <p>
-	This leads to <m>A=QR</m> where
+	Hal ini menghasilkan <m>A=QR</m>, dengan
 	<m>Q=\begin{bmatrix}
 	2/3 \amp 1/\sqrt{5} \\
 	-1/3 \amp 2/\sqrt{5} \\
 	2/3 \amp 0 
-	\end{bmatrix}</m> and
+	\end{bmatrix}</m> dan
 	<m>
 	R = \begin{bmatrix}
 	6 \amp 6 \\
@@ -172,7 +172,7 @@
   <exercise>
     <statement>
       <p>
-	Consider the basis of <m>\real^3</m> given by the vectors
+	Perhatikan basis <m>\real^3</m> yang diberikan oleh vektor-vektor
 	<md>
 	  \vvec_1=\threevec2{-2}2,\hspace{24pt}
 	  \vvec_2=\threevec{-1}{-3}1,\hspace{24pt}
@@ -187,44 +187,44 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Apply the Gram-Schmit orthogonalization algorithm to
-	      find an orthonormal basis <m>\uvec_1</m>,
-	      <m>\uvec_2</m>, <m>\uvec_3</m> for <m>\real^3</m>.
+	      Terapkan algoritme ortogonalisasi Gram–Schmidt untuk
+	      menentukan basis ortonormal <m>\uvec_1</m>,
+	      <m>\uvec_2</m>, <m>\uvec_3</m> bagi <m>\real^3</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>A</m> is the <m>3\times3</m> whose columns are
-	      <m>\vvec_1</m>, <m>\vvec_2</m>, and <m>\vvec_3</m>, find
-	      the <m>QR</m> factorization of <m>A</m>.
+	      Jika <m>A</m> adalah matriks <m>3\times3</m> yang kolom-kolomnya
+	      ialah <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>, tentukan
+	      faktorisasi <m>QR</m> dari <m>A</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Suppose that we want to solve the equation
-	      <m>A\xvec=\bvec = \threevec{-9}17</m>, which we can
-	      rewrite as <m>QR\xvec = \bvec</m>.
+	      Misalkan kita ingin menyelesaikan persamaan
+	      <m>A\xvec=\bvec = \threevec{-9}17</m>, yang dapat kita
+	      tulis ulang sebagai <m>QR\xvec = \bvec</m>.
 	      <ol marker="1.">
 		<li>
 		  <p>
-		    If we set <m>\yvec=R\xvec</m>, the equation
-		    <m>QR\xvec=\bvec</m> becomes <m>Q\yvec=\bvec</m>.
-		    Explain how to solve the equation
-		    <m>Q\yvec=\bvec</m> in a 
-		    computationally efficient manner.
+		    Jika kita menetapkan <m>\yvec=R\xvec</m>, persamaan
+		    <m>QR\xvec=\bvec</m> menjadi <m>Q\yvec=\bvec</m>.
+		    Jelaskan cara menyelesaikan persamaan
+		    <m>Q\yvec=\bvec</m> secara
+		    efisien dari segi komputasi.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    Explain how to solve the equation
-		    <m>R\xvec=\yvec</m> in a
-		    computationally efficient manner.
+		    Jelaskan cara menyelesaikan persamaan
+		    <m>R\xvec=\yvec</m> secara
+		    efisien dari segi komputasi.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    Find the solution <m>\xvec</m> by first solving
-		    <m>Q\yvec = \bvec</m> and then <m>R\xvec =
+		    Tentukan solusi <m>\xvec</m> dengan terlebih dahulu menyelesaikan
+		    <m>Q\yvec = \bvec</m>, kemudian <m>R\xvec =
 		    \yvec</m>. 
 		  </p>
 		</li>
@@ -275,7 +275,7 @@
 		</li>
 		<li>
 		  <p>
-		    <m>R</m> is upper triangular
+		    <m>R</m> adalah matriks segitiga atas.
 		  </p>
 		</li>
 		<li>
@@ -294,7 +294,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      We find that
+	      Kita memperoleh
 	      <md>
 		\uvec_1=\threevec{1/\sqrt{3}}{-1/\sqrt{3}}{1/\sqrt{3}},
 		\hspace{24pt}
@@ -325,13 +325,13 @@
 	      <ol marker="1.">
 		<li>
 		  <p>		    
-		    Since <m>Q^TQ = I</m>, we have <m>\yvec = Q^T\bvec</m>.
+		    Karena <m>Q^TQ = I</m>, kita memiliki <m>\yvec = Q^T\bvec</m>.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    <m>R</m> is upper triangular so this equation can
-		    be solved using back substitution.
+		    <m>R</m> adalah matriks segitiga atas, sehingga persamaan ini dapat
+		    diselesaikan dengan substitusi mundur.
 		  </p>
 		</li>
 		<li>
@@ -350,13 +350,13 @@
   <exercise>
     <statement>
       <p>
-	Consider the vectors
+	Perhatikan vektor-vektor
 	<md>
 	  \vvec_1=\fivevec1{-1}{-1}11,\hspace{24pt}
 	  \vvec_2=\fivevec2{1}{4}{-4}2,\hspace{24pt}
 	  \vvec_3=\fivevec5{-4}{-3}71
 	</md>
-	and the subspace <m>W</m> of <m>\real^5</m> that they span.
+	dan subruang <m>W</m> dari <m>\real^5</m> yang direntangnya.
       </p>
 	<sage>
 	  <input>
@@ -367,26 +367,26 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find an orthonormal basis for <m>W</m>.
+	      Tentukan basis ortonormal untuk <m>W</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the <m>5\times5</m> matrix that projects vectors
-	      orthogonally onto <m>W</m>.
+	      Tentukan matriks <m>5\times5</m> yang memproyeksikan vektor
+	      secara ortogonal ke <m>W</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find <m>\bhat</m>, the orthogonal projection of
-	      <m>\bvec=\fivevec{-8}3{-12}8{-4}</m> onto <m>W</m>.
+	      Tentukan <m>\bhat</m>, yaitu proyeksi ortogonal
+	      <m>\bvec=\fivevec{-8}3{-12}8{-4}</m> ke <m>W</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Express <m>\bhat</m> as a linear combination of
+	      Nyatakan <m>\bhat</m> sebagai kombinasi linear dari
 	      <m>\vvec_1</m>, <m>\vvec_2</m>, 
-	      and <m>\vvec_3</m>.
+	      dan <m>\vvec_3</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -399,9 +399,9 @@
 	  <li>
 	    <p>
 	      <md>
-		\wvec_1 =\fivevec1{-1}{-1}11,\hspace{24pt}
-		\wvec_2 =\fivevec303{-3}3,\hspace{24pt}
-		\wvec_3 =\fivevec2022{-2},\hspace{24pt}
+		\uvec_1 =\frac1{\sqrt5}\fivevec1{-1}{-1}11,\hspace{24pt}
+		\uvec_2 =\frac16\fivevec303{-3}3,\hspace{24pt}
+		\uvec_3 =\frac14\fivevec2022{-2},\hspace{24pt}
 	      </md>
 	    </p>
 	  </li>
@@ -436,18 +436,18 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Applying Gram-Schmidt gives us
+	      Penerapan Gram–Schmidt menghasilkan basis ortonormal
 	      <md>
-		\wvec_1 =\fivevec1{-1}{-1}11,\hspace{24pt}
-		\wvec_2 =\fivevec303{-3}3,\hspace{24pt}
-		\wvec_3 =\fivevec2022{-2},\hspace{24pt}
+		\uvec_1 =\frac1{\sqrt5}\fivevec1{-1}{-1}11,\hspace{24pt}
+		\uvec_2 =\frac16\fivevec303{-3}3,\hspace{24pt}
+		\uvec_3 =\frac14\fivevec2022{-2},\hspace{24pt}
 	      </md>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Let <m>Q</m> be the matrix whose columns are the
-	      orthonormal basis that results from Gram-Schmidt.  Then
+	      Misalkan <m>Q</m> adalah matriks yang kolom-kolomnya merupakan
+	      basis ortonormal hasil Gram–Schmidt. Maka
 	      <md>
 		QQ^T = \begin{bmatrix}
 		7/10 \amp -1/5 \amp 3/10 \amp 1/5 \amp 1/5 \\
@@ -479,7 +479,7 @@
   <exercise>
     <statement>
       <p>
-	Consider the set of vectors
+	Perhatikan himpunan vektor
 	<md>
 	  \vvec_1=\threevec211,\hspace{24pt}
 	  \vvec_2=\threevec122,\hspace{24pt}
@@ -488,14 +488,14 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      What happens when we apply the Gram-Schmit
-	      orthogonalization algorithm?
+	      Apa yang terjadi ketika kita menerapkan algoritme
+	      ortogonalisasi Gram–Schmidt?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Why does the algorithm fail to produce an orthogonal
-	      basis for <m>\real^3</m>?
+	      Mengapa algoritme tersebut gagal menghasilkan basis ortogonal
+	      bagi <m>\real^3</m>?
 	    </p>
 	  </li>
 	</ol>
@@ -507,13 +507,12 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      We find <m>\wvec=\zerovec</m>.
+	      Kita memperoleh <m>\wvec_3=\zerovec</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      This set
-	      of vectors is linearly dependent.
+	      Himpunan vektor ini bergantung linear.
 	    </p>
 	  </li>
 	</ol>
@@ -524,23 +523,23 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      We find
+	      Kita memperoleh
 	      <md>
 		\wvec_1 = \threevec211,\hspace{24pt}
 		\wvec_2 = \threevec{-1}11,\hspace{24pt}
 		\wvec_3 = \threevec000
 	      </md>
-	      Since <m>\wvec_3=\zerovec</m>, this does not produce a
-	      basis for <m>\real^3</m>.
+	      Karena <m>\wvec_3=\zerovec</m>, hasil ini bukan basis bagi
+	      <m>\real^3</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The vector <m>\vvec_3=2\vvec_1-\vvec_2</m> so this set
-	      of vectors is linearly dependent.  Since <m>\vvec_3</m>
-	      is in the span of <m>\vvec_1</m> and <m>\vvec_2</m>,
-	      projecting <m>\vvec_3</m> into that subspace gives
-	      <m>\widehat{\vvec}_3 = \vvec_3</m> so that
+	      Vektor <m>\vvec_3=2\vvec_1-\vvec_2</m>, sehingga himpunan
+	      vektor ini bergantung linear. Karena <m>\vvec_3</m>
+	      berada dalam ruang yang direntang oleh <m>\vvec_1</m> dan <m>\vvec_2</m>,
+	      proyeksi <m>\vvec_3</m> ke subruang tersebut adalah
+	      <m>\widehat{\vvec}_3 = \vvec_3</m>, sehingga
 	      <m>\wvec_3 = \vvec_3 - \widehat{\vvec}_3 =
 	      \zerovec</m>.
 	    </p>
@@ -554,38 +553,38 @@
   <exercise>
     <statement>
       <p>
-	Suppose that <m>A</m> is a matrix
-	with linearly independent columns and having the factorization
+	Misalkan <m>A</m> adalah matriks
+	dengan kolom-kolom yang bebas linear dan memiliki faktorisasi
 	<m>A=QR</m>. 	
-	Determine whether the following statements are true or false
-	and explain your thinking.  
+	Tentukan apakah pernyataan-pernyataan berikut benar atau salah,
+	dan jelaskan alasan Anda.  
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      It follows that <m>R=Q^TA</m>. 
+	      Dari sini diperoleh <m>R=Q^TA</m>. 
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The matrix <m>R</m> is invertible.
+	      Matriks <m>R</m> dapat dibalik.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The product <m>Q^TQ</m> projects
-	      vectors orthogonally 
-	      onto <m>\col(A)</m>.
+	      Hasil kali <m>Q^TQ</m> memproyeksikan
+	      vektor secara ortogonal
+	      ke <m>\col(A)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The columns of <m>Q</m> are an orthogonal basis for
+	      Kolom-kolom <m>Q</m> merupakan basis ortogonal bagi
 	      <m>\col(A)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The orthogonal complement <m>\col(A)^\perp =
+	      Komplemen ortogonal <m>\col(A)^\perp =
 	      \nul(Q^T)</m>.
 	    </p>
 	  </li>
@@ -595,11 +594,11 @@
     <answer>
       <p>
 	<ol marker="a.">
-	  <li><p> True </p></li>
-	  <li><p> True </p></li>
-	  <li><p> False </p></li>
-	  <li><p> True </p></li>
-	  <li><p> True </p></li>
+	  <li><p> Benar </p></li>
+	  <li><p> Benar </p></li>
+	  <li><p> Salah </p></li>
+	  <li><p> Benar </p></li>
+	  <li><p> Benar </p></li>
 	</ol>
       </p>
     </answer>
@@ -608,35 +607,35 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      True.  Since <m>Q^TQ=I</m>, we have <m>Q^TA = Q^TQR =
+	      Benar. Karena <m>Q^TQ=I</m>, kita memiliki <m>Q^TA = Q^TQR =
 	      R</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True.  Since <m>R</m> is upper triangular and the
-	      diagonal entries of <m>R</m> are the lengths of the
-	      nonzero vectors <m>\wvec_j</m>, we have <m>\det(R)\neq
-	      0</m>, which means that <m>R</m> is invertible.
+	      Benar. Karena <m>R</m> adalah matriks segitiga atas dan
+	      entri-entri diagonal <m>R</m> adalah panjang vektor-vektor tak nol
+	      <m>\wvec_j</m>, kita memiliki <m>\det(R)\neq
+	      0</m>. Jadi, <m>R</m> dapat dibalik.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False, because <m>Q^TQ=I</m>.
+	      Salah, karena <m>Q^TQ=I</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True. In fact, they are an orthonormal basis for
+	      Benar. Bahkan, kolom-kolom tersebut merupakan basis ortonormal bagi
 	      <m>\col(A)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True.  If <m>Q^T\xvec = \zerovec</m>, then
-	      <m>\uvec_i\cdot\xvec=0</m> for every vector in an
-	      orthonormal basis of <m>\col(A)</m>.  Therefore,
-	      <m>\xvec</m> is orthogonal to <m>\col(A)</m>.
+	      Benar. Jika <m>Q^T\xvec = \zerovec</m>, maka
+	      <m>\uvec_i\cdot\xvec=0</m> untuk setiap vektor dalam
+	      basis ortonormal <m>\col(A)</m>. Oleh karena itu,
+	      <m>\xvec</m> ortogonal terhadap <m>\col(A)</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -649,31 +648,31 @@
   <exercise>
     <statement>
       <p>
-	Suppose we have the <m>QR</m> factorization <m>A=QR</m>, where
-	<m>A</m> is a <m>7\times 4</m> matrix.
+	Misalkan kita memiliki faktorisasi <m>QR</m>, yaitu <m>A=QR</m>, dengan
+	<m>A</m> matriks berukuran <m>7\times 4</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      What is the shape of the product <m>QQ^T</m>?  Explain
-	      the significance of this product.
+	      Berapakah ukuran hasil kali <m>QQ^T</m>? Jelaskan
+	      arti penting hasil kali ini.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      What is the shape of the product <m>Q^TQ</m>?  Explain
-	      the significance of this product.
+	      Berapakah ukuran hasil kali <m>Q^TQ</m>? Jelaskan
+	      arti penting hasil kali ini.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      What is the shape of the matrix <m>R</m>?
+	      Berapakah ukuran matriks <m>R</m>?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>R</m> is a diagonal matrix, what can you say about
-	      the columns of <m>A</m>?
+	      Jika <m>R</m> adalah matriks diagonal, apa yang dapat Anda simpulkan tentang
+	      kolom-kolom <m>A</m>?
 	    </p>
 	  </li>
 	</ol>
@@ -699,7 +698,7 @@
 	  </li>
 	  <li>
 	    <p>
-	      They form an orthogonal set.
+	      Kolom-kolom tersebut membentuk himpunan ortogonal.
 	    </p>
 	  </li>
 	</ol>
@@ -710,25 +709,25 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>QQ^T</m> is <m>7\times7</m> and projects vectors
-	      orthogonally onto <m>\col(A)</m>.
+	      <m>QQ^T</m> berukuran <m>7\times7</m> dan memproyeksikan vektor
+	      secara ortogonal ke <m>\col(A)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>Q^TQ</m> is the <m>4\times4</m> identity matrix
-	      because the product computes dot products between the
-	      columns of <m>Q</m>.
+	      <m>Q^TQ</m> adalah matriks identitas berukuran <m>4\times4</m>
+	      karena hasil kali tersebut menghitung hasil kali titik antara
+	      kolom-kolom <m>Q</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>R</m> is a <m>4\times4</m> upper triangular matrix.
+	      <m>R</m> adalah matriks segitiga atas berukuran <m>4\times4</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The columns of <m>A</m> form an orthogonal set.
+	      Kolom-kolom <m>A</m> membentuk himpunan ortogonal.
 	    </p>
 	  </li>
 	</ol>
@@ -741,31 +740,31 @@
   <exercise>
     <statement>
       <p>
-	Suppose we have the <m>QR</m> factorization <m>A=QR</m> where
-	the columns of <m>A</m> are
-	<m>\avec_1,\avec_2,\ldots,\avec_n</m> and the columns of
-	<m>R</m> are <m>\rvec_1,\rvec_2,\ldots,\rvec_n</m>.
+	Misalkan kita memiliki faktorisasi <m>QR</m>, yaitu <m>A=QR</m>, dengan
+	kolom-kolom <m>A</m> berupa
+	<m>\avec_1,\avec_2,\ldots,\avec_n</m> dan kolom-kolom
+	<m>R</m> berupa <m>\rvec_1,\rvec_2,\ldots,\rvec_n</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      How can the matrix product <m>A^TA</m> be expressed in
-	      terms of dot products?
+	      Bagaimana hasil kali matriks <m>A^TA</m> dapat dinyatakan dengan
+	      hasil kali titik?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      How can the matrix product <m>R^TR</m> be expressed in
-	      terms of dot products?
+	      Bagaimana hasil kali matriks <m>R^TR</m> dapat dinyatakan dengan
+	      hasil kali titik?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Explain why <m>A^TA=R^TR</m>.
+	      Jelaskan mengapa <m>A^TA=R^TR</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Explain why the dot products <m>\avec_i\cdot\avec_j =
+	      Jelaskan mengapa hasil kali titik <m>\avec_i\cdot\avec_j =
 	      \rvec_i\cdot\rvec_j</m>. 
 	    </p>
 	  </li>
@@ -793,7 +792,7 @@
 	  </li>
 	  <li>
 	    <p>
-	      This follows from the previous parts of this exercise.
+	      Hal ini mengikuti dari bagian-bagian sebelumnya pada latihan ini.
 	    </p>
 	  </li>
 	</ol>
@@ -804,13 +803,13 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The entries of <m>A^TA</m> are the dot products
+	      Entri-entri <m>A^TA</m> adalah hasil kali titik
 	      <m>\avec_i\cdot\avec_j</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The entries of <m>R^TR</m> are the dot products
+	      Entri-entri <m>R^TR</m> adalah hasil kali titik
 	      <m>\rvec_i\cdot\rvec_j</m>.
 	    </p>
 	  </li>
@@ -821,7 +820,7 @@
 	  </li>
 	  <li>
 	    <p>
-	      This follows from the previous parts of this exercise.
+	      Hal ini mengikuti dari bagian-bagian sebelumnya pada latihan ini.
 	    </p>
 	  </li>
 	</ol>
@@ -833,4 +832,3 @@
   </exercise>
 
 </exercises>
-

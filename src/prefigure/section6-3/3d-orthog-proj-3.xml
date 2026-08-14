@@ -60,15 +60,15 @@
   <rectangle lower-left="(0,0)" dimensions="(bbox[2],bbox[3])"
              stroke="black"/>
 
-  <annotations text="A plane in R three along with a vector b that is not in the plane.  We wish to find b hat, the vector in the plane closest to b">
-    <annotation ref="axes" text="The three dimensional coordinate axes"/>
-    <annotation ref="plane" text="A plane in R three spanned by two vectors w one and w two">
-      <annotation ref="v1" text="The vector w one"/>
-      <annotation ref="v2" text="The vector w two"/>
-      <annotation ref="grid" text="A grid of linear combinations of w one and w two"/>
+  <annotations text="Sebuah bidang dalam R tiga bersama vektor b yang tidak berada pada bidang. Kita ingin mencari b topi, yaitu vektor pada bidang yang paling dekat dengan b">
+    <annotation ref="axes" text="Tiga sumbu koordinat tiga dimensi"/>
+    <annotation ref="plane" text="Bidang dalam R tiga yang direntang oleh vektor w satu dan w dua">
+      <annotation ref="v1" text="Vektor w satu"/>
+      <annotation ref="v2" text="Vektor w dua"/>
+      <annotation ref="grid" text="Kisi kombinasi linear w satu dan w dua"/>
     </annotation>
-    <annotation ref="b" text="The vector b is not in the plane"/>
-    <annotation ref="bhat" text="The vector that is in the plane and closest to b is b hat"/>
+    <annotation ref="b" text="Vektor b tidak berada pada bidang"/>
+    <annotation ref="bhat" text="Vektor pada bidang yang paling dekat dengan b adalah b topi"/>
   </annotations>
     
 </diagram>

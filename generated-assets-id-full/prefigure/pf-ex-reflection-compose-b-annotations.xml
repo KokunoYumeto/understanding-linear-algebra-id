@@ -1,0 +1,39 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-reflection-compose-b-figure" speech2="Garis L dan vektor x telah dirotasikan searah jarum jam sebesar theta; garis hasil rotasi terletak pada sumbu horizontal dan vektor hasilnya adalah R dari x">
+      <grouped>pf-ex-reflection-compose-b-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-reflection-compose-b-axes</active>
+        <active>pf-ex-reflection-compose-b-line</active>
+        <active>pf-ex-reflection-compose-b-v</active>
+      </children>
+      <components>
+        <active>pf-ex-reflection-compose-b-axes</active>
+        <active>pf-ex-reflection-compose-b-line</active>
+        <active>pf-ex-reflection-compose-b-v</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-b-axes" speech2="Sumbu horizontal dan vertikal yang berpotongan di titik asal">
+      <active>pf-ex-reflection-compose-b-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-b-line" speech2="Garis L hasil rotasi kini berimpit dengan sumbu horizontal">
+      <active>pf-ex-reflection-compose-b-line</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-b-v" speech2="Vektor hasil rotasi R dari x berpangkal di titik asal dan berakhir kira-kira di titik nol koma tujuh nol tiga, satu koma lima dua tiga">
+      <active>pf-ex-reflection-compose-b-v</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-b-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

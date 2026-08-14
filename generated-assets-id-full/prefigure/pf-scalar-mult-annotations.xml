@@ -1,0 +1,88 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-scalar-mult-figure" speech2="Vektor v dan beberapa kelipatan skalarnya yang semuanya terletak pada garis yang sama">
+      <grouped>pf-scalar-mult-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-scalar-mult-grid-axes</active>
+        <active>pf-scalar-mult-v</active>
+        <active>pf-scalar-mult-line</active>
+        <active>pf-scalar-mult-v2</active>
+        <active>pf-scalar-mult-v-1</active>
+        <active>pf-scalar-mult-v-2</active>
+      </children>
+      <components>
+        <active>pf-scalar-mult-grid-axes</active>
+        <active>pf-scalar-mult-v</active>
+        <active>pf-scalar-mult-line</active>
+        <active>pf-scalar-mult-v2</active>
+        <active>pf-scalar-mult-v-1</active>
+        <active>pf-scalar-mult-v-2</active>
+      </components>
+    </annotation>
+    <annotation id="pf-scalar-mult-grid-axes" speech2="The coordinate grid and axes">
+      <grouped>pf-scalar-mult-grid-axes</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-scalar-mult-grid</active>
+        <active>pf-scalar-mult-axes</active>
+      </children>
+      <components>
+        <active>pf-scalar-mult-grid</active>
+        <active>pf-scalar-mult-axes</active>
+      </components>
+      <parents>
+        <grouped>pf-scalar-mult-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-scalar-mult-grid" speech2="The coordinate grid">
+      <active>pf-scalar-mult-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-scalar-mult-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-scalar-mult-axes" speech2="The coordinate axes">
+      <active>pf-scalar-mult-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-scalar-mult-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-scalar-mult-v" speech2="Vektor v dengan komponen dua dan satu">
+      <active>pf-scalar-mult-v</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-scalar-mult-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-scalar-mult-line" speech2="Semua kelipatan skalar v terletak pada garis ini">
+      <active>pf-scalar-mult-line</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-scalar-mult-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-scalar-mult-v2" speech2="Vektor dua kali v dengan komponen empat dan dua">
+      <active>pf-scalar-mult-v2</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-scalar-mult-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-scalar-mult-v-1" speech2="Vektor negatif satu kali v dengan komponen negatif dua dan negatif satu">
+      <active>pf-scalar-mult-v-1</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-scalar-mult-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-scalar-mult-v-2" speech2="Vektor negatif dua kali v dengan komponen negatif empat dan negatif dua">
+      <active>pf-scalar-mult-v-2</active>
+      <position>6</position>
+      <parents>
+        <grouped>pf-scalar-mult-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

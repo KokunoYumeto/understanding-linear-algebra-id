@@ -2,8 +2,14 @@
          dimensions="(250, 250)" margins="5">
   <coordinates bbox="(-4,-4,4,4)">
     <grid-axes xlabel="x" ylabel="y"/>
-    <line endpoints="((0,-1),(2,0))" stroke="blue" infinite="yes"/>
-    <line endpoints="((0,0),(2,1))" stroke="blue" infinite="yes"/>
-    <line endpoints="((0,2),(2,3))" stroke="blue" infinite="yes"/>
+    <line at="line-1" endpoints="((0,-1),(2,0))" stroke="blue" infinite="yes"/>
+    <line at="line-2" endpoints="((0,0),(2,1))" stroke="blue" infinite="yes"/>
+    <line at="line-3" endpoints="((0,2),(2,3))" stroke="blue" infinite="yes"/>
   </coordinates>
+
+  <annotations text="Tiga garis biru sejajar bergradien satu per dua pada bidang koordinat">
+    <annotation ref="line-1" text="Garis yang memotong sumbu y di negatif satu"/>
+    <annotation ref="line-2" text="Garis yang melalui titik asal"/>
+    <annotation ref="line-3" text="Garis yang memotong sumbu y di dua"/>
+  </annotations>
 </diagram>

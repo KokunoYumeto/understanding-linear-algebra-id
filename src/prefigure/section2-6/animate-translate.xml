@@ -17,8 +17,8 @@
     </transform>
   </coordinates>
 
-  <annotations text="The character has been translated to the location two one.">
+  <annotations text="Karakter telah ditranslasikan ke posisi dua, satu.">
     <annotation ref="char"
-                text="The translated character"/>
+                text="Karakter hasil translasi"/>
   </annotations>
 </diagram>

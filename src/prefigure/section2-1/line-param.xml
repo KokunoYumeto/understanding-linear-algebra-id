@@ -41,44 +41,44 @@
     <vector at="sum2" v="2*v + w" stroke="gray"/>
   </coordinates>
 
-  <annotations text="Two vectors v and w and the parallel lines formed by scalar multiples of v and scalar multiples of v added to w">
+  <annotations text="Dua vektor v dan w serta dua garis sejajar: garis pertama dibentuk oleh kelipatan skalar v, dan garis kedua oleh kelipatan skalar v yang dijumlahkan dengan w">
     <annotation ref="v-data"
-                text="The vector v and the line defined by its scalar multiples">
+                text="Vektor v dan garis yang ditentukan oleh kelipatan skalar v">
       <annotation ref="v"
-                  text="The vector v"/>
+                  text="Vektor v"/>
       <annotation ref="v-line"
-                  text="The line formed by scalaar multiples of v"/>
+                  text="Garis yang dibentuk oleh kelipatan skalar v"/>
     </annotation>
     <annotation ref="v-trans-data"
-                text="The scalar multiples of v added to w form a line parallel to the line of scalar multiples of v">
+                text="Kelipatan skalar v yang dijumlahkan dengan w membentuk garis yang sejajar dengan garis kelipatan skalar v">
       <annotation ref="w"
-                  text="The vector w"/>
+                  text="Vektor w"/>
       <annotation ref="v-2"
-                  text="The vector negative 2 times v added to w">
+                  text="Vektor negatif dua kali v ditambah w">
         <annotation ref="v-trans-2"/>
         <annotation ref="sum-2"/>
         <annotation ref="w"/>
       </annotation>
       <annotation ref="v-1"
-                  text="The vector negative 1 times v added to w">
+                  text="Vektor negatif satu kali v ditambah w">
         <annotation ref="v-trans-1"/>
         <annotation ref="sum-1"/>
         <annotation ref="w"/>
       </annotation>
       <annotation ref="v1"
-                  text="The vector v added to w">
+                  text="Vektor v ditambah w">
         <annotation ref="v-trans1"/>
         <annotation ref="sum1"/>
         <annotation ref="w"/>
       </annotation>
       <annotation ref="v2"
-                  text="The vector 2 times v added to w">
+                  text="Vektor dua kali v ditambah w">
         <annotation ref="v-trans2"/>
         <annotation ref="sum2"/>
         <annotation ref="w"/>
       </annotation>
       <annotation ref="v-line-trans"
-                  text="The line formed by scalar multiples of v added to w"/>
+                  text="Garis yang dibentuk oleh kelipatan skalar v yang dijumlahkan dengan w"/>
     </annotation>
   </annotations>
 </diagram>

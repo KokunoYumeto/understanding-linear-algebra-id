@@ -7,7 +7,7 @@
     </vector>
   </coordinates>
 
-  <annotations text="The vector v, whose components are one two">
-    <annotation ref="v" text="The vector v"/>
+  <annotations text="Vektor v dengan komponen satu dan dua">
+    <annotation ref="v" text="Vektor v"/>
   </annotations>
 </diagram>

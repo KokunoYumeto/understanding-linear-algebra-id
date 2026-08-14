@@ -4,42 +4,41 @@
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    Pivots and their influence on solution spaces
+    Pivot dan pengaruhnya terhadap ruang solusi
   </title>
 
   <introduction>
-    <p> By now, we have seen several examples illustrating how the
-    reduced row echelon matrix leads to a convenient description of
-    the solution space to a linear system.  In this
-    section, we will use this understanding to make some general
-    observations about how certain features of the reduced row echelon
-    matrix reflect the nature of the solution space.
+    <p> Sampai di sini, kita telah melihat beberapa contoh yang
+    menggambarkan bagaimana matriks eselon baris tereduksi menghasilkan
+    deskripsi yang mudah digunakan untuk ruang solusi suatu sistem linear.
+    Dalam bagian ini, kita akan menggunakan pemahaman tersebut untuk membuat
+    beberapa pengamatan umum tentang bagaimana sifat-sifat tertentu pada
+    matriks eselon baris tereduksi mencerminkan karakter ruang solusi.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pengantar</title>
     <p>
-      Remember that a leading entry in a reduced row echelon matrix is
-      the leftmost nonzero entry in a row of the matrix.  As we'll
-      see, the positions of these leading entries encode a lot of
-      information about the solution space of the corresponding linear
-      system.  For this reason, we make the following definition.
+      Ingat bahwa entri utama dalam matriks eselon baris tereduksi adalah
+      entri tak nol paling kiri dalam suatu baris matriks tersebut. Seperti
+      yang akan kita lihat, posisi entri-entri utama ini menyimpan banyak
+      informasi tentang ruang solusi sistem linear yang bersesuaian. Karena
+      alasan ini, kita membuat definisi berikut.
     </p>
 
     <definition>
       <statement>
-        <p><idx> pivot position </idx>
-        A <term> pivot position </term> in a matrix <m>A</m> is the
-        position of a leading entry in the reduced row echelon matrix of
-        <m>A</m>.  
+        <p><idx> posisi pivot </idx>
+        <term> Posisi pivot </term> dalam matriks <m>A</m> adalah posisi
+        entri utama dalam matriks eselon baris tereduksi dari <m>A</m>.
         </p>
       </statement>
     </definition>
 
     <p>
-      For instance, in this reduced row echelon matrix, the pivot
-      positions are indicated in bold:
+      Sebagai contoh, dalam matriks eselon baris tereduksi ini, posisi
+      pivot ditunjukkan dengan cetak tebal:
       <md>
 	\begin{bmatrix}
 	{\mathbf 1} \amp \gray{0} \amp \gray{*} \amp \gray{0} \\
@@ -48,18 +47,18 @@
 	\gray{0} \amp \gray{0} \amp \gray{0} \amp \gray{0} \\
 	\end{bmatrix}.
       </md>
-      We can refer to pivot positions by their row and column number
-      saying, for instance, that there is a pivot position in the
-      third row and fourth column.
+      Kita dapat merujuk posisi pivot berdasarkan nomor baris dan kolomnya;
+      misalnya, kita dapat mengatakan bahwa terdapat posisi pivot pada
+      baris ketiga dan kolom keempat.
     </p>
 
     <exploration label="ula-preview-1-4">
-      <title> Some basic observations about pivots </title>
+      <title> Beberapa pengamatan dasar tentang pivot </title>
 
       <task label="ula-preview-1-4-a">
         <statement>
-	  <p>  Shown below is a matrix and its reduced row echelon
-	  form.  Indicate the pivot positions.
+	  <p>  Di bawah ini ditampilkan sebuah matriks dan bentuk eselon
+	  baris tereduksinya. Tunjukkan posisi-posisi pivotnya.
 	  <md>
 	    \left[
 	    \begin{array}{rrrr}
@@ -82,7 +81,7 @@
         <response component="rs-preview"/>
         <answer>
           <p>
-	    The pivot positions are indicated below
+	    Posisi-posisi pivot ditunjukkan di bawah ini
 	    <md>
 	      \left[
 	      \begin{array}{rrrr}
@@ -104,7 +103,7 @@
         </answer>
         <solution>
           <p>
-	    The pivot positions are indicated below
+	    Posisi-posisi pivot ditunjukkan di bawah ini
 	    <md>
 	      \left[
 	      \begin{array}{rrrr}
@@ -128,24 +127,24 @@
 
       <task label="ula-preview-1-4-b">
         <statement>
-	  <p> How many pivot positions can there be in one row?  In
-	  a <m>3\times5</m> matrix, what is the largest possible number
-	  of pivot positions?  Give an example of a
-	  <m>3\times5</m> matrix that has the
-	  largest possible number of pivot positions.
+	  <p> Berapa banyak posisi pivot yang dapat terdapat dalam satu
+	  baris? Dalam matriks <m>3\times5</m>, berapakah jumlah terbesar
+	  posisi pivot yang mungkin? Berikan contoh matriks
+	  <m>3\times5</m> yang memiliki jumlah posisi pivot terbesar yang
+	  mungkin.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
           <p>
-	    Three.
+	    Tiga.
 	  </p>
         </answer>
         <solution>
           <p>
-	    A row contains at most one pivot position.  Therefore, a
-	    <m>3\times 5</m> matrix, which has three rows, contains
-	    at most three pivot positions.  Here is an example:
+	    Sebuah baris memuat paling banyak satu posisi pivot. Oleh karena
+	    itu, matriks <m>3\times 5</m>, yang memiliki tiga baris, memuat
+	    paling banyak tiga posisi pivot. Berikut ini sebuah contoh:
 	    <md>
 	      \left[\begin{array}{rrrrr}
 	      1 \amp 0 \amp 0 \amp -1 \amp 2 \\
@@ -159,24 +158,22 @@
 
       <task label="ula-preview-1-4-c">
         <statement>
-	  <p> How many pivots can there be in one column?  In a
-	  <m>5\times3</m> matrix, what is the largest possible number of
-	  pivot positions?  Give an example of a <m>5\times3</m> matrix
-	  that has the
-	  largest possible number of pivot positions. </p>
+	  <p> Berapa banyak pivot yang dapat terdapat dalam satu kolom?
+	  Dalam matriks <m>5\times3</m>, berapakah jumlah terbesar posisi
+	  pivot yang mungkin? Berikan contoh matriks <m>5\times3</m> yang
+	  memiliki jumlah posisi pivot terbesar yang mungkin. </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
           <p>
-	    Three.
+	    Tiga.
 	  </p>
         </answer>
         <solution>
           <p>
-	    A column contains at most one pivot position.
-	    Therefore, a
-	    <m>5\times 3</m> matrix, which has three columns,
-	    contains at most three pivot positions.  Here is an example
+	    Sebuah kolom memuat paling banyak satu posisi pivot. Oleh karena
+	    itu, matriks <m>5\times 3</m>, yang memiliki tiga kolom, memuat
+	    paling banyak tiga posisi pivot. Berikut ini sebuah contoh
 	    <md>
 	      \left[\begin{array}{rrr}
 	      1 \amp 0 \amp 0 \\
@@ -192,23 +189,23 @@
 
       <task label="ula-preview-1-4-d">
 	<statement>
-          <p> Give an example of a matrix with a pivot position in
-	  every row and every column.  What is special about
-	  such a matrix? </p>
+          <p> Berikan contoh matriks yang memiliki posisi pivot pada
+	  setiap baris dan setiap kolom. Apa yang istimewa dari matriks
+	  semacam itu? </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
           <p>
-	    Such a matrix must necessarily have the same number of
-	    rows and columns, which means it is what we call a
-	    square matrix.
+	    Sebagai contoh, matriks identitas berordo tiga memiliki posisi pivot
+	    pada setiap baris dan setiap kolom. Matriks semacam itu harus memiliki
+	    jumlah baris dan kolom yang sama; dengan demikian, matriks tersebut
+	    merupakan matriks persegi.
 	  </p>
         </answer>
         <solution>
           <p>
-	    A matrix with a pivot position in every row and every
-	    column would have the following reduced row echelon
-	    form:
+	    Matriks dengan posisi pivot pada setiap baris dan setiap kolom
+	    akan memiliki bentuk eselon baris tereduksi berikut:
 	    <md>
 	      \left[\begin{array}{rrr}
 	      1 \amp 0 \amp 0 \\
@@ -216,9 +213,9 @@
 	      0 \amp 0 \amp 1 \\
 	      \end{array}\right]\text{.}
 	    </md>
-	    Such a matrix must necessarily have the same number of
-	    rows and columns, which means it is what we call a
-	    square matrix.
+	    Matriks semacam itu harus memiliki jumlah baris dan kolom yang
+	    sama, yang berarti matriks tersebut merupakan apa yang kita sebut
+	    matriks persegi.
 	  </p>
         </solution>
       </task>
@@ -226,14 +223,14 @@
        <task component="rs-preview">
         <query label="ula-preview-1-4-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam kegiatan ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -241,62 +238,61 @@
       <task component="rs-preview"
             label="ula-preview-1-4-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          telah memahami materi ini?</p>
         </statement>
         <response/>
       </task>
     </exploration>
 
-    <p> When we have looked at solution spaces of linear systems,
-    we have frequently asked whether there are infinitely
-    many solutions, exactly one solution, or no solutions.  We will
-    now break this question into two separate questions.
+    <p> Ketika mengamati ruang solusi sistem linear, kita sering bertanya
+    apakah terdapat tak berhingga banyak solusi, tepat satu solusi, atau
+    tidak ada solusi. Sekarang kita akan memecah pertanyaan ini menjadi
+    dua pertanyaan terpisah.
     </p>
 
     <question xml:id="fundamental-questions">
-      <title> Two Fundamental Questions </title>
+      <title> Dua Pertanyaan Mendasar </title>
       <p>
-	When we
-	encounter a linear system, we often ask
+	Ketika menjumpai suatu sistem linear, kita sering bertanya
 	<dl>
-	  <li> <title> Existence </title>
-	  <p> Is there a solution to the linear system?  If
-	  so, we say that the system is <em> consistent </em>; if not,
-	  we say it is <em> inconsistent</em>.
-	  <idx> consistent system </idx>
-	  <idx> inconsistent system </idx>
+	  <li> <title> Keberadaan </title>
+	  <p> Apakah terdapat solusi untuk sistem linear tersebut? Jika ada,
+	  kita mengatakan bahwa sistem itu <em> konsisten </em>; jika tidak,
+	  kita mengatakan bahwa sistem itu <em> tidak konsisten</em>.
+	  <idx> sistem konsisten </idx>
+	  <idx> sistem tidak konsisten </idx>
 	  </p>
 	  </li>
 	  
-	  <li> <title> Uniqueness </title>
-	  <p> If the linear system is consistent, is the solution
-	  unique or are there infinitely many solutions?
+	  <li> <title> Ketunggalan </title>
+	  <p> Jika sistem linear tersebut konsisten, apakah solusinya
+	  tunggal atau terdapat tak berhingga banyak solusi?
 	  </p>
 	  </li>
 	</dl>
       </p>
     </question>
 
-    <p> These two questions represent two sides of a coin that appear
-    in many variations throughout our explorations.  In this section, we
-    will study how the location of the pivots influence the answers to
-    these two questions.  We begin by considering the first question
-    concerning the existence of solutions.
+    <p> Kedua pertanyaan ini merupakan dua sisi mata uang yang muncul
+    dalam berbagai bentuk di sepanjang penelusuran kita. Dalam bagian ini,
+    kita akan mempelajari bagaimana letak pivot memengaruhi jawaban atas
+    kedua pertanyaan tersebut. Kita mulai dengan membahas pertanyaan pertama
+    mengenai keberadaan solusi.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> The existence of solutions </title>
+    <title> Keberadaan solusi </title>
 
     <activity>
       <statement>
       <p>
       <ol marker="a.">
 	<li xml:id="li-existence-examples"> <p>
-	  Shown below are three augmented matrices in reduced row
-	  echelon form.
+	  Di bawah ini ditampilkan tiga matriks diperbesar dalam bentuk
+	  eselon baris tereduksi.
 	  </p>
 	  <sidebyside>
 	  <p>
@@ -339,47 +335,44 @@
 	  </p>
 	</sidebyside>
 	<p>
-	  For each matrix, identify the pivot positions and determine if
-	  the corresponding linear system is consistent.
-	  Explain how the location of the pivots determines whether
-	  the system is consistent or inconsistent.
+	  Untuk setiap matriks, identifikasi posisi-posisi pivot dan tentukan
+	  apakah sistem linear yang bersesuaian konsisten. Jelaskan bagaimana
+	  letak pivot menentukan apakah sistem tersebut konsisten atau tidak
+	  konsisten.
 	</p>
 	</li>
 	
-	<li> <p> Each of the augmented matrices above has a row in
-	which each entry is zero.  What, if anything, does the
-	presence of such a row tell us about the consistency of the
-	corresponding linear system?  </p></li>
+	<li> <p> Setiap matriks diperbesar di atas memiliki satu baris yang
+	semua entrinya nol. Informasi apa, jika ada, yang diberikan oleh
+	keberadaan baris semacam itu tentang kekonsistenan sistem linear yang
+	bersesuaian? </p></li>
 
-	<li> <p> Give an example of a <m>3\times5</m> augmented matrix
-	in reduced row echelon form that represents a consistent
-	system.  Indicate the pivot positions in your matrix and
-	explain why these pivot positions guarantee a consistent
-	system. 
+	<li> <p> Berikan contoh matriks diperbesar <m>3\times5</m> dalam
+	bentuk eselon baris tereduksi yang merepresentasikan sistem konsisten.
+	Tunjukkan posisi-posisi pivot dalam matriks Anda dan jelaskan mengapa
+	posisi-posisi pivot tersebut menjamin bahwa sistem itu konsisten.
 	</p></li>
 
 	<li xml:id="li-pivots-existence">
-	  <p> Give an example of a <m>3\times5</m> augmented matrix in
-	  reduced row echelon form that represents an inconsistent
-	  system.  Indicate the pivot positions in your matrix and
-	  explain why these pivot positions guarantee an inconsistent
-	  system.
+	  <p> Berikan contoh matriks diperbesar <m>3\times5</m> dalam bentuk
+	  eselon baris tereduksi yang merepresentasikan sistem tidak konsisten.
+	  Tunjukkan posisi-posisi pivot dalam matriks Anda dan jelaskan mengapa
+	  posisi-posisi pivot tersebut menjamin bahwa sistem itu tidak konsisten.
 	</p></li>
 
-	<li> <p> Write the reduced row echelon form of the coefficient
-	matrix of the corresponding linear system in
-	<xref ref="li-pivots-existence" />?  (Remember that the
+	<li> <p> Tuliskan bentuk eselon baris tereduksi matriks koefisien
+	dari sistem linear yang bersesuaian dalam
+	<xref ref="li-pivots-existence" />? (Ingat bahwa
 	<xref ref="principle-augmentation-principle" text="custom">
-	Augmentation Principle </xref>
-	says that the
-	reduced row echelon form of the coefficient matrix simply
-	consists of the first four columns of the augmented matrix.)
-	What do you notice about the pivot positions in this
-	coefficient matrix?  </p></li>
+	Prinsip Perluasan </xref>
+	menyatakan bahwa bentuk eselon baris tereduksi matriks koefisien hanya
+	terdiri atas empat kolom pertama matriks diperbesar.) Apa yang Anda
+	perhatikan tentang posisi-posisi pivot dalam matriks koefisien ini?
+	</p></li>
 
-	<li> <p> Suppose we have a linear system for
-	which the <em> coefficient</em> matrix has the following
-	reduced row echelon form.
+	<li> <p> Misalkan kita memiliki sistem linear dengan matriks
+	<em> koefisien</em> yang mempunyai bentuk eselon baris tereduksi
+	berikut.
 	<md>
 	  \left[
 	  \begin{array}{rrrrr}
@@ -390,7 +383,7 @@
 	  \end{array}
 	  \right]
 	</md>
-	What can you say about the consistency of the linear system?
+	Apa yang dapat Anda katakan tentang kekonsistenan sistem linear tersebut?
 	</p></li>
       </ol>
       </p>
@@ -401,7 +394,7 @@
 	  <ol marker="a.">
 	    <li>
               <p>
-                The pivot positions are indicated below.
+                Posisi-posisi pivot ditunjukkan di bawah ini.
               </p>
 	      <sidebyside>
 		<p>
@@ -444,24 +437,21 @@
 		</p>
 	      </sidebyside>
               <p>
-	        The first two augmented matrices correspond to
-	        consistent linear systems.  The third does not, however,
-	        since the third row corresponds to the equation
-	        <m>0=1</m>.
+	        Dua matriks diperbesar pertama bersesuaian dengan sistem
+	        linear konsisten. Namun, matriks ketiga tidak demikian karena
+	        baris ketiganya bersesuaian dengan persamaan <m>0=1</m>.
 	      </p>
 
-	      <p> In general, a linear system is inconsistent exactly
-	      when there
-	      is a pivot position in the rightmost column of the
-	      augmented matrix.
+	      <p> Secara umum, suatu sistem linear tidak konsisten tepat
+	      ketika terdapat posisi pivot pada kolom paling kanan matriks
+	      diperbesar.
 	      </p>
             </li>
 
 	    <li><p>
-	      A row in which every entry is zero corresponds to the
-	      equation <m>0=0</m>, which is always true.  Such an
-	      equation has no bearing on the consistency of the linear
-	      system. 
+	      Baris yang setiap entrinya nol bersesuaian dengan persamaan
+	      <m>0=0</m>, yang selalu benar. Persamaan semacam itu tidak
+	      berpengaruh terhadap kekonsistenan sistem linear.
 	    </p></li>
 
 	    <li><p>
@@ -472,8 +462,8 @@
 		0 \amp 0 \amp {\mathbf 1} \amp 0 \amp 3 \\
 		\end{array}\right]
 	      </md>
-	      This corresponds to a consistent system because there is
-	      not a pivot in the rightmost column.
+	      Matriks ini bersesuaian dengan sistem konsisten karena tidak
+	      terdapat pivot pada kolom paling kanan.
 	    </p></li>
 
 	    <li><p>
@@ -484,9 +474,8 @@
 		0 \amp 0 \amp 0 \amp 0 \amp {\mathbf 1} \\
 		\end{array}\right]
 	      </md>
-	      This is an inconsistent system because the third row
-	      corresponds to the equation <m>0=1</m>, which is never
-	      satisfied.
+	      Sistem ini tidak konsisten karena baris ketiga bersesuaian
+	      dengan persamaan <m>0=1</m>, yang tidak pernah terpenuhi.
 	    </p></li>
 
 	    <li><p>
@@ -497,16 +486,14 @@
 		0 \amp 0 \amp 0 \amp 0 \\
 		\end{array}\right]
 	      </md>
-	      In the coefficient matrix, there is a row without a
-	      pivot position so that each
-	      entry is <m>0</m>.  This allows a pivot position to
-	      appear in the rightmost column of the augmented matrix.
+	      Dalam matriks koefisien, terdapat satu baris tanpa posisi pivot
+	      sehingga setiap entrinya adalah <m>0</m>. Hal ini memungkinkan
+	      posisi pivot muncul pada kolom paling kanan matriks diperbesar.
 	    </p></li>
 
 	    <li><p>
-	      This linear system must be consistent because the
-	      augmented matrix cannot have a pivot position in the
-	      rightmost column.
+	      Sistem linear ini pasti konsisten karena matriks diperbesar
+	      tidak mungkin memiliki posisi pivot pada kolom paling kanan.
 	    </p></li>
 	      
 	  </ol>
@@ -516,8 +503,8 @@
     </activity>
 
     <p>
-      Let's summarize the results of this activity by considering the
-      following reduced row echelon matrix:
+      Mari kita rangkum hasil kegiatan ini dengan memperhatikan matriks
+      eselon baris tereduksi berikut:
       <md>
 	\left[
 	\begin{array}{rrr|r}
@@ -528,29 +515,29 @@
 	\end{array}
 	\right]
 	</md>.
-      In terms of variables <m>x</m>, <m>y</m>, and <m>z</m>,
-      the final equation says
+      Dalam variabel <m>x</m>, <m>y</m>, dan <m>z</m>, persamaan terakhir
+      menyatakan
       <md>
 	0x + 0y + 0z = 0
 	</md>.
-	If we evaluate the left-hand side with any values of <m>x</m>,
-	<m>y</m>, and <m>z</m>, we get 0, which means that the
-	equation always holds.  Therefore, its presence has no
-	effect on the solution space defined by the other three
-	equations.
+	Jika kita mengevaluasi ruas kiri dengan sembarang nilai <m>x</m>,
+	<m>y</m>, dan <m>z</m>, kita memperoleh 0, yang berarti bahwa
+	persamaan itu selalu berlaku. Oleh karena itu, keberadaannya tidak
+	berpengaruh terhadap ruang solusi yang ditentukan oleh tiga persamaan
+	lainnya.
     </p>
 
-    <p> The third equation, however, says that <md> 0x + 0y + 0z = 1
-    </md>.  Again, if we evaluate the left-hand side with any values
-    of <m>x</m>, <m>y</m>, and <m>z</m>, we get 0 so this equation 
-    cannot be satisfied for any <m>(x,y,z)</m>.  This means that the
-    entire linear 
-    system has no solution and is therefore inconsistent.
+    <p> Namun, persamaan ketiga menyatakan bahwa <md> 0x + 0y + 0z = 1
+    </md>. Sekali lagi, jika kita mengevaluasi ruas kiri dengan sembarang
+    nilai <m>x</m>, <m>y</m>, dan <m>z</m>, kita memperoleh 0 sehingga
+    persamaan ini tidak dapat dipenuhi untuk <m>(x,y,z)</m> mana pun. Ini
+    berarti bahwa keseluruhan sistem linear tidak memiliki solusi dan oleh
+    karena itu tidak konsisten.
     </p>
 
     <p>
-      An equation like this appears in the reduced row echelon matrix
-      as
+      Persamaan seperti ini muncul dalam matriks eselon baris tereduksi
+      sebagai
       <md>
 	\left[
 	\begin{array}{cccc|c}
@@ -560,33 +547,32 @@
 	\end{array}
 	\right]
 	</md>.
-	The pivot positions make this condition clear:
-	<em>the system is inconsistent if there is a pivot position in
-	the 
-	rightmost column of the corresponding augmented matrix.</em>
+	Posisi-posisi pivot memperjelas kondisi ini:
+	<em>sistem tidak konsisten jika terdapat posisi pivot pada kolom
+	paling kanan matriks diperbesar yang bersesuaian.</em>
     </p>
 
     <p>
-      In fact, we will soon see that the system is consistent if there
-      is not a pivot in the rightmost column of the corresponding
-      augmented matrix.  This leaves us with the following
+      Bahkan, kita akan segera melihat bahwa sistem tersebut konsisten jika
+      tidak terdapat pivot pada kolom paling kanan matriks diperbesar yang
+      bersesuaian. Dengan demikian, kita memperoleh pernyataan berikut.
     </p>
 
     <proposition xml:id="thm-pivot-inconsistency">
       <statement>
 	<p>
-	  A linear system is inconsistent if and only if
-	  there is a pivot position in the rightmost column of the
-	  corresponding augmented matrix.
+	  Suatu sistem linear tidak konsisten jika dan hanya jika terdapat
+	  posisi pivot pada kolom paling kanan matriks diperbesar yang
+	  bersesuaian.
 	</p>
       </statement>
     </proposition>
 
     <p>
-      This also says something about the pivot positions of the
-      coefficient matrix.  Consider an example of an inconsistent
-      system corresponding to the 
-      reduced row echelon form of the following augmented matrix
+      Hal ini juga memberi tahu kita sesuatu tentang posisi pivot pada
+      matriks koefisien. Perhatikan contoh sistem tidak konsisten yang
+      bersesuaian dengan bentuk eselon baris tereduksi matriks diperbesar
+      berikut
       <md>
 	\left[
 	\begin{array}{ccc|c}
@@ -595,12 +581,11 @@
 	0 \amp 0 \amp 0 \amp 1 \\
 	\end{array}
 	\right]
-	</md>. The
+	</md>. 
 	<xref ref="principle-augmentation-principle" text="custom">
-	  Augmentation Principle
-	</xref> says that 
-	that the reduced row echelon form of the
-	coefficient matrix is
+	  Prinsip Perluasan
+	</xref> menyatakan bahwa bentuk eselon baris tereduksi matriks
+	koefisien adalah
       <md>
 	\left[
 	\begin{array}{ccc}
@@ -610,12 +595,12 @@
 	\end{array}
 	\right],
       </md>
-      which shows that the coefficient matrix has a row without a
-      pivot position.  To turn this around, we see that <em> if every row
-      of the coefficient matrix has a pivot position, then the system
-      must be consistent. </em> For instance, if our linear system 
-      has a coefficient matrix whose reduced row echelon
-      form is
+      yang menunjukkan bahwa matriks koefisien memiliki satu baris tanpa
+      posisi pivot. Jika pernyataan ini dibalik, kita melihat bahwa
+      <em> jika setiap baris matriks koefisien memiliki posisi pivot, maka
+      sistem tersebut pasti konsisten. </em> Sebagai contoh, jika sistem
+      linear kita memiliki matriks koefisien dengan bentuk eselon baris
+      tereduksi
       <md>
 	\left[
 	\begin{array}{ccc}
@@ -625,17 +610,15 @@
 	\end{array}
 	\right]
 	</md>,
-	then we can guarantee that the linear system is
-	consistent because there is no way to obtain a pivot in the
-	rightmost column of the augmented matrix.
+	maka kita dapat menjamin bahwa sistem linear tersebut konsisten karena
+	tidak mungkin diperoleh pivot pada kolom paling kanan matriks diperbesar.
     </p>
 
     <proposition>
       <statement>
         <p>
-	  If every row of the coefficient matrix has a pivot position,
-	  then the corresponding system of linear equations is
-	  consistent.
+	  Jika setiap baris matriks koefisien memiliki posisi pivot, maka
+	  sistem persamaan linear yang bersesuaian konsisten.
         </p>
       </statement>
     </proposition>
@@ -643,11 +626,10 @@
   </subsection>
 
   <subsection>
-    <title> The uniqueness of solutions </title>
+    <title> Ketunggalan solusi </title>
 
-    <p> Now that we have studied the role that pivot positions play in
-    the existence of solutions, let's turn to the question of
-    uniqueness.
+    <p> Setelah mempelajari peran posisi pivot dalam keberadaan solusi,
+    mari kita beralih ke pertanyaan tentang ketunggalan.
     </p>
 
     <activity>
@@ -655,8 +637,8 @@
 	<p><ol marker="a.">
 	  <li>
             <p>
-	      Here are the three augmented matrices in reduced row echelon
-	      form that we considered in the previous section.
+	      Berikut adalah tiga matriks diperbesar dalam bentuk eselon baris
+	      tereduksi yang kita bahas dalam bagian sebelumnya.
             </p>
 	    <sidebyside>
 	      <p>
@@ -699,33 +681,32 @@
 	      </p>
 	    </sidebyside>
 	    <p>
-	      For each matrix, identify the pivot positions and state
-	      whether the corresponding linear system is
-	      consistent.  If the system is consistent, explain whether
-	      the solution is unique or whether there are infinitely many
-	      solutions.
+	      Untuk setiap matriks, identifikasi posisi-posisi pivot dan nyatakan
+	      apakah sistem linear yang bersesuaian konsisten. Jika sistemnya
+	      konsisten, jelaskan apakah solusinya tunggal atau terdapat tak
+	      berhingga banyak solusi.
 	    </p>
 	  </li>
 
-	  <li><p> If possible, give an example of a <m>3\times5</m>
-	  augmented matrix that corresponds to a linear system
-	  having a unique solution.  If it is not possible, explain why.
+	  <li><p> Jika mungkin, berikan contoh matriks diperbesar
+	  <m>3\times5</m> yang bersesuaian dengan sistem linear yang memiliki
+	  solusi tunggal. Jika tidak mungkin, jelaskan alasannya.
 	  </p></li>
 
-	  <li><p> If possible, give an example of a <m>5\times3</m>
-	  augmented matrix that corresponds to a linear system
-	  having a unique solution.  If it is not possible, explain why.
-	  </p></li>
-
-	  <li> <p>
-	    What condition on the pivot positions guarantees that a
-	    linear system has a unique solution?
+	  <li><p> Jika mungkin, berikan contoh matriks diperbesar
+	  <m>5\times3</m> yang bersesuaian dengan sistem linear yang memiliki
+	  solusi tunggal. Jika tidak mungkin, jelaskan alasannya.
 	  </p></li>
 
 	  <li> <p>
-	    If a linear system has a unique solution, what
-	    can we say about the relationship between the number of
-	    equations and the number of variables?
+	    Kondisi apa pada posisi-posisi pivot yang menjamin bahwa suatu
+	    sistem linear memiliki solusi tunggal?
+	  </p></li>
+
+	  <li> <p>
+	    Jika suatu sistem linear memiliki solusi tunggal, apa yang dapat
+	    kita katakan tentang hubungan antara jumlah persamaan dan jumlah
+	    variabel?
 	  </p></li>
 	</ol>
 	</p>
@@ -735,7 +716,7 @@
 	<p>
 	  <ol marker="a.">
 	    <li>
-              <p> The pivot positions are indicated below.</p>
+              <p> Posisi-posisi pivot ditunjukkan di bawah ini.</p>
               <sidebyside>
 		<p>
 		  <md>
@@ -777,11 +758,11 @@
 		</p>
 	      </sidebyside>
               <p>
-	        The third linear system is inconsistent.  The first
-	        system is consistent and has exactly one solution
-	        because <m>x_1=3</m>, <m>x_2=0</m>, and <m>x_3=-2</m>.  The
-	        second system is consistent and has infinitely many
-	        solutions since we can write the equations as
+	        Sistem linear ketiga tidak konsisten. Sistem pertama konsisten
+	        dan memiliki tepat satu solusi karena <m>x_1=3</m>, <m>x_2=0</m>,
+	        dan <m>x_3=-2</m>. Sistem kedua konsisten dan memiliki tak
+	        berhingga banyak solusi karena kita dapat menuliskan
+	        persamaan-persamaannya sebagai
 	        <md>
 		  \begin{alignedat}{2}
 		  x_1 \amp {}={} \amp 3 -2x_3 \\
@@ -792,8 +773,8 @@
             </li>
 
 	    <li><p>
-	      This is not possible as we see by considering the shape
-	      of a typical matrix:
+	      Hal ini tidak mungkin, sebagaimana terlihat dengan memperhatikan
+	      bentuk matriks yang umum:
 	      <md>
 		\left[\begin{array}{rrrr|r}
 		1 \amp 0 \amp 0 \amp -3 \amp 1  \\
@@ -801,12 +782,12 @@
 		0 \amp 0 \amp 1 \amp 2 \amp 4 \\
 		\end{array}\right]
 	      </md>
-	      In this case, the variable <m>x_4</m> is free meaning
-	      there are infinitely many solutions.
+	      Dalam kasus ini, variabel <m>x_4</m> bebas, yang berarti terdapat
+	      tak berhingga banyak solusi.
 	    </p></li>
 
 	    <li><p>
-	      This is possible as the following matrix illustrates:
+	      Hal ini mungkin, sebagaimana diperlihatkan oleh matriks berikut:
 	      <md>
 		\left[\begin{array}{rr|r}
 		1 \amp 0 \amp 0 \\
@@ -819,16 +800,15 @@
 	    </p></li>
 
 	    <li><p>
-	      If every column of the coefficient matrix has a pivot
-	      position, we can guarantee that the solution is unique.
+	      Jika sistem tersebut konsisten dan setiap kolom matriks koefisien
+	      memiliki posisi pivot, kita dapat menjamin bahwa solusinya tunggal.
 	    </p></li>
 
 	    <li><p>
-	      If the coefficient matrix has a
-	      pivot position in every column, there must be at least
-	      as many rows as columns.  Therefore, the number of
-	      equations must be at least as many as
-	      the number of variables.
+	      Jika matriks koefisien memiliki posisi pivot pada setiap kolom,
+	      jumlah barisnya harus sekurang-kurangnya sebanyak jumlah kolom.
+	      Oleh karena itu, jumlah persamaan harus sekurang-kurangnya
+	      sebanyak jumlah variabel.
 	    </p></li>
 	  </ol>
 	</p>
@@ -836,12 +816,12 @@
     </activity>
 
     <p>
-      Let's consider what we've learned in this activity.  Since we are
-      interested in the question of whether a consistent linear system
-      has a unique solution or infinitely many, we will only consider
-      consistent systems.  By the results of the previous section,
-      this means that there is not a pivot in the rightmost column of
-      the augmented matrix.  Here are two possible examples:
+      Mari kita perhatikan apa yang telah dipelajari dalam kegiatan ini.
+      Karena kita tertarik pada pertanyaan apakah suatu sistem linear
+      konsisten memiliki solusi tunggal atau tak berhingga banyak solusi,
+      kita hanya akan memperhatikan sistem konsisten. Berdasarkan hasil
+      bagian sebelumnya, ini berarti tidak terdapat pivot pada kolom paling
+      kanan matriks diperbesar. Berikut dua contoh yang mungkin:
     </p>
     <sidebyside>
       <p>
@@ -870,7 +850,7 @@
     </sidebyside>
 
     <p>
-      In the first example, we have the equations
+      Dalam contoh pertama, kita memiliki persamaan-persamaan
       <md>
 	\begin{alignedat}{4}
 	x_1 \amp {}={} \amp 4 \\
@@ -878,56 +858,54 @@
 	x_3 \amp {}={} \amp 2 \\
 	\end{alignedat}
       </md>
-      demonstrating the fact that there is a unique solution
+      yang menunjukkan bahwa terdapat solusi tunggal
       <m>(x_1,x_2,x_3) = (4,-1,2)</m>.
     </p>
 
     <p>
-      In the second example, we have the equations
+      Dalam contoh kedua, kita memiliki persamaan-persamaan
       <md>
 	\begin{alignedat}{4}
 	x_1 \amp \amp \amp {}+{} \amp 2x_3\amp {}={} \amp -2 \\
 	\amp \amp x_2 \amp {}+{} \amp x_3\amp {}={} \amp 4 \\
 	\end{alignedat}
       </md>
-      that we may rewrite in parametric form as
+      yang dapat kita tuliskan kembali dalam bentuk parametrik sebagai
       <md>
 	\begin{alignedat}{4}
 	x_1 \amp {}={} \amp -2-2x_3 \\
 	x_2 \amp {}={} \amp 4-x_3 \\
 	\end{alignedat}
       </md>.
-      Here we see that <m>x_1</m> and <m>x_2</m> are basic
-      variables that may be expressed in terms of the free variable
-      <m>x_3</m>.  In this case, the presence of the free variable
-      leads to infinitely many solutions.
+      Di sini kita melihat bahwa <m>x_1</m> dan <m>x_2</m> merupakan
+      variabel dasar yang dapat dinyatakan dalam variabel bebas <m>x_3</m>.
+      Dalam kasus ini, keberadaan variabel bebas menghasilkan tak berhingga
+      banyak solusi.
     </p>
 
     <p>
-      Remember that every column of the coefficient matrix corresponds
-      to a variable in our linear system.  In the first example, we
-      see that every column of the coefficient contains a pivot
-      position, which means that every variable is uniquely
-      determined.  In the second example, the column of the
-      coefficient matrix corresponding to <m>x_3</m> does not contain
-      a pivot position, which  results in <m>x_3</m> appearing as a free
-      variable.  This illustrates the following principle.
+      Ingat bahwa setiap kolom matriks koefisien bersesuaian dengan satu
+      variabel dalam sistem linear kita. Dalam contoh pertama, kita melihat
+      bahwa setiap kolom matriks koefisien memuat posisi pivot, yang berarti
+      setiap variabel ditentukan secara tunggal. Dalam contoh kedua, kolom
+      matriks koefisien yang bersesuaian dengan <m>x_3</m> tidak memuat
+      posisi pivot sehingga <m>x_3</m> muncul sebagai variabel bebas. Hal ini
+      menggambarkan prinsip berikut.
     </p>
 
     <principle>
       <statement>
-	<p>Suppose that we consider a consistent linear system.
+	<p>Misalkan kita memperhatikan suatu sistem linear konsisten.
 	<ul>
-	  <li><p> If every column of the coefficient matrix contains
-	  a pivot position, then the system has a unique solution.
+	  <li><p> Jika setiap kolom matriks koefisien memuat posisi pivot,
+	  maka sistem tersebut memiliki solusi tunggal.
 	  </p></li>
-	  <li><p>If there
-	  is a column in the coefficient matrix that contains no pivot
-	  position, then the system has infinitely many solutions.
+	  <li><p>Jika terdapat kolom dalam matriks koefisien yang tidak memuat
+	  posisi pivot, maka sistem tersebut memiliki tak berhingga banyak solusi.
 	  </p></li>
-	  <li><p> Columns that contain a pivot position
-	  correspond to basic variables while columns that do not
-	  correspond to free variables.
+	  <li><p> Kolom-kolom yang memuat posisi pivot bersesuaian dengan
+	  variabel dasar, sedangkan kolom-kolom yang tidak memuat posisi pivot
+	  bersesuaian dengan variabel bebas.
 	  </p></li>
 	</ul>
 	</p>
@@ -935,40 +913,41 @@
     </principle>
 
     <p>
-      When a linear system has a unique solution, every column of the
-      coefficient matrix has a pivot position.  Since every row
-      contains at most one pivot position, there must be at least as
-      many rows as columns in the coefficient matrix.  Therefore, the
-      linear system has at least as many equations as variables, which
-      is something we intuitively suspected in <xref ref="sec-expect" />.
+      Ketika suatu sistem linear memiliki solusi tunggal, setiap kolom
+      matriks koefisien memiliki posisi pivot. Karena setiap baris memuat
+      paling banyak satu posisi pivot, jumlah baris dalam matriks koefisien
+      harus sekurang-kurangnya sebanyak jumlah kolom. Oleh karena itu,
+      sistem linear tersebut memiliki jumlah persamaan sekurang-kurangnya
+      sebanyak jumlah variabel, sebagaimana telah kita duga secara intuitif
+      dalam <xref ref="sec-expect" />.
     </p>
 
     <p>
-      It is reasonable to ask how we choose the free variables.  For
-      instance, if we have a single equation
+      Wajar jika kita bertanya bagaimana memilih variabel bebas. Sebagai
+      contoh, jika kita memiliki satu persamaan
       <md>
 	x + 2y = 4
       </md>,
-      then we may write
+      maka kita dapat menuliskan
       <md>
 	x = 4-2y
       </md>
-      or, equivalently,
+      atau, secara ekuivalen,
       <md>
 	y = 2 - \frac12 x
       </md>.
-      Clearly, either variable may be considered as a free variable in
-      this case.
+      Jelas bahwa dalam kasus ini, masing-masing variabel dapat dipandang
+      sebagai variabel bebas.
     </p>
 
     <p>
-      As we'll see in the future, we are more interested in the
-      <em>number</em> of free variables rather than in their choice.
-      For convenience, we will adopt the convention that free
-      variables correspond to columns without a pivot
-      position, which allows us to quickly identify them.  For
-      example, the variables <m>x_2</m> and <m>x_4</m> appear as
-      free variables in the following linear system:
+      Seperti yang akan kita lihat nanti, kita lebih tertarik pada
+      <em>jumlah</em> variabel bebas daripada pilihan variabelnya. Demi
+      kemudahan, kita akan menggunakan kesepakatan bahwa variabel bebas
+      bersesuaian dengan kolom tanpa posisi pivot, sehingga kita dapat
+      mengidentifikasinya dengan cepat. Sebagai contoh, variabel <m>x_2</m>
+      dan <m>x_4</m> muncul sebagai variabel bebas dalam sistem linear
+      berikut:
       <md>
 	\left[
 	\begin{array}{rrrr|r}
@@ -982,56 +961,55 @@
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
-    <p> We have seen how the locations of pivot positions, in both the
-    augmented and coefficient matrices, give vital information about
-    the existence and uniqueness of solutions to linear systems.  More
-    specifically,
+    <p> Kita telah melihat bagaimana letak posisi pivot, baik dalam matriks
+    diperbesar maupun matriks koefisien, memberikan informasi penting
+    tentang keberadaan dan ketunggalan solusi sistem linear. Lebih khusus,
     </p>
     <p>
       <ul>
-	<li> <p> A linear system is inconsistent exactly when a
-	pivot position appears in the rightmost column of the
-	<em>augmented</em> matrix. </p></li>
+	<li> <p> Suatu sistem linear tidak konsisten tepat ketika posisi pivot
+	muncul pada kolom paling kanan matriks <em>diperbesar</em>. </p></li>
 
-	<li> <p> If a linear system is consistent, the solution is
-	unique when every column of the <em>coefficient</em> matrix
-	contains a pivot position.  There are infinitely many solutions
-	when there is a column of the <em>coefficient</em> matrix
-	without a pivot position.  </p></li>
+	<li> <p> Jika suatu sistem linear konsisten, solusinya tunggal ketika
+	setiap kolom matriks <em>koefisien</em> memuat posisi pivot. Terdapat
+	tak berhingga banyak solusi ketika ada kolom matriks
+	<em>koefisien</em> tanpa posisi pivot. </p></li>
 
-	<li> <p> If a linear system is consistent, the columns of the
-	coefficient matrix containing pivot positions correspond to
-	basic variables and the columns without pivot positions
-	correspond to free variables. </p></li>
+	<li> <p> Jika suatu sistem linear konsisten, kolom-kolom matriks
+	koefisien yang memuat posisi pivot bersesuaian dengan variabel dasar,
+	sedangkan kolom-kolom tanpa posisi pivot bersesuaian dengan variabel
+	bebas. </p></li>
       </ul>
     </p>
 
     <exercise component="proteus"
               label="ula-proteus-1-4-pivots-reading-q1">
-      <title>Pivots and the solution sets of linear systems</title>
+      <title>Pivot dan himpunan solusi sistem linear</title>
 
       <introduction>
         <p>
-          Suppose that
+          Misalkan
           <m>A=\left[\begin{array}{ccc|c}
           1 \amp 0 \amp 1 \amp * \\
           0 \amp 1 \amp -2 \amp * \\
           0 \amp 0 \amp 0 \amp * \\
           0 \amp 0 \amp 0 \amp * \\
           \end{array}\right]</m>,
-          where each <m>*</m> represents an unknown number.
+          dengan setiap <m>*</m> merepresentasikan bilangan yang belum
+          diketahui.
         </p>
       </introduction>
 
       <task label="ula-proteus-pivots-reading-q1-part-a">
         <statement>
           <p>
-            If the linear system represented by <m>A</m> is
-            <em>consistent</em> and <m>A</m> is in <em>reduced row
-            echelon form</em>, can we determine any of the unknown
-            numbers? If so, which ones? Explain your thinking.
+            Jika sistem linear yang direpresentasikan oleh <m>A</m>
+            <em>konsisten</em> dan <m>A</m> berada dalam <em>bentuk eselon
+            baris tereduksi</em>, dapatkah kita menentukan sebagian dari
+            bilangan-bilangan yang belum diketahui? Jika dapat, yang mana?
+            Jelaskan pemikiran Anda.
           </p>
         </statement>
         <response/>
@@ -1040,10 +1018,11 @@
       <task label="ula-proteus-pivots-reading-q1-part-b">
         <statement>
           <p>
-            If the linear system represented by <m>A</m> is
-            <em>inconsistent</em> and <m>A</m> is in <em>reduced row
-            echelon form</em>, can we determine any of the unknown
-            numbers? If so, which ones? Explain your thinking.
+            Jika sistem linear yang direpresentasikan oleh <m>A</m>
+            <em>tidak konsisten</em> dan <m>A</m> berada dalam <em>bentuk
+            eselon baris tereduksi</em>, dapatkah kita menentukan sebagian
+            dari bilangan-bilangan yang belum diketahui? Jika dapat, yang
+            mana? Jelaskan pemikiran Anda.
           </p>
         </statement>
         <response/>
@@ -1052,11 +1031,11 @@
       <task label="ula-proteus-pivots-reading-q1-part-c">
         <statement>
           <p>
-            If the linear system represented by <m>A</m> is
-            <em>consistent</em> and <m>A</m> is in <em>reduced row
-            echelon form</em>, can you guarantee that there is a
-            single solution or that there are infinitely many
-            solutions? Explain your thinking. 
+            Jika sistem linear yang direpresentasikan oleh <m>A</m>
+            <em>konsisten</em> dan <m>A</m> berada dalam <em>bentuk eselon
+            baris tereduksi</em>, dapatkah Anda menjamin bahwa terdapat
+            satu solusi atau tak berhingga banyak solusi? Jelaskan
+            pemikiran Anda.
           </p>
         </statement>
         <response/>
@@ -1065,13 +1044,13 @@
 
     <exercise component="proteus"
               label="ula-proteus-1-4-pivots-reading-q2">
-      <title>The shape of a matrix and consistency</title>
+      <title>Bentuk matriks dan kekonsistenan</title>
       <statement>
         <p>
-          Give an example of a <m>3\times5</m> augmented matrix in reduced row
-          echelon form having two pivot positions and for which the
-          associated system is consistent or explain why this is not
-          possible.
+          Berikan contoh matriks diperbesar <m>3\times5</m> dalam bentuk
+          eselon baris tereduksi yang memiliki dua posisi pivot dan yang
+          sistem terkaitnya konsisten, atau jelaskan mengapa hal ini tidak
+          mungkin.
         </p>
       </statement>
       <response/>
@@ -1079,24 +1058,23 @@
 
     <exercise component="proteus"
               label="ula-proteus-1-4-pivots-reading-q3">
-      <title>The shape of a matrix and solutions to a linear
-      system</title> 
+      <title>Bentuk matriks dan solusi suatu sistem linear</title>
       <statement>
         <p>
-          Suppose you have a linear system with 4
-          equations and 5 variables.  Which of the following options
-          are not possible as solution sets of the linear system?
+          Misalkan Anda memiliki sistem linear dengan 4 persamaan dan 5
+          variabel. Manakah di antara pilihan berikut yang tidak mungkin
+          menjadi himpunan solusi sistem linear tersebut?
           <ul>
-            <li><p>infinitely many solutions</p></li>
-            <li><p>one and only one solution</p></li>
-            <li><p>no solution</p>
+            <li><p>tak berhingga banyak solusi</p></li>
+            <li><p>tepat satu solusi</p></li>
+            <li><p>tidak ada solusi</p>
             </li>
           </ul>
         </p>
 
         <p>
-          Explain your response by considering the possible pivot
-          positions.
+          Jelaskan jawaban Anda dengan memperhatikan posisi-posisi pivot
+          yang mungkin.
         </p>
       </statement>
       <response/>

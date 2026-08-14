@@ -1,16 +1,16 @@
 <diagram xmlns="https://prefigure.org"
          dimensions="(250, 250)" margins="5">
   <definition>points=[(-3,-3),(2,1),(1,2)]</definition>
-  <definition>ordinals=["first", "second", "third"]</definition>
+  <definition>ordinals=["pertama", "kedua", "ketiga"]</definition>
   <coordinates bbox="(-4,-4,4,4)">
     <grid-axes/>
     <repeat at="data" parameter="k=0..2"
-            annotate="yes" text="The three data points">
+            annotate="yes" text="Tiga titik data">
       <point at="point" p="points[k]" fill="blue"
-             annotate="yes" text="The ${ordinals[k]} data point"/>
+             annotate="yes" text="Titik data ${ordinals[k]}"/>
     </repeat>
   </coordinates>
-  <annotations text="A two dimensional dataset with three points">
+  <annotations text="Himpunan data dua dimensi dengan tiga titik">
     <annotation ref="data"/>
   </annotations>
 </diagram>

@@ -1,0 +1,67 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-numerical-power-norm-figure" speech2="Vektor x nol dan hasil perkalian berulangnya dengan matriks A yang kemudian diskalakan">
+      <grouped>pf-numerical-power-norm-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-numerical-power-norm-grid</active>
+        <active>pf-numerical-power-norm-x0</active>
+        <active>pf-numerical-power-norm-x1</active>
+        <active>pf-numerical-power-norm-x2</active>
+        <active>pf-numerical-power-norm-x3</active>
+      </children>
+      <components>
+        <active>pf-numerical-power-norm-grid</active>
+        <active>pf-numerical-power-norm-x0</active>
+        <active>pf-numerical-power-norm-x1</active>
+        <active>pf-numerical-power-norm-x2</active>
+        <active>pf-numerical-power-norm-x3</active>
+      </components>
+    </annotation>
+    <annotation id="pf-numerical-power-norm-grid" speech2="Kisi dan sumbu koordinat">
+      <grouped>pf-numerical-power-norm-grid</grouped>
+      <position>1</position>
+      <components>
+        <passive>pf-numerical-power-norm-axes</passive>
+      </components>
+      <parents>
+        <grouped>pf-numerical-power-norm-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-numerical-power-norm-axes">
+      <passive>pf-numerical-power-norm-axes</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-numerical-power-norm-grid</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-numerical-power-norm-x0" speech2="Vektor x nol berkomponen satu dan nol">
+      <active>pf-numerical-power-norm-x0</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-numerical-power-norm-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-numerical-power-norm-x1" speech2="Vektor x bar satu diperoleh dengan mengalikan x nol dengan A, kemudian menskalakannya">
+      <active>pf-numerical-power-norm-x1</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-numerical-power-norm-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-numerical-power-norm-x2" speech2="Vektor x bar dua diperoleh dengan mengalikan x bar satu dengan A, kemudian menskalakannya">
+      <active>pf-numerical-power-norm-x2</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-numerical-power-norm-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-numerical-power-norm-x3" speech2="Vektor x bar tiga diperoleh dengan mengalikan x bar dua dengan A, kemudian menskalakannya">
+      <active>pf-numerical-power-norm-x3</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-numerical-power-norm-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

@@ -19,4 +19,11 @@
       <m>c</m>
     </point>
   </coordinates>
+
+  <annotations text="Tiga titik data dan satu pusat klaster pada bidang koordinat">
+    <annotation ref="v1" text="Titik data v satu pada satu koma satu"/>
+    <annotation ref="v2" text="Titik data v dua pada empat koma satu"/>
+    <annotation ref="v3" text="Titik data v tiga pada empat koma empat"/>
+    <annotation ref="c" text="Pusat klaster c pada tiga koma dua"/>
+  </annotations>
 </diagram>

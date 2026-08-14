@@ -4,10 +4,10 @@
 
   <exercise>
     <statement>
-      <p> In this section, we saw that errors made in
-      computer arithmetic can produce approximate solutions that
-      are far from the exact solutions.  Here is another example in
-      which this can happen.  Consider the matrix
+      <p> Dalam bagian ini, kita melihat bahwa galat dalam aritmetika
+      komputer dapat menghasilkan solusi hampiran yang jauh dari solusi
+      eksaknya. Berikut ini contoh lain terjadinya hal tersebut.
+      Perhatikan matriks
       <md>
 	A = \left[\begin{array}{cc}
 	1 \amp 1 \\
@@ -15,26 +15,25 @@
 	\end{array}\right]\text{.}
       </md>
       <ol marker="a.">
-	<li><p> Find the exact solution to the equation
+	<li><p> Tentukan solusi eksak persamaan
 	<m>A\xvec = \twovec{2}{2}</m>.</p></li>
 
-	<li><p> Suppose that this linear system arises in the
-	midst of a larger computation except that, due to some error
-	in the computation of the right hand side of the equation, our
-	computer thinks we want to solve
-	<m>A\xvec = \ctwovec{2}{2.0001}</m>.  Find the solution to
-	this equation and compare it to the solution of the equation
-	in the previous part of this exercise. </p></li>
+	<li><p> Misalkan sistem linear ini muncul di tengah perhitungan yang
+	lebih besar. Namun, akibat suatu galat dalam perhitungan ruas kanan
+	persamaan, komputer mengira kita ingin menyelesaikan
+	<m>A\xvec = \ctwovec{2}{2.0001}</m>. Tentukan solusi persamaan ini
+	dan bandingkan dengan solusi persamaan pada bagian sebelumnya dalam
+	latihan ini. </p></li>
       </ol> </p>
 
-      <p> Notice how a small change in the right hand side of the
-      equation leads to a large change in the solution.  In this case,
-      we say that the matrix <m>A</m> is <em>ill-conditioned</em>
-      because the solutions are extremely sensitive to small changes
-      in the right hand side of the equation.  Though we will not do
-      so here, it is possible to create a measure of the matrix that
-      tells us when a matrix is ill-conditioned.  Regrettably, there
-      is not much we can do to remedy this problem. </p>
+      <p> Perhatikan bahwa perubahan kecil pada ruas kanan persamaan
+      mengakibatkan perubahan besar pada solusi. Dalam hal ini, kita
+      mengatakan bahwa matriks <m>A</m> <em>berkondisi buruk</em> karena
+      solusinya sangat peka terhadap perubahan kecil pada ruas kanan
+      persamaan. Meskipun tidak akan kita lakukan di sini, kita dapat
+      membuat ukuran bagi matriks yang menunjukkan apakah suatu matriks
+      berkondisi buruk. Sayangnya, tidak banyak yang dapat kita lakukan
+      untuk mengatasi masalah ini. </p>
     </statement>
 
     <answer>
@@ -45,8 +44,8 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We find the solution <m>\xvec=\twovec20</m>. </p></li>
-	<li><p> Here we find the solution <m>\xvec=\twovec11</m>. </p></li> 
+	<li><p> Kita memperoleh solusi <m>\xvec=\twovec20</m>. </p></li>
+	<li><p> Di sini kita memperoleh solusi <m>\xvec=\twovec11</m>. </p></li>
       </ol></p>
     </solution>
 
@@ -54,8 +53,8 @@
 
   <exercise>
     <statement>
-      <p> In this section, we found the <m>LU</m> factorization of the
-      matrix
+      <p> Dalam bagian ini, pada salah satu aktivitas kita menentukan
+      faktorisasi <m>LU</m> dari matriks
       <md>
 	A = \left[\begin{array}{rrr}
 	1 \amp 2 \amp 1 \\
@@ -63,10 +62,10 @@
 	3 \amp 7 \amp 4 \\
 	\end{array}\right]
       </md>
-      in one of the activities, without using partial pivoting.  Apply
-      a sequence of row operations, now using partial pivoting, to
-      find an upper triangular matrix <m>U</m> that is row equivalent
-      to <m>A</m>.</p>
+      tanpa menggunakan pivot parsial. Sekarang, terapkan serangkaian
+      operasi baris dengan menggunakan pivot parsial untuk menentukan
+      matriks segitiga atas <m>U</m> yang ekuivalen baris dengan
+      <m>A</m>.</p>
       <sage>
 	<input>
 	</input>
@@ -82,7 +81,7 @@
       </m></p>
     </answer>
     <solution>
-      <p> Using partial pivoting, we find
+      <p> Dengan menggunakan pivot parsial, kita memperoleh
       <md>
 	\begin{array}{rcl}
 	A =
@@ -111,8 +110,8 @@
 	\end{array}\right]\text{.} \\
 	\end{array}
       </md>
-      This agrees with the result that Sage returns using the
-      <c>LU</c> command. </p>  
+      Hasil ini sesuai dengan hasil yang diberikan Sage menggunakan
+      perintah <c>LU</c>. </p>
     </solution>
 
 
@@ -120,10 +119,10 @@
 
   <exercise>
     <statement>
-      <p> In the following exercises, use the given <m>LU</m>
-      factorizations to solve the equations <m>A\xvec = \bvec</m>.
+      <p> Dalam latihan berikut, gunakan faktorisasi <m>LU</m> yang
+      diberikan untuk menyelesaikan persamaan <m>A\xvec = \bvec</m>.
       <ol marker= "a.">
-	<li><p> Solve the equation
+	<li><p> Selesaikan persamaan
 	<md>
 	  A\xvec =
 	  \left[\begin{array}{rr}
@@ -139,7 +138,7 @@
 	</md>
 	</p></li>
 
-	<li><p> Solve the equation
+	<li><p> Selesaikan persamaan
 	<md>
 	  A\xvec =
 	  \left[\begin{array}{rrr}
@@ -169,12 +168,14 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We solve <m>L\cvec=\twovec{-3}{0}</m> to find
-	<m>\cvec=\twovec{-3}{-6}</m> and <m>U\xvec=\cvec</m> to find
+	<li><p> Kita menyelesaikan <m>L\cvec=\twovec{-3}{0}</m> untuk
+	memperoleh <m>\cvec=\twovec{-3}{-6}</m>, lalu menyelesaikan
+	<m>U\xvec=\cvec</m> untuk memperoleh
 	<m>\xvec=\twovec{-2}3</m>. </p></li>
 
-	<li><p> We solve <m>L\cvec=\threevec5{-5}7</m> to find
-	<m>\cvec=\threevec552</m> and <m>U\xvec=\cvec</m> to find
+	<li><p> Kita menyelesaikan <m>L\cvec=\threevec5{-5}7</m> untuk
+	memperoleh <m>\cvec=\threevec552</m>, lalu menyelesaikan
+	<m>U\xvec=\cvec</m> untuk memperoleh
 	<m>\xvec=\threevec212</m>. </p></li>
       </ol></p>
     </solution>
@@ -184,8 +185,8 @@
 
   <exercise>
     <statement>
-      <p> Use Sage to solve the following equation by finding an
-      <m>LU</m> factorization:
+      <p> Gunakan Sage untuk menyelesaikan persamaan berikut dengan
+      menentukan faktorisasi <m>LU</m>:
       <md>
 	\left[\begin{array}{rrr}
 	3 \amp 4 \amp -1 \\
@@ -206,7 +207,7 @@
     </answer>
     <solution>
       <p>
-	We obtain the decomposition
+	Kita memperoleh dekomposisi
 	<md>
 	  P=
 	  \left[\begin{array}{rrr}
@@ -227,12 +228,12 @@
 	  0 \amp 0 \amp \frac{13}{15}
 	  \end{array}\right]\text{.}
 	</md>
-	To solve the equation
-	<m>A\xvec=\bvec=\threevec{-3}{-3}{-4}</m>, we first find
-	<m>P\bvec= \threevec{-3}{-4}{-3}</m>, then solve
-	<m>L\cvec=P\bvec</m> to find
-	<m>\cvec=\threevec{-3}{-7}{\frac{13}{15}}</m>, and finally
-	solve <m>U\xvec=\cvec</m> to find
+	Untuk menyelesaikan persamaan
+	<m>A\xvec=\bvec=\threevec{-3}{-3}{-4}</m>, pertama-tama kita
+	menentukan <m>P\bvec= \threevec{-3}{-4}{-3}</m>, lalu menyelesaikan
+	<m>L\cvec=P\bvec</m> untuk memperoleh
+	<m>\cvec=\threevec{-3}{-7}{\frac{13}{15}}</m>, dan terakhir
+	menyelesaikan <m>U\xvec=\cvec</m> untuk memperoleh
 	<m>\xvec=\threevec2{-2}1</m>. 
       </p>
     </solution>
@@ -242,8 +243,8 @@
 
   <exercise xml:id="exercise-eigenvector-approx">
     <statement>
-      <p> Here is another problem with approximate computer arithmetic
-      that we will encounter in the next section.  Consider the matrix
+      <p> Berikut ini masalah lain terkait aritmetika hampiran komputer
+      yang akan kita jumpai dalam bagian selanjutnya. Perhatikan matriks
       <md>
 	A = \left[\begin{array}{rrr}
 	0.2 \amp 0.2 \amp 0.4 \\
@@ -252,64 +253,64 @@
 	\end{array}\right]\text{.}
       </md>
       <ol marker="a.">
-	<li><p> Notice that this is a positive stochastic matrix.
-	What do we know about the eigenvalues of this matrix?
+	<li><p> Perhatikan bahwa matriks ini merupakan matriks stokastik
+	positif. Apa yang kita ketahui tentang nilai-nilai eigen matriks ini?
 	</p></li> 
 
-	<li><p> Use Sage to define the matrix <m>A</m> using decimals
-	such as <c>0.2</c> and the
-	<m>3\times3</m> identity matrix <m>I</m>.  Ask Sage to compute
-	<m>B = A-I</m> and find the reduced row echelon form of
-	<m>B</m>.</p>
+	<li><p> Gunakan Sage untuk mendefinisikan matriks <m>A</m> dengan
+	desimal seperti <c>0.2</c> dan matriks identitas <m>3\times3</m>
+	<m>I</m>. Mintalah Sage menghitung <m>B = A-I</m> dan menentukan
+	bentuk eselon baris tereduksi dari <m>B</m>.</p>
 	<sage>
 	  <input>
 	  </input>
 	</sage>
 	</li>
 
-	<li><p> Why is the computation that Sage performed incorrect?
+	<li><p> Mengapa perhitungan yang dilakukan Sage tidak benar?
 	</p></li>
 
-	<li><p> Explain why using a computer to find the eigenvectors
-	of a matrix <m>A</m> by finding a basis for <m>\nul(A-\lambda
-	I)</m> is problematic. </p></li>
+	<li><p> Jelaskan mengapa penggunaan komputer untuk menentukan
+	vektor-vektor eigen matriks <m>A</m> dengan menentukan basis bagi
+	<m>\nul(A-\lambda
+	I)</m> menimbulkan masalah. </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> <m>\lambda=1</m> is an eigenvalue.  </p></li>
+	<li><p> <m>\lambda=1</m> merupakan nilai eigen.  </p></li>
 
 	<li><p> <m>\left[\begin{array}{rrr} 1 \amp 0 \amp 0 \\
 	0 \amp 1 \amp 0 \\
 	0 \amp 0 \amp 1 \\
 	\end{array}\right]</m>.  </p></li>
 
-	<li><p> The computation tells us that <m>A-I</m> is
-	invertible, which is not true.  </p></li>
+	<li><p> Perhitungan tersebut menunjukkan bahwa <m>A-I</m> invertibel,
+	padahal hal itu tidak benar.  </p></li>
 
-	<li><p> The approximate arithmetic creates a nonexistent third
-	pivot position. </p></li>
+	<li><p> Aritmetika hampiran menghasilkan posisi pivot ketiga yang
+	sebenarnya tidak ada. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Since <m>A</m> is a positive stochastic matrix, we
-	know that <m>\lambda=1</m> is an eigenvalue.  Therefore,
-	<m>A-I</m> should not be invertible. </p></li>
+	<li><p> Karena <m>A</m> merupakan matriks stokastik positif, kita
+	mengetahui bahwa <m>\lambda=1</m> merupakan nilai eigen. Oleh karena
+	itu, <m>A-I</m> seharusnya tidak invertibel. </p></li>
 
-	<li><p> Sage tells us that the reduced row echelon form of
-	<m>A-I</m> is <m>\left[\begin{array}{rrr} 1 \amp 0 \amp 0 \\
+	<li><p> Sage memberi tahu kita bahwa bentuk eselon baris tereduksi dari
+	<m>A-I</m> adalah <m>\left[\begin{array}{rrr} 1 \amp 0 \amp 0 \\
 	0 \amp 1 \amp 0 \\
 	0 \amp 0 \amp 1 \\
 	\end{array}\right]</m>.  </p></li>
 
-	<li><p> The computation tells us that <m>A-I</m> is
-	invertible.  We know that this can't be the case, however, since
-	<m>\lambda=1</m> is an eigenvalue. </p></li>
+	<li><p> Perhitungan tersebut menunjukkan bahwa <m>A-I</m> invertibel.
+	Namun, kita mengetahui bahwa hal itu tidak mungkin karena
+	<m>\lambda=1</m> merupakan nilai eigen. </p></li>
 
-	<li><p> Let's trace through the work that goes into finding
-	the reduced row echelon form of <m>A-I</m>:
+	<li><p> Mari kita telusuri proses untuk menentukan bentuk eselon baris
+	tereduksi dari <m>A-I</m>:
 	<md>
 	  A-I=
 	  \left[\begin{array}{rrr}
@@ -324,14 +325,14 @@
 	  0.0 \amp 0.65 \amp -0.2 \\
 	  \end{array}\right]\text{.}
 	</md>
-	The next step is to multiply the second row by
-	<m>0.65/0.65</m> and add it to the third row.  The last entry
-	in the third row would be <m>-0.2 + 0.2(0.65)/0.65</m>, which
-	we identify as being <m>0</m>.  The problem is that the
-	computer only approximates this result so it finds something
-	close to <m>0</m> but not quite equal to <m>0</m>.  It
-	therefore, thinks this is a pivot position and scales the row
-	to have <m>1</m> in that position. </p></li>
+	Langkah berikutnya adalah mengalikan baris kedua dengan
+	<m>0.65/0.65</m> dan menambahkannya ke baris ketiga. Entri terakhir
+	baris ketiga seharusnya <m>-0.2 + 0.2(0.65)/0.65</m>, yang kita
+	kenali sebagai <m>0</m>. Masalahnya, komputer hanya menghampiri hasil
+	ini sehingga memperoleh sesuatu yang mendekati <m>0</m>, tetapi tidak
+	tepat sama dengan <m>0</m>. Oleh karena itu, komputer menganggapnya
+	sebagai posisi pivot dan menskalakan baris agar posisi tersebut memuat
+	<m>1</m>. </p></li>
       </ol></p>
     </solution>
 
@@ -339,23 +340,23 @@
 
   <exercise>
     <statement>
-      <p> In practice, one rarely finds the inverse of a matrix
-      <m>A</m>.  It requires considerable effort to compute, and we
-      can solve any equation of the form <m>A\xvec = \bvec</m> using
-      an <m>LU</m> factorization, which means that the inverse isn't
-      necessary.  In any case, the best way to compute an inverse is
-      using an <m>LU</m> factorization, as this exercise demonstrates.
+      <p> Dalam praktiknya, invers matriks <m>A</m> jarang ditentukan.
+      Menghitungnya memerlukan banyak usaha, dan kita dapat menyelesaikan
+      setiap persamaan berbentuk <m>A\xvec = \bvec</m> dengan menggunakan
+      faktorisasi <m>LU</m>, sehingga invers tidak diperlukan. Bagaimanapun,
+      cara terbaik untuk menghitung invers adalah menggunakan faktorisasi
+      <m>LU</m>, sebagaimana ditunjukkan oleh latihan ini.
 
       <ol marker="a.">
-	<li><p> Suppose that <m>PA = LU</m>.  Explain why <m>A^{-1} =
+	<li><p> Misalkan <m>PA = LU</m>. Jelaskan mengapa <m>A^{-1} =
 	U^{-1}L^{-1}P</m>.</p>
 
-	<p> Since <m>L</m> and <m>U</m> are triangular, finding
-	their inverses is relatively efficient.  That makes this an
-	effective means of finding <m>A^{-1}</m>. </p>
+	<p> Karena <m>L</m> dan <m>U</m> merupakan matriks segitiga,
+	menentukan inversnya relatif efisien. Hal ini menjadikan metode
+	tersebut cara yang efektif untuk menentukan <m>A^{-1}</m>. </p>
 	</li>
 
-	<li><p> Consider the matrix
+	<li><p> Perhatikan matriks
 	<md>
 	  A = \left[\begin{array}{rrr}
 	  3 \amp 4 \amp -1 \\
@@ -363,8 +364,8 @@
 	  -3 \amp 1 \amp 4 \\
 	  \end{array}\right]
 	</md>.
-	Find the <m>LU</m> factorization of <m>A</m> and use it to
-	find <m>A^{-1}</m>.</p>
+	Tentukan faktorisasi <m>LU</m> dari <m>A</m> dan gunakan faktorisasi
+	tersebut untuk menentukan <m>A^{-1}</m>.</p>
 	<sage>
 	  <input>
 	  </input>
@@ -387,15 +388,14 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Notice that a row interchange is undone by the same
-	row interchange.  Therefore, the permutation matrix <m>P</m>
-	is its own inverse so 
-	that <m>P^{-1} = P</m>. 
-	If <m>PA=LU</m>, it then follows that <m>A=PLU</m> so that
+	<li><p> Perhatikan bahwa pertukaran baris dibatalkan oleh pertukaran
+	baris yang sama. Oleh karena itu, matriks permutasi <m>P</m> merupakan
+	invers dirinya sendiri, sehingga <m>P^{-1} = P</m>. Jika
+	<m>PA=LU</m>, diperoleh <m>A=PLU</m>, sehingga
 	<m>A^{-1} = U^{-1}L^{-1} P</m>.
 	</p></li>
 
-	<li><p> We find that
+	<li><p> Kita memperoleh
 	<md>
 	  \begin{array}{c}
 	  U^{-1} =
@@ -418,7 +418,7 @@
 	  \end{array}\right]\text{,}
 	  \end{array}
 	</md>
-	which gives
+	yang menghasilkan
 	<md>
 	  A^{-1} = U^{-1}L^{-1}P =
 	  \left[\begin{array}{rrr}
@@ -436,7 +436,7 @@
 
   <exercise>
     <statement>
-      <p> Consider the matrix
+      <p> Perhatikan matriks
       <md>
 	A = \left[\begin{array}{rrrr}
 	a \amp a \amp a \amp a \\
@@ -446,18 +446,18 @@
 	\end{array}\right]\text{.}
       </md>
       <ol marker="a.">
-	<li><p> Find the <m>LU</m> factorization of
+	<li><p> Tentukan faktorisasi <m>LU</m> dari
 	<m>A</m>. </p></li>
 
-	<li><p> What conditions on <m>a</m>, <m>b</m>, <m>c</m>, and
-	<m>d</m> guarantee that <m>A</m> is invertible?
+	<li><p> Syarat apakah pada <m>a</m>, <m>b</m>, <m>c</m>, dan
+	<m>d</m> yang menjamin bahwa <m>A</m> invertibel?
 	</p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> We find
+	<li><p> Kita memperoleh
 	<md>
 	  L = \left[\begin{array}{rrrr}
 	  1 \amp 0 \amp 0 \amp 0 \\
@@ -476,12 +476,12 @@
 	</p></li>
 
 	<li><p> <m>a\neq0</m>, <m>b\neq
-	a</m>, <m>c\neq b</m>, and <m>d\neq c</m>.</p></li>
+	a</m>, <m>c\neq b</m>, dan <m>d\neq c</m>.</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We begin with <m>E_1A=A_1</m> where
+	<li><p> Kita mulai dengan <m>E_1A=A_1</m>, dengan
 	<md>
 	  E_1=\left[\begin{array}{rrrr}
 	  1 \amp 0 \amp 0 \amp 0 \\
@@ -497,7 +497,7 @@
 	  0 \amp b-a \amp c-a \amp d-a \\
 	  \end{array}\right]\text{.}
 	</md>
-	Next we have <m>E_2A_1=A_2</m> where
+	Selanjutnya, kita memperoleh <m>E_2A_1=A_2</m>, dengan
 	<md>
 	  E_2=\left[\begin{array}{rrrr}
 	  1 \amp 0 \amp 0 \amp 0 \\
@@ -513,8 +513,8 @@
 	  0 \amp 0 \amp c-b \amp d-b \\
 	  \end{array}\right]\text{.}
 	</md>
-	Finally, we have <m>E_3A_2=U</m>, an upper triangular matrix
-	where
+	Terakhir, kita memperoleh <m>E_3A_2=U</m>, yaitu matriks segitiga atas,
+	dengan
 	<md>
 	  E_3=\left[\begin{array}{rrrr}
 	  1 \amp 0 \amp 0 \amp 0 \\
@@ -530,7 +530,7 @@
 	  0 \amp 0 \amp 0 \amp d-c \\
 	  \end{array}\right]\text{.}
 	</md>
-	This gives
+	Hal ini menghasilkan
 	<md>
 	  L = \left[\begin{array}{rrrr}
 	  1 \amp 0 \amp 0 \amp 0 \\
@@ -548,11 +548,11 @@
 	</md>
 	</p></li>
 	
-	<li><p> Notice that <m>A</m> is invertible if and only if
-	<m>U</m> is invertible and <m>U</m> is invertible if and only
-	all the diagonal terms are not equal.  This means that
-	<m>A</m> is invertible provided that <m>a\neq0</m>, <m>b\neq
-	a</m>, <m>c\neq b</m>, and <m>d\neq c</m>.
+	<li><p> Perhatikan bahwa <m>A</m> invertibel jika dan hanya jika
+	<m>U</m> invertibel, dan <m>U</m> invertibel jika dan hanya jika
+	semua entri diagonalnya tak nol. Artinya, <m>A</m> invertibel asalkan
+	<m>a\neq0</m>, <m>b\neq
+	a</m>, <m>c\neq b</m>, dan <m>d\neq c</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -562,10 +562,10 @@
 
   <exercise>
     <statement>
-      <p> In the <m>LU</m> factorization of a matrix, the diagonal
-      entries of <m>L</m> are all <m>1</m> while the diagonal entries
-      of <m>U</m> are not necessarily <m>1</m>.  This exercise will
-      explore that observation by considering the matrix
+      <p> Dalam faktorisasi <m>LU</m> suatu matriks, semua entri diagonal
+      <m>L</m> bernilai <m>1</m>, sedangkan entri diagonal <m>U</m> tidak
+      harus bernilai <m>1</m>. Latihan ini akan menelaah pengamatan
+      tersebut dengan memperhatikan matriks
       <md>
 	A = \left[\begin{array}{rrr}
 	3 \amp 1 \amp 1 \\
@@ -574,20 +574,19 @@
 	\end{array}\right]
       </md>.
       <ol marker="a.">
-	<li><p> Perform Gaussian elimination without partial pivoting
-	to find <m>U</m>, an upper triangular matrix that is row
-	equivalent to <m>A</m>. </p></li>
+	<li><p> Lakukan eliminasi Gauss tanpa pivot parsial untuk menentukan
+	<m>U</m>, yaitu matriks segitiga atas yang ekuivalen baris dengan
+	<m>A</m>. </p></li>
 
-	<li><p> The diagonal entries of <m>U</m> are called
-	<em>pivots</em>.  Explain why <m>\det A</m> equals the
-	product of the pivots. </p></li>
+	<li><p> Entri-entri diagonal <m>U</m> disebut <em>pivot</em>.
+	Jelaskan mengapa <m>\det A</m> sama dengan hasil kali pivot-pivotnya.
+	</p></li>
 
-	<li><p> What is <m>\det A</m> for our matrix
-	<m>A</m>?</p></li> 
+	<li><p> Berapakah <m>\det A</m> untuk matriks <m>A</m> ini?</p></li>
 
-	<li><p> More generally, if we have <m>PA=LU</m>, explain why
-	<m>\det A</m> equals plus or minus the product of the
-	pivots. </p></li>
+	<li><p> Secara lebih umum, jika kita memiliki <m>PA=LU</m>, jelaskan
+	mengapa <m>\det A</m> sama dengan positif atau negatif hasil kali
+	pivot-pivotnya. </p></li>
       </ol></p>
     </statement>
 
@@ -616,7 +615,7 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We have
+	<li><p> Kita memperoleh
 	<md>
 	  A =
 	  \left[\begin{array}{rrr}
@@ -637,7 +636,7 @@
 	  0 \amp 0 \amp -1 \\
 	  \end{array}\right]=U\text{.}
 	</md>
-	This leads to <m>A=LU</m> where
+	Hal ini menghasilkan <m>A=LU</m>, dengan
 	<md>
 	  L =
 	  \left[\begin{array}{rrr}
@@ -653,17 +652,19 @@
 	</md>
 	</p></li>
 
-	<li><p> Because the diagonal entries of <m>L</m> are <m>1</m>,
-	we have <m>\det L = 1</m>.  Therefore, <m>\det A = \det L \det
-	U = \det U</m>, which equals the product of the
-	pivots. </p></li>
+	<li><p> Karena entri-entri diagonal <m>L</m> bernilai <m>1</m>,
+	kita memperoleh <m>\det L = 1</m>. Oleh karena itu,
+	<m>\det A = \det L \det
+	U = \det U</m>, yang sama dengan hasil kali
+	pivot-pivotnya. </p></li>
 
 	<li><p> <m>\det A = \det U = 6</m> </p></li>
 
-	<li><p> More generally, if we have <m>PA=LU</m>, we can
-	rewrite as <m>A=PLU</m> so that <m>\det A = \det P \det L \det
-	U = \pm\det U</m>, which is plus or minus the product of the
-	pivots. </p></li>
+	<li><p> Secara lebih umum, jika kita memiliki <m>PA=LU</m>, kita
+	dapat menuliskannya kembali sebagai <m>A=PLU</m>, sehingga
+	<m>\det A = \det P \det L \det
+	U = \pm\det U</m>, yaitu positif
+	atau negatif hasil kali pivot-pivotnya. </p></li>
       </ol></p>
     </solution>
 
@@ -672,58 +673,57 @@
 
   <exercise>
     <statement>
-      <p> Please provide a justification to your responses to these
-      questions.
+      <p> Berikan alasan yang mendukung jawaban Anda atas pertanyaan-
+      pertanyaan berikut.
       <ol marker="a.">
-	<li><p> In this section, our hypothetical computer could only
-	store numbers using 3 decimal places.  Most computers can
-	store numbers using 15 or more decimal places.  Why do we
-	still need to be concerned about the accuracy of our
-	computations when solving systems of linear
-	equations? </p></li>
+	<li><p> Dalam bagian ini, komputer hipotetis kita hanya dapat
+	menyimpan bilangan dengan 3 tempat desimal. Kebanyakan komputer dapat
+	menyimpan bilangan dengan 15 tempat desimal atau lebih. Mengapa kita
+	tetap perlu memperhatikan keakuratan perhitungan ketika menyelesaikan
+	sistem persamaan linear? </p></li>
 
-	<li><p> Finding the <m>LU</m> factorization of a matrix
-	<m>A</m> is roughly the same amount of work as finding its
-	reduced row echelon form.  Why is the <m>LU</m> factorization
-	useful then?
+	<li><p> Menentukan faktorisasi <m>LU</m> suatu matriks <m>A</m>
+	memerlukan kira-kira sebanyak kerja yang diperlukan untuk menentukan
+	bentuk eselon baris tereduksinya. Lalu, mengapa faktorisasi <m>LU</m>
+	berguna?
 	</p></li>
 
-	<li><p> How can we detect whether a matrix is invertible from
-	its <m>LU</m> factorization? </p></li>
+	<li><p> Bagaimana kita dapat menentukan apakah suatu matriks invertibel
+	dari faktorisasi <m>LU</m>-nya? </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> When working with a large matrix, the errors from
-	individual calculations may accumulate. </p></li>
+	<li><p> Ketika bekerja dengan matriks besar, galat dari setiap
+	perhitungan dapat terakumulasi. </p></li>
 
-	<li><p> We can solve <m>A\xvec=\bvec</m> for a couple of
-	different <m>\bvec</m> without performing Gaussian elimination
-	again. </p></li>
+	<li><p> Kita dapat menyelesaikan <m>A\xvec=\bvec</m> untuk beberapa
+	<m>\bvec</m> yang berbeda tanpa melakukan eliminasi Gauss lagi.
+	</p></li>
 
-	<li><p> <m>A</m> is invertible if and only if <m>U</m>
-	is.</p></li>
+	<li><p> <m>A</m> invertibel jika dan hanya jika <m>U</m>
+	invertibel.</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Since a typical computer has 15 or more decimal places
-	of accuracy, the error in each individual calculation is
-	relatively small.  However, if we are working with a large
-	matrix, we are performing many calculations and the errors
-	from each of them may accumulate to become
-	significant. </p></li>
+	<li><p> Karena komputer pada umumnya memiliki keakuratan 15 tempat
+	desimal atau lebih, galat dalam setiap perhitungan relatif kecil.
+	Namun, jika kita bekerja dengan matriks besar, kita melakukan banyak
+	perhitungan dan galat dari setiap perhitungan dapat terakumulasi hingga
+	menjadi signifikan. </p></li>
 
-	<li><p> If we need to solve <m>A\xvec=\bvec</m> for a couple
-	of different vectors <m>\bvec</m>, we do not have to perform
-	Gaussian elimination again.  Some other quantities, like the
-	inverse and determinant of <m>A</m>, are more easily computed
-	using an <m>LU</m> factorization. </p></li>
+	<li><p> Jika kita perlu menyelesaikan <m>A\xvec=\bvec</m> untuk
+	beberapa vektor <m>\bvec</m> yang berbeda, kita tidak perlu melakukan
+	eliminasi Gauss lagi. Beberapa besaran lain, seperti invers dan
+	determinan <m>A</m>, juga lebih mudah dihitung dengan menggunakan
+	faktorisasi <m>LU</m>. </p></li>
 
-	<li><p> The matrix <m>A</m> is invertible if and only if
-	<m>U</m> is, and we can easily see if <m>U</m> is invertible
-	by noting if every row has a pivot. </p></li>
+	<li><p> Matriks <m>A</m> invertibel jika dan hanya jika <m>U</m>
+	invertibel, dan kita dapat dengan mudah melihat apakah <m>U</m>
+	invertibel dengan memeriksa apakah setiap baris memiliki pivot.
+	</p></li>
       </ol></p>
     </solution>
 
@@ -732,7 +732,7 @@
 
   <exercise>
     <statement>
-      <p> Consider the matrix
+      <p> Perhatikan matriks
       <md>
 	A = \left[\begin{array}{rrrr}
 	-1 \amp 1 \amp 0 \amp 0 \\
@@ -742,21 +742,21 @@
 	\end{array}\right]\text{.}
       </md>
       <ol marker="a.">
-	<li><p> Find the <m>LU</m> factorization of <m>A</m>.
+	<li><p> Tentukan faktorisasi <m>LU</m> dari <m>A</m>.
 	</p></li>
 
-	<li><p> Use the factorization to find a basis for
+	<li><p> Gunakan faktorisasi tersebut untuk menentukan basis bagi
 	<m>\nul(A)</m>. </p></li>
 
-	<li><p> We have seen that <m>\nul(A) = \nul(U)</m>.  Is it
-	true that <m>\col(A) = \col(L)</m>? </p></li>
+	<li><p> Kita telah melihat bahwa <m>\nul(A) = \nul(U)</m>. Apakah
+	<m>\col(A) = \col(L)</m> benar? </p></li>
 
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> We see that
+	<li><p> Kita melihat bahwa
 	<md>
 	  \begin{array}{c}
 	  P=\left[\begin{array}{rrrr}
@@ -783,12 +783,12 @@
 
 	<li><p> <m>\fourvec1111</m>. </p></li>
 
-	<li><p> No </p></li>
+	<li><p> Tidak </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We see that
+	<li><p> Kita melihat bahwa
 	<md>
 	  \begin{array}{c}
 	  P=\left[\begin{array}{rrrr}
@@ -813,15 +813,15 @@
 	</md>
 	</p></li>
 
-	<li><p> Because <m>\nul(A) = \nul(U)</m>, we see that
-	<m>\dim~\nul(A)=1</m> with a basis vector
+	<li><p> Karena <m>\nul(A) = \nul(U)</m>, kita melihat bahwa
+	<m>\dim~\nul(A)=1</m> dengan vektor basis
 	<m>\fourvec1111</m>. </p></li>
 
-	<li><p> It is not true that <m>\col(A) = \col(L)</m>.  Since
-	there is a nonzero vector <m>\xvec</m> such that
-	<m>A\xvec=\zerovec</m>, we know that <m>A</m> is not
-	invertible and hence its column space <m>\col(A)</m> is not
-	<m>\real^4</m>.  However, <m>L</m> is invertible so we have
+	<li><p> Pernyataan <m>\col(A) = \col(L)</m> tidak benar. Karena
+	terdapat vektor tak nol <m>\xvec</m> sedemikian sehingga
+	<m>A\xvec=\zerovec</m>, kita mengetahui bahwa <m>A</m> tidak
+	invertibel, sehingga ruang kolomnya <m>\col(A)</m> bukan
+	<m>\real^4</m>. Namun, <m>L</m> invertibel sehingga kita memperoleh
 	<m>\col(L)=\real^4</m>. </p></li>
       </ol></p>
     </solution>

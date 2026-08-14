@@ -13,10 +13,10 @@
     </vector>
   </coordinates>
 
-  <annotations text="The vectors v and w and the linear combinations they create">
-    <annotation ref="v" text="The vector v"/>
-    <annotation ref="w" text="The vector w"/>
+  <annotations text="Vektor v dan w beserta kombinasi linear yang dibentuk oleh keduanya">
+    <annotation ref="v" text="Vektor v"/>
+    <annotation ref="w" text="Vektor w"/>
     <annotation ref="line"
-                text="All the linear combinations they create lie on this line."/>
+                text="Semua kombinasi linear yang dibentuk oleh keduanya terletak pada garis ini."/>
   </annotations>
 </diagram>

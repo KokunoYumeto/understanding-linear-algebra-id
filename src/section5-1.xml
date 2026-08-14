@@ -2,29 +2,30 @@
 
 <section xml:id="sec-gaussian-revisited"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title> Gaussian elimination revisited  </title>
+  <title> Meninjau kembali eliminasi Gauss  </title>
 
   <introduction>
-    <p> In this section, we revisit Gaussian elimination and explore
-    some problems with implementing it in the straightforward way that
-    we described back in <xref ref="sec-finding-solutions" />.  In
-    particular, we will see how the fact that computers only
-    approximate arithmetic operations can lead us to find solutions
-    that are far from the actual solutions.  Second, we will explore
-    how much work is required to implement Gaussian elimination and
-    devise a more efficient means of implementing it when we want to
-    solve equations <m>A\xvec = \bvec</m> for several different
-    vectors <m>\bvec</m>.  
+    <p> Dalam bagian ini, kita meninjau kembali eliminasi Gauss dan
+    menelaah beberapa masalah yang muncul ketika menerapkannya secara
+    langsung seperti yang telah dijelaskan dalam
+    <xref ref="sec-finding-solutions" />. Secara khusus, kita akan melihat
+    bagaimana fakta bahwa komputer hanya melakukan operasi aritmetika
+    secara hampiran dapat membuat kita memperoleh solusi yang jauh dari
+    solusi sebenarnya. Selanjutnya, kita akan menelaah banyaknya kerja
+    yang diperlukan untuk menerapkan eliminasi Gauss dan merancang cara
+    yang lebih efisien untuk menerapkannya ketika kita ingin menyelesaikan
+    persamaan <m>A\xvec = \bvec</m> untuk beberapa vektor <m>\bvec</m>
+    yang berbeda.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration label="ula-preview-5-1">
       <introduction>
-        <p> To begin, let's recall how we implemented Gaussian
-        elimination by considering the matrix
+        <p> Untuk memulai, mari kita mengingat kembali cara menerapkan
+        eliminasi Gauss dengan memperhatikan matriks
         <md>
 	  A = \left[\begin{array}{rrrr}
 	  1 \amp 2 \amp -1 \amp 2 \\
@@ -37,16 +38,17 @@
 
       <task label="ula-preview-5-1-a">
         <statement>
-	  <p> What is the first row operation we perform?
-	  If the resulting matrix is
-	  <m>A_1</m>, find a matrix <m>E_1</m> such that <m>E_1A =
+	  <p> Apa operasi baris pertama yang kita lakukan?
+	  Jika matriks yang dihasilkan adalah
+	  <m>A_1</m>, tentukan matriks <m>E_1</m> sedemikian sehingga
+	  <m>E_1A =
 	  A_1</m>.  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We first multiply the first row by <m>-1</m> and add
-	  to the second row.  This can be represented by multiplying
-	  <m>E_1A=A_1</m> where
+	  <p> Pertama, kita mengalikan baris pertama dengan <m>-1</m> dan
+	  menambahkannya ke baris kedua. Hal ini dapat dinyatakan sebagai
+	  perkalian <m>E_1A=A_1</m>, dengan
 	  <md>E_1=\left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
 	  -1 \amp 1 \amp 0 \\
@@ -65,15 +67,16 @@
 
       <task label="ula-preview-5-1-b">
         <statement>
-	  <p> What is the matrix inverse <m>E_1^{-1}</m>?  You can
-	  find this using your favorite technique for finding a matrix
-	  inverse.  However, it may be easier to think about the effect
-	  that the row operation has and how it can be undone. </p>
+	  <p> Apa bentuk matriks <m>E_1^{-1}</m>? Anda dapat
+	  menentukannya dengan teknik yang Anda sukai untuk mencari invers
+	  matriks. Namun, mungkin lebih mudah untuk memikirkan pengaruh operasi
+	  baris tersebut dan cara membatalkannya. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> To undo the row operation, we multiply the first row
-	  by <m>1</m> and add to the second row.  This shows that <m>
+	  <p> Untuk membatalkan operasi baris tersebut, kita mengalikan baris
+	  pertama dengan <m>1</m> dan menambahkannya ke baris kedua. Hal ini
+	  menunjukkan bahwa <m>
 	  E_1^{-1} =
 	  \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
@@ -86,9 +89,9 @@
 
       <task label="ula-preview-5-1-c">
         <statement>
-	  <p> Perform the next two steps in the Gaussian elimination
-	  algorithm to obtain <m>A_3</m>.  Represent these steps using
-	  multiplication by matrices <m>E_2</m> and <m>E_3</m> so that
+	  <p> Lakukan dua langkah berikutnya dalam algoritma eliminasi Gauss
+	  untuk memperoleh <m>A_3</m>. Nyatakan langkah-langkah ini dengan
+	  perkalian matriks <m>E_2</m> dan <m>E_3</m> sedemikian sehingga
 	  <md>
 	    E_3E_2E_1A = A_3
 	  </md>.
@@ -96,7 +99,7 @@
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We have
+	  <p> Kita memperoleh
 	  <md>
 	    \begin{array}{c}
 	    E_2 = \left[\begin{array}{rrr}
@@ -122,14 +125,14 @@
 
       <task label="ula-preview-5-1-d">
         <statement>
-	  <p> Suppose we need to scale the second row by <m>-2</m>.
-	  What is the <m>3\times3</m> matrix that perfoms this row
-	  operation by left multiplication?
+	  <p> Misalkan kita perlu menskalakan baris kedua dengan <m>-2</m>.
+	  Tentukan matriks <m>3\times3</m> yang melakukan operasi baris ini
+	  melalui perkalian dari kiri.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> The matrix performing this scaling is
+	  <p> Matriks yang melakukan penskalaan ini adalah
 	  <m>\left[\begin{array}{rrr} 1 \amp 0 \amp 0 \\
 	  0 \amp -2 \amp 0 \\
 	  0 \amp 0 \amp 1 \\
@@ -140,13 +143,13 @@
 
       <task label="ula-preview-5-1-e">
         <statement>
-	  <p> Suppose that we need to interchange the first and
-	  second rows.  What is the <m>3\times3</m> matrix that performs
-	  this row operation by left multiplication?</p>
+	  <p> Misalkan kita perlu mempertukarkan baris pertama dan kedua.
+	  Tentukan matriks <m>3\times3</m> yang melakukan operasi baris ini
+	  melalui perkalian dari kiri.</p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> The matrix performing this interchange is
+	  <p> Matriks yang melakukan pertukaran ini adalah
 	  <m>\left[\begin{array}{rrr}
 	  0 \amp 1 \amp 0 \\
 	  1 \amp 0 \amp 0 \\
@@ -159,14 +162,14 @@
       <task component="rs-preview">
         <query label="ula-preview-5-1-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin dengan materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -174,8 +177,8 @@
       <task component="rs-preview"
             label="ula-preview-5-1-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa
+          lebih yakin dengan materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -183,58 +186,59 @@
   </subsection>
 
   <subsection xml:id="subsec-partial-pivot">
-    <title> Partial pivoting </title>
+    <title> Pivot parsial </title>
 
-    <p> The first issue that we address is the fact that
-    computers do not perform arithemtic operations exactly.  For
-    instance, Python will evaluate <c>0.1 + 0.2</c> and
-    report <c>0.30000000000000004</c> even though we know that the true 
-    value is 0.3.  There are a couple of reasons for this.</p>
+    <p> Masalah pertama yang kita bahas adalah fakta bahwa komputer
+    tidak melakukan operasi aritmetika secara eksak. Misalnya, Python
+    akan menghitung <c>0.1 + 0.2</c> dan melaporkan
+    <c>0.30000000000000004</c>, padahal kita mengetahui bahwa nilai
+    sebenarnya adalah 0.3. Ada beberapa penyebab hal ini.</p>
 
-    <p> First, computers perform arithmetic using base 2 numbers,
-    which means that numbers we enter in decimal form, such as
-    <m>0.1</m>, must be converted to base 2.  Even though 0.1 has a
-    simple decimal form, its representation in base 2 is the repeating
-    decimal 
+    <p> Pertama, komputer melakukan aritmetika dengan menggunakan
+    bilangan berbasis 2. Artinya, bilangan yang kita masukkan dalam
+    bentuk desimal, seperti <m>0.1</m>, harus dikonversi ke basis 2.
+    Meskipun 0.1 memiliki bentuk desimal yang sederhana, representasinya
+    dalam basis 2 berupa desimal berulang
     <md>
       0.000110011001100110011001100110011001100110011\ldots\text{.}
     </md>,
-    To accurately represent this number inside a
-    computer would require infinitely many digits.  Since a
-    computer can only hold a finite number of digits,
-    we are necessarily using an approximation just by
-    representing this number in a computer.
+    Untuk menyatakan bilangan ini secara akurat di dalam komputer
+    diperlukan tak hingga banyaknya digit. Karena komputer hanya dapat
+    menyimpan sejumlah digit yang berhingga, sekadar menyatakan bilangan
+    ini di dalam komputer saja sudah mengharuskan kita menggunakan
+    suatu hampiran.
     </p>
 
-    <p> In addition, arithmetic operations, such as addition, are
-    prone to error.  To keep things simple, suppose we have a computer
-    that represents numbers using only three decimal digits.  For
-    instance, the number 1.023 would be represented as <c>1.02</c>
-    while 0.023421 would be <c>0.0234</c>.  If we add these numbers,
-    we have 1.023 + 0.023421 = 1.046421;  the computer reports this
-    sum as
-    <c> 1.02 + 0.0234 = 1.04</c>, whose last digit is not correctly
-    rounded.  Generally speaking, we will see this problem, which is
-    called <em>round off error</em>, whenever we
-    add numbers of signficantly different magnitudes.
-    <idx> round off error </idx>
+    <p> Selain itu, operasi aritmetika, seperti penjumlahan, rentan
+    terhadap galat. Agar pembahasannya sederhana, misalkan kita memiliki
+    komputer yang menyatakan bilangan dengan menggunakan hanya tiga digit
+    desimal. Misalnya, bilangan 1.023 akan dinyatakan sebagai <c>1.02</c>,
+    sedangkan 0.023421 akan dinyatakan sebagai <c>0.0234</c>. Jika kedua
+    bilangan ini dijumlahkan, kita memperoleh 1.023 + 0.023421 = 1.046421;
+    komputer melaporkan jumlah ini sebagai
+    <c> 1.02 + 0.0234 = 1.04</c>, dengan digit terakhir yang tidak
+    dibulatkan secara benar. Secara umum, masalah yang disebut
+    <em>galat pembulatan</em> ini akan muncul setiap kali kita menjumlahkan
+    bilangan-bilangan yang besarannya jauh berbeda.
+    <idx> galat pembulatan </idx>
     </p>
 
-    <p> Remember that Gaussian elimination, when applied to an
-    <m>n\times n</m> matrix, requires approximately <m>\frac 23
-    n^3</m> operations.  If we have a <m>1000\times1000</m> matrix,
-    performing Gaussian elimination requires roughly a billion
-    operations, and the errors introduced in each operation could
-    accumulate.  How can we have confidence in the final
-    result?  We can never completely avoid these errors, but we can
-    take steps to mitigate them.  The
-    next activity will introduce one such technique. </p>
+    <p> Ingat bahwa eliminasi Gauss, ketika diterapkan pada matriks
+    <m>n\times n</m>, memerlukan sekitar <m>\frac 23
+    n^3</m> operasi.
+    Jika kita memiliki matriks <m>1000\times1000</m>, pelaksanaan
+    eliminasi Gauss memerlukan kira-kira satu miliar operasi, dan galat
+    yang muncul pada setiap operasi dapat terakumulasi. Bagaimana kita
+    dapat memercayai hasil akhirnya? Kita tidak pernah dapat sepenuhnya
+    menghindari galat ini, tetapi kita dapat mengambil langkah-langkah
+    untuk menguranginya. Aktivitas berikut akan memperkenalkan salah satu
+    teknik tersebut. </p>
 
     <activity>
       <statement>
-      <p> Suppose we have a hypothetical computer that represents
-      numbers using only three decimal digits.
-      We will consider the linear system
+      <p> Misalkan kita memiliki komputer hipotetis yang menyatakan
+      bilangan dengan menggunakan hanya tiga digit desimal.
+      Kita akan memperhatikan sistem linear
       <md>
 	\begin{alignedat}{3}
 	0.0001x \amp  {}+{}  \amp y \amp  {}={}  \amp 1 \\
@@ -243,7 +247,7 @@
       </md>
       <ol marker="a.">
 	<li><p> 
-	  Show that this system has the unique solution
+	  Tunjukkan bahwa sistem ini memiliki solusi tunggal
 	  <md>
 	    \begin{aligned}
 	    x \amp {}={} \frac{10000}{9999} = 1.00010001\ldots, \\
@@ -252,70 +256,67 @@
 	  </md>
 	</p></li>
 
-	<li><p> If we represent this solution inside our computer that
-	only holds 3 decimal digits, what do we find for the solution?
-	This is the best that we can hope to find using our computer.
+	<li><p> Jika kita menyatakan solusi ini di dalam komputer yang hanya
+	dapat menyimpan 3 digit desimal, solusi apakah yang kita peroleh?
+	Inilah hasil terbaik yang dapat kita harapkan dari komputer tersebut.
 	</p></li>
 
-	<li><p> Let's imagine that we use our computer to find the
-	solution using Gaussian elimination; that is, after every
-	arithmetic operation, we keep only three decimal digits.  Our
-	first step is to multiply the first equation by 10000 and
-	subtract it from the second equation.  If we represent numbers
-	using only three decimal digits, what does this give for the
-	value of <m>y</m>?  </p></li>
+	<li><p> Bayangkan bahwa kita menggunakan komputer tersebut untuk
+	menentukan solusi dengan eliminasi Gauss; artinya, setelah setiap
+	operasi aritmetika, kita hanya mempertahankan tiga digit desimal.
+	Langkah pertama adalah mengalikan persamaan pertama dengan 10000 dan
+	mengurangkannya dari persamaan kedua. Jika bilangan dinyatakan dengan
+	hanya tiga digit desimal, nilai <m>y</m> apakah yang diperoleh?  </p></li>
 
-	<li><p> By substituting our value for <m>y</m> into the first
-	equation, what do we find for <m>x</m>?</p></li>
+	<li><p> Dengan menyubstitusikan nilai <m>y</m> yang kita peroleh ke
+	persamaan pertama, nilai <m>x</m> apakah yang diperoleh?</p></li>
 
-	<li><p> Compare the solution we find on our computer with the
-	actual solution and assess the quality of the
-	approximation.</p></li>
+	<li><p> Bandingkan solusi yang diperoleh komputer dengan solusi
+	sebenarnya dan nilailah kualitas hampirannya.</p></li>
 
-	<li><p> Let's now modify the linear system by simplying
-	interchanging the equations:
+	<li><p> Sekarang mari kita ubah sistem linear tersebut dengan sekadar
+	mempertukarkan kedua persamaannya:
 	<md>
 	  \begin{alignedat}{3}
 	  x \amp  {}+{}  \amp y \amp  {}={}  \amp 2 \\
 	  0.0001x \amp  {}+{}  \amp y \amp  {}={}  \amp 1\text{.} \\
 	  \end{alignedat}
 	</md>
-	Of course, this doesn't change the actual solution.  Let's
-	imagine we 
-	use our computer to find the solution using Gaussian
-	elimination.  Perform the first step where we multiply the
-	first equation by 0.0001 and subtract from the second
-	equation.  What does this give for <m>y</m> if we represent
-	numbers using only three decimal digits?</p></li>
+	Tentu saja, hal ini tidak mengubah solusi sebenarnya. Bayangkan kita
+	menggunakan komputer tersebut untuk menentukan solusi dengan eliminasi
+	Gauss. Lakukan langkah pertama dengan mengalikan persamaan pertama
+	dengan 0.0001 dan mengurangkannya dari persamaan kedua. Nilai <m>y</m>
+	apakah yang diperoleh jika bilangan dinyatakan dengan hanya tiga digit
+	desimal?</p></li>
 
-	<li><p> Substitute the value you found for <m>y</m> into the
-	first equation and solve for <m>x</m>.  Then compare the
-	approximate solution found with our hypothetical computer to
-	the exact solution. </p></li>
+	<li><p> Substitusikan nilai <m>y</m> yang Anda peroleh ke persamaan
+	pertama dan tentukan <m>x</m>. Kemudian bandingkan solusi hampiran
+	yang diperoleh komputer hipotetis tersebut dengan solusi eksaknya.
+	</p></li>
 
-	<li><p> Which approach produces the most accurate
-	approximation? </p></li>
+	<li><p> Pendekatan manakah yang menghasilkan hampiran paling akurat?
+	</p></li>
 	
       </ol></p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> We may find this result by forming the augmented
-	  matrix
+	  <li><p> Kita dapat memperoleh hasil ini dengan membentuk matriks
+	  diperbesar
 	  <md>
 	    \left[\begin{array}{rr|r}
 	    \frac1{10000} \amp 1 \amp 1 \\
 	    1 \amp 1 \amp 2 \\
 	    \end{array}\right]
 	  </md>
-	  and row reducing. </p></li>
+	  dan melakukan reduksi baris. </p></li>
 
-	  <li><p> The solution would be rounded to <m>x=1.00</m>
-	  and <m>y=1.00</m>.</p></li>
+	  <li><p> Solusinya akan dibulatkan menjadi <m>x=1.00</m>
+	  dan <m>y=1.00</m>.</p></li>
 
-	  <li><p> We first multiply the first row by <m>-10000</m> and
-	  add to the second row.  This gives
+	  <li><p> Pertama, kita mengalikan baris pertama dengan
+	  <m>-10000</m> dan menambahkannya ke baris kedua. Hal ini menghasilkan
 	  <md>
 	    \begin{array}{l}
 	    \left[\begin{array}{rr|r}
@@ -335,10 +336,10 @@
 	    \text{.}
 	    \end{array}
 	  </md>
-	  This tells us that <m>y\approx 1</m>.</p></li>
+	  Hal ini menunjukkan bahwa <m>y\approx 1</m>.</p></li>
 
-	  <li><p> The next steps in the Gaussian elimination algorithm
-	  give us
+	  <li><p> Langkah-langkah selanjutnya dalam algoritma eliminasi Gauss
+	  menghasilkan
 	  <md>
 	    \left[\begin{array}{rr|r}
 	    0.0001 \amp 0 \amp 0 \\
@@ -350,14 +351,14 @@
 	    0 \amp 1 \amp 1 \\
 	    \end{array}\right]
 	  </md>
-	  so have the approximation solution <m>x=0.00</m> and
+	  sehingga kita memperoleh solusi hampiran <m>x=0.00</m> dan
 	  <m>y=1.00</m>.  </p></li>
 
-	  <li><p> This compares to the actual solution, as represented
-	  in our computer, as <m>x=1.00</m> and <m>y=1.00</m>.
-	  Notice that the value of <m>x</m> differs considerably. </p></li>
+	  <li><p> Sementara itu, solusi sebenarnya, sebagaimana dinyatakan
+	  di dalam komputer, adalah <m>x=1.00</m> dan <m>y=1.00</m>.
+	  Perhatikan bahwa nilai <m>x</m> berbeda cukup jauh. </p></li>
 
-	  <li><p> Now we have
+	  <li><p> Sekarang kita memperoleh
 	  <md>
 	    \begin{array}{rcl}
 	    \left[\begin{array}{rr|r}
@@ -376,51 +377,50 @@
 	    \end{array}\right]\text{,}
 	    \end{array}
 	  </md>
-	  which gives <m>y=1.00</m>. </p></li>
+	  yang menghasilkan <m>y=1.00</m>. </p></li>
 
-	  <li><p> Performing one more row operation gives us
+	  <li><p> Melakukan satu operasi baris lagi menghasilkan
 	  <md>
 	    \left[\begin{array}{rr|r}
 	    1 \amp 0 \amp 1 \\
 	    0 \amp 1 \amp 1 \\
 	    \end{array}\right]\text{,}
 	  </md>
-	  which shows the approximate solution as <m>x=1.00</m> and
+	  yang menunjukkan solusi hampiran <m>x=1.00</m> dan
 	  <m>y=1.00</m>. </p></li>
 
-	  <li><p> The second approach gives an approximate solution
-	  that is as accurate as possible given the computer's limited
-	  ability to store digits. </p></li>
+	  <li><p> Pendekatan kedua memberikan solusi hampiran seakurat mungkin
+	  dengan mempertimbangkan keterbatasan komputer dalam menyimpan digit.
+	  </p></li>
 	</ol></p>
       </solution>
     </activity>
 
-    <p> This activity demonstrates how the practical aspects of
-    computing differ from the theoretical.  We know that the order in
-    which we write the equations has no effect on the solution space;
-    row interchange is one of our three allowed row operations in the
-    Gaussian elimination algorithm.  However, when we are only able to
-    perform arithmetic operations approximately, applying row
-    interchanges can dramatically improve the accuracy of our
-    approximations. </p>
+    <p> Aktivitas ini menunjukkan perbedaan antara aspek praktis dan
+    teoretis dalam komputasi. Kita mengetahui bahwa urutan penulisan
+    persamaan tidak memengaruhi ruang solusi; pertukaran baris merupakan
+    salah satu dari tiga operasi baris yang diperbolehkan dalam algoritma
+    eliminasi Gauss. Namun, ketika kita hanya dapat melakukan operasi
+    aritmetika secara hampiran, menerapkan pertukaran baris dapat
+    meningkatkan keakuratan hampiran secara drastis. </p>
 
-    <p> If we could compute the solution exactly, we find
+    <p> Jika kita dapat menghitung solusi secara eksak, kita memperoleh
     <md>
       x = 1.00010001\ldots, \qquad
       y =  0.99989998\ldots\text{.}
     </md>
-    Since our hypothetical computer represents numbers using only
-    three decimal digits, our computer finds
+    Karena komputer hipotetis kita menyatakan bilangan dengan hanya tiga
+    digit desimal, komputer tersebut memperoleh
     <md>
       x \approx 1.00, \qquad y \approx 1.00.
     </md>
-    This is the best we can hope to do with our computer since it is
-    impossible to represent the solution exactly.
+    Inilah hasil terbaik yang dapat kita harapkan dari komputer tersebut
+    karena solusi itu tidak mungkin dinyatakan secara eksak.
     </p>
 
-    <p> When the equations are written in their original order and we
-    multiply the first equation by 10000 and subtract from the second,
-    we find
+    <p> Ketika persamaan ditulis dalam urutan semula, lalu persamaan
+    pertama dikalikan dengan 10000 dan dikurangkan dari persamaan kedua,
+    kita memperoleh
     <md>
       \begin{aligned}
       (1-10000)y \amp {}={}2-10000 \\
@@ -431,22 +431,22 @@
     </md>
     </p>
 
-    <p> In fact, we find the same value for <m>y</m> when we
-    interchange the equations.  Here we multiply the first equation by
-    0.0001 and subtract from the second equation.  We then find
+    <p> Bahkan, kita memperoleh nilai <m>y</m> yang sama ketika kedua
+    persamaan dipertukarkan. Di sini, kita mengalikan persamaan pertama
+    dengan 0.0001 dan mengurangkannya dari persamaan kedua. Kita kemudian
+    memperoleh
     <md>
       \begin{aligned}
-      (1-0.0001)y \amp {}={}2-0.0001 \\
-      -0.9999 y \amp {}={} -0.9998 \\
-      -y\amp {}\approx{} -1.00 \\
+      (1-0.0001)y \amp {}={}1-0.0002 \\
+      0.9999 y \amp {}={} 0.9998 \\
       y \amp {}\approx{} 1.00\text{.} \\
       \end{aligned}
     </md>
     </p>
 
-    <p> The difference occurs when we substitute <m>y\approx 1</m>
-    into the first equation.  When the equations are written in their
-    original order, we have
+    <p> Perbedaannya muncul ketika kita menyubstitusikan <m>y\approx 1</m>
+    ke persamaan pertama. Ketika persamaan ditulis dalam urutan semula,
+    kita memperoleh
     <md>
       \begin{aligned}
       0.0001x + 1.00 \amp {}\approx{} 1.00 \\
@@ -454,36 +454,36 @@
       x \amp {}\approx{} 0.00\text{.} \\
       \end{aligned}
     </md>
-    When the equations are written in their original order, we find
-    the solution <m>x\approx 0.00, y \approx 1.00</m>. </p>
+    Dengan urutan persamaan semula, kita memperoleh solusi
+    <m>x\approx 0.00, y \approx 1.00</m>. </p>
 
-    <p> When we write the equation in the opposite order, however,
-    substituting <m>y\approx 1</m> into the first equation gives
+    <p> Namun, ketika kita menulis persamaan dalam urutan sebaliknya,
+    menyubstitusikan <m>y\approx 1</m> ke persamaan pertama menghasilkan
     <md>
       \begin{aligned}
       x + 1.00 \amp {}\approx{} 2.00 \\
       x \amp {}\approx{} 1.00\text{.} \\
       \end{aligned}
     </md>
-    In this case, we find the approximate solution <m>x\approx 1.00,
-    y\approx1.00</m>, which is the most accurate solution that our
-    hypothetical computer can find.  Simply interchanging the order of
-    the equation produces a much more accurate solution.</p>
+    Dalam hal ini, kita memperoleh solusi hampiran <m>x\approx 1.00,
+    y\approx1.00</m>, yaitu solusi paling akurat yang dapat diperoleh
+    komputer hipotetis kita. Sekadar mempertukarkan urutan persamaan
+    menghasilkan solusi yang jauh lebih akurat.</p>
 
     <sidebyside widths="60% 40%">
-      <p>We can understand why this works graphically.  Each equation
-      represents a line in the plane, and the solution is the
-      intersection point.  Notice that the slopes of these lines
-      differ considerably.
+      <p>Kita dapat memahami secara grafis mengapa hal ini berhasil.
+      Setiap persamaan menyatakan sebuah garis pada bidang, dan solusinya
+      adalah titik perpotongan. Perhatikan bahwa gradien kedua garis ini
+      sangat berbeda.
       </p>
       <image>
         <shortdescription>
-          Two lines in the plane intersecting at a point.
+          Dua garis pada bidang yang berpotongan di sebuah titik.
         </shortdescription>
         <description>
-          <p>The graph of the two lines <m>x+y=2</m> and
-          <m>0.0001x+y=1</m>.  These lines intersect at and
-          approximately <m>45</m> degree angle.</p>
+          <p>Grafik dua garis <m>x+y=2</m> dan
+          <m>0.0001x+y=1</m>. Kedua garis ini berpotongan dengan sudut
+          kira-kira <m>45</m> derajat.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-partial-pivot-ex">
@@ -492,29 +492,28 @@
       </image>
     </sidebyside>
 
-    <p> When the equations are written in their original order, we
-    substitute <m>y\approx1</m> into the equation
-    <m>0.00001x + y = 1</m>, which is a nearly horizontal line.  Along
-    this line, a small change in <m>y</m> leads to a large change in
-    <m>x</m>.  The slight difference in our approximation <m>y\approx
-    1</m> from the exact value <m>y=0.9998999\ldots</m> leads to a
-    large difference in the approximation <m>x\approx0</m> from the
-    exact value <m>x=1.00010001\ldots</m>.
+    <p> Ketika persamaan ditulis dalam urutan semula, kita
+    menyubstitusikan <m>y\approx1</m> ke persamaan
+    <m>0.0001x + y = 1</m>, yang menyatakan garis hampir horizontal.
+    Pada garis ini, perubahan kecil pada <m>y</m> mengakibatkan perubahan
+    besar pada <m>x</m>. Perbedaan kecil antara hampiran <m>y\approx
+    1</m> dan nilai eksak <m>y=0.9998999\ldots</m> mengakibatkan perbedaan besar
+    antara hampiran <m>x\approx0</m> dan nilai eksak
+    <m>x=1.00010001\ldots</m>.
     </p>
 
-    <p> If we exchange the order in which the equations are written,
-    we substitute our approximation <m>y\approx 1</m> into the
-    equation <m>x+y=2</m>.  Notice that the slope of the associated
-    line is <m>-1</m>.  On this line, a small change in <m>y</m> leads
-    to a relatively small change in <m>x</m> as well.  Therefore, the
-    difference in our approximation <m>y\approx1</m> from the exact
-    value leads to only a small difference in the approximation
-    <m>x\approx1</m> from the exact value. </p>
+    <p> Jika kita mempertukarkan urutan penulisan persamaan, kita
+    menyubstitusikan hampiran <m>y\approx 1</m> ke persamaan
+    <m>x+y=2</m>. Perhatikan bahwa gradien garis terkait adalah
+    <m>-1</m>. Pada garis ini, perubahan kecil pada <m>y</m> juga
+    mengakibatkan perubahan yang relatif kecil pada <m>x</m>. Oleh karena
+    itu, perbedaan antara hampiran <m>y\approx1</m> dan nilai eksaknya
+    hanya mengakibatkan perbedaan kecil antara hampiran <m>x\approx1</m>
+    dan nilai eksaknya. </p>
 
-    <p> This example motivates the technique that computers usually
-    use to perform Gaussian elimation.  We only need to
-    perform a row interchange when a zero occurs in a pivot position,
-    such as
+    <p> Contoh ini memotivasi teknik yang biasanya digunakan komputer
+    untuk melakukan eliminasi Gauss. Kita hanya perlu melakukan
+    pertukaran baris ketika terdapat nol pada posisi pivot, seperti
     <md>
       \left[\begin{array}{rrrr}
       1 \amp -1 \amp 2 \amp 2 \\
@@ -522,12 +521,11 @@
       0 \amp 2 \amp 2 \amp -3 \\
       \end{array}\right]
     </md>.
-    However, we will perform a row interchange to put the entry having
-    the largest possible absolute value into the pivot position.
-    For instance, when performing Gaussian elimination on the
-    following matrix, we begin by interchanging the first and third
-    rows so that the upper left entry has the largest possible
-    absolute value.
+    Namun, kita akan melakukan pertukaran baris untuk menempatkan entri
+    dengan nilai absolut terbesar yang mungkin pada posisi pivot.
+    Misalnya, ketika melakukan eliminasi Gauss pada matriks berikut,
+    kita mulai dengan mempertukarkan baris pertama dan ketiga agar entri
+    kiri atas memiliki nilai absolut terbesar yang mungkin.
     <md>
       \left[\begin{array}{rrrr}
       2 \amp 1 \amp 2 \amp 3 \\
@@ -541,39 +539,41 @@
       2 \amp 1 \amp 2 \amp 3 \\
       \end{array}\right]\text{.}
     </md>
-      <idx> partial pivoting </idx>
-    This technique is called <em>partial pivoting</em>, and it means
-    that, in practice, we will perform many more row interchange
-    operations than we typically do when computing exactly by hand.
+      <idx> pivot parsial </idx>
+    Teknik ini disebut <em>pivot parsial</em>. Artinya, dalam praktiknya
+    kita akan melakukan jauh lebih banyak operasi pertukaran baris
+    daripada yang biasanya dilakukan ketika menghitung secara eksak
+    dengan tangan.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> <m>LU</m> factorizations </title>
+    <title> Faktorisasi <m>LU</m> </title>
 
-    <p> In <xref ref="subsec-compute-effort" />, we saw that the number
-    of arithmetic operations needed to perform Gaussian elimination on
-    an <m>n\times n</m> matrix is about <m>\frac23 n^3</m>.  This
-    means that a <m>1000\times1000</m> matrix, requires about two
-    thirds of a billion operations.  </p>
+    <p> Dalam <xref ref="subsec-compute-effort" />, kita melihat bahwa
+    banyaknya operasi aritmetika yang diperlukan untuk melakukan
+    eliminasi Gauss pada matriks <m>n\times n</m> adalah sekitar
+    <m>\frac23 n^3</m>. Artinya, matriks <m>1000\times1000</m>
+    memerlukan sekitar dua pertiga miliar operasi.  </p>
 
-    <p> Suppose that we have two equations, <m>A\xvec = \bvec_1</m> and
-    <m>A\xvec = \bvec_2</m>, that we would like to solve.  Usually, we
-    would form augmented matrices
+    <p> Misalkan kita ingin menyelesaikan dua persamaan,
+    <m>A\xvec = \bvec_1</m> dan <m>A\xvec = \bvec_2</m>. Biasanya, kita
+    akan membentuk matriks diperbesar
     <m>\left[\begin{array}{c|c} A \amp \bvec_1 \\ \end{array}\right]</m>
-    and
+    dan
     <m>\left[\begin{array}{c|c} A \amp \bvec_2 \\ \end{array}\right]</m>
-    and apply Gaussian elimination.  Of course, the steps we perform
-    in these two computations are nearly identical.  Is there a way
-    to store some of the computation we perform in reducing 
+    dan menerapkan eliminasi Gauss. Tentu saja, langkah-langkah dalam
+    kedua perhitungan ini hampir identik. Adakah cara untuk menyimpan
+    sebagian perhitungan yang dilakukan ketika mereduksi
     <m>\left[\begin{array}{c|c} A \amp \bvec_1 \\ \end{array}\right]</m>
-    and reuse it in solving subsequent equations?  The next activity
-    will point us in the right direction.</p>
+    dan menggunakannya kembali untuk menyelesaikan persamaan-persamaan
+    berikutnya? Aktivitas selanjutnya akan mengarahkan kita menuju cara
+    tersebut.</p>
 
     <activity>
       <statement>
-      <p> We will consider the matrix
+      <p> Kita akan memperhatikan matriks
       <md>
 	A = \left[\begin{array}{rrr}
 	1 \amp 2 \amp 1 \\
@@ -581,11 +581,10 @@
 	3 \amp 7 \amp 4 \\
 	\end{array}\right]
       </md>
-      and begin performing Gaussian elimination without using partial
-      pivoting.  
+      dan mulai melakukan eliminasi Gauss tanpa menggunakan pivot parsial.
       <ol marker="a.">
-	<li> <p> Perform two row replacement operations to find the
-	row equivalent matrix
+	<li> <p> Lakukan dua operasi penggantian baris untuk menentukan
+	matriks yang ekuivalen baris
 	<md>
 	  A' = \left[\begin{array}{rrr}
 	  1 \amp 2 \amp 1 \\
@@ -593,12 +592,12 @@
 	  0 \amp 1 \amp 1 \\
 	  \end{array}\right]\text{.}
 	</md>
-	Find elementary matrices <m>E_1</m> and <m>E_2</m> that
-	perform these two operations so that <m>E_2E_1 A = A'</m>.
+	Tentukan matriks elementer <m>E_1</m> dan <m>E_2</m> yang
+	melakukan kedua operasi ini sedemikian sehingga <m>E_2E_1 A = A'</m>.
 	</p></li>
 
-	<li><p> Perform a third row replacement to find the upper
-	triangular matrix
+	<li><p> Lakukan operasi penggantian baris ketiga untuk menentukan
+	matriks segitiga atas
 	<md>
 	  U = \left[\begin{array}{rrr}
 	  1 \amp 2 \amp 1 \\
@@ -606,13 +605,14 @@
 	  0 \amp 0 \amp 1 \\
 	  \end{array}\right]\text{.}
 	</md>
-	Find the elementary matrix <m>E_3</m> such that <m>E_3E_2E_1A
+	Tentukan matriks elementer <m>E_3</m> sedemikian sehingga
+	<m>E_3E_2E_1A
 	= U</m>.  </p></li>
 
-	<li><p> We can write <m>A=E_1^{-1}E_2^{-1}E_3^{-1} U</m>.  
-	Find the inverse matrices <m>E_1^{-1}</m>,
-	<m>E_2^{-1}</m>, and <m>E_3^{-1}</m> and the product
-	<m>L = E_1^{-1}E_2^{-1}E_3^{-1}</m>.  Then verify that
+	<li><p> Kita dapat menuliskan
+	<m>A=E_1^{-1}E_2^{-1}E_3^{-1} U</m>. Tentukan matriks-matriks invers
+	<m>E_1^{-1}</m>, <m>E_2^{-1}</m>, dan <m>E_3^{-1}</m>, serta hasil
+	kali <m>L = E_1^{-1}E_2^{-1}E_3^{-1}</m>. Kemudian verifikasikan bahwa
 	<m>A=LU</m>.</p>
 
 	<sage>
@@ -622,21 +622,21 @@
 
 	</li>
 
-	<li><p> Suppose that we want to solve the equation
-	<m>A\xvec = \bvec = \threevec4{-7}{12}</m>.  We will write
+	<li><p> Misalkan kita ingin menyelesaikan persamaan
+	<m>A\xvec = \bvec = \threevec4{-7}{12}</m>. Kita akan menuliskan
 	<md>
 	  A\xvec = LU\xvec = L(U\xvec) = \bvec
 	</md>
-	and introduce an unknown vector <m>\cvec</m> such that
-	<m>U\xvec = \cvec</m>.  Find <m>\cvec</m> by
-	noting that <m>L\cvec = \bvec</m> and solving this equation.
+	dan memperkenalkan vektor tak diketahui <m>\cvec</m> sedemikian
+	sehingga <m>U\xvec = \cvec</m>. Tentukan <m>\cvec</m> dengan
+	memperhatikan bahwa <m>L\cvec = \bvec</m> dan menyelesaikan persamaan ini.
 	</p></li>
 
-	<li><p> Now that we have found <m>\cvec</m>, find <m>\xvec</m>
-	by solving <m>U\xvec = \cvec</m>. </p></li> 
+	<li><p> Setelah menentukan <m>\cvec</m>, tentukan <m>\xvec</m>
+	dengan menyelesaikan <m>U\xvec = \cvec</m>. </p></li>
 
-	<li><p> Using the factorization <m>A=LU</m> and this two-step
-	process, solve the equation 
+	<li><p> Dengan menggunakan faktorisasi <m>A=LU</m> dan proses dua
+	langkah ini, selesaikan persamaan
 	<m>A\xvec = \threevec{2}{-2}{7}</m>. </p></li>
 
       </ol></p>
@@ -644,7 +644,7 @@
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> We have
+	  <li><p> Kita memperoleh
 	  <md>
 	    E_1 =
 	    \left[\begin{array}{rrr}
@@ -660,7 +660,7 @@
 	  </md>
 	  </p></li>
 
-	  <li><p> The third row replacement is performed by
+	  <li><p> Operasi penggantian baris ketiga dilakukan oleh
 	  <md>
 	    E_3 = \left[\begin{array}{rrr}
 	    1 \amp 0 \amp 0 \\
@@ -670,7 +670,7 @@
 	  </md>
 	  </p></li>
 
-	  <li><p> The inverse matrices are found to be
+	  <li><p> Matriks-matriks inversnya adalah
 	  <md>
 	    E_1^{-1}=
 	    \left[\begin{array}{rrr}
@@ -691,39 +691,40 @@
 	    0 \amp 1 \amp 1 \\
 	    \end{array}\right]
 	  </md>
-	  giving <m>
+	  yang menghasilkan <m>
 	  L = E_1^{-1}E_2^{-1}E_3^{-1} =
 	  \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
 	  -2 \amp 1 \amp 0 \\
 	  3 \amp 1 \amp 1
 	  \end{array}\right]
-	  </m> so that <m>A = LU</m>. </p></li>
+	  </m> sehingga <m>A = LU</m>. </p></li>
 
-	  <li><p> Noting that <m>L\cvec=\bvec</m>, we find
+	  <li><p> Dengan memperhatikan bahwa <m>L\cvec=\bvec</m>, kita memperoleh
 	  <m>\cvec=\threevec41{-1}</m>. </p></li>
 
-	  <li><p> To find <m>\xvec</m>, we solve the equation
-	  <m>U\xvec=\cvec</m> to obtain
+	  <li><p> Untuk menentukan <m>\xvec</m>, kita menyelesaikan persamaan
+	  <m>U\xvec=\cvec</m> sehingga memperoleh
 	  <m>\xvec=\threevec31{-1}</m>. </p></li>
 
-	  <li><p> We solve <m>L\cvec=\threevec{2}{-2}{7}</m> to find
-	  <m>\cvec=\threevec22{-1}</m> and <m>U\xvec=\cvec</m> to find
+	  <li><p> Kita menyelesaikan <m>L\cvec=\threevec{2}{-2}{7}</m> untuk
+	  memperoleh <m>\cvec=\threevec22{-1}</m>, lalu menyelesaikan
+	  <m>U\xvec=\cvec</m> untuk memperoleh
 	  <m>\xvec=\threevec{-1}{2}{-1}</m>. </p></li>
 	</ol></p>
       </solution>
     </activity>
 
-    <p> This activity introduces a method for factoring a matrix
-    <m>A</m> as a product of two triangular matrices, <m>A=LU</m>,
-    where <m>L</m> is lower triangular and <m>U</m> is upper
-    triangular.  The key to finding this factorization is to represent
-    the row operations that we apply in the Gaussian elimination algorithm
-    through multiplication by elementary matrices.  </p>
+    <p> Aktivitas ini memperkenalkan metode untuk memfaktorkan matriks
+    <m>A</m> sebagai hasil kali dua matriks segitiga, <m>A=LU</m>, dengan
+    <m>L</m> segitiga bawah dan <m>U</m> segitiga atas. Kunci untuk
+    menentukan faktorisasi ini adalah menyatakan operasi-operasi baris
+    yang kita terapkan dalam algoritma eliminasi Gauss melalui perkalian
+    dengan matriks elementer.  </p>
 
     <example xml:id="example-LU">
       <p>
-	Suppose we have the equation 
+	Misalkan kita memiliki persamaan
 	<md>
 	  \begin{bmatrix}
 	  2 \amp -3 \amp 1 \\
@@ -732,24 +733,22 @@
 	  \end{bmatrix}
 	  \xvec = \cthreevec8{-13}8,
 	</md>
-	which we write in the form <m>A\xvec = \bvec</m>.  We begin by
-	applying the Gaussian elimination algorithm to find an
-	<m>LU</m> factorization of <m>A</m>.
+	yang kita tulis dalam bentuk <m>A\xvec = \bvec</m>. Kita mulai dengan
+	menerapkan algoritma eliminasi Gauss untuk menentukan faktorisasi
+	<m>LU</m> dari <m>A</m>.
       </p>
 
       <p>
-	The first step is to multiply the first row of <m>A</m> by
-	<m>2</m> and 
-	add it to the second row.  The elementary matrix
+	Langkah pertama adalah mengalikan baris pertama <m>A</m> dengan
+	<m>2</m> dan menambahkannya ke baris kedua. Matriks elementer
 	<md>
 	  E_1 = \begin{bmatrix}
 	  1 \amp 0 \amp 0 \\
 	  2 \amp 1 \amp 0 \\
-	  0 \amp 0 \amp 0 \\
+	  0 \amp 0 \amp 1 \\
 	  \end{bmatrix}
 	</md>
-	performs this operation
-	so that <m>E_1A = \begin{bmatrix}
+	melakukan operasi ini sehingga <m>E_1A = \begin{bmatrix}
 	2 \amp -3 \amp 1 \\
 	0 \amp -1 \amp 2 \\
 	2 \amp -2 \amp 2
@@ -758,7 +757,7 @@
       </p>
 
       <p>
-	We next apply matrices
+	Selanjutnya, kita menerapkan matriks
 	<md>
 	  E_2 = \begin{bmatrix}
 	  1 \amp 0 \amp 0 \\
@@ -771,7 +770,7 @@
 	  0 \amp 1 \amp 1
 	  \end{bmatrix}
 	</md>
-	to obtain the upper triangular matrix <m>U = E_3E_2E_1 A =
+	untuk memperoleh matriks segitiga atas <m>U = E_3E_2E_1 A =
 	\begin{bmatrix} 
 	2 \amp -3 \amp 1 \\
 	0 \amp -1 \amp 2 \\
@@ -781,7 +780,7 @@
       </p>
 
       <p>
-	We can write <m>U = (E_3E_2E_1)A</m>, which tells us that
+	Kita dapat menuliskan <m>U = (E_3E_2E_1)A</m>, yang menunjukkan bahwa
 	<md>
 	  A = (E_3E_2E_1)^{-1}U  = \begin{bmatrix}
 	  1 \amp 0 \amp 0 \\
@@ -789,7 +788,7 @@
 	  1 \amp -1 \amp 1
 	  \end{bmatrix} U = LU.
 	</md>
-	That is, we have
+	Dengan kata lain, kita memperoleh
 	<md>
 	  A = LU =
 	  \begin{bmatrix}
@@ -803,48 +802,46 @@
 	  0 \amp 0 \amp 3
 	  \end{bmatrix}.
 	</md>
-	Notice that the matrix <m>L</m> is lower triangular, a result
-	of the fact that the elementary matrices <m>E_1</m>,
-	<m>E_2</m>, and <m>E_3</m> are lower triangular.
+	Perhatikan bahwa matriks <m>L</m> segitiga bawah. Hal ini merupakan
+	akibat dari fakta bahwa matriks elementer <m>E_1</m>, <m>E_2</m>,
+	dan <m>E_3</m> juga segitiga bawah.
       </p>
 
       <p>
-	Now that we have factored <m>A=LU</m> into two triangular
-	matrices, we can solve the equation <m>A\xvec = \bvec</m> by
-	solving two triangular systems.  We write
+	Setelah memfaktorkan <m>A=LU</m> menjadi dua matriks segitiga, kita
+	dapat menyelesaikan persamaan <m>A\xvec = \bvec</m> dengan menyelesaikan
+	dua sistem segitiga. Kita menuliskan
 	<md>
 	  A\xvec = L(U\xvec) = \bvec
 	</md>
-	and define the unknown vector <m>\cvec = U\xvec</m>, which is
-	determined by the equation <m>L\cvec = \bvec</m>.
-	Because
-	<m>L</m> is lower triangular, we find the solution using
-	forward substitution, <m>\cvec = \threevec833</m>.  Finally,
-	we find <m>\xvec</m>, the solution to our original system
-	<m>A\xvec = \bvec</m>, by applying back substitution to solve
-	<m>U\xvec = \cvec</m>.  This gives <m>\xvec =
+	dan mendefinisikan vektor tak diketahui <m>\cvec = U\xvec</m>, yang
+	ditentukan oleh persamaan <m>L\cvec = \bvec</m>. Karena <m>L</m>
+	segitiga bawah, kita menentukan solusinya dengan substitusi maju,
+	<m>\cvec = \threevec833</m>. Terakhir, kita menentukan <m>\xvec</m>,
+	yaitu solusi sistem semula <m>A\xvec = \bvec</m>, dengan menerapkan
+	substitusi mundur untuk menyelesaikan <m>U\xvec = \cvec</m>. Hal ini
+	menghasilkan <m>\xvec =
 	\threevec2{-1}1</m>. 
       </p>
 
       <p>
-	If we want to solve <m>A\xvec = \bvec</m> for a different
-	right-hand side <m>\bvec</m>, we can simply repeat this two-step
-	process. 
+	Jika kita ingin menyelesaikan <m>A\xvec = \bvec</m> untuk ruas kanan
+	<m>\bvec</m> yang berbeda, kita cukup mengulangi proses dua langkah ini.
       </p>
 
     </example>
 
     <p>
-      An <m>LU</m> factorization allow us to trade in one equation
-      <m>A\xvec = \bvec</m> for two simpler equations
+      Faktorisasi <m>LU</m> memungkinkan kita mengganti satu persamaan
+      <m>A\xvec = \bvec</m> dengan dua persamaan yang lebih sederhana
       <md>
 	\begin{aligned}
 	L\cvec \amp = \bvec \\
 	U\xvec \amp = \cvec. \\
 	\end{aligned}
       </md>
-      For instance, the equation <m>L\cvec = \bvec</m> in our example
-      has the form
+      Misalnya, persamaan <m>L\cvec = \bvec</m> dalam contoh kita
+      berbentuk
       <md>
 	\left[\begin{array}{rrr}
 	1 \amp 0 \amp 0 \\
@@ -852,38 +849,37 @@
 	1 \amp -1 \amp 1
 	\end{array}\right]\cvec = \threevec8{-13}8\text{.}
       </md>
-      Because <m>L</m> is a lower-triangular matrix, 
-      we can read off the first component of
-      <m>\cvec</m> directly from the equations:  <m>c_1 = 8</m>.  We
-      then have <m>-2c_1+c_2 = -13</m>, which gives <m>c_2 = 3</m>, and
-      <m>c_1 - c_2 + c_3 = 8</m>, which gives <m>c_3=3</m>.  
-      Solving a triangular system is simplified because we 
-      only need to perform a sequence of
-      substitutions.
+      Karena <m>L</m> merupakan matriks segitiga bawah, kita dapat
+      langsung membaca komponen pertama <m>\cvec</m> dari persamaan:
+      <m>c_1 = 8</m>. Selanjutnya, kita memperoleh
+      <m>-2c_1+c_2 = -13</m>, yang menghasilkan <m>c_2 = 3</m>, dan
+      <m>c_1 - c_2 + c_3 = 8</m>, yang menghasilkan <m>c_3=3</m>.
+      Penyelesaian sistem segitiga lebih sederhana karena kita hanya
+      perlu melakukan serangkaian substitusi.
     </p>
     
     <p>
-      In fact, solving an equation with an <m>n\times n</m> triangular
-      matrix requires approximately <m>\frac 12 n^2</m> operations.
-      Once we have the factorization <m>A=LU</m>, we solve the
-      equation <m>A\xvec=\bvec</m> by solving two equations involving
-      triangular matrices, which requires about <m>n^2</m> operations.
-      For example, if <m>A</m> is a <m>1000\times1000</m> matrix, we
-      solve the equation <m>A\xvec = \bvec</m> using about one million
-      steps.  The compares with roughly a billion operations 
-      needed to perform Gaussian elimination, which represents a
-      significant savings.  Of course, we have to first find the
-      <m>LU</m> factorization of <m>A</m> and this requires roughly
-      the same amount of work as performing Gaussian elimination.
-      However, once we have the <m>LU</m> factorization, we can use it
-      to solve <m>A\xvec=\bvec</m> for different right hand sides
-      <m>\bvec</m>.
+      Bahkan, penyelesaian persamaan dengan matriks segitiga
+      <m>n\times n</m> memerlukan sekitar <m>\frac 12 n^2</m> operasi.
+      Setelah memiliki faktorisasi <m>A=LU</m>, kita menyelesaikan
+      persamaan <m>A\xvec=\bvec</m> dengan menyelesaikan dua persamaan
+      yang melibatkan matriks segitiga, yang memerlukan sekitar
+      <m>n^2</m> operasi. Misalnya, jika <m>A</m> merupakan matriks
+      <m>1000\times1000</m>, kita menyelesaikan persamaan
+      <m>A\xvec = \bvec</m> dengan sekitar satu juta langkah. Bandingkan
+      hal ini dengan kira-kira satu miliar operasi yang diperlukan untuk
+      melakukan eliminasi Gauss; penghematannya sangat besar. Tentu saja,
+      kita harus terlebih dahulu menentukan faktorisasi <m>LU</m> dari
+      <m>A</m>, dan hal ini memerlukan kira-kira sebanyak kerja yang
+      diperlukan untuk melakukan eliminasi Gauss. Namun, setelah memiliki
+      faktorisasi <m>LU</m>, kita dapat menggunakannya untuk menyelesaikan
+      <m>A\xvec=\bvec</m> bagi ruas kanan <m>\bvec</m> yang berbeda-beda.
     </p>
 
-    <p> Our discussion so far has ignored one issue, however.
-    Remember that we sometimes have to perform row interchange
-    operations in addition to row replacement.  A typical row
-    interchange is represented by multiplication by a matrix such as
+    <p> Namun, pembahasan kita sejauh ini mengabaikan satu masalah.
+    Ingat bahwa kadang-kadang kita harus melakukan operasi pertukaran
+    baris selain penggantian baris. Pertukaran baris pada umumnya
+    dinyatakan dengan perkalian oleh matriks seperti
     <md>
       P = \left[\begin{array}{rrr}
       0 \amp 0 \amp 1 \\
@@ -891,33 +887,34 @@
       1 \amp 0 \amp 0 \\
       \end{array}\right]\text{,}
     </md>
-    which has the effect of interchanging the first and third rows.
-    Notice that this matrix is not triangular so performing a row
-    interchange will disrupt the structure of the <m>LU</m>
-    factorization we seek.  Without giving the details, we simply note
-    that 
-    linear algebra software packages provide a matrix <m>P</m> that
-    describes how the rows are permuted in the Gaussian elimination
-    process.  In particular, we will write <m>PA = LU</m>, where
-    <m>P</m> is a permutation matrix, <m>L</m> is lower triangular,
-    and <m>U</m> is upper triangular.
+    yang mempertukarkan baris pertama dan ketiga. Perhatikan bahwa
+    matriks ini bukan matriks segitiga, sehingga melakukan pertukaran
+    baris akan mengganggu struktur faktorisasi <m>LU</m> yang kita cari.
+    Tanpa membahas perinciannya, kita cukup memperhatikan bahwa paket
+    perangkat lunak aljabar linear menyediakan matriks <m>P</m> yang
+    mendeskripsikan cara baris-baris dipermutasikan dalam proses eliminasi
+    Gauss. Secara khusus, kita akan menuliskan <m>PA = LU</m>, dengan
+    <m>P</m> matriks permutasi, <m>L</m> segitiga bawah, dan <m>U</m>
+    segitiga atas.
     </p>
 
-    <p> Therefore, to solve the equation <m>A\xvec = \bvec</m>, we
-    first multiply both sides by <m>P</m> to obtain
+    <p> Oleh karena itu, untuk menyelesaikan persamaan
+    <m>A\xvec = \bvec</m>, pertama-tama kita mengalikan kedua ruas dengan
+    <m>P</m> sehingga memperoleh
     <md>
       PA\xvec = LU\xvec = P\bvec
     </md>.
-    That is, we multiply <m>\bvec</m> by <m>P</m> and then find
-    <m>\xvec</m> using the factorization:  <m>L\cvec = P\bvec</m> and
-    <m>U\xvec = \cvec</m>.
+    Artinya, kita mengalikan <m>\bvec</m> dengan <m>P</m>, lalu menentukan
+    <m>\xvec</m> dengan menggunakan faktorisasi tersebut:
+    <m>L\cvec = P\bvec</m> dan <m>U\xvec = \cvec</m>.
     </p>
 
     <activity>
       <statement>
-      <p> Sage will create <m>LU</m> factorizations;  once we have a
-      matrix <c>A</c>, we write <c>P, L, U = A.LU()</c> to obtain the
-      matrices <m>P</m>, <m>L</m>, and <m>U</m> such that <m>PA =
+      <p> Sage dapat membuat faktorisasi <m>LU</m>; setelah memiliki
+      matriks <c>A</c>, kita menuliskan <c>P, L, U = A.LU()</c> untuk
+      memperoleh matriks <m>P</m>, <m>L</m>, dan <m>U</m> sedemikian
+      sehingga <m>PA =
       LU</m>.</p>
       <sage>
 	<input>
@@ -925,8 +922,8 @@
       </sage>
       <p>
       <ol marker="a.">
-	<li><p> In <xref ref="example-LU"/>, we found the <m>LU</m>
-	factorization
+	<li><p> Dalam <xref ref="example-LU"/>, kita menentukan faktorisasi
+	<m>LU</m>
 	<md>
 	  A = 
 	  \begin{bmatrix}
@@ -946,34 +943,34 @@
 	  0 \amp 0 \amp 3
 	  \end{bmatrix}=LU.
 	</md>
-	Using Sage, define the matrix <m>A</m>, and then ask Sage for
-	the <m>LU</m> factorization.  What are the matrices <m>P</m>,
-	<m>L</m>, and <m>U</m>? </p>
+	Dengan menggunakan Sage, definisikan matriks <m>A</m>, lalu mintalah
+	Sage menentukan faktorisasi <m>LU</m>. Apakah matriks <m>P</m>,
+	<m>L</m>, dan <m>U</m> yang diperoleh? </p>
 
-	<p> Notice that Sage finds a different
-	<m>LU</m> factorization than we found in the previous
-	example because Sage uses partial pivoting, as
-	described in the previous section, when it performs Gaussian
-	elimination.  	
+	<p> Perhatikan bahwa Sage memperoleh faktorisasi <m>LU</m> yang
+	berbeda dari faktorisasi yang kita peroleh pada contoh sebelumnya.
+	Hal ini karena Sage menggunakan pivot parsial, seperti yang dijelaskan
+	dalam bagian sebelumnya, ketika melakukan eliminasi Gauss.
 	</p>
 	</li>
 
-	<li><p> Define the vector <m>\bvec = \threevec8{-13}{8}</m>
-	in Sage and compute <m>P\bvec</m>. </p></li>
+	<li><p> Definisikan vektor <m>\bvec = \threevec8{-13}{8}</m>
+	dalam Sage dan hitung <m>P\bvec</m>. </p></li>
 
-	<li><p> Use the matrices <c>L</c> and <c>U</c> to solve
-	<m>L\cvec = P\bvec</m> and <m>U\xvec = \cvec</m>.  You should
-	find the same solution <m>\xvec</m> that we found in the
-	previous example. </p></li>
+	<li><p> Gunakan matriks <c>L</c> dan <c>U</c> untuk menyelesaikan
+	<m>L\cvec = P\bvec</m> dan <m>U\xvec = \cvec</m>. Anda seharusnya
+	memperoleh solusi <m>\xvec</m> yang sama dengan yang diperoleh dalam
+	contoh sebelumnya. </p></li>
 
-	<li><p> Use the factorization to solve the equation <m>A\xvec
+	<li><p> Gunakan faktorisasi tersebut untuk menyelesaikan persamaan
+	<m>A\xvec
 	= \threevec9{-16}{10}</m>.  </p></li>
 
-	<li><p> How does the factorization show us that <m>A</m> is
-	invertible and that, therefore, every equation
-	<m>A\xvec=\bvec</m> has a unique solution? </p></li>
+	<li><p> Bagaimana faktorisasi tersebut menunjukkan bahwa <m>A</m>
+	invertibel sehingga setiap persamaan <m>A\xvec=\bvec</m> memiliki
+	solusi tunggal? </p></li>
 
-	<li><p> Suppose that we have the matrix
+	<li><p> Misalkan kita memiliki matriks
 	<md>
 	  B = \left[\begin{array}{rrr}
 	  3 \amp -1 \amp 2 \\
@@ -981,10 +978,11 @@
 	  2 \amp 1 \amp 3 \\
 	  \end{array}\right]
 	</md>.
-	Use Sage to find the <m>LU</m> factorization.  Explain how the
-	factorization shows that <m>B</m> is not invertible. </p></li>
+	Gunakan Sage untuk menentukan faktorisasi <m>LU</m>. Jelaskan bagaimana
+	faktorisasi tersebut menunjukkan bahwa <m>B</m> tidak invertibel.
+	</p></li>
 
-	<li><p> Consider the matrix
+	<li><p> Perhatikan matriks
 	<md>
 	  C = \left[\begin{array}{rrrr}
 	  -2 \amp 1 \amp 2 \amp -1 \\
@@ -992,16 +990,16 @@
 	  3 \amp 2 \amp -1 \amp 0 \\
 	  \end{array}\right]
 	</md>
-	and find its <m>LU</m> factorization.  Explain why <m>C</m>
-	and <m>U</m> have the same null space and use this observation
-	to find a basis for <m>\nul(A)</m>. </p></li>
+	dan tentukan faktorisasi <m>LU</m>-nya. Jelaskan mengapa <m>C</m>
+	dan <m>U</m> memiliki ruang nol yang sama, lalu gunakan pengamatan ini
+	untuk menentukan basis bagi <m>\nul(C)</m>. </p></li>
 
       </ol></p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> Sage gives us the matrices
+	  <li><p> Sage memberikan matriks
 	  <md>
 	    P=\left[\begin{array}{rrr}
 	    0 \amp 1 \amp 0 \\
@@ -1013,7 +1011,7 @@
 	    -\frac12 \amp 1 \amp 0 \\
 	    -\frac12 \amp -1 \amp 1
 	    \end{bmatrix},~~~
-	    \begin{bmatrix}
+	    U=\begin{bmatrix}
 	    -4 \amp 5 \amp 0 \\
 	    0 \amp -\frac12 \amp 1 \\
 	    0 \amp 0 \amp 3 \\
@@ -1021,14 +1019,14 @@
 	  </md>
 	  </p></li>
 
-	  <li><p> We find <m>P\bvec=\threevec{-13}8{8}</m>. </p></li>
+	  <li><p> Kita memperoleh <m>P\bvec=\threevec{-13}8{8}</m>. </p></li>
 
-	  <li><p> Solving <m>L\cvec=P\bvec</m>, we have
-	  <m>\cvec=\threevec{-13}{\frac32}{3}</m>.  Finally, solving
-	  <m>U\xvec=\cvec</m>, we obtain
+	  <li><p> Dengan menyelesaikan <m>L\cvec=P\bvec</m>, kita memperoleh
+	  <m>\cvec=\threevec{-13}{\frac32}{3}</m>. Terakhir, dengan
+	  menyelesaikan <m>U\xvec=\cvec</m>, kita memperoleh
 	  <m>\xvec=\threevec2{-1}1</m>.</p></li>
 
-	  <li><p> We find
+	  <li><p> Kita memperoleh
 	  <md>
 	    P\bvec=\threevec{-16}9{10},~~~
 	    \cvec=\threevec{-16}13,~~~
@@ -1036,13 +1034,13 @@
 	  </md>
 	  </p></li>
 
-	  <li><p> Because <m>P</m>,
-	  <m>L</m>, and <m>U</m> are invertible, it follows that
+	  <li><p> Karena <m>P</m>, <m>L</m>, dan <m>U</m> invertibel,
+	  diperoleh bahwa
 	  <m>\det A = (\det 
-	  L \det U)/\det P\neq 0</m>, which means that <m>A</m> is
-	  invertible. </p></li>
+	  L \det U)/\det P\neq 0</m>, yang berarti bahwa <m>A</m>
+	  invertibel. </p></li>
 
-	  <li><p> Sage tells us that
+	  <li><p> Sage memberi tahu kita bahwa
 	  <md>
 	    P = \left[\begin{array}{rrr}
 	    1 \amp 0 \amp 0 \\
@@ -1062,11 +1060,11 @@
 	    0 \amp 0 \amp 0
 	    \end{array}\right]\text{.}
 	  </md>
-	  Because <m>U</m> is not invertible, we see that <m>\det B =
-	  (\det L\det U)/\det P = 0</m> so <m>B</m> is not
-	  invertible. </p></li>
+	  Karena <m>U</m> tidak invertibel, kita melihat bahwa <m>\det B =
+	  (\det L\det U)/\det P = 0</m>, sehingga <m>B</m> tidak
+	  invertibel. </p></li>
 
-	  <li><p> We have
+	  <li><p> Kita memperoleh
 	  <md>
 	    \begin{array}{c}
 	    P=
@@ -1088,12 +1086,13 @@
 	    \end{array}\right]\text{.}
 	    \end{array}
 	  </md>
-	  We may rewrite <m>PC=LU</m> as <m>C=P^{-1}LU</m> so if
-	  <m>C\xvec=P^{-1}LU\xvec=\zerovec</m>, then <m>U\xvec=\zerovec</m>
-	  because <m>P</m> and <m>L</m> are invertible. </p>
+	  Kita dapat menuliskan kembali <m>PC=LU</m> sebagai
+	  <m>C=P^{-1}LU</m>. Jadi, jika
+	  <m>C\xvec=P^{-1}LU\xvec=\zerovec</m>, maka <m>U\xvec=\zerovec</m>
+	  karena <m>P</m> dan <m>L</m> invertibel. </p>
 
-	  <p> Notice that <m>U</m> is upper triangular, which means
-	  that it is straightforward to find its reduced row echelon form:
+	  <p> Perhatikan bahwa <m>U</m> segitiga atas. Artinya, bentuk eselon
+	  baris tereduksinya dapat ditentukan secara langsung:
 	  <md>
 	    \begin{array}{rcl}
 	    U=
@@ -1128,7 +1127,7 @@
 	    \end{array}\right]\text{.} \\
 	    \end{array}
 	  </md>
-	  This shows that a basis for <m>\nul(C)=\nul(U)</m> is
+	  Hal ini menunjukkan bahwa basis bagi <m>\nul(C)=\nul(U)</m> adalah
 	  <m>\fourvec{-1}1{-1}1</m>. 
 	  
 	  </p></li>
@@ -1139,29 +1138,31 @@
   </subsection>
   
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
-    <p> We returned to Gaussian elimination, which we have used as a
-    primary tool for finding solutions to linear systems, and explored
-    its practicality, both in terms of numerical
-    accuracy and computational effort.
+    <p> Kita meninjau kembali eliminasi Gauss, yang telah digunakan
+    sebagai alat utama untuk menentukan solusi sistem linear, dan
+    menelaah kepraktisannya dari segi keakuratan numerik maupun usaha
+    komputasi.
 
     <ul>
-      <li><p> We saw that the accuracy of computations implemented on
-      a computer could be improved using <em>partial pivoting</em>, a
-      technique that performs row interchanges so that the entry in a
-      pivot position has the largest possible magnitude. </p></li>
+      <li><p> Kita melihat bahwa keakuratan perhitungan yang dilakukan
+      komputer dapat ditingkatkan dengan menggunakan <em>pivot parsial</em>,
+      yaitu teknik yang melakukan pertukaran baris agar entri pada posisi
+      pivot memiliki nilai absolut terbesar yang mungkin. </p></li>
 
-      <li><p> Beginning with a matrix <m>A</m>, we used the Gaussian
-      elimination algorithm to write <m>PA = LU</m>, where <m>P</m> is
-      a permutation matrix, <m>L</m> is lower triangular, and <m>U</m>
-      is upper triangular. </p></li>
+      <li><p> Dengan memulai dari matriks <m>A</m>, kita menggunakan
+      algoritma eliminasi Gauss untuk menuliskan <m>PA = LU</m>, dengan
+      <m>P</m> matriks permutasi, <m>L</m> segitiga bawah, dan <m>U</m>
+      segitiga atas. </p></li>
 
-      <li><p> Finding this factorization involves roughly as much work
-      as performing Gaussian elimination.  However, once we have the
-      factorization, we are able to quickly solve equations of the
-      form <m>A\xvec = \bvec</m> by first solving <m>L\cvec =
-      P\bvec</m> and then <m>U\xvec = \cvec</m>.  
+      <li><p> Menentukan faktorisasi ini memerlukan kira-kira sebanyak
+      kerja yang diperlukan untuk melakukan eliminasi Gauss. Namun,
+      setelah memiliki faktorisasi tersebut, kita dapat dengan cepat
+      menyelesaikan persamaan berbentuk <m>A\xvec = \bvec</m> dengan
+      terlebih dahulu menyelesaikan <m>L\cvec =
+      P\bvec</m>, lalu
+      <m>U\xvec = \cvec</m>.
       </p></li>
     </ul></p>
 

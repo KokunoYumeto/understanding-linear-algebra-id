@@ -32,15 +32,14 @@
     </label>
   </transform>
 
-  <annotations text="This three dimensional figure shows the standard set of three axes and the plane z equals zero.">
+  <annotations text="Gambar tiga dimensi ini menampilkan sumbu-sumbu standar tiga dimensi dan bidang z sama dengan nol.">
     <annotation ref="axes"
-                text="The standard set of three coordinate axes">
+                text="Tiga sumbu koordinat standar dalam ruang tiga dimensi">
       <annotation ref="x-label"/>
       <annotation ref="y-label"/>
       <annotation ref="z-label"/>
     </annotation>
     <annotation ref="plane"
-                text="The plane defined by the equation z equals zero."/>
+                text="Bidang yang didefinisikan oleh persamaan z sama dengan nol."/>
   </annotations>
 </diagram>
-

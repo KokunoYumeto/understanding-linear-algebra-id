@@ -2,21 +2,21 @@
 
 <section xml:id="sec-svd-intro"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title> Singular Value Decompositions </title>
+  <title> Dekomposisi Nilai Singular </title>
 
   <introduction>
     <p>
-      The Spectral Theorem has motivated the past few
-      sections.  In particular, we applied the fact that symmetric
-      matrices can be orthogonally diagonalized to simplify quadratic
-      forms, which enabled us to use principal component analysis to
-      reduce the dimension of a dataset.
+      Teorema Spektral telah menjadi landasan beberapa bagian
+      terakhir. Secara khusus, kita menerapkan fakta bahwa matriks simetris
+      dapat didiagonalisasi secara ortogonal untuk menyederhanakan bentuk
+      kuadratik, sehingga kita dapat menggunakan analisis komponen utama untuk
+      mengurangi dimensi suatu himpunan data.
     </p>
 
     <p>
-      But what can we do with matrices that are not symmetric or even
-      square?  For instance, the following matrices are not
-      diagonalizable, much less orthogonally so:
+      Namun, apa yang dapat kita lakukan terhadap matriks yang tidak simetris
+      atau bahkan tidak persegi? Sebagai contoh, matriks-matriks berikut tidak
+      dapat didiagonalisasi, apalagi didiagonalisasi secara ortogonal:
       <md>
 	\begin{bmatrix}
 	2 \amp 1 \\
@@ -28,36 +28,35 @@
 	-1 \amp 0 \amp 1
 	\end{bmatrix}.
       </md>
-      In this section, we will develop a description of
-      matrices called the <em>singular value decomposition</em> that
-      is, in many ways, analogous to an orthogonal diagonalization.
-      For example, we have seen that any symmetric matrix can be
-      written in the form <m>QDQ^T</m> where <m>Q</m> is an orthogonal
-      matrix and <m>D</m> is diagonal.  A singular value decomposition
-      will have the form <m>U\Sigma V^T</m> where <m>U</m> and
-      <m>V</m> are orthogonal and <m>\Sigma</m> is diagonal.  Most
-      notably, we will see that <em>every</em> matrix has a singular
-      value decomposition whether it's symmetric or not.
+      Dalam bagian ini, kita akan mengembangkan suatu penguraian matriks
+      yang disebut <em>dekomposisi nilai singular</em> dan, dalam banyak hal,
+      serupa dengan diagonalisasi ortogonal. Sebagai contoh, kita telah melihat
+      bahwa setiap matriks simetris dapat ditulis dalam bentuk <m>QDQ^T</m>,
+      dengan <m>Q</m> suatu matriks ortogonal dan <m>D</m> diagonal. Suatu
+      dekomposisi nilai singular akan berbentuk <m>U\Sigma V^T</m>, dengan
+      <m>U</m> dan <m>V</m> ortogonal serta <m>\Sigma</m> diagonal. Yang
+      terpenting, kita akan melihat bahwa <em>setiap</em> matriks mempunyai
+      dekomposisi nilai singular, baik matriks itu simetris maupun tidak.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration label="ula-preview-7-4">
       <introduction>
 	<p>
-	  Let's review orthogonal diagonalizations and quadratic forms
-	  as our understanding of singular value decompositions will
-	  rely on them.
+	  Mari kita tinjau kembali diagonalisasi ortogonal dan bentuk kuadratik,
+	  karena pemahaman kita tentang dekomposisi nilai singular akan
+	  bertumpu pada keduanya.
         </p>
       </introduction>
 
       <task label="ula-preview-7-4-a">
         <statement>
 	  <p>
-	    Suppose that <m>A</m> is any matrix.  Explain why the
-	    matrix <m>G = A^TA</m> is symmetric.
+	    Misalkan <m>A</m> adalah sembarang matriks. Jelaskan mengapa
+	    matriks <m>G = A^TA</m> simetris.
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -71,13 +70,13 @@
       <task label="ula-preview-7-4-b">
         <statement>
           <p>
-	    Suppose that <m>A = \begin{bmatrix}
+	    Misalkan <m>A = \begin{bmatrix}
 	    1 \amp 2 \\
 	    -2 \amp -1 \\
-	    \end{bmatrix}</m>.  Find the matrix <m>G=A^TA</m> and
-	    write out the quadratic form
-	    <m>q_G\left(\twovec{x_1}{x_2}\right)</m> as a function
-	    of <m>x_1</m> and <m>x_2</m>.
+	    \end{bmatrix}</m>. Tentukan matriks <m>G=A^TA</m> dan
+	    tuliskan bentuk kuadratik
+	    <m>q_G\left(\twovec{x_1}{x_2}\right)</m> sebagai fungsi
+	    dari <m>x_1</m> dan <m>x_2</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -87,7 +86,7 @@
 	    5 \amp 4 \\
 	    4 \amp 5 \\
 	    \end{bmatrix}
-	    </m> leads to the quadratic form <m>q_G = 5x_1^2 +
+	    </m> menghasilkan bentuk kuadratik <m>q_G = 5x_1^2 +
 	    8x_1x_2 + 5x_2^2</m>.
 	  </p>
         </solution>
@@ -96,9 +95,9 @@
       <task label="ula-preview-7-4-c">
         <statement>
 	  <p>
-	    What is the maximum value of <m>q_G(\xvec)</m> over
-            all unit vectors and in
-	    which direction does it occur?
+	    Berapakah nilai maksimum <m>q_G(\xvec)</m> pada
+            seluruh vektor satuan, dan pada arah
+	    manakah nilai itu dicapai?
           </p>
 	  <sage>
 	    <input>
@@ -108,10 +107,9 @@
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The maximum value of <m>q_G</m> equals the largest
-	    eigenvalue of <m>G</m>, which is <m>\lambda_1=9</m>.  This
-	    maximum value occurs in the direction of the
-	    associated eigenvector <m>\uvec_1 =
+	    Nilai maksimum <m>q_G</m> sama dengan nilai eigen terbesar
+	    dari <m>G</m>, yaitu <m>\lambda_1=9</m>. Nilai maksimum ini
+	    dicapai pada arah vektor eigen yang bersesuaian, <m>\uvec_1 =
 	    \twovec{\frac{1}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}</m>.
 	  </p>
         </solution>
@@ -120,18 +118,17 @@
       <task label="ula-preview-7-4-d">
         <statement>
 	  <p>
-	    What is the minimum value of <m>q_G(\xvec)</m> over
-            all unit vectors and in
-	    which direction does it occur?
+	    Berapakah nilai minimum <m>q_G(\xvec)</m> pada
+            seluruh vektor satuan, dan pada arah
+	    manakah nilai itu dicapai?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The minimum value of <m>q_G</m> equals the smallest
-	    eigenvalue of <m>G</m>, which is <m>\lambda_2=1</m>.  This
-	    minimum value occurs in the direction of the
-	    associated eigenvector <m>\uvec_2 =
+	    Nilai minimum <m>q_G</m> sama dengan nilai eigen terkecil
+	    dari <m>G</m>, yaitu <m>\lambda_2=1</m>. Nilai minimum ini
+	    dicapai pada arah vektor eigen yang bersesuaian, <m>\uvec_2 =
 	    \twovec{\frac{1}{\sqrt{2}}}{-\frac{1}{\sqrt{2}}}</m>.
 	  </p>
         </solution>
@@ -140,15 +137,14 @@
       <task label="ula-preview-7-4-e">
         <statement>
 	  <p>
-	    What is the geometric relationship between the
-	    directions in which the maximum and minimum values
-	    occur?
+	    Apakah hubungan geometris antara arah-arah tempat
+	    nilai maksimum dan minimum tersebut dicapai?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    These two directions are orthogonal to each other.
+	    Kedua arah tersebut saling ortogonal.
 	  </p>
         </solution>
       </task>
@@ -156,14 +152,14 @@
       <task component="rs-preview">
         <query label="ula-preview-7-4-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -171,8 +167,8 @@
       <task component="rs-preview"
             label="ula-preview-7-4-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa
+          lebih yakin memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -181,78 +177,74 @@
   </subsection>
 
   <subsection>
-    <title> Finding singular value decompositions </title>
+    <title> Menentukan dekomposisi nilai singular </title>
 
     <p>
-      We will begin by explaining what a singular value decomposition
-      is and how we can find one for a given matrix <m>A</m>.
+      Kita akan mulai dengan menjelaskan apa itu dekomposisi nilai singular
+      dan bagaimana menentukannya untuk suatu matriks <m>A</m>.
     </p>
 
     <p>
-      Recall how the orthogonal diagonalization of a symmetric matrix
-      is formed: if <m>A</m> is symmetric, we write <m>A = QDQ^T</m>
-      where the diagonal entries of <m>D</m> are the eigenvalues of
-      <m>A</m> and the columns of <m>Q</m> are the associated
-      eigenvectors.  Moreover, the eigenvalues are related to the
-      maximum and minimum values of the associated quadratic form
-      <m>q_A(\uvec)</m> among all unit vectors.
+      Ingat kembali cara membentuk diagonalisasi ortogonal suatu matriks
+      simetris: jika <m>A</m> simetris, kita menulis <m>A = QDQ^T</m>,
+      dengan entri-entri diagonal <m>D</m> merupakan nilai-nilai eigen
+      <m>A</m> dan kolom-kolom <m>Q</m> merupakan vektor-vektor eigen yang
+      bersesuaian. Selain itu, nilai-nilai eigen tersebut berkaitan dengan
+      nilai maksimum dan minimum bentuk kuadratik <m>q_A(\uvec)</m> yang
+      bersesuaian pada seluruh vektor satuan.
     </p>
 
     <p>
-      A general matrix, particularly a matrix that is not square, may
-      not have eigenvalues and eigenvectors, but we can discover
-      analogous features, called <em>singular values</em> and
-      <em>singular vectors</em>, by studying a function somewhat
-      similar to a quadratic form.  More specifically, any matrix
-      <m>A</m> defines a function
+      Suatu matriks umum, terutama matriks yang tidak persegi, mungkin
+      tidak mempunyai nilai eigen dan vektor eigen. Namun, kita dapat
+      menemukan unsur-unsur yang serupa, yang disebut <em>nilai singular</em>
+      dan <em>vektor singular</em>, dengan mempelajari sebuah fungsi yang
+      agak menyerupai bentuk kuadratik. Lebih khusus lagi, setiap matriks
+      <m>A</m> mendefinisikan fungsi
       <md>
 	l_A(\xvec) = |A\xvec|,
       </md>
-      which measures the length of <m>A\xvec</m>.
-      For example, the diagonal matrix
+      yang mengukur panjang <m>A\xvec</m>.
+      Sebagai contoh, matriks diagonal
       <m>D=\begin{bmatrix}
       3 \amp 0 \\
       0 \amp -2 \\
-      \end{bmatrix}</m> gives the function
+      \end{bmatrix}</m> menghasilkan fungsi
       <m>l_D(\xvec) = \sqrt{9x_1^2 + 4x_2^2}</m>.  
-      The presence of the square root means that this function is not
-      a quadratic form.  We can, however, define the 
-      singular values and vectors by looking for the maximum and
-      minimum of this function <m>l_A(\uvec)</m> among all unit vectors
-      <m>\uvec</m>.
+      Adanya akar kuadrat berarti fungsi ini bukan bentuk kuadratik.
+      Meskipun demikian, kita dapat mendefinisikan nilai dan vektor singular
+      dengan mencari nilai maksimum dan minimum fungsi <m>l_A(\uvec)</m>
+      pada seluruh vektor satuan <m>\uvec</m>.
     </p>
 
     <p>
-      While <m>l_A(\xvec)</m> is not itself a quadratic form, it
-      becomes one 
-      if we square it:
+      Meskipun <m>l_A(\xvec)</m> sendiri bukan bentuk kuadratik, kuadrat
+      dari fungsi itu merupakan bentuk kuadratik:
       <md>
 	\left(l_A(\xvec)\right)^2 = |A\xvec|^2 = (A\xvec)\cdot(A\xvec)
 	= \xvec\cdot(A^TA\xvec)=q_{A^TA}(\xvec)\text{.}
       </md>
-      <idx> Gram matrix </idx>
-      We call <m>G=A^TA</m>, the <em>Gram matrix</em> associated to
-      <m>A</m> and note that
+      <idx> matriks Gram </idx>
+      Kita menyebut <m>G=A^TA</m> sebagai <em>matriks Gram</em> yang terkait
+      dengan <m>A</m>, dan perhatikan bahwa
       <md>
 	l_A(\xvec) = \sqrt{q_G(\xvec)}\text{.}
       </md>
-      This is important in the next activity, which 
-      introduces singular values and singular
-      vectors.
+      Fakta ini penting dalam aktivitas berikut, yang memperkenalkan
+      nilai singular dan vektor singular.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  The following interactive figure will help us explore
-	  singular values and vectors geometrically before we begin a
-	  more algebraic approach.  
+	  Gambar interaktif berikut akan membantu kita menjelajahi nilai dan
+	  vektor singular secara geometris sebelum memulai pendekatan yang
+	  lebih aljabar.
 	</p>
 
 	<figure xml:id="js-svd">
 	  <caption>
-	    Singular values, right singular vectors and left singular
-	    vectors 
+	    Nilai singular, vektor singular kanan, dan vektor singular kiri
 	  </caption>
 	  
 	  <interactive xml:id="interactive-svd"
@@ -262,29 +254,26 @@
 				 jslibrary/singular.js"
 		       preview= "preview/singular-preview.png">
             <shortdescription>
-              An interactive diagram to explore singular values and
-              singular vectors.
+              Diagram interaktif untuk menjelajahi nilai singular dan
+              vektor singular.
             </shortdescription>
             <description>
-              <p>An interactive diagram with four sliders arranged in a
-              <m>2\times2</m> array, which allow the reader to define
-              a matrix <m>A</m>.</p>
-              <p>On the left below the sliders is a standard
-              <m>1\times1</m> coordinate grid and axis, along with the
-              unit circle, and a unit vector <m>\xvec</m> that can be
-              moved around the unit
-              circle.</p>
-              <p>On the right below the sliders is a standard
-              <m>1\times1</m> coordinate grid and set of axes.  The
-              unit circle on the left is transformed by the matrix
-              into an ellipse on the right.  As the vector
-              <m>\xvec</m> on the left
-              is moved around the unit circle, the vector
-              <m>A\xvec</m> moves around the ellipse.  There is a
-              second vector, which is a unit vector pointing in the
-              same direction as <m>A\xvec</m>.  Also shown is a
-              rectangle whose height represents <m>\len{A\xvec}</m>,
-              the length of <m>A\xvec</m>.</p>
+              <p>Diagram interaktif dengan empat penggeser yang disusun dalam
+              larik <m>2\times2</m> dan memungkinkan pembaca mendefinisikan
+              matriks <m>A</m>.</p>
+              <p>Di sebelah kiri bawah penggeser terdapat kisi koordinat dan
+              sumbu <m>1\times1</m> standar, beserta lingkaran satuan dan
+              vektor satuan <m>\xvec</m> yang dapat digerakkan mengelilingi
+              lingkaran satuan.</p>
+              <p>Di sebelah kanan bawah penggeser terdapat kisi koordinat
+              <m>1\times1</m> standar beserta sumbu-sumbunya. Lingkaran satuan
+              di sebelah kiri ditransformasikan oleh matriks menjadi elips di
+              sebelah kanan. Ketika vektor <m>\xvec</m> di sebelah kiri
+              digerakkan mengelilingi lingkaran satuan, vektor <m>A\xvec</m>
+              bergerak mengelilingi elips. Terdapat vektor kedua, yaitu vektor
+              satuan yang menunjuk ke arah yang sama dengan <m>A\xvec</m>.
+              Ditampilkan pula sebuah persegi panjang yang tingginya
+              menyatakan <m>\len{A\xvec}</m>, panjang <m>A\xvec</m>.</p>
             </description>
 	    <sbsgroup>
 	      <sidebyside width="90%">
@@ -299,41 +288,37 @@
 	    <static>
               <sidebyside width="100%">
 	      <p>
-		There is an interactive diagram,
-		available at <url
+		Terdapat diagram interaktif yang tersedia di <url
 		href="http://gvsu.edu/s/0YE"
-		visual="gvsu.edu/s/0YE"/>, that
-		accompanies this activity.
+		visual="gvsu.edu/s/0YE"/> dan menyertai aktivitas ini.
 	      </p>
               </sidebyside>
 	      <image source="preview/singular-preview.png" width="75%">
-                <shortdescription>An interactive diagram for exploring singular values</shortdescription>
+                <shortdescription>Diagram interaktif untuk menjelajahi nilai singular</shortdescription>
               </image>
 	    </static>
 	    <instructions>
 	      <p>
-		You may choose a <m>2\times2</m> matrix
+		Anda dapat memilih matriks <m>2\times2</m>
 		<m>A=\begin{bmatrix}
 		a \amp b \\
 		c \amp d \\
-		\end{bmatrix}</m> using the four sliders at the top of
-		the diagram.  On the left, you may vary the red unit
-		vector <m>\xvec</m> by clicking
-		in the head of the vector.
+		\end{bmatrix}</m> menggunakan empat penggeser di bagian atas
+		diagram. Di sebelah kiri, Anda dapat mengubah vektor satuan merah
+		<m>\xvec</m> dengan mengeklik ujung panah vektor tersebut.
 	      </p>
 	    </instructions>
 	  </interactive>
 	</figure>
 
 	<p>
-	  Select the matrix <m>A=\begin{bmatrix}
+	  Pilih matriks <m>A=\begin{bmatrix}
 	  1 \amp 2 \\
 	  -2 \amp - 1 \\
 	  \end{bmatrix}</m>.
-	  As we vary the vector <m>\xvec</m>, we
-	  see the vector <m>A\xvec</m> on the right in gray while the
-	  height of the 
-	  blue bar to the right tells us <m>l_A(\xvec) =
+	  Ketika kita mengubah vektor <m>\xvec</m>, vektor <m>A\xvec</m>
+	  tampak berwarna abu-abu di sebelah kanan, sedangkan tinggi batang
+	  biru di sebelah kanan menyatakan <m>l_A(\xvec) =
 	  |A\xvec|</m>.
 	</p>
 
@@ -341,86 +326,82 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The first <em>singular value</em> <m>\sigma_1</m> is
-		the maximum value of <m>l_A(\xvec)</m> over all unit
-                vectors and an
-		associated <em>right singular vector</em>
-		<m>\vvec_1</m> is a unit vector describing a direction
-		in which this maximum occurs.
+		<em>Nilai singular</em> pertama <m>\sigma_1</m> adalah
+		nilai maksimum <m>l_A(\xvec)</m> pada seluruh vektor satuan,
+                dan <em>vektor singular kanan</em> yang bersesuaian
+		<m>\vvec_1</m> adalah vektor satuan yang menyatakan arah
+		tempat nilai maksimum ini dicapai.
 	      </p>
 
 	      <p>
-		Use the diagram to find the first singular value
-		<m>\sigma_1</m> and an associated right singular
-		vector <m>\vvec_1</m>.
+		Gunakan diagram tersebut untuk menentukan nilai singular pertama
+		<m>\sigma_1</m> dan sebuah vektor singular kanan yang
+		bersesuaian, <m>\vvec_1</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		The second singular value <m>\sigma_2</m> is the
-		minimum value of <m>l_A(\xvec)</m> over all unit
-                vectors and an associated
-		right singular vector <m>\vvec_2</m> is a unit vector
-		describing a direction in which this minimum occurs.
+		Nilai singular kedua <m>\sigma_2</m> adalah nilai minimum
+		<m>l_A(\xvec)</m> pada seluruh vektor satuan, dan sebuah
+                vektor singular kanan yang bersesuaian <m>\vvec_2</m>
+		adalah vektor satuan yang menyatakan arah tempat nilai minimum ini dicapai.
 	      </p>
 	      <p>
-		Use the diagram to find the second singular value
-		<m>\sigma_2</m> and an associated right singular
-		vector <m>\vvec_2</m>.
+		Gunakan diagram tersebut untuk menentukan nilai singular kedua
+		<m>\sigma_2</m> dan sebuah vektor singular kanan yang
+		bersesuaian, <m>\vvec_2</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Here's how we can find the right singular values and
-		vectors without using the diagram.  Remember that
-		<m>l_A(\xvec) = \sqrt{q_G(\xvec)}</m> where
-		<m>G=A^TA</m> is the Gram matrix associated to
-		<m>A</m>.  Since <m>G</m> is symmetric, it is
-		orthogonally diagonalizable.  Find 
-		<m>G</m> and an orthogonal diagonalization of it.
+		Berikut cara menentukan nilai singular dan vektor singular kanan
+		tanpa menggunakan diagram. Ingat bahwa
+		<m>l_A(\xvec) = \sqrt{q_G(\xvec)}</m>, dengan
+		<m>G=A^TA</m> adalah matriks Gram yang terkait dengan
+		<m>A</m>. Karena <m>G</m> simetris, matriks ini dapat
+		didiagonalisasi secara ortogonal. Tentukan <m>G</m> beserta
+		suatu diagonalisasi ortogonalnya.
               </p>
 	      <sage>
 		<input>
 		</input>
 	      </sage>
               <p>
-		What is the maximum value of the quadratic form
-		<m>q_G(\xvec)</m> among all unit vectors and in which
-		direction does it occur?  What is the minimum value of
-		<m>q_G(\xvec)</m> and in which direction does it occur?
+		Berapakah nilai maksimum bentuk kuadratik <m>q_G(\xvec)</m>
+		pada seluruh vektor satuan, dan pada arah manakah nilai itu
+		dicapai? Berapakah nilai minimum <m>q_G(\xvec)</m>, dan pada
+		arah manakah nilai itu dicapai?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Because <m>l_A(\xvec) = \sqrt{q_G(\xvec)}</m>, the
-		first singular value <m>\sigma_1</m> will be the
-		square root of the maximum value of <m>q_G(\xvec)</m>
-		and <m>\sigma_2</m> the square root of the minimum.
-		Verify that the singular values that you found from
-		the diagram are the square roots of the maximum and
-		minimum values of <m>q_G(\xvec)</m>.
+		Karena <m>l_A(\xvec) = \sqrt{q_G(\xvec)}</m>, nilai singular
+		pertama <m>\sigma_1</m> merupakan akar kuadrat dari nilai
+		maksimum <m>q_G(\xvec)</m>, sedangkan <m>\sigma_2</m> merupakan
+		akar kuadrat dari nilai minimumnya. Verifikasi bahwa nilai-nilai
+		singular yang Anda peroleh dari diagram adalah akar kuadrat dari
+		nilai maksimum dan minimum <m>q_G(\xvec)</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Verify that the right singular vectors <m>\vvec_1</m>
-		and <m>\vvec_2</m> that you found from the diagram are
-		the directions in which the maximum and minimum values
-		occur.
+		Verifikasi bahwa vektor-vektor singular kanan <m>\vvec_1</m>
+		dan <m>\vvec_2</m> yang Anda peroleh dari diagram merupakan
+		arah-arah tempat nilai maksimum dan minimum tersebut dicapai.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Finally, we introduce the <em>left singular
-		vectors</em> <m>\uvec_1</m> and <m>\uvec_2</m> by
-		requiring that <m>A\vvec_1 = \sigma_1\uvec_1</m> and
-		<m>A\vvec_2=\sigma_2\uvec_2</m>.  Find the two left
-		singular vectors.
+		Terakhir, kita memperkenalkan <em>vektor-vektor singular kiri</em>
+		<m>\uvec_1</m> dan <m>\uvec_2</m> dengan mensyaratkan
+		<m>A\vvec_1 = \sigma_1\uvec_1</m> dan
+		<m>A\vvec_2=\sigma_2\uvec_2</m>. Tentukan kedua vektor
+		singular kiri tersebut.
               </p>
 	      <sage>
 		<input>
@@ -430,7 +411,7 @@
 
 	    <li>
 	      <p>
-		Form the matrices
+		Bentuklah matriks-matriks
 		<md>
 		  U = \begin{bmatrix}\uvec_1 \amp \uvec_2
 		  \end{bmatrix}, \hspace{24pt}
@@ -441,15 +422,14 @@
 		  V = \begin{bmatrix}\vvec_1 \amp \vvec_2
 		  \end{bmatrix}
 		</md>
-		and explain why <m>AV = U\Sigma</m>.
+		dan jelaskan mengapa <m>AV = U\Sigma</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Finally, explain why <m>A=U\Sigma V^T</m> and verify
-		that this relationship holds for this specific
-		example.
+		Terakhir, jelaskan mengapa <m>A=U\Sigma V^T</m> dan verifikasi
+		bahwa hubungan ini berlaku untuk contoh khusus tersebut.
 	      </p>
 	    </li>
 	  </ol>
@@ -467,37 +447,36 @@
 	    </li>
 	    <li>
 	      <p>
-		<m>\sigma_2=1</m>, <m>\vvec_1 =
+		<m>\sigma_2=1</m>, <m>\vvec_2 =
 		\twovec{1/\sqrt{2}}{-1/\sqrt{2}}</m>
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The maximum value of <m>q_G(\xvec)</m> is
-		<m>9</m>, which occurs in the direction
-		<m>\twovec{1/\sqrt{2}}{1/\sqrt{2}}</m>.  The minimum
-		value of <m>q_G(\xvec)</m> is <m>1</m>, which
-		occurs in the direction
+		Nilai maksimum <m>q_G(\xvec)</m> adalah <m>9</m>, yang
+		dicapai pada arah <m>\twovec{1/\sqrt{2}}{1/\sqrt{2}}</m>.
+		Nilai minimum <m>q_G(\xvec)</m> adalah <m>1</m>, yang
+		dicapai pada arah
 		<m>\twovec{1/\sqrt{2}}{-1/\sqrt{2}}</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
 		<m>\sigma_1 = \sqrt{9} = 3</m>
-		and <m>\sigma_2 = \sqrt{1}
+		dan <m>\sigma_2 = \sqrt{1}
 		= 1</m>
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\vvec_1</m> agrees with the direction in which
-		<m>q_G(\xvec)</m> has its maximum value.  The
-		corresponding fact is true for <m>\vvec_2</m>.
+		<m>\vvec_1</m> searah dengan arah tempat <m>q_G(\xvec)</m>
+		mencapai nilai maksimumnya. Fakta yang bersesuaian juga berlaku
+		untuk <m>\vvec_2</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\uvec_1=\twovec{1/\sqrt{2}}{-1/\sqrt{2}}</m> and
+		<m>\uvec_1=\twovec{1/\sqrt{2}}{-1/\sqrt{2}}</m> dan
 		<m>\uvec_2 = \twovec{-1/\sqrt{2}}{-1/\sqrt{2}}</m>
 	      </p>
 	    </li>
@@ -510,7 +489,7 @@
 	    </li>
 	    <li>
 	      <p>
-		Since <m>V</m> is an orthogonal matrix, we have
+		Karena <m>V</m> merupakan matriks ortogonal, diperoleh
 		<m>A = AVV^T = U\Sigma V^T</m>.
 	      </p>
 	    </li>
@@ -522,15 +501,15 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The maximum value of <m>l_A(\xvec)</m> is
-		<m>\sigma_1=3</m>, which occurs at <m>\vvec_1 =
+		Nilai maksimum <m>l_A(\xvec)</m> adalah
+		<m>\sigma_1=3</m>, yang dicapai pada <m>\vvec_1 =
 		\twovec{1/\sqrt{2}}{1/\sqrt{2}}</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The minimum value of <m>l_A(\xvec)</m> is
-		<m>\sigma_2=1</m>, which occurs at <m>\vvec_1 =
+		Nilai minimum <m>l_A(\xvec)</m> adalah
+		<m>\sigma_2=1</m>, yang dicapai pada <m>\vvec_2 =
 		\twovec{1/\sqrt{2}}{-1/\sqrt{2}}</m>.
 	      </p>
 	    </li>
@@ -540,7 +519,7 @@
 		5 \amp 4 \\
 		4 \amp 5 \\
 		\end{bmatrix} = QDQ^T</m>
-		where
+		dengan
 		<md>
 		  D = \begin{bmatrix}
 		  9 \amp 0 \\
@@ -551,33 +530,33 @@
 		  1/\sqrt{2} \amp -1/\sqrt{2} \\
 		  \end{bmatrix}\text{.}
 		</md>
-		The maximum value of <m>q_G(\xvec)</m> is therefore
-		<m>\lambda_1=9</m>, which occurs in the direction 
-		<m>\twovec{1/\sqrt{2}}{1/\sqrt{2}}</m>.  The minimum
-		value of <m>q_G(\xvec)</m> is <m>\lambda_2=1</m>, which
-		occurs in the direction 
+		Oleh karena itu, nilai maksimum <m>q_G(\xvec)</m> adalah
+		<m>\lambda_1=9</m>, yang dicapai pada arah
+		<m>\twovec{1/\sqrt{2}}{1/\sqrt{2}}</m>. Nilai minimum
+		<m>q_G(\xvec)</m> adalah <m>\lambda_2=1</m>, yang
+		dicapai pada arah
 		<m>\twovec{1/\sqrt{2}}{-1/\sqrt{2}}</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We see that <m>\sigma_1 = \sqrt{\lambda_1} = \sqrt{9}
-		= 3</m> and <m>\sigma_2 = \sqrt{\lambda_2} = \sqrt{1}
+		Kita melihat bahwa <m>\sigma_1 = \sqrt{\lambda_1} = \sqrt{9}
+		= 3</m> dan <m>\sigma_2 = \sqrt{\lambda_2} = \sqrt{1}
 		= 1</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We also see that <m>\vvec_1</m>, the first right
-		singular vector, agrees with the direction in which
-		<m>q_G(\xvec)</m> has its maximum value.  The
-		corresponding fact is true for <m>\vvec_2</m>.
+		Kita juga melihat bahwa <m>\vvec_1</m>, vektor singular kanan
+		pertama, searah dengan arah tempat <m>q_G(\xvec)</m> mencapai
+		nilai maksimumnya. Fakta yang bersesuaian juga berlaku untuk
+		<m>\vvec_2</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We find that
-		<m>\uvec_1=\twovec{1/\sqrt{2}}{-1/\sqrt{2}}</m> and
+		Kita memperoleh
+		<m>\uvec_1=\twovec{1/\sqrt{2}}{-1/\sqrt{2}}</m> dan
 		<m>\uvec_2 = \twovec{-1/\sqrt{2}}{-1/\sqrt{2}}</m>.
 	      </p>
 	    </li>
@@ -590,7 +569,7 @@
 	    </li>
 	    <li>
 	      <p>
-		Since <m>V</m> is an orthogonal matrix, we have
+		Karena <m>V</m> merupakan matriks ortogonal, diperoleh
 		<m>A = AVV^T = U\Sigma V^T</m>.
 	      </p>
 	    </li>
@@ -601,34 +580,35 @@
     </activity>
 		  
     <p>
-      As this activity shows, the singular values of <m>A</m> are the
-      maximum and minimum values of <m>l_A(\xvec)=|A\xvec|</m> among
-      all unit vectors and the right singular vectors <m>\vvec_1</m>
-      and <m>\vvec_2</m> are the directions in which they occur.  The
-      key to finding the singular values and vectors is to utilize the
-      Gram matrix <m>G</m> and its associated quadratic form
-      <m>q_G(\xvec)</m>.  We will illustrate with some more examples.
+      Seperti ditunjukkan aktivitas ini, nilai singular <m>A</m> adalah
+      nilai maksimum dan minimum <m>l_A(\xvec)=|A\xvec|</m> pada seluruh
+      vektor satuan, sedangkan vektor singular kanan <m>\vvec_1</m> dan
+      <m>\vvec_2</m> adalah arah-arah tempat nilai tersebut dicapai.
+      Kunci untuk menentukan nilai dan vektor singular ialah memanfaatkan
+      matriks Gram <m>G</m> serta bentuk kuadratik <m>q_G(\xvec)</m> yang
+      terkait dengannya. Kita akan mengilustrasikannya dengan beberapa
+      contoh lagi.
     </p>
 
     <example>
       <statement>
 	<p>
-	  We will find a singular value decomposition of the matrix
+	  Kita akan menentukan dekomposisi nilai singular dari matriks
 	  <m>A=\begin{bmatrix}
 	  1 \amp 2 \\
 	  -1 \amp 2
 	  \end{bmatrix}
-	  </m>.  Notice that this matrix is not symmetric so it cannot
-	  be orthogonally diagonalized.
+	  </m>. Perhatikan bahwa matriks ini tidak simetris sehingga tidak
+	  dapat didiagonalisasi secara ortogonal.
 	</p>
 
 	<p>
-	  We begin by constructing the Gram matrix <m>G = A^TA =
+	  Kita mulai dengan membentuk matriks Gram <m>G = A^TA =
 	  \begin{bmatrix} 
 	  2 \amp 0 \\
 	  0 \amp 8 \\
-	  \end{bmatrix}</m>.  Since <m>G</m> is symmetric, it can be
-	  orthogonally diagonalized with
+	  \end{bmatrix}</m>. Karena <m>G</m> simetris, matriks ini dapat
+	  didiagonalisasi secara ortogonal dengan
 	  <md>
 	    D = \begin{bmatrix}
 	    8 \amp 0 \\
@@ -642,39 +622,38 @@
 	</p>
 
 	<p>
-	  We now know that the maximum value of the quadratic form
-	  <m>q_G(\xvec)</m> is 8, which occurs in the direction
-	  <m>\twovec01</m>.  Since <m>l_A(\xvec) =
-	  \sqrt{q_G(\xvec)}</m>, this tells us that the maximum value
-	  of <m>l_A(\xvec)</m>, the first singular value, is
-	  <m>\sigma_1=\sqrt{8}</m> and that 
-	  this occurs in the direction of the first right singular
-	  vector <m>\vvec_1=\twovec01</m>.
+	  Kini kita mengetahui bahwa nilai maksimum bentuk kuadratik
+	  <m>q_G(\xvec)</m> adalah 8, yang dicapai pada arah
+	  <m>\twovec01</m>. Karena <m>l_A(\xvec) =
+	  \sqrt{q_G(\xvec)}</m>, hal ini menunjukkan bahwa nilai maksimum
+	  <m>l_A(\xvec)</m>, yaitu nilai singular pertama, adalah
+	  <m>\sigma_1=\sqrt{8}</m> dan dicapai pada arah vektor singular
+	  kanan pertama <m>\vvec_1=\twovec01</m>.
 	</p>
 
 	<p>
-	  In the same way, we also know that the second singular value
-	  <m>\sigma_2=\sqrt{2}</m> with associated right singular vector
-	  <m>\vvec_2=\twovec10</m>.
+	  Dengan cara yang sama, kita juga mengetahui bahwa nilai singular kedua
+	  adalah <m>\sigma_2=\sqrt{2}</m>, dengan vektor singular kanan yang
+	  bersesuaian <m>\vvec_2=\twovec10</m>.
 	</p>
 
 	<p>
-	  The first left singular vector <m>\uvec_1</m> is defined by
-	  <m>A\vvec_1 = \twovec22 = \sigma_1\uvec_1</m>.  Because
-	  <m>\sigma_1 = \sqrt{8}</m>, we have <m>\uvec_1
-	  = \twovec{1/\sqrt{2}}{1/\sqrt{2}}</m>.  Notice that
-	  <m>\uvec_1</m> is a unit vector because <m>\sigma_1 =
+	  Vektor singular kiri pertama <m>\uvec_1</m> didefinisikan oleh
+	  <m>A\vvec_1 = \twovec22 = \sigma_1\uvec_1</m>. Karena
+	  <m>\sigma_1 = \sqrt{8}</m>, diperoleh <m>\uvec_1
+	  = \twovec{1/\sqrt{2}}{1/\sqrt{2}}</m>. Perhatikan bahwa
+	  <m>\uvec_1</m> merupakan vektor satuan karena <m>\sigma_1 =
 	  |A\vvec_1|</m>.
 	</p>
 
 	<p>
-	  In the same way, the second left singular vector is defined
-	  by <m>A\vvec_2 = \twovec1{-1} = \sigma_2\uvec_2</m>, which
-	  gives us <m>\uvec_2 = \twovec{1/\sqrt{2}}{-1/\sqrt{2}}</m>.
+	  Dengan cara yang sama, vektor singular kiri kedua didefinisikan oleh
+	  <m>A\vvec_2 = \twovec1{-1} = \sigma_2\uvec_2</m>, sehingga
+	  diperoleh <m>\uvec_2 = \twovec{1/\sqrt{2}}{-1/\sqrt{2}}</m>.
 	</p>
 
 	<p>
-	  We then construct
+	  Selanjutnya, kita membentuk
 	  <md>
 	    <mrow>
 	      U \amp {}={} \begin{bmatrix}
@@ -706,7 +685,7 @@
 	</p>
 
 	<p>
-	  We now have <m>AV=U\Sigma</m> because
+	  Kini diperoleh <m>AV=U\Sigma</m> karena
 	  <md>
 	    AV = \begin{bmatrix}
 	    A\vvec_1 \amp A\vvec_2
@@ -714,13 +693,13 @@
 	    = \begin{bmatrix}
 	    \sigma_1\uvec_1 \amp \sigma_2\uvec_2
 	    \end{bmatrix}
-	    = \Sigma U\text{.}
+	    = U\Sigma\text{.}
 	  </md>
-	  Because the right singular vectors, the columns of <m>V</m>,
-	  are eigenvectors of the symmetric matrix <m>G</m>, they form
-	  an orthonormal basis, which means that <m>V</m> is
-	  orthogonal.  Therefore, we have <m>(AV)V^T = A = U\Sigma
-	  V^T</m>.  This gives the singular value decomposition
+	  Karena vektor-vektor singular kanan, yaitu kolom-kolom <m>V</m>,
+	  merupakan vektor eigen matriks simetris <m>G</m>, vektor-vektor itu
+	  membentuk basis ortonormal. Artinya, <m>V</m> ortogonal. Oleh karena
+	  itu, diperoleh <m>(AV)V^T = A = U\Sigma V^T</m>. Hal ini memberikan
+	  dekomposisi nilai singular
 	  <md>
 	    A = \begin{bmatrix}
 	    1 \amp 2 \\
@@ -745,39 +724,39 @@
     </example>
 
     <p>
-      To summarize, we find a singular value decomposition of a matrix
-      <m>A</m> in the following way:
+      Sebagai rangkuman, kita menentukan dekomposisi nilai singular suatu
+      matriks <m>A</m> dengan cara berikut:
       <ul>
 	<li>
 	  <p>
-	    Construct the Gram matrix <m>G=A^TA</m> and
-	    find an orthogonal diagonalization to obtain eigenvalues
-	    <m>\lambda_i</m> and an orthonormal basis of
-	    eigenvectors. 
+	    Bentuk matriks Gram <m>G=A^TA</m> dan tentukan suatu
+	    diagonalisasi ortogonal untuk memperoleh nilai-nilai eigen
+	    <m>\lambda_i</m> serta basis ortonormal yang terdiri atas
+	    vektor-vektor eigen.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    The singular values of <m>A</m> are the squares roots of
-	    eigenvalues <m>\lambda_i</m> of <m>G</m>; that is,
-	    <m>\sigma_i = \sqrt{\lambda_i}</m>.  By convention,
-	    the singular values are listed in
-	    decreasing order: <m>\sigma_1 \geq \sigma_2 \geq \ldots
-	    </m>.  The right singular vectors <m>\vvec_i</m> are the
-	    associated eigenvectors of <m>G</m>.
+	    Nilai-nilai singular <m>A</m> adalah akar kuadrat dari nilai-nilai
+	    eigen <m>\lambda_i</m> milik <m>G</m>; yaitu,
+	    <m>\sigma_i = \sqrt{\lambda_i}</m>. Menurut konvensi,
+	    nilai-nilai singular dicantumkan dalam urutan menurun:
+	    <m>\sigma_1 \geq \sigma_2 \geq \ldots</m>. Vektor-vektor
+	    singular kanan <m>\vvec_i</m> adalah vektor-vektor eigen <m>G</m>
+	    yang bersesuaian.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    The left singular vectors <m>\uvec_i</m> are found by
-	    <m>A\vvec_i = \sigma_i\uvec_i</m>.  Because
-	    <m>\sigma_i=|A\vvec_i|</m>, we know that <m>\uvec_i</m>
-	    will be a unit vector.
+	    Vektor-vektor singular kiri <m>\uvec_i</m> ditentukan melalui
+	    <m>A\vvec_i = \sigma_i\uvec_i</m>. Karena
+	    <m>\sigma_i=|A\vvec_i|</m>, kita mengetahui bahwa <m>\uvec_i</m>
+	    merupakan vektor satuan.
 	  </p>
 	  <p>
-	    In fact, the left singular vectors will also form an
-	    orthonormal basis.  To see this, suppose that the
-	    associated singular values are nonzero.  We then have:
+	    Bahkan, vektor-vektor singular kiri juga akan membentuk basis
+	    ortonormal. Untuk melihatnya, misalkan nilai-nilai singular yang
+	    bersesuaian taknol. Maka diperoleh:
 	    <md>
 	      <mrow>
 		\sigma_i\sigma_j(\uvec_i\cdot\uvec_j) \amp {}={}
@@ -794,7 +773,7 @@
 		\lambda_j\vvec_i\cdot\vvec_j = 0
 	      </mrow>
 	    </md>
-	    since the right singular vectors are orthogonal.
+	    karena vektor-vektor singular kanan saling ortogonal.
 	  </p>
 	</li>
       </ul>
@@ -803,19 +782,18 @@
     <example>
       <statement>
 	<p>
-	  Let's find a singular value decomposition for the symmetric
-	  matrix 
+	  Mari kita tentukan dekomposisi nilai singular untuk matriks simetris
 	  <m>A=\begin{bmatrix}
 	  1 \amp 2 \\
 	  2 \amp 1
 	  \end{bmatrix}</m>.  
-	  The associated Gram matrix is
+	  Matriks Gram yang terkait adalah
 	  <md>G = A^TA = \begin{bmatrix}
 	  5 \amp 4 \\
 	  4 \amp 5 \\
 	  \end{bmatrix}\text{,}
 	  </md>
-	  which has an orthogonal diagonalization with
+	  yang memiliki diagonalisasi ortogonal dengan
 	  <md>
 	    D = \begin{bmatrix}
 	    9 \amp 0 \\
@@ -826,7 +804,7 @@
 	    1/\sqrt{2} \amp -1/\sqrt{2} \\
 	    \end{bmatrix}\text{.}
 	  </md>
-	  This gives singular values and vectors
+	  Hal ini menghasilkan nilai dan vektor singular
 	  <md>
 	    <mrow>
 	      \sigma_1 = 3, \hspace{24pt}\amp \vvec_1 =
@@ -839,8 +817,7 @@
 	      \amp \uvec_2 = \twovec{-1/\sqrt{2}}{1/\sqrt{2}}
 	    </mrow>
 	  </md>
-	  and the singular value decomposition <m>A=U\Sigma V^T</m>
-	  where 
+	  serta dekomposisi nilai singular <m>A=U\Sigma V^T</m>, dengan
 	  <md>
 	    U = \begin{bmatrix}
 	    1/\sqrt{2} \amp -1/\sqrt{2} \\
@@ -858,10 +835,10 @@
 	</p>
 
 	<p>
-	  This example is special because <m>A</m> is symmetric.  With
-	  a little thought, it's possible to relate this singular
-	  value decomposition to an orthogonal diagonalization of
-	  <m>A</m> using the fact that <m>G=A^TA = A^2</m>.
+	  Contoh ini istimewa karena <m>A</m> simetris. Dengan sedikit
+	  pemikiran, dekomposisi nilai singular ini dapat dihubungkan dengan
+	  diagonalisasi ortogonal <m>A</m> menggunakan fakta bahwa
+	  <m>G=A^TA = A^2</m>.
 	</p>
       </statement>
     </example>
@@ -869,18 +846,17 @@
     <activity>
       <statement>
 	<p>
-	  In this activity, we will construct the singular value
-	  decomposition of
+	  Dalam aktivitas ini, kita akan membentuk dekomposisi nilai singular dari
 	  <m>A=\begin{bmatrix} 1 \amp 0 \amp -1 \\
 	  1 \amp 1 \amp 1
 	  \end{bmatrix}</m>.
-	  Notice that this matrix is not square so there are
-	  no eigenvalues and eigenvectors associated to it.
+	  Perhatikan bahwa matriks ini tidak persegi sehingga tidak ada nilai
+	  eigen dan vektor eigen yang terkait dengannya.
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Construct the Gram matrix <m>G=A^TA</m> and find an
-		orthogonal diagonalization of it.
+		Bentuk matriks Gram <m>G=A^TA</m> dan tentukan suatu
+		diagonalisasi ortogonalnya.
               </p>
 	      <sage>
 		<input>
@@ -891,47 +867,41 @@
 	    
 	    <li>
 	      <p>
-		Identify the singular values of <m>A</m> and the
-		right singular vectors <m>\vvec_1</m>,
-		<m>\vvec_2</m>, and <m>\vvec_3</m>.  What is the
-		dimension of these vectors?  How many nonzero
-		singular values are there?
+		Tentukan nilai-nilai singular <m>A</m> dan vektor-vektor
+		singular kanan <m>\vvec_1</m>, <m>\vvec_2</m>, serta
+		<m>\vvec_3</m>. Berapakah dimensi vektor-vektor tersebut?
+		Berapa banyak nilai singular yang taknol?
 	      </p>
 	    </li>
 	    
 	    <li>
 	      <p>
-		Find the left singular vectors <m>\uvec_1</m> and
-		<m>\uvec_2</m> using the fact that <m>A\vvec_i =
-		\sigma_i\uvec_i</m>.
-		What is the dimension of these vectors?
-		What happens if you try to
-		find a third left singular vector <m>\uvec_3</m> in
-		this way?  
+		Tentukan vektor-vektor singular kiri <m>\uvec_1</m> dan
+		<m>\uvec_2</m> menggunakan fakta bahwa <m>A\vvec_i =
+		\sigma_i\uvec_i</m>. Berapakah dimensi vektor-vektor ini?
+		Apa yang terjadi jika Anda mencoba menentukan vektor singular
+		kiri ketiga <m>\uvec_3</m> dengan cara ini?
 	      </p>
 	    </li>
 	    
 	    <li>
 	      <p>
-		As before, form the orthogonal matrices <m>U</m> and
-		<m>V</m> from the left and right singular vectors.
-		What are the shapes of <m>U</m> and <m>V</m>?
-		How do these shapes relate to the number of rows
-		and columns of <m>A</m>?
+		Seperti sebelumnya, bentuklah matriks-matriks ortogonal <m>U</m>
+		dan <m>V</m> dari vektor singular kiri dan kanan. Berapakah ukuran
+		<m>U</m> dan <m>V</m>? Bagaimana ukuran-ukuran tersebut berkaitan
+		dengan jumlah baris dan kolom <m>A</m>?
 	      </p>
 	    </li>
 	    
 	    <li>
 	      <p>
-		Now form
-		<m>\Sigma</m> so that it has the same shape as
-		<m>A</m>:
+		Sekarang bentuk <m>\Sigma</m> agar berukuran sama dengan <m>A</m>:
 		<md>\Sigma = \begin{bmatrix}
 		\sigma_1 \amp 0 \amp 0 \\
 		0 \amp \sigma_2 \amp 0
 		\end{bmatrix}
 		</md>
-		and verify that <m>A = U\Sigma V^T</m>.
+		dan verifikasi bahwa <m>A = U\Sigma V^T</m>.
               </p>
 	      <sage>
 		<input>
@@ -940,9 +910,9 @@
 	    </li>
 	    <li>
 	      <p>
-		How can you use this singular value decomposition of
-		<m>A=U\Sigma V^T</m> to easily find a singular value
-		decomposition of <m>A^T=\begin{bmatrix}
+		Bagaimana dekomposisi nilai singular <m>A=U\Sigma V^T</m> ini
+		dapat digunakan untuk menentukan dengan mudah dekomposisi nilai
+		singular dari <m>A^T=\begin{bmatrix}
 		1 \amp 1 \\
 		0 \amp 1 \\
 		-1 \amp 1 \\
@@ -958,7 +928,7 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		<m>G</m> can be orthogonally diagaonalized with
+		<m>G</m> dapat didiagonalisasi secara ortogonal dengan
 		<md>
 		  D = \begin{bmatrix}
 		  3 \amp 0 \amp 0 \\
@@ -976,19 +946,19 @@
 	    <li>
 	      <p>
 		<m>\sigma_1 = \sqrt{3}</m>,
-		<m>\sigma_2 = \sqrt{2}</m>, and <m>\sigma_3 = 0</m>.
-		The three right singular vectors <m>\vvec_i</m> are
-		the columns of <m>Q</m>.
+		<m>\sigma_2 = \sqrt{2}</m>, dan <m>\sigma_3 = 0</m>.
+		Ketiga vektor singular kanan <m>\vvec_i</m> adalah
+		kolom-kolom <m>Q</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\uvec_1 = \twovec01</m> and <m>\uvec_2 = \twovec10</m>
+		<m>\uvec_1 = \twovec01</m> dan <m>\uvec_2 = \twovec10</m>
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have
+		Diperoleh
 		<md>
 		  U = \begin{bmatrix}
 		  0 \amp 1 \\
@@ -1004,11 +974,11 @@
 	    </li>
 	    <li>
 	      <p>
-		With <m>
+		Dengan <m>
 		\Sigma = \begin{bmatrix}
 		\sqrt{3} \amp 0 \amp 0 \\
 		0 \amp \sqrt{2} \amp 0
-		\end{bmatrix}</m>, we see that <m>A=U\Sigma V^T</m>.
+		\end{bmatrix}</m>, kita melihat bahwa <m>A=U\Sigma V^T</m>.
 	      </p>
 	    </li>
 
@@ -1026,8 +996,8 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Constructing the Gram matrix of <m>A</m> gives
-		the <m>3\times3</m> matrix
+		Pembentukan matriks Gram dari <m>A</m> menghasilkan matriks
+		<m>3\times3</m>
 		<md>
 		  G = \begin{bmatrix}
 		  2 \amp 1 \amp 0 \\
@@ -1035,7 +1005,7 @@
 		  0 \amp 1 \amp 2
 		  \end{bmatrix}\text{,}
 		</md>
-		which can be orthogonally diagaonalized with
+		yang dapat didiagonalisasi secara ortogonal dengan
 		<md>
 		  D = \begin{bmatrix}
 		  3 \amp 0 \amp 0 \\
@@ -1052,17 +1022,16 @@
 	    </li>
 	    <li>
 	      <p>
-		This tells us that <m>\sigma_1 = \sqrt{3}</m>,
-		<m>\sigma_2 = \sqrt{2}</m>, and <m>\sigma_3 = 0</m>.
-		The three right singular vectors <m>\vvec_i</m> are
-		the columns of <m>Q</m>.  Since these vectors are
-		3-dimensional, it follows that the matrix <m>V</m>
-		will be <m>3\times3</m>.
+		Hal ini menunjukkan bahwa <m>\sigma_1 = \sqrt{3}</m>,
+		<m>\sigma_2 = \sqrt{2}</m>, dan <m>\sigma_3 = 0</m>.
+		Ketiga vektor singular kanan <m>\vvec_i</m> adalah kolom-kolom
+		<m>Q</m>. Karena vektor-vektor tersebut berdimensi tiga,
+		matriks <m>V</m> berukuran <m>3\times3</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have
+		Diperoleh
 		<md>
 		  <mrow>
 		    A\vvec_1 \amp = \twovec{0}{\sqrt{3}} = \sqrt{3} \twovec01
@@ -1071,22 +1040,22 @@
 		    A\vvec_2 \amp = \twovec{\sqrt{2}}0 = \sqrt{2} \twovec10
 		  </mrow>
 		</md>
-		showing that
+		yang menunjukkan bahwa
 		<md>
 		  \uvec_1 = \twovec01, \hspace{24pt} \uvec_2 = \twovec10.
 		</md>
-		Notice that <m>A\vvec_3 = \zerovec</m> so it is not
-		possible to find a vector <m>\uvec_3</m> in this way.
+		Perhatikan bahwa <m>A\vvec_3 = \zerovec</m>, sehingga vektor
+		<m>\uvec_3</m> tidak dapat ditentukan dengan cara ini.
 	      </p>
 
 	      <p>
-		The left singular vectors are 2-dimensional so
-		<m>U</m> will be a <m>2\times2</m> matrix.
+		Vektor-vektor singular kiri berdimensi dua sehingga <m>U</m>
+		merupakan matriks <m>2\times2</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have
+		Diperoleh
 		<md>
 		  U = \begin{bmatrix}
 		  0 \amp 1 \\
@@ -1098,24 +1067,24 @@
 		  1/\sqrt{3} \amp -1/\sqrt{2} \amp 1/\sqrt{6} 
 		  \end{bmatrix}\text{.}
 		</md>
-		The matrix <m>U</m> is <m>2\times2</m> since there are
-		two rows in <m>A</m> and <m>V</m> is <m>3\times3</m>
-		since there are three columns in <m>A</m>
+		Matriks <m>U</m> berukuran <m>2\times2</m> karena <m>A</m>
+		mempunyai dua baris, sedangkan <m>V</m> berukuran <m>3\times3</m>
+		karena <m>A</m> mempunyai tiga kolom.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		With <m>
+		Dengan <m>
 		\Sigma = \begin{bmatrix}
 		\sqrt{3} \amp 0 \amp 0 \\
 		0 \amp \sqrt{2} \amp 0
-		\end{bmatrix}</m>, we see that <m>A=U\Sigma V^T</m>.
+		\end{bmatrix}</m>, kita melihat bahwa <m>A=U\Sigma V^T</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		If <m>A = U\Sigma V^T</m>, then <m>A^T=(U\Sigma V^T)^T
+		Jika <m>A = U\Sigma V^T</m>, maka <m>A^T=(U\Sigma V^T)^T
 		= V\Sigma^T U^T</m>.
 	      </p>
 	    </li>
@@ -1129,7 +1098,7 @@
     <example xml:id="example-svd-nonsquare">
       <statement>
 	<p>
-	  We will find a singular value decomposition of the matrix
+	  Kita akan menentukan dekomposisi nilai singular dari matriks
 	  <m>A=\begin{bmatrix}
 	  2 \amp -2 \amp 1 \\
 	  -4 \amp -8 \amp -8 \\
@@ -1137,7 +1106,7 @@
 	</p>
 
 	<p>
-	  Finding an orthogonal diagonalization of <m>G=A^TA</m> gives
+	  Penentuan suatu diagonalisasi ortogonal dari <m>G=A^TA</m> menghasilkan
 	  <md>
 	    D=\begin{bmatrix}
 	    144 \amp 0 \amp 0 \\
@@ -1150,14 +1119,14 @@
 	    2/3 \amp 1/3 \amp -2/3 \\
 	    \end{bmatrix}\text{,}
 	  </md>
-	  which gives singular values <m>\sigma_1=\sqrt{144}=12</m>,
-	  <m>\sigma_2 = \sqrt{9}= 3</m>, and <m>\sigma_3 = 0</m>.
-	  The right singular vectors <m>\vvec_i</m> appear as the
-	  columns of <m>Q</m> so that <m>V = Q</m>.
+	  yang menghasilkan nilai-nilai singular <m>\sigma_1=\sqrt{144}=12</m>,
+	  <m>\sigma_2 = \sqrt{9}= 3</m>, dan <m>\sigma_3 = 0</m>.
+	  Vektor-vektor singular kanan <m>\vvec_i</m> merupakan kolom-kolom
+	  <m>Q</m>, sehingga <m>V = Q</m>.
 	</p>
 
 	<p>
-	  We now find
+	  Sekarang diperoleh
 	  <md>
 	    <mrow>
 	      A\vvec_1 = \twovec{0}{-12} = 12\uvec_1,
@@ -1166,18 +1135,17 @@
 	      \uvec_1 = \twovec{0}{-1}
 	    </mrow>
 	    <mrow>
-	      A\vvec_2 = \twovec{3}{0} = 3\uvec_1,
+	      A\vvec_2 = \twovec{3}{0} = 3\uvec_2,
 	      \hspace{24pt}
 	      \amp
-	      \uvec_1 = \twovec10
+	      \uvec_2 = \twovec10
 	    </mrow>
 	    <mrow>
 	      A\vvec_3 = \twovec{0}{0}
 	    </mrow>
 	  </md>
-	  Notice that it's not possible to find a third left singular
-	  vector since <m>A\vvec_3=\zerovec</m>.
-	  We therefore form the matrices
+	  Perhatikan bahwa vektor singular kiri ketiga tidak dapat ditentukan
+	  karena <m>A\vvec_3=\zerovec</m>. Oleh karena itu, kita membentuk matriks
 	  <md>
 	    U = \begin{bmatrix}
 	    0 \amp 1 \\
@@ -1193,45 +1161,44 @@
 	    2/3 \amp 1/3 \amp -2/3 \\
 	    \end{bmatrix}\text{,}
 	  </md>
-	  which gives the singular value decomposition <m>A=U\Sigma V^T</m>.
+	  yang menghasilkan dekomposisi nilai singular <m>A=U\Sigma V^T</m>.
 	</p>
 
 	<p>
-	  Notice that <m>U</m> is a <m>2\times2</m> orthogonal matrix
-	  because <m>A</m> has two rows, and <m>V</m> is a
-	  <m>3\times3</m> orthogonal matrix because <m>A</m> has three
-	  columns.
+	  Perhatikan bahwa <m>U</m> merupakan matriks ortogonal
+	  <m>2\times2</m> karena <m>A</m> mempunyai dua baris, sedangkan
+	  <m>V</m> merupakan matriks ortogonal <m>3\times3</m> karena
+	  <m>A</m> mempunyai tiga kolom.
 	</p>
       </statement>
     </example>
 
     <p>
-      As we'll see in the next section, some additional work may be
-      needed to construct the left singular vectors <m>\uvec_j</m>
-      if more of the singular values are zero, but we won't worry
-      about that now.  For the time being, let's record our work in
-      the following theorem.
+      Seperti akan kita lihat dalam bagian berikutnya, mungkin diperlukan
+      langkah tambahan untuk membentuk vektor-vektor singular kiri
+      <m>\uvec_j</m> jika lebih banyak nilai singular bernilai nol, tetapi
+      untuk saat ini hal tersebut tidak perlu kita risaukan. Mari kita
+      rangkum hasil kita dalam teorema berikut.
     </p>
     
     <theorem xml:id="theorem-svd">
-      <title> The singular value decomposition </title>
+      <title> Dekomposisi nilai singular </title>
       <statement>
         <p>
-	  An <m>m\times n</m> matrix <m>A</m> may be written
-	  as <m>A=U\Sigma V^T</m> where <m>U</m> is an orthogonal
-	  <m>m\times m</m> matrix, <m>V</m> is an orthogonal
-	  <m>n\times n</m> matrix, and <m>\Sigma</m> is an <m>m\times
-	  n</m> matrix whose entries are zero except for the singular
-	  values of <m>A</m> which appear in decreasing order on the
-	  diagonal.
+	  Suatu matriks <m>m\times n</m> <m>A</m> dapat ditulis sebagai
+	  <m>A=U\Sigma V^T</m>, dengan <m>U</m> matriks ortogonal
+	  <m>m\times m</m>, <m>V</m> matriks ortogonal <m>n\times n</m>,
+	  dan <m>\Sigma</m> matriks <m>m\times n</m> yang semua entrinya nol,
+	  kecuali nilai-nilai singular <m>A</m> yang muncul dalam urutan
+	  menurun pada diagonal.
         </p>
       </statement>
     </theorem>
     
     <p>
-      Notice that a singular value decomposition of <m>A</m> gives
-      us a singular value decomposition of <m>A^T</m>.  More
-      specifically, if <m>A=U\Sigma V^T</m>, then
+      Perhatikan bahwa dekomposisi nilai singular <m>A</m> memberikan
+      dekomposisi nilai singular <m>A^T</m>. Lebih khusus lagi, jika
+      <m>A=U\Sigma V^T</m>, maka
       <md>
 	A^T = (U\Sigma V^T)^T = V\Sigma^T U^T.
       </md>
@@ -1240,51 +1207,48 @@
     <proposition xml:id="prop-svd-transpose">
       <statement>
 	<p>
-	  If <m>A=U\Sigma V^T</m>, then <m>A^T = V\Sigma^T U^T</m>.
-	  In other words, <m>A</m> and <m>A^T</m> share the same
-	  singular values, and the left singular vectors of <m>A</m> are
-	  the right singular vectors of <m>A^T</m> and vice-versa.
+	  Jika <m>A=U\Sigma V^T</m>, maka <m>A^T = V\Sigma^T U^T</m>.
+	  Dengan kata lain, <m>A</m> dan <m>A^T</m> mempunyai nilai-nilai
+	  singular yang sama, dan vektor-vektor singular kiri <m>A</m> adalah
+	  vektor-vektor singular kanan <m>A^T</m>, begitu pula sebaliknya.
 	</p>
       </statement>
     </proposition>
     
     <p>
-      As we said earlier, a singular value decomposition should be
-      thought of a generalization of an orthogonal diagonalization.
-      For instance, the Spectral Theorem tells us that a symmetric
-      matrix can be written as <m>QDQ^T</m>.  Many matrices,
-      however, are not symmetric and so they are not orthogonally
-      diagonalizable.  However, every matrix has a singular value
-      decomposition <m>U\Sigma V^T</m>.  The price of this
-      generalization is that we usually have two sets of singular
-      vectors that form the
-      orthogonal matrices <m>U</m> and <m>V</m> whereas a symmetric
-      matrix has a single set of eignevectors that form the
-      orthogonal matrix <m>Q</m>.
+      Seperti telah disebutkan, dekomposisi nilai singular sebaiknya dipandang
+      sebagai generalisasi diagonalisasi ortogonal. Sebagai contoh, Teorema
+      Spektral menyatakan bahwa matriks simetris dapat ditulis sebagai
+      <m>QDQ^T</m>. Namun, banyak matriks tidak simetris sehingga tidak dapat
+      didiagonalisasi secara ortogonal. Meskipun demikian, setiap matriks
+      mempunyai dekomposisi nilai singular <m>U\Sigma V^T</m>. Konsekuensi
+      dari generalisasi ini ialah bahwa biasanya terdapat dua himpunan vektor
+      singular yang membentuk matriks ortogonal <m>U</m> dan <m>V</m>,
+      sedangkan matriks simetris mempunyai satu himpunan vektor eigen yang
+      membentuk matriks ortogonal <m>Q</m>.
     </p>
     
   </subsection>
 
   <subsection>
-    <title> The structure of singular value decompositions </title>
+    <title> Struktur dekomposisi nilai singular </title>
 
     <p>
-      Now that we have an understanding of what a singular value
-      decomposition is and how to construct it, let's explore the ways
-      in which a singular value decomposition reveals the underlying
-      structure of the matrix.  As we'll see, the matrices <m>U</m>
-      and <m>V</m> in a singular value decomposition provide
-      convenient bases for some important subspaces, such as the
-      column and null spaces of the matrix.  This observation will
-      provide the key to some of our uses of these decompositions in
-      the next section.
+      Setelah memahami apa itu dekomposisi nilai singular dan cara
+      membentuknya, mari kita telusuri bagaimana dekomposisi nilai singular
+      mengungkap struktur yang mendasari suatu matriks. Seperti akan kita
+      lihat, matriks <m>U</m> dan <m>V</m> dalam suatu dekomposisi nilai
+      singular menyediakan basis yang sesuai bagi beberapa subruang penting,
+      seperti ruang kolom dan ruang nol matriks. Pengamatan ini akan menjadi
+      kunci bagi beberapa penggunaan dekomposisi tersebut dalam bagian
+      berikutnya.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  Let's suppose that a matrix <m>A</m> has a singular value
-	  decomposition <m>A=U\Sigma V^T</m> where
+	  Misalkan suatu matriks <m>A</m> mempunyai dekomposisi nilai singular
+	  <m>A=U\Sigma V^T</m>, dengan
 	  <md>
 	    U=\begin{bmatrix}
 	    \uvec_1 \amp \uvec_2 \amp \uvec_3 \amp \uvec_4
@@ -1302,25 +1266,23 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		What is the shape of <m>A</m>; that is, how many
-		rows and columns does <m>A</m> have?
+		Berapakah ukuran <m>A</m>; yaitu, berapa banyak baris dan kolom
+		yang dimiliki <m>A</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Suppose we write a three-dimensional vector
-		<m>\xvec</m> as a linear combination of right
-		singular vectors:
+		Misalkan kita menulis vektor tiga dimensi <m>\xvec</m> sebagai
+		kombinasi linear vektor-vektor singular kanan:
 		<md>
 		  \xvec = c_1\vvec_1 + c_2\vvec_2 + c_3\vvec_3\text{.}
 		</md>
-		We would like to find an expression for
-		<m>A\xvec</m>.
+		Kita ingin menentukan suatu ekspresi untuk <m>A\xvec</m>.
 	      </p>
 
 	      <p>
-		To begin, 
+		Sebagai langkah awal,
 		<m>V^T\xvec = \threevec{\vvec_1\cdot\xvec}
 		{\vvec_2\cdot\xvec}
 		{\vvec_3\cdot\xvec} = \threevec{c_1}{c_2}{c_3}
@@ -1328,7 +1290,7 @@
 	      </p>
 
 	      <p>
-		Now <m>\Sigma V^T \xvec = 
+		Selanjutnya, <m>\Sigma V^T \xvec =
 		\begin{bmatrix}
 		20 \amp 0 \amp 0 \\
 		0 \amp 5 \amp 0 \\
@@ -1339,7 +1301,7 @@
 	      </p>
 
 	      <p>
-		And finally,
+		Dan akhirnya,
 		<m> A\xvec = U\Sigma V^T\xvec =
 		\begin{bmatrix}
 		\uvec_1 \amp \uvec_2 \amp \uvec_3 \amp \uvec_4
@@ -1349,57 +1311,52 @@
 	      </p>
 
 	      <p>
-		To summarize, we have <m>A\xvec = 20c_1\uvec_1 +
+		Sebagai rangkuman, diperoleh <m>A\xvec = 20c_1\uvec_1 +
 		5c_2\uvec_2</m>.
 	      </p>
 
 	      <p>
-		What condition on <m>c_1</m>,
-		<m>c_2</m>, and <m>c_3</m> must be satisfied if
-		<m>\xvec</m> is a solution
-		to the equation <m>A\xvec=40\uvec_1 + 20\uvec_2</m>?
-		Is there a unique solution or infinitely many?
+		Syarat apa yang harus dipenuhi oleh <m>c_1</m>, <m>c_2</m>, dan
+		<m>c_3</m> jika <m>\xvec</m> merupakan solusi persamaan
+		<m>A\xvec=40\uvec_1 + 20\uvec_2</m>? Apakah solusinya tunggal,
+		atau terdapat tak hingga banyak solusi?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Remembering that <m>\uvec_1</m> and <m>\uvec_2</m> are
-		linearly independent, what condition on <m>c_1</m>,
-		<m>c_2</m>, and <m>c_3</m> must be satisfied if
-		<m>A\xvec = \zerovec</m>?
+		Dengan mengingat bahwa <m>\uvec_1</m> dan <m>\uvec_2</m> bebas
+		linear, syarat apa yang harus dipenuhi oleh <m>c_1</m>,
+		<m>c_2</m>, dan <m>c_3</m> jika <m>A\xvec = \zerovec</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		How do the right singular vectors <m>\vvec_i</m>
-		provide a
-		basis for <m>\nul(A)</m>, the subspace of solutions to
-		the equation <m>A\xvec = \zerovec</m>?
+		Bagaimana vektor-vektor singular kanan <m>\vvec_i</m>
+		memberikan basis bagi <m>\nul(A)</m>, yaitu subruang solusi
+		persamaan <m>A\xvec = \zerovec</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Remember that <m>\bvec</m> is in <m>\col(A)</m> if the
-		equation <m>A\xvec = \bvec</m> is consistent, which
-		means that
+		Ingat bahwa <m>\bvec</m> berada dalam <m>\col(A)</m> jika
+		persamaan <m>A\xvec = \bvec</m> konsisten, yang berarti
 		<md>
 		  A\xvec = 20c_1\uvec_1 + 5c_2\uvec_2 = \bvec
 		</md>
-		for some coefficients <m>c_1</m> and <m>c_2</m>.  How
-		do the left singular vectors <m>\uvec_i</m> provide an
-		orthonormal basis for <m>\col(A)</m>?
+		untuk suatu koefisien <m>c_1</m> dan <m>c_2</m>. Bagaimana
+		vektor-vektor singular kiri <m>\uvec_i</m> memberikan basis
+		ortonormal bagi <m>\col(A)</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Remember that <m>\rank(A)</m> is the dimension of the
-		column space.  What is <m>\rank(A)</m> and how do the
-		number of nonzero singular values determine
-		<m>\rank(A)</m>? 
+		Ingat bahwa <m>\rank(A)</m> adalah dimensi ruang kolom.
+		Berapakah <m>\rank(A)</m>, dan bagaimana banyaknya nilai
+		singular taknol menentukan <m>\rank(A)</m>?
 	      </p>
 	    </li>
 	  </ol>
@@ -1411,36 +1368,35 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		<m>A</m> is <m>4\times3</m>
+		<m>A</m> berukuran <m>4\times3</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>c_1 = 2</m>, <m>c_2 = 4</m>, and there is no
-		condition on <m>c_3</m>
+		<m>c_1 = 2</m>, <m>c_2 = 4</m>, dan tidak ada syarat pada
+		<m>c_3</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>c_1 = 0</m>, <m>c_2 = 0</m>, and there is no
-		condition on <m>c_3</m>
+		<m>c_1 = 0</m>, <m>c_2 = 0</m>, dan tidak ada syarat pada
+		<m>c_3</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\vvec_3</m> forms a basis for <m>\nul(A)</m>.
+		<m>\vvec_3</m> membentuk basis bagi <m>\nul(A)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\uvec_1</m> and
-		<m>\uvec_2</m> form a basis for <m>\col(A)</m>.
+		<m>\uvec_1</m> dan <m>\uvec_2</m> membentuk basis bagi
+		<m>\col(A)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\rank(A) = 2</m>, which is the number of nonzero
-		singular values.
+		<m>\rank(A) = 2</m>, sama dengan banyaknya nilai singular taknol.
 	      </p>
 	    </li>
 	  </ol>
@@ -1451,48 +1407,46 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The shape of <m>A</m> is the same as
-		<m>\Sigma</m> so <m>A</m> is <m>4\times3</m>;  that
-		is, <m>A</m> has <m>4</m> rows and <m>3</m> columns.
+		Ukuran <m>A</m> sama dengan ukuran <m>\Sigma</m>, sehingga
+		<m>A</m> berukuran <m>4\times3</m>; yaitu, <m>A</m> mempunyai
+		<m>4</m> baris dan <m>3</m> kolom.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have <m>A\xvec=20c_1\uvec_1  + 5c_2\uvec_2 =
-		40\uvec_1 + 20\uvec_2</m>.  This means that <m>c_1 =
-		2</m>, <m>c_2 = 4</m>, and <m>c_3</m> could be
-		anything.  Since there is no condition on <m>c_3</m>,
-		there are infinitely many solutions.
+		Diperoleh <m>A\xvec=20c_1\uvec_1  + 5c_2\uvec_2 =
+		40\uvec_1 + 20\uvec_2</m>. Artinya, <m>c_1 = 2</m>,
+		<m>c_2 = 4</m>, dan <m>c_3</m> dapat bernilai sembarang.
+		Karena tidak ada syarat pada <m>c_3</m>, terdapat tak hingga
+		banyak solusi.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have <m>A\xvec=20c_1\uvec_1  + 5c_2\uvec_2 =
-		\zerovec</m>, which says that <m>c_1 =
-		0</m>, <m>c_2 = 0</m>, and <m>c_3</m> could be
-		anything.
+		Diperoleh <m>A\xvec=20c_1\uvec_1  + 5c_2\uvec_2 =
+		\zerovec</m>, yang menyatakan bahwa <m>c_1 = 0</m>,
+		<m>c_2 = 0</m>, dan <m>c_3</m> dapat bernilai sembarang.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Any vector <m>\xvec</m> in <m>\nul(A)</m> satisfies
-		<m>A\xvec = \zerovec</m> and must have the form
-		<m>\xvec = c_3\vvec_3</m>.  Therefore, <m>\vvec_3</m>
-		forms a basis for <m>\nul(A)</m>.
+		Setiap vektor <m>\xvec</m> dalam <m>\nul(A)</m> memenuhi
+		<m>A\xvec = \zerovec</m> dan harus berbentuk
+		<m>\xvec = c_3\vvec_3</m>. Oleh karena itu, <m>\vvec_3</m>
+		membentuk basis bagi <m>\nul(A)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The vector <m>\bvec</m> is in <m>\col(A)</m> only if
-		<m>\bvec</m> is a linear combination of <m>\uvec_1</m>
-		and <m>\uvec_2</m>.  Therefore, <m>\uvec_1</m> and
-		<m>\uvec_2</m> form a basis for <m>\col(A)</m>.
+		Vektor <m>\bvec</m> berada dalam <m>\col(A)</m> hanya jika
+		<m>\bvec</m> merupakan kombinasi linear <m>\uvec_1</m> dan
+		<m>\uvec_2</m>. Oleh karena itu, <m>\uvec_1</m> dan
+		<m>\uvec_2</m> membentuk basis bagi <m>\col(A)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\rank(A) = 2</m>, which is the number of nonzero
-		singular values.
+		<m>\rank(A) = 2</m>, sama dengan banyaknya nilai singular taknol.
 	      </p>
 	    </li>
 	  </ol>
@@ -1503,32 +1457,32 @@
     </activity>
 
     <p>
-      This activity shows how a singular value decomposition of a
-      matrix encodes important information about its null and column
-      spaces.  More specifically, the left and right singular vectors
-      provide orthonormal bases for <m>\nul(A)</m> and <m>\col(A)</m>.
-      This is one of the reasons that singular value
-      decompositions are so useful.
+      Aktivitas ini menunjukkan bagaimana dekomposisi nilai singular suatu
+      matriks menyandikan informasi penting tentang ruang nol dan ruang
+      kolomnya. Lebih khusus lagi, vektor-vektor singular kiri dan kanan
+      memberikan basis ortonormal bagi <m>\nul(A)</m> dan <m>\col(A)</m>.
+      Inilah salah satu alasan mengapa dekomposisi nilai singular sangat
+      berguna.
     </p>
 
     <example>
       <statement>
 	<p>
-	  Suppose we have a singular value decomposition <m>A=U\Sigma
-	  V^T</m> where
+	  Misalkan kita mempunyai dekomposisi nilai singular <m>A=U\Sigma
+	  V^T</m>, dengan
 	  <m>\Sigma = \begin{bmatrix}
 	  \sigma_1 \amp 0 \amp 0 \amp 0 \amp 0 \\
 	  0 \amp \sigma_2 \amp 0 \amp 0 \amp 0 \\
 	  0 \amp 0 \amp \sigma_3 \amp 0 \amp 0 \\
 	  0 \amp 0 \amp 0 \amp 0 \amp 0 \\
 	  \end{bmatrix}
-	  </m>.  This means that <m>A</m> has four rows and five
-	  columns just as <m>\Sigma</m> does.
+	  </m>. Artinya, <m>A</m> mempunyai empat baris dan lima kolom,
+	  sama seperti <m>\Sigma</m>.
 	</p>
 
 	<p>
-	  As in the activity, if <m>\xvec = c_1 \vvec_1 + c_2\vvec_2 +
-	  \ldots + c_5\vvec_5</m>, we have
+	  Seperti dalam aktivitas tadi, jika <m>\xvec = c_1 \vvec_1 +
+	  c_2\vvec_2 + \ldots + c_5\vvec_5</m>, diperoleh
 	  <md>
 	    A\xvec = \sigma_1c_1\uvec_1 + \sigma_2c_2\uvec_2 +
 	    \sigma_3c_3\uvec_3\text{.}
@@ -1536,58 +1490,52 @@
 	</p>
 
 	<p>
-	  If <m>\bvec</m> is in <m>\col(A)</m>, then <m>\bvec</m>
-	  must have the form
+	  Jika <m>\bvec</m> berada dalam <m>\col(A)</m>, maka <m>\bvec</m>
+	  harus berbentuk
 	  <md>
 	    \bvec = \sigma_1c_1\uvec_1 + \sigma_2c_2\uvec_2 +
 	    \sigma_3c_3\uvec_3\text{,}
 	  </md>
-	  which says that <m>\bvec</m> is a linear combination of
-	  <m>\uvec_1</m>, <m>\uvec_2</m>, and <m>\uvec_3</m>.  
-	  These three vectors therefore form a basis for
-	  <m>\col(A)</m>.  In fact, since they are columns in the
-	  orthogonal matrix <m>U</m>, they form an orthonormal basis
-	  for <m>\col(A)</m>.
+	  yang menyatakan bahwa <m>\bvec</m> merupakan kombinasi linear
+	  <m>\uvec_1</m>, <m>\uvec_2</m>, dan <m>\uvec_3</m>. Oleh karena
+	  itu, ketiga vektor tersebut membentuk basis bagi <m>\col(A)</m>.
+	  Bahkan, karena ketiganya merupakan kolom-kolom matriks ortogonal
+	  <m>U</m>, ketiganya membentuk basis ortonormal bagi <m>\col(A)</m>.
 	</p>
 
 	<p>
-	  Remembering that <m>\rank(A)=\dim\col(A)</m>, we see that
-	  <m>\rank(A) = 3</m>, which results from the three nonzero
-	  singular values.  In general, the rank <m>r</m> of a matrix
-	  <m>A</m> equals the number of nonzero singular values, and
-	  <m>\uvec_1, \uvec_2, \ldots,\uvec_r</m> form an orthonormal
-	  basis for <m>\col(A)</m>.
+	  Dengan mengingat bahwa <m>\rank(A)=\dim\col(A)</m>, kita melihat
+	  bahwa <m>\rank(A) = 3</m>, yang berasal dari tiga nilai singular
+	  taknol. Secara umum, rank <m>r</m> suatu matriks <m>A</m> sama
+	  dengan banyaknya nilai singular taknol, dan <m>\uvec_1, \uvec_2,
+	  \ldots,\uvec_r</m> membentuk basis ortonormal bagi <m>\col(A)</m>.
 	</p>
 
 	<p>
-	  Moreover, if <m>\xvec = c_1 \vvec_1 + c_2\vvec_2 +
-	  \ldots + c_5\vvec_5</m> satisfies <m>A\xvec = \zerovec</m>,
-	  then 
+	  Selain itu, jika <m>\xvec = c_1 \vvec_1 + c_2\vvec_2 +
+	  \ldots + c_5\vvec_5</m> memenuhi <m>A\xvec = \zerovec</m>, maka
 	  <md>
 	    A\xvec = \sigma_1c_1\uvec_1 + \sigma_2c_2\uvec_2 +
 	    \sigma_3c_3\uvec_3=\zerovec\text{,}
 	  </md>
-	  which implies that <m>c_1=0</m>, <m>c_2=0</m>, and
-	  <m>c_3=0</m>.  Therefore, <m>\xvec =
-	  c_4\vvec_4+c_5\vvec_5</m> so <m>\vvec_4</m> and
-	  <m>\vvec_5</m> form an orthonormal basis for
+	  yang mengakibatkan <m>c_1=0</m>, <m>c_2=0</m>, dan <m>c_3=0</m>.
+	  Oleh karena itu, <m>\xvec = c_4\vvec_4+c_5\vvec_5</m>, sehingga
+	  <m>\vvec_4</m> dan <m>\vvec_5</m> membentuk basis ortonormal bagi
 	  <m>\nul(A)</m>.
 	</p>
 
 	<p>
-	  More generally, if <m>A</m> is an <m>m\times n</m> matrix 
-	  and if <m>\rank(A) = r</m>, the
-	  last <m>n-r</m> right singular vectors form an orthonormal
-	  basis for <m>\nul(A)</m>.
+	  Secara lebih umum, jika <m>A</m> adalah matriks <m>m\times n</m>
+	  dan <m>\rank(A) = r</m>, maka <m>n-r</m> vektor singular kanan
+	  terakhir membentuk basis ortonormal bagi <m>\nul(A)</m>.
 	</p>
       </statement>
     </example>
 	  
     <p>
-      Generally speaking, if the rank of an <m>m\times n</m> matrix
-      <m>A</m> is 
-      <m>r</m>, then there are <m>r</m> nonzero singular values and
-      <m>\Sigma</m> has the form 
+      Secara umum, jika rank matriks <m>m\times n</m> <m>A</m> adalah
+      <m>r</m>, maka terdapat <m>r</m> nilai singular taknol dan
+      <m>\Sigma</m> berbentuk
       <md>
 	\begin{bmatrix}
 	\sigma_1 \amp \ldots \amp 0 \amp \ldots \amp 0 \\
@@ -1598,16 +1546,16 @@
 	0 \amp \ldots \amp 0 \amp \ldots \amp 0 \\
 	\end{bmatrix},
       </md>
-      The first <m>r</m> columns of
-      <m>U</m> form an orthonormal basis for <m>\col(A)</m>:
+      <m>r</m> kolom pertama <m>U</m> membentuk basis ortonormal bagi
+      <m>\col(A)</m>:
       <md>
 	U = \left[
 	\underbrace{\uvec_1 ~ \ldots ~ \uvec_r}_{\col(A)} \hspace{3pt}
 	\uvec_{r+1} ~ \ldots ~ \uvec_m
 	\right]
       </md>
-      and the last <m>n-r</m> columns of <m>V</m> form an orthonormal
-      basis for <m>\nul(A)</m>: 
+      dan <m>n-r</m> kolom terakhir <m>V</m> membentuk basis ortonormal
+      bagi <m>\nul(A)</m>:
       <md>
 	V = \left[
 	\vvec_1 ~ \ldots ~ \vvec_r\hspace{3pt}
@@ -1617,57 +1565,53 @@
     </p>
 
     <p>
-      Remember that <xref
-      ref="prop-svd-transpose" /> says that <m>A</m> and its transpose
-      <m>A^T</m> share the same singular values.  Since the rank of a
-      matrix equals its number of nonzero singular values, this means
-      that <m>\rank(A)=\rank(A^T)</m>, a fact that we cited back in
-      <xref ref="sec-transpose" />.
+      Ingat bahwa <xref ref="prop-svd-transpose" /> menyatakan bahwa
+      <m>A</m> dan transposenya <m>A^T</m> mempunyai nilai-nilai singular
+      yang sama. Karena rank suatu matriks sama dengan banyaknya nilai
+      singular taknol, hal ini berarti <m>\rank(A)=\rank(A^T)</m>, suatu
+      fakta yang telah kita sebutkan dalam <xref ref="sec-transpose" />.
     </p>
 
     <proposition xml:id="prop-rank-transpose">
       <statement>
 	<p>
-	  For any matrix <m>A</m>, <md>\rank(A) =
+	  Untuk setiap matriks <m>A</m>, <md>\rank(A) =
 	  \rank(A^T)\text{.}</md>
 	</p>
       </statement>
     </proposition>
 
     <p>
-      If we have a singular value decomposition of an <m>m\times n</m>
-      matrix <m>A=U\Sigma V^T</m>, <xref ref="prop-svd-transpose" />
-      also tells us that the left singular vectors of <m>A</m> are
-      the right singular vectors of <m>A^T</m>.  Therefore, <m>U</m> is
-      the <m>m\times m</m> matrix whose columns are the right singular
-      vectors of <m>A^T</m>.  This means that the last <m>m-r</m>
-      vectors form an orthonormal basis for <m>\nul(A^T)</m>.
-      Therefore, the columns of
-      <m>U</m> provide orthonormal bases for <m>\col(A)</m> and
-      <m>\nul(A^T)</m>:
+      Jika kita mempunyai dekomposisi nilai singular matriks <m>m\times n</m>
+      <m>A=U\Sigma V^T</m>, <xref ref="prop-svd-transpose" /> juga
+      menyatakan bahwa vektor-vektor singular kiri <m>A</m> adalah
+      vektor-vektor singular kanan <m>A^T</m>. Oleh karena itu, <m>U</m>
+      merupakan matriks <m>m\times m</m> yang kolom-kolomnya adalah vektor
+      singular kanan <m>A^T</m>. Artinya, <m>m-r</m> vektor terakhir
+      membentuk basis ortonormal bagi <m>\nul(A^T)</m>. Dengan demikian,
+      kolom-kolom <m>U</m> memberikan basis ortonormal bagi <m>\col(A)</m>
+      dan <m>\nul(A^T)</m>:
       <md>
 	U = \left[
 	\underbrace{\uvec_1 ~ \ldots ~ \uvec_r}_{\col(A)} \hspace{3pt}
 	\underbrace{\uvec_{r+1} ~ \ldots ~ \uvec_m}_{\nul(A^T)}
 	\right]\text{.}
       </md>
-      This reflects the familiar fact that <m>\nul(A^T)</m> is the
-      orthogonal complement of <m>\col(A)</m>.
+      Hal ini mencerminkan fakta yang telah dikenal bahwa <m>\nul(A^T)</m>
+      merupakan komplemen ortogonal dari <m>\col(A)</m>.
     </p>
 
     <p>
-      <idx> row space </idx> In the same way, <m>V</m> is the
-      <m>n\times n</m> matrix whose columns are the left singular
-      vectors of <m>A^T</m>, which means that the first <m>r</m>
-      vectors form an orthonormal basis for <m>\col(A^T)</m>.  Because
-      the columns of <m>A^T</m> are the rows of <m>A</m>, this
-      subspace is sometimes called the <em> row space </em> of
-      <m>A</m> and denoted <m>\row(A)</m>.  While we have yet to have
-      an occasion to use <m>\row(A)</m>, there are times when it is
-      important to have an orthonormal basis for it, and a
-      singular value decomposition provides just that.  To summarize,
-      the columns of <m>V</m> provide orthonormal bases for
-      <m>\col(A^T)</m> and <m>\nul(A)</m>:
+      <idx> ruang baris </idx> Dengan cara yang sama, <m>V</m> merupakan
+      matriks <m>n\times n</m> yang kolom-kolomnya adalah vektor singular
+      kiri <m>A^T</m>. Artinya, <m>r</m> vektor pertama membentuk basis
+      ortonormal bagi <m>\col(A^T)</m>. Karena kolom-kolom <m>A^T</m>
+      adalah baris-baris <m>A</m>, subruang ini kadang-kadang disebut
+      <em>ruang baris</em> <m>A</m> dan dinotasikan dengan <m>\row(A)</m>.
+      Walaupun kita belum berkesempatan menggunakan <m>\row(A)</m>, ada
+      kalanya basis ortonormal bagi ruang tersebut penting, dan dekomposisi
+      nilai singular menyediakannya. Sebagai rangkuman, kolom-kolom <m>V</m>
+      memberikan basis ortonormal bagi <m>\col(A^T)</m> dan <m>\nul(A)</m>:
       <md>
 	V = \left[
 	\underbrace{\vvec_1 ~ \ldots ~ \vvec_r}_{\col(A^T)}\hspace{3pt}
@@ -1677,48 +1621,46 @@
     </p>
 
     <p>
-      Considered altogether, the subspaces <m>\col(A)</m>,
-      <m>\nul(A)</m>, <m>\col(A^T)</m>, and <m>\nul(A^T)</m> are
-      called the <em>four fundamental subspaces </em> associated to
-      <m>A</m>.  In addition to telling us the rank of a matrix, a
-      singular value decomposition gives us orthonormal bases for
-      all four fundamental subspaces.
+      Secara keseluruhan, subruang <m>\col(A)</m>, <m>\nul(A)</m>,
+      <m>\col(A^T)</m>, dan <m>\nul(A^T)</m> disebut <em>empat subruang
+      fundamental</em> yang terkait dengan <m>A</m>. Selain memberikan rank
+      suatu matriks, dekomposisi nilai singular memberikan basis ortonormal
+      bagi keempat subruang fundamental tersebut.
     </p>
 
     <theorem xml:id="thm-four-subspaces">
       <statement>
 	<p>
-	  Suppose <m>A</m> is an <m>m\times n</m> matrix having a
-	  singular value decomposition <m>A=U\Sigma V^T</m>.  Then
+	  Misalkan <m>A</m> adalah matriks <m>m\times n</m> yang mempunyai
+	  dekomposisi nilai singular <m>A=U\Sigma V^T</m>. Maka
 	  <ul>
 	    <li>
 	      <p>
-		<m>r=\rank(A)</m> is the number of nonzero singular
-		values.
+		<m>r=\rank(A)</m> adalah banyaknya nilai singular taknol.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The columns <m>\uvec_1,\uvec_2,\ldots,\uvec_r</m>
-		form an orthonormal basis for <m>\col(A)</m>.
+		Kolom-kolom <m>\uvec_1,\uvec_2,\ldots,\uvec_r</m>
+		membentuk basis ortonormal bagi <m>\col(A)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The columns <m>\uvec_{r+1},\ldots,\uvec_m</m> form
-		an orthonormal basis for <m>\nul(A^T)</m>.
+		Kolom-kolom <m>\uvec_{r+1},\ldots,\uvec_m</m> membentuk
+		basis ortonormal bagi <m>\nul(A^T)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The columns <m>\vvec_1,\vvec_2,\ldots,\vvec_r</m>
-		form an orthonormal basis for <m>\col(A^T)</m>.
+		Kolom-kolom <m>\vvec_1,\vvec_2,\ldots,\vvec_r</m>
+		membentuk basis ortonormal bagi <m>\col(A^T)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The columns <m>\vvec_{r+1},\ldots,\vvec_n</m> form
-		an orthonormal basis for <m>\nul(A)</m>.
+		Kolom-kolom <m>\vvec_{r+1},\ldots,\vvec_n</m> membentuk
+		basis ortonormal bagi <m>\nul(A)</m>.
 	      </p>
 	    </li>
 	  </ul>
@@ -1727,43 +1669,42 @@
     </theorem>
 
     <p>
-      When we previously outlined a procedure for finding a singular
-      decomposition of an <m>m\times n</m> matrix <m>A</m>, we found
-      the left singular vectors <m>\uvec_j</m> using the expression
-      <m>A\vvec_j = \sigma_j\uvec_j</m>.  This produces left
-      singular vectors <m>\uvec_1, \uvec_2,\ldots,\uvec_r</m>, where
-      <m>r=\rank(A)</m>.  If <m>r\lt m</m>, however, we still need
-      to find the left singular vectors
-      <m>\uvec_{r+1},\ldots,\uvec_m</m>.  <xref
-      ref="thm-four-subspaces" /> tells us how to do that: because
-      those vectors form an orthonormal basis for <m>\nul(A^T)</m>,
-      we can find them by solving <m>A^T\xvec = \zerovec</m> to obtain
-      a basis for <m>\nul(A^T)</m> and
-      applying the Gram-Schmidt algorithm.
+      Ketika sebelumnya kita menguraikan prosedur untuk menentukan
+      dekomposisi singular suatu matriks <m>m\times n</m> <m>A</m>, kita
+      menentukan vektor singular kiri <m>\uvec_j</m> menggunakan ekspresi
+      <m>A\vvec_j = \sigma_j\uvec_j</m>. Cara ini menghasilkan vektor
+      singular kiri <m>\uvec_1, \uvec_2,\ldots,\uvec_r</m>, dengan
+      <m>r=\rank(A)</m>. Namun, jika <m>r\lt m</m>, kita masih perlu
+      menentukan vektor singular kiri <m>\uvec_{r+1},\ldots,\uvec_m</m>.
+      <xref ref="thm-four-subspaces" /> memberi tahu caranya: karena
+      vektor-vektor tersebut membentuk basis ortonormal bagi
+      <m>\nul(A^T)</m>, kita dapat menentukannya dengan menyelesaikan
+      <m>A^T\xvec = \zerovec</m> untuk memperoleh basis bagi
+      <m>\nul(A^T)</m>, lalu menerapkan algoritma Gram--Schmidt.
     </p>
 
     <p>
-      We won't worry about this issue too much, however, as we will
-      frequently use software to find singular value decompositions
-      for us.
+      Meskipun demikian, kita tidak perlu terlalu merisaukan persoalan ini
+      karena kita akan sering menggunakan perangkat lunak untuk menentukan
+      dekomposisi nilai singular.
     </p>
     
   </subsection>
 
   <subsection>
-    <title> Reduced singular value decompositions </title>
+    <title> Dekomposisi nilai singular tereduksi </title>
 
     <p>
-      As we'll see in the next section, there are times when it is
-      helpful to express a singular value decomposition in a slightly
-      different form.
+      Seperti akan kita lihat dalam bagian berikutnya, adakalanya dekomposisi
+      nilai singular lebih bermanfaat jika dinyatakan dalam bentuk yang
+      sedikit berbeda.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  Suppose we have a singular value decomposition <m>A =
-	  U\Sigma V^T</m> where
+	  Misalkan kita mempunyai dekomposisi nilai singular <m>A =
+	  U\Sigma V^T</m>, dengan
 	  <md>
 	    U = \begin{bmatrix}
 	    \uvec_1 \amp \uvec_2 \amp \uvec_3 \amp \uvec_4
@@ -1781,18 +1722,17 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		What is the shape of <m>A</m>?  What is
-		<m>\rank(A)</m>?
+		Berapakah ukuran <m>A</m>? Berapakah <m>\rank(A)</m>?
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Identify bases for <m>\col(A)</m> and <m>\col(A^T)</m>.
+		Tentukan basis bagi <m>\col(A)</m> dan <m>\col(A^T)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Explain why
+		Jelaskan mengapa
 		<md>
 		  U\Sigma = \begin{bmatrix}
 		  \uvec_1 \amp \uvec_2
@@ -1806,7 +1746,7 @@
 	    </li>
 	    <li>
 	      <p>
-		Explain why
+		Jelaskan mengapa
 		<md>
 		  \begin{bmatrix}
 		  18 \amp 0 \amp 0 \\
@@ -1824,12 +1764,12 @@
 	    </li>
 	    <li>
 	      <p>
-		If <m>A = U\Sigma V^T</m>, explain why
-		<m>A=U_r\Sigma_rV_r^T</m> where the columns of
-		<m>U_r</m> are an orthonormal basis for
-		<m>\col(A)</m>, <m>\Sigma_r</m> is a square, diagonal,
-		invertible matrix, and the columns of <m>V_r</m> form
-		an orthonormal basis for <m>\col(A^T)</m>.
+		Jika <m>A = U\Sigma V^T</m>, jelaskan mengapa
+		<m>A=U_r\Sigma_rV_r^T</m>, dengan kolom-kolom <m>U_r</m>
+		membentuk basis ortonormal bagi <m>\col(A)</m>, <m>\Sigma_r</m>
+		merupakan matriks persegi diagonal yang dapat diinvers, dan
+		kolom-kolom <m>V_r</m> membentuk basis ortonormal bagi
+		<m>\col(A^T)</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -1841,21 +1781,20 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		<m>A</m> is a <m>4\times3</m> matrix and <m>\rank(A) =
+		<m>A</m> merupakan matriks <m>4\times3</m> dan <m>\rank(A) =
 		2</m>
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\uvec_1</m> and <m>\uvec_2</m> form an orthonormal
-		basis for <m>\col(A)</m>, and <m>\vvec_1</m> and
-		<m>\vvec_2</m> form an orthonormal
-		basis for <m>\nul(A)</m>.
+		<m>\uvec_1</m> dan <m>\uvec_2</m> membentuk basis ortonormal
+		bagi <m>\col(A)</m>, sedangkan <m>\vvec_1</m> dan
+		<m>\vvec_2</m> membentuk basis ortonormal bagi <m>\col(A^T)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Notice that
+		Perhatikan bahwa
 		<md>
 		  U\Sigma =
 		  \begin{bmatrix}
@@ -1875,7 +1814,7 @@
 	    </li>
 	    <li>
 	      <p>
-		Notice that
+		Perhatikan bahwa
 		<md>
 		  \begin{bmatrix}
 		  18 \amp 0 \amp 0 \\
@@ -1895,8 +1834,8 @@
 	    </li>
 	    <li>
 	      <p>
-		Put together the previous parts to see that
-		<m>A=U_r\Sigma_rV_r^T</m> where
+		Gabungkan bagian-bagian sebelumnya untuk melihat bahwa
+		<m>A=U_r\Sigma_rV_r^T</m>, dengan
 		<md>
 		  U_r = \begin{bmatrix}
 		  \uvec_1 \amp \uvec_2
@@ -1919,21 +1858,20 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		<m>A</m> is a <m>4\times3</m> matrix and <m>\rank(A) =
-		2</m> because there are two nonzero singular values.
+		<m>A</m> merupakan matriks <m>4\times3</m> dan <m>\rank(A) =
+		2</m> karena terdapat dua nilai singular taknol.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\uvec_1</m> and <m>\uvec_2</m> form an orthonormal
-		basis for <m>\col(A)</m>, and <m>\vvec_1</m> and
-		<m>\vvec_2</m> form an orthonormal
-		basis for <m>\nul(A)</m>.
+		<m>\uvec_1</m> dan <m>\uvec_2</m> membentuk basis ortonormal
+		bagi <m>\col(A)</m>, sedangkan <m>\vvec_1</m> dan
+		<m>\vvec_2</m> membentuk basis ortonormal bagi <m>\col(A^T)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Notice that
+		Perhatikan bahwa
 		<md>
 		  U\Sigma =
 		  \begin{bmatrix}
@@ -1960,7 +1898,7 @@
 	    </li>
 	    <li>
 	      <p>
-		Notice that
+		Perhatikan bahwa
 		<md>
 		  \begin{bmatrix}
 		  18 \amp 0 \amp 0 \\
@@ -1991,8 +1929,8 @@
 	    </li>
 	    <li>
 	      <p>
-		Put together the previous parts to see that
-		<m>A=U_r\Sigma_rV_r^T</m> where
+		Gabungkan bagian-bagian sebelumnya untuk melihat bahwa
+		<m>A=U_r\Sigma_rV_r^T</m>, dengan
 		<md>
 		  U_r = \begin{bmatrix}
 		  \uvec_1 \amp \uvec_2
@@ -2015,20 +1953,20 @@
     </activity>
 
     <p>
-      We call this a <em>reduced singular value decomposition</em>.
+      Bentuk ini disebut <em>dekomposisi nilai singular tereduksi</em>.
     </p>
 
     <proposition xml:id="prop-reduced-svd">
-      <title> Reduced singular value decomposition </title>
+      <title> Dekomposisi nilai singular tereduksi </title>
       <statement>
 	<p>
-	  If <m>A</m> is an <m>m\times n</m> matrix having rank
-	  <m>r</m>, then <m>A=U_r \Sigma_r V_r^T</m> where
+	  Jika <m>A</m> adalah matriks <m>m\times n</m> dengan rank
+	  <m>r</m>, maka <m>A=U_r \Sigma_r V_r^T</m>, dengan
 	  <ul>
 	    <li>
 	      <p>
-		<m>U_r</m> is an <m>m\times r</m> matrix whose columns
-		form an orthonormal basis for <m>\col(A)</m>,
+		<m>U_r</m> merupakan matriks <m>m\times r</m> yang kolom-kolomnya
+		membentuk basis ortonormal bagi <m>\col(A)</m>,
 	      </p>
 	    </li>
 	    <li>
@@ -2038,14 +1976,14 @@
 		0 \amp \sigma_2 \amp \ldots \amp 0 \\
 		\vdots \amp \vdots \amp \ddots \amp \vdots \\
 		0 \amp 0 \amp 0 \amp \sigma_r \\
-		\end{bmatrix}</m> is an <m>r\times r</m> diagonal,
-		invertible matrix, and
+		\end{bmatrix}</m> merupakan matriks diagonal <m>r\times r</m>
+		yang dapat diinvers, dan
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>V_r</m> is an <m>n\times r</m> matrix whose columns
-		form an orthonormal basis for <m>\col(A^T)</m>.
+		<m>V_r</m> merupakan matriks <m>n\times r</m> yang kolom-kolomnya
+		membentuk basis ortonormal bagi <m>\col(A^T)</m>.
 	      </p>
 	    </li>
 	  </ul>
@@ -2056,8 +1994,8 @@
     <example>
       <statement>
 	<p>
-	  In <xref ref="example-svd-nonsquare" />, we found the
-	  singular value decomposition
+	  Dalam <xref ref="example-svd-nonsquare" />, kita memperoleh
+	  dekomposisi nilai singular
 	  <md>A=\begin{bmatrix}
 	  2 \amp -2 \amp 1 \\
 	  -4 \amp -8 \amp -8 \\
@@ -2076,8 +2014,8 @@
 	    2/3 \amp 1/3 \amp -2/3 \\
 	    \end{bmatrix}^T\text{.}
 	  </md>
-	  Since there are two nonzero singular values, <m>\rank(A)
-	  =2</m> so that the reduced singular value decomposition is
+	  Karena terdapat dua nilai singular taknol, <m>\rank(A) =2</m>,
+	  sehingga dekomposisi nilai singular tereduksinya adalah
 	  <md>A=\begin{bmatrix}
 	  2 \amp -2 \amp 1 \\
 	  -4 \amp -8 \amp -8 \\
@@ -2104,63 +2042,59 @@
 
 
   <subsection>
-    <title> Summary </title>
+    <title> Rangkuman </title>
 
     <p>
-      This section has explored singular value decompositions, how
-      to find them, and how they organize important information
-      about a matrix.
+      Bagian ini telah membahas dekomposisi nilai singular, cara
+      menentukannya, serta cara dekomposisi tersebut menata informasi
+      penting tentang suatu matriks.
       <ul>
 	<li>
 	  <p>
-	    A singular value decomposition of a matrix <m>A</m> is
-	    a factorization where <m>A=U\Sigma V^T</m>.  The matrix
-	    <m>\Sigma</m> has the same shape as <m>A</m>, and its
-	    only nonzero entries are the singular values of
-	    <m>A</m>, which appear in decreasing order on the
-	    diagonal.  The matrices <m>U</m> and <m>V</m> are
-	    orthogonal and contain the left and right singular
-	    vectors, respectively, as their columns.
+	    Dekomposisi nilai singular suatu matriks <m>A</m> adalah
+	    faktorisasi <m>A=U\Sigma V^T</m>. Matriks <m>\Sigma</m>
+	    berukuran sama dengan <m>A</m>, dan satu-satunya entri taknolnya
+	    adalah nilai-nilai singular <m>A</m> yang muncul dalam urutan
+	    menurun pada diagonal. Matriks <m>U</m> dan <m>V</m> ortogonal,
+	    dan kolom-kolomnya masing-masing memuat vektor singular kiri dan
+	    vektor singular kanan.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    To find a singular value decomposition of a matrix, we
-	    construct the Gram matrix <m>G=A^TA</m>, which is
-	    symmetric.  The singular 
-	    values of <m>A</m> are the square roots of the
-	    eigenvalues of <m>G</m>, and the right singular vectors
-	    <m>\vvec_j</m> are the associated eigenvectors of
-	    <m>G</m>.  The left singular vectors <m>\uvec_j</m> are
-	    determined from the relationship
+	    Untuk menentukan dekomposisi nilai singular suatu matriks, kita
+	    membentuk matriks Gram <m>G=A^TA</m>, yang simetris. Nilai-nilai
+	    singular <m>A</m> adalah akar kuadrat dari nilai-nilai eigen
+	    <m>G</m>, sedangkan vektor-vektor singular kanan <m>\vvec_j</m>
+	    adalah vektor-vektor eigen <m>G</m> yang bersesuaian. Vektor-vektor
+	    singular kiri <m>\uvec_j</m> ditentukan dari hubungan
 	    <m>A\vvec_j=\sigma_j\uvec_j</m>.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    A singular value decomposition reveals fundamental
-	    information about a matrix.  For instance, the number of
-	    nonzero singular values is the rank <m>r</m> of the
-	    matrix.  The first <m>r</m> left singular vectors form
-	    an orthonormal basis for <m>\col(A)</m> with the
-	    remaining left singular vectors forming an orthonormal
-	    basis of <m>\nul(A^T)</m>.  The first <m>r</m> right
-	    singular vectors form an orthonormal basis for
-	    <m>\col(A^T)</m> while the remaining right singular
-	    vectors form an orthonormal basis of <m>\nul(A)</m>.
+	    Dekomposisi nilai singular mengungkap informasi fundamental tentang
+	    suatu matriks. Sebagai contoh, banyaknya nilai singular taknol adalah
+	    rank <m>r</m> matriks tersebut. <m>r</m> vektor singular kiri
+	    pertama membentuk basis ortonormal bagi <m>\col(A)</m>, sedangkan
+	    vektor-vektor singular kiri yang tersisa membentuk basis ortonormal
+	    bagi <m>\nul(A^T)</m>. <m>r</m> vektor singular kanan pertama
+	    membentuk basis ortonormal bagi <m>\col(A^T)</m>, sedangkan
+	    vektor-vektor singular kanan yang tersisa membentuk basis ortonormal
+	    bagi <m>\nul(A)</m>.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    If <m>A</m> is a rank <m>r</m> matrix,
-	    we can write a reduced singular value decomposition as
-	    <m>A=U_r\Sigma_rV_r^T</m> where the columns of <m>U_r</m>
-	    form an orthonormal basis for <m>\col(A)</m>, the columns
-	    of <m>V_r</m> form an orthonormal basis for
-	    <m>\col(A^T)</m>, and <m>\Sigma_r</m> is an <m>r\times
-	    r</m> diagonal, invertible matrix.
+	    Jika <m>A</m> adalah matriks ber-rank <m>r</m>, kita dapat menulis
+	    dekomposisi nilai singular tereduksi sebagai
+	    <m>A=U_r\Sigma_rV_r^T</m>, dengan kolom-kolom <m>U_r</m>
+	    membentuk basis ortonormal bagi <m>\col(A)</m>, kolom-kolom
+	    <m>V_r</m> membentuk basis ortonormal bagi <m>\col(A^T)</m>,
+	    dan <m>\Sigma_r</m> merupakan matriks diagonal <m>r\times r</m>
+	    yang dapat diinvers.
 	  </p>
 	</li>
       </ul>
@@ -2168,9 +2102,9 @@
 
     <exercise component="proteus-playground"
               label="ula-proteus-7-4-SVD-cardsort-v1">
-      <title>Interpreting the singular value decomposition</title>
+      <title>Menafsirkan dekomposisi nilai singular</title>
       <statement>
-        <p> Let <m>A=U\Sigma V^T</m> where
+        <p> Misalkan <m>A=U\Sigma V^T</m>, dengan
         <md alignment="align">
           <mrow>
             U = \begin{bmatrix}
@@ -2199,8 +2133,8 @@
             \end{bmatrix}
           </mrow>
         </md>
-        Match each subspace on the left with its description on the
-        right.</p>
+        Pasangkan setiap subruang di sebelah kiri dengan deskripsinya di
+        sebelah kanan.</p>
       </statement>
       <cardsort>
         <match>
@@ -2256,11 +2190,11 @@
 
   <exercise component="proteus"
             label="ula_proteus_7_4_find_singular_values_from_Gram_matrix_v1">
-    <title>Finding singular values using the Gram matrix</title>
+    <title>Menentukan nilai singular menggunakan matriks Gram</title>
     <statement>
       <p>
-        Suppose that the Gram matrix of a <m>4\times 3</m> matrix
-        <m>A</m> is
+        Misalkan matriks Gram dari suatu matriks <m>4\times 3</m>
+        <m>A</m> adalah
         <md>
           G = A^TA=\begin{bmatrix}
           6 \amp -4 \amp 14 \\
@@ -2268,22 +2202,22 @@
           14 \amp -28 \amp 70\\
           \end{bmatrix}
         </md>.
-        The matrix <m>A</m> has two nonzero singular values.
+        Matriks <m>A</m> mempunyai dua nilai singular taknol.
       </p>
       <p>
-        Enter numbers in the blanks below, rounded to the nearest
-        tenth.
+        Masukkan bilangan pada tempat kosong di bawah ini, dibulatkan
+        ke persepuluhan terdekat.
       </p>
       <p>
-        The larger nonzero singular value of <m>A</m> is
+        Nilai singular taknol yang lebih besar dari <m>A</m> adalah
         <fillin answer="9.2" width="3" mode="math"/>.
       </p>
       <p>
-        The smaller nonzero singular value of <m>A</m> is
+        Nilai singular taknol yang lebih kecil dari <m>A</m> adalah
         <fillin answer="2.0" width="3" mode="math"/>.
       </p>
       <p>
-        The rank of <m>A</m> is <fillin answer="2" width="2" mode="math"/>.
+        Rank <m>A</m> adalah <fillin answer="2" width="2" mode="math"/>.
       </p>
     </statement>
     <evaluation>
@@ -2308,12 +2242,12 @@
   <exercise component="proteus"
             label="ula_proteus_7_4_SVD_find_rank_and_bases_for_subspaces_v1">
     <title>
-      Finding information about a matrix from its singular value
-      decomposition
+      Menentukan informasi tentang matriks dari dekomposisi nilai
+      singularnya
     </title>
     <introduction>
       <p>
-        Let <m>A=U\Sigma V^T</m> where
+        Misalkan <m>A=U\Sigma V^T</m>, dengan
         <md>
           <mrow>U = \amp \begin{bmatrix}
             0.78\amp -0.24\amp 0.58\\
@@ -2340,15 +2274,15 @@
     <task label="ula_proteus_7_4_SVD_find_rank_and_bases_for_subspaces_v1_a">
       <statement>
         <p>
-          Enter numbers in the blanks below:
+          Masukkan bilangan pada tempat kosong di bawah ini:
         </p>
         <p>
-          The matrix <m>A</m> has
+          Matriks <m>A</m> mempunyai
           <fillin answer="3" width="1" mode="math"/>
-          rows and <fillin answer="4" width="1" mode="math"/> columns.
+          baris dan <fillin answer="4" width="1" mode="math"/> kolom.
         </p>
         <p>
-          The rank of <m>A</m> is <fillin answer="2" width="1" mode="math"/>.
+          Rank <m>A</m> adalah <fillin answer="2" width="1" mode="math"/>.
         </p>
       </statement>
       <evaluation>
@@ -2372,7 +2306,7 @@
     <task label="ula_proteus_7_4_SVD_find_rank_and_bases_for_subspaces_v1_b">
       <statement>
         <p>
-          Match each span on the left with its description on the right.
+          Pasangkan setiap rentang di sebelah kiri dengan deskripsinya di sebelah kanan.
         </p>
       </statement>
       <cardsort>

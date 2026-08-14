@@ -4,32 +4,32 @@
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    Vectors and linear combinations
+    Vektor dan kombinasi linear
   </title>
 
   <introduction>
     <p>
-      It is a remarkable fact that algebra, which is about symbolic
-      equations and their solutions, and geometry are intimately
-      connected.  For instance, the solution set of a linear equation
-      in two unknowns, such as <m> 2x + y = 1</m>, can be represented
-      graphically by a straight line.  The aim of this section is to
-      further this connection by introducing vectors, which will help
-      us to apply geometric intuition to our thinking about linear
-      systems.
+      Salah satu fakta yang menarik adalah bahwa aljabar, yang membahas
+      persamaan simbolis beserta solusinya, berkaitan erat dengan
+      geometri. Sebagai contoh, himpunan solusi persamaan linear dengan
+      dua peubah tak diketahui, seperti <m> 2x + y = 1</m>, dapat
+      direpresentasikan secara grafis oleh sebuah garis lurus. Bagian ini
+      bertujuan memperdalam kaitan tersebut dengan memperkenalkan vektor,
+      yang akan membantu kita menerapkan intuisi geometris ketika
+      memikirkan sistem linear.
     </p>
     
   </introduction>
 
   <subsection>
     <title>
-      Vectors
+      Vektor
     </title>
 
     <p>
-      <idx> vector </idx>
-      A <em> vector </em> is most simply thought of as a matrix with a
-      single column.  For instance,
+      <idx> vektor </idx>
+      Secara sederhana, <em> vektor </em> dapat dipandang sebagai matriks
+      yang hanya memiliki satu kolom. Sebagai contoh,
       <m>
 	\vvec = \left[
 	\begin{array}{r}
@@ -38,7 +38,7 @@
 	\end{array}
 	\right]
       </m>
-      and
+      dan
       <m>
 	\wvec = \left[
 	\begin{array}{r}
@@ -49,42 +49,41 @@
 	\end{array}
 	\right]
       </m>
-      are both vectors.  The entries in a vector are called its
-      components.  Since the vector <m>\vvec</m> has two
-      components, we say that it is a two-dimensional vector;  in the
-      same way, the vector <m>\wvec</m> is a four-dimensional
-      vector.
+      keduanya merupakan vektor. Entri-entri dalam suatu vektor disebut
+      komponen vektor tersebut. Karena vektor <m>\vvec</m> memiliki dua
+      komponen, kita menyebutnya vektor dua dimensi; demikian pula,
+      vektor <m>\wvec</m> merupakan vektor empat dimensi.
     </p>
 
     <p>
-      We denote the set of all <m>m</m>-dimensional vectors
-      by <m>\real^m</m>.  Consequently, if <m>\uvec</m> is a
-      3-dimensional vector, we say that <m>\uvec</m> is in
-      <m>\real^3</m>. 
+      Kita menyatakan himpunan semua vektor berdimensi <m>m</m> dengan
+      <m>\real^m</m>. Oleh karena itu, jika <m>\uvec</m> merupakan
+      vektor tiga dimensi, kita mengatakan bahwa <m>\uvec</m> berada
+      dalam <m>\real^3</m>.
     </p>
 
     <p>
-      While it can be difficult to visualize a four-dimensional
-      vector, we can draw a simple picture describing the
-      two-dimensional vector <m>\vvec</m>, as shown in <xref
+      Meskipun vektor empat dimensi sulit divisualisasikan, kita dapat
+      menggambar ilustrasi sederhana yang menggambarkan vektor dua
+      dimensi <m>\vvec</m>, seperti ditunjukkan pada <xref
       ref="fig-vector"/>.
     </p>
       <figure xml:id="fig-vector">
 	<caption>
-	  A graphical representation of the vector <m>\vvec = \twovec21</m>.
+	  Representasi grafis vektor <m>\vvec = \twovec21</m>.
 	</caption>
 	<image width="50%">
           <shortdescription>
-            An arrow representing a vector in the plane.
+            Sebuah panah yang merepresentasikan vektor pada bidang.
           </shortdescription>
           <description>
-            <p>An arrow is drawn to represent the two-dimensional
-            vector <m>\vvec = \twovec21</m>.  The diagram contains a
-            <m>1\times1</m> coordinate grid and a set of labelled
-            axes.  The arrow representing <m>\vvec</m> is drawn so
-            that it begins at the origin <m>(0,0)</m> and extends
-            two unit horizontally and one unit vertically so that its
-            tip is at the point <m>(2,1)</m>.
+            <p>Sebuah panah digambar untuk merepresentasikan vektor dua
+            dimensi <m>\vvec = \twovec21</m>. Diagram tersebut memuat
+            kisi koordinat <m>1\times1</m> dan sepasang sumbu berlabel.
+            Panah yang merepresentasikan <m>\vvec</m> digambar mulai
+            dari titik asal <m>(0,0)</m>, lalu memanjang dua satuan secara
+            horizontal dan satu satuan secara vertikal sehingga ujungnya
+            berada di titik <m>(2,1)</m>.
             </p>
           </description>
           <prefigure xmlns="https://prefigure.org"
@@ -95,40 +94,39 @@
       </figure>
 
     <p>
-      We can think of <m>\vvec</m> as describing a walk in the
-      plane where we move two units horizontally and one unit
-      vertically.  Though we allow ourselves to begin walking from any
-      point in the plane, we will most frequently begin at the
-      origin in which case we arrive at the the point
-      <m>(2,1)</m>, as shown in the figure.  
+      Kita dapat memandang <m>\vvec</m> sebagai gambaran suatu lintasan
+      pada bidang: kita bergerak dua satuan secara horizontal dan satu
+      satuan secara vertikal. Meskipun lintasan itu dapat dimulai dari
+      titik mana pun pada bidang, biasanya kita akan mulai dari titik
+      asal. Dalam hal ini, kita tiba di titik <m>(2,1)</m>, seperti
+      ditunjukkan pada gambar.
     </p>
 
     <p>
-      There are two simple algebraic operations we often perform on
-      vectors.
+      Terdapat dua operasi aljabar sederhana yang sering kita lakukan
+      pada vektor.
       <dl>
-	<li><title> Scalar Multiplication </title>
-	<idx> scalar multiplication </idx>
+	<li><title> Perkalian Skalar </title>
+	<idx> perkalian skalar </idx>
 	<p>
-	  We multiply a vector <m>\vvec</m> by a real number <m>c</m> by
-	  multiplying each of the components of <m>\vvec</m> by
-	  <m>c</m>.  For instance,
+	  Kita mengalikan vektor <m>\vvec</m> dengan bilangan real <m>c</m>
+	  dengan mengalikan setiap komponen <m>\vvec</m> dengan <m>c</m>.
+	  Sebagai contoh,
 	  <md>
 	    -3\left[\begin{array}{r} 2 \\ -4 \\ 1 \\ \end{array}\right]
 	    = \left[\begin{array}{r} -6 \\ 12 \\ -3 \\
 	    \end{array}\right].
 	  </md>
-	  We will frequently refer to real numbers, such as -3 in this
-	  example, as
-	  <em>scalars</em> to distinguish them from vectors.
+	  Kita akan sering menyebut bilangan real, seperti -3 dalam contoh
+	  ini, sebagai <em>skalar</em> untuk membedakannya dari vektor.
 	</p>
 	</li>
 
-	<li><title> Vector Addition </title>
-	<idx> vector addition </idx>
+	<li><title> Penjumlahan Vektor </title>
+	<idx> penjumlahan vektor </idx>
 	<p>
-	  We add two vectors of the same dimension by adding their
-	  components.  For instance,
+	  Kita menjumlahkan dua vektor yang berdimensi sama dengan
+	  menjumlahkan komponen-komponennya. Sebagai contoh,
 	  <md>
 	    \left[\begin{array}{r} 2 \\ -4 \\ 3 \\ \end{array}\right]
 	    +
@@ -142,10 +140,10 @@
     </p>
 
     <exploration label="ula-preview-2-1">
-      <title> Scalar Multiplication and Vector Addition </title>
+      <title> Perkalian Skalar dan Penjumlahan Vektor </title>
       <introduction>
         <p>
-	  Suppose that
+	  Misalkan
 	  <md>
 	    \vvec = \left[\begin{array}{r} 3 \\ 1 \end{array}
 	    \right],
@@ -158,30 +156,31 @@
       <task label="ula-preview-2-1-a"
             attachment="yes">
         <statement>
-	  <p> Find expressions for the vectors
+	  <p> Tentukan bentuk vektor-vektor
 	  <md>
 	    \begin{array}{cccc}
 	    \vvec, \amp 2\vvec, \amp -\vvec, \amp -2\vvec, \\
 	    \wvec, \amp 2\wvec, \amp -\wvec, \amp -2\wvec\text{.} \\
 	    \end{array}
 	  </md>
-	  and sketch them using <xref ref="fig-activity-2-1-1"/>.
+	  dan gambarkan vektor-vektor tersebut dengan menggunakan <xref
+	  ref="fig-activity-2-1-1"/>.
           </p>
 	  <figure xml:id="fig-activity-2-1-1">
 	    <caption>
-	      Sketch the vectors on this grid.
+	      Gambarkan vektor-vektor pada kisi ini.
 	    </caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and axes for
-                sketching vectors.
+                Kisi koordinat dan sumbu untuk
+                menggambar vektor.
               </shortdescription>
               <description>
                 <p>
-                  A coordinate grid and axes where the horizontal and
-                  vertical coordinates range from -6 to 6.  There are
-                  no other features as the reader is asked to sketch a
-                  set of eight vectors.
+                  Kisi koordinat dan sumbu dengan koordinat horizontal
+                  dan vertikal yang berkisar dari -6 hingga 6. Tidak
+                  terdapat unsur lain karena pembaca diminta menggambar
+                  delapan vektor.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -190,24 +189,23 @@
               </prefigure>
             </image>
 	  </figure>
-          <p component="rs-preview">You can scan your graph and upload
-          it below.</p>
+          <p component="rs-preview">Anda dapat memindai grafik Anda dan
+          mengunggahnya di bawah ini.</p>
         </statement>
         <response component="rs-preview"/>
 
         <solution>
 	  <p>
-	    Solutions to this preview activity are given in the text
-	    below.
+	    Solusi untuk aktivitas pratinjau ini diberikan dalam teks
+	    di bawah ini.
 	  </p>
         </solution>
       </task>
 
       <task label="ula-preview-2-1-b">
         <statement>
-          <p> What geometric effect does scalar multiplication have
-	  on a vector?  Also, describe the effect that
-	  multiplying by a negative scalar has.
+          <p> Apa pengaruh geometris perkalian skalar terhadap suatu
+	  vektor? Jelaskan pula pengaruh perkalian dengan skalar negatif.
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -216,28 +214,28 @@
       <task label="ula-preview-2-1-c"
             attachment="yes">
         <statement>
-	  <p> Sketch the vectors
+	  <p> Gambarkan vektor-vektor
 	  <m>
 	    \vvec, \wvec, \vvec + \wvec
 	  </m>
-	  using <xref ref="fig-activity-2-1-2"/>.
+	  dengan menggunakan <xref ref="fig-activity-2-1-2"/>.
           </p>
 	  <figure xml:id="fig-activity-2-1-2">
 	    <caption>
-	      Sketch the vectors on this grid.
+	      Gambarkan vektor-vektor pada kisi ini.
 	    </caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and axes for
-                sketching vectors.
+                Kisi koordinat dan sumbu untuk
+                menggambar vektor.
               </shortdescription>
               <description>
                 <p>
-                  A coordinate grid and axes where the horizontal and
-                  vertical coordinates range from -6 to 6.  There are
-                  no other features as the reader is asked to sketch
-                  vectors <m>\vvec</m> and <m>\wvec</m> and their
-                  sum <m>\vvec+\wvec</m>.
+                  Kisi koordinat dan sumbu dengan koordinat horizontal
+                  dan vertikal yang berkisar dari -6 hingga 6. Tidak
+                  terdapat unsur lain karena pembaca diminta menggambar
+                  vektor <m>\vvec</m> dan <m>\wvec</m> beserta jumlahnya,
+                  <m>\vvec+\wvec</m>.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -246,8 +244,8 @@
               </prefigure>
             </image>
 	  </figure>
-          <p component="rs-preview">You can scan your graph and upload
-          it below.</p>
+          <p component="rs-preview">Anda dapat memindai grafik Anda dan
+          mengunggahnya di bawah ini.</p>
         </statement>
         <response component="rs-preview"/>
       </task>
@@ -255,28 +253,27 @@
       <task label="ula-preview-2-1-d"
             attachment="yes">
         <statement>
-          <p> Consider vectors that have the form <m>\vvec +
-	  c\wvec</m> where <m>c</m> is any scalar.  Sketch a few
-	  of these vectors when, say, <m>c = -2, -1, 0, 1, </m> and
-	  <m>2</m>.  Give a geometric description of this set of
-	  vectors.
+          <p> Tinjau vektor-vektor yang berbentuk <m>\vvec +
+	  c\wvec</m>, dengan <m>c</m> sembarang skalar. Gambarkan beberapa
+	  vektor tersebut, misalnya ketika <m>c = -2, -1, 0, 1, </m> dan
+	  <m>2</m>. Berikan deskripsi geometris untuk himpunan vektor ini.
           </p>
 	  <figure xml:id="fig-activity-2-1-3">
 	    <caption>
-	      Sketch the vectors on this grid.
+	      Gambarkan vektor-vektor pada kisi ini.
 	    </caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and axes for
-                sketching vectors.
+                Kisi koordinat dan sumbu untuk
+                menggambar vektor.
               </shortdescription>
               <description>
                 <p>
-                  A coordinate grid and axes where the horizontal and
-                  vertical coordinates range from -6 to 6.  There are
-                  no other features as the reader is asked to sketch
-                  vectors of the form <m>\vvec+c\wvec</m> where the
-                  scalar <m>c</m> takes on five different values.
+                  Kisi koordinat dan sumbu dengan koordinat horizontal
+                  dan vertikal yang berkisar dari -6 hingga 6. Tidak
+                  terdapat unsur lain karena pembaca diminta menggambar
+                  vektor-vektor berbentuk <m>\vvec+c\wvec</m> ketika
+                  skalar <m>c</m> mengambil lima nilai yang berbeda.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -285,21 +282,20 @@
               </prefigure>
             </image>
 	  </figure>
-          <p component="rs-preview">You can scan your graph and upload
-          it below.</p>
+          <p component="rs-preview">Anda dapat memindai grafik Anda dan
+          mengunggahnya di bawah ini.</p>
         </statement>
         <response component="rs-preview"/>
       </task>
 
       <task label="ula-preview-2-1-e">
         <statement>
-	  <p> If <m>c</m> and <m>d</m> are two scalars, then the
-	  vector
+	  <p> Jika <m>c</m> dan <m>d</m> merupakan dua skalar, maka vektor
 	  <md> c \vvec + d \wvec </md>
-	  is called a <em>linear combination</em> of the vectors
+	  disebut <em>kombinasi linear</em> dari vektor-vektor
 	  <m>\vvec</m>
-	  and <m>\wvec</m>.  Find the vector that is the linear
-	  combination when <m>c = -2</m> and <m>d = 1</m>.
+	  dan <m>\wvec</m>. Tentukan vektor yang merupakan kombinasi linear
+	  ketika <m>c = -2</m> dan <m>d = 1</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -307,11 +303,11 @@
 
       <task label="ula-preview-2-1-f">
         <statement>
-	  <p> Can the vector <m>\left[\begin{array}{r} -31 \\ 37
-	  \end{array}\right]</m> be represented as a linear combination
-	  of <m>\vvec</m> and <m>\wvec</m>?  Asked differently,
-	  can we find scalars <m>c</m> and <m>d</m>
-	  such that <m>c\vvec+d\wvec = \twovec{-31}{37}</m>.
+	  <p> Dapatkah vektor <m>\left[\begin{array}{r} -31 \\ 37
+	  \end{array}\right]</m> direpresentasikan sebagai kombinasi linear
+	  dari <m>\vvec</m> dan <m>\wvec</m>? Dengan kata lain, dapatkah kita
+	  menemukan skalar <m>c</m> dan <m>d</m> sedemikian sehingga
+	  <m>c\vvec+d\wvec = \twovec{-31}{37}</m>?
 	</p>
         </statement>
         <response component="rs-preview"/>
@@ -322,14 +318,14 @@
         <query visibility="instructor"
                label="ula-preview-2-1-query">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -337,8 +333,8 @@
       <task component="rs-preview"
             label="ula-preview-2-1-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          telah memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -346,32 +342,32 @@
     </exploration>
 
     <p>
-      The preview activity demonstrates how we may interpret 
-      scalar multiplication and vector addition geometrically.
+      Aktivitas pratinjau memperlihatkan bagaimana kita dapat menafsirkan
+      perkalian skalar dan penjumlahan vektor secara geometris.
     </p>
 
     <p>
-      First, we see that scalar multiplication has the effect of
-      stretching or compressing a vector.  Multiplying by a negative
-      scalar changes the direction of the vector.  In either case,
-      <xref ref="fig-scalar-mult" /> shows that a scalar multiple of
-      a vector <m>\vvec</m> lies on the same line defined by
-      <m>\vvec</m>.
+      Pertama, kita melihat bahwa perkalian skalar menyebabkan suatu
+      vektor meregang atau memendek. Perkalian dengan skalar negatif
+      mengubah arah vektor. Dalam kedua kasus tersebut, <xref
+      ref="fig-scalar-mult" /> memperlihatkan bahwa kelipatan skalar
+      vektor <m>\vvec</m> terletak pada garis yang sama dengan garis
+      yang ditentukan oleh <m>\vvec</m>.
     </p>
       <figure xml:id="fig-scalar-mult">
-	<caption> Scalar multiples of the vector <m>\vvec=\twovec21</m>.
+	<caption> Kelipatan skalar vektor <m>\vvec=\twovec21</m>.
 	</caption>
 	<image width="50%">
           <shortdescription>
-            A vector and several scalar multiples all of which lie
-            on the same line
+            Sebuah vektor dan beberapa kelipatan skalarnya yang semuanya
+            terletak pada garis yang sama
           </shortdescription>
           <description>
-            <p>The vector <m>\vvec=\twovec21</m> is represented
-            graphically along with scalar multiples <m>2\vvec</m>,
-            <m>-\vvec</m> and <m>-2\vvec</m>.  These vectors lie on
-            the same line, which is also indicated as extending
-            infinitely far in both directions.</p>
+            <p>Vektor <m>\vvec=\twovec21</m> direpresentasikan secara
+            grafis bersama kelipatan skalarnya, yaitu <m>2\vvec</m>,
+            <m>-\vvec</m>, dan <m>-2\vvec</m>. Vektor-vektor tersebut
+            terletak pada garis yang sama, yang juga digambarkan memanjang
+            tanpa batas ke kedua arah.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-scalar-mult">
@@ -381,32 +377,32 @@
       </figure>
 
     <p>
-      To represent the sum <m>\vvec + \wvec</m>, we 
-      imagine walking from the origin with the appropriate horizontal
-      and vertical changes given by <m>\vvec</m>.  From there, we
-      continue our walk using the horizontal and vertical changes
-      prescribed by 
-      <m>\wvec</m>, after which we arrive at the sum <m>\vvec
-      + \wvec</m>.  This is illustrated on the left of
-      <xref ref="fig-vector-sum" /> where the
-      tail of <m>\wvec</m> is placed on the tip of <m>\vvec</m>.
+      Untuk merepresentasikan jumlah <m>\vvec + \wvec</m>, bayangkan
+      kita berjalan dari titik asal dengan perubahan horizontal dan
+      vertikal yang diberikan oleh <m>\vvec</m>. Dari sana, kita
+      melanjutkan lintasan dengan perubahan horizontal dan vertikal
+      yang ditentukan oleh <m>\wvec</m>, lalu tiba pada jumlah
+      <m>\vvec
+      + \wvec</m>. Hal ini diperlihatkan di sebelah kiri
+      <xref ref="fig-vector-sum" />, tempat pangkal <m>\wvec</m>
+      diletakkan pada ujung <m>\vvec</m>.
     </p>
     <figure xml:id="fig-vector-sum">
-      <caption> Vector addition as a simple walk in the plane is
-      illustrated on the left.  The vector sum is represented as the
-      diagonal of a parallelogram on the right.
+      <caption> Penjumlahan vektor sebagai lintasan sederhana pada bidang
+      diperlihatkan di sebelah kiri. Jumlah vektor direpresentasikan
+      sebagai diagonal jajar genjang di sebelah kanan.
       </caption>
       <sidebyside widths="45% 45%">
 	<image>
           <shortdescription>
-            Two vectors and their vector sum
+            Dua vektor dan jumlah kedua vektor tersebut
           </shortdescription>
           <description>
-            <p>A vector <m>\vvec</m> is drawn starting at the
-            origin, and a second vector <m>\wvec</m> is drawn
-            starting from the tip of <m>\vvec</m>.  Then the vector
-            sum <m>\vvec+\wvec</m> is drawn from the origin to the
-            tip of <m>\wvec</m>.</p>
+            <p>Vektor <m>\vvec</m> digambar mulai dari titik asal,
+            lalu vektor kedua <m>\wvec</m> digambar mulai dari ujung
+            <m>\vvec</m>. Selanjutnya, jumlah vektor
+            <m>\vvec+\wvec</m> digambar dari titik asal hingga ujung
+            <m>\wvec</m>.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-vector-addition-a">
@@ -415,27 +411,26 @@
         </image>
 	<image>
           <shortdescription>
-            A parallelogram formed by two vectors with their sum
-            drawn as a diagonal.
+            Jajar genjang yang dibentuk oleh dua vektor, dengan jumlah
+            kedua vektor digambar sebagai diagonal.
           </shortdescription>
           <description>
-            <p>Two vectors <m>\vvec</m> and <m>\wvec</m> are shown
-            forming a parallelogram.</p>
-            <p>One half of the parallelogram
-            is formed by placing an arrow that starts at the origin
-            and represents <m>\vvec</m>.  From the tip of
-            <m>\vvec</m>, a second arrow is shown representing
-            <m>\wvec</m>.</p>
-            <p>The second half of the parallelogram is formed by
-            placing an arrow that starts at the origin and
-            represents <m>\wvec</m>.  From the tip of this vector,
-            another arrow is shown representing <m>\vvec</m>.</p>
-            <p>One set of opposite sides of the parallelogram are
-            representations of <m>\vvec</m> while the other set of
-            opposite sides are representations of <m>\wvec</m>.</p>
-            <p>The vector sum <m>\vvec+\wvec</m> is shown as an
-            arrow that begins at the origin and has its tip at the
-            opposite corner of the parallelogram.</p>
+            <p>Dua vektor <m>\vvec</m> dan <m>\wvec</m> diperlihatkan
+            membentuk sebuah jajar genjang.</p>
+            <p>Separuh jajar genjang tersebut dibentuk dengan sebuah
+            panah yang bermula di titik asal dan merepresentasikan
+            <m>\vvec</m>. Dari ujung <m>\vvec</m>, ditampilkan panah
+            kedua yang merepresentasikan <m>\wvec</m>.</p>
+            <p>Separuh lainnya dibentuk dengan sebuah panah yang bermula
+            di titik asal dan merepresentasikan <m>\wvec</m>. Dari ujung
+            vektor ini, ditampilkan panah lain yang merepresentasikan
+            <m>\vvec</m>.</p>
+            <p>Sepasang sisi berhadapan pada jajar genjang tersebut
+            merepresentasikan <m>\vvec</m>, sedangkan pasangan sisi
+            berhadapan lainnya merepresentasikan <m>\wvec</m>.</p>
+            <p>Jumlah vektor <m>\vvec+\wvec</m> ditampilkan sebagai
+            panah yang bermula di titik asal dan berujung di sudut jajar
+            genjang yang berseberangan.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-vector-addition-b">
@@ -445,41 +440,41 @@
       </sidebyside>
     </figure>
     <p>
-      Alternatively, we may construct the parallelogram with
-      <m>\vvec</m> and <m>\wvec</m> as two sides.  The sum
-      is then the diagonal of the parallelogram, as illustrated on the
-      right of <xref ref="fig-vector-sum" />.
+      Sebagai cara lain, kita dapat membentuk jajar genjang dengan
+      <m>\vvec</m> dan <m>\wvec</m> sebagai dua sisinya. Jumlah kedua
+      vektor tersebut kemudian menjadi diagonal jajar genjang, seperti
+      diperlihatkan di sebelah kanan <xref ref="fig-vector-sum" />.
     </p>
 
     <p>
-      We have now seen that the set of vectors having the form
-      <m>c\vvec</m> is a line.  To form the set of vectors
-      <m>c\vvec+\wvec</m>, we can begin with the vector <m>\wvec</m>
-      and add multiples of <m>\vvec</m>.  Geometrically, this means
-      that we begin from the tip of <m>\wvec</m> and move in a
-      direction parallel to <m>\vvec</m>.  The effect is to translate
-      the line <m> c\vvec</m> by the vector <m>\wvec</m>, as shown in
-      <xref ref="fig-parametric-line" />.
+      Kita telah melihat bahwa himpunan vektor berbentuk <m>c\vvec</m>
+      merupakan sebuah garis. Untuk membentuk himpunan vektor
+      <m>c\vvec+\wvec</m>, kita dapat mulai dengan vektor <m>\wvec</m>
+      lalu menambahkan kelipatan-kelipatan <m>\vvec</m>. Secara
+      geometris, ini berarti kita mulai dari ujung <m>\wvec</m> dan
+      bergerak ke arah yang sejajar dengan <m>\vvec</m>. Akibatnya,
+      garis <m> c\vvec</m> ditranslasikan oleh vektor <m>\wvec</m>,
+      seperti ditunjukkan pada <xref ref="fig-parametric-line" />.
     </p>
       <figure xml:id="fig-parametric-line">
-	<caption> The set of vectors <m>c\vvec + \wvec</m> form a
-	line.
+	<caption> Himpunan vektor <m>c\vvec + \wvec</m> membentuk sebuah
+	garis.
 	</caption>
 	<image width="50%">
           <shortdescription>
-            Representations of vectors obtained by multiplying one
-            vector by scalars and adding to another vector.
+            Representasi vektor-vektor yang diperoleh dengan mengalikan
+            satu vektor dengan skalar lalu menambahkannya pada vektor lain.
           </shortdescription>
           <description>
-            <p>Two vectors <m>\vvec</m> and <m>\wvec</m> are shown,
-            both of which begin at the origin.  The line defined by
-            <m>\vvec</m> is also shown as extending infinitely far
-            in both direction, while a second infinite line parallel
-            to <m>\vvec</m> is drawn passing through the tip of
-            <m>\wvec</m>.  The vectors obtained as
-            <m>c\vvec+\wvec</m> for scalars <m>c=-2,-1,0,1,2</m> are
-            shown starting at the origin with their tips on the
-            second line parallel to <m>\vvec</m>.
+            <p>Dua vektor <m>\vvec</m> dan <m>\wvec</m> diperlihatkan,
+            keduanya bermula di titik asal. Garis yang ditentukan oleh
+            <m>\vvec</m> juga diperlihatkan memanjang tanpa batas ke
+            kedua arah, sedangkan garis tak berhingga kedua yang sejajar
+            dengan <m>\vvec</m> digambar melalui ujung <m>\wvec</m>.
+            Vektor-vektor <m>c\vvec+\wvec</m> untuk skalar
+            <m>c=-2,-1,0,1,2</m> diperlihatkan bermula di titik asal,
+            dengan ujung-ujungnya terletak pada garis kedua yang sejajar
+            dengan <m>\vvec</m>.
             </p>
           </description>
           <prefigure xmlns="https://prefigure.org"
@@ -490,33 +485,33 @@
       </figure>
 
     <p>
-      At times, it will be useful for us to think of vectors and
-      points interchangeably.  That is, we may wish to think of the
-      vector <m>\left[\begin{array}{r} 2 \\ 1 \end{array}\right]</m>
-      as describing the point <m>(2,1)</m> and vice-versa.  When we
-      say that the vectors having the form <m>c\vvec + \wvec</m>
-      form a line, we really mean that the tips of the vectors
-      all lie on the line passing through <m>\wvec</m> and
-      parallel to <m>\vvec</m>.
+      Terkadang, akan berguna jika kita memandang vektor dan titik secara
+      bergantian. Artinya, kita dapat memandang vektor
+      <m>\left[\begin{array}{r} 2 \\ 1 \end{array}\right]</m> sebagai
+      deskripsi titik <m>(2,1)</m>, dan sebaliknya. Ketika kita mengatakan
+      bahwa vektor-vektor berbentuk <m>c\vvec + \wvec</m> membentuk
+      sebuah garis, yang kita maksud sebenarnya adalah bahwa ujung semua
+      vektor tersebut terletak pada garis yang melalui <m>\wvec</m> dan
+      sejajar dengan <m>\vvec</m>.
     </p>
 
     <observation>
-      <p> Even though these vector operations are new, it is
-      straightforward to check that some familiar 
-      properties hold.
+      <p> Meskipun operasi-operasi vektor ini masih baru bagi kita,
+      beberapa sifat yang sudah dikenal dapat diperiksa dengan mudah.
       <dl>
-	<li> <title> Commutativity </title>
+	<li> <title> Komutativitas </title>
 	<p> <m>\vvec + \wvec = \wvec + \vvec</m>. </p></li>
-	<li> <title> Distributivity </title>
+	<li> <title> Distributivitas </title>
 	<p> <m>a(\vvec + \wvec) = a\vvec + a\wvec</m>. </p></li>
       </dl>
       </p>
     </observation>
 
     <p>
-      Sage can perform scalar multiplication and vector addition.  We
-      define a vector using the <c>vector</c> command;  then <c>*</c>
-      and <c>+</c> denote scalar multiplication and vector addition.
+      Sage dapat melakukan perkalian skalar dan penjumlahan vektor. Kita
+      mendefinisikan vektor dengan perintah <c>vector</c>; selanjutnya,
+      <c>*</c> dan <c>+</c> masing-masing menyatakan perkalian skalar dan
+      penjumlahan vektor.
     </p>
       <sage>
 	<input>
@@ -530,40 +525,39 @@
   </subsection>
 
   <subsection>
-    <title> Linear combinations </title>
+    <title> Kombinasi linear </title>
 
-    <p> Linear combinations, which we encountered in the preview
-    activity, provide the link between vectors and linear systems.  In
-    particular, they will help us apply geometric intuition to
-    problems involving linear systems.
+    <p> Kombinasi linear, yang telah kita jumpai dalam aktivitas
+    pratinjau, menghubungkan vektor dengan sistem linear. Secara khusus,
+    kombinasi linear akan membantu kita menerapkan intuisi geometris pada
+    masalah-masalah yang melibatkan sistem linear.
     </p>
 
     <definition>
       <statement>
         <p>
-          <idx> linear combination </idx>
-          <idx> weights </idx>
-          The <em> linear combination </em> of the vectors
-          <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> with scalars
-          <m>c_1,c_2,\ldots,c_n</m> is
-          the vector
+          <idx> kombinasi linear </idx>
+          <idx> bobot </idx>
+          <em> Kombinasi linear </em> dari vektor-vektor
+          <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> dengan skalar
+          <m>c_1,c_2,\ldots,c_n</m> adalah vektor
           <md>
 	    c_1\vvec_1 + c_2\vvec_2 + \ldots + c_n\vvec_n
           </md>.
-          The scalars <m>c_1,c_2,\ldots,c_n</m> are called the
-          <em>weights</em> of the linear combination.
+          Skalar <m>c_1,c_2,\ldots,c_n</m> disebut <em>bobot</em>
+          kombinasi linear tersebut.
         </p>
       </statement>
     </definition>
 
     <activity>
       <statement>
-      <p> In this activity, we will look at linear combinations
-      of a pair of vectors,
+      <p> Dalam aktivitas ini, kita akan menelaah kombinasi linear
+      dari sepasang vektor,
       <m>
 	\vvec = \left[\begin{array}{r} 2 \\ 1 \end{array}\right]
       </m>
-      and
+      dan
       <m>
 	\wvec = \left[\begin{array}{r} 1 \\ 2 \end{array}\right]
       </m>.
@@ -571,7 +565,7 @@
 
       <figure xml:id="js-linear-combs">
 	<caption>
-	  Linear combinations of vectors <m>\vvec</m> and <m>\wvec</m>.
+	  Kombinasi linear dari vektor <m>\vvec</m> dan <m>\wvec</m>.
 	</caption>
 
 	<interactive xml:id="interactive-linear-combs"
@@ -581,34 +575,31 @@
 			     jslibrary/linearcomb.js"
 		     preview="preview/linearcomb-preview.png">
           <shortdescription>
-            An interactive diagram to study linear combinations.
+            Diagram interaktif untuk mempelajari kombinasi linear.
           </shortdescription>
           <description>
-            <p>In the background of this interactive diagram is a
-            coordinate grid and a set of labelled axes.  There are
-            also two vectors <m>\vvec</m> and <m>\wvec</m> shown, both
-            starting at the origin.  There is also a set of lines, each
-            of which is parallel to <m>\vvec</m>, passing through
-            integer multiples of <m>\wvec</m>.  In the same way, there
-            is a second set of lines, each of which is parallel to
-            <m>\wvec</m>, passing through integer multiples of
-            <m>\vvec</m>.  These two sets of parallel lines form a
-            skewed coordinate grid.
+            <p>Pada latar diagram interaktif ini terdapat kisi koordinat
+            dan sepasang sumbu berlabel. Dua vektor <m>\vvec</m> dan
+            <m>\wvec</m> juga diperlihatkan, keduanya bermula di titik
+            asal. Selain itu, terdapat sekumpulan garis yang masing-masing
+            sejajar dengan <m>\vvec</m> dan melalui kelipatan bulat
+            <m>\wvec</m>. Dengan cara yang sama, terdapat sekumpulan garis
+            kedua yang masing-masing sejajar dengan <m>\wvec</m> dan
+            melalui kelipatan bulat <m>\vvec</m>. Kedua kumpulan garis
+            sejajar tersebut membentuk kisi koordinat miring.
             </p>
-            <p>Across the top of the diagram are two sliders, which
-            can be used to vary two parameters labelled <m>c</m> and
-            <m>d</m>.  When one of those parameters is varied, the
-            vector <m>c\vvec+d\wvec</m> shown moving parallel to one
-            of the sets of skewed grid lines.</p>
+            <p>Di bagian atas diagram terdapat dua penggeser yang dapat
+            digunakan untuk mengubah dua parameter berlabel <m>c</m> dan
+            <m>d</m>. Ketika salah satu parameter diubah, vektor
+            <m>c\vvec+d\wvec</m> tampak bergerak sejajar dengan salah satu
+            kumpulan garis pada kisi miring tersebut.</p>
           </description>
 	  <static>
 	    <sidebyside width="100%">
 	      <p>
-		There is an interactive diagram,
-		available at <url
+		Terdapat diagram interaktif yang tersedia di <url
 		href="http://gvsu.edu/s/0Je"
-		visual="gvsu.edu/s/0Je"/>, that
-		accompanies this activity.
+		visual="gvsu.edu/s/0Je"/> untuk menyertai aktivitas ini.
 	      </p>
 	    </sidebyside>
 	    <sidebyside width="45%">
@@ -627,15 +618,14 @@
 	  </sbsgroup>
 	  <instructions>
 	    <p>
-	      The diagram below can be used to construct linear
-	      combinations whose weights <m>c</m> and <m>d</m> may be
-	      varied using the sliders at the top.  The vectors
-	      <m>\vvec</m> and <m>\wvec</m> are outlined while
-	      the linear combination
+	      Diagram di bawah ini dapat digunakan untuk membentuk kombinasi
+	      linear yang bobotnya, <m>c</m> dan <m>d</m>, dapat diubah dengan
+	      penggeser di bagian atas. Vektor <m>\vvec</m> dan <m>\wvec</m>
+	      ditampilkan sebagai garis luar, sedangkan kombinasi linear
 	      <md>
 		c\vvec + d\wvec
 	      </md>
-	      is shaded red.
+	      diarsir merah.
 	    </p>
 	  </instructions>
 	</interactive>
@@ -643,49 +633,46 @@
 
       <p>
       <ol marker="a.">
-	<li> <p> The weight <m>d</m> is initially set to 0.  Explain
-	what happens as you vary <m>c</m> while keeping <m>d=0</m>.
-	How is 
-	this related to scalar multiplication? </p></li>
+	<li> <p> Bobot <m>d</m> mula-mula ditetapkan sama dengan 0. Jelaskan
+	apa yang terjadi ketika Anda mengubah <m>c</m> sambil mempertahankan
+	<m>d=0</m>. Bagaimana kaitannya dengan perkalian skalar? </p></li>
 
-	<li> <p> What is the linear combination of <m>\vvec</m> and
-	<m>\wvec</m> when <m>c = 1</m> and <m>d=-2</m>?  You may find
-	this result using the diagram, but you should also verify it
-	by computing the linear combination. </p></li>
+	<li> <p> Apa kombinasi linear dari <m>\vvec</m> dan <m>\wvec</m>
+	ketika <m>c = 1</m> dan <m>d=-2</m>? Anda dapat memperoleh hasilnya
+	dengan menggunakan diagram, tetapi Anda juga perlu memverifikasinya
+	dengan menghitung kombinasi linear tersebut. </p></li>
 
-	<li> <p> Describe the vectors that arise when the
-	weight <m>d</m> is set to 1 and <m>c</m> is
-	varied.  How is this related to our investigations in the
-	preview activity? </p></li>
+	<li> <p> Deskripsikan vektor-vektor yang muncul ketika bobot
+	<m>d</m> ditetapkan sama dengan 1 dan <m>c</m> diubah-ubah.
+	Bagaimana kaitannya dengan penelusuran kita dalam aktivitas
+	pratinjau? </p></li>
 
-	<li> <p> Can the vector
+	<li> <p> Dapatkah vektor
 	<m>\left[\begin{array}{r} 0 \\ 0 \end{array} \right]</m>
-	be expressed as a linear combination
-	of <m>\vvec</m> and <m>\wvec</m>?  If so, what are the weights
-	<m>c</m> and <m>d</m>? </p></li>
+	dinyatakan sebagai kombinasi linear dari <m>\vvec</m> dan
+	<m>\wvec</m>? Jika dapat, berapakah bobot <m>c</m> dan <m>d</m>?
+	</p></li>
 
-	<li> <p> Can the vector
+	<li> <p> Dapatkah vektor
 	<m>\left[\begin{array}{r} 3 \\ 0 \end{array} \right]</m>
-	be expressed as a linear combination
-	of <m>\vvec</m> and <m>\wvec</m>?  If so, what are the weights
-	<m>c</m> and <m>d</m>? </p></li>
+	dinyatakan sebagai kombinasi linear dari <m>\vvec</m> dan
+	<m>\wvec</m>? Jika dapat, berapakah bobot <m>c</m> dan <m>d</m>?
+	</p></li>
 
-	<li> <p> Verify the result from the previous part by
-	algebraically finding the weights <m>c</m> and <m>d</m> that
-	form the linear combination 
+	<li> <p> Verifikasi hasil dari bagian sebelumnya dengan mencari secara
+	aljabar bobot <m>c</m> dan <m>d</m> yang membentuk kombinasi linear
 	<m>\left[\begin{array}{r} 3 \\ 0 \end{array} \right]</m>.
 	</p></li>
 
-	<li> <p> Can the vector
+	<li> <p> Dapatkah vektor
 	<m>\left[\begin{array}{r} 1.3 \\ -1.7 \end{array} \right]</m>
-	be expressed as a linear combination of <m>\vvec</m> and
-	<m>\wvec</m>?  What about the vector
+	dinyatakan sebagai kombinasi linear dari <m>\vvec</m> dan
+	<m>\wvec</m>? Bagaimana dengan vektor
 	<m>\left[\begin{array}{r} 15.2 \\ 7.1 \end{array} \right]</m>?
 	</p></li>
 
-	<li> <p> Are there any two-dimensional vectors that cannot be
-	expressed as linear combinations of <m>\vvec</m> and
-	<m>\wvec</m>? </p></li>
+	<li> <p> Adakah vektor dua dimensi yang tidak dapat dinyatakan sebagai
+	kombinasi linear dari <m>\vvec</m> dan <m>\wvec</m>? </p></li>
       </ol>
       </p>
       </statement>
@@ -693,27 +680,32 @@
       <answer>
 	<p>
 	  <ol marker="a.">
-	    <li><p> The linear combinations lie on the line defined by
+	    <li><p> Kombinasi-kombinasi linear tersebut terletak pada garis yang ditentukan oleh
 	    <m>\vvec</m>.
 	    </p></li>
 
 	    <li><p> <m>\twovec{0}{-3}</m>. </p></li>
 
-	    <li><p> They lie on the line through <m>\wvec</m> parallel
-	    to <m>\vvec</m>.
+	    <li><p> Vektor-vektor tersebut terletak pada garis yang melalui
+	    <m>\wvec</m> dan sejajar dengan <m>\vvec</m>.
 	    </p></li>
 
-	    <li><p> Yes, with weights <m>c=d=0</m>. </p></li>
+	    <li><p> Ya, dengan bobot <m>c=d=0</m>. </p></li>
 
-	    <li><p> Yes, with weights <m>c=2</m> and
+	    <li><p> Ya, dengan bobot <m>c=2</m> dan
 	    <m>d=-1</m>. </p></li>
 
-	    <li><p> This can be done by writing the appropriate linear
-	    system for the weights.
+	    <li><p> Hal ini dapat dilakukan dengan menuliskan sistem linear
+	    yang sesuai untuk bobot-bobot tersebut.
 	    </p></li>
 
-	    <li><p> No, any two-dimensional vector can be expressed
-	    as a linear combination of <m>\vvec</m> and <m>\wvec</m>.
+	    <li><p> Ya. Untuk <m>\twovec{1.3}{-1.7}</m>, diperoleh
+	    <m>c=43/30</m> dan <m>d=-47/30</m>; untuk
+	    <m>\twovec{15.2}{7.1}</m>, diperoleh <m>c=233/30</m> dan
+	    <m>d=-1/3</m>. </p></li>
+
+	    <li><p> Tidak, setiap vektor dua dimensi dapat dinyatakan sebagai
+	    kombinasi linear dari <m>\vvec</m> dan <m>\wvec</m>.
 	    </p></li>
 	  </ol>
 	</p>
@@ -721,12 +713,13 @@
       <solution>
 	<p>
 	  <ol marker="a.">
-	    <li><p> When we vary <m>c</m> with <m>d=0</m>, the linear
-	    combination moves along the line defined by <m>\vvec</m>.
+	    <li><p> Ketika kita mengubah <m>c</m> dengan <m>d=0</m>, kombinasi
+	    linear tersebut bergerak sepanjang garis yang ditentukan oleh
+	    <m>\vvec</m>.
 	    </p></li>
 
 	    <li><p>
-	      When <m>c=1</m> and <m>d=-2</m>, we find
+	      Ketika <m>c=1</m> dan <m>d=-2</m>, kita memperoleh
 	      <md>
 		1\vvec -2 \wvec =
 		\twovec{0}{-3}\text{.}
@@ -734,37 +727,37 @@
 	    </p></li>
 
 	    <li><p>
-	      When <m>d=1</m> and <m>c</m> is allowed to vary, the linear
-	      combinations lie on the line through <m>\wvec</m>
-	      parallel to <m>\vvec</m>.
+	      Ketika <m>d=1</m> dan <m>c</m> dibiarkan berubah, berbagai
+	      kombinasi linear tersebut terletak pada garis yang melalui
+	      <m>\wvec</m> dan sejajar dengan <m>\vvec</m>.
 	    </p></li>
 
 	    <li><p>
-	      If the weights <m>c=0</m> and <m>d=0</m>, then the
-	      linear combination is the vector <m>\twovec{0}{0}</m>.
+	      Jika bobotnya <m>c=0</m> dan <m>d=0</m>, maka kombinasi
+	      linearnya adalah vektor <m>\twovec{0}{0}</m>.
 	    </p></li>
 
 	    <li><p>
-	      If the weights <m>c=2</m> and <m>d=-1</m>, then the
-	      linear combination is the vector <m>\twovec{3}{0}</m>.
+	      Jika bobotnya <m>c=2</m> dan <m>d=-1</m>, maka kombinasi
+	      linearnya adalah vektor <m>\twovec{3}{0}</m>.
 	    </p></li>
 
 	    <li><p>
-	      We find the linear system for the weights:
+	      Kita memperoleh sistem linear untuk bobot-bobot tersebut:
 	      <md>
 		\begin{alignedat}{3}
 		2c \amp {}+{} \amp 1d \amp {}={} \amp 3 \\
 		1c \amp {}+{} \amp 2d \amp {}={} \amp 0 \\
 		\end{alignedat}
 	      </md>
-	      If we construct the corresponding augmented matrix and
-	      determine its reduced row echelon matrix, we find the weights
-	      <m>c=2</m> and <m>d=-1</m>.
+	      Jika kita membentuk matriks diperbesar yang bersesuaian dan
+	      menentukan matriks eselon baris tereduksinya, kita memperoleh
+	      bobot <m>c=2</m> dan <m>d=-1</m>.
 	    </p></li>
 
 	    <li><p>
-	      In the same way, we construct a linear system for the
-	      weights whose augmented matrix is
+	      Dengan cara yang sama, kita membentuk sistem linear untuk
+	      bobot-bobot tersebut, dengan matriks diperbesar
 	      <md>
 		\left[\begin{array}{rr|r}
 		2 \amp 1 \amp 1.3 \\
@@ -777,19 +770,18 @@
 		\end{array}\right]
 		\text{,}
 	      </md>
-	      which shows that there are weights that produce the
-	      desired linear combination.  The same will happen for
-	      any vector <m>\bvec</m> that we ask to write as a linear
-	      combination of <m>\vvec</m> and <m>\wvec</m>.
+	      yang menunjukkan bahwa terdapat bobot yang menghasilkan kombinasi
+	      linear yang dikehendaki. Hal yang sama akan terjadi untuk setiap
+	      vektor <m>\bvec</m> yang hendak kita nyatakan sebagai kombinasi
+	      linear dari <m>\vvec</m> dan <m>\wvec</m>.
 	    </p></li>
 
 	    <li><p>
-	      Every two-dimensional vector can be written as a linear
-	      combination of <m>\vvec</m> and <m>\wvec</m>
-	      because the coefficient matrix of the linear system
-	      remains the same.  Since that coefficient matrix has a
-	      pivot position in every row, the augmented matrix can
-	      never have a pivot position in the rightmost column.
+	      Setiap vektor dua dimensi dapat ditulis sebagai kombinasi linear
+	      dari <m>\vvec</m> dan <m>\wvec</m> karena matriks koefisien
+	      sistem linear tersebut selalu sama. Karena matriks koefisien itu
+	      memiliki posisi pivot pada setiap baris, matriks diperbesarnya
+	      tidak mungkin memiliki posisi pivot pada kolom paling kanan.
 	    </p></li>
 	  </ol>
 	</p>
@@ -797,32 +789,33 @@
 
     </activity>
 
-    <p> This activity illustrates how linear combinations are
-    constructed geometrically: the linear combination <m>c\vvec +
-    d\wvec</m> is found by walking along <m>\vvec</m> a total of
-    <m>c</m> times followed by walking along <m>\wvec</m> a total of
-    <m>d</m> times.  When one of the weights is held constant while
-    the other varies, the vector moves along a line.
+    <p> Aktivitas ini menggambarkan bagaimana kombinasi linear dibentuk
+    secara geometris: kombinasi linear <m>c\vvec +
+    d\wvec</m> diperoleh
+    dengan menempuh arah <m>\vvec</m> sebanyak <m>c</m> kali, lalu
+    menempuh arah <m>\wvec</m> sebanyak <m>d</m> kali. Ketika salah satu
+    bobot dipertahankan tetap sedangkan bobot lainnya berubah, vektor
+    tersebut bergerak sepanjang sebuah garis.
     </p>
 
     <example>
       <statement>
 	<p>
-	  The previous activity also shows that questions about linear
-	  combinations lead naturally to linear systems.  Suppose we
-	  have vectors <m>\vvec = \twovec3{-1}</m> and
-	  <m>\wvec=\twovec43</m>.  Let's determine whether we can
-	  describe the vector <m>\bvec=\twovec{-11}{-18}</m> as a linear
-	  combination of <m>\vvec</m> and <m>\wvec</m>.  In other
-	  words, we would like to know whether there are weights
-	  <m>c</m> and <m>d</m> such that
+	  Aktivitas sebelumnya juga menunjukkan bahwa pertanyaan tentang
+	  kombinasi linear secara alami mengarah pada sistem linear. Misalkan
+	  kita memiliki vektor <m>\vvec = \twovec3{-1}</m> dan
+	  <m>\wvec=\twovec43</m>. Mari kita tentukan apakah vektor
+	  <m>\bvec=\twovec{-11}{-18}</m> dapat dinyatakan sebagai kombinasi
+	  linear dari <m>\vvec</m> dan <m>\wvec</m>. Dengan kata lain, kita
+	  ingin mengetahui apakah terdapat bobot <m>c</m> dan <m>d</m>
+	  sedemikian sehingga
 	  <md>
 	    c\vvec + d\wvec= \bvec.
 	  </md>
 	</p>
 
 	<p>
-	  This leads to the equations
+	  Hal ini menghasilkan persamaan-persamaan
 	  <md>
 	    \begin{aligned}
 	    c\twovec3{-1} + d\twovec43
@@ -838,22 +831,22 @@
 	  </md>
 	</p>
 	<p>
-	  Equating the components of the vectors on each side of the
-	  equation, we arrive at the linear system
+	  Dengan menyamakan komponen-komponen vektor pada kedua ruas persamaan,
+	  kita memperoleh sistem linear
 	  <md>
 	    \begin{alignedat}{3}
 	    3c \amp {}+{} \amp 4d \amp {}={} \amp -11 \\
-	    -c \amp {}+{} \amp 3d \amp {}={} \amp -18 \
+	    -c \amp {}+{} \amp 3d \amp {}={} \amp -18 \\
 	    \end{alignedat}
 	  </md>
-	  This means that <m>\bvec</m> is a linear combination of
-	  <m>\vvec</m> and <m>\wvec</m> if this linear system is
-	  consistent. 
+	  Artinya, <m>\bvec</m> merupakan kombinasi linear dari
+	  <m>\vvec</m> dan <m>\wvec</m> jika sistem linear ini konsisten.
 	</p>
 	
 	<p>
-	  To solve this linear system, we construct its corresponding
-	  augmented matrix and find its reduced row echelon form,
+	  Untuk menyelesaikan sistem linear ini, kita membentuk matriks
+	  diperbesar yang bersesuaian dan mencari bentuk eselon baris
+	  tereduksinya,
 	  <md>
 	    \left[
 	    \begin{array}{rr|r}
@@ -869,31 +862,32 @@
 	    \end{array}
 	    \right],
 	  </md>
-	  giving us the weights <m>c=3</m> and <m>d=-5</m>;  that is,
+	  sehingga diperoleh bobot <m>c=3</m> dan <m>d=-5</m>; yaitu,
 	  <md>
 	    3\vvec -5 \wvec = \bvec
 	    </md>.
-	    In fact, we know more because the reduced row echelon matrix
-	    tells us that these are the only possible weights.  Therefore,
-	    <m>\bvec</m> may be expressed as a linear combination of
-	    <m>\vvec</m> and <m>\wvec</m> in exactly one way.
+	    Bahkan, kita mengetahui lebih banyak karena matriks eselon baris
+	    tereduksi tersebut menunjukkan bahwa hanya bobot-bobot inilah yang
+	    mungkin. Oleh karena itu, <m>\bvec</m> dapat dinyatakan sebagai
+	    kombinasi linear dari <m>\vvec</m> dan <m>\wvec</m> dengan tepat
+	    satu cara.
 	</p>
       </statement>
     </example>
 
     <p>
-      This example demonstrates the connection between linear
-      combinations and linear systems.  Asking whether a vector
-      <m>\bvec</m> is a linear combination of vectors
-      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> is equivalent to asking
-      whether an associated linear system is consistent.
+      Contoh ini memperlihatkan kaitan antara kombinasi linear dan sistem
+      linear. Menanyakan apakah suatu vektor <m>\bvec</m> merupakan
+      kombinasi linear dari vektor-vektor
+      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> ekuivalen dengan menanyakan
+      apakah sistem linear yang terkait konsisten.
     </p>
 
     <p>
-      In fact, we may easily describe the associated linear system in
-      terms of the vectors <m>\vvec</m>, <m>\wvec</m>, and
-      <m>\bvec</m>. 
-      Notice that the augmented matrix we found in our example was
+      Sebenarnya, kita dapat dengan mudah mendeskripsikan sistem linear
+      yang terkait menggunakan vektor <m>\vvec</m>, <m>\wvec</m>, dan
+      <m>\bvec</m>. Perhatikan bahwa matriks diperbesar yang kita peroleh
+      dalam contoh tersebut adalah
       <m>
 	\left[
 	\begin{array}{rr|r}
@@ -902,10 +896,10 @@
 	\end{array}
 	\right].
       </m>
-      The first two columns of this matrix are <m>\vvec</m> and
-      <m>\wvec</m> and the rightmost column is <m>\bvec</m>.  As
-      shorthand, we will write this augmented matrix replacing the
-      columns with their vector representation:
+      Dua kolom pertama matriks ini adalah <m>\vvec</m> dan <m>\wvec</m>,
+      sedangkan kolom paling kanannya adalah <m>\bvec</m>. Sebagai
+      notasi ringkas, kita akan menuliskan matriks diperbesar ini dengan
+      mengganti kolom-kolom tersebut oleh representasi vektornya:
       <md>
 	\left[
 	\begin{array}{rr|r}
@@ -913,16 +907,16 @@
 	\end{array}
 	\right]
       </md>.
-      This fact is generally true so we record it in the following
-      proposition.
+      Fakta ini berlaku secara umum sehingga kita mencatatnya dalam
+      proposisi berikut.
     </p>
 
     <proposition xml:id="prop-system-comb">
       <statement>
 	<p>
-	  The vector <m>\bvec</m> is a linear combination of the vectors
-	  <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> if and only if the linear
-	  system corresponding to the augmented matrix
+	  Vektor <m>\bvec</m> merupakan kombinasi linear dari vektor-vektor
+	  <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> jika dan hanya jika sistem
+	  linear yang bersesuaian dengan matriks diperbesar
 	  <md>
 	    \left[
 	    \begin{array}{rrrr|r}
@@ -931,8 +925,8 @@
 	    \end{array}
 	    \right]
 	  </md>
-	  is consistent.  A solution to this linear system gives
-	  weights <m>c_1,c_2,\ldots,c_n</m> such that
+	  konsisten. Suatu solusi sistem linear ini memberikan bobot
+	  <m>c_1,c_2,\ldots,c_n</m> sedemikian sehingga
 	  <md>
 	    c_1\vvec_1 + c_2\vvec_2 + \ldots + c_n\vvec_n = \bvec
 	  </md>.
@@ -941,15 +935,15 @@
     </proposition>
 
     <p>
-      The next activity puts this proposition to use.
+      Aktivitas berikut menerapkan proposisi ini.
     </p>
 
     <activity>
-      <title> Linear combinations and linear systems </title>
+      <title> Kombinasi linear dan sistem linear </title>
       <statement>
       <p>
       <ol marker="a.">
-	<li><p> Given the vectors
+	<li><p> Diberikan vektor-vektor
 	<md>
 	  \vvec_1 = \left[\begin{array}{r} 4 \\ 0 \\ 2 \\ 1
 	  \end{array} \right], 
@@ -960,12 +954,11 @@
 	  \bvec   = \left[\begin{array}{r} 0 \\ 1 \\ 2 \\ -2
 	  \end{array} \right]
 	</md>,
-	can <m>\bvec</m> be expressed as a
-	linear combination of <m>\vvec_1</m>, <m>\vvec_2</m>, and
-	<m>\vvec_3</m>?  Rephrase this question by writing a linear
-	system for the weights 
-	<m>c_1</m>, <m>c_2</m>, and <m>c_3</m> and use the Sage
-	cell below to answer this question.
+	dapatkah <m>\bvec</m> dinyatakan sebagai kombinasi linear dari
+	<m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>? Nyatakan kembali
+	pertanyaan ini dengan menuliskan sistem linear untuk bobot
+	<m>c_1</m>, <m>c_2</m>, dan <m>c_3</m>, lalu gunakan sel Sage di
+	bawah ini untuk menjawabnya.
         </p>
 	<sage>
 	  <input>
@@ -973,7 +966,7 @@
 	</sage>
 	</li>
 	
-	<li><p> Consider the following linear system.
+	<li><p> Tinjau sistem linear berikut.
 	<md>
 	  \begin{alignedat}{4}
 	  3x_1 \amp {}+{} \amp 2x_2 \amp {}-{} x_3 \amp {}={} \amp 4 \\
@@ -982,15 +975,15 @@
 	  \\
 	  \end{alignedat}
 	</md>
-	Identify vectors <m>\vvec_1</m>, <m>\vvec_2</m>,
-	<m>\vvec_3</m>, and <m>\bvec</m> such that
-	the question "Is this linear system consistent?" is equivalent to
-	the question "Can <m>\bvec</m> be expressed as a linear combination
-	of <m>\vvec_1</m>, <m>\vvec_2</m>, and <m>\vvec_3</m>?"
+	Tentukan vektor <m>\vvec_1</m>, <m>\vvec_2</m>, <m>\vvec_3</m>,
+	dan <m>\bvec</m> sedemikian sehingga pertanyaan "Apakah sistem
+	linear ini konsisten?" ekuivalen dengan pertanyaan "Dapatkah
+	<m>\bvec</m> dinyatakan sebagai kombinasi linear dari
+	<m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>?"
 	</p></li>
 
 	<li> <p>
-	  Consider the vectors
+	  Tinjau vektor-vektor
 	<md>
 	  \vvec_1 = \left[\begin{array}{r} 0 \\ -2 \\ 1 \\
 	  \end{array} \right], 
@@ -1001,10 +994,10 @@
 	  \bvec   = \left[\begin{array}{r} -1 \\ 3 \\ -1 \\
 	  \end{array} \right]
 	</md>.
-	Can <m>\bvec</m> be expressed as a linear combination of
-	<m>\vvec_1</m>, <m>\vvec_2</m>, and <m>\vvec_3</m>?  If so,
-	can <m>\bvec</m> be written as a linear combination of these
-	vectors in more than one way?</p>
+	Dapatkah <m>\bvec</m> dinyatakan sebagai kombinasi linear dari
+	<m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>? Jika dapat,
+	dapatkah <m>\bvec</m> ditulis sebagai kombinasi linear dari
+	vektor-vektor tersebut dengan lebih dari satu cara?</p>
 	<sage>
 	  <input>
 	  </input>
@@ -1012,17 +1005,17 @@
 	 
 	</li>
 
-	<li> <p> Considering the vectors <m>\vvec_1</m>,
-	<m>\vvec_2</m>, and <m>\vvec_3</m> from the previous part, can
-	we write every three-dimensional vector <m>\bvec</m> as
-	a linear combination of these vectors?  Explain how the pivot
-	positions of the matrix <m>\left[\begin{array}{rrr} \vvec_1 \amp
-	\vvec_2 \amp \vvec_3 \end{array} \right]</m> help answer this
-	question. 
+	<li> <p> Dengan meninjau vektor <m>\vvec_1</m>, <m>\vvec_2</m>,
+	dan <m>\vvec_3</m> dari bagian sebelumnya, dapatkah kita menulis
+	setiap vektor tiga dimensi <m>\bvec</m> sebagai kombinasi linear
+	dari vektor-vektor tersebut? Jelaskan bagaimana posisi pivot matriks
+	<m>\left[\begin{array}{rrr} \vvec_1 \amp
+	\vvec_2 \amp \vvec_3 \end{array} \right]</m> membantu menjawab
+	pertanyaan ini.
 	</p></li>
 
 	<li> <p>
-	  Now consider the vectors
+	  Sekarang tinjau vektor-vektor
 	<md>
 	  \vvec_1 = \left[\begin{array}{r} 0 \\ -2 \\ 1 \\
 	  \end{array} \right], 
@@ -1033,23 +1026,23 @@
 	  \bvec   = \left[\begin{array}{r} 0 \\ 8 \\ -4 \\
 	  \end{array} \right]
 	</md>.
-	Can <m>\bvec</m> be expressed as a linear combination of
-	<m>\vvec_1</m>, <m>\vvec_2</m>, and <m>\vvec_3</m>?  If so,
-	can <m>\bvec</m> be written as a linear combination of these
-	vectors in more than one way?</p>
+	Dapatkah <m>\bvec</m> dinyatakan sebagai kombinasi linear dari
+	<m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>? Jika dapat,
+	dapatkah <m>\bvec</m> ditulis sebagai kombinasi linear dari
+	vektor-vektor tersebut dengan lebih dari satu cara?</p>
 	<sage>
 	  <input>
 	  </input>
 	</sage>
 	</li>
 
-	<li> <p> Considering the vectors <m>\vvec_1</m>,
-	<m>\vvec_2</m>, and <m>\vvec_3</m> from the previous part, can
-	we write every three-dimensional vector <m>\bvec</m> as
-	a linear combination of these vectors?  Explain how the pivot
-	positions of the matrix <m>\left[\begin{array}{rrr} \vvec_1 \amp
-	\vvec_2 \amp \vvec_3 \end{array} \right]</m> help answer this
-	question. 
+	<li> <p> Dengan meninjau vektor <m>\vvec_1</m>, <m>\vvec_2</m>,
+	dan <m>\vvec_3</m> dari bagian sebelumnya, dapatkah kita menulis
+	setiap vektor tiga dimensi <m>\bvec</m> sebagai kombinasi linear
+	dari vektor-vektor tersebut? Jelaskan bagaimana posisi pivot matriks
+	<m>\left[\begin{array}{rrr} \vvec_1 \amp
+	\vvec_2 \amp \vvec_3 \end{array} \right]</m> membantu menjawab
+	pertanyaan ini.
 	</p></li>
 
       </ol>
@@ -1060,13 +1053,12 @@
 	<p>
 	  <ol marker="a.">
 	    <li><p>
-	      The vector <m>\bvec</m> cannot be expressed as a linear
-	      combination of <m>\vvec_1</m>, <m>\vvec_2</m>,
-	      and <m>\vvec_3</m>.
+	      Vektor <m>\bvec</m> tidak dapat dinyatakan sebagai kombinasi
+	      linear dari <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>.
 	    </p></li>
 
 	    <li><p>
-	      We find vectors
+	      Kita memperoleh vektor-vektor
 	      <md>
 		\vvec_1=\threevec{3}{1}{-1},
 		\vvec_2=\threevec{2}{0}{-1},
@@ -1076,25 +1068,25 @@
 	    </p></li>
 
 	    <li><p>
-	      Yes, <m>\bvec</m> can be expressed as a linear
-	      combination of <m>\vvec_1</m>, <m>\vvec_2</m>,
-	      and <m>\vvec_3</m> in infinitely many ways.
+	      Ya, <m>\bvec</m> dapat dinyatakan sebagai kombinasi linear dari
+	      <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m> dengan tak
+	      berhingga banyak cara.
 	    </p></li>
 
 	    <li><p>
-	      No.
+	      Tidak.
 	    </p></li>
 
 	    <li><p>
-	      Yes, <m>\bvec</m> can be expressed as a linear
-	      combination of <m>\vvec_1</m>, <m>\vvec_2</m>,
-	      and <m>\vvec_3</m> in exactly one way.
+	      Ya, <m>\bvec</m> dapat dinyatakan sebagai kombinasi linear dari
+	      <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m> dengan tepat
+	      satu cara.
 	    </p></li>
 
 	    <li><p>
-	      Any vector <m>\bvec</m> can be expressed as a linear
-	      combination of <m>\vvec_1</m>, <m>\vvec_2</m>,
-	      and <m>\vvec_3</m> in exactly one way.
+	      Setiap vektor <m>\bvec</m> dapat dinyatakan sebagai kombinasi
+	      linear dari <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>
+	      dengan tepat satu cara.
 	    </p></li>
 	  </ol>
 	</p>
@@ -1103,7 +1095,7 @@
 	<p>
 	  <ol marker="a.">
 	    <li><p>
-	      We find the linear system
+	      Kita memperoleh sistem linear
 	      <md>
 		\begin{alignedat}{4}
 		4c_1 \amp {}+{} \amp c_2 \amp {}-{} \amp 2c_3 \amp
@@ -1116,7 +1108,7 @@
 		{}={} \amp -2 \\
 		\end{alignedat}
 	      </md>
-	      with corresponding augmented matrix
+	      dengan matriks diperbesar yang bersesuaian
 	      <md>
 		\left[\begin{array}{rrr|r}
 		4 \amp 1 \amp -2 \amp 0 \\
@@ -1132,15 +1124,14 @@
 		0 \amp 0 \amp 0 \amp 1
 		\end{array}\right]\text{.}
 	      </md>
-	      This shows that the linear system is inconsistent so
-	      there are no such weights <m>c_1</m>, <m>c_2</m>, and
-	      <m>c_3</m>.  This means that <m>\bvec</m> is not a
-	      linear combination of <m>\vvec_1</m>, <m>\vvec_2</m>,
-	      and <m>\vvec_3</m>.
+	      Hal ini menunjukkan bahwa sistem linear tersebut tidak konsisten,
+	      sehingga bobot <m>c_1</m>, <m>c_2</m>, dan <m>c_3</m> semacam
+	      itu tidak ada. Artinya, <m>\bvec</m> bukan kombinasi linear dari
+	      <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>.
 	    </p></li>
 
 	    <li><p>
-	      We find vectors
+	      Kita memperoleh vektor-vektor
 	      <md>
 		\vvec_1=\threevec{3}{1}{-1},
 		\vvec_2=\threevec{2}{0}{-1},
@@ -1150,9 +1141,8 @@
 	    </p></li>
 
 	    <li><p>
-	      This is the same as asking if the linear system
-	      corresponding to the following augmented matrix is
-	      consistent:
+	      Hal ini sama dengan menanyakan apakah sistem linear yang
+	      bersesuaian dengan matriks diperbesar berikut konsisten:
 	      <md>
 		\left[\begin{array}{rrr|r}
 		0 \amp 1 \amp 2 \amp -1 \\
@@ -1166,26 +1156,25 @@
 		0 \amp 0 \amp 0 \amp 0
 		\end{array}\right]\text{.}
 	      </md>
-	      From the reduced row echelon form, we see that the
-	      system is consistent, which means that <m>\bvec</m> can
-	      be expressed as a linear combination of <m>\vvec_1</m>,
-	      <m>\vvec_2</m>, and <m>\vvec_3</m>.  Moreover, there are
-	      infinitely many ways in which we can do so.
+	      Dari bentuk eselon baris tereduksi, kita melihat bahwa sistem
+	      tersebut konsisten, yang berarti <m>\bvec</m> dapat dinyatakan
+	      sebagai kombinasi linear dari <m>\vvec_1</m>, <m>\vvec_2</m>,
+	      dan <m>\vvec_3</m>. Selain itu, terdapat tak berhingga banyak
+	      cara untuk menyatakannya.
 	    </p></li>
 
 	    <li><p>
-	      No, it is not possible to write every three-dimensional
-	      <m>\bvec</m> as a linear combination of <m>\vvec_1</m>,
-	      <m>\vvec_2</m>, and <m>\vvec_3</m> because the matrix
+	      Tidak, kita tidak mungkin menulis setiap vektor tiga dimensi
+	      <m>\bvec</m> sebagai kombinasi linear dari <m>\vvec_1</m>,
+	      <m>\vvec_2</m>, dan <m>\vvec_3</m> karena matriks
 	      <m>\left[\begin{array}{rrr} \vvec_1 \amp \vvec_2 \amp
-	      \vvec_3 \end{array}\right]</m> does not have a pivot
-	      position in every row.  This means that, with some
-	      choice of vector <m>\bvec</m>, we will obtain an
-	      inconsistent system.
+	      \vvec_3 \end{array}\right]</m> tidak memiliki posisi pivot
+	      pada setiap baris. Artinya, untuk pilihan vektor <m>\bvec</m>
+	      tertentu, kita akan memperoleh sistem yang tidak konsisten.
 	    </p></li>
 
 	    <li><p>
-	      We find the augmented matrix
+	      Kita memperoleh matriks diperbesar
 	      <md>
 		\left[\begin{array}{rrr|r}
 		0 \amp 1 \amp 1 \amp 0 \\
@@ -1199,18 +1188,18 @@
 		0 \amp 0 \amp 1 \amp 0
 		\end{array}\right]\text{.}
 	      </md>
-	      This shows that <m>\bvec</m> can be expressed as a
-	      linear combination of <m>\vvec_1</m>, <m>\vvec_2</m>,
-	      and <m>\vvec_3</m> in exactly one way.
+	      Hal ini menunjukkan bahwa <m>\bvec</m> dapat dinyatakan sebagai
+	      kombinasi linear dari <m>\vvec_1</m>, <m>\vvec_2</m>, dan
+	      <m>\vvec_3</m> dengan tepat satu cara.
 	    </p></li>
 
 	    <li><p>
-	      Every vector <m>\bvec</m> can be expressed as a linear
-	      combination of <m>\vvec_1</m>, <m>\vvec_2</m>,
-	      and <m>\vvec_3</m> in exactly one way because 
+	      Setiap vektor <m>\bvec</m> dapat dinyatakan sebagai kombinasi
+	      linear dari <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>
+	      dengan tepat satu cara karena
 	      <m>\left[\begin{array}{rrr} \vvec_1 \amp \vvec_2 \amp
-	      \vvec_3 \end{array}\right]</m> has a pivot position in
-	      every row and every column.
+	      \vvec_3 \end{array}\right]</m> memiliki posisi pivot pada
+	      setiap baris dan setiap kolom.
 	    </p></li>
 	  </ol>
 	</p>
@@ -1222,22 +1211,22 @@
     <example>
       <statement>
 	<p>
-	  Consider the vectors <m>\vvec=\twovec{-1}1</m> and
-	  <m>\wvec=\twovec{2}{-2}</m>, as shown in <xref
+	  Tinjau vektor <m>\vvec=\twovec{-1}1</m> dan
+	  <m>\wvec=\twovec{2}{-2}</m>, seperti ditunjukkan pada <xref
 	  ref="fig-lin-comb-ex"/>.
 	</p>
 	<figure xml:id="fig-lin-comb-ex">
-	  <caption> Vectors <m>\vvec</m> and <m>\wvec</m>. </caption>
+	  <caption> Vektor <m>\vvec</m> dan <m>\wvec</m>. </caption>
 	  <image width="50%">
             <shortdescription>
-              Two vectors that lie on the same line.
+              Dua vektor yang terletak pada garis yang sama.
             </shortdescription>
             <description>
-              <p>Two vectors, <m>\vvec=\twovec{-1}1</m> and
-              <m>\wvec=\twovec2{-2}</m> are represented by arrows
-              starting at the origin.  These arrows lie on the same
-              line, and that line is also shown extending infinitely
-              far in both directions.</p>
+              <p>Dua vektor, <m>\vvec=\twovec{-1}1</m> dan
+              <m>\wvec=\twovec2{-2}</m>, direpresentasikan oleh panah
+              yang bermula di titik asal. Panah-panah ini terletak pada
+              garis yang sama, dan garis tersebut juga diperlihatkan
+              memanjang tanpa batas ke kedua arah.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-lin-comb-ex">
@@ -1246,26 +1235,24 @@
           </image>
 	</figure>
 	<p>
-	  These vectors appear to lie on the same line, a fact that
-	  becomes apparent once we notice that <m>\wvec =
-	  -2\vvec</m>.  Intuitively, we think of the linear
-	  combination
+	  Vektor-vektor ini tampak terletak pada garis yang sama, suatu fakta
+	  yang menjadi jelas setelah kita memperhatikan bahwa <m>\wvec =
+	  -2\vvec</m>. Secara intuitif, kita memandang kombinasi
+	  linear
 	  <md>
 	    c\vvec + d\wvec
 	  </md>
-	  as the result of walking <m>c</m> times in the <m>\vvec</m>
-	  direction and <m>d</m> times in the <m>\wvec</m> direction.
-	  With these vectors, we are always walking along the same
-	  line so it would seem that any linear combination of these
-	  vectors should lie
-	  on the same line.  In addition, a vector that is not on
-	  the line, say <m>\bvec = \twovec30</m>, should be not be
-	  expressible as a linear combination of <m>\vvec</m> and
-	  <m>\wvec</m>.
+	  sebagai hasil bergerak <m>c</m> kali ke arah <m>\vvec</m>
+	  dan <m>d</m> kali ke arah <m>\wvec</m>. Dengan kedua vektor
+	  ini, kita selalu bergerak sepanjang garis yang sama sehingga setiap
+	  kombinasi linearnya semestinya terletak pada garis itu. Selain itu,
+	  suatu vektor yang tidak berada pada garis tersebut, misalnya
+	  <m>\bvec = \twovec30</m>, semestinya tidak dapat dinyatakan sebagai
+	  kombinasi linear dari <m>\vvec</m> dan <m>\wvec</m>.
 	</p>
 
 	<p>
-	  We can verify this by checking
+	  Kita dapat memverifikasi hal ini dengan memeriksa
 	  <md>
 	    \left[
 	    \begin{array}{rr|r}
@@ -1281,15 +1268,15 @@
 	    \end{array}
 	    \right].
 	  </md>
-	  This shows that the associated linear system is
-	  inconsistent, which means that the vector
-	  <m>\bvec=\twovec30</m> cannot be written as a linear
-	  combination of <m>\vvec</m> and <m>\wvec</m>.
+	  Hal ini menunjukkan bahwa sistem linear yang terkait tidak
+	  konsisten, yang berarti vektor <m>\bvec=\twovec30</m> tidak dapat
+	  ditulis sebagai kombinasi linear dari <m>\vvec</m> dan
+	  <m>\wvec</m>.
 	</p>
 
 	<p>
-	  Notice that the reduced row echelon form of the coefficient
-	  matrix
+	  Perhatikan bahwa bentuk eselon baris tereduksi dari matriks
+	  koefisien
 	  <md>
 	    \begin{bmatrix}
 	    \vvec \amp \wvec \\
@@ -1305,18 +1292,16 @@
 	    0 \amp 0 \\
 	    \end{bmatrix}
 	  </md>
-	  tells us to expect this. Since there is not a pivot position
-	  in the
-	  second row of the coefficient matrix <m>\begin{bmatrix}\vvec
-	  \amp \wvec \end{bmatrix}</m>, it is possible for a
-	  pivot position to appear in the rightmost column of the
-	  augmented matrix
+	  membuat kita menduga hasil ini. Karena tidak terdapat posisi pivot
+	  pada baris kedua matriks koefisien <m>\begin{bmatrix}\vvec
+	  \amp \wvec \end{bmatrix}</m>, posisi pivot mungkin muncul pada
+	  kolom paling kanan matriks diperbesar
 	  <md>
 	    \left[
 	    \begin{array}{rr|r} \vvec \amp \wvec \amp \bvec \end{array}
 	    \right]
 	  </md>
-	  for some choice of <m>\bvec</m>.
+	  untuk pilihan <m>\bvec</m> tertentu.
 	</p>
       </statement>
     </example>
@@ -1325,48 +1310,46 @@
 
   <subsection>
     <title>
-      Summary
+      Ringkasan
     </title>
 
     <p>
-      This section has introduced vectors, linear combinations, and
-      their connection to linear systems.
+      Bagian ini telah memperkenalkan vektor, kombinasi linear, dan
+      kaitan keduanya dengan sistem linear.
 
       <ul>
-	<li> <p> There are two operations we can perform with vectors:
-	scalar multiplication and vector addition.  Both of these
-	operations have geometric meaning. </p></li>
+	<li> <p> Terdapat dua operasi yang dapat kita lakukan pada vektor:
+	perkalian skalar dan penjumlahan vektor. Kedua operasi ini memiliki
+	makna geometris. </p></li>
 
-	<li> <p> Given a set of vectors and a set of scalars we call
-	weights, we can create a linear combination using scalar
-	multiplication and vector addition. </p></li>
+	<li> <p> Diberikan suatu himpunan vektor dan suatu himpunan skalar yang
+	kita sebut bobot, kita dapat membentuk kombinasi linear dengan
+	menggunakan perkalian skalar dan penjumlahan vektor. </p></li>
 
-	<li> <p> A solution to the linear system whose augmented matrix
-	is
+	<li> <p> Suatu solusi sistem linear yang matriks diperbesarnya adalah
 	<md>
 	  \left[\begin{array}{rrrr|r} \vvec_1 \amp \vvec_2 \amp \ldots
 	  \amp \vvec_n \amp \bvec \end{array}\right]
 	</md>
-	is a set of weights that expresses <m>\bvec</m> as a linear
-	combination of <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m>.
+	merupakan sekumpulan bobot yang menyatakan <m>\bvec</m> sebagai
+	kombinasi linear dari <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m>.
 	</p></li>
       </ul>
     </p>
 
     <exercise component="proteus-playground"
               label="ula-proteus-2-2-Linear-Combinations-definition-v1">
-      <title>The defintion of linear combinations</title>
+      <title>Definisi kombinasi linear</title>
       <introduction>
         <p>
-          It will be important to remember the meaning of linear
-          combinations.
+          Penting untuk mengingat makna kombinasi linear.
         </p>
       </introduction>
       <task
           label="ula-proteus-2-2-Linear-Combinations-definition-a-v1">
         <statement>
-          <p>Explain what it means to form a linear combination of a
-          set of vectors.</p>
+          <p>Jelaskan apa yang dimaksud dengan membentuk kombinasi linear
+          dari suatu himpunan vektor.</p>
         </statement>
         <response/>
       </task>
@@ -1374,11 +1357,11 @@
           label="ula-proteus-2-2-Linear-Combinations-definition-b-v1">
         <statement>
           <p>
-            Consider the vectors <m>\vvec=\threevec20{-7}</m> and
-            <m>\wvec=\threevec1{-8}{3}</m> and weights <m>c=2</m>
-            and <m>d=5</m>.  The linear combination
+            Tinjau vektor <m>\vvec=\threevec20{-7}</m> dan
+            <m>\wvec=\threevec1{-8}{3}</m> serta bobot <m>c=2</m>
+            dan <m>d=5</m>. Kombinasi linear
             <md>c\vvec+d\wvec=\threevec xyz</md>,
-            where
+            dengan
           </p>
           <p><m>x= </m> <fillin answer="9" width="3" mode="math"/></p>
           <p><m>y= </m> <fillin answer="-40" width="3" mode="math"/></p>
@@ -1406,31 +1389,29 @@
         
     <exercise component="proteus-playground"
               label="ula_proteus_2-2_Linear_Combinations_v1">
-      <title>Determining if a vector is a linear combination of
-      a set of vectors</title>
+      <title>Menentukan apakah suatu vektor merupakan kombinasi linear
+      dari suatu himpunan vektor</title>
       <statement>
-        <p>Explain how you would determine whether a given vector
-        <m>\bvec</m> in <m>\real^n</m>
-          is a linear combination of a given set of vectors
-          <m>\vvec_1</m>, <m>\vvec_2</m>, <m>\vvec_3</m>
-          in <m>\real^n</m>.</p>
+        <p>Jelaskan bagaimana Anda menentukan apakah suatu vektor
+        <m>\bvec</m> dalam <m>\real^n</m> merupakan kombinasi linear
+          dari himpunan vektor <m>\vvec_1</m>, <m>\vvec_2</m>,
+          <m>\vvec_3</m> dalam <m>\real^n</m>.</p>
       </statement>
       <response/>
     </exercise>
 
     <exercise component="proteus-playground"
               label="ula_proteus_2-2_Linear_Combinations2_v1">
-      <title>Writing a vector as a linear combination of other vectors
-      in three ways</title>
+      <title>Menulis suatu vektor sebagai kombinasi linear dari
+      vektor-vektor lain dengan tiga cara</title>
       <statement>
-        <p>Express the vector <m>\vvec = \threevec{8}{-7}{-17}</m>
-        as a linear combination
-        of
+        <p>Nyatakan vektor <m>\vvec = \threevec{8}{-7}{-17}</m>
+        sebagai kombinasi linear dari
         <m>\xvec_1=\threevec1{-1}{-2}</m>,
         <m>\xvec_2=\threevec{-1}{2}{1}</m>,
         <m>\xvec_3=\threevec3{-2}{-7}</m>
-        in three different ways. Explain how you arrived at your three
-        different expressions.
+        dengan tiga cara yang berbeda. Jelaskan bagaimana Anda memperoleh
+        ketiga bentuk yang berbeda tersebut.
         </p>
       </statement>
       <response/>
@@ -1438,20 +1419,20 @@
 
     <exercise component="proteus-playground"
               label="ula-proteus-2-1-linear-combinations-matching">
-      <title>Identifying linear combinations</title>
+      <title>Mengidentifikasi kombinasi linear</title>
       <statement>
-        <p>A set of vectors <m>\vvec</m> and <m>\wvec</m> are shown in
-        <xref ref="fig-ex-lin-comb-identify"/> along with five other
-        points <m>a</m>, <m>b</m>, <m>c</m>, <m>d</m>, and <m>e</m>.
-        Match a linear combination of <m>\vvec</m> and <m>\wvec</m>
-        with a labeled point, if possible.</p>
+        <p>Vektor <m>\vvec</m> dan <m>\wvec</m> diperlihatkan pada
+        <xref ref="fig-ex-lin-comb-identify"/> bersama lima titik lain,
+        yaitu <m>a</m>, <m>b</m>, <m>c</m>, <m>d</m>, dan <m>e</m>.
+        Jika mungkin, pasangkan setiap kombinasi linear dari <m>\vvec</m>
+        dan <m>\wvec</m> dengan titik yang berlabel.</p>
 
         <figure xml:id="fig-ex-lin-comb-identify">
-          <caption>Two vector <m>\vvec</m> and <m>\wvec</m> and some
-          linear combinations</caption>
+          <caption>Dua vektor <m>\vvec</m> dan <m>\wvec</m> beserta
+          beberapa kombinasi linear</caption>
           <image width="50%">
-            <shortdescription>Two vectors v and w and some linear
-            combinations</shortdescription>
+            <shortdescription>Dua vektor v dan w beserta beberapa
+            kombinasi linear</shortdescription>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-lin-comb-checkpoint">
               <xi:include
@@ -1519,4 +1500,3 @@
   <xi:include href="exercises/exercises2-1.xml" />
   
 </section>
-

@@ -1,0 +1,49 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-reflection-compose-d-figure" speech2="Terakhir, garis horizontal dan vektor hasil pencerminan dirotasikan berlawanan arah jarum jam sebesar theta; garis kembali menjadi L dan vektor akhirnya adalah P subskrip theta dari x, yang sama dengan T dari S dari R dari x">
+      <grouped>pf-ex-reflection-compose-d-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-reflection-compose-d-axes</active>
+        <active>pf-ex-reflection-compose-d-line</active>
+        <active>pf-ex-reflection-compose-d-Rv</active>
+      </children>
+      <components>
+        <active>pf-ex-reflection-compose-d-axes</active>
+        <active>pf-ex-reflection-compose-d-line</active>
+        <active>pf-ex-reflection-compose-d-Rv</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-d-axes" speech2="Sumbu horizontal dan vertikal yang berpotongan di titik asal">
+      <active>pf-ex-reflection-compose-d-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-d-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-d-line" speech2="Garis L melalui titik asal dengan arah satu koma satu koma dua lima">
+      <grouped>pf-ex-reflection-compose-d-line</grouped>
+      <position>2</position>
+      <components>
+        <passive>pf-ex-reflection-compose-d-line-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-ex-reflection-compose-d-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-d-line-label">
+      <passive>pf-ex-reflection-compose-d-line-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-d-line</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-d-Rv" speech2="Vektor akhir P subskrip theta dari x, yang sama dengan T dari S dari R dari x, dari titik asal ke kira-kira satu koma enam dua delapan, negatif nol koma empat nol tiga">
+      <active>pf-ex-reflection-compose-d-Rv</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-d-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

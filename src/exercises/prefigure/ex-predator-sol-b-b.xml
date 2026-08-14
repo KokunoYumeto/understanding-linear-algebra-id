@@ -17,7 +17,7 @@
     <transform>
       <change-basis basis="(v1, v2)"/>
       <repeat at="curves" parameter="p in x"
-              annotate="yes" text="A set of trajectories">
+              annotate="yes" text="Sekumpulan trajektori">
         <repeat at="permute" parameter="k=0..1">
           <definition>f(t)=g(t,p)</definition>
           <parametric-curve function="f" stroke="blue" domain="(-10,5)"

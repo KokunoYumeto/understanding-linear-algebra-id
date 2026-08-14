@@ -13,13 +13,13 @@
     <shape at="poly-stroke" shape="poly" stroke="black"/>
   </coordinates>
 
-  <annotations text="A parallelogram with vertices at the origin, two zero, four three, and two three">
+  <annotations text="Sebuah jajar genjang dengan titik sudut di titik asal, dua nol, empat tiga, dan dua tiga">
     <annotation ref="poly-fill"
-                text="The parallelogram">
+                text="Jajar genjang tersebut">
       <annotation ref="poly-stroke"/>
     </annotation>
     <annotation ref="grid"
-                text="A one by one grid"/>
+                text="Kisi satu kali satu"/>
   </annotations>
   
 </diagram>

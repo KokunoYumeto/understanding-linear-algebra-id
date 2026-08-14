@@ -17,15 +17,15 @@
     </label>
   </coordinates>
 
-  <annotations text="The area of a parallelogram is the product of its height and base">
+  <annotations text="Luas jajar genjang adalah hasil kali tinggi dan alasnya">
     <annotation ref="poly"
-                text="A parallelogram"/>
+                text="Sebuah jajar genjang"/>
     <annotation ref="h"
-                text="The height is the length of a perpendicular line segment joining two opposite sides">
+                text="Tinggi adalah panjang ruas garis tegak lurus yang menghubungkan dua sisi yang berhadapan">
       <annotation ref="h-label"/>
     </annotation>
     <annotation ref="b"
-                text="The base is the length of one of those opposite sides">
+                text="Alas adalah panjang salah satu sisi yang berhadapan tersebut">
       <annotation ref="b-label"/>
     </annotation>
   </annotations>

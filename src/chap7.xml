@@ -2,40 +2,40 @@
 <chapter xml:id="chap7" xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    Singular value decompositions
+    Dekomposisi nilai singular
   </title> 
 
   <introduction>
     <p>
-      <xref ref="chap4" /> demonstrated several important uses for the
-      theory of eigenvalues and eigenvectors.  For example,
-      knowing the eigenvalues and eigenvectors of a matrix <m>A</m>
-      enabled us to make predictions about the long-term behavior of
-      dynamical systems in which some initial state <m>\xvec_0</m>
-      evolves according to the rule <m>\xvec_{k+1} = A\xvec_k</m>.
+      <xref ref="chap4" /> menunjukkan beberapa kegunaan penting teori
+      nilai eigen dan vektor eigen. Sebagai contoh, pengetahuan tentang
+      nilai eigen dan vektor eigen suatu matriks <m>A</m> memungkinkan
+      kita membuat prediksi mengenai perilaku jangka panjang sistem
+      dinamis ketika suatu keadaan awal <m>\xvec_0</m> berkembang menurut
+      aturan <m>\xvec_{k+1} = A\xvec_k</m>.
     </p>
 
     <p>
-      We can't, however, apply this theory to every problem we might
-      meet.  First, eigenvectors only exist when the matrix <m>A</m>
-      is square, and we have seen situations, such as the
-      least-squares problems in <xref ref="sec-least-squares" />, where the
-      matrices we're interested in are not square.  Second, even when
-      <m>A</m> is square, there may not be a basis for <m>\real^m</m>
-      consisting of eigenvectors of <m>A</m>, an important condition
-      we required for some of our work.
+      Namun, teori ini tidak dapat diterapkan pada setiap persoalan yang
+      kita jumpai. Pertama, vektor eigen hanya ada ketika matriks
+      <m>A</m> berbentuk persegi, sedangkan kita telah melihat keadaan,
+      seperti persoalan kuadrat terkecil dalam
+      <xref ref="sec-least-squares" />, ketika matriks yang kita tinjau
+      tidak berbentuk persegi. Kedua, bahkan ketika <m>A</m> berbentuk
+      persegi, belum tentu terdapat basis untuk <m>\real^m</m> yang
+      terdiri atas vektor-vektor eigen <m>A</m>, padahal syarat penting
+      ini diperlukan dalam sebagian pembahasan kita.
     </p>
 
     <p>
-      This chapter introduces singular value decompositions, whose
-      singular values and singular vectors may be viewed as a
-      generalization of eigenvalues and eigenvectors.  In fact, we
-      will see that every matrix, whether square or not, has a
-      singular value decomposition and that knowing it gives us a
-      great deal of insight into the matrix.  It's been said that
-      having a singular value decomposition is like looking at a
-      matrix with X-ray vision as the decomposition reveals essential
-      features of the matrix.
+      Bab ini memperkenalkan dekomposisi nilai singular; nilai singular
+      dan vektor singularnya dapat dipandang sebagai perumuman nilai
+      eigen dan vektor eigen. Kita akan melihat bahwa setiap matriks,
+      baik berbentuk persegi maupun tidak, memiliki dekomposisi nilai
+      singular dan bahwa pengetahuan tentang dekomposisi tersebut memberi
+      kita banyak wawasan mengenai matriks itu. Dekomposisi nilai singular
+      sering diibaratkan sebagai penglihatan sinar-X terhadap matriks
+      karena dekomposisi tersebut menyingkap ciri-ciri esensial matriks.
     </p>
 
   </introduction>

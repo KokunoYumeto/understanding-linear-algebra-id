@@ -4,21 +4,21 @@
 
   <exercise>
     <statement>
-      <p> For each of the following geometric operations in the plane,
-      find a <m>2\times 2</m> matrix that defines the matrix
-      transformation performing the operation.
+      <p> Untuk setiap operasi geometri berikut pada bidang,
+      tentukan matriks <m>2\times 2</m> yang mendefinisikan transformasi
+      matriks yang melakukan operasi tersebut.
       <ol marker="a.">
-	<li><p> Rotates vectors by <m>180^\circ</m>. </p></li>
+	<li><p> Merotasikan vektor sebesar <m>180^\circ</m>. </p></li>
 
-	<li><p> Reflects vectors across the vertical axis. </p></li>
+	<li><p> Mencerminkan vektor terhadap sumbu vertikal. </p></li>
 
-	<li><p> Reflects vectors across the line <m>y=-x</m>. </p></li>
+	<li><p> Mencerminkan vektor terhadap garis <m>y=-x</m>. </p></li>
 
-	<li><p> Rotates vectors counterclockwise by
-	<m>60^\circ</m>. </p></li>
+	<li><p> Merotasikan vektor sebesar
+	<m>60^\circ</m> berlawanan arah jarum jam. </p></li>
 
-	<li><p> First rotates vectors counterclockwise by
-	<m>60^\circ</m> and then reflects in the line
+	<li><p> Mula-mula merotasikan vektor sebesar
+	<m>60^\circ</m> berlawanan arah jarum jam, lalu mencerminkannya terhadap garis
 	<m>y=x</m>. </p></li>
 
       </ol></p>
@@ -38,8 +38,8 @@
 	<li><p>
 	  <m>
 	    \left[\begin{array}{rr}
-	    1 \amp 0 \\
-	    0 \amp -1 \\
+	    -1 \amp 0 \\
+	    0 \amp 1 \\
 	    \end{array}\right]
 	    </m>.
 	</p></li>
@@ -73,7 +73,7 @@
       </ol></p>
     </answer>
     <solution>
-      <p> We create the following matrices as <m>\left[\begin{array}{rr}
+      <p> Matriks-matriks berikut dibentuk sebagai <m>\left[\begin{array}{rr}
       T(\evec_1) \amp T(\evec_2) \\ \end{array}\right]</m>.
 	<ol marker="a.">
 	  <li><p>
@@ -142,31 +142,30 @@
 
   <exercise xml:id="ex-compose-reflections">
     <statement>
-      <p> This exercise investigates the composition of reflections in
-      the plane.
+      <p> Latihan ini menyelidiki komposisi pencerminan pada
+      bidang.
       <ol marker="a.">
-	<li><p> Find the result of first reflecting across the line
-	<m>y=0</m> and then <m>y=x</m>.  What familiar operation is
-	the cumulative effect of this composition? </p></li>
+	<li><p> Tentukan hasil pencerminan yang mula-mula dilakukan terhadap garis
+	<m>y=0</m>, lalu terhadap <m>y=x</m>. Operasi apa yang sudah dikenal yang
+	merupakan efek keseluruhan komposisi ini? </p></li>
 
-	<li><p> What happens if you compose the operations in the
-	opposite order;  that is, what happens if you first reflect across
-	<m>y=x</m> and then <m>y=0</m>?  What familiar operation
-	results?
+	<li><p> Apa yang terjadi jika kedua operasi dikomposisikan dalam
+	urutan sebaliknya; yaitu, apa yang terjadi jika pencerminan mula-mula dilakukan terhadap
+	<m>y=x</m>, lalu terhadap <m>y=0</m>? Operasi apa yang sudah dikenal yang
+	dihasilkan?
 	</p></li>
 
-	<li><p> What familiar geometric operation results if you first
-	reflect across the line <m>y=x</m> and then <m>y=-x</m>? </p></li>
+	<li><p> Operasi geometri apa yang sudah dikenal yang dihasilkan jika pencerminan mula-mula
+	dilakukan terhadap garis <m>y=x</m>, lalu terhadap <m>y=-x</m>? </p></li>
 
-	<li><p> What familiar geometric operation results if you first
-	rotate by <m>90^\circ</m> and then reflect across the line
+	<li><p> Operasi geometri apa yang sudah dikenal yang dihasilkan jika mula-mula dilakukan
+	rotasi sebesar <m>90^\circ</m>, lalu pencerminan terhadap garis
 	<m>y=x</m>? </p></li>
       </ol></p>
 
-      <p> It is a general fact that the composition of two
-      reflections results in a rotation through twice the angle from
-      the first line of reflection to the second.  We will investigate
-      this more generally in <xref ref="ex-reflection-compose-general" />
+      <p> Secara umum, komposisi dua pencerminan menghasilkan rotasi
+      sebesar dua kali sudut dari garis pencerminan pertama ke garis
+      pencerminan kedua. Hal ini akan diselidiki secara lebih umum dalam <xref ref="ex-reflection-compose-general" />
       </p>
 
     </statement>
@@ -174,19 +173,19 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  This is the same as a counterclockwise <m>90^\circ</m> rotation.
+	  Ini sama dengan rotasi <m>90^\circ</m> berlawanan arah jarum jam.
 	</p></li>
 
 	<li><p>
-	  This is the same as a clockwise <m>90^\circ</m> rotation.
+	  Ini sama dengan rotasi <m>90^\circ</m> searah jarum jam.
 	</p></li>
 
 	<li><p>
-	  This is the same as a <m>180^\circ</m> rotation.
+	  Ini sama dengan rotasi <m>180^\circ</m>.
 	</p></li>
 
 	<li><p>
-	  This is the same as a reflection in the horizontal axis.
+	  Ini sama dengan pencerminan terhadap sumbu horizontal.
 	</p></li>
       </ol></p>
     </answer>
@@ -208,7 +207,7 @@
 	    1 \amp 0 \\
 	    \end{array}\right]
 	    </m>.
-	    This is the same as a counterclockwise <m>90^\circ</m> rotation.
+	    Ini sama dengan rotasi <m>90^\circ</m> berlawanan arah jarum jam.
 	</p></li>
 
 	<li><p>
@@ -227,7 +226,7 @@
 	    -1 \amp 0 \\
 	    \end{array}\right]
 	    </m>.
-	    This is the same as a clockwise <m>90^\circ</m> rotation.
+	    Ini sama dengan rotasi <m>90^\circ</m> searah jarum jam.
 	</p></li>
 
 	<li><p>
@@ -246,7 +245,7 @@
 	    0 \amp -1 \\
 	    \end{array}\right]
 	    </m>.
-	    This is the same as a <m>180^\circ</m> rotation.
+	    Ini sama dengan rotasi <m>180^\circ</m>.
 	</p></li>
 
 	<li><p>
@@ -265,7 +264,7 @@
 	    0 \amp -1 \\
 	    \end{array}\right]
 	    </m>.
-	    This is the same as a reflection in the horizontal axis.
+	    Ini sama dengan pencerminan terhadap sumbu horizontal.
 	</p></li>
       </ol></p>
     </solution>
@@ -275,28 +274,28 @@
 
   <exercise>
     <statement>
-      <p> Shown below in <xref ref="fig-3d-basis" /> are the vectors
-      <m>\evec_1</m>, <m>\evec_2</m>, and 
-      <m>\evec_3</m> in <m>\real^3</m>.
+      <p> Pada <xref ref="fig-3d-basis" /> di bawah ini ditampilkan vektor
+      <m>\evec_1</m>, <m>\evec_2</m>, dan
+      <m>\evec_3</m> dalam <m>\real^3</m>.
       </p>
 
       <figure xml:id="fig-3d-basis">
 	<caption>
-	  The vectors 
-	  <m>\evec_1</m>, <m>\evec_2</m>, and 
-	  <m>\evec_3</m> in <m>\real^3</m>.
+	  Vektor
+	  <m>\evec_1</m>, <m>\evec_2</m>, dan
+	  <m>\evec_3</m> dalam <m>\real^3</m>.
 	</caption>
 	<image width="50%">
           <shortdescription>
-            A set of three dimensional coordinate axes with a vector
-            of length one drawn on each of the axes.
+            Tiga sumbu koordinat dalam ruang tiga dimensi, masing-masing
+            memuat sebuah vektor satuan yang searah dengan sumbu tersebut.
           </shortdescription>
           <description>
-            <p>A set of three dimensional coordinate axes.  Each
-            coordinate axis contains a vector of length one pointing
-            in the direction in which the coordinate increases.  In
-            particular, we have <m>\evec_1=\threevec100</m>,
-            <m>\evec_2=\threevec010</m>, and
+            <p>Tiga sumbu koordinat dalam ruang tiga dimensi. Setiap
+            sumbu koordinat memuat vektor dengan panjang satu yang menunjuk
+            ke arah pertambahan koordinat. Secara khusus,
+            <m>\evec_1=\threevec100</m>,
+            <m>\evec_2=\threevec010</m>, dan
             <m>\evec_3=\threevec001</m>.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
@@ -309,25 +308,24 @@
       
       <p>
 	<ol marker="a.">
-	  <li><p> Imagine that the thumb of your right hand points
-	  in the direction of <m>\evec_1</m>.  A positive rotation
-	  about the <m>x</m> axis corresponds to a rotation in the
-	  direction in which your fingers point.  
-	  Find the matrix definining the matrix transformation
-	  <m>T</m> that rotates vectors by <m>90^\circ</m> around the
-	  <m>x</m>-axis.  </p></li>
+	  <li><p> Bayangkan ibu jari tangan kanan Anda menunjuk
+	  ke arah <m>\evec_1</m>. Rotasi positif terhadap sumbu
+	  <m>x</m> sesuai dengan arah tekukan jari-jari Anda.
+	  Tentukan matriks yang mendefinisikan transformasi matriks
+	  <m>T</m> yang merotasikan vektor sebesar <m>90^\circ</m> terhadap
+	  sumbu <m>x</m>. </p></li>
 
-	  <li><p> In the same way, find the matrix that rotates
-	  vectors by <m>90^\circ</m> around the
-	  <m>y</m>-axis. </p></li>
+	  <li><p> Dengan cara yang sama, tentukan matriks yang merotasikan
+	  vektor sebesar <m>90^\circ</m> terhadap
+	  sumbu <m>y</m>. </p></li>
 
-	  <li><p> Find the matrix that rotates vectors by
-	  <m>90^\circ</m> around the <m>z</m>-axis. </p></li>
+	  <li><p> Tentukan matriks yang merotasikan vektor sebesar
+	  <m>90^\circ</m> terhadap sumbu <m>z</m>. </p></li>
 
-	  <li><p> What is the cumulative effect of rotating by
-	  <m>90^\circ</m> about the <m>x</m>-axis, followed by a
-	  <m>90^\circ</m> rotation about the <m>y</m>-axis, followed
-	  by a <m>-90^\circ</m> rotation about the <m>x</m>-axis.</p>
+	  <li><p> Apa efek keseluruhan dari rotasi sebesar
+	  <m>90^\circ</m> terhadap sumbu <m>x</m>, yang diikuti rotasi
+	  <m>90^\circ</m> terhadap sumbu <m>y</m>, lalu diikuti
+	  rotasi <m>-90^\circ</m> terhadap sumbu <m>x</m>?</p>
 	  <sage>
 	    <input>
 	    </input>
@@ -378,7 +376,7 @@
       </ol></p>
     </answer>
     <solution>
-      <p> We construct the matrices as
+      <p> Matriks-matriks tersebut dibentuk sebagai
       <m>\left[\begin{array}{rrr} T(\evec_1) \amp
       T(\evec_2) \amp T(\evec_3) \\ \end{array}\right]</m>.
       <ol marker="a.">
@@ -430,8 +428,8 @@
 	  -1 \amp 0 \amp 0  \\
 	  0 \amp 0 \amp 1 \\
 	  \end{array}\right]
-	  </m>, which is a <m>-90^\circ</m> rotation about the
-	  <m>z</m>-axis.
+	  </m>, yang merupakan rotasi <m>-90^\circ</m> terhadap
+	  sumbu <m>z</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -442,31 +440,31 @@
   <exercise>
     <statement>
       <p>
-	If a matrix transformation performs a
-	geometric operation, we would like to find a matrix
-	transformation that undoes that operation.
+	Jika suatu transformasi matriks melakukan sebuah
+	operasi geometri, kita ingin menentukan transformasi matriks
+	yang membatalkan operasi tersebut.
 	<ol marker="a.">
 	  <li><p>
-	    Suppose that <m>T:\real^2\to\real^2</m> is the matrix
-	    transformation that rotates vectors by <m>90^\circ</m>.
-	    Find a matrix transformation <m>S:\real^2\to\real^2</m>
-	    that undoes the rotation;  that is, <m>S</m> takes
-	    <m>T(\xvec)</m> back into <m>\xvec</m> so that
-	    <m>(S\circ T)(\xvec) = \xvec</m>.  Think geometrically about
-	    what the transformation <m>S</m> should be and then verify
-	    it algebraically.
+	    Misalkan <m>T:\real^2\to\real^2</m> adalah transformasi
+	    matriks yang merotasikan vektor sebesar <m>90^\circ</m>.
+	    Tentukan transformasi matriks <m>S:\real^2\to\real^2</m>
+	    yang membatalkan rotasi tersebut; yaitu, <m>S</m> membawa
+	    <m>T(\xvec)</m> kembali menjadi <m>\xvec</m> sehingga
+	    <m>(S\circ T)(\xvec) = \xvec</m>. Tentukan secara geometris
+	    bagaimana transformasi <m>S</m> seharusnya bekerja, lalu
+	    verifikasi secara aljabar.
 	  </p>
 
-	  <p> We say that <m>S</m> is the <em>inverse</em> of <m>T</m>
-	  and we will write it as <m>T^{-1}</m>.  
+	  <p> Transformasi <m>S</m> disebut <em>invers</em> dari <m>T</m>
+	  dan ditulis sebagai <m>T^{-1}</m>.
 	  </p></li>
 
-	  <li><p> Verify algebraically that the reflection
-	  <m>R:\real^2\to\real^2</m> across the line <m>y=x</m> is its
-	  own inverse;  that is, <m>R^{-1} = R</m>. </p></li>
+	  <li><p> Verifikasikan secara aljabar bahwa pencerminan
+	  <m>R:\real^2\to\real^2</m> terhadap garis <m>y=x</m> merupakan
+	  invers dirinya sendiri; yaitu, <m>R^{-1} = R</m>. </p></li>
 
-	  <li><p> The matrix transformation <m>T:\real^2\to\real^2</m>
-	  defined by the matrix
+	  <li><p> Transformasi matriks <m>T:\real^2\to\real^2</m>
+	  yang didefinisikan oleh matriks
 	  <md>
 	    A=
 	    \left[\begin{array}{rr}
@@ -474,18 +472,18 @@
 	    0 \amp 1\\
 	    \end{array}\right]
 	  </md>
-	  is called a <em>shear</em>.  Find the inverse of <m>T</m>.
+	  disebut <em>geseran</em>. Tentukan invers dari <m>T</m>.
 	  </p></li>
 
-	  <li><p> Describe the geometric effect of the matrix
-	  transformation defined by
+	  <li><p> Jelaskan efek geometri transformasi matriks yang
+	  didefinisikan oleh
 	  <md>
 	    A=\left[\begin{array}{rr}
 	    \frac12 \amp 0 \\
 	    0 \amp 3\\
 	    \end{array}\right]
 	  </md>
-	  and then find its inverse.
+	  kemudian tentukan inversnya.
 	  </p></li>
 	</ol>
       </p>
@@ -503,14 +501,14 @@
 	</p></li>
 
 	<li><p>
-	  The square of the matrix
+	  Kuadrat matriks
 	  <m>
 	    \left[\begin{array}{rr}
 	    0 \amp 1 \\
 	    1 \amp 0 \\
 	    \end{array}\right]
 	  </m>
-	  is the identity.
+	  adalah matriks identitas.
 	</p></li>
 
 	<li><p>
@@ -523,6 +521,10 @@
 	</p></li>
 
 	<li><p>
+	  Matriks A memampatkan vektor secara horizontal dengan faktor satu per dua
+	  dan meregangkannya secara vertikal dengan faktor tiga. Inversnya meregangkan
+	  vektor secara horizontal dengan faktor dua dan memampatkannya secara vertikal
+	  dengan faktor satu per tiga; matriks inversnya adalah
 	  <m>
 	    \left[\begin{array}{rr}
 	    2 \amp 0 \\
@@ -534,8 +536,8 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The transformation <m>S</m> should rotate vectors by
-	<m>-90^\circ</m>.  The matrix is therefore
+	<li><p> Transformasi <m>S</m> harus merotasikan vektor sebesar
+	<m>-90^\circ</m>. Dengan demikian, matriksnya adalah
 	<m>
 	  \left[\begin{array}{rr}
 	  0 \amp 1 \\
@@ -544,7 +546,7 @@
 	</m>.
       </p>
 
-      <p> To check <m>S\circ T</m>, we compute
+      <p> Untuk memeriksa <m>S\circ T</m>, hitung
       <m>
 	\left[\begin{array}{rr}
 	0 \amp 1 \\
@@ -562,17 +564,17 @@
 	</p></li>
 
 	<li><p>
-	  The matrix defining the reflection is
+	  Matriks yang mendefinisikan pencerminan tersebut adalah
 	  <m>
 	    \left[\begin{array}{rr}
 	    0 \amp 1 \\
 	    1 \amp 0 \\
 	    \end{array}\right]
-	  </m>.  Multiplying this by itself gives the identity.
+	  </m>. Perkalian matriks ini dengan dirinya sendiri menghasilkan matriks identitas.
 	</p></li>
 
 	<li><p>
-	  We should apply a shear in the opposite direction:
+	  Terapkan geseran dalam arah yang berlawanan:
 	  <m>
 	    \left[\begin{array}{rr}
 	    1 \amp -1 \\
@@ -581,8 +583,10 @@
 	  </m>.
 	</p></li>
 
-	<li><p> We will undo the stretch in the horizontal and vertical
-	directions with the matrix
+	<li><p> Matriks A memampatkan vektor secara horizontal dengan faktor satu per dua
+	  dan meregangkannya secara vertikal dengan faktor tiga. Inversnya meregangkan
+	  vektor secara horizontal dengan faktor dua dan memampatkannya secara vertikal
+	  dengan faktor satu per tiga; matriks inversnya adalah
 	  <m>
 	    \left[\begin{array}{rr}
 	    2 \amp 0 \\
@@ -598,46 +602,46 @@
 
   <exercise>
     <statement>
-      <p> We have seen that the matrix
+      <p> Telah diketahui bahwa matriks
       <md>
 	\left[\begin{array}{rr}
 	\cos\theta \amp -\sin\theta \\
 	\sin\theta \amp \cos\theta \\
 	\end{array}\right]
       </md>
-      performs a rotation through an angle <m>\theta</m> about
-      the origin.  Suppose instead that we would like to rotate
-      by <m>90^\circ</m> about the point <m>(1,2)</m>.  Using
-      homogeneous coordinates, we will develop a matrix that performs
-      this operation. </p>
+      melakukan rotasi sebesar sudut <m>\theta</m> terhadap
+      titik asal. Sekarang, misalkan kita ingin melakukan rotasi
+      sebesar <m>90^\circ</m> terhadap titik <m>(1,2)</m>. Dengan
+      menggunakan koordinat homogen, kita akan menyusun matriks yang melakukan
+      operasi ini. </p>
 
-      <p> Our strategy is to
+      <p> Strateginya adalah
       <ul>
-	<li><p> begin with a vector whose tail is at the
-	point <m>(1,2)</m>, </p></li>
-	<li><p> translate the vector so that its tail is at the
-	origin, </p></li>
-	<li><p> rotate by <m>90^\circ</m>, and </p></li>
-	<li><p> translate the vector so that its tail is back at
+	<li><p> mulai dengan vektor yang titik pangkalnya berada di
+	titik <m>(1,2)</m>, </p></li>
+	<li><p> mentranslasikan vektor sehingga titik pangkalnya berada di
+	titik asal, </p></li>
+	<li><p> merotasikannya sebesar <m>90^\circ</m>, dan </p></li>
+	<li><p> mentranslasikan vektor sehingga titik pangkalnya kembali ke
 	<m>(1,2)</m>. </p></li>
       </ul>
-      This is shown in <xref ref="fig-ex-rotate-about-p" />.
+      Proses ini diperlihatkan dalam <xref ref="fig-ex-rotate-about-p" />.
       </p>
 
       <figure xml:id="fig-ex-rotate-about-p">
 	<caption>
-	  A sequence of matrix transformations that, when read right
-	  to left and top to bottom, rotate a vector about the point
+	  Urutan transformasi matriks yang, jika dibaca dari kiri
+	  ke kanan dan dari atas ke bawah, merotasikan sebuah vektor terhadap titik
 	  <m>(1,2)</m>. 
 	</caption>
 	<sbsgroup widths="45% 45%">
           <sidebyside>
 	    <image>
               <shortdescription>
-                We wish to rotate this vector based at the point one two
+                Vektor bertitik pangkal satu koma dua akan dirotasikan terhadap titik pangkal tersebut
               </shortdescription>
               <description>
-                <p>We begin with a vector based at the point
+                <p>Proses dimulai dengan vektor yang titik pangkalnya berada di titik
                 <m>(1,2)</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -647,11 +651,11 @@
             </image>
 	    <image>
               <shortdescription>
-                We translate the vector so that it is based at the origin
+                Vektor ditranslasikan sehingga titik pangkalnya berada di titik asal
               </shortdescription>
               <description>
-                <p>The vector has been translated so that it is based at
-                the origin.</p>
+                <p>Vektor telah ditranslasikan sehingga titik pangkalnya berada di
+                titik asal.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-rotate-about-p-b">
@@ -662,10 +666,10 @@
           <sidebyside>
 	    <image>
               <shortdescription>
-                We next rotate the translated vector by 90 degrees
+                Selanjutnya, vektor hasil translasi dirotasikan sebesar 90 derajat berlawanan arah jarum jam
               </shortdescription>
               <description>
-                <p>We next rotate the translated vector by 90 degrees</p>
+                <p>Selanjutnya, vektor hasil translasi dirotasikan sebesar 90 derajat berlawanan arah jarum jam.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-rotate-about-p-c">
@@ -674,10 +678,10 @@
             </image>
 	    <image>
               <shortdescription>
-                Finally, we translate the vector back to the point one two
+                Terakhir, vektor ditranslasikan kembali sehingga titik pangkalnya berada di titik satu koma dua
               </shortdescription>
               <description>
-                <p>Finally, we translate the vector back to the point
+                <p>Terakhir, vektor ditranslasikan kembali sehingga titik pangkalnya berada di titik
                 <m>(1,2)</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -689,8 +693,8 @@
         </sbsgroup>
       </figure>
 
-      <p> Remember that, when working with homogeneous
-	coordinates, we consider matrices of the form
+      <p> Ingat bahwa ketika menggunakan koordinat
+      homogen, matriks yang ditinjau berbentuk
 	<md>
 	  \left[\begin{array}{rrr}
 	  a \amp b \amp c \\
@@ -700,22 +704,22 @@
 	</md>.
 
       <ol marker="a.">
-	<li><p> The first operation is a translation by
-	<m>(-1,-2)</m>.  Find the matrix that performs this
-	translation. </p></li>
+	<li><p> Operasi pertama adalah translasi sebesar
+	<m>(-1,-2)</m>. Tentukan matriks yang melakukan
+	translasi ini. </p></li>
 
-	<li><p> The second operation is a <m>90^\circ</m> rotation
-	about the origin.  Find the matrix that performs this
-	rotation. </p></li>
+	<li><p> Operasi kedua adalah rotasi sebesar <m>90^\circ</m>
+	terhadap titik asal. Tentukan matriks yang melakukan
+	rotasi ini. </p></li>
 
-	<li><p> The third operation is a translation by <m>(1,2)</m>.
-	Find the matrix that performs this translation. </p></li>
+	<li><p> Operasi ketiga adalah translasi sebesar <m>(1,2)</m>.
+	Tentukan matriks yang melakukan translasi ini. </p></li>
 
-	<li><p> Use these matrices to find the matrix that performs a
-	<m>90^\circ</m> rotation about <m>(1,2)</m>. </p></li>
+	<li><p> Gunakan matriks-matriks tersebut untuk menentukan matriks yang melakukan
+	rotasi sebesar <m>90^\circ</m> terhadap <m>(1,2)</m>. </p></li>
 
-	<li><p> Use your matrix to determine where the point <m>(-10,
-	5)</m> ends up if rotated by <m>90^\circ</m> about the
+	<li><p> Gunakan matriks Anda untuk menentukan posisi akhir titik <m>(-10,
+	5)</m> setelah dirotasikan sebesar <m>90^\circ</m> terhadap
 	<m>(1,2)</m>. </p></li>
       </ol></p>
     </statement>
@@ -762,7 +766,7 @@
 	  </m>
 	</p></li>
 	<li><p>
-	  The point <m>(-10,5)</m> is rotated to
+	  Titik <m>(-10,5)</m> dirotasikan menjadi
 	  <m>(-2,-9)</m>.
 	</p></li>
 	</ol></p>
@@ -825,9 +829,9 @@
 	  </m>
 	  </p></li>
 	  <li><p>
-	  If we call this matrix <m>C</m>, we compute
+	  Jika matriks ini dinamai <m>C</m>, diperoleh
 	  <m>C\threevec{-10}{5}{1} = \threevec{-2}{-9}{1}</m>.
-	  Therefore, the point <m>(-10,5)</m> is rotated to
+	  Oleh karena itu, titik <m>(-10,5)</m> dirotasikan menjadi
 	  <m>(-2,-9)</m>.
 	</p></li>
 	</ol></p>
@@ -838,27 +842,27 @@
       
   <exercise>
     <statement>
-      <p> Consider the matrix transformation
-      <m>T:\real^2\to\real^2</m> that assigns to a vector
-      <m>\xvec</m> the closest vector on horizontal axis as
-      illustrated in <xref ref="fig-ex-projection" />.  This
-      transformation is called the <em> projection</em> onto the
-      horizontal axis.  You may imagine <m>T(\xvec)</m> as the
-      shadow cast by <m>\xvec</m> from a flashlight far up on the
-      positive <m>y</m>-axis.
+      <p> Tinjau transformasi matriks
+	<m>T:\real^2\to\real^2</m> yang memetakan vektor
+	<m>\xvec</m> ke vektor terdekat pada sumbu horizontal seperti
+	diperlihatkan dalam <xref ref="fig-ex-projection" />. Transformasi
+	ini disebut <em>proyeksi</em> pada sumbu
+	horizontal. <m>T(\xvec)</m> dapat dibayangkan sebagai
+	bayangan yang dibentuk oleh <m>\xvec</m> akibat lampu senter yang berada jauh pada
+	bagian positif sumbu <m>y</m>.
       </p>
       
       <figure xml:id="fig-ex-projection">
 	<caption>
-	  Projection onto the <m>x</m>-axis.
+	  Proyeksi pada sumbu <m>x</m>.
 	</caption>
 	<sidebyside widths="45% 45%">
 	  <image>
             <shortdescription>
-              The vector x whose components are two three
+              Vektor x dengan komponen dua dan tiga, dari titik asal ke titik dua koma tiga
             </shortdescription>
             <description>
-              <p>The vector <m>\xvec =
+              <p>Vektor <m>\xvec =
               \twovec23</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
@@ -868,11 +872,11 @@
           </image>
 	  <image>
             <shortdescription>
-              The vector x whose components are two three
+              Proyeksi vertikal vektor x pada sumbu horizontal adalah vektor dari titik asal ke titik dua koma nol
             </shortdescription>
             <description>
-              <p>The matrix transformation <m>T</m>
-              projects vertically onto the horizontal axis so that
+              <p>Transformasi matriks <m>T</m>
+              memproyeksikan vektor tersebut secara vertikal ke sumbu horizontal sehingga
               <m>T(\xvec) =
               \twovec20</m>.</p>
             </description>
@@ -886,22 +890,22 @@
 
       <p><ol marker="a.">
 	<li><p>
-	  Find the matrix that defines this matrix transformation
+	  Tentukan matriks yang mendefinisikan transformasi matriks
 	  <m>T</m>.  
 	</p></li>
 	
 	<li><p>
-	  Find the matrix that defines projection on the vertical
-	  axis.
+	  Tentukan matriks yang mendefinisikan proyeksi pada sumbu
+	  vertikal.
 	</p></li>
 	
 	<li><p>
-	  What is the result of composing the projection onto the
-	  horizontal axis with the projection onto the vertical axis?
+	  Apa hasil komposisi proyeksi pada sumbu
+	  horizontal dengan proyeksi pada sumbu vertikal?
 	</p></li>
 	
 	<li><p>
-	  Find the matrix that defines projection onto the line
+	  Tentukan matriks yang mendefinisikan proyeksi pada garis
 	  <m>y=x</m>.
 	</p></li>
       </ol> </p>
@@ -938,8 +942,8 @@
 	<li><p>
 	  <m>
 	    \left[\begin{array}{rr}
-	    \frac1{\sqrt{2}} \amp \frac1{\sqrt{2}} \\
-	    \frac1{\sqrt{2}} \amp \frac1{\sqrt{2}} \\
+	    \frac12 \amp \frac12 \\
+	    \frac12 \amp \frac12 \\
 	    \end{array}\right]
 	  </m>.
 	</p></li>
@@ -979,15 +983,15 @@
 	    0 \amp 0 \\
 	    \end{array}\right]
 	  </m>.
-	  The result of composing the two projections sends every
-	  vector to <m>\zerovec</m>.
+	  Hasil komposisi kedua proyeksi tersebut memetakan setiap
+	  vektor ke <m>\zerovec</m>.
 	</p></li>
 
 	<li><p>
 	  <m>
 	    \left[\begin{array}{rr}
-	    \frac1{\sqrt{2}} \amp \frac1{\sqrt{2}} \\
-	    \frac1{\sqrt{2}} \amp \frac1{\sqrt{2}} \\
+	    \frac12 \amp \frac12 \\
+	    \frac12 \amp \frac12 \\
 	    \end{array}\right]
 	  </m>.
 	</p></li>
@@ -999,58 +1003,58 @@
 
   <exercise>
     <statement>
-      <p> This exercise concerns the matrix transformations defined by
-      matrices of the form
+      <p> Latihan ini membahas transformasi matriks yang didefinisikan oleh
+      matriks berbentuk
       <md>
 	A = \left[\begin{array}{rr}
 	a \amp -b \\
 	b \amp a \\
 	\end{array}\right]
       </md>.
-      Let's begin by looking at two special types of these matrices.
+      Pembahasan dimulai dengan dua jenis khusus dari matriks ini.
       <ol marker="a.">
-	<li><p> First, consider the matrix where <m>a = 2</m> and
-	<m>b=0</m> so that
+	<li><p> Pertama, tinjau matriks dengan <m>a = 2</m> dan
+	<m>b=0</m> sehingga
 	<md>
 	  A = \left[\begin{array}{rr}
 	  2 \amp 0 \\
 	  0 \amp 2 \\
 	  \end{array}\right]
 	</md>.
-	Describe the geometric effect of this matrix.  More generally,
-	suppose we have 
+	Jelaskan efek geometri matriks ini. Secara lebih umum,
+	misalkan diberikan
 	<md>
 	  A = \left[\begin{array}{rr}
 	  r \amp 0 \\
 	  0 \amp r \\
 	  \end{array}\right]
 	</md>,
-	where <m>r</m> is a positive number.  What is the geometric
-	effect of <m>A</m> on vectors in the plane?
+	dengan <m>r</m> suatu bilangan positif. Apa efek geometri
+	<m>A</m> pada vektor-vektor di bidang?
 	</p></li>
 
-	<li><p> Suppose now that <m>a = 0</m> and <m>b = 1</m> so that
+	<li><p> Sekarang, misalkan <m>a = 0</m> dan <m>b = 1</m> sehingga
 	<md>
 	  A = \left[\begin{array}{rr}
 	  0 \amp -1 \\
 	  1 \amp 0 \\
 	  \end{array}\right]
 	</md>.
-	What is the geometric effect of <m>A</m> on vectors in the
-	plane?  More generally, suppose we have
+	Apa efek geometri <m>A</m> pada vektor-vektor di
+	bidang? Secara lebih umum, misalkan diberikan
 	<md>
 	  A = \left[\begin{array}{rr}
 	  \cos\theta \amp -\sin\theta \\
 	  \sin\theta \amp \cos\theta \\
 	  \end{array}\right]
-	</md>.  What is the geometric effect of <m>A</m> on vectors in
-	the plane?
+	</md>. Apa efek geometri <m>A</m> pada vektor-vektor di
+	bidang?
 	</p></li>
 
-	<li><p> In general, the composition of matrix transformation
-	depends on the order in which we compose them.  For these
-	transformations, however, it is not the case.  Check this by
-	verifying that
+	<li><p> Secara umum, komposisi transformasi matriks
+	bergantung pada urutan komposisinya. Namun, hal ini tidak berlaku
+	untuk transformasi-transformasi tersebut. Periksalah dengan
+	memverifikasi bahwa
 	<md>
 	  \left[\begin{array}{rr}
 	  r \amp 0 \\
@@ -1072,34 +1076,34 @@
 	</md>.
 	</p></li>
 
-	<li><p> Let's now look at the general case where
+	<li><p> Sekarang, tinjau kasus umum dengan
 	<md>
 	  A = \left[\begin{array}{rr}
 	  a \amp -b \\
 	  b \amp a \\
 	  \end{array}\right]
 	</md>.
-	We will draw the vector <m>\twovec{a}{b}</m> in the plane and
-	express it using polar coordinates <m>r</m> and <m>\theta</m>
-	as shown in <xref ref="fig-ex-complex-polar" />.
+	Vektor <m>\twovec{a}{b}</m> digambar di bidang dan
+	dinyatakan menggunakan koordinat polar <m>r</m> dan <m>\theta</m>
+	seperti diperlihatkan dalam <xref ref="fig-ex-complex-polar" />.
       </p>
 
       <figure xml:id="fig-ex-complex-polar">
 	<caption>
-	  A vector may be expressed in polar
-	  coordinates.
+	  Sebuah vektor dapat dinyatakan dalam koordinat
+	  polar.
 	</caption>
 	<sidebyside width="50%">
 	  <image>
             <shortdescription>
-              A vector is represented by an arrow with its length
-              and the angle with the horizontal axis indicated.
+              Sebuah vektor digambarkan sebagai panah yang diberi keterangan panjang
+              dan sudutnya terhadap sumbu horizontal positif.
             </shortdescription>
             <description>
-              <p>The vector <m>\twovec ab</m> is represented as an
-              arrow beginning at the origin.  The length of the vector
-              is denoted by <m>r</m> and the angle with the positive
-              horizontal axis by <m>\theta</m>.</p>
+              <p>Vektor <m>\twovec ab</m> digambarkan sebagai panah
+              yang berawal di titik asal dan berakhir di titik berkoordinat a dan b.
+              Panjang vektor dinyatakan dengan <m>r</m>, sedangkan sudut
+              terhadap sumbu horizontal positif dinyatakan dengan <m>\theta</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-complex-polar">
@@ -1109,11 +1113,11 @@
 	</sidebyside>
       </figure>
 
-      <p> We then have
+      <p> Dengan demikian,
       <md>
 	\twovec{a}{b} = \twovec{r\cos\theta}{r\sin\theta}
       </md>.
-      Show that the matrix
+      Tunjukkan bahwa matriks
       <md>
 	\left[\begin{array}{rr}
 	a \amp -b \\
@@ -1132,9 +1136,9 @@
 	</p></li>
 
 	<li><p>
-	  Using this description, describe the geometric effect on
-	  vectors in the plane of the
-	  matrix transformation defined by 
+	  Dengan menggunakan uraian ini, jelaskan efek geometri pada
+	  vektor-vektor di bidang dari transformasi
+	  matriks yang didefinisikan oleh
 	  <md>
 	    A= \left[\begin{array}{rr}
 	    a \amp -b \\
@@ -1144,9 +1148,9 @@
 	</p></li>
 
 	<li><p>
-	  Suppose we have a matrix transformation <m>T</m> defined by
-	  a matrix <m>A</m> and another transformation <m>S</m>
-	  defined by <m>B</m> where
+	  Misalkan terdapat transformasi matriks <m>T</m> yang didefinisikan oleh
+	  matriks <m>A</m> dan transformasi lain <m>S</m>
+	  yang didefinisikan oleh <m>B</m>, dengan
 	  <md>
 	    A= \left[\begin{array}{rr}
 	    a \amp -b \\
@@ -1157,13 +1161,13 @@
 	    d \amp c \\
 	    \end{array}\right]
 	  </md>.
-	  Describe the geometric effect of the composition <m>S\circ
-	  T</m> in terms of the <m>a</m>, <m>b</m>, <m>c</m>, and
+	  Jelaskan efek geometri komposisi <m>S\circ
+	  T</m> dalam bentuk <m>a</m>, <m>b</m>, <m>c</m>, dan
 	  <m>d</m>.
 	</p></li>
       </ol>
-      The matrices of this form give a model for the complex numbers
-      and will play an important role in <xref
+      Matriks berbentuk demikian memberikan model bagi bilangan kompleks
+      dan akan berperan penting dalam <xref
       ref="sec-dynamical" />.
       </p>
     </statement>
@@ -1171,66 +1175,66 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  It stretches vectors by <m>r</m>.
+	  Matriks tersebut meregangkan vektor dengan faktor <m>r</m>.
 	</p></li>
 
 	<li><p>
-	  This matrix rotates vectors by an angle <m>\theta</m>.
+	  Matriks ini merotasikan vektor sebesar sudut <m>\theta</m>.
 	</p></li>
 
-	<li><p> No matter which order we multiply the matrices, we
-	find that their product is
+	<li><p> Dalam urutan mana pun matriks-matriks tersebut dikalikan,
+	hasil kalinya adalah
 	  <md>
 	    \left[\begin{array}{rr}
 	    r\cos\theta \amp -r\sin\theta \\
-	    r\sin\theta \amp r\sin\theta \\
+	    r\sin\theta \amp r\cos\theta \\
 	    \end{array}\right]\text{.}
 	  </md>
 	</p></li>
 
 	<li><p>
-	  This follows from the previous part.
+	  Hasil ini mengikuti bagian sebelumnya.
 	</p></li>
 
 	<li><p>
-	  If we use polar coordinates to write <m>\twovec{a}{b} =
-	  \twovec{r\cos\theta}{r\sin\theta}</m>, multiplying a
-	  vector by <m>A</m> will stretch the vector by <m>r</m> and
-	  rotate it by <m>\theta</m>.
+	  Jika koordinat polar digunakan untuk menuliskan <m>\twovec{a}{b} =
+	  \twovec{r\cos\theta}{r\sin\theta}</m>, perkalian sebuah
+	  vektor dengan <m>A</m> akan meregangkan vektor itu dengan faktor <m>r</m> dan
+	  merotasikannya sebesar <m>\theta</m>.
 	</p></li>
 
 	<li><p>
-	  If
+	  Jika
 	  <md>
 	    \twovec{a}{b} =
 	    \twovec{r\cos\theta}{r\sin\theta},
 	    \twovec{c}{d} =
 	    \twovec{s\cos\phi}{s\sin\phi}\text{,}
 	  </md>
-	  then <m>S\circ T</m> has the effect of stretching a vector
-	  by <m>rs</m> and rotating it by <m>\theta + \phi</m>.
+	  maka <m>S\circ T</m> meregangkan sebuah vektor
+	  dengan faktor <m>rs</m> dan merotasikannya sebesar <m>\theta + \phi</m>.
 	</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  The matrix
+	  Matriks
 	  <m>\left[\begin{array}{rr}
 	  r \amp 0 \\
 	  0 \amp r \\
 	  \end{array}\right]
 	  </m>
-	  stretches vectors by <m>r</m>.  It has the same effect as
-	  scalar multiplication by <m>r</m>.
+	  meregangkan vektor dengan faktor <m>r</m>. Matriks tersebut mempunyai efek yang sama dengan
+	  perkalian skalar oleh <m>r</m>.
 	</p></li>
 
 	<li><p>
-	  This matrix rotates vectors by an angle <m>\theta</m>.
+	  Matriks ini merotasikan vektor sebesar sudut <m>\theta</m>.
 	</p></li>
 
-	<li><p> No matter which order we multiply the matrices, we
-	find that their product is
+	<li><p> Dalam urutan mana pun matriks-matriks tersebut dikalikan,
+	hasil kalinya adalah
 	  <md>
 	    \left[\begin{array}{rr}
 	    r \amp 0 \\
@@ -1238,37 +1242,37 @@
 	    \end{array}\right]
 	    \left[\begin{array}{rr}
 	    \cos\theta \amp -\sin\theta \\
-	    \sin\theta \amp \sin\theta \\
+	    \sin\theta \amp \cos\theta \\
 	    \end{array}\right]
 	    =
 	    \left[\begin{array}{rr}
 	    r\cos\theta \amp -r\sin\theta \\
-	    r\sin\theta \amp r\sin\theta \\
+	    r\sin\theta \amp r\cos\theta \\
 	    \end{array}\right]\text{.}
 	  </md>
 	</p></li>
 
 	<li><p>
-	  This follows from the previous part.
+	  Hasil ini mengikuti bagian sebelumnya.
 	</p></li>
 
 	<li><p>
-	  If we use polar coordinates to write <m>\twovec{a}{b} =
-	  \twovec{r\cos\theta}{r\sin\theta}</m>, multiplying a
-	  vector by <m>A</m> will stretch the vector by <m>r</m> and
-	  rotate it by <m>\theta</m>.
+	  Jika koordinat polar digunakan untuk menuliskan <m>\twovec{a}{b} =
+	  \twovec{r\cos\theta}{r\sin\theta}</m>, perkalian sebuah
+	  vektor dengan <m>A</m> akan meregangkan vektor itu dengan faktor <m>r</m> dan
+	  merotasikannya sebesar <m>\theta</m>.
 	</p></li>
 
 	<li><p>
-	  If
+	  Jika
 	  <md>
 	    \twovec{a}{b} =
 	    \twovec{r\cos\theta}{r\sin\theta},
 	    \twovec{c}{d} =
 	    \twovec{s\cos\phi}{s\sin\phi}\text{,}
 	  </md>
-	  then <m>S\circ T</m> has the effect of stretching a vector
-	  by <m>rs</m> and rotating it by <m>\theta + \phi</m>.
+	  maka <m>S\circ T</m> meregangkan sebuah vektor
+	  dengan faktor <m>rs</m> dan merotasikannya sebesar <m>\theta + \phi</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -1278,37 +1282,36 @@
 
   <exercise xml:id="ex-reflection-compose-general">
     <statement>
-      <p> We saw earlier that the rotation in the plane through an
-      angle <m>\theta</m> is given by the matrix:
+      <p> Sebelumnya telah dilihat bahwa rotasi pada bidang sebesar
+      sudut <m>\theta</m> diberikan oleh matriks:
       <md>
 	\left[\begin{array}{rr}
 	\cos\theta \amp -\sin\theta \\
 	\sin\theta \amp \cos\theta \\
 	\end{array}\right]
       </md>.
-      We would like to find a similar expression for the matrix that
-      represents the reflection across <m>L_\theta</m>, the line passing
-      through the 
-      origin and making an angle of <m>\theta</m> with the positive
-      <m>x</m>-axis, as shown in <xref ref="fig-ex-reflection-def" />.
+      Akan dicari bentuk serupa bagi matriks yang
+      merepresentasikan pencerminan <m>P_\theta</m> terhadap <m>L_\theta</m>, yaitu garis yang melalui
+      titik asal dan membentuk sudut <m>\theta</m> terhadap bagian positif
+      sumbu <m>x</m>, seperti diperlihatkan dalam <xref ref="fig-ex-reflection-def" />.
       </p>
 
       <figure xml:id="fig-ex-reflection-def">
 	<caption>
-	  The reflection across the line <m>L_\theta</m>.
+	  Pencerminan terhadap garis <m>L_\theta</m>.
 	</caption>
 	<image width="50%">
           <shortdescription>
-            A line, a vector x, and the result of reflecting x in
-            the line.
+            Garis L subskrip theta, vektor x, dan hasil pencerminan x
+            terhadap garis tersebut.
           </shortdescription>
           <description>
-            <p>The line <m>L_\theta</m> that makes an angle
-            <m>\theta</m> with the
-            positive horizontal axis along with a vector
-            <m>\xvec</m>.  The result of reflecting <m>\xvec</m> in
-            the line <m>L_\theta</m> is shown and denoted by
-            <m>T(\xvec)</m>.</p>
+            <p>Garis <m>L_\theta</m> membentuk sudut
+            <m>\theta</m> terhadap
+            sumbu horizontal positif, dan ditampilkan bersama vektor
+            <m>\xvec</m>. Hasil pencerminan <m>\xvec</m> terhadap
+            garis <m>L_\theta</m> ditampilkan dan dinyatakan dengan
+            <m>P_\theta(\xvec)</m>.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-ex-reflection-def">
@@ -1319,32 +1322,31 @@
 
       <p>
       <ol marker="a.">
-	<li><p> To do this, notice that this reflection can be
-	obtained by composing three separate transformations as shown
-	in <xref ref="fig-ex-reflection-compose" />.  Beginning with
-	the vector <m>\xvec</m>, we apply the transformation <m>R</m>
-	to rotate by <m>-\theta</m> and obtain
-	<m>R(\xvec)</m>.  Next, we apply <m>S</m>, a reflection in the
-	horizontal axis, followed by <m>T</m>, a rotation by
-	<m>\theta</m>.  We see that <m>T(S(R(\xvec)))</m> is the same
-	as the reflection of <m>\xvec</m> in the original line
+	<li><p> Perhatikan bahwa pencerminan ini dapat
+	diperoleh dengan mengomposisikan tiga transformasi terpisah seperti diperlihatkan
+	dalam <xref ref="fig-ex-reflection-compose" />. Dimulai dengan
+	vektor <m>\xvec</m>, transformasi <m>R</m> diterapkan
+	untuk merotasikannya sebesar <m>-\theta</m> sehingga diperoleh
+	<m>R(\xvec)</m>. Selanjutnya diterapkan <m>S</m>, yaitu pencerminan terhadap
+	sumbu horizontal, diikuti oleh <m>T</m>, yaitu rotasi sebesar
+	<m>\theta</m>. Terlihat bahwa <m>T(S(R(\xvec)))=P_\theta(\xvec)</m> merupakan
+	hasil pencerminan <m>\xvec</m> terhadap garis semula
 	<m>L_\theta</m>. 
       </p>     
       <figure xml:id="fig-ex-reflection-compose">
 	<caption>
-	  Reflection in the line <m>L_\theta</m> as a composition of three
-	  transformations.
+	  Pencerminan terhadap garis <m>L_\theta</m> sebagai komposisi tiga
+	  transformasi.
 	</caption>
         <sbsgroup widths="45% 45%">
 	  <sidebyside>
 	    <image>
               <shortdescription>
-                A line that makes an angle theta with the horizontal
-                axis and a vector x
+                Garis yang membentuk sudut theta terhadap sumbu horizontal positif serta sebuah vektor x
               </shortdescription>
               <description>
-                <p>A line that makes an angle <m>\theta</m> with the
-                positive horizontal axis and a vector
+                <p>Sebuah garis yang membentuk sudut <m>\theta</m> terhadap
+                sumbu horizontal positif serta sebuah vektor
                 <m>\xvec</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -1355,13 +1357,12 @@
             </image>
 	    <image>
               <shortdescription>
-                The vector and the line have been rotated by an angle
-                negative theta
+                Vektor dan garis telah dirotasikan searah jarum jam sebesar sudut theta
               </shortdescription>
               <description>
-                <p>The line has been rotated clockwise
-                so that the line lies on
-                the horizontal axis.  The rotated vector is denoted by
+                <p>Garis telah dirotasikan searah jarum jam
+                sehingga terletak pada
+                sumbu horizontal. Vektor hasil rotasi dinyatakan dengan
                 <m>R(\xvec)</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -1374,12 +1375,11 @@
 	  <sidebyside>
 	    <image>
               <shortdescription>
-                The rotated vector is next reflected across the
-                horizontal axis
+                Selanjutnya, vektor hasil rotasi dicerminkan terhadap sumbu horizontal
               </shortdescription>
               <description>
-                <p>The result of reflecting <m>R(\xvec)</m> in the
-                horizontal axis to obtain <m>S(R(\xvec))</m>.</p>
+                <p>Hasil pencerminan <m>R(\xvec)</m> terhadap
+                sumbu horizontal adalah <m>S(R(\xvec))</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-reflection-compose-c">
@@ -1389,12 +1389,12 @@
             </image>
 	    <image>
               <shortdescription>
-                Finally the line and vector are rotated by an angle theta
+                Terakhir, garis dan vektor dirotasikan berlawanan arah jarum jam sebesar sudut theta
               </shortdescription>
               <description>
-                <p>Finally, the line and vector are rotated
-                counterclockwise by <m>\theta</m> to obtain the vector
-                <m>T(S(R(\xvec)))</m>.</p>
+                <p>Terakhir, garis dan vektor dirotasikan
+                berlawanan arah jarum jam sebesar <m>\theta</m> sehingga diperoleh vektor
+                <m>P_\theta(\xvec)=T(S(R(\xvec)))</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-reflection-compose-d">
@@ -1407,15 +1407,15 @@
       </figure>
 
       <p>
-	Using this decomposition, show that the reflection in the
-	line <m>L_\theta</m> is described by the matrix
+	Dengan menggunakan dekomposisi ini, tunjukkan bahwa pencerminan terhadap
+	garis <m>L_\theta</m> dinyatakan oleh matriks
 	<md>
 	  \left[\begin{array}{rr}
 	  \cos(2\theta) \amp \sin(2\theta) \\
 	  \sin(2\theta) \amp -\cos(2\theta) \\
 	  \end{array}\right]
 	</md>.
-	You will need to remember the trigonometric identities:
+	Gunakan identitas trigonometri berikut:
 	<md>
 	  \begin{aligned}
 	  \cos(2\theta) \amp {}={} \cos^2\theta - \sin^2\theta \\
@@ -1424,12 +1424,12 @@
 	</md>.
 	</p></li>
 
-	<li> <p> Now that we have a matrix that describes the
-	reflection in the line <m>L_\theta</m>,
-	show that the composition of the
-	reflection in the horizontal axis followed by the reflection
-	in <m>L_\theta</m> is a counterclockwise rotation by an angle
-	<m>2\theta</m>.  We saw some examples of this earlier in <xref
+	<li> <p> Setelah diperoleh matriks yang menyatakan
+	pencerminan terhadap garis <m>L_\theta</m>,
+	tunjukkan bahwa komposisi pencerminan terhadap sumbu horizontal
+	yang diikuti oleh pencerminan terhadap <m>L_\theta</m> merupakan rotasi
+	berlawanan arah jarum jam sebesar sudut
+	<m>2\theta</m>. Beberapa contohnya telah dilihat sebelumnya dalam <xref
 	ref="ex-compose-reflections" />.
 	</p></li>
       </ol>
@@ -1439,7 +1439,7 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  We have
+	  Diperoleh
 	  <md>
 	    \begin{array}{rl}
 	    \left[\begin{array}{rr}
@@ -1467,7 +1467,7 @@
 	</p></li>
 
 	<li><p>
-	  Compute that
+	  Perhitungan menghasilkan
 	  <md>
 	    \left[\begin{array}{rr}
 	    \cos(2\theta) \amp \sin(2\theta) \\
@@ -1489,7 +1489,7 @@
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  We have
+	  Diperoleh
 	  <md>
 	    \begin{array}{rl}
 	    
@@ -1532,7 +1532,7 @@
 	</p></li>
 
 	<li><p>
-	  Compute that
+	  Perhitungan menghasilkan
 	  <md>
 	    \left[\begin{array}{rr}
 	    \cos(2\theta) \amp \sin(2\theta) \\

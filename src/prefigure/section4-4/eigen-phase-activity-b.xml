@@ -13,9 +13,9 @@
     </group>
     <axes at="std-axes" decorations="no" thickness="1" stroke="gray"/>
   </coordinates>
-  <annotations text="A grid and axes in the coordinate system defined by the eigenvectors.">
-    <annotation ref="std-axes" text="The standard axes"/>
-    <annotation ref="grid" text="The grid and axes">
+  <annotations text="Kisi dan sumbu dalam sistem koordinat yang didefinisikan oleh vektor-vektor eigen.">
+    <annotation ref="std-axes" text="Sumbu-sumbu standar"/>
+    <annotation ref="grid" text="Kisi dan sumbu">
       <annotation ref="axes"/>
     </annotation>
   </annotations>

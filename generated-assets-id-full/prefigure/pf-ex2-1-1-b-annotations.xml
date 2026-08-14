@@ -1,0 +1,97 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex2-1-1-b-figure" speech2="Vektor v dan w beserta empat hasil operasinya pada kisi koordinat">
+      <grouped>pf-ex2-1-1-b-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex2-1-1-b-grid-axes</active>
+        <active>pf-ex2-1-1-b-v</active>
+        <active>pf-ex2-1-1-b-w</active>
+        <active>pf-ex2-1-1-b-neg3v</active>
+        <active>pf-ex2-1-1-b-twow</active>
+        <active>pf-ex2-1-1-b-sum</active>
+        <active>pf-ex2-1-1-b-difference</active>
+      </children>
+      <components>
+        <active>pf-ex2-1-1-b-grid-axes</active>
+        <active>pf-ex2-1-1-b-v</active>
+        <active>pf-ex2-1-1-b-w</active>
+        <active>pf-ex2-1-1-b-neg3v</active>
+        <active>pf-ex2-1-1-b-twow</active>
+        <active>pf-ex2-1-1-b-sum</active>
+        <active>pf-ex2-1-1-b-difference</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex2-1-1-b-grid-axes" speech2="The coordinate grid and axes">
+      <grouped>pf-ex2-1-1-b-grid-axes</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex2-1-1-b-grid</active>
+        <active>pf-ex2-1-1-b-axes</active>
+      </children>
+      <components>
+        <active>pf-ex2-1-1-b-grid</active>
+        <active>pf-ex2-1-1-b-axes</active>
+      </components>
+      <parents>
+        <grouped>pf-ex2-1-1-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex2-1-1-b-grid" speech2="The coordinate grid">
+      <active>pf-ex2-1-1-b-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex2-1-1-b-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex2-1-1-b-axes" speech2="The coordinate axes">
+      <active>pf-ex2-1-1-b-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex2-1-1-b-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex2-1-1-b-v" speech2="Vektor v, dengan komponen satu dan negatif satu">
+      <active>pf-ex2-1-1-b-v</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex2-1-1-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex2-1-1-b-w" speech2="Vektor w, dengan komponen tiga dan satu">
+      <active>pf-ex2-1-1-b-w</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex2-1-1-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex2-1-1-b-neg3v" speech2="Vektor negatif tiga kali v, dengan komponen negatif tiga dan tiga">
+      <active>pf-ex2-1-1-b-neg3v</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex2-1-1-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex2-1-1-b-twow" speech2="Vektor dua kali w, dengan komponen enam dan dua">
+      <active>pf-ex2-1-1-b-twow</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-ex2-1-1-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex2-1-1-b-sum" speech2="Vektor v ditambah w, dengan komponen empat dan nol">
+      <active>pf-ex2-1-1-b-sum</active>
+      <position>6</position>
+      <parents>
+        <grouped>pf-ex2-1-1-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex2-1-1-b-difference" speech2="Vektor v dikurangi w, dengan komponen negatif dua dan negatif dua">
+      <active>pf-ex2-1-1-b-difference</active>
+      <position>7</position>
+      <parents>
+        <grouped>pf-ex2-1-1-b-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

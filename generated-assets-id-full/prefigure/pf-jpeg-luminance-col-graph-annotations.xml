@@ -1,0 +1,106 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-jpeg-luminance-col-graph-figure" speech2="Representasi grafis vektor x yang terdiri atas nilai-nilai luminans pada kolom pertama blok piksel berukuran delapan kali delapan">
+      <grouped>pf-jpeg-luminance-col-graph-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-jpeg-luminance-col-graph-axes</active>
+        <active>pf-jpeg-luminance-col-graph-components</active>
+      </children>
+      <components>
+        <active>pf-jpeg-luminance-col-graph-axes</active>
+        <active>pf-jpeg-luminance-col-graph-components</active>
+      </components>
+    </annotation>
+    <annotation id="pf-jpeg-luminance-col-graph-axes" speech2="Sepasang sumbu">
+      <active>pf-jpeg-luminance-col-graph-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-jpeg-luminance-col-graph-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-jpeg-luminance-col-graph-components" speech2="Komponen-komponen x">
+      <grouped>pf-jpeg-luminance-col-graph-components</grouped>
+      <position>2</position>
+      <children>
+        <active>pf-jpeg-luminance-col-graph-point-k_0</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_1</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_2</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_3</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_4</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_5</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_6</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_7</active>
+      </children>
+      <components>
+        <active>pf-jpeg-luminance-col-graph-point-k_0</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_1</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_2</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_3</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_4</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_5</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_6</active>
+        <active>pf-jpeg-luminance-col-graph-point-k_7</active>
+      </components>
+      <parents>
+        <grouped>pf-jpeg-luminance-col-graph-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-jpeg-luminance-col-graph-point-k_0" speech2="Luminans komponen pertama adalah 176">
+      <active>pf-jpeg-luminance-col-graph-point-k_0</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-jpeg-luminance-col-graph-components</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-jpeg-luminance-col-graph-point-k_1" speech2="Luminans komponen kedua adalah 181">
+      <active>pf-jpeg-luminance-col-graph-point-k_1</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-jpeg-luminance-col-graph-components</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-jpeg-luminance-col-graph-point-k_2" speech2="Luminans komponen ketiga adalah 165">
+      <active>pf-jpeg-luminance-col-graph-point-k_2</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-jpeg-luminance-col-graph-components</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-jpeg-luminance-col-graph-point-k_3" speech2="Luminans komponen keempat adalah 139">
+      <active>pf-jpeg-luminance-col-graph-point-k_3</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-jpeg-luminance-col-graph-components</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-jpeg-luminance-col-graph-point-k_4" speech2="Luminans komponen kelima adalah 131">
+      <active>pf-jpeg-luminance-col-graph-point-k_4</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-jpeg-luminance-col-graph-components</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-jpeg-luminance-col-graph-point-k_5" speech2="Luminans komponen keenam adalah 131">
+      <active>pf-jpeg-luminance-col-graph-point-k_5</active>
+      <position>6</position>
+      <parents>
+        <grouped>pf-jpeg-luminance-col-graph-components</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-jpeg-luminance-col-graph-point-k_6" speech2="Luminans komponen ketujuh adalah 140">
+      <active>pf-jpeg-luminance-col-graph-point-k_6</active>
+      <position>7</position>
+      <parents>
+        <grouped>pf-jpeg-luminance-col-graph-components</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-jpeg-luminance-col-graph-point-k_7" speech2="Luminans komponen kedelapan adalah 150">
+      <active>pf-jpeg-luminance-col-graph-point-k_7</active>
+      <position>8</position>
+      <parents>
+        <grouped>pf-jpeg-luminance-col-graph-components</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

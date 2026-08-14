@@ -6,14 +6,22 @@
   <coordinates bbox="(-4,-4,4,4)">
     <grid at="grid"/>
     <axes at="axes" xlabel="x" ylabel="y"/>
-    <vector v="v" stroke="blue" alignment="ne">
+    <vector at="v" v="v" stroke="blue" alignment="ne">
       <m>\vvec</m>
     </vector>
-    <vector v="w" stroke="blue" alignment="ne">
+    <vector at="w" v="w" stroke="blue" alignment="ne">
       <m>\wvec</m>
     </vector>
-    <vector v="x" stroke="blue" alignment="nw">
+    <vector at="x" v="x" stroke="blue" alignment="nw">
       <m>\xvec</m>
     </vector>
   </coordinates>
+
+  <annotations text="Tiga vektor pada bidang koordinat: v dengan komponen tiga dan dua, w dengan komponen negatif satu dan tiga, serta x dengan komponen negatif dua dan tiga">
+    <annotation ref="grid" text="Kisi koordinat"/>
+    <annotation ref="axes" text="Sumbu x dan sumbu y"/>
+    <annotation ref="v" text="Vektor v dengan komponen tiga dan dua"/>
+    <annotation ref="w" text="Vektor w dengan komponen negatif satu dan tiga"/>
+    <annotation ref="x" text="Vektor x dengan komponen negatif dua dan tiga"/>
+  </annotations>
 </diagram>

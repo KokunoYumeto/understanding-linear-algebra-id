@@ -1,0 +1,66 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-matrix-cols-sol-2-2-a-figure" speech2="Kisi kombinasi linear kolom v satu dan v dua dari matriks A, beserta vektor b dan tiga hasil kali matriks-vektor yang diminta.">
+      <grouped>pf-ex-matrix-cols-sol-2-2-a-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-matrix-cols-sol-2-2-a-grid</active>
+        <active>pf-ex-matrix-cols-sol-2-2-a-v1</active>
+        <active>pf-ex-matrix-cols-sol-2-2-a-v2</active>
+        <active>pf-ex-matrix-cols-sol-2-2-a-b</active>
+        <active>pf-ex-matrix-cols-sol-2-2-a-a23</active>
+        <active>pf-ex-matrix-cols-sol-2-2-a-a0m3</active>
+      </children>
+      <components>
+        <active>pf-ex-matrix-cols-sol-2-2-a-grid</active>
+        <active>pf-ex-matrix-cols-sol-2-2-a-v1</active>
+        <active>pf-ex-matrix-cols-sol-2-2-a-v2</active>
+        <active>pf-ex-matrix-cols-sol-2-2-a-b</active>
+        <active>pf-ex-matrix-cols-sol-2-2-a-a23</active>
+        <active>pf-ex-matrix-cols-sol-2-2-a-a0m3</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-matrix-cols-sol-2-2-a-grid" speech2="Kisi kombinasi linear dari v satu dan v dua">
+      <active>pf-ex-matrix-cols-sol-2-2-a-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-matrix-cols-sol-2-2-a-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-matrix-cols-sol-2-2-a-v1" speech2="Vektor A kali vektor dengan komponen satu dan nol, sama dengan v satu">
+      <active>pf-ex-matrix-cols-sol-2-2-a-v1</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-matrix-cols-sol-2-2-a-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-matrix-cols-sol-2-2-a-v2" speech2="Vektor v dua">
+      <active>pf-ex-matrix-cols-sol-2-2-a-v2</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-matrix-cols-sol-2-2-a-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-matrix-cols-sol-2-2-a-b" speech2="Vektor b, sama dengan negatif tiga v satu dikurangi tiga v dua">
+      <active>pf-ex-matrix-cols-sol-2-2-a-b</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex-matrix-cols-sol-2-2-a-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-matrix-cols-sol-2-2-a-a23" speech2="Vektor A kali vektor dengan komponen dua dan tiga, sama dengan dua v satu ditambah tiga v dua">
+      <active>pf-ex-matrix-cols-sol-2-2-a-a23</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-ex-matrix-cols-sol-2-2-a-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-matrix-cols-sol-2-2-a-a0m3" speech2="Vektor A kali vektor dengan komponen nol dan negatif tiga, sama dengan negatif tiga v dua">
+      <active>pf-ex-matrix-cols-sol-2-2-a-a0m3</active>
+      <position>6</position>
+      <parents>
+        <grouped>pf-ex-matrix-cols-sol-2-2-a-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

@@ -18,33 +18,33 @@
     </network>
   </coordinates>
 
-  <annotations text="This diagram describes the percentages that move between parties from one election to the next">
+  <annotations text="Diagram ini menunjukkan persentase pemilih yang berpindah partai dari satu pemilihan ke pemilihan berikutnya">
     <annotation ref="node-1"
-                text="The party P">
+                text="Partai P">
       <annotation ref="edge-1-2"
-                  text="Forty percent of the people who support party P in one election will support party Q in the next"/>
+                  text="Empat puluh persen pendukung partai P dalam satu pemilihan akan mendukung partai Q pada pemilihan berikutnya"/>
       <annotation ref="edge-1-3"
-                  text="None of the people who support party P in one election will support party R in the next"/>
+                  text="Tidak ada pendukung partai P dalam satu pemilihan yang akan mendukung partai R pada pemilihan berikutnya"/>
       <annotation ref="loop-1"
-                  text="Sixty percent of the people who support party P in one election will still support party P in the next"/>
+                  text="Enam puluh persen pendukung partai P dalam satu pemilihan akan tetap mendukung partai P pada pemilihan berikutnya"/>
     </annotation>
     <annotation ref="node-2"
-                text="The party Q">
+                text="Partai Q">
       <annotation ref="edge-2-1"
-                  text="None of the people who support party Q in one election will support party P in the next"/>
+                  text="Tidak ada pendukung partai Q dalam satu pemilihan yang akan mendukung partai P pada pemilihan berikutnya"/>
       <annotation ref="edge-2-3"
-                  text="Forty percent of the people who support party Q in one election will support party R in the next"/>
+                  text="Empat puluh persen pendukung partai Q dalam satu pemilihan akan mendukung partai R pada pemilihan berikutnya"/>
       <annotation ref="loop-2"
-                  text="Sixty percent of the people who support party Q in one election will still support party Q in the next"/>
+                  text="Enam puluh persen pendukung partai Q dalam satu pemilihan akan tetap mendukung partai Q pada pemilihan berikutnya"/>
     </annotation>
     <annotation ref="node-3"
-                text="The party R">
+                text="Partai R">
       <annotation ref="edge-3-1"
-                  text="Twenty percent of the people who support party R in one election will support party P in the next"/>
+                  text="Dua puluh persen pendukung partai R dalam satu pemilihan akan mendukung partai P pada pemilihan berikutnya"/>
       <annotation ref="edge-3-2"
-                  text="Twenty percent of the people who support party R in one election will support party Q in the next"/>
+                  text="Dua puluh persen pendukung partai R dalam satu pemilihan akan mendukung partai Q pada pemilihan berikutnya"/>
       <annotation ref="loop-3"
-                  text="Sixty percent of the people who support party R in one election will still support party R in the next"/>
+                  text="Enam puluh persen pendukung partai R dalam satu pemilihan akan tetap mendukung partai R pada pemilihan berikutnya"/>
     </annotation>
   </annotations>
 </diagram>

@@ -16,11 +16,11 @@
     </vector>
   </coordinates>
 
-  <annotations text="The basis vectors e one and e two and the unit square that they form">
-    <annotation ref="v1" text="The vector e one"/>
-    <annotation ref="v2" text="The vector e two"/>
+  <annotations text="Vektor basis e satu dan e dua beserta persegi satuan yang dibentuknya">
+    <annotation ref="v1" text="Vektor e satu"/>
+    <annotation ref="v2" text="Vektor e dua"/>
     <annotation ref="square"
-                  text="The unit square formed by e one and e two"/>
+                  text="Persegi satuan yang dibentuk oleh e satu dan e dua"/>
   </annotations>
     
 </diagram>

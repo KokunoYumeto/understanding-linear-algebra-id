@@ -4,42 +4,42 @@
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    Finding solutions to linear systems
+    Menemukan solusi sistem linear
   </title>
 
   <introduction>
-    <p> In the previous section, we looked at systems of linear
-    equations from a graphical perspective.  Since the equations had
-    only two or three variables, we could study the solution spaces as
-    the intersections of lines and planes.</p>
+    <p> Pada bagian sebelumnya, kita mempelajari sistem persamaan
+    linear dari sudut pandang grafis. Karena persamaan-persamaan
+    tersebut hanya memiliki dua atau tiga variabel, kita dapat
+    mempelajari ruang solusinya sebagai perpotongan garis dan bidang.</p>
 
-    <p> Because we will eventually consider systems with many
-    equations and many variables, this graphical approach will not
-    generally be a useful strategy.  Instead, we will approach this
-    problem algebraically and develop a technique to describe the
-    solution spaces of general linear systems.</p>
+    <p> Karena pada akhirnya kita akan mempelajari sistem dengan banyak
+    persamaan dan banyak variabel, pendekatan grafis ini umumnya tidak
+    akan menjadi strategi yang berguna. Sebagai gantinya, kita akan
+    menangani masalah ini secara aljabar dan mengembangkan suatu teknik
+    untuk mendeskripsikan ruang solusi sistem linear secara umum.</p>
   </introduction>
 
   <subsection>
-    <title> Gaussian elimination </title>
+    <title> Eliminasi Gauss </title>
 
     <p>
-      <idx><h>Gaussian elimination</h></idx> We will develop an
-      algorithm, which is usually called <em>Gaussian
-      elimination</em>, that allows us to describe the solution space
-      of a linear system.  This algorithm plays a central role in much
-      of what is to come.
+      <idx><h>eliminasi Gauss</h></idx> Kita akan mengembangkan suatu
+      algoritma, yang biasanya disebut <em>eliminasi Gauss</em>, yang
+      memungkinkan kita mendeskripsikan ruang solusi suatu sistem
+      linear. Algoritma ini berperan penting dalam banyak pembahasan
+      selanjutnya.
     </p>
 
     <exploration label="ula-preview-1-2">
       <introduction>
-      <p> In this activity, we will consider some simple examples that
-      will guide us in finding a more general approach. </p>
+      <p> Dalam kegiatan ini, kita akan mempelajari beberapa contoh
+      sederhana yang akan memandu kita menemukan pendekatan yang lebih
+      umum. </p>
       </introduction>
       <task label="ula-preview-1-2-a">
         <statement>
-	  <p> Give a description of the solution space to the
-	  linear system:
+	  <p> Deskripsikan ruang solusi sistem linear berikut:
 	  <md>
 	    \begin{alignedat}{3}
 	    x \amp = \amp 2 \\
@@ -54,16 +54,16 @@
         </answer>
         <solution>
 	  <p>
-	    The equations tell us the value of both variables so
-	    there is only one solution  <m>(x,y) = (2,-1)</m>.
+	    Persamaan-persamaan tersebut memberi tahu kita nilai kedua
+	    variabel, sehingga hanya terdapat satu solusi,
+	    <m>(x,y) = (2,-1)</m>.
 	  </p>
         </solution>
       </task>
 
       <task label="ula-preview-1-2-b">
         <statement>
-	  <p> Give a description of the solution space to the
-	  linear system:
+	  <p> Deskripsikan ruang solusi sistem linear berikut:
 	  <md>
 	    \begin{alignedat}{4}
 	    -x \amp {} + {} \amp 2y \amp {}-{} \amp z \amp {}={}
@@ -80,19 +80,20 @@
         </answer>
         <solution>
 	  <p>
-	    We first use the third equation to determine that
-	    <m>z=2</m>.  We next substitute this value into the first
-	    two equations to obtain
+	    Pertama, kita menggunakan persamaan ketiga untuk menentukan
+	    bahwa <m>z=2</m>. Selanjutnya, kita menyubstitusikan nilai ini
+	    ke dalam persamaan pertama dan kedua sehingga memperoleh
 	    <md>
 	      \begin{alignedat}{3}
 	      -x \amp {} + {} \amp 2y \amp {}={} \amp -1 \\
 	      \amp \amp 3y \amp {}={} \amp -3. \\
 	      \end{alignedat}
 	    </md>
-	    Now we can use the second equation to determine that
-	    <m>y=-1</m>, substitute that value into the first
-	    equation, and determine that <m>x=-1</m>.  This tells us
-	    that the linear system has one solution <m>(x,y,z) =
+	    Sekarang kita dapat menggunakan persamaan kedua untuk
+	    menentukan bahwa <m>y=-1</m>, menyubstitusikan nilai tersebut
+	    ke dalam persamaan pertama, dan menentukan bahwa <m>x=-1</m>.
+	    Dengan demikian, sistem linear tersebut memiliki satu solusi
+	    <m>(x,y,z) =
 	    (-1,-1,2)</m>.
 	  </p>
         </solution>
@@ -100,8 +101,7 @@
 
       <task label="ula-preview-1-2-c">
         <statement>
-	  <p> Give a description of the solution space to the
-	  linear system:
+	  <p> Deskripsikan ruang solusi sistem linear berikut:
 	  <md>
 	    \begin{alignedat}{3}
 	    x \amp {} + {} \amp 3y \amp {}={} \amp -1 \\
@@ -116,14 +116,15 @@
         </answer>
         <solution>
 	  <p>
-	    Notice that we can rewrite the first equation as
-	    <m>x=-1-3y</m> and substitute this into the second
-	    equation to obtain
+	    Perhatikan bahwa kita dapat menulis kembali persamaan pertama
+	    sebagai <m>x=-1-3y</m> dan menyubstitusikannya ke dalam
+	    persamaan kedua sehingga memperoleh
 	    <md>
 	      2(-1-3y)+y = -2 -5y = 3.
 	    </md>
-	    This tells us that <m>y=-1</m> and <m>x=-1-3y
-	    = 2</m>.  The linear system therefore has one solution
+	    Hal ini menunjukkan bahwa <m>y=-1</m> dan <m>x=-1-3y
+	    = 2</m>. Oleh karena itu, sistem linear tersebut memiliki
+	    satu solusi
 	    <m>(x,y) = (2,-1)</m>.
 	  </p>
         </solution>
@@ -131,37 +132,36 @@
 
       <task label="ula-preview-1-2-d">
         <statement>
-	  <p> Describe the solution space to the linear equation <m>0x =
+	  <p> Deskripsikan ruang solusi persamaan linear <m>0x =
 	  0</m>.</p>
         </statement>
         <response component="rs-preview"/>
         <answer>
-          <p> Any real number is a solution. </p>
+          <p> Setiap bilangan real merupakan solusi. </p>
         </answer>
         <solution>
 	  <p>
-	    No matter the value of <m>x</m>, we have <m>0x = 0</m>.
-	    Therefore, the solution space to the equation
-	    <m>0x=0</m> is all real numbers <m>x</m>.  In other
-	    words, this equation does not place a restriction on the
-	    value of <m>x</m>.
+	    Apa pun nilai <m>x</m>, berlaku <m>0x = 0</m>. Oleh karena
+	    itu, ruang solusi persamaan <m>0x=0</m> adalah semua bilangan
+	    real <m>x</m>. Dengan kata lain, persamaan ini tidak memberikan
+	    batasan pada nilai <m>x</m>.
 	  </p>
         </solution>
       </task>
 
       <task label="ula-preview-1-2-e">
         <statement>
-          <p>Describe the solution space to the linear equation <m>0x =
+          <p>Deskripsikan ruang solusi persamaan linear <m>0x =
 	  5</m>.</p>
         </statement>
         <response component="rs-preview"/>
         <answer>
-          <p> There are no solutions. </p>
+          <p> Tidak terdapat solusi. </p>
         </answer>
         <solution>
-	  <p> By contrast, the equation <m>0x=5</m> has no solutions
-	  since no value of <m>x</m>, when multiplied by <m>0</m>,
-	  can produce <m>5</m>.
+	  <p> Sebaliknya, persamaan <m>0x=5</m> tidak memiliki solusi
+	  karena tidak ada nilai <m>x</m> yang, ketika dikalikan dengan
+	  <m>0</m>, dapat menghasilkan <m>5</m>.
 	  </p>
         </solution>
       </task>
@@ -169,14 +169,14 @@
       <task component="rs-preview">
         <query label="ula-preview-1-2-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam kegiatan ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -184,8 +184,8 @@
       <task component="rs-preview"
             label="ula-preview-1-2-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          telah memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -193,34 +193,33 @@
     </exploration>
 
     <p>
-      These examples lead to a few observations that motivate
-      a general approach to finding solutions of linear
-      systems.
+      Contoh-contoh ini menghasilkan beberapa pengamatan yang
+      memotivasi pendekatan umum untuk menemukan solusi sistem linear.
     </p>
 
     <observation>
       <p>
-	First, finding the solution space to some systems is simple.
-	For example, because each equation in the following system
+	Pertama, menemukan ruang solusi beberapa sistem merupakan hal
+	sederhana. Sebagai contoh, karena setiap persamaan dalam sistem
+	berikut
 	<md>
 	  \begin{alignedat}{3}
 	  x \amp {}={} \amp -4 \\
 	  y \amp {}={} \amp 2. \\
 	  \end{alignedat}
 	</md>
-	has only one variable, it prescribes a specific value for
-	that variable.  We therefore see that there is exactly one
-	solution, which is <m>(x,y) = (-4,2)</m>.  We call such a
-	system <em>decoupled</em>.
-	<idx> decoupled system </idx>
+	hanya memiliki satu variabel, persamaan tersebut menetapkan nilai
+	tertentu untuk variabel itu. Dengan demikian, kita melihat bahwa
+	terdapat tepat satu solusi, yaitu <m>(x,y) = (-4,2)</m>. Sistem
+	semacam ini kita sebut <em>terurai</em>.
+	<idx> sistem terurai </idx>
       </p>
     </observation>
 
     <observation>
-      <p> Second, there is a process that can be used to find
-      solutions to certain types of linear systems.
-      For
-      instance, let's consider the system
+      <p> Kedua, terdapat suatu proses yang dapat digunakan untuk
+      menemukan solusi jenis sistem linear tertentu. Sebagai contoh,
+      mari kita perhatikan sistem
       <md>
 	\begin{alignedat}{4}
 	x \amp {} + {} \amp 2y \amp {}-{} \amp 2z \amp {}={}
@@ -229,8 +228,8 @@
 	\amp \amp \amp \amp 3z \amp {}={} \amp 3. \\
 	\end{alignedat}
       </md>
-      Multiplying both sides of the last equation by 
-      <m>1/3</m> gives us
+      Mengalikan kedua ruas persamaan terakhir dengan <m>1/3</m>
+      menghasilkan
       <md>
 	\begin{alignedat}{4}
 	x \amp {} + {} \amp 2y \amp {}-{} \amp 2z \amp {}={}
@@ -239,32 +238,33 @@
 	\amp \amp \amp \amp z \amp {}={} \amp 1. \\
 	\end{alignedat}
       </md>
-      Any solution to this linear system must then have
+      Setiap solusi sistem linear ini dengan demikian harus memenuhi
       <m>z=1</m>.
       </p>
       
-      <p> Once we know that, we can substitute <m>z=1</m> into the
-      first and second equations and simplify to obtain a new system
-      of equations having the same solutions:
+      <p> Setelah mengetahuinya, kita dapat menyubstitusikan
+      <m>z=1</m> ke dalam persamaan pertama dan kedua, lalu
+      menyederhanakannya untuk memperoleh sistem persamaan baru yang
+      memiliki solusi yang sama:
       <md>
 	\begin{alignedat}{3}
 	x \amp {} + {} \amp 2y {}={} \amp\amp -2 \\
 	\amp \amp -y {}={} \amp\amp 2. \\
 	\end{alignedat}
       </md>
-      The second equation, after multiplying both sides by <m>-1</m>,
-      tells us that <m>y=-2</m>.  We can then substitute this value
-      into the first equation to determine that <m>x=2</m>.
+      Setelah kedua ruasnya dikalikan dengan <m>-1</m>, persamaan kedua
+      menunjukkan bahwa <m>y=-2</m>. Selanjutnya, kita dapat
+      menyubstitusikan nilai ini ke dalam persamaan pertama untuk
+      menentukan bahwa <m>x=2</m>.
       </p>
       
-      <p>In this way, we arrive at a decoupled system, which shows
-      that there is exactly one
-      solution, namely
+      <p>Dengan cara ini, kita sampai pada sistem terurai yang
+      menunjukkan bahwa terdapat tepat satu solusi, yaitu
       <m>(x,y,z)=(2,-2,1)</m>.
       </p>
       
       <p>
-	Our original system,
+	Sistem semula,
 	<md>
 	  \begin{alignedat}{4}
 	  x \amp {} + {} \amp 2y \amp {}-{} \amp 2z \amp {}={}
@@ -273,31 +273,33 @@
 	  \amp \amp \amp \amp 3z \amp {}={} \amp 3, \\
 	  \end{alignedat}
 	</md>
-	<idx> triangular system </idx>
-	<idx> back substitution </idx>
-	is called a <em> triangular </em> system due to the shape
-	formed by the coefficients.  As this example demonstrates,
-	triangular systems are easily solved by this process, which is
-	called <em> back substitution</em>.
+	<idx> sistem segitiga </idx>
+	<idx> substitusi mundur </idx>
+	disebut sistem <em>segitiga</em> karena susunan koefisiennya
+	membentuk pola segitiga. Sebagaimana diperlihatkan contoh ini,
+	sistem segitiga mudah diselesaikan dengan proses yang disebut
+	<em>substitusi mundur</em>.
       </p>
     </observation>
 
     <observation>
       <p>
-	We can use substitution in a more general way to solve linear
-	systems.  For example, a natural approach to the system
+	Kita dapat menggunakan substitusi secara lebih umum untuk
+	menyelesaikan sistem linear. Sebagai contoh, pendekatan yang wajar
+	untuk sistem
 	<md> 
 	  \begin{alignedat}{3}
 	  x \amp {} + {} \amp 2y \amp {}={} \amp 1 \\
 	  2x\amp {}+{} \amp 3y \amp {}={} \amp 3. \\
 	  \end{alignedat}
 	</md>
-	is to use the first equation to express <m>x</m> in terms of
-	<m>y</m>:
+	adalah menggunakan persamaan pertama untuk menyatakan <m>x</m>
+	sebagai fungsi dari <m>y</m>:
 	<md>
 	  x = 1-2y
 	</md>
-	and then substitute this into the second equation and simplify:
+	lalu menyubstitusikannya ke dalam persamaan kedua dan
+	menyederhanakannya:
 	<md>
 	  \begin{alignedat}{2}
 	  2x + 3y \amp {}= \amp 3 \\
@@ -307,24 +309,26 @@
 	  y \amp {}={} \amp -1 \\
 	  \end{alignedat}
 	</md>
-	From here, we can substitute <m>y=-1</m> into the first equation
-	to arrive at the solution <m>(x,y)=(3,-1)</m>.
+	Dari sini, kita dapat menyubstitusikan <m>y=-1</m> ke dalam
+	persamaan pertama sehingga memperoleh solusi
+	<m>(x,y)=(3,-1)</m>.
       </p>
       <p>
-	However, the
-	two-step process of solving for <m>x</m> in terms of <m>y</m>
-	and substituting into the second equation may be performed more
-	efficiently by adding a multiple of the first equation to the
-	second.  In this case, we will multiply the first equation by -2
-	and add to the second equation
+	Namun, proses dua langkah untuk menyelesaikan persamaan guna
+	memperoleh <m>x</m> sebagai fungsi dari <m>y</m>, lalu
+	menyubstitusikannya ke dalam persamaan kedua,
+	dapat dilakukan secara lebih efisien dengan menambahkan kelipatan
+	persamaan pertama ke persamaan kedua. Dalam hal ini, kita akan
+	mengalikan persamaan pertama dengan -2 dan menambahkannya ke
+	persamaan kedua
 	<md>
 	  \begin{array}{cr}
-	  \amp -2(\text{equation 1}) \\
-	  + \amp \text{equation 2} \\
+	  \amp -2(\text{persamaan 1}) \\
+	  + \amp \text{persamaan 2} \\
 	  \hline
 	  \end{array}
 	</md>
-	to obtain
+	untuk memperoleh
 
 	    <md>
 	      \begin{array}{cr}
@@ -335,7 +339,7 @@
 	      \end{array}
 	    </md>
 
-	 which gives us 
+	 yang menghasilkan
 
 	    <md>
 	      \begin{array}{crcr}
@@ -348,65 +352,64 @@
       </p>
       
       <p>
-	In this way, the system
+	Dengan cara ini, sistem
 	<md> 
 	  \begin{alignedat}{3}
 	  x \amp {} + {} \amp 2y \amp {}={} \amp 1 \\
 	  2x\amp {}+{} \amp 3y \amp {}={} \amp 3 \\
 	  \end{alignedat}
 	</md>
-	is transformed into the new triangular system
+	diubah menjadi sistem segitiga baru
 	<md> 
 	  \begin{alignedat}{3}
 	  x \amp {} + {} \amp 2y \amp {}={} \amp 1 \\
 	  \amp \amp -y \amp {}={} \amp 1. \\
 	  \end{alignedat}
 	</md>
-	Notice that this process can be reversed.  Beginning with the
-	triangular system, we can recover the original system by
-	multiplying the first equation by 2 and adding it to the
-	second.  Because of this, the two systems have the same
-	solution space.  We will revisit this point later and give
-	what may be a more convincing explanation.
+	Perhatikan bahwa proses ini dapat dibalik. Dengan memulai dari
+	sistem segitiga, kita dapat memperoleh kembali sistem semula dengan
+	mengalikan persamaan pertama dengan 2 dan menambahkannya ke
+	persamaan kedua. Oleh karena itu, kedua sistem memiliki ruang solusi
+	yang sama. Kita akan membahas kembali hal ini nanti dan memberikan
+	penjelasan yang mungkin lebih meyakinkan.
       </p>
       <p>
-	Of course, the choice to multiply the first equation by -2 was
-	made so that the terms involving <m>x</m> in the two equations
-	will cancel leading to a triangular system that
-	can be solved using back substitution.
+	Tentu saja, kita memilih untuk mengalikan persamaan pertama dengan
+	-2 agar suku-suku yang memuat <m>x</m> dalam kedua persamaan saling
+	meniadakan, sehingga diperoleh sistem segitiga yang dapat
+	diselesaikan dengan substitusi mundur.
       </p>
     </observation>
       
     <p>
-      Based on these observations, we take note of three operations that
-      transform a system of linear equations into a new system of equations
-      having the same solution space.  
-      Our goal is to create a new
-      system whose solution space is the same as the original
-      system's and may be easily described.
+      Berdasarkan pengamatan-pengamatan ini, kita mencatat tiga operasi
+      yang mengubah suatu sistem persamaan linear menjadi sistem
+      persamaan baru dengan ruang solusi yang sama. Tujuan kita adalah
+      membuat sistem baru yang ruang solusinya sama dengan sistem
+      semula dan mudah dideskripsikan.
       <dl>
-	<li> <title> Scaling </title>
-	<p>We can multiply one equation by a nonzero number.  For
-	instance,
+	<li> <title> Penskalaan </title>
+	<p>Kita dapat mengalikan suatu persamaan dengan bilangan tak nol.
+	Sebagai contoh,
 	<md> 2x -4y = 6 </md>
-	has the same set of solutions as 
+	memiliki himpunan solusi yang sama dengan
 	<md>\frac12(2x-4y=6)</md>
-	or
+	atau
 	<md>x-2y=3</md>.
 	</p>
 	</li>
 
-	<li> <title> Interchange</title>
+	<li> <title> Pertukaran</title>
 	<p>
-	  Interchanging equations will not change the set of
-	  solutions. For instance,
+	  Menukar urutan persamaan tidak mengubah himpunan solusi. Sebagai
+	  contoh,
 	  <md>
 	    \begin{alignedat}{3}
 	    2x \amp  {}+{}  \amp 4y \amp  {}={}  \amp 1 \\
 	    x \amp  {}-{}  \amp 3y \amp  {}={}  \amp 0 \\
 	    \end{alignedat}
 	  </md>
-	  has the same set of solutions as
+	  memiliki himpunan solusi yang sama dengan
 	  <md>
 	    \begin{alignedat}{3}
 	    x \amp  {}-{}  \amp 3y \amp  {}={}  \amp 0 \\
@@ -416,11 +419,11 @@
 	</p>
 	</li>
 
-	<li> <title> Replacement </title>
+	<li> <title> Penggantian </title>
 	<p>
-	  As we saw above, we may multiply one equation by a real number and
-	  add it to another equation.  We call this process
-	  <em>replacement</em>. 
+	  Seperti yang telah kita lihat, kita dapat mengalikan suatu
+	  persamaan dengan bilangan real dan menambahkannya ke persamaan
+	  lain. Proses ini kita sebut <em>penggantian</em>.
 	</p>
 	</li>
       </dl>
@@ -429,9 +432,8 @@
     <example>
       <statement>
 	<p>
-	  Let's illustrate the use of these operations to find the
-	  solution space
-	  to the system of equations:
+	  Mari kita ilustrasikan penggunaan operasi-operasi ini untuk
+	  menemukan ruang solusi sistem persamaan berikut:
 	  <md>
 	    \begin{alignedat}{4}
 	    x \amp  {}+{}  \amp 2y \amp  \amp  \amp  {}={}  \amp 4 \\
@@ -441,14 +443,13 @@
 	  </md>
 	</p>
       <p>
-	We will first transform the system into a triangular
-	system so we start by eliminating <m>x</m> from the
-	second and third equations.
+	Pertama, kita akan mengubah sistem tersebut menjadi sistem
+	segitiga. Karena itu, kita mulai dengan mengeliminasi <m>x</m>
+	dari persamaan kedua dan ketiga.
       </p>
       <sidebyside valign="middle">
-	<p> We begin with a replacement operation where we multiply
-	the first equation by -2 and add the result to the second
-	equation.
+	<p> Kita mulai dengan operasi penggantian: kalikan persamaan
+	pertama dengan -2, lalu tambahkan hasilnya ke persamaan kedua.
 	</p>
 	<p>
 	  <md>
@@ -463,9 +464,9 @@
       </sidebyside>
 
       <sidebyside valign="middle">
-	<p> Another replacement operation eliminates <m>x</m> from the
-	third equation.  We multiply the first equation by
-	3 and add to the third. </p>
+	<p> Operasi penggantian lainnya mengeliminasi <m>x</m> dari
+	persamaan ketiga. Kita mengalikan persamaan pertama dengan 3 dan
+	menambahkannya ke persamaan ketiga. </p>
 	<p>
 	  <md>
 	    \begin{alignedat}{4}
@@ -478,8 +479,8 @@
       </sidebyside>
       
       <sidebyside valign="middle">
-	<p> Scale the second equation by multiplying it by
-	<m>-1/3</m>. </p>
+	<p> Lakukan penskalaan pada persamaan kedua dengan mengalikannya
+	dengan <m>-1/3</m>. </p>
 	<p>
 	  <md>
 	    \begin{alignedat}{4}
@@ -492,10 +493,10 @@
       </sidebyside>
 
       <sidebyside valign="middle">
-	<p> Eliminate <m>y</m> from the third equation by multiplying
-	the second equation by -4 and adding it to the third.
-	Notice that we now have a triangular system that can be
-	solved using back substitution.
+	<p> Eliminasikan <m>y</m> dari persamaan ketiga dengan mengalikan
+	persamaan kedua dengan -4 dan menambahkannya ke persamaan ketiga.
+	Perhatikan bahwa sekarang kita memiliki sistem segitiga yang
+	dapat diselesaikan dengan substitusi mundur.
 	</p>
 	<p>
 	  <md>
@@ -509,8 +510,8 @@
       </sidebyside>
 
       <sidebyside valign="middle">
-	<p> After scaling the third equation by
-	<m>-1/3</m>, we have found the value for <m>z</m>. </p>
+	<p> Setelah menskalakan persamaan ketiga dengan <m>-1/3</m>, kita
+	telah menemukan nilai <m>z</m>. </p>
 	<p>
 	  <md>
 	    \begin{alignedat}{4}
@@ -523,9 +524,9 @@
       </sidebyside>
       
       <sidebyside valign="middle">
-	<p> We eliminate <m>z</m> from the second equation
-	by multiplying the third equation
-	by -1 and adding to the second. </p>
+	<p> Kita mengeliminasi <m>z</m> dari persamaan kedua dengan
+	mengalikan persamaan ketiga dengan -1 dan menambahkannya ke
+	persamaan kedua. </p>
 	<p>
 	  <md>
 	    \begin{alignedat}{4}
@@ -538,8 +539,8 @@
       </sidebyside>
       
       <sidebyside valign="middle">
-	<p> Finally, multiply the second equation by -2 and add to the
-	first to obtain: </p>
+	<p> Terakhir, kalikan persamaan kedua dengan -2 dan tambahkan
+	hasilnya ke persamaan pertama untuk memperoleh: </p>
 	<p>
 	  <md>
 	    \begin{alignedat}{3}
@@ -551,41 +552,40 @@
 	</p>
       </sidebyside>
 
-      <p> Now that we have arrived at a decoupled system, we know that
-      there is exactly one solution to our original system of
-      equations, which is <m>(x,y,z) = (2,1,-2)</m>.
+      <p> Setelah sampai pada sistem terurai, kita mengetahui bahwa
+      terdapat tepat satu solusi bagi sistem persamaan semula, yaitu
+      <m>(x,y,z) = (2,1,-2)</m>.
       </p>
     </statement>
 
     </example>
 
     <p>
-      One could find the same result by applying a different sequence
-      of replacement and scaling operations.  However, we chose this
-      particular sequence guided by our desire to first transform the
-      system into a triangular one.  To do this, we eliminated the
-      first variable <m>x</m> from all but one equation and then
-      proceeded to the next variables working left to right.  Once we
-      had a triangular system, we used back substitution moving
-      through the variables right to left.
+      Hasil yang sama dapat ditemukan dengan menerapkan urutan operasi
+      penggantian dan penskalaan yang berbeda. Namun, kita memilih
+      urutan ini karena terlebih dahulu ingin mengubah sistem menjadi
+      sistem segitiga. Untuk melakukannya, kita mengeliminasi variabel
+      pertama <m>x</m> dari semua persamaan kecuali satu, lalu beralih
+      ke variabel-variabel berikutnya dari kiri ke kanan. Setelah
+      memperoleh sistem segitiga, kita menggunakan substitusi mundur
+      dengan bergerak melalui variabel-variabel dari kanan ke kiri.
     </p>
 
     <p>
-      We call this process <em>Gaussian elimination</em> and note that
-      it is our primary tool for solving systems of linear equations.
+      Proses ini kita sebut <em>eliminasi Gauss</em> dan merupakan alat
+      utama kita untuk menyelesaikan sistem persamaan linear.
     </p>
 
     <activity>
       <title>
-	Gaussian Elimination
+	Eliminasi Gauss
       </title>
       <statement>
 	<p>
-	  For each of the following linear systems, 
-	  use Gaussian elimination to describe the solutions to the
-	  following systems of linear equations.  In particular,
-	  determine whether each linear system has exactly one
-	  solution, infinitely many solutions, or no solutions.
+	  Untuk setiap sistem linear berikut, gunakan eliminasi Gauss untuk
+	  mendeskripsikan solusinya. Secara khusus, tentukan apakah setiap
+	  sistem linear memiliki tepat satu solusi, tak berhingga banyak
+	  solusi, atau tidak memiliki solusi.
       <ol marker="a.">
 	<li> <p>
 	  <m>
@@ -622,24 +622,24 @@
 
       <answer>
 	<p><ol marker="a.">
-	  <li><p> There is a single solution
+	  <li><p> Terdapat satu solusi
 	  <m>(1,2,-1)</m>. </p></li>
 
-	  <li><p> There are infinitely many solutions. </p></li>
+	  <li><p> Terdapat tak berhingga banyak solusi. </p></li>
 
-	  <li><p> There are no solutions. </p></li>
+	  <li><p> Tidak terdapat solusi. </p></li>
 	</ol></p>
       </answer>
       <solution>
 	<p><ol marker="a.">
 	  <li>
 	    <p>
-	      Our aim is to apply a sequence of scaling, interchange,
-	      and replacement operations to first put the system into
-	      a triangular form.  We begin by multiplying the first
-	      equation by <m>-2</m> and adding it to the second
-	      equation.  Next, we add the first equation to the third.
-	      This leads us to:
+	      Tujuan kita adalah menerapkan serangkaian operasi penskalaan,
+	      pertukaran, dan penggantian untuk terlebih dahulu mengubah
+	      sistem ke bentuk segitiga. Kita mulai dengan mengalikan
+	      persamaan pertama dengan <m>-2</m> dan menambahkannya ke
+	      persamaan kedua. Selanjutnya, kita menambahkan persamaan
+	      pertama ke persamaan ketiga. Hasilnya adalah:
 	      <md>
 		\begin{alignedat}{4}
 		x \amp  {}+{}  \amp y \amp  {}+{}  \amp 2z \amp
@@ -648,9 +648,8 @@
 		\amp  \amp 2y \amp  {}+{}  \amp 3z \amp  {}={}  \amp 1 \\
 		\end{alignedat}
 	      </md>
-	      We will now apply a scaling operation to make the
-	      coefficient of <m>y</m> equal <m>1</m> in the second
-	      equation.
+	      Sekarang kita menerapkan operasi penskalaan agar koefisien
+	      <m>y</m> pada persamaan kedua sama dengan <m>1</m>.
 	      <md>
 		\begin{alignedat}{4}
 		x \amp  {}+{}  \amp y \amp  {}+{}  \amp 2z \amp  {}={}  \amp 1 \\
@@ -658,8 +657,8 @@
 		\amp  \amp 2y \amp  {}+{}  \amp 3z \amp  {}={}  \amp 1 \\
 		\end{alignedat}
 	      </md>
-	      Another replacement operation brings the system into a
-	      triangular form.
+	      Operasi penggantian lainnya mengubah sistem menjadi bentuk
+	      segitiga.
 	      <md>
 		\begin{alignedat}{4}
 		x \amp  {}+{}  \amp y \amp  {}+{}  \amp 2z \amp  {}={}  \amp 1 \\
@@ -670,8 +669,8 @@
 	    </p>
 
 	    <p>
-	      From here, we begin the process of back substitution
-	      seeking a decoupled system.  
+	      Dari sini, kita memulai proses substitusi mundur untuk
+	      memperoleh sistem terurai.
 	      <md>
 		\begin{alignedat}{4}
 		x \amp  {}+{}  \amp y \amp  \amp \amp  {}={}  \amp 3 \\
@@ -679,7 +678,7 @@
 		\amp  \amp \amp  \amp z \amp  {}={}  \amp -1 \\
 		\end{alignedat}
 	      </md>
-	      Finally, we have the decoupled system
+	      Akhirnya, kita memperoleh sistem terurai
 	      <md>
 		\begin{alignedat}{4}
 		x \amp  \amp \amp  \amp \amp  {}={}  \amp 1 \\
@@ -687,13 +686,13 @@
 		\amp  \amp \amp  \amp z \amp  {}={}  \amp -1, \\
 		\end{alignedat}
 	      </md>
-	      which tells us that the solution space consists of the
-	      single solution <m>(1,2,-1)</m>.
+	      yang menunjukkan bahwa ruang solusi terdiri atas satu solusi,
+	      yaitu <m>(1,2,-1)</m>.
 	  </p></li>
 
 	  <li><p>
-	    Once again, we begin with a sequence of replacement and
-	    scaling operations that lead to the triangular system
+	    Sekali lagi, kita memulai dengan serangkaian operasi penggantian
+	    dan penskalaan yang menghasilkan sistem segitiga
 	    <md>
 	      \begin{alignedat}{4}
 	      -x \amp  {}-{}  \amp 2y \amp  {}+{}  \amp 2z \amp
@@ -702,7 +701,7 @@
 	      \amp  \amp \amp  \amp 0 \amp  {}={}  \amp 0 \\
 	      \end{alignedat}
 	    </md>
-	    Back substitution gives us the system
+	    Substitusi mundur menghasilkan sistem
 	    <md>
 	      \begin{alignedat}{4}
 	      x \amp  {}+{}  \amp 2y \amp  \amp \amp
@@ -711,17 +710,16 @@
 	      \amp  \amp \amp  \amp 0 \amp  {}={}  \amp 0 \\
 	      \end{alignedat}
 	    </md>
-	    The third equation does not impose a restriction on the
-	    solutions since it is satisfied for any <m>(x,y,z)</m>.
-	    The second equation tells us that <m>z</m> must equal
-	    <m>1</m>;  however, there are infinitely many solutions to
-	    the first equation that have <m>z=1</m>.  Therefore, this
-	    system has infinitely many solutions.
+	    Persamaan ketiga tidak memberikan batasan pada solusi karena
+	    dipenuhi oleh setiap <m>(x,y,z)</m>. Persamaan kedua menunjukkan
+	    bahwa <m>z</m> harus sama dengan <m>1</m>; namun, persamaan
+	    pertama memiliki tak berhingga banyak solusi dengan <m>z=1</m>.
+	    Oleh karena itu, sistem ini memiliki tak berhingga banyak solusi.
 	  </p></li>
 
 	  <li><p>
-	    After applying two replacement and one scaling operation,
-	    we find
+	    Setelah menerapkan dua operasi penggantian dan satu operasi
+	    penskalaan, kita memperoleh
 	    <md>
 	      \begin{alignedat}{4}
 	      -x \amp  {}-{}  \amp 2y \amp  {}+{}  \amp 2z \amp
@@ -730,7 +728,7 @@
 	      \amp  \amp \amp  \amp 2z \amp  {}={}  \amp 1 \\
 	      \end{alignedat}
 	    </md>
-	    Another replacement operation leads to the system
+	    Operasi penggantian lainnya menghasilkan sistem
 	    <md>
 	      \begin{alignedat}{4}
 	      -x \amp  {}-{}  \amp 2y \amp  {}+{}  \amp 2z \amp
@@ -739,8 +737,8 @@
 	      \amp  \amp \amp  \amp 0 \amp  {}={}  \amp 1 \\
 	      \end{alignedat}
 	    </md>
-	    Since the third equation has no solutions, the original
-	    system can have no solutions as well.
+	    Karena persamaan ketiga tidak memiliki solusi, sistem semula
+	    juga tidak mungkin memiliki solusi.
 	  </p></li>
 	</ol></p>
       </solution>
@@ -750,24 +748,24 @@
   </subsection>
 
   <subsection>
-    <title> Augmented matrices </title>
+    <title> Matriks diperbesar </title>
 
     <p>
-      After performing Gaussian elimination a few times, you probably
-      noticed that you spent most of the time concentrating on the
-      coefficients and simply recorded the variables as place holders.
-      Based on this observation, we will introduce a shorthand
-      description of linear systems.
+      Setelah melakukan eliminasi Gauss beberapa kali, Anda mungkin
+      memperhatikan bahwa sebagian besar waktu digunakan untuk
+      mencermati koefisien, sedangkan variabel hanya dicatat sebagai
+      penanda tempat. Berdasarkan pengamatan ini, kita akan
+      memperkenalkan cara ringkas untuk mendeskripsikan sistem linear.
     </p>
 
     <p>
-      <idx> augmented matrix </idx>
-      When writing a linear system, we always write the
-      variables in the same order in each equation.  We then construct
-      an <em> augmented matrix </em> by simply forgetting about the
-      variables and recording the numerical data in a rectangular
-      array.  For instance, the system of equations below has the
-      following augmented matrix
+      <idx> matriks diperbesar </idx>
+      Ketika menulis suatu sistem linear, kita selalu menuliskan
+      variabel dalam urutan yang sama pada setiap persamaan. Selanjutnya,
+      kita membentuk <em>matriks diperbesar</em> dengan mengabaikan
+      variabel dan mencatat data numeriknya dalam larik persegi panjang.
+      Sebagai contoh, sistem persamaan di bawah ini memiliki matriks
+      diperbesar berikut
     </p>
 
     <sidebyside>
@@ -793,12 +791,12 @@
       </p>
     </sidebyside>
 
-    <p> The vertical line reminds us where the equals signs appear in
-    the equations.  Entries in the matrix to the left of the vertical
-    line correspond to coefficients of the equations.  We 
-    sometimes choose to focus only on the coefficients of the system
-    in which case we write the <em>coefficient matrix</em> as <idx>
-    coefficient matrix
+    <p> Garis vertikal mengingatkan kita pada letak tanda sama dengan
+    dalam persamaan. Entri matriks di sebelah kiri garis vertikal
+    bersesuaian dengan koefisien persamaan. Kadang-kadang kita memilih
+    untuk hanya memusatkan perhatian pada koefisien sistem; dalam hal
+    ini, kita menulis <em>matriks koefisien</em> sebagai <idx>
+    matriks koefisien
     </idx>
     <md>
       \left[
@@ -811,12 +809,12 @@
     </md>
     </p>
 
-    <p> The three operations we perform on systems of equations
-    translate naturally into operations on matrices.  For
-    instance, the replacement operation that multiplies the first
-    equation by 2 and adds it to the second may be performed by
-    multiplying the first row of the augmented matrix by 2 and adding it
-    to the second row:
+    <p> Ketiga operasi yang kita lakukan pada sistem persamaan secara
+    alami menjadi operasi pada matriks. Sebagai contoh, operasi
+    penggantian yang mengalikan persamaan pertama dengan 2 dan
+    menambahkannya ke persamaan kedua dapat dilakukan dengan mengalikan
+    baris pertama matriks diperbesar dengan 2 dan menambahkannya ke
+    baris kedua:
     <md>
       \left[
       \begin{array}{rrr|r}
@@ -836,24 +834,24 @@
     </md>
     </p>
 
-    <p> The symbol <m>\sim</m> between the matrices indicates that
-    the two matrices are related by a sequence of scaling,
-    interchange, and replacement operations.  Since these operations
-    act on the rows of the matrices, we say
-    that the matrices are <em> row equivalent</em>.  Notice that the
-    linear systems corresponding to two row equivalent augmented matrices
-    have the same solution space.
-    <idx> row equivalent </idx>
+    <p> Simbol <m>\sim</m> di antara kedua matriks menunjukkan bahwa
+    keduanya dihubungkan oleh serangkaian operasi penskalaan,
+    pertukaran, dan penggantian. Karena operasi-operasi ini bekerja pada
+    baris matriks, kita mengatakan bahwa matriks-matriks tersebut
+    <em>ekuivalen baris</em>. Perhatikan bahwa sistem linear yang
+    bersesuaian dengan dua matriks diperbesar yang ekuivalen baris
+    memiliki ruang solusi yang sama.
+    <idx> ekuivalen baris </idx>
     </p>
 
     <activity>
       <title>
-	Augmented matrices and solution spaces
+	Matriks diperbesar dan ruang solusi
       </title>
 
       <statement>
 	<p> <ol marker="a.">
-	<li> <p> Write the augmented matrix for the linear system
+	<li> <p> Tuliskan matriks diperbesar untuk sistem linear
 	<md>
 	  \begin{alignedat}{4}
 	  x \amp  {}+{}  \amp 2y \amp  {}-{}  \amp z \amp  {}={}  \amp 1 \\
@@ -861,14 +859,13 @@
 	  -x \amp  \amp  \amp  {}+{}  \amp 4z \amp  {}={}  \amp -3 \\
 	  \end{alignedat}
 	</md>
-	and perform Gaussian elimination to describe the solution space
-	in as much detail as you can.
+	dan lakukan eliminasi Gauss untuk mendeskripsikan ruang solusinya
+	serinci mungkin.
 	</p> </li>
 
 	<li> <p>
-	  Suppose that you have a linear system in the variables
-	  <m>x</m> and <m>y</m> whose
-	  augmented matrix is row equivalent to 
+	  Misalkan Anda memiliki sistem linear dalam variabel <m>x</m> dan
+	  <m>y</m> yang matriks diperbesarnya ekuivalen baris dengan
 	  <md>
 	    \left[
 	    \begin{array}{rr|r}
@@ -878,16 +875,14 @@
 	    \end{array}
 	    \right].
 	  </md>
-	  Write the linear system corresponding to this
-	  augmented matrix and describe its solution set 
-	  in as much detail as you can.
+	  Tuliskan sistem linear yang bersesuaian dengan matriks diperbesar
+	  ini dan deskripsikan himpunan solusinya serinci mungkin.
 	</p>
 	</li>
 
 	<li> <p>
-	  Suppose that you have a linear system in the
-	  variables <m>x</m> and <m>y</m> whose
-	  augmented matrix is row equivalent to 
+	  Misalkan Anda memiliki sistem linear dalam variabel <m>x</m> dan
+	  <m>y</m> yang matriks diperbesarnya ekuivalen baris dengan
 	  <md>
 	    \left[
 	    \begin{array}{rr|r}
@@ -897,16 +892,14 @@
 	    \end{array}
 	    \right].
 	  </md>
-	  Write the linear system corresponding to this
-	  augmented matrix and describe its solution set 
-	  in as much detail as you can.
+	  Tuliskan sistem linear yang bersesuaian dengan matriks diperbesar
+	  ini dan deskripsikan himpunan solusinya serinci mungkin.
 	</p>
 	</li>
 
 	<li> <p>
-	  Suppose that the augmented matrix of a linear system
-	  has the following shape where <m>*</m> could be
-	  any real number.
+	  Misalkan matriks diperbesar suatu sistem linear berbentuk sebagai
+	  berikut, dengan <m>*</m> dapat berupa sembarang bilangan real.
 	  <md>
 	    \left[
 	    \begin{array}{rrrrr|r}
@@ -918,15 +911,15 @@
 	  </md>
 	  <ol marker="1.">
 	    <li> <p>
-	      How many equations are there in this system and how many
-	      variables?
+	      Berapa banyak persamaan dan berapa banyak variabel dalam
+	      sistem ini?
 	    </p></li>
-	    <li> <p> Based on our earlier discussion in <xref
-	    ref="sec-expect" />, do you think it's possible that this
-	    system has exactly one solution, infinitely many
-	    solutions, or no solutions?  </p></li>
+	    <li> <p> Berdasarkan pembahasan sebelumnya dalam <xref
+	    ref="sec-expect" />, menurut Anda apakah sistem ini mungkin
+	    memiliki tepat satu solusi, tak berhingga banyak solusi, atau
+	    tidak memiliki solusi? </p></li>
 	    <li> <p>
-	      Suppose that this augmented matrix is row equivalent to 
+	      Misalkan matriks diperbesar ini ekuivalen baris dengan
 	      <md>
 		\left[
 		\begin{array}{rrrrr|r}
@@ -936,10 +929,9 @@
 		\end{array}
 		\right].
 	      </md>
-	      Make a choice for the names of the variables and write
-	      the corresponding linear system.  Does the system have
-	      exactly one solution, infinitely many solutions, or no
-	      solutions?
+	      Pilih nama bagi variabel-variabelnya dan tuliskan sistem linear
+	      yang bersesuaian. Apakah sistem tersebut memiliki tepat satu
+	      solusi, tak berhingga banyak solusi, atau tidak memiliki solusi?
 	    </p></li>
 	  </ol>
 	</p>
@@ -949,21 +941,21 @@
 
       <answer>
 	<p><ol marker="a.">
-	  <li><p> There is a single solution
+	  <li><p> Terdapat satu solusi
 	  <m>(3,-1,0)</m>. </p></li>
 
-	  <li><p> There is a single solution <m>(3,0)</m>. </p></li>
+	  <li><p> Terdapat satu solusi <m>(3,0)</m>. </p></li>
 
-	  <li><p> There are no solutions. </p></li>
+	  <li><p> Tidak terdapat solusi. </p></li>
 
-	  <li><p> This system has three equations in five variables,
-	  and there are infinitely many solutions. </p></li>
+	  <li><p> Sistem ini memiliki tiga persamaan dalam lima variabel,
+	  dan terdapat tak berhingga banyak solusi. </p></li>
 
 	</ol></p>
       </answer>
       <solution>
 	<p><ol marker="a.">
-	  <li><p> The augmented matrix for this linear system is
+	  <li><p> Matriks diperbesar untuk sistem linear ini adalah
 	  <md>
 	    \left[\begin{array}{rrr|r}
 	    1 \amp 2 \amp -1 \amp 1 \\
@@ -978,7 +970,7 @@
 	    0 \amp 0 \amp 1 \amp 0
 	    \end{array}\right]
 	  </md>
-	  This corresponds to the system of equations 
+	  Matriks ini bersesuaian dengan sistem persamaan
 	  <md>
 	    \begin{alignedat}{3}
 	    x \amp  {}={}  \amp 3 \\
@@ -986,12 +978,12 @@
 	    z \amp  {}={}  \amp 0 \\
 	    \end{alignedat}
 	  </md>
-	  showing that there is a single solution <m>(x,y,z) =
+	  yang menunjukkan bahwa terdapat satu solusi <m>(x,y,z) =
 	  (3,-1,0)</m>. 
 	  </p></li>
 
 	  <li><p> 
-	    The corresponding system of equations is
+	    Sistem persamaan yang bersesuaian adalah
 	    <md>
 	      \begin{alignedat}{3}
 	      x \amp {}={}  \amp 3 \\
@@ -999,14 +991,14 @@
 	      0 \amp {}={}  \amp 0 \\
 	      \end{alignedat}
 	    </md>
-	    The third equation is satisfied for any values of <m>x</m>
-	    and <m>y</m>.  Therefore, we see that the only solution to
-	    the system is
+	    Persamaan ketiga dipenuhi untuk sembarang nilai <m>x</m> dan
+	    <m>y</m>. Oleh karena itu, kita melihat bahwa satu-satunya solusi
+	    sistem tersebut adalah
 	    <m>(x,y) = (3,0)</m>.
 	  </p></li>
 
 	  <li><p>
-	    Here, the corresponding system of equations is
+	    Di sini, sistem persamaan yang bersesuaian adalah
 	    <md>
 	      \begin{alignedat}{3}
 	      x \amp {}={}  \amp 3 \\
@@ -1014,16 +1006,16 @@
 	      0 \amp {}={}  \amp 1 \\
 	      \end{alignedat}
 	    </md>
-	    Since the third equation is not satisfied for any values
-	    of <m>x</m> and <m>y</m>, there are no solutions to the
-	    system.
+	    Karena persamaan ketiga tidak dipenuhi oleh nilai <m>x</m> dan
+	    <m>y</m> mana pun, sistem tersebut tidak memiliki solusi.
 	  </p></li>
 
 	  <li><p>
-	    The system corresponding to this augmented matrix has
-	    three equations and five variables.  Our first guess is 
-	    there are infinitely many solutions.  If we write out the
-	    equations corresponding to the augmented matrix, we find
+	    Sistem yang bersesuaian dengan matriks diperbesar ini memiliki
+	    tiga persamaan dan lima variabel. Dugaan pertama kita adalah
+	    bahwa terdapat tak berhingga banyak solusi. Jika kita menuliskan
+	    persamaan-persamaan yang bersesuaian dengan matriks diperbesar,
+	    kita memperoleh
 	    <md>
 	      \begin{alignedat}{5}
 	      x_1 \amp {}+{} \amp 2x_2 \amp \amp \amp \amp {}+{}
@@ -1032,12 +1024,11 @@
 	      \amp x_5 \amp {}={} \amp -1 \\
 	      \end{alignedat}
 	    </md>
-	    since the third row of the augmented matrix does not
-	    restrict the solution space.  From here, we see that there
-	    are infinitely many solutions:  if we make any choice for
-	    the variables <m>x_2</m>, <m>x_4</m>, and <m>x_5</m>, we
-	    can find values for <m>x_1</m> and <m>x_3</m> that give a
-	    solution.
+	    karena baris ketiga matriks diperbesar tidak membatasi ruang
+	    solusi. Dari sini, kita melihat bahwa terdapat tak berhingga
+	    banyak solusi: jika kita memilih sembarang nilai untuk variabel
+	    <m>x_2</m>, <m>x_4</m>, dan <m>x_5</m>, kita dapat menemukan
+	    nilai <m>x_1</m> dan <m>x_3</m> yang menghasilkan suatu solusi.
 	  </p></li>
 	</ol></p>
       </solution>
@@ -1048,14 +1039,13 @@
   </subsection>
 
   <subsection>
-    <title> Reduced row echelon form </title>
+    <title> Bentuk eselon baris tereduksi </title>
 
     <p>
-      There is a special class of matrices whose form makes it
-      especially easy to describe the solution space of the
-      corresponding linear system.  As we describe the
-      properties of this class of matrices, it may be helpful to
-      consider an example, such as the following matrix.
+      Terdapat kelas matriks khusus yang bentuknya sangat memudahkan
+      kita mendeskripsikan ruang solusi sistem linear yang bersesuaian.
+      Ketika membahas sifat-sifat kelas matriks ini, kita dapat terbantu
+      dengan memperhatikan suatu contoh, seperti matriks berikut.
       <md>
 	\left[
 	\begin{array}{rrrrrr}
@@ -1071,56 +1061,56 @@
 
     <definition xml:id="reduced-row-echelon">
       <statement>
-      <p><idx> reduced row echelon form </idx>
-      We say that a matrix is in <em>reduced row echelon form</em>
-      if the following properties are satisfied.
+      <p><idx> bentuk eselon baris tereduksi </idx>
+      Kita mengatakan bahwa suatu matriks berada dalam <em>bentuk
+      eselon baris tereduksi</em> jika sifat-sifat berikut dipenuhi.
       <ul>
 	<li>
 	  <p>
-	    If the entries in a row are all zero, then the same is
-	    true of any row below it.
+	    Jika semua entri dalam suatu baris bernilai nol, hal yang sama
+	    juga berlaku bagi setiap baris di bawahnya.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    If we move across a row from left to right, the first nonzero
-	    entry we encounter is 1.  We call this entry the <em> leading
-	    entry</em> in the row.
+	    Jika kita menelusuri suatu baris dari kiri ke kanan, entri tak
+	    nol pertama yang dijumpai bernilai 1. Entri ini kita sebut
+	    <em>entri utama</em> pada baris tersebut.
 	  </p>
 	</li>
 
-	<li> <p>The leading entry in any row is to the right of the
-	leading entries in all the rows above it.</p>
+	<li> <p>Entri utama pada setiap baris terletak di sebelah kanan
+	entri utama pada semua baris di atasnya.</p>
 	</li>
 
-	<li> <p>A leading entry is the only nonzero entry in its
-	column.</p>
+	<li> <p>Entri utama merupakan satu-satunya entri tak nol dalam
+	kolomnya.</p>
 	</li>
       </ul>
-      <idx> reduced row echelon matrix </idx>
-      We call a matrix in reduced row echelon form a <em>
-      reduced row echelon matrix</em>.
+      <idx> matriks eselon baris tereduksi </idx>
+      Matriks yang berada dalam bentuk eselon baris tereduksi kita sebut
+      <em>matriks eselon baris tereduksi</em>.
       </p>
       </statement>
     </definition>
 
     <p>
-      We have been intentionally vague about whether the matrix we are
-      considering is an augmented matrix corresponding to a linear
-      system or a coefficient matrix since we will consider
-      both possibilities in the future.
+      Kita sengaja belum menentukan apakah matriks yang sedang
+      dipelajari merupakan matriks diperbesar yang bersesuaian dengan
+      suatu sistem linear atau matriks koefisien, karena selanjutnya
+      kita akan mempelajari kedua kemungkinan tersebut.
     </p>
 
     <activity>
-      <title> Identifying reduced row echelon matrices </title>
+      <title> Mengenali matriks eselon baris tereduksi </title>
       <statement>
-      <p> Consider each of the following augmented matrices.
-      Determine if the matrix is in reduced row echelon form.  If it
-      is not, perform a sequence of scaling, interchange, and
-      replacement operations to obtain a row equivalent matrix that is
-      in reduced row echelon form.  Then use the reduced row echelon
-      matrix to describe the solution space.
+      <p> Perhatikan setiap matriks diperbesar berikut. Tentukan apakah
+      matriks tersebut berada dalam bentuk eselon baris tereduksi. Jika
+      tidak, lakukan serangkaian operasi penskalaan, pertukaran, dan
+      penggantian untuk memperoleh matriks ekuivalen baris yang berada
+      dalam bentuk eselon baris tereduksi. Kemudian, gunakan matriks
+      eselon baris tereduksi tersebut untuk mendeskripsikan ruang solusi.
       <ol marker="a.">
 	<li> <p>
 	  <m>
@@ -1182,7 +1172,7 @@
 
       <answer>
 	<p><ol marker="a.">
-	  <li><p> The row equivalent reduced row echelon form is
+	  <li><p> Bentuk eselon baris tereduksi yang ekuivalen baris adalah
 	  <md>
 	    \left[
 	    \begin{array}{rrr|r}
@@ -1191,19 +1181,19 @@
 	    \end{array}
 	    \right],
 	  </md>
-	  and there are infinitely many solutions.
+	  dan terdapat tak berhingga banyak solusi.
 	  </p></li>
 
-	  <li> <p> This matrix is in reduced row echelon form.  There is
-	  a single solution <m>(-1,3,1)</m>.
+	  <li> <p> Matriks ini berada dalam bentuk eselon baris tereduksi.
+	  Terdapat satu solusi <m>(-1,3,1)</m>.
 	  </p></li>
 
-	  <li> <p> This matrix is also in reduced row echelon form.
-	  However, this are no solutions since the third equation is
+	  <li> <p> Matriks ini juga berada dalam bentuk eselon baris
+	  tereduksi. Namun, tidak terdapat solusi karena persamaan ketiga
 	  <m>0 = 1</m>.
 	  </p></li>
 
-	  <li><p> The row equivalent reduced row echelon form is
+	  <li><p> Bentuk eselon baris tereduksi yang ekuivalen baris adalah
 	  <md>
 	    \left[
 	    \begin{array}{rrr|r}
@@ -1213,10 +1203,10 @@
 	    \end{array}
 	    \right].
 	  </md>
-	  There are infinitely many solutions.
+	  Terdapat tak berhingga banyak solusi.
 	  </p></li>
 
-	  <li><p> The row equivalent reduced row echelon form is
+	  <li><p> Bentuk eselon baris tereduksi yang ekuivalen baris adalah
 	  <md>
 	    \left[
 	    \begin{array}{rrr|r}
@@ -1226,16 +1216,16 @@
 	    \end{array}
 	    \right].
 	  </md>
-	  This system has the single solution <m>(-1,2,1)</m>.
+	  Sistem ini memiliki satu solusi <m>(-1,2,1)</m>.
 	  </p></li>
 	</ol></p>
       </answer>
       <solution>
 	<p><ol marker="a.">
-	<li> <p> Because the leading entry in the first row is not a
-	<m>1</m>, this is not in reduced row echelon form.  If we
-	scale the first row by <m>1/2</m>, however, we have a matrix
-	in reduced row echelon form.
+	<li> <p> Karena entri utama pada baris pertama bukan <m>1</m>,
+	matriks ini tidak berada dalam bentuk eselon baris tereduksi. Namun,
+	jika kita menskalakan baris pertama dengan <m>1/2</m>, kita memperoleh
+	matriks dalam bentuk eselon baris tereduksi.
 	<md>
 	  \left[
 	  \begin{array}{rrr|r}
@@ -1251,37 +1241,37 @@
 	  \end{array}
 	  \right].
 	</md>
-	We may write the corresponding linear system as
+	Kita dapat menuliskan sistem linear yang bersesuaian sebagai
 	<md>
 	  \begin{alignedat}{4}
 	  x_1 \amp \amp \amp {}+{} \amp 2x_3 \amp {}={} \amp -4 \\
 	  \amp \amp x_2 \amp {}+{} \amp 3x_3 \amp {}={} \amp 2, \\
 	  \end{alignedat}
 	</md>
-	which may be rewritten as
+	yang dapat ditulis kembali sebagai
 	<md>
 	  \begin{alignedat}{2}
-	  x_1 \amp {}={} -8 - 4x_3 \\
+	  x_1 \amp {}={} -4 - 2x_3 \\
 	  x_2 \amp {}={} 2 - 3x_3. \\
 	  \end{alignedat}
 	</md>
-	Since <m>x_3</m> may take on any value, this shows that there
-	are infinitely many solutions.
+	Karena <m>x_3</m> dapat mengambil sembarang nilai, hal ini
+	menunjukkan bahwa terdapat tak berhingga banyak solusi.
 	</p></li>
 	
-	<li> <p> This matrix is in reduced row echelon form.  There is
-	a single solution <m>(-1,3,1)</m>.
+	<li> <p> Matriks ini berada dalam bentuk eselon baris tereduksi.
+	Terdapat satu solusi <m>(-1,3,1)</m>.
 	</p></li>
 	
-	<li> <p> This matrix is also in reduced row echelon form.
-	However, this are no solutions since the third equation is
+	<li> <p> Matriks ini juga berada dalam bentuk eselon baris
+	tereduksi. Namun, tidak terdapat solusi karena persamaan ketiga
 	<m>0 = 1</m>.
 	</p></li>
 
-	<li> <p> This is not in reduced row echelon form because the
-	row of zeroes should be at the bottom of the matrix.  We also
-	need another interchange so that the leading entry in the
-	second row is to the right of the leading entry in the first row.
+	<li> <p> Matriks ini tidak berada dalam bentuk eselon baris
+	tereduksi karena baris nol seharusnya berada di bagian bawah
+	matriks. Kita juga memerlukan pertukaran lain agar entri utama pada
+	baris kedua berada di sebelah kanan entri utama pada baris pertama.
 	<md>
 	  \left[
 	  \begin{array}{rrr|r}
@@ -1299,13 +1289,13 @@
 	  \end{array}
 	  \right].
 	</md>
-	Once again, there are infinitely many solutions.
+	Sekali lagi, terdapat tak berhingga banyak solusi.
 	</p></li>
 
-	<li> <p> This is not in reduced row echelon form because the
-	leading entry in the second and third rows are not the only
-	nonzero elements in their columns.  We can use replacement
-	operations to remedy this
+	<li> <p> Matriks ini tidak berada dalam bentuk eselon baris
+	tereduksi karena entri utama pada baris kedua dan ketiga bukan
+	satu-satunya entri tak nol dalam kolomnya. Kita dapat menggunakan
+	operasi penggantian untuk memperbaikinya
 	<md>
 	  \left[
 	  \begin{array}{rrr|r}
@@ -1323,7 +1313,7 @@
 	  \end{array}
 	  \right]
 	</md>
-	and see that the system has the single solution
+	dan melihat bahwa sistem tersebut memiliki satu solusi
 	<m>(-1,2,1)</m>. 
 	</p></li>
       </ol></p>
@@ -1333,34 +1323,34 @@
     </activity>
 
     <p>
-      The examples in the previous activity indicate that there is a
-      sequence of row operations that transforms any matrix into one
-      in reduced row echelon form.  Moreover, the conditions that
-      define reduced row echelon matrices guarantee that this matrix
-      is unique.
+      Contoh-contoh dalam kegiatan sebelumnya menunjukkan bahwa
+      terdapat serangkaian operasi baris yang mengubah setiap matriks
+      menjadi matriks dalam bentuk eselon baris tereduksi. Selain itu,
+      syarat-syarat yang mendefinisikan matriks eselon baris tereduksi
+      menjamin bahwa matriks ini tunggal.
     </p>
 
     <theorem xml:id = "thm-rref-is-unique">
       <p>
-	For any given matrix, there is exactly one reduced row
-	echelon matrix to which it is row equivalent.
+	Untuk setiap matriks, terdapat tepat satu matriks eselon baris
+	tereduksi yang ekuivalen baris dengannya.
       </p>
     </theorem>
 
     <p>
-      Once we have this reduced row echelon matrix, we may describe
-      the set of solutions to the corresponding linear system with relative
-      ease. 
+      Setelah memperoleh matriks eselon baris tereduksi ini, kita dapat
+      mendeskripsikan himpunan solusi sistem linear yang bersesuaian
+      dengan relatif mudah.
     </p>
     
     <example>
-      <title> Describing the solution space from a reduced row echelon
-      matrix </title>
+      <title> Mendeskripsikan ruang solusi dari matriks eselon baris
+      tereduksi </title>
       <p>
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Consider the reduced row echelon matrix
+	      Perhatikan matriks eselon baris tereduksi
 	      <md>
 		\left[
 		\begin{array}{rrr|r}
@@ -1369,51 +1359,50 @@
 		\end{array}
 		\right]
 	      </md>
-	      and its corresponding linear system
-	      as
+	      beserta sistem linear yang bersesuaian
 	      <md>
 		\begin{alignedat}{4}
 		x \amp  \amp  \amp  {}+{}  \amp 2z \amp  {}={}  \amp -1 \\
 		\amp  \amp y \amp  {}+{}  \amp z \amp  {}={}  \amp 2. \\
 		\end{alignedat}
 	      </md>
-	      Let's rewrite the equations as
+	      Mari kita tulis kembali persamaan-persamaan tersebut sebagai
 	      <md>
 		\begin{alignedat}{2}
 		x \amp {}={}  \amp -1 -2z\\
 		y \amp {}={}  \amp 2-z. \\
 		\end{alignedat}
 	      </md>
-	      From this description, it is clear that we obtain a
-	      solution for any value of the variable
-	      <m>z</m>.  For instance, if <m>z=2</m>, then <m>x =
-	      -5</m> and <m>y=0</m> so that <m>(x,y,z) = (-5,0,2)</m>
-	      is a solution.  Similarly, if <m>z=0</m>, we see that
-	      <m>(x,y,z) = (-1,2,0)</m> is also a solution.
+	      Dari deskripsi ini, jelas bahwa kita memperoleh solusi untuk
+	      setiap nilai variabel <m>z</m>. Sebagai contoh, jika
+	      <m>z=2</m>, maka <m>x =
+	      -5</m> dan <m>y=0</m>, sehingga
+	      <m>(x,y,z) = (-5,0,2)</m> merupakan solusi. Demikian pula,
+	      jika <m>z=0</m>, kita melihat bahwa
+	      <m>(x,y,z) = (-1,2,0)</m> juga merupakan solusi.
 	    </p>
 
-	    <p> Because there is no restriction on the value of
-	    <m>z</m>, we call it a <em>free variable</em>, and note
-	    that the linear system has
-	    infinitely many solutions.  The variables <m>x</m> and <m>
-	    y</m> are called <em> basic variables </em> as they are
-	    determined once we make a choice of the free variable.
-	    <idx> free variable </idx>
-	    <idx> basic variable </idx>
+	    <p> Karena tidak terdapat batasan pada nilai <m>z</m>, kita
+	    menyebutnya <em>variabel bebas</em> dan mencatat bahwa sistem
+	    linear tersebut memiliki tak berhingga banyak solusi. Variabel
+	    <m>x</m> dan <m>
+	    y</m> disebut <em>variabel dasar</em> karena
+	    nilainya ditentukan setelah kita memilih nilai variabel bebas.
+	    <idx> variabel bebas </idx>
+	    <idx> variabel dasar </idx>
 	    </p>
 
-	    <p> We will call this description of the solution space,
-	    in which the basic variables are written in terms of the
-	    free variables, a <em> parametric description</em> of the
-	    solution space.
-	    <idx> parametric description </idx>
+	    <p> Deskripsi ruang solusi yang menyatakan variabel dasar sebagai
+	    fungsi dari variabel bebas ini kita sebut <em>deskripsi parametrik</em>
+	    ruang solusi.
+	    <idx> deskripsi parametrik </idx>
 	    </p>
 
 	  </li>
 
 	  <li>
 	    <p>
-	      Consider the matrix
+	      Perhatikan matriks
 	      <md>
 		\left[
 		\begin{array}{rrr|r}
@@ -1424,19 +1413,19 @@
 		\end{array}
 		\right].
 	      </md>
-	      The last equation gives
+	      Persamaan terakhir menghasilkan
 	      <md> 0x +0y+0z = 0</md>,
-	      which is true for any <m>(x,y,z)</m>.  We may safely
-	      ignore this equation since it does not impose a
-	      restriction on <m>(x,y,z)</m>.  We then
-	      see that there is a unique solution <m>(x,y,z) =
+	      yang benar untuk setiap <m>(x,y,z)</m>. Kita dapat mengabaikan
+	      persamaan ini karena tidak memberikan batasan pada
+	      <m>(x,y,z)</m>. Dengan demikian, kita melihat bahwa terdapat
+	      solusi tunggal <m>(x,y,z) =
 	      (4,-3,1)</m>.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      Consider the matrix
+	      Perhatikan matriks
 	      <md>
 		\left[
 		\begin{array}{rrr|r}
@@ -1446,11 +1435,11 @@
 		\end{array}
 		\right].
 	      </md>
-	      Beginning with the last equation, we see that
+	      Dengan memulai dari persamaan terakhir, kita melihat bahwa
 	      <md> 0x +0y+0z = 0 = 1</md>,
-	      which is not true for any <m>(x,y,z)</m>.  
-	      There is no solution to this particular equation and
-	      therefore no solution to the system of equations.
+	      yang tidak benar untuk <m>(x,y,z)</m> mana pun. Persamaan ini
+	      tidak memiliki solusi sehingga sistem persamaan tersebut juga
+	      tidak memiliki solusi.
 	    </p>
 	  </li>
 
@@ -1461,23 +1450,23 @@
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
     <p>
-      We saw several important concepts in this section.
+      Kita telah mempelajari beberapa konsep penting dalam bagian ini.
       <ul>
-	<li><p> We can describe the solution space to a linear system
-	by transforming it into a new linear system having the same
-	solution space through a sequence of scaling, interchange, and
-	replacement operations.  </p></li>
-	<li><p> We can represent a linear system by an
-	augmented matrix.  Using scaling, interchange, and replacement
-	operations, the augmented matrix is row equivalent to exactly
-	one reduced row echelon matrix.  The process of constructing
-	this reduced row echelon matrix is called Gaussian elimination.
+	<li><p> Kita dapat mendeskripsikan ruang solusi suatu sistem linear
+	dengan mengubahnya menjadi sistem linear baru yang memiliki ruang
+	solusi sama melalui serangkaian operasi penskalaan, pertukaran, dan
+	penggantian. </p></li>
+	<li><p> Kita dapat merepresentasikan sistem linear dengan matriks
+	diperbesar. Dengan menggunakan operasi penskalaan, pertukaran, dan
+	penggantian, matriks diperbesar tersebut ekuivalen baris dengan tepat
+	satu matriks eselon baris tereduksi. Proses membentuk matriks eselon
+	baris tereduksi ini disebut eliminasi Gauss.
 	</p></li>
-	<li><p> The reduced row echelon matrix allows us to easily
-	describe the solution space of a linear system.
+	<li><p> Matriks eselon baris tereduksi memungkinkan kita dengan mudah
+	mendeskripsikan ruang solusi suatu sistem linear.
 	</p></li>
       </ul>
     </p>
@@ -1487,12 +1476,12 @@
       <!--
           Created at Proteus Ann Arbor workshop, 6/23/25
       -->
-      <title>Linear systems and augmented matrices</title>
+      <title>Sistem linear dan matriks diperbesar</title>
 
       <statement>
         <p>
-          If possible, match each linear system on the left to its 
-          corresponding augmented matrix.
+          Jika memungkinkan, pasangkan setiap sistem linear di sebelah
+          kiri dengan matriks diperbesar yang bersesuaian.
         </p>
       </statement>
 
@@ -1612,12 +1601,12 @@
       <!--
           Created at Proteus Ann Arbor workshop, 6/23/25
       -->
-      <title>Identifying reduced row echelon form</title>
+      <title>Mengenali bentuk eselon baris tereduksi</title>
       <statement>
-        <p>Consider each of the following matrices where <m>*</m>,
-        represents an unknown real number.  Determine whether each
-        matrix is in reduced row echelon form or whether additional
-        information is needed.
+        <p>Perhatikan setiap matriks berikut, dengan <m>*</m>
+        merepresentasikan bilangan real yang belum diketahui. Tentukan
+        apakah setiap matriks berada dalam bentuk eselon baris tereduksi
+        atau apakah diperlukan informasi tambahan.
         </p>
       </statement>
 
@@ -1655,7 +1644,7 @@
             0 \amp 0 \amp 1 \amp * \\
             \end{array}\right]</m>
           </premise>
-          <response>Not in reduced row echelon form</response>
+          <response>Tidak dalam bentuk eselon baris tereduksi</response>
         </match>
         <match>
           <premise>
@@ -1686,7 +1675,7 @@
             0 \amp 0 \amp 0 \amp 0 \\
             \end{array}\right]</m>
           </premise>
-          <response>In reduced row echelon form</response>
+          <response>Dalam bentuk eselon baris tereduksi</response>
         </match>
 
         <match>
@@ -1697,20 +1686,21 @@
             0 \amp 0 \amp 0 \amp 0 \\
             \end{array}\right]</m>
           </premise>
-          <response>Not enough information to determine</response>
+          <response>Informasi belum cukup untuk menentukan</response>
         </match>
       </cardsort>
     </exercise>
 
     <exercise component="proteus-playground"
               label="ula_proteus_Section_1_2_Solutions_from_RREF_v2_asMC">
-      <title>Determine number of solutions from RREF</title>
+      <title>Menentukan banyaknya solusi dari bentuk eselon baris tereduksi</title>
       <introduction>
         <p>
-          Each part of this exercise presents an augmented matrix in
-          reduced row echelon form and asks what we can conclude
-          about the solutions of the associated linear system.
-          The symbol <m>*</m> represents an unknown real number.
+          Setiap bagian latihan ini menyajikan matriks diperbesar dalam
+          bentuk eselon baris tereduksi dan menanyakan kesimpulan yang
+          dapat kita tarik mengenai solusi sistem linear terkait.
+          Simbol <m>*</m> merepresentasikan bilangan real yang belum
+          diketahui.
         </p>
       </introduction>
       <task label="ula_proteus_Section_1_2_Solutions_from_RREF_v2_asMC_c">
@@ -1728,48 +1718,46 @@
         <choices>
           <choice>
             <statement>
-              <p>The linear system has one and only one solution.</p>
+              <p>Sistem linear tersebut memiliki tepat satu solusi.</p>
             </statement>
             <feedback>
               <p>
-                Focus on the final equation of the corresponding
-                linear system.
-                What does this tell you about the number of solutions
-                to the system?
+                Pusatkan perhatian pada persamaan terakhir dalam sistem
+                linear yang bersesuaian. Apa yang ditunjukkannya tentang
+                banyaknya solusi sistem tersebut?
               </p>
             </feedback>
           </choice>
           <choice correct="yes">
             <statement>
-              <p>The linear system has no solution.</p>
+              <p>Sistem linear tersebut tidak memiliki solusi.</p>
             </statement>
           </choice>
           <choice>
             <statement>
-              <p>The linear system has infinitely many solutions.</p>
+              <p>Sistem linear tersebut memiliki tak berhingga banyak solusi.</p>
             </statement>
             <feedback>
               <p>
-                Focus on the final equation of the corresponding
-                linear system.
-                What does this tell you about the number of solutions
-                to the system?
+                Pusatkan perhatian pada persamaan terakhir dalam sistem
+                linear yang bersesuaian. Apa yang ditunjukkannya tentang
+                banyaknya solusi sistem tersebut?
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>More information is needed to determine the number of
-              solutions.</p>
+              <p>Diperlukan informasi tambahan untuk menentukan banyaknya
+              solusi.</p>
             </statement>
             <feedback>
               <p>
-                In this situation, there is enough information to
-                determine whether the linear system
-                has no solution, a one and only one solution, or
-                infinitely many solutions. If you don't
-                understand why, try plugging in a specific number for
-                each <m>*</m> and solving.
+                Dalam situasi ini, tersedia cukup informasi untuk
+                menentukan apakah sistem linear tidak memiliki solusi,
+                memiliki tepat satu solusi, atau memiliki tak berhingga
+                banyak solusi. Jika Anda belum memahami alasannya,
+                cobalah menyubstitusikan bilangan tertentu untuk setiap
+                <m>*</m>, lalu selesaikan sistem tersebut.
               </p>
             </feedback>
           </choice>
@@ -1790,47 +1778,45 @@
         <choices>
           <choice>
             <statement>
-              <p>The linear system has one and only one solution.</p>
+              <p>Sistem linear tersebut memiliki tepat satu solusi.</p>
             </statement>
             <feedback>
               <p>
-                A linear system in RREF has one and only one solution
-                only if every variable is
-                set equal to a specific number by an equation. Is that
-                going to be true for every
-                variable here?
+                Sistem linear dalam bentuk eselon baris tereduksi hanya
+                memiliki tepat satu solusi jika setiap variabel ditetapkan
+                sama dengan suatu bilangan tertentu oleh sebuah persamaan.
+                Apakah hal itu berlaku bagi setiap variabel di sini?
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>The linear system has no solution.</p>
+              <p>Sistem linear tersebut tidak memiliki solusi.</p>
             </statement>
             <feedback>
               <p>
-                The final equation in the corresponding linear system
-                could read <m>0=1</m>.
-                However, consider what happens if the <m>*</m> in the
-                final row is equal to zero.
+                Persamaan terakhir dalam sistem linear yang bersesuaian
+                dapat berbentuk <m>0=1</m>.
+                Namun, perhatikan apa yang terjadi jika <m>*</m> pada
+                baris terakhir sama dengan nol.
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>The linear system has infinitely many solutions.</p>
+              <p>Sistem linear tersebut memiliki tak berhingga banyak solusi.</p>
             </statement>
             <feedback>
-              <p>Think about what the final equation in the
-              corresponding linear system tells you
-              here. Remember that the <m>*</m> in the final row could
-              be zero or nonzero.
+              <p>Pikirkan apa yang ditunjukkan persamaan terakhir dalam
+              sistem linear yang bersesuaian. Ingatlah bahwa <m>*</m>
+              pada baris terakhir dapat bernilai nol atau tak nol.
               </p>
             </feedback>
           </choice>
           <choice correct="yes">
             <statement>
-              <p>More information is needed to determine the number of
-              solutions.</p>
+              <p>Diperlukan informasi tambahan untuk menentukan banyaknya
+              solusi.</p>
             </statement>
           </choice>
         </choices>
@@ -1850,49 +1836,48 @@
         <choices>
           <choice>
             <statement>
-              <p>The linear system has one and only one solution.</p>
+              <p>Sistem linear tersebut memiliki tepat satu solusi.</p>
             </statement>
             <feedback>
               <p>
-                A linear system in RREF has one and only one solution
-                only if every variable is
-                set equal to a specific number by an equation. Is that
-                going to be true for every
-                variable here?
+                Sistem linear dalam bentuk eselon baris tereduksi hanya
+                memiliki tepat satu solusi jika setiap variabel ditetapkan
+                sama dengan bilangan tertentu oleh suatu persamaan.
+                Apakah hal itu berlaku bagi setiap variabel di sini?
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>The linear system has no solution.</p>
+              <p>Sistem linear tersebut tidak memiliki solusi.</p>
             </statement>
             <feedback>
               <p>
-                A linear system in RREF has no solution only if one of
-                the equations
-                yields the contradiction <m>0=1</m>. Is there going to
-                be such an equation here?
+                Sistem linear dalam bentuk eselon baris tereduksi hanya
+                tidak memiliki solusi jika salah satu persamaannya
+                menghasilkan kontradiksi <m>0=1</m>. Apakah akan terdapat
+                persamaan semacam itu di sini?
               </p>
             </feedback>
           </choice>
           <choice correct="yes">
             <statement>
-              <p>The linear system has infinitely many solutions.</p>
+              <p>Sistem linear tersebut memiliki tak berhingga banyak solusi.</p>
             </statement>
           </choice>
           <choice>
             <statement>
-              <p>More information is needed to determine the number of
-              solutions.</p>
+              <p>Diperlukan informasi tambahan untuk menentukan banyaknya
+              solusi.</p>
             </statement>
             <feedback>
               <p>
-                In this situation, there is enough information to
-                determine whether the linear system
-                has no solution, a one and only one solution, or
-                infinitely many solutions. If you don't
-                understand why, try plugging in a specific number for
-                each <m>*</m> and solving.
+                Dalam situasi ini, tersedia cukup informasi untuk
+                menentukan apakah sistem linear tidak memiliki solusi,
+                memiliki tepat satu solusi, atau memiliki tak berhingga
+                banyak solusi. Jika Anda belum memahami alasannya,
+                cobalah menyubstitusikan bilangan tertentu untuk setiap
+                <m>*</m>, lalu selesaikan sistem tersebut.
               </p>
             </feedback>
           </choice>
@@ -1913,48 +1898,48 @@
         <choices>
           <choice correct="yes">
             <statement>
-              <p>The linear system has one and only one solution.</p>
+              <p>Sistem linear tersebut memiliki tepat satu solusi.</p>
             </statement>
           </choice>
           <choice>
             <statement>
-              <p>The linear system has no solution.</p>
+              <p>Sistem linear tersebut tidak memiliki solusi.</p>
             </statement>
             <feedback>
               <p>
-                A linear system in RREF has no solution only if one of
-                the equations
-                yields the contradiction <m>0=1</m>. Is there going to
-                be such an equation here?
+                Sistem linear dalam bentuk eselon baris tereduksi hanya
+                tidak memiliki solusi jika salah satu persamaannya
+                menghasilkan kontradiksi <m>0=1</m>. Apakah akan terdapat
+                persamaan semacam itu di sini?
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>The linear system has infinitely many solutions.</p>
+              <p>Sistem linear tersebut memiliki tak berhingga banyak solusi.</p>
             </statement>
             <feedback>
               <p>
-                A linear system in RREF has infinitely many solutions
-                only if one or more
-                of the variables is a free variable. Will there be a
-                free variable in this example?
+                Sistem linear dalam bentuk eselon baris tereduksi hanya
+                memiliki tak berhingga banyak solusi jika satu atau lebih
+                variabelnya merupakan variabel bebas. Apakah terdapat
+                variabel bebas dalam contoh ini?
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>More information is needed to determine the number of
-              solutions.</p>
+              <p>Diperlukan informasi tambahan untuk menentukan banyaknya
+              solusi.</p>
             </statement>
             <feedback>
               <p>
-                In this situation, there is enough information to
-                determine whether the linear system
-                has no solution, a one and only one solution, or
-                infinitely many solutions. If you don't
-                understand why, try plugging in a specific number for
-                each <m>*</m> and solving.
+                Dalam situasi ini, tersedia cukup informasi untuk
+                menentukan apakah sistem linear tidak memiliki solusi,
+                memiliki tepat satu solusi, atau memiliki tak berhingga
+                banyak solusi. Jika Anda belum memahami alasannya,
+                cobalah menyubstitusikan bilangan tertentu untuk setiap
+                <m>*</m>, lalu selesaikan sistem tersebut.
               </p>
             </feedback>
           </choice>
@@ -1975,49 +1960,48 @@
         <choices>
           <choice>
             <statement>
-              <p>The linear system has one and only one solution.</p>
+              <p>Sistem linear tersebut memiliki tepat satu solusi.</p>
             </statement>
             <feedback>
               <p>
-                A linear system in RREF has one and only one solution
-                only if every variable is
-                set equal to a specific number by an equation. Is that
-                going to be true for every
-                variable here?
+                Sistem linear dalam bentuk eselon baris tereduksi hanya
+                memiliki tepat satu solusi jika setiap variabel ditetapkan
+                sama dengan bilangan tertentu oleh suatu persamaan.
+                Apakah hal itu berlaku bagi setiap variabel di sini?
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>The linear system has no solution.</p>
+              <p>Sistem linear tersebut tidak memiliki solusi.</p>
             </statement>
             <feedback>
               <p>
-                A linear system in RREF has no solution only if one of
-                the equations
-                yields the contradiction <m>0=1</m>. Is there going to
-                be such an equation here?
+                Sistem linear dalam bentuk eselon baris tereduksi hanya
+                tidak memiliki solusi jika salah satu persamaannya
+                menghasilkan kontradiksi <m>0=1</m>. Apakah akan terdapat
+                persamaan semacam itu di sini?
               </p>
             </feedback>
           </choice>
           <choice correct="yes">
             <statement>
-              <p>The linear system has infinitely many solutions.</p>
+              <p>Sistem linear tersebut memiliki tak berhingga banyak solusi.</p>
             </statement>
           </choice>
           <choice>
             <statement>
-              <p>More information is needed to determine the number of
-              solutions.</p>
+              <p>Diperlukan informasi tambahan untuk menentukan banyaknya
+              solusi.</p>
             </statement>
             <feedback>
               <p>
-                In this situation, there is enough information to
-                determine whether the linear system
-                has no solution, a one and only one solution, or
-                infinitely many solutions. If you don't
-                understand why, try plugging in a specific number for
-                each <m>*</m> and solving.
+                Dalam situasi ini, tersedia cukup informasi untuk
+                menentukan apakah sistem linear tidak memiliki solusi,
+                memiliki tepat satu solusi, atau memiliki tak berhingga
+                banyak solusi. Jika Anda belum memahami alasannya,
+                cobalah menyubstitusikan bilangan tertentu untuk setiap
+                <m>*</m>, lalu selesaikan sistem tersebut.
               </p>
             </feedback>
           </choice>
@@ -2038,48 +2022,48 @@
         <choices>
           <choice correct="yes">
             <statement>
-              <p>The linear system has one and only one solution.</p>
+              <p>Sistem linear tersebut memiliki tepat satu solusi.</p>
             </statement>
           </choice>
           <choice>
             <statement>
-              <p>The linear system has no solution.</p>
+              <p>Sistem linear tersebut tidak memiliki solusi.</p>
             </statement>
             <feedback>
               <p>
-                A linear system in RREF has no solution only if one of
-                the equations
-                yields the contradiction <m>0=1</m>. Is there going to
-                be such an equation here?
+                Sistem linear dalam bentuk eselon baris tereduksi hanya
+                tidak memiliki solusi jika salah satu persamaannya
+                menghasilkan kontradiksi <m>0=1</m>. Apakah akan terdapat
+                persamaan semacam itu di sini?
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>The linear system has infinitely many solutions.</p>
+              <p>Sistem linear tersebut memiliki tak berhingga banyak solusi.</p>
             </statement>
             <feedback>
               <p>
-                A linear system in RREF has infinitely many solutions
-                only if one or more
-                of the variables is a free variable. Will there be a
-                free variable in this example?
+                Sistem linear dalam bentuk eselon baris tereduksi hanya
+                memiliki tak berhingga banyak solusi jika satu atau lebih
+                variabelnya merupakan variabel bebas. Apakah terdapat
+                variabel bebas dalam contoh ini?
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>More information is needed to determine the number of
-              solutions.</p>
+              <p>Diperlukan informasi tambahan untuk menentukan banyaknya
+              solusi.</p>
             </statement>
             <feedback>
               <p>
-                In this situation, there is enough information to
-                determine whether the linear system
-                has no solution, a one and only one solution, or
-                infinitely many solutions. If you don't
-                understand why, try plugging in a specific number for
-                each <m>*</m> and solving.
+                Dalam situasi ini, tersedia cukup informasi untuk
+                menentukan apakah sistem linear tidak memiliki solusi,
+                memiliki tepat satu solusi, atau memiliki tak berhingga
+                banyak solusi. Jika Anda belum memahami alasannya,
+                cobalah menyubstitusikan bilangan tertentu untuk setiap
+                <m>*</m>, lalu selesaikan sistem tersebut.
               </p>
             </feedback>
           </choice>
@@ -2100,49 +2084,48 @@
         <choices>
           <choice>
             <statement>
-              <p>The linear system has one and only one solution.</p>
+              <p>Sistem linear tersebut memiliki tepat satu solusi.</p>
             </statement>
             <feedback>
               <p>
-                A linear system in RREF has one and only one solution
-                only if every variable is
-                set equal to a specific number by an equation. Is that
-                going to be true for every
-                variable here?
+                Sistem linear dalam bentuk eselon baris tereduksi hanya
+                memiliki tepat satu solusi jika setiap variabel ditetapkan
+                sama dengan bilangan tertentu oleh suatu persamaan.
+                Apakah hal itu berlaku bagi setiap variabel di sini?
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>The linear system has no solution.</p>
+              <p>Sistem linear tersebut tidak memiliki solusi.</p>
             </statement>
             <feedback>
               <p>
-                A linear system in RREF has no solution only if one of
-                the equations
-                yields the contradiction <m>0=1</m>. Is there going to
-                be such an equation here?
+                Sistem linear dalam bentuk eselon baris tereduksi hanya
+                tidak memiliki solusi jika salah satu persamaannya
+                menghasilkan kontradiksi <m>0=1</m>. Apakah akan terdapat
+                persamaan semacam itu di sini?
               </p>
             </feedback>
           </choice>
           <choice correct="yes">
             <statement>
-              <p>The linear system has infinitely many solutions.</p>
+              <p>Sistem linear tersebut memiliki tak berhingga banyak solusi.</p>
             </statement>
           </choice>
           <choice>
             <statement>
-              <p>More information is needed to determine the number of
-              solutions.</p>
+              <p>Diperlukan informasi tambahan untuk menentukan banyaknya
+              solusi.</p>
             </statement>
             <feedback>
               <p>
-                In this situation, there is enough information to
-                determine whether the linear system
-                has no solution, a one and only one solution, or
-                infinitely many solutions. If you don't
-                understand why, try plugging in a specific number for
-                each <m>*</m> and solving.
+                Dalam situasi ini, tersedia cukup informasi untuk
+                menentukan apakah sistem linear tidak memiliki solusi,
+                memiliki tepat satu solusi, atau memiliki tak berhingga
+                banyak solusi. Jika Anda belum memahami alasannya,
+                cobalah menyubstitusikan bilangan tertentu untuk setiap
+                <m>*</m>, lalu selesaikan sistem tersebut.
               </p>
             </feedback>
           </choice>
@@ -2152,24 +2135,23 @@
 
     <exercise component="proteus"
               label="ula-proteus-1-2-elimination">
-      <title>Implementing Gaussian elimination</title>
+      <title>Menerapkan eliminasi Gauss</title>
       <!--
           Created at Proteus Ann Arbor workshop, 6/23/25
       -->
       <introduction>
-        <p>The Gaussian elimination algorithm is a process that will
-        produce information about the set of solutions to a linear
-        system.  This set of questions asks about the order in which
-        the steps of the algorithm are performed.</p>
+        <p>Algoritma eliminasi Gauss merupakan proses yang menghasilkan
+        informasi tentang himpunan solusi suatu sistem linear. Rangkaian
+        pertanyaan ini membahas urutan pelaksanaan langkah-langkah
+        algoritma tersebut.</p>
       </introduction>
 
       <task label="ula-proteus-1-2-elimination-sort-a-v1">
         <statement>
           <p>
-            Consider roughly how many row operations are required to
-            solve 
-            each of the following systems and put them in order from
-            the most number of row operations to the least.
+            Perkirakan banyaknya operasi baris yang diperlukan untuk
+            menyelesaikan setiap sistem berikut, lalu urutkan dari yang
+            memerlukan operasi baris terbanyak hingga tersedikit.
           </p>
         </statement>
 
@@ -2223,14 +2205,14 @@
       <task label="ula-proteus-1-2-elimination-sort-b-v1">
         <statement>
           <p>
-            Beginning with the augmented matrix
+            Dengan memulai dari matriks diperbesar
             <m>\left[\begin{array}{ccc|c}
             1 \amp -1 \amp 1 \amp 5 \\
             2 \amp -1 \amp 1 \amp 6 \\
             -3 \amp 1 \amp 2 \amp 2 \\
             \end{array}\right]
-            </m>, indicate the next three steps in the Gaussian
-            elimination.
+            </m>, tunjukkan tiga langkah berikutnya dalam eliminasi
+            Gauss.
           </p>
         </statement>
 
@@ -2258,8 +2240,7 @@
 
       <task label="ula-proteus-1-2-elimination-sort-c-v1">
         <statement>
-          <p>Give a description of the set of solutions to the linear
-          system
+          <p>Deskripsikan himpunan solusi sistem linear
           <md>
             \begin{alignedat}{4}
             x \amp {}-{} \amp y \amp {}+{} \amp z \amp {}={} \amp
@@ -2270,8 +2251,8 @@
             \amp 2 \\
             \end{alignedat}
           </md>,
-          which is the system represented by the augmented matrix in
-          part (b) of this question.
+          yang merupakan sistem yang direpresentasikan oleh matriks
+          diperbesar pada bagian (b) pertanyaan ini.
           </p>
         </statement>
         <response/>
@@ -2281,14 +2262,13 @@
 
     <exercise component="proteus"
               label="ula_proteus_1_2_RREF_using_EROs_v1">
-      <title>Do elementary row operations to achieve RREF</title>
+      <title>Melakukan operasi baris elementer untuk memperoleh bentuk eselon baris tereduksi</title>
       <statement>
         <p>
-          The following matrices each require a sequence of one or two
-          row operations 
-          to convert them to reduced row echelon form. For each matrix,
-          choose the sequence that will convert it to reduced row
-          echelon form. 
+          Setiap matriks berikut memerlukan rangkaian satu atau dua
+          operasi baris untuk mengubahnya ke bentuk eselon baris
+          tereduksi. Untuk setiap matriks, pilih rangkaian yang akan
+          mengubahnya ke bentuk eselon baris tereduksi.
         </p>
       </statement>
 
@@ -2337,7 +2317,7 @@
 
         <match>
           <premise>
-            <m>R_2\leftrightarrow R_3</m> then <m>\frac{1}{5}R_2
+            <m>R_2\leftrightarrow R_3</m> lalu <m>\frac{1}{5}R_2
             \rightarrow R_2</m> 
           </premise>
          
@@ -2352,7 +2332,7 @@
 
         <match>
           <premise>
-            <m>R_2\leftrightarrow R_3</m> then <m>5R_2+R_1\rightarrow
+            <m>R_2\leftrightarrow R_3</m> lalu <m>5R_2+R_1\rightarrow
             R_1</m> 
           </premise>
          
@@ -2367,7 +2347,7 @@
                 
        <match>
           <premise>
-            <m>5R_1+R_2 \rightarrow R_2</m> then <m>-5R_2+R_1
+            <m>5R_1+R_2 \rightarrow R_2</m> lalu <m>-5R_2+R_1
             \rightarrow R_1</m> 
           </premise>
          
@@ -2392,15 +2372,15 @@
           <premise> <m>5R_2+R_3\rightarrow R_3</m></premise>
           <premise> <m>R_1\leftrightarrow R_2</m></premise>
           <premise>
-            <m>5R_2+R_1\rightarrow R_1</m> then
+            <m>5R_2+R_1\rightarrow R_1</m> lalu
             <m>R_2\leftrightarrow R_3</m>
           </premise> 
           <premise>
-            <m>-5R_2+R_1 \rightarrow R_1</m> then <m>5R_1+R_2
+            <m>-5R_2+R_1 \rightarrow R_1</m> lalu <m>5R_1+R_2
             \rightarrow R_2</m>
           </premise> 
           <premise>
-            <m>\frac{1}{5}R_2 \rightarrow R_2</m> then
+            <m>\frac{1}{5}R_2 \rightarrow R_2</m> lalu
             <m>R_2\leftrightarrow R_3</m>
           </premise> 
         </match>
@@ -2409,13 +2389,13 @@
 
     <exercise component="proteus"
               label="ula_proteus_1-2_Solutions_from_RREF_v1">
-      <title>Determine the number of solutions from RREF</title>
+      <title>Menentukan banyaknya solusi dari bentuk eselon baris tereduksi</title>
       <statement>
         <p>
-          Each of the following is the RREF of a linear system in
-          augmented matrix form.  
-          The symbol <m>*</m> represents an unknown real number.  
-          For each associated linear system, choose the correct response.
+          Setiap matriks berikut merupakan bentuk eselon baris tereduksi
+          suatu sistem linear dalam bentuk matriks diperbesar. Simbol
+          <m>*</m> merepresentasikan bilangan real yang belum diketahui.
+          Untuk setiap sistem linear terkait, pilih jawaban yang benar.
         </p>
       </statement>
       <cardsort>
@@ -2436,7 +2416,7 @@
           \end{array} \right]</m>
           </premise>
           <response>
-            The linear system has one and only one solution.
+            Sistem linear tersebut memiliki tepat satu solusi.
           </response>
         </match>
         <match>
@@ -2449,7 +2429,7 @@
             </m>
           </premise>
           <response>
-            The linear system has no solution.
+            Sistem linear tersebut tidak memiliki solusi.
           </response>
         </match>
         <match>
@@ -2478,7 +2458,7 @@
             </m>
           </premise>
           <response>
-            The linear system has infinitely many solutions.
+            Sistem linear tersebut memiliki tak berhingga banyak solusi.
           </response>
         </match>
         <match>
@@ -2491,7 +2471,7 @@
             </m>
           </premise>
           <response>
-            More information is needed to determine the number of solutions.
+            Diperlukan informasi tambahan untuk menentukan banyaknya solusi.
           </response>
         </match>
       </cardsort>

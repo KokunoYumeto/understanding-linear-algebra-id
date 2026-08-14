@@ -13,15 +13,15 @@
     </path>
   </transform>
 
-  <annotations text="In this three dimensional figure, two planes intersect in a line">
+  <annotations text="Dalam gambar tiga dimensi ini, dua bidang berpotongan pada satu garis">
     <annotation ref="plane-1"
-    text="The first plane">
+    text="Bidang pertama">
       <annotation ref="plane-1-1"/>
       <annotation ref="plane-1-2"/>
     </annotation>
     <annotation ref="plane-2"
-      text="The second plane"/>
+      text="Bidang kedua"/>
     <annotation ref="line"
-      text="The line of intersection"/>
+      text="Garis perpotongan"/>
   </annotations>
 </diagram>

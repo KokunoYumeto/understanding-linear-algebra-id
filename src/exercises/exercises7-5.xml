@@ -5,7 +5,7 @@
   <exercise>
     <statement>
       <p>
-	Suppose that
+	Misalkan
 	<md>
 	  A = \begin{bmatrix}
 	  2.1 \amp -1.9 \amp 0.1 \amp 3.7 \\
@@ -23,15 +23,15 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find the singular values of <m>A</m>.  What is
+	      Tentukan nilai-nilai singular <m>A</m>. Berapakah
 	      <m>\rank(A)</m>? 
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the sequence of matrices
-	      <m>A_1</m>, <m>A_2</m>, <m>A_3</m>, and <m>A_4</m>
-	      where <m>A_k</m> is the rank <m>k</m> approximation of
+	      Tentukan barisan matriks
+	      <m>A_1</m>, <m>A_2</m>, <m>A_3</m>, dan <m>A_4</m>,
+	      dengan <m>A_k</m> sebagai hampiran berperingkat <m>k</m> dari
 	      <m>A</m>.
 	    </p>
 	  </li>
@@ -60,7 +60,7 @@
 	      -1.3 \amp 2.8 \amp 0.43 \amp -0.77 \\
 	      -0.32 \amp 2.8 \amp -1.1 \amp 4.3 \\
 	      -1.3 \amp 2.1 \amp 0.75 \amp -2.0
-	      \end{bmatrix}</m>,\
+	      \end{bmatrix}</m>,
 	    </p>
 	    <p>
 	      <m>A_3=\begin{bmatrix}
@@ -79,9 +79,9 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The singular values are
-	      <m>6.4</m>, <m>5.2</m>, <m>2.1</m>, and <m>0.5</m> so we
-	      have <m>\rank(A) = 4</m>.
+	      Nilai-nilai singularnya adalah
+	      <m>6.4</m>, <m>5.2</m>, <m>2.1</m>, dan <m>0.5</m>, sehingga
+	      <m>\rank(A) = 4</m>.
 	    </p>
 	  </li>
 	  <li>
@@ -116,11 +116,11 @@
   <exercise>
     <statement>
       <p>
-	Suppose we would like to find the best quadratic function
+	Misalkan kita ingin menentukan fungsi kuadrat yang paling sesuai,
 	<md>
 	  \beta_0 + \beta_1x + \beta_2x^2=y
 	</md>
-	fitting the points
+	untuk menghampiri titik-titik
 	<md>
 	  (0,1), (1,0), (2,1.5), (3,4), (4,8)
 	</md>.
@@ -134,20 +134,20 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Set up a linear system <m>A\xvec = \bvec</m> describing
-	      the coefficients <m>\xvec =
+	      Susunlah sistem linear <m>A\xvec = \bvec</m> yang menentukan
+	      koefisien-koefisien <m>\xvec =
 	      \threevec{\beta_0}{\beta_1}{\beta_2}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the singular value decomposition of <m>A</m>.
+	      Tentukan dekomposisi nilai singular dari <m>A</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Use the singular value decomposition to find the
-	      least-squares approximate solution <m>\xhat</m>.
+	      Gunakan dekomposisi nilai singular untuk menentukan solusi
+	      hampiran kuadrat terkecil <m>\xhat</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -159,7 +159,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The linear system is
+	      Sistem linearnya adalah
 	      <md>
 		\begin{bmatrix}
 		1 \amp 0 \amp 0 \\
@@ -176,8 +176,9 @@
 	  </li>
 	  <li>
 	    <p>
-	      <m>U</m> is a <m>5\times5</m> matrix, <m>\Sigma</m> is
-	      <m>5\times3</m>, and <m>V</m> is <m>3\times3</m>
+	      <m>U</m> adalah matriks <m>5\times5</m>, <m>\Sigma</m> adalah
+	      matriks <m>5\times3</m>, dan <m>V</m> adalah matriks
+	      <m>3\times3</m>.
 	    </p>
 	  </li>
 	  <li>
@@ -193,7 +194,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The linear system is
+	      Sistem linearnya adalah
 	      <md>
 		\begin{bmatrix}
 		1 \amp 0 \amp 0 \\
@@ -210,15 +211,16 @@
 	  </li>
 	  <li>
 	    <p>
-	      <m>U</m> is a <m>5\times5</m> matrix, <m>\Sigma</m> is
-	      <m>5\times3</m>, and <m>V</m> is <m>3\times3</m>
+	      <m>U</m> adalah matriks <m>5\times5</m>, <m>\Sigma</m> adalah
+	      matriks <m>5\times3</m>, dan <m>V</m> adalah matriks
+	      <m>3\times3</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The rank of <m>A</m> is 3 so we'll
-	      form the reduced singular value decomposition
-	      <m>A=U_3\Sigma_3V_3^T</m>.  Then <m>\xhat =
+	      Peringkat <m>A</m> adalah 3, sehingga kita membentuk dekomposisi
+	      nilai singular tereduksi <m>A=U_3\Sigma_3V_3^T</m>. Selanjutnya,
+	      <m>\xhat =
 	      V_3\Sigma_3^{-1}U_3^T\bvec =
 	      \threevec{0.87}{-1.34}{0.79}</m>
 	    </p>
@@ -232,33 +234,32 @@
   <exercise>
     <statement>
       <p>
-	Remember that the outer product of two vectors <m>\uvec</m> and
-	<m>\vvec</m> is the matrix <m>\uvec~\vvec^T</m>.
+	Ingat bahwa hasil kali luar dua vektor <m>\uvec</m> dan
+	<m>\vvec</m> adalah matriks <m>\uvec~\vvec^T</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Suppose that <m>\uvec = \twovec{2}{-3}</m> and
-	      <m>\vvec=\threevec201</m>.  Evaluate the outer product
-	      <m>\uvec~\vvec^T</m>.  To get a clearer sense of how this
-	      works, perform this operation without using technology.
+	      Misalkan <m>\uvec = \twovec{2}{-3}</m> dan
+	      <m>\vvec=\threevec201</m>. Hitung hasil kali luar
+	      <m>\uvec~\vvec^T</m>. Agar cara kerja operasi ini lebih jelas,
+	      lakukan perhitungan tanpa menggunakan teknologi.
 	    </p>
 	    <p>
-	      How is each of the columns of <m>\uvec~\vvec^T</m>
-	      related to <m>\uvec</m>?
-	    </p>
-	  </li>
-	  <li>
-	    <p>
-	      Suppose <m>\uvec</m> and <m>\vvec</m> are general
-	      vectors.  What is <m>\rank(\uvec~\vvec^T)</m> and what is
-	      a basis for its column space <m>\col(\uvec~\vvec^T)</m>?
+	      Bagaimana hubungan setiap kolom <m>\uvec~\vvec^T</m>
+	      dengan <m>\uvec</m>?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Suppose that <m>\uvec</m> is a unit vector.  What is the
-	      effect of multiplying a vector by the matrix
-	      <m>\uvec~\uvec^T</m>?
+	      Misalkan <m>\uvec</m> dan <m>\vvec</m> adalah vektor-vektor
+	      umum. Berapakah <m>\rank(\uvec~\vvec^T)</m>, dan apa basis untuk
+	      ruang kolomnya <m>\col(\uvec~\vvec^T)</m>?
+	    </p>
+	  </li>
+	  <li>
+	    <p>
+	      Misalkan <m>\uvec</m> adalah vektor satuan. Apa akibat mengalikan
+	      suatu vektor dengan matriks <m>\uvec~\uvec^T</m>?
 	    </p>
 	  </li>
 	</ol>
@@ -279,13 +280,13 @@
 	  </li>
 	  <li>
 	    <p>
-	      The rank is <m>1</m> and <m>\uvec</m> forms a basis.
+	      Peringkatnya adalah <m>1</m> dan <m>\uvec</m> membentuk sebuah basis.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      This matrix projects vectors orthogonally onto the line
-	      defined by <m>\uvec</m>.
+	      Matriks ini memproyeksikan vektor secara ortogonal ke garis yang
+	      ditentukan oleh <m>\uvec</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -306,15 +307,15 @@
 	  </li>
 	  <li>
 	    <p>
-	      Since each column of <m>\uvec~\vvec^T</m> is a scalar
-	      multiple of <m>\uvec</m>, the rank of the matrix is
-	      <m>1</m> and <m>\uvec</m> forms a basis.
+	      Karena setiap kolom <m>\uvec~\vvec^T</m> merupakan kelipatan skalar
+	      dari <m>\uvec</m>, peringkat matriks tersebut adalah <m>1</m> dan
+	      <m>\uvec</m> membentuk sebuah basis.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      This matrix projects vectors orthogonally onto the line
-	      defined by <m>\uvec</m>.
+	      Matriks ini memproyeksikan vektor secara ortogonal ke garis yang
+	      ditentukan oleh <m>\uvec</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -329,13 +330,12 @@
   <exercise>
     <statement>
       <p>
-	Evaluating the following cell loads in a dataset recording
-	some features of 1057 houses.  Notice how the lot size varies
-	over a relatively small range compared to the other features.
-	For this reason, in addition to demeaning the data, we'll
-	scale each feature by dividing by its standard deviation so
-	that the range of values is similar for each feature.  The
-	matrix <m>A</m> holds the result.
+	Menjalankan sel berikut memuat himpunan data yang mencatat beberapa
+	ciri dari 1057 rumah. Perhatikan bahwa luas tanah berubah dalam rentang
+	yang relatif kecil dibandingkan dengan ciri-ciri lainnya. Karena itu,
+	selain memusatkan data, kita menskalakan setiap ciri dengan membaginya
+	dengan simpangan bakunya agar rentang nilai setiap ciri serupa. Matriks
+	<m>A</m> memuat hasilnya.
       </p>
       <sage>
 	<input>
@@ -352,9 +352,8 @@ df.T
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find the singular values of <m>A</m> and use them to
-	      determine the variance in the direction of the principal
-	      components.
+	      Tentukan nilai-nilai singular <m>A</m> dan gunakan nilai-nilai
+	      tersebut untuk menentukan varians pada arah komponen-komponen utama.
             </p>
 	    <sage>
 	      <input>
@@ -364,18 +363,17 @@ df.T
 	  </li>
 	  <li>
 	    <p>
-	      For what fraction of the variance do the first two
-	      principal components account?
+	      Berapa bagian dari varians yang dijelaskan oleh dua komponen utama
+	      pertama?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find a singular value decomposition of <m>A</m> and
-	      construct the <m>2\times1057</m> matrix <m>B</m>
-	      whose entries are the coordinates of the demeaned data
-	      points projected on to the two-dimensional subspace
-	      spanned by the first two principal components.  You can
-	      plot the projected data points using
+	      Tentukan dekomposisi nilai singular dari <m>A</m> dan bentuklah
+	      matriks <m>2\times1057</m> <m>B</m> yang entri-entrinya merupakan
+	      koordinat titik-titik data terpusat setelah diproyeksikan ke
+	      subruang berdimensi dua yang direntang oleh dua komponen utama
+	      pertama. Anda dapat memplot titik-titik hasil proyeksi menggunakan
 	      <c>list_plot(B.columns())</c>.
             </p>
 	    <sage>
@@ -386,19 +384,18 @@ df.T
 
 	  <li>
 	    <p>
-	      Study the entries in the first two principal components
-	      <m>\uvec_1</m> and <m>\uvec_2</m>.  Would a more
-	      expensive house lie on the left, right, top, or bottom
-	      of the plot you constructed?
+	      Pelajari entri-entri dalam dua komponen utama pertama
+	      <m>\uvec_1</m> dan <m>\uvec_2</m>. Apakah rumah yang lebih mahal
+	      akan berada di sebelah kiri, kanan, atas, atau bawah plot yang
+	      Anda buat?
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      In what ways does a house that lies on the far left of
-	      the plot you constructed differ from an average house?
-	      In what ways does a house that lies near the top of the
-	      plot you constructed differ from an average house?
+	      Dalam hal apa rumah yang terletak jauh di sebelah kiri plot berbeda
+	      dari rumah rata-rata? Dalam hal apa rumah yang terletak dekat bagian
+	      atas plot berbeda dari rumah rata-rata?
 	    </p>
 	  </li>
 	</ol>
@@ -410,8 +407,8 @@ df.T
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The variances are
-	      <m>1.96</m>, <m>1.01</m>, <m>0.79</m>, and <m>0.24</m>.
+	      Variansnya adalah
+	      <m>1.96</m>, <m>1.01</m>, <m>0.79</m>, dan <m>0.24</m>.
 	    </p>
 	  </li>
 	  <li>
@@ -421,20 +418,20 @@ df.T
 	  </li>
 	  <li>
 	    <p>
-	      The matrix <m>B</m> is formed from the first two rows of
-	      the product <m>\Sigma V^T</m>.
+	      Matriks <m>B</m> dibentuk dari dua baris pertama hasil kali
+	      <m>\Sigma V^T</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Left
+	      Sebelah kiri
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Houses on the left have larger living area, lot sizes,
-	      and prices and are newer.  Houses near the top have
-	      larger lot sizes and ages.
+	      Rumah-rumah di sebelah kiri memiliki luas hunian, luas tanah,
+	      dan harga yang lebih besar serta berusia lebih muda. Rumah-rumah
+	      dekat bagian atas memiliki luas tanah dan usia yang lebih besar.
 	    </p>
 	  </li>
 	</ol>
@@ -445,49 +442,47 @@ df.T
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The singular values <m>\sigma_i</m> are <m>45.5</m>, <m>32.6</m>,
-	      <m>28.9</m>, and <m>15.9</m>.  Therefore, the variances
-	      in the direction of the principal components are
-	      given by <m>\frac{1}{1057}\sigma_i^2</m> and are
-	      <m>1.96</m>, <m>1.01</m>, <m>0.79</m>, and <m>0.24</m>.
+	      Nilai-nilai singular <m>\sigma_i</m> adalah <m>45.5</m>,
+	      <m>32.6</m>, <m>28.9</m>, dan <m>15.9</m>. Oleh karena itu,
+	      varians pada arah komponen-komponen utama diberikan oleh
+	      <m>\frac{1}{1057}\sigma_i^2</m>, yaitu <m>1.96</m>, <m>1.01</m>,
+	      <m>0.79</m>, dan <m>0.24</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The first two principal components retain <m>74\%</m> of
-	      the total variance.
+	      Dua komponen utama pertama mempertahankan <m>74\%</m> dari
+	      varians total.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The matrix <m>B</m> is formed from the first two rows of
-	      the product <m>\Sigma V^T</m>.
+	      Matriks <m>B</m> dibentuk dari dua baris pertama hasil kali
+	      <m>\Sigma V^T</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The fourth components, the ones that correspond to house
-	      prices, of <m>\uvec_1</m> and <m>\uvec_2</m> are
-	      <m>-0.65</m> and <m>-0.03</m> respectively.  This shows
-	      us that <m>\uvec_2</m> doesn't contribute much to the
-	      house price.  Moving in the negative <m>\uvec_1</m>
-	      direction causes the house price to go up so the more
-	      expensive homes are on the left.
+	      Komponen keempat, yang bersesuaian dengan harga rumah, dari
+	      <m>\uvec_1</m> dan <m>\uvec_2</m> masing-masing adalah
+	      <m>-0.65</m> dan <m>-0.03</m>. Hal ini menunjukkan bahwa
+	      <m>\uvec_2</m> tidak banyak berkontribusi terhadap harga rumah.
+	      Bergerak pada arah negatif <m>\uvec_1</m> menyebabkan harga rumah
+	      meningkat, sehingga rumah yang lebih mahal berada di sebelah kiri.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The first principal component is <m>\uvec_1 =
-	      \fourvec{-0.64}{-0.20}{0.36}{-0.65}</m>.  If we move to
-	      the left, this vector is multiplied by a negative number
-	      so the living area, lot size, and price go up while the
-	      age of the house decreases.
+	      Komponen utama pertama adalah <m>\uvec_1 =
+	      \fourvec{-0.64}{-0.20}{0.36}{-0.65}</m>. Jika kita bergerak ke
+	      kiri, vektor ini dikalikan dengan bilangan negatif, sehingga luas
+	      hunian, luas tanah, dan harga meningkat, sedangkan usia rumah menurun.
 	    </p>
 	    <p>
-	      The second principal component is
-	      <m>\uvec_2=\fourvec{0.05}{0.86}{0.51}{-0.03}</m>.  If we
-	      move up, this is multiplied by a positive number so the
-	      lot size and the age of the house increase.
+	      Komponen utama kedua adalah
+	      <m>\uvec_2=\fourvec{0.05}{0.86}{0.51}{-0.03}</m>. Jika kita
+	      bergerak ke atas, vektor ini dikalikan dengan bilangan positif,
+	      sehingga luas tanah dan usia rumah meningkat.
 	    </p>
 	  </li>
 	</ol>
@@ -499,10 +494,10 @@ df.T
   <exercise>
     <statement>
       <p>
-	Let's revisit the voting records of justices on the second
-	Rehnquist court.  Evaluating the following cell will load the
-	voting records of the justices in the 188 cases decided by a
-	5-4 vote and store them in the matrix <m>A</m>.
+	Mari kita tinjau kembali catatan suara para hakim pada Mahkamah Rehnquist
+	kedua. Menjalankan sel berikut akan memuat catatan suara para hakim dalam
+	188 perkara yang diputus dengan suara 5-4 dan menyimpannya dalam matriks
+	<m>A</m>.
       </p>
       <sage>
 	<input>
@@ -517,11 +512,10 @@ fivefour
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The cell above also defined the 188-dimensional vector 
-	      <m>\vvec</m> 
-	      whose entries are all 1.  What does the product
-	      <m>A\vvec</m> represent?  Use the following cell to
-	      evaluate this product.
+	      Sel di atas juga mendefinisikan vektor berdimensi 188
+	      <m>\vvec</m> yang semua entrinya bernilai 1. Apa yang dinyatakan
+	      oleh hasil kali <m>A\vvec</m>? Gunakan sel berikut untuk menghitung
+	      hasil kali tersebut.
             </p>
 	    <sage>
 	      <input>
@@ -531,29 +525,28 @@ fivefour
 	  </li>
 	  <li>
 	    <p>
-	      How does the product <m>A\vvec</m> tell us which justice
-	      voted in the majority most frequently?  What does this
-	      say about the presence of a swing vote on the court?
+	      Bagaimana hasil kali <m>A\vvec</m> menunjukkan hakim mana yang
+	      paling sering memberikan suara bersama mayoritas? Apa yang
+	      ditunjukkan hal ini tentang keberadaan suara penentu di mahkamah?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      How does this product tell us whether we should
-	      characterize this court as leaning conservative or
-	      progressive?
+	      Bagaimana hasil kali ini menunjukkan apakah mahkamah tersebut
+	      cenderung konservatif atau progresif?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      How does this product tell us about the presence of a
-	      second swing vote on the court?
+	      Bagaimana hasil kali ini menunjukkan keberadaan suara penentu kedua
+	      di mahkamah?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Study the left singular vector <m>\uvec_3</m> and
-	      describe how it reinforces the fact that there was a second
-	      swing vote.  Who was this second swing vote?
+	      Pelajari vektor singular kiri <m>\uvec_3</m> dan uraikan bagaimana
+	      vektor tersebut memperkuat fakta bahwa terdapat suara penentu kedua.
+	      Siapakah suara penentu kedua tersebut?
 	    </p>
 	  </li>
 	</ol>
@@ -565,26 +558,26 @@ fivefour
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      For each justice, it tells us the number of times that
-	      justice voted with the majority minus the number of
-	      times they voted in the minority.
+	      Untuk setiap hakim, hasil tersebut menyatakan banyaknya perkara
+	      ketika hakim itu memberikan suara bersama mayoritas dikurangi
+	      banyaknya perkara ketika hakim itu memberikan suara bersama minoritas.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The justice that most often votes with the majority
-	      could be a swing vote.
+	      Hakim yang paling sering memberikan suara bersama mayoritas dapat
+	      menjadi suara penentu.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The first five justices usually vote in the majority.
+	      Lima hakim pertama biasanya memberikan suara bersama mayoritas.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      A second justice voted with the
-	      majority 84 times more than with the minority.
+	      Seorang hakim kedua memberikan suara bersama mayoritas 84 kali lebih
+	      banyak daripada bersama minoritas.
 	    </p>
 	  </li>
 	  <li>
@@ -600,43 +593,42 @@ fivefour
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>A\vvec</m> is a 9-dimensional vector.  For each
-	      justice, it tells us the number of times that justice
-	      voted with the majority minus the number of times they
-	      voted in the minority.
+	      <m>A\vvec</m> adalah vektor berdimensi 9. Untuk setiap hakim,
+	      hasil tersebut menyatakan banyaknya perkara ketika hakim itu
+	      memberikan suara bersama mayoritas dikurangi banyaknya perkara
+	      ketika hakim itu memberikan suara bersama minoritas.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Out of 188 cases, the fifth justice Sandra Day O'Connor
-	      voted with the majority 94 more times than with the
-	      minority.  Since a swing vote will often vote in the
-	      majority, this gives additional evidence that Sandra Day
-	      O'Connor is a swing vote.
+	      Dari 188 perkara, hakim kelima Sandra Day O'Connor memberikan suara
+	      bersama mayoritas 94 kali lebih banyak daripada bersama minoritas.
+	      Karena suara penentu sering memberikan suara bersama mayoritas,
+	      hal ini memberi bukti tambahan bahwa Sandra Day O'Connor merupakan
+	      suara penentu.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The first five justices more often vote with the
-	      majority and the last four more often with the
-	      minority.  This means the court leans toward the first
-	      five justices, who are the more conservative ones.
+	      Lima hakim pertama lebih sering memberikan suara bersama mayoritas,
+	      sedangkan empat hakim terakhir lebih sering bersama minoritas.
+	      Ini berarti mahkamah cenderung mengikuti lima hakim pertama, yang
+	      lebih konservatif.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The fourth justice Anthony Kennedy voted with the
-	      majority 84 times more than with the minority.  He is a
-	      potential swing vote.
+	      Hakim keempat Anthony Kennedy memberikan suara bersama mayoritas
+	      84 kali lebih banyak daripada bersama minoritas. Ia berpotensi
+	      menjadi suara penentu.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The third singular vector
-	      <m>\uvec_3</m> effectively records his vote and not the
-	      votes of the other justices.  This lends support to the
-	      claim that Anthony Kennedy is a second, somewhat less
-	      influential, swing vote.
+	      Vektor singular ketiga <m>\uvec_3</m> pada dasarnya mencatat
+	      suaranya dan bukan suara para hakim lain. Hal ini mendukung klaim
+	      bahwa Anthony Kennedy merupakan suara penentu kedua yang agak kurang
+	      berpengaruh.
 	    </p>
 	  </li>
 	</ol>
@@ -647,11 +639,10 @@ fivefour
   <exercise>
     <statement>
       <p>
-	The following cell loads a dataset that describes the
-	percentages with which justices on the second Rehnquist court
-	agreed with one another.  For instance, the entry in the first
-	row and second column is 72.78, which means that Justices
-	Rehnquist and Scalia agreed with each other in 72.78% of the cases.
+	Sel berikut memuat himpunan data yang menjelaskan persentase kesesuaian
+	suara antarmajelis hakim pada Mahkamah Rehnquist kedua. Sebagai contoh,
+	entri pada baris pertama dan kolom kedua adalah 72.78, yang berarti bahwa
+	Hakim Rehnquist dan Scalia memberikan suara yang sama dalam 72.78% perkara.
       </p>
       <sage>
 	<input>
@@ -665,16 +656,15 @@ agreement
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Examine the matrix <m>A</m>.  What special structure
-	      does this matrix have and why should we expect it to
-	      have this structure?
+	      Periksa matriks <m>A</m>. Struktur khusus apa yang dimiliki matriks
+	      ini, dan mengapa struktur tersebut dapat diduga sebelumnya?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Plot the singular values of <m>A</m> below.  For what
-	      value of <m>k</m> would the approximation <m>A_k</m>
-	      be a reasonable approximation of <m>A</m>?
+	      Plot nilai-nilai singular <m>A</m> di bawah. Untuk nilai <m>k</m>
+	      berapakah hampiran <m>A_k</m> merupakan hampiran yang wajar dari
+	      <m>A</m>?
             </p>
 	    <sage>
 	      <input>
@@ -685,11 +675,11 @@ plot_sv(A)
 	  </li>
 	  <li>
 	    <p>
-	      Find a singular value decomposition <m>A=U\Sigma V^T</m>
-	      and examine the matrices <m>U</m> and <m>V</m> using,
-	      for instance, <c>n(U, 3)</c>.  What do you notice about
-	      the relationship between <m>U</m> and <m>V</m> and why
-	      should we expect this relationship to hold?
+	      Tentukan dekomposisi nilai singular <m>A=U\Sigma V^T</m> dan
+	      periksa matriks <m>U</m> serta <m>V</m> menggunakan, misalnya,
+	      <c>n(U, 3)</c>. Apa yang Anda amati tentang hubungan antara
+	      <m>U</m> dan <m>V</m>, dan mengapa hubungan tersebut dapat diduga
+	      sebelumnya?
             </p>
 	    <sage>
 	      <input>
@@ -699,12 +689,11 @@ plot_sv(A)
 	  </li>
 	  <li>
 	    <p>
-	      The command <c>approximate(A, k)</c> will form the
-	      approximating matrix <m>A_k</m>.  Study the matrix
-	      <m>A_1</m> using the <c>display_matrix</c> command.
-	      Which justice or justices seem to be most agreeable,
-	      that is, most likely to agree with other justices?
-	      Which justice is least agreeable?
+	      Perintah <c>approximate(A, k)</c> membentuk matriks hampiran
+	      <m>A_k</m>. Pelajari matriks <m>A_1</m> menggunakan perintah
+	      <c>display_matrix</c>. Hakim mana yang tampaknya paling sering
+	      sependapat, yakni paling mungkin memberikan suara yang sama dengan
+	      hakim lain? Hakim mana yang paling jarang sependapat?
             </p>
 	    <sage>
 	      <input>
@@ -714,9 +703,8 @@ plot_sv(A)
 	  </li>
 	  <li>
 	    <p>
-	      Examine the difference <m>A_2-A_1</m> and describe how
-	      this tells us about the presence of voting blocs and
-	      swing votes on the court.
+	      Periksa selisih <m>A_2-A_1</m> dan uraikan bagaimana selisih ini
+	      menunjukkan keberadaan blok suara dan suara penentu di mahkamah.
             </p>
 	    <sage>
 	      <input>
@@ -733,13 +721,12 @@ plot_sv(A)
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The matrix is symmetric.
+	      Matriks tersebut simetris.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>A_2</m> should be a good approximation
-	      to <m>A</m>.
+	      <m>A_2</m> seharusnya merupakan hampiran yang baik dari <m>A</m>.
 	    </p>
 	  </li>
 	  <li>
@@ -749,15 +736,13 @@ plot_sv(A)
 	  </li>
 	  <li>
 	    <p>
-	     John Paul Stevens, is the least
-	      agreeable.
+	      John Paul Stevens adalah hakim yang paling jarang sependapat.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The fourth and fifth justices, Anthony Kennedy and
-	      Sandra Day O'Connor are less inclined to agree with the
-	      others.
+	      Hakim keempat dan kelima, Anthony Kennedy dan Sandra Day O'Connor,
+	      tidak terlalu cenderung sependapat dengan hakim-hakim lainnya.
 	    </p>
 	  </li>
 	</ol>
@@ -768,35 +753,33 @@ plot_sv(A)
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The matrix is symmetric because the number of times
-	      Justice A votes with Justice B is the same as the number
-	      of times Justice B votes with Justice A.
+	      Matriks tersebut simetris karena banyaknya perkara ketika Hakim A
+	      memberikan suara yang sama dengan Hakim B sama dengan banyaknya
+	      perkara ketika Hakim B memberikan suara yang sama dengan Hakim A.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The first two singular values appear to be most
-	      important so <m>A_2</m> should be a good approximation
-	      to <m>A</m>.
+	      Dua nilai singular pertama tampak paling penting sehingga
+	      <m>A_2</m> seharusnya merupakan hampiran yang baik dari <m>A</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>U=V</m> since <m>A</m> is a positive definite,
-	      symmetric matrix.
+	      <m>U=V</m> karena <m>A</m> adalah matriks simetris definit positif.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The sixth justice, John Paul Stevens, is the least
-	      agreeable.
+	      Hakim keenam, John Paul Stevens, adalah hakim yang paling jarang
+	      sependapat.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The fourth and fifth justices, Anthony Kennedy and
-	      Sandra Day O'Connor are less inclined to agree with the
-	      others so they form swing votes.
+	      Hakim keempat dan kelima, Anthony Kennedy dan Sandra Day O'Connor,
+	      tidak terlalu cenderung sependapat dengan hakim-hakim lainnya,
+	      sehingga keduanya menjadi suara penentu.
 	    </p>
 	  </li>
 	</ol>
@@ -809,32 +792,32 @@ plot_sv(A)
   <exercise>
     <statement>
       <p>
-	Suppose that <m>A=U_r\Sigma_rV_r^T</m> is a reduced singular
-	value decomposition of the <m>m\times n</m> matrix <m>A</m>.
-	The matrix <m>A^+ = V_r\Sigma_r^{-1}U_r^T</m> is called the
-	<em>Moore-Penrose inverse</em> of <m>A</m>.
+	Misalkan <m>A=U_r\Sigma_rV_r^T</m> adalah dekomposisi nilai singular
+	tereduksi dari matriks <m>m\times n</m> <m>A</m>. Matriks
+	<m>A^+ = V_r\Sigma_r^{-1}U_r^T</m> disebut <em>invers Moore–Penrose</em>
+	dari <m>A</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Explain why <m>A^+</m> is an <m>n\times m</m> matrix.
+	      Jelaskan mengapa <m>A^+</m> merupakan matriks <m>n\times m</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>A</m> is an invertible, square matrix, explain why
-	      <m>A^+=A^{-1}</m>.
+	      Jika <m>A</m> adalah matriks persegi yang dapat dibalik, jelaskan
+	      mengapa <m>A^+=A^{-1}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Explain why <m>AA^+\bvec=\bhat</m>, the orthogonal
-	      projection of <m>\bvec</m> onto <m>\col(A)</m>.
+	      Jelaskan mengapa <m>AA^+\bvec=\bhat</m>, yaitu proyeksi ortogonal
+	      dari <m>\bvec</m> ke <m>\col(A)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Explain why <m>A^+A\xvec=\xhat</m>, the orthogonal
-	      projection of <m>\xvec</m> onto <m>\col(A^T)</m>.
+	      Jelaskan mengapa <m>A^+A\xvec=\xhat</m>, yaitu proyeksi ortogonal
+	      dari <m>\xvec</m> ke <m>\col(A^T)</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -846,25 +829,25 @@ plot_sv(A)
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find the number of columns of <m>U_r^T</m> and the
-	      number of rows of <m>V_r</m>.
+	      Tentukan banyaknya kolom <m>U_r^T</m> dan banyaknya baris
+	      <m>V_r</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>A</m> is invertible, then <m>A</m> is an
-	      <m>m\times m</m> matrix whose rank is <m>m</m>.
+	      Jika <m>A</m> dapat dibalik, maka <m>A</m> adalah matriks
+	      <m>m\times m</m> yang berperingkat <m>m</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>AA^{+} = (U_r\Sigma_rV_r^T)(V_r\Sigma^{-1}U_r^T) =
+	      <m>AA^{+} = (U_r\Sigma_rV_r^T)(V_r\Sigma_r^{-1}U_r^T) =
 	      U_rU_r^T</m>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>AA^{+} = (V_r\Sigma^{-1}U_r^T)(U_r\Sigma_rV_r^T)
+	      <m>A^{+}A = (V_r\Sigma_r^{-1}U_r^T)(U_r\Sigma_rV_r^T) =
 	      V_rV_r^T</m>
 	    </p>
 	  </li>
@@ -876,35 +859,34 @@ plot_sv(A)
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The number of columns of <m>A^+</m> is the number of
-	      columns of <m>U_r^T</m>, which is <m>m</m>, and the
-	      number of rows is the number of rows of <m>V_r</m>,
-	      which is <m>n</m>.
+	      Banyaknya kolom <m>A^+</m> sama dengan banyaknya kolom
+	      <m>U_r^T</m>, yaitu <m>m</m>, sedangkan banyaknya barisnya sama
+	      dengan banyaknya baris <m>V_r</m>, yaitu <m>n</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>A</m> is invertible, then <m>A</m> is an
-	      <m>m\times m</m> matrix whose rank is <m>m</m>.  The
-	      reduced singular value decomposition is therefore
-	      <m>A=U\Sigma V^T</m> so that <m>A^+=V\Sigma^{-1}U^T =
+	      Jika <m>A</m> dapat dibalik, maka <m>A</m> adalah matriks
+	      <m>m\times m</m> yang berperingkat <m>m</m>. Oleh karena itu,
+	      dekomposisi nilai singular tereduksinya adalah
+	      <m>A=U\Sigma V^T</m>, sehingga <m>A^+=V\Sigma^{-1}U^T =
 	      (U\Sigma V^T)^{-1}=A^{-1}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>AA^{+} = (U_r\Sigma_rV_r^T)(V_r\Sigma^{-1}U_r^T) =
-	      U_rU_r^T</m>, which projects vectors orthogonal onto
-	      <m>\col(A)</m> since the columns of <m>U_r</m> are an
-	      orthonormal basis for <m>\col(A)</m>.
+	      <m>AA^{+} = (U_r\Sigma_rV_r^T)(V_r\Sigma_r^{-1}U_r^T) =
+	      U_rU_r^T</m>, yang memproyeksikan vektor secara ortogonal ke
+	      <m>\col(A)</m> karena kolom-kolom <m>U_r</m> merupakan basis
+	      ortonormal untuk <m>\col(A)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>AA^{+} = (V_r\Sigma^{-1}U_r^T)(U_r\Sigma_rV_r^T)
-	      V_rV_r^T</m>, which projects vectors orthogonal onto
-	      <m>\col(A^T)</m> since the columns of <m>V_r</m> are an
-	      orthonormal basis for <m>\col(A^T)</m>.
+	      <m>A^{+}A = (V_r\Sigma_r^{-1}U_r^T)(U_r\Sigma_rV_r^T) =
+	      V_rV_r^T</m>, yang memproyeksikan vektor secara ortogonal ke
+	      <m>\col(A^T)</m> karena kolom-kolom <m>V_r</m> merupakan basis
+	      ortonormal untuk <m>\col(A^T)</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -915,14 +897,14 @@ plot_sv(A)
   <exercise>
     <statement>
       <p>
-	In <xref ref="subsec-partial-pivot"/>, we saw how some
-	linear algebraic computations are sensitive to round off error
-	made by a computer.  A singular value decomposition can help
-	us understand when this situation can occur.
+	Dalam <xref ref="subsec-partial-pivot"/>, kita melihat bahwa beberapa
+	komputasi aljabar linear peka terhadap galat pembulatan yang dibuat
+	komputer. Dekomposisi nilai singular dapat membantu kita memahami kapan
+	situasi ini dapat terjadi.
       </p>
 
       <p>
-	For instance, consider the matrices
+	Sebagai contoh, perhatikan matriks-matriks
 	<md>
 	  A = \begin{bmatrix}
 	  1.0001 \amp 1 \\
@@ -933,22 +915,20 @@ plot_sv(A)
 	  1 \amp 1 \\
 	  \end{bmatrix}.
 	</md>
-	The entries in these matrices are quite close to one another,
-	but <m>A</m> is invertible while <m>B</m> is not.  It seems
-	like <m>A</m> is <em>almost</em> singular.
-	In fact, we can measure how close
-	a matrix is to being singular by forming the <em>condition
-	number</em>, <m>\sigma_1/\sigma_n</m>, the ratio of the
-	largest to smallest singular value.  If <m>A</m> were
-	singular, the condition number would be undefined because the
-	singular value <m>\sigma_n=0</m>.  Therefore,
-	we will think of matrices with large condition numbers as
-	being close to singular. 
+	Entri-entri kedua matriks ini sangat berdekatan, tetapi <m>A</m> dapat
+	dibalik sedangkan <m>B</m> tidak. Tampaknya <m>A</m> <em>hampir</em>
+	singular. Sebenarnya, kita dapat mengukur seberapa dekat suatu matriks
+	dengan keadaan singular melalui <em>bilangan kondisi</em>,
+	<m>\sigma_1/\sigma_n</m>, yaitu rasio nilai singular terbesar terhadap
+	nilai singular terkecil. Jika <m>A</m> singular, bilangan kondisinya tidak
+	terdefinisi karena nilai singular <m>\sigma_n=0</m>. Oleh karena itu,
+	kita menganggap matriks dengan bilangan kondisi besar sebagai matriks
+	yang dekat dengan keadaan singular.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Define the matrix <m>A</m> and find a singular value
-	      decomposition.  What is the condition number of
+	      Definisikan matriks <m>A</m> dan tentukan dekomposisi nilai
+	      singularnya. Berapakah bilangan kondisi
 	      <m>A</m>?
             </p>
 	    <sage>
@@ -959,9 +939,8 @@ plot_sv(A)
 	  </li>
 	  <li>
 	    <p>
-	      Define the left singular vectors <m>\uvec_1</m> and
-	      <m>\uvec_2</m>.  Compare the results <m>A^{-1}\bvec</m>
-	      when
+	      Definisikan vektor-vektor singular kiri <m>\uvec_1</m> dan
+	      <m>\uvec_2</m>. Bandingkan hasil <m>A^{-1}\bvec</m> ketika
 	      <ol marker="1.">
 		<li>
 		  <p>
@@ -974,14 +953,13 @@ plot_sv(A)
 		  </p>
 		</li>
 	      </ol>
-	      Notice how a small change in the vector <m>\bvec</m>
-	      leads to a small change in
-	      <m>A^{-1}\bvec</m>.
+	      Perhatikan bahwa perubahan kecil pada vektor <m>\bvec</m>
+	      menyebabkan perubahan kecil pada <m>A^{-1}\bvec</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Now compare the results <m>A^{-1}\bvec</m> when
+	      Sekarang bandingkan hasil <m>A^{-1}\bvec</m> ketika
 	      <ol marker="1.">
 		<li>
 		  <p>
@@ -994,30 +972,29 @@ plot_sv(A)
 		  </p>
 		</li>
 	      </ol>
-	      Notice now how a small change in <m>\bvec</m> leads to a
-	      large change in <m>A^{-1}\bvec</m>.
+	      Perhatikan bahwa perubahan kecil pada <m>\bvec</m> kini menyebabkan
+	      perubahan besar pada <m>A^{-1}\bvec</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Previously, we saw that, if we write <m>\xvec</m> in
-	      terms of left singular vectors
-	      <m>\xvec=c_1\vvec_1+c_2\vvec_2</m>, then we have
+	      Sebelumnya kita melihat bahwa, jika <m>\xvec</m> dinyatakan dalam
+	      vektor-vektor singular kanan sebagai
+	      <m>\xvec=c_1\vvec_1+c_2\vvec_2</m>, maka
 	      <md>
 		\bvec=A\xvec = c_1\sigma_1\uvec_1 +
 		c_2\sigma_2\uvec_2.
 	      </md>
-	      If we write <m>\bvec=d_1\uvec_1+d_2\uvec_2</m>, explain
-	      why <m>A^{-1}\bvec</m> is sensitive to small changes in
+	      Jika <m>\bvec=d_1\uvec_1+d_2\uvec_2</m>, jelaskan mengapa
+	      <m>A^{-1}\bvec</m> peka terhadap perubahan kecil pada
 	      <m>d_2</m>. 
 	    </p>
 	  </li>
 	</ol>
-	Generally speaking, a square matrix <m>A</m> with a large
-	condition number will demonstrate this type of behavior so
-	that the computation of <m>A^{-1}</m> is likely to be affected
-	by round off error.  We call such a matrix
-	<em>ill-conditioned</em>. 
+	Secara umum, matriks persegi <m>A</m> dengan bilangan kondisi besar akan
+	menunjukkan perilaku semacam ini sehingga komputasi <m>A^{-1}</m>
+	cenderung dipengaruhi oleh galat pembulatan. Matriks semacam itu disebut
+	<em>berkondisi buruk</em>.
       </p>
     </statement>
 
@@ -1026,8 +1003,7 @@ plot_sv(A)
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The condition number
-	      is <m>40,000</m>
+	      Bilangan kondisinya adalah <m>40,000</m>.
 	    </p>
 	  </li>
 	  <li>
@@ -1075,9 +1051,9 @@ plot_sv(A)
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The singular values of <m>A</m> are <m>2</m> and
-	      <m>5\times10^{-5}</m>, which means the condition number
-	      is <m>40,000</m>.
+	      Nilai-nilai singular <m>A</m> adalah <m>2</m> dan
+	      <m>5\times10^{-5}</m>, yang berarti bahwa bilangan kondisinya
+	      adalah <m>40,000</m>.
 	    </p>
 	  </li>
 	  <li>
@@ -1114,11 +1090,11 @@ plot_sv(A)
 	  </li>
 	  <li>
 	    <p>
-	      We have <m>d_i = \sigma_ic_i</m> so
-	      <m>c_i=\frac{d_i}{\sigma_i}</m>.  Since <m>\sigma_2</m>
-	      is so much smaller than <m>\sigma_1</m>,
-	      even small changes in <m>d_2</m> can lead to relatively
-	      large changes in <m>c_2</m>.
+	      Kita mempunyai <m>d_i = \sigma_ic_i</m>, sehingga
+	      <m>c_i=\frac{d_i}{\sigma_i}</m>. Karena <m>\sigma_2</m>
+	      jauh lebih kecil daripada <m>\sigma_1</m>, perubahan kecil pada
+	      <m>d_2</m> pun dapat menyebabkan perubahan yang relatif besar pada
+	      <m>c_2</m>.
 	    </p>
 	  </li>
 	</ol>

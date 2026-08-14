@@ -16,11 +16,11 @@
     </transform>
   </coordinates>
 
-  <annotations text="A vector v and the scalar multiple c times v both rotated by 45 degrees">
+  <annotations text="Vektor v dan kelipatan skalarnya, c kali v, keduanya dirotasi sebesar 45 derajat">
     <annotation ref="v"
-                text="The vector v rotated by 45 degrees to obtain T of v"/>
+                text="Vektor v dirotasi sebesar 45 derajat untuk memperoleh T dari v"/>
     <annotation ref="cv"
-                text="The scalar multiple c times v rotated by 45 degrees to obtain T of c times v"/>
+                text="Kelipatan skalar c kali v dirotasi sebesar 45 derajat untuk memperoleh T dari c kali v"/>
   </annotations>
 </diagram>
 

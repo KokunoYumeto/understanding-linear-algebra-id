@@ -2,42 +2,43 @@
 
 <section xml:id="sec-orthogonal-bases"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title> Orthogonal bases and projections  </title>
+  <title> Basis ortogonal dan proyeksi  </title>
 
   <introduction>
     <p>
-      We know that a linear system <m>A\xvec=\bvec</m> is inconsistent
-      when <m>\bvec</m> is not in <m>\col(A)</m>, the column space of
-      <m>A</m>.  Later in this chapter, we'll develop a
-      strategy for dealing with inconsistent systems by finding
-      <m>\bhat</m>, the vector in <m>\col(A)</m> that minimizes the
-      distance to
-      <m>\bvec</m>.  The equation <m>A\xvec=\bhat</m> is therefore
-      consistent and its solution set can provide us with useful
-      information about the original system <m>A\xvec=\bvec</m>.
+      Kita mengetahui bahwa sistem linear <m>A\xvec=\bvec</m> tidak
+      konsisten ketika <m>\bvec</m> tidak berada di <m>\col(A)</m>,
+      yaitu ruang kolom <m>A</m>.  Nanti dalam bab ini, kita akan
+      mengembangkan strategi untuk menangani sistem tak konsisten dengan
+      mencari <m>\bhat</m>, yakni vektor di <m>\col(A)</m> yang
+      meminimalkan jarak terhadap <m>\bvec</m>.  Dengan demikian,
+      persamaan <m>A\xvec=\bhat</m> konsisten dan himpunan solusinya
+      dapat memberi kita informasi yang berguna tentang sistem semula
+      <m>A\xvec=\bvec</m>.
     </p>
 
     <p>
-      In this section and the next, we'll develop some techniques that
-      enable us to find <m>\bhat</m>, the vector in a given subspace
-      <m>W</m> that is closest to a given vector <m>\bvec</m>.  
+      Dalam bagian ini dan bagian berikutnya, kita akan mengembangkan
+      beberapa teknik untuk menemukan <m>\bhat</m>, yakni vektor dalam
+      suatu subruang <m>W</m> yang paling dekat dengan vektor
+      <m>\bvec</m> tertentu.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration xml:id="preview-orthogonal-basis"
                  label="ula-preview-6-3">
       <introduction>
         <p>
-	  For this activity, it will be helpful to recall
-	  the distributive property of dot products:
+	  Untuk aktivitas ini, ada baiknya kita mengingat kembali
+	  sifat distributif hasil kali titik:
 	  <md>
 	    \vvec\cdot(c_1\wvec_1+c_2\wvec_2) = c_1\vvec\cdot\wvec_1 +
 	    c_2\vvec\cdot\wvec_2\text{.}
 	  </md>
-	  We'll work with the basis of <m>\real^2</m> formed by the vectors
+	  Kita akan bekerja dengan basis <m>\real^2</m> yang dibentuk oleh vektor
 	  <md>
 	    \wvec_1=\twovec12,\hspace{24pt}
 	    \wvec_2=\twovec{-2}1
@@ -48,14 +49,14 @@
       <task label="ula-preview-6-3-a">
         <statement>
 	  <p>
-	    Verify that the vectors <m>\wvec_1</m> and
-	    <m>\wvec_2</m> are orthogonal.
+	    Verifikasikan bahwa vektor <m>\wvec_1</m> dan
+	    <m>\wvec_2</m> saling ortogonal.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    We can compute that <m>\wvec_1\cdot\wvec_2 = 0</m>.
+	    Kita dapat menghitung bahwa <m>\wvec_1\cdot\wvec_2 = 0</m>.
 	  </p>
         </solution>
       </task>
@@ -63,15 +64,15 @@
       <task label="ula-preview-6-3-b">
         <statement>
 	  <p>
-	    Suppose that <m>\bvec =\twovec74</m> and find the dot
-	    products <m>\wvec_1\cdot\bvec</m> and
+	    Misalkan <m>\bvec =\twovec74</m>. Carilah hasil kali titik
+	    <m>\wvec_1\cdot\bvec</m> dan
 	    <m>\wvec_2\cdot\bvec</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    <m>\bvec\cdot\wvec_1 = 15</m> and
+	    <m>\bvec\cdot\wvec_1 = 15</m> dan
 	    <m>\bvec\cdot\wvec_2 = -10</m>.
 	  </p>
         </solution>
@@ -80,20 +81,19 @@
       <task label="ula-preview-6-3-c">
         <statement>
 	  <p>
-	    We would like to express <m>\bvec</m> as a linear
-	    combination of <m>\wvec_1</m> and <m>\wvec_2</m>, which
-	    means that we need to find weights <m>c_1</m> and
-	    <m>c_2</m> such that
+	    Kita ingin menyatakan <m>\bvec</m> sebagai kombinasi linear
+	    dari <m>\wvec_1</m> dan <m>\wvec_2</m>. Artinya, kita perlu
+	    mencari bobot <m>c_1</m> dan <m>c_2</m> sedemikian sehingga
 	    <md>
 	      \bvec = c_1\wvec_1 + c_2\wvec_2
 	    </md>.
-	    To find the weight <m>c_1</m>, dot both sides of this
-	    expression with <m>\wvec_1</m>:
+	    Untuk mencari bobot <m>c_1</m>, ambil hasil kali titik kedua
+	    ruas pernyataan ini dengan <m>\wvec_1</m>:
 	    <md>
 	      \bvec\cdot\wvec_1 = (c_1\wvec_1 +
 	      c_2\wvec_2)\cdot\wvec_1
 	    </md>.
-	    and apply the distributive property.
+	    lalu terapkan sifat distributif.
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -108,7 +108,7 @@
       <task label="ula-preview-6-3-d">
         <statement>
 	  <p>
-	    In a similar fashion, find the weight <m>c_2</m>.
+	    Dengan cara serupa, carilah bobot <m>c_2</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -123,8 +123,8 @@
       <task label="ula-preview-6-3-e">
         <statement>
 	  <p>
-	    Verify that <m>\bvec = c_1\wvec_1+c_2\wvec_2</m> using
-	    the weights you have found.
+	    Verifikasikan bahwa <m>\bvec = c_1\wvec_1+c_2\wvec_2</m>
+	    dengan menggunakan bobot yang telah Anda temukan.
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -137,14 +137,14 @@
       <task component="rs-preview">
         <query label="ula-preview-6-3-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin dengan materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -152,38 +152,40 @@
       <task component="rs-preview"
             label="ula-preview-6-3-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          dengan materi ini?</p>
         </statement>
         <response/>
       </task>
     </exploration>
 
     <p>
-      We frequently ask to write a given vector as a linear
-      combination of given basis vectors.  In the past, we have done
-      this by solving a linear system.  The preview
-      activity illustrates how this task can be simplified when the
-      basis vectors are orthogonal to each other.  We'll explore
-      this and other uses of orthogonal bases in this section.
+      Kita sering diminta menuliskan suatu vektor sebagai kombinasi
+      linear dari vektor-vektor basis tertentu. Sebelumnya, kita
+      melakukannya dengan menyelesaikan sistem linear. Aktivitas
+      pratinjau memperlihatkan bagaimana tugas ini dapat disederhanakan
+      ketika vektor-vektor basis saling ortogonal. Dalam bagian ini,
+      kita akan menyelidiki hal tersebut dan kegunaan lain basis ortogonal.
     </p>
   </subsection>
 	
   <subsection>
-    <title> Orthogonal sets </title>
+    <title> Himpunan ortogonal </title>
 
     <p>
-      The preview activity dealt with a basis of <m>\real^2</m> formed
-      by two orthogonal vectors.  More generally, we will consider a 
-      set of orthogonal vectors, as described in the next definition.
+      Aktivitas pratinjau membahas basis <m>\real^2</m> yang dibentuk
+      oleh dua vektor ortogonal. Secara lebih umum, kita akan membahas
+      suatu himpunan vektor ortogonal, sebagaimana dijelaskan dalam
+      definisi berikut.
     </p>
 
     <definition>
       <statement>
 	<p>
-          <idx> orthogonal set </idx>
-	  By an <em> orthogonal set</em> of vectors, we mean a set of
-	  nonzero vectors each of which is orthogonal to the others.
+          <idx> himpunan ortogonal </idx>
+	  Yang dimaksud dengan <em>himpunan ortogonal</em> vektor adalah
+	  himpunan vektor tak nol yang setiap vektornya ortogonal terhadap
+	  semua vektor lainnya.
 	</p>
       </statement>
     </definition>
@@ -191,13 +193,13 @@
     <example xml:id="example-orthogonal-basis">
       <statement>
 	<p>
-	  The 3-dimensional vectors
+	  Vektor-vektor berdimensi 3
 	  <md>
 	    \wvec_1 = \threevec1{-1}1,\hspace{24pt}
 	    \wvec_2 = \threevec1{1}0,\hspace{24pt}
 	    \wvec_3 = \threevec1{-1}{-2}.
 	  </md>
-	  form an orthogonal set, which can be verified by computing
+	  membentuk himpunan ortogonal, yang dapat diverifikasi dengan menghitung
 	  <md>
 	    \begin{array}{rcl}
 	    \wvec_1\cdot\wvec_2 \amp {}={} \amp 0 \\
@@ -205,7 +207,7 @@
 	    \wvec_2\cdot\wvec_3 \amp {}={} \amp 0\text{.} \\
 	    \end{array}
 	  </md>
-	  Notice that this set of vectors forms a basis for
+	  Perhatikan bahwa himpunan vektor ini membentuk basis bagi
 	  <m>\real^3</m>.
 	</p>
       </statement>
@@ -214,31 +216,30 @@
     <example xml:id="example-orthogonal-set">
       <statement>
 	<p>
-	  The vectors
+	  Vektor-vektor
 	  <md>
 	    \wvec_1 = \fourvec1111,\hspace{24pt}
 	    \wvec_2 = \fourvec11{-1}{-1},\hspace{24pt}
 	    \wvec_3 = \fourvec1{-1}1{-1}
 	  </md>
-	  form an orthogonal set of 4-dimensional vectors.  Since there
-	  are only three vectors, this set does not form a basis for
-	  <m>\real^4</m>.  It does, however, form a basis for a
-	  3-dimensional subspace <m>W</m> of <m>\real^4</m>.
+	  membentuk himpunan ortogonal vektor berdimensi 4. Karena hanya
+	  terdapat tiga vektor, himpunan ini tidak membentuk basis bagi
+	  <m>\real^4</m>. Namun, himpunan ini membentuk basis bagi subruang
+	  berdimensi 3, <m>W</m>, dari <m>\real^4</m>.
 	</p>
       </statement>
     </example>
 
     <p>
-      Suppose that a vector <m>\bvec</m> is a linear combination
-      of an orthogonal set of vectors
-      <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m>;  that is, 
-      suppose that
+      Misalkan suatu vektor <m>\bvec</m> merupakan kombinasi linear
+      dari himpunan ortogonal vektor
+      <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m>; yaitu, misalkan
       <md>
 	c_1\wvec_1 + c_2\wvec_2 + \cdots + c_n\wvec_n = \bvec.
       </md>
-      Just as in the preview activity, we can find the weight
-      <m>c_1</m> by dotting both sides with <m>\wvec_1</m> and
-      applying the distributive property of dot products:
+      Sama seperti dalam aktivitas pratinjau, kita dapat mencari bobot
+      <m>c_1</m> dengan mengambil hasil kali titik kedua ruas dengan
+      <m>\wvec_1</m> dan menerapkan sifat distributif hasil kali titik:
       <md>
 	<mrow>
 	  (c_1\wvec_1 + c_2\wvec_2 + \cdots + c_n\wvec_n)\cdot\wvec_1
@@ -256,13 +257,13 @@
 	  \frac{\bvec\cdot\wvec_1}{\wvec_1\cdot\wvec_1}\text{.}
 	</mrow>
       </md>
-      Notice how the presence of an orthogonal set causes most
-      of the terms in the sum to vanish.  In the same way, we find
-      that
+      Perhatikan bahwa adanya himpunan ortogonal membuat sebagian besar
+      suku dalam jumlah tersebut menjadi nol. Dengan cara yang sama,
+      kita memperoleh
       <md>
 	c_i = \frac{\bvec\cdot\wvec_i}{\wvec_i\cdot\wvec_i}
       </md>
-      so that
+      sehingga
       <md>
 	\bvec = \frac{\bvec\cdot\wvec_1}{\wvec_1\cdot\wvec_1}\wvec_1 +
 	\frac{\bvec\cdot\wvec_2}{\wvec_2\cdot\wvec_2}\wvec_2 +
@@ -272,15 +273,15 @@
     </p>
 
     <p>
-      We'll record this fact in the following proposition.
+      Fakta ini kita catat dalam proposisi berikut.
     </p>
 
     <proposition xml:id="prop-orthog-lincomb">
       <statement>
 	<p>
-	  If a vector <m>\bvec</m> is a linear combination of an
-	  orthogonal set of vectors
-	  <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m>, then
+	  Jika suatu vektor <m>\bvec</m> merupakan kombinasi linear dari
+	  himpunan ortogonal vektor
+	  <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m>, maka
 	  <md>
 	    \bvec = \frac{\bvec\cdot\wvec_1}{\wvec_1\cdot\wvec_1}\wvec_1 +
 	    \frac{\bvec\cdot\wvec_2}{\wvec_2\cdot\wvec_2}\wvec_2 +
@@ -292,48 +293,48 @@
     </proposition>
       
     <p>
-      Using this proposition, we can see that an orthogonal set of
-      vectors must be linearly independent.  Suppose, for instance,
-      that <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m> is a set of nonzero
-      orthogonal vectors and that one of the vectors is a linear
-      combination of the others, say,
+      Dengan menggunakan proposisi ini, kita dapat melihat bahwa
+      himpunan vektor ortogonal harus bebas linear. Misalkan, sebagai
+      contoh, <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m> adalah himpunan
+      vektor ortogonal tak nol dan salah satu vektornya merupakan
+      kombinasi linear dari vektor lainnya, misalnya
       <md>
 	\wvec_3 = c_1\wvec_1 + c_2\wvec_2\text{.}
       </md>
-      We therefore know that
+      Dengan demikian, kita mengetahui bahwa
       <md>
 	\wvec_3 =
 	\frac{\wvec_3\cdot\wvec_1}{\wvec_1\cdot\wvec_1}\wvec_1 +
 	\frac{\wvec_3\cdot\wvec_2}{\wvec_2\cdot\wvec_2}\wvec_2
 	= \zerovec\text{,}
       </md>
-      which cannot happen since we know that <m>\wvec_3</m> is nonzero.
-      This tells us that
+      Hal ini tidak mungkin terjadi karena <m>\wvec_3</m> tak nol.
+      Jadi,
     </p>
 
     <proposition xml:id="prop-orthog-lin-indep">
       <statement>
 	<p>
-	  An orthogonal set of vectors
+	  Suatu himpunan ortogonal vektor
 	  <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m>
-	  is linearly independent.
+	  bersifat bebas linear.
 	</p>
       </statement>
     </proposition>
 
     <p>
-      If the vectors in an orthogonal set have dimension <m>m</m>, they
-      form a linearly independent set in <m>\real^m</m> and are
-      therefore a basis for the subspace
-      <m>W=\laspan{\wvec_1,\wvec_2,\ldots,\wvec_n}</m>.  If there are
-      <m>m</m> vectors in the orthogonal set, they form a basis for
-      <m>\real^m</m>. 
+      Jika vektor-vektor dalam suatu himpunan ortogonal berdimensi
+      <m>m</m>, vektor-vektor itu membentuk himpunan bebas linear dalam
+      <m>\real^m</m> dan karena itu menjadi basis bagi subruang
+      <m>W=\laspan{\wvec_1,\wvec_2,\ldots,\wvec_n}</m>. Jika terdapat
+      <m>m</m> vektor dalam himpunan ortogonal tersebut, semuanya
+      membentuk basis bagi <m>\real^m</m>.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  Consider the vectors
+	  Perhatikan vektor-vektor
 	  <md>
 	    \wvec_1 = \threevec1{-1}1,\hspace{24pt}
 	    \wvec_2 = \threevec1{1}0,\hspace{24pt}
@@ -342,8 +343,8 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Verify that this set forms an
-		orthogonal set of <m>3</m>-dimensional vectors.
+		Verifikasikan bahwa himpunan ini membentuk himpunan
+		ortogonal vektor berdimensi <m>3</m>.
 	      </p>
 	      <sage>
 		<input>
@@ -353,35 +354,36 @@
 
 	    <li>
 	      <p>
-		Explain why we know that this set of vectors forms a
-		basis for <m>\real^3</m>.
+		Jelaskan mengapa kita mengetahui bahwa himpunan vektor ini
+		membentuk basis bagi <m>\real^3</m>.
 	      </p>
 	    </li>
 	    
 	    <li>
 	      <p>
-		Suppose that <m>\bvec=\threevec24{-4}</m>.  Find the
-		weights <m>c_1</m>, <m>c_2</m>, and <m>c_3</m> that express
-		<m>\bvec</m> as a linear combination
+		Misalkan <m>\bvec=\threevec24{-4}</m>. Carilah bobot
+		<m>c_1</m>, <m>c_2</m>, dan <m>c_3</m> yang menyatakan
+		<m>\bvec</m> sebagai kombinasi linear
 		<m>\bvec=c_1\wvec_1 + c_2\wvec_2 + c_3\wvec_3
 		</m>
-		using <xref ref="prop-orthog-lincomb" />.
+		dengan menggunakan <xref ref="prop-orthog-lincomb" />.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		If we multiply a vector <m>\vvec</m> by a positive
-		scalar <m>s</m>, the length of <m>\vvec</m> is also
-		multiplied by <m>s</m>;  that is,
+		Jika kita mengalikan vektor <m>\vvec</m> dengan skalar
+		positif <m>s</m>, panjang <m>\vvec</m> juga dikalikan
+		dengan <m>s</m>; yaitu,
 		<m>\len{s\vvec} = s\len{\vvec}</m>.
 	      </p>
 
 	      <p>
-		<idx>unit vector</idx>
-		Using this observation, find a vector <m>\uvec_1</m>
-		that is parallel to <m>\wvec_1</m> and has length 1.
-		Such vectors are called <em>unit vectors</em>.
+		<idx>vektor satuan</idx>
+		Dengan menggunakan pengamatan ini, carilah vektor
+		<m>\uvec_1</m> yang sejajar dengan <m>\wvec_1</m> dan
+		memiliki panjang 1. Vektor semacam itu disebut
+		<em>vektor satuan</em>.
               </p>
 		<sage>
 		  <input>
@@ -389,22 +391,22 @@
 		</sage>
 	    </li>
 	    <li>
-	      <p> Similarly, find a
-	      unit vector <m>\uvec_2</m> that is parallel to
-	      <m>\wvec_2</m> and a unit vector <m>\uvec_3</m> that is
-	      parallel to <m>\wvec_3</m>. 
+	      <p> Dengan cara serupa, carilah vektor satuan
+	      <m>\uvec_2</m> yang sejajar dengan <m>\wvec_2</m> dan
+	      vektor satuan <m>\uvec_3</m> yang sejajar dengan
+	      <m>\wvec_3</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Construct the matrix
+		Bentuklah matriks
 		<m>Q=\begin{bmatrix}
 		\uvec_1 \amp \uvec_2 \amp \uvec_3
 		\end{bmatrix}
-		</m> and find the product <m>Q^TQ</m>.  Use <xref
-		ref="prop-transpose-multiplication" /> to explain your
-		result. 
+		</m> dan carilah hasil kali <m>Q^TQ</m>. Gunakan <xref
+		ref="prop-transpose-multiplication" /> untuk menjelaskan
+		hasil Anda.
 	      </p>
 	    </li>
 	  </ol>
@@ -416,16 +418,16 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		We compute the dot products
+		Kita menghitung hasil kali titik
 		<m>\wvec_1\cdot\wvec_2=0</m>,
-		<m>\wvec_1\cdot\wvec_3=0</m>, and
+		<m>\wvec_1\cdot\wvec_3=0</m>, dan
 		<m>\wvec_2\cdot\wvec_3=0</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		An orthogonal set of vectors is linearly
-		independent.
+		Himpunan vektor ortogonal bersifat bebas
+		linear.
 	      </p>
 	    </li>
 	    <li>
@@ -444,7 +446,7 @@
 	    </li>
 	    <li>
 	      <p>
-		We find that
+		Kita memperoleh
 		<md>
 		  \uvec_2 =
 		  \threevec{1/\sqrt{2}}{1/\sqrt{2}}0,\hspace{24pt}
@@ -466,29 +468,29 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		We compute the dot products
+		Kita menghitung hasil kali titik
 		<m>\wvec_1\cdot\wvec_2=0</m>,
-		<m>\wvec_1\cdot\wvec_3=0</m>, and
+		<m>\wvec_1\cdot\wvec_3=0</m>, dan
 		<m>\wvec_2\cdot\wvec_3=0</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We know that an orthogonal set of vectors is linearly
-		independent.  Therefore, we have a set of three
-		linearly independent vectors in <m>\real^3</m> so they
-		must form a basis for <m>\real^3</m>.
+		Kita mengetahui bahwa himpunan vektor ortogonal bersifat
+		bebas linear. Karena itu, kita memiliki himpunan tiga
+		vektor bebas linear dalam <m>\real^3</m>, sehingga
+		vektor-vektor tersebut harus membentuk basis bagi <m>\real^3</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We find that <m>\bvec = -2\wvec_1 + 3\wvec_2 +
+		Kita memperoleh <m>\bvec = -2\wvec_1 + 3\wvec_2 +
 		\wvec_3</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Since <m>\len{\wvec_1} = \sqrt{3}</m>, we find
+		Karena <m>\len{\wvec_1} = \sqrt{3}</m>, kita memperoleh
 		<md>
 		  \uvec_1 = \frac{1}{\sqrt{3}}\wvec_1 =
 		  \threevec{1/\sqrt{3}}{-1/\sqrt{3}}{1/\sqrt{3}}
@@ -497,7 +499,7 @@
 	    </li>
 	    <li>
 	      <p>
-		We find that
+		Kita memperoleh
 		<md>
 		  \uvec_2 =
 		  \threevec{1/\sqrt{2}}{1/\sqrt{2}}0,\hspace{24pt}
@@ -508,8 +510,9 @@
 	    </li>
 	    <li>
 	      <p>
-		We find <m>Q^TQ=I</m> since each entry in this matrix
-		product is the dot product of two columns of <m>Q</m>.
+		Kita memperoleh <m>Q^TQ=I</m> karena setiap entri dalam
+		hasil kali matriks ini merupakan hasil kali titik dua kolom
+		dari <m>Q</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -520,34 +523,35 @@
     </activity>
 
     <p>
-      This activity introduces an important way of modifying an
-      orthogonal set so that the vectors in the set have unit length.
-      Recall that we may multiply any nonzero vector
-      <m>\wvec</m> by a scalar so that the new vector has length 1.
-      For instance, we know that if <m>s</m> is a positive scalar,
-      then <m>\len{s\wvec} = s\len{\wvec}</m>.  To obtain a vector
-      <m>\uvec</m> having unit length, we want
+      Aktivitas ini memperkenalkan cara penting untuk memodifikasi
+      himpunan ortogonal agar vektor-vektor di dalamnya memiliki panjang
+      satuan. Ingatlah bahwa kita dapat mengalikan sembarang vektor tak
+      nol <m>\wvec</m> dengan suatu skalar agar vektor baru itu memiliki
+      panjang 1. Sebagai contoh, kita mengetahui bahwa jika <m>s</m>
+      adalah skalar positif, maka <m>\len{s\wvec} = s\len{\wvec}</m>.
+      Untuk memperoleh vektor <m>\uvec</m> yang panjangnya satuan, kita
+      menginginkan
       <md>
 	\len{\uvec} = \len{s\wvec} = s\len{\wvec} = 1
       </md>
-      so that <m>s=1/\len{\wvec}</m>.  Therefore,
+      sehingga <m>s=1/\len{\wvec}</m>. Dengan demikian,
       <md>
 	\uvec = \frac{1}{\len{\wvec}}\wvec
       </md>
-      becomes a unit vector parallel to <m>\wvec</m>.
+      menjadi vektor satuan yang sejajar dengan <m>\wvec</m>.
     </p>
 
     <p>
-      Orthogonal sets in which the vectors have unit length are called
-      <em>orthonormal</em> and are especially convenient.
+      Himpunan ortogonal yang vektor-vektornya memiliki panjang satuan
+      disebut <em>ortonormal</em> dan sangat memudahkan perhitungan.
     </p>
 
     <definition>
       <statement>
 	<p>
-          <idx> othonormal set </idx>
-	  An <em>orthonormal</em> set is an orthogonal set of vectors
-	  each of which has unit length.
+          <idx> himpunan ortonormal </idx>
+	  Himpunan <em>ortonormal</em> adalah himpunan ortogonal vektor
+	  yang setiap vektornya memiliki panjang satuan.
 	</p>
       </statement>
     </definition>
@@ -555,17 +559,17 @@
     <example>
       <statement>
 	<p>
-	  The vectors
+	  Vektor-vektor
 	  <md>
 	    \uvec_1=\twovec{1/\sqrt{2}}{1/\sqrt{2}},\hspace{24pt}
 	    \uvec_2=\twovec{-1/\sqrt{2}}{1/\sqrt{2}}
 	  </md>
-	  are an orthonormal set of vectors in <m>\real^2</m> and
-	  form an orthonormal basis for <m>\real^2</m>.
+	  merupakan himpunan vektor ortonormal dalam <m>\real^2</m> dan
+	  membentuk basis ortonormal bagi <m>\real^2</m>.
 	</p>
 
 	<p>
-	  If we form the matrix
+	  Jika kita membentuk matriks
 	  <md>
 	    Q=\begin{bmatrix}
 	    \uvec_1 \amp \uvec_2
@@ -575,8 +579,8 @@
 	    1/\sqrt{2} \amp 1/\sqrt{2} \\
 	    \end{bmatrix}\text{,}
 	  </md>
-	  we find that <m>Q^TQ = I</m> since <xref
-	  ref="prop-transpose-multiplication" /> tells us that
+	  kita memperoleh <m>Q^TQ = I</m> karena <xref
+	  ref="prop-transpose-multiplication" /> menyatakan bahwa
 	  <md>
 	    Q^TQ = \begin{bmatrix}
 	    \uvec_1\cdot\uvec_1 \amp \uvec_1\cdot\uvec_2 \\
@@ -593,53 +597,54 @@
     </example>
 
     <p>
-      The previous activity and example illustrate the next
-      proposition. 
+      Aktivitas dan contoh sebelumnya mengilustrasikan proposisi
+      berikut.
     </p>
 
     <proposition xml:id="prop-orthonormal-QTQ">
       <statement>
 	<p>
-	  If the columns of the <m>m\times n</m> matrix <m>Q</m> form
-	  an orthonormal set, then 
-	  <m>Q^TQ = I_n</m>, the <m>n\times n</m> identity matrix.
+	  Jika kolom-kolom matriks <m>m\times n</m>, <m>Q</m>, membentuk
+	  himpunan ortonormal, maka <m>Q^TQ = I_n</m>, yaitu matriks
+	  identitas <m>n\times n</m>.
 	</p>
       </statement>
     </proposition>
   </subsection>
 
   <subsection>
-    <title> Orthogonal projections </title>
+    <title> Proyeksi ortogonal </title>
 
     <p>
-      We now turn to an important problem that will appear in many
-      forms in the rest of our explorations.  Suppose, as shown in
-      <xref ref="fig-3d-orthog-proj" />, that we have a subspace
-      <m>W</m> of <m>\real^m</m> and a vector <m>\bvec</m> that is not
-      in that subspace.  We would like to find the vector <m>\bhat</m>
-      in <m>W</m> that is closest to <m>\bvec</m>, meaning the
-      distance between <m>\bhat</m> and <m>\bvec</m> is as small as
-      possible. 
+      Sekarang kita beralih ke suatu masalah penting yang akan muncul
+      dalam berbagai bentuk pada penyelidikan berikutnya. Misalkan,
+      seperti diperlihatkan dalam <xref ref="fig-3d-orthog-proj" />,
+      kita memiliki subruang <m>W</m> dari <m>\real^m</m> dan vektor
+      <m>\bvec</m> yang tidak berada dalam subruang tersebut. Kita ingin
+      mencari vektor <m>\bhat</m> dalam <m>W</m> yang paling dekat dengan
+      <m>\bvec</m>, artinya jarak antara <m>\bhat</m> dan <m>\bvec</m>
+      sekecil mungkin.
     </p>
 
     <figure xml:id="fig-3d-orthog-proj">
       <caption>
-	Given a plane in <m>\real^3</m> and a vector <m>\bvec</m> not
-	in the plane, we wish to find the vector <m>\bhat</m> in the
-	plane that is closest to <m>\bvec</m>.
+	Diberikan sebuah bidang dalam <m>\real^3</m> dan vektor
+	<m>\bvec</m> yang tidak berada pada bidang tersebut, kita ingin
+	mencari vektor <m>\bhat</m> pada bidang yang paling dekat dengan
+	<m>\bvec</m>.
       </caption>
       <image width="55%">
         <shortdescription>
-          A plane in three dimensions, a vector not in the plane,
-          and the orthogonal projection of that vector.
+          Sebuah bidang dalam tiga dimensi, vektor yang tidak berada
+          pada bidang tersebut, dan proyeksi ortogonal vektor itu.
         </shortdescription>
         <description>
-          <p>Two three dimensional vectors <m>\wvec_1</m> and
-          <m>\wvec_2</m> and the plane that they define.  There is
-          another vector <m>\bvec</m> that is not in the plane.  The
-          orthogonal projection <m>\bhat</m> of <m>\bvec</m> is
-          shown as the vector in the plane that is closest to the
-          vector <m>\bvec</m>.</p>
+          <p>Dua vektor berdimensi tiga, <m>\wvec_1</m> dan
+          <m>\wvec_2</m>, beserta bidang yang keduanya tentukan.
+          Terdapat vektor lain <m>\bvec</m> yang tidak berada pada
+          bidang tersebut. Proyeksi ortogonal <m>\bhat</m> dari
+          <m>\bvec</m> ditampilkan sebagai vektor pada bidang yang
+          paling dekat dengan vektor <m>\bvec</m>.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-3d-orthog-proj-3">
@@ -649,31 +654,32 @@
     </figure>
 
     <p>
-      To get started, let's consider a simpler problem where we have
-      a line <m>L</m> in <m>\real^2</m>, defined by the vector
-      <m>\wvec</m>, and another vector <m>\bvec</m> that is not on the
-      line, as shown on the left of <xref ref="fig-projection-line-a"
-      />.  We wish to find <m>\bhat</m>, the vector on the line that 
-      is closest to <m>\bvec</m>, as illustrated in the right of
-      <xref ref="fig-projection-line-a" />.
+      Sebagai permulaan, mari kita bahas masalah yang lebih sederhana:
+      kita memiliki garis <m>L</m> dalam <m>\real^2</m> yang ditentukan
+      oleh vektor <m>\wvec</m>, dan vektor lain <m>\bvec</m> yang tidak
+      berada pada garis itu, seperti diperlihatkan di sebelah kiri
+      <xref ref="fig-projection-line-a" />. Kita ingin mencari
+      <m>\bhat</m>, yakni vektor pada garis yang paling dekat dengan
+      <m>\bvec</m>, seperti diilustrasikan di sebelah kanan <xref
+      ref="fig-projection-line-a" />.
     </p>
 
     <figure xml:id="fig-projection-line-a">
       <caption>
-	Given a line <m>L</m> and a vector <m>\bvec</m>, we seek the
-	vector <m>\bhat</m> on <m>L</m> that is closest to
+	Diberikan garis <m>L</m> dan vektor <m>\bvec</m>, kita mencari
+	vektor <m>\bhat</m> pada <m>L</m> yang paling dekat dengan
 	<m>\bvec</m>.  
       </caption>
       <sidebyside widths="45% 45%">
 	<image>
           <shortdescription>
-            A line in two dimensions defined by a vector and another
-            vector not on the line.
+            Sebuah garis dalam dua dimensi yang ditentukan oleh suatu
+            vektor, serta vektor lain yang tidak berada pada garis itu.
           </shortdescription>
           <description>
-            <p>A two dimensional vector <m>\wvec</m> and the line
-            <m>L</m> that it defines.  There is another vector
-            <m>\bvec</m> that is not on the line.</p>
+            <p>Vektor berdimensi dua <m>\wvec</m> dan garis <m>L</m>
+            yang ditentukannya. Terdapat vektor lain <m>\bvec</m> yang
+            tidak berada pada garis tersebut.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-projection-line-1">
@@ -682,15 +688,16 @@
         </image>
 	<image>
           <shortdescription>
-            A line in two dimensions, a vector not on the line, and
-            the orthogonal projection of that vector onto the line.
+            Sebuah garis dalam dua dimensi, vektor yang tidak berada
+            pada garis tersebut, dan proyeksi ortogonal vektor itu
+            pada garis.
           </shortdescription>
           <description>
-            <p>A two dimensional vector <m>\wvec</m> defines a line
-            <m>L</m>.  There is a vector <m>\bvec</m> that is not on
-            the line and its orthogonal projection <m>\bhat</m> onto
-            the line <m>L</m>.  The vector <m>\bvec-\bhat</m> is shown
-            as being orthogonal to the line.</p>
+            <p>Vektor berdimensi dua <m>\wvec</m> menentukan garis
+            <m>L</m>. Terdapat vektor <m>\bvec</m> yang tidak berada
+            pada garis tersebut beserta proyeksi ortogonalnya,
+            <m>\bhat</m>, pada garis <m>L</m>. Vektor
+            <m>\bvec-\bhat</m> ditampilkan ortogonal terhadap garis.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-projection-line-4">
@@ -701,42 +708,42 @@
     </figure>
 
     <p>
-      To find <m>\bhat</m>, we require 
-      that <m>\bvec-\bhat</m> be orthogonal to <m>L</m>.  For
-      instance, if <m>\yvec</m> is another vector on the line, as shown
-      in <xref ref="fig-projection-line-b" />, then the
-      Pythagorean theorem implies that
+      Untuk mencari <m>\bhat</m>, kita mensyaratkan agar
+      <m>\bvec-\bhat</m> ortogonal terhadap <m>L</m>. Misalnya, jika
+      <m>\yvec</m> adalah vektor lain pada garis tersebut, seperti
+      diperlihatkan dalam <xref ref="fig-projection-line-b" />, maka
+      teorema Pythagoras menyiratkan bahwa
       <md>
 	\len{\bvec-\yvec}^2 = |\bvec-\bhat|^2 +
 	|\bhat-\yvec|^2
       </md>
-      which means that <m>\len{\bvec-\yvec}\geq|\bvec-\bhat|</m>.
-      Therefore, <m>\bhat</m> is closer to <m>\bvec</m> than any other
-      vector on the line <m>L</m>.
+      yang berarti bahwa <m>\len{\bvec-\yvec}\geq|\bvec-\bhat|</m>.
+      Dengan demikian, <m>\bhat</m> lebih dekat dengan <m>\bvec</m>
+      daripada vektor lain mana pun pada garis <m>L</m>.
     </p>
 
     <figure xml:id="fig-projection-line-b">
       <caption>
-	The vector <m>\bhat</m> is closer to <m>\bvec</m> than
-	<m>\yvec</m> because <m>\bvec-\bhat</m> is orthogonal to
+	Vektor <m>\bhat</m> lebih dekat dengan <m>\bvec</m> daripada
+	<m>\yvec</m> karena <m>\bvec-\bhat</m> ortogonal terhadap
 	<m>L</m>. 
       </caption>
       <image width="50%">
         <shortdescription>
-          A two dimensional diagram demonstrating how orthogonality
-          determines the orthogonal projection.
+          Diagram dua dimensi yang memperlihatkan bagaimana
+          ortogonalitas menentukan proyeksi ortogonal.
         </shortdescription>
         <description>
-          <p>A line <m>L</m> is shown along with a vector
-          <m>\bvec</m>, which is not on <m>L</m>, and its orthogonal
-          projection <m>\bhat</m>, which lies on <m>L</m>.  There is
-          another vector <m>\yvec</m> on <m>L</m>, and the vectors
-          <m>\bvec-\bhat</m> and <m>\bvec-\yvec</m> are shown.
-          Because <m>\bvec-\bhat</m> is orthogonal to <m>L</m>,
-          there is a right triangle formed by <m>\bvec-\bhat</m>,
-          <m>\yvec-\bhat</m>, and <m>\bvec-\yvec</m>.  Since
-          <m>\bvec-\yvec</m> is the hypotenuse of this right
-          triangle, its length is greater than that of
+          <p>Sebuah garis <m>L</m> ditampilkan bersama vektor
+          <m>\bvec</m> yang tidak berada pada <m>L</m>, dan proyeksi
+          ortogonalnya <m>\bhat</m> yang terletak pada <m>L</m>.
+          Terdapat vektor lain <m>\yvec</m> pada <m>L</m>, dan vektor
+          <m>\bvec-\bhat</m> serta <m>\bvec-\yvec</m> ditampilkan.
+          Karena <m>\bvec-\bhat</m> ortogonal terhadap <m>L</m>,
+          terbentuk segitiga siku-siku oleh <m>\bvec-\bhat</m>,
+          <m>\yvec-\bhat</m>, dan <m>\bvec-\yvec</m>. Karena
+          <m>\bvec-\yvec</m> merupakan sisi miring segitiga siku-siku
+          ini, panjangnya lebih besar daripada panjang
           <m>\bvec-\bhat</m>.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
@@ -747,15 +754,15 @@
     </figure>
 
     <definition>
-      <idx>orthogonal projection</idx>
+      <idx>proyeksi ortogonal</idx>
       <statement>
 	<p>
-	  Given a vector <m>\bvec</m> in <m>\real^m</m> and a subspace
-	  <m>W</m> of <m>\real^m</m>, the <em>orthogonal
-	  projection</em> of <m>\bvec</m> onto <m>W</m> is the vector
-	  <m>\bhat</m> in <m>W</m> that is closest to <m>\bvec</m>.
-	  It is characterized by the property that <m>\bvec-\bhat</m>
-	  is orthogonal to <m>W</m>.
+	  Diberikan vektor <m>\bvec</m> dalam <m>\real^m</m> dan subruang
+	  <m>W</m> dari <m>\real^m</m>, <em>proyeksi ortogonal</em>
+	  <m>\bvec</m> pada <m>W</m> adalah vektor <m>\bhat</m> dalam
+	  <m>W</m> yang paling dekat dengan <m>\bvec</m>. Proyeksi ini
+	  dicirikan oleh sifat bahwa <m>\bvec-\bhat</m> ortogonal terhadap
+	  <m>W</m>.
 	</p>
       </statement>
     </definition>
@@ -763,34 +770,35 @@
     <activity>
       <statement>
 	<p>
-	  This activity demonstrates how to determine the orthogonal
-	  projection of a vector onto a subspace of <m>\real^m</m>.
+	  Aktivitas ini memperlihatkan cara menentukan proyeksi ortogonal
+	  suatu vektor pada sebuah subruang dari <m>\real^m</m>.
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Let's begin by considering a line <m>L</m>, defined by
-		the vector <m>\wvec=\twovec21</m>, and a vector
-		<m>\bvec=\twovec24</m> not on <m>L</m>, as illustrated in
+		Mari kita mulai dengan memperhatikan garis <m>L</m> yang
+		ditentukan oleh vektor <m>\wvec=\twovec21</m>, dan vektor
+		<m>\bvec=\twovec24</m> yang tidak berada pada <m>L</m>,
+		seperti diilustrasikan dalam
 		<xref ref="fig-projection-line-c" />.  
 	      </p>
 	      
 	      <figure xml:id="fig-projection-line-c">
 		<caption>
-		  Finding the orthogonal projection of <m>\bvec</m> onto
-		  the line defined by <m>\wvec</m>.
+		  Mencari proyeksi ortogonal <m>\bvec</m> pada garis yang
+		  ditentukan oleh <m>\wvec</m>.
 		</caption>
                 <sidebyside widths="45% 45%">
 		  <image>
                     <shortdescription>
-                      A two dimensional line, a vector not on the
-                      line, and its orthogonal complement.
+                      Sebuah garis dua dimensi, vektor yang tidak berada
+                      pada garis tersebut, dan komplemen ortogonalnya.
                     </shortdescription>
                     <description>
-                      <p>A two dimensional vector <m>\wvec</m> defines
-                      a line <m>L</m>.  There is a vector <m>\bvec</m>
-                      not on <m>L</m> as well as its orthogonal
-                      projection <m>\bhat</m> onto the line and the
-                      difference <m>\bvec-\bhat</m>.</p>
+                      <p>Vektor berdimensi dua <m>\wvec</m> menentukan
+                      garis <m>L</m>. Terdapat vektor <m>\bvec</m> yang
+                      tidak berada pada <m>L</m>, beserta proyeksi
+                      ortogonalnya <m>\bhat</m> pada garis tersebut dan
+                      selisih <m>\bvec-\bhat</m>.</p>
                     </description>
                     <prefigure xmlns="https://prefigure.org"
                                label="pf-projection-line-4-1">
@@ -799,23 +807,24 @@
                   </image>
 		  <image>
                     <shortdescription>
-                      The orthogonal projection is now represented as
-                      a scalar multiple of a basis vector for the
-                      line.
+                      Proyeksi ortogonal kini dinyatakan sebagai
+                      kelipatan skalar dari sebuah vektor basis bagi
+                      garis tersebut.
                     </shortdescription>
                     <description>
-                      <p>This diagram contains most of the same key
-                      features as the previous diagram.  There is a
-                      vector <m>\wvec</m> that defines the line
-                      <m>L</m>, a vector <m>\bvec</m> not on line, and
-                      the orthogonal projection of <m>\bvec</m> onto
-                      <m>L</m>.  The key difference is that the
-                      orthogonal projection <m>\bhat</m> is written as
-                      <m>s\wvec</m>, a scalar multiple of
-                      <m>\wvec</m>.  In this way, the vector
-                      <m>\bvec-\bhat = \bvec-s\wvec</m> is orthogonal
-                      to <m>L</m>, which provides a means of finding
-                      <m>s</m> and hence <m>\bhat</m>.</p>
+                      <p>Diagram ini memuat sebagian besar unsur utama
+                      yang sama dengan diagram sebelumnya. Terdapat
+                      vektor <m>\wvec</m> yang menentukan garis
+                      <m>L</m>, vektor <m>\bvec</m> yang tidak berada
+                      pada garis, dan proyeksi ortogonal <m>\bvec</m>
+                      pada <m>L</m>. Perbedaan utamanya ialah proyeksi
+                      ortogonal <m>\bhat</m> dituliskan sebagai
+                      <m>s\wvec</m>, suatu kelipatan skalar dari
+                      <m>\wvec</m>. Dengan demikian, vektor
+                      <m>\bvec-\bhat = \bvec-s\wvec</m> ortogonal
+                      terhadap <m>L</m>, sehingga kita memiliki cara
+                      untuk mencari <m>s</m> dan selanjutnya
+                      <m>\bhat</m>.</p>
                     </description>
                     <prefigure xmlns="https://prefigure.org"
                                label="pf-projection-line-2">
@@ -829,12 +838,11 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      To find <m>\bhat</m>, first notice that <m>\bhat =
-		      s\wvec</m> for some scalar <m>s</m>.
-		      Since <m>\bvec-\bhat = \bvec -
-		      s\wvec</m> is orthogonal to 
-		      <m>\wvec</m>, what do we know about the dot
-		      product 
+		      Untuk mencari <m>\bhat</m>, mula-mula perhatikan bahwa
+		      <m>\bhat = s\wvec</m> untuk suatu skalar <m>s</m>.
+		      Karena <m>\bvec-\bhat = \bvec - s\wvec</m> ortogonal
+		      terhadap <m>\wvec</m>, apa yang kita ketahui tentang
+		      hasil kali titik
 		      <md>
 			(\bvec-s\wvec)\cdot\wvec\text{?}
 		      </md>
@@ -843,20 +851,17 @@
 		  
 		  <li>
 		    <p>
-		      Apply the distributive property of dot products to
-		      find the scalar <m>s</m>.  What is the vector
-		      <m>\bhat</m>, the orthogonal projection of
-		      <m>\bvec</m> onto 
-		      <m>L</m>? 
+		      Terapkan sifat distributif hasil kali titik untuk
+		      mencari skalar <m>s</m>. Apakah vektor <m>\bhat</m>,
+		      yaitu proyeksi ortogonal <m>\bvec</m> pada <m>L</m>?
 		    </p>
 		  </li>
 		  
 		  <li>
 		    <p>
-		      More generally, explain why the orthogonal
-		      projection of  
-		      <m>\bvec</m> onto the line defined by
-		      <m>\wvec</m> is 
+		      Secara lebih umum, jelaskan mengapa proyeksi ortogonal
+		      <m>\bvec</m> pada garis yang ditentukan oleh
+		      <m>\wvec</m> adalah
 		      <md>
 			\bhat=
 			\frac{\bvec\cdot\wvec}{\wvec\cdot\wvec}~\wvec\text{.} 
@@ -869,40 +874,37 @@
 
 	    <li>
 	      <p>
-		The same ideas apply more generally.  Suppose we have an
-		orthogonal set of vectors <m>\wvec_1=\threevec22{-1}</m>
-		and <m>\wvec_2=\threevec102</m> that
-		define a plane <m>W</m> in <m>\real^3</m>.
-		If <m>\bvec=\threevec396</m>
-		another vector in <m>\real^3</m>, we seek the vector
-		<m>\bhat</m> on the plane <m>W</m> closest to <m>\bvec</m>.
-		As before, the vector <m>\bvec-\bhat</m> will be
-		orthogonal to 
-		<m>W</m>, as illustrated in <xref
+		Gagasan yang sama berlaku secara lebih umum. Misalkan kita
+		memiliki himpunan ortogonal vektor
+		<m>\wvec_1=\threevec22{-1}</m> dan
+		<m>\wvec_2=\threevec102</m> yang menentukan bidang <m>W</m>
+		dalam <m>\real^3</m>. Jika <m>\bvec=\threevec396</m> adalah
+		vektor lain dalam <m>\real^3</m>, kita mencari vektor
+		<m>\bhat</m> pada bidang <m>W</m> yang paling dekat dengan
+		<m>\bvec</m>. Seperti sebelumnya, vektor <m>\bvec-\bhat</m>
+		akan ortogonal terhadap <m>W</m>, seperti diilustrasikan dalam <xref
 		ref="fig-3d-orthog" />.
 	      </p>
 	      
 	      <figure xml:id="fig-3d-orthog">
 		<caption>
-		  Given a plane <m>W</m> defined by the orthogonal vectors
-		  <m>\wvec_1</m> and <m>\wvec_2</m> and another vector
-		  <m>\bvec</m>, we seek the vector <m>\bhat</m> on <m>W</m>
-		  closest to <m>\bvec</m>.
+		  Diberikan bidang <m>W</m> yang ditentukan oleh vektor
+		  ortogonal <m>\wvec_1</m> dan <m>\wvec_2</m>, serta vektor
+		  lain <m>\bvec</m>, kita mencari vektor <m>\bhat</m> pada
+		  <m>W</m> yang paling dekat dengan <m>\bvec</m>.
 		</caption>
                 <image width="55%">
                   <shortdescription>
-                    Finding the orthogonal projection in three
-                    dimensions.
+                    Mencari proyeksi ortogonal dalam tiga dimensi.
                   </shortdescription>
                   <description>
-                    <p>Two orthogonal three dimensional vectors
-                    <m>\wvec_1</m>
-                    and <m>\wvec_2</m> define a plane <m>W</m>.
-                    There is a
-                    vector <m>\bvec</m> not on the plane and its
-                    orthogonal projection <m>\bhat</m> onto
-                    <m>W</m>.  The vector <m>\bvec-\bhat</m> is
-                    drawn as a vector orthogonal to <m>W</m>.</p>
+                    <p>Dua vektor ortogonal berdimensi tiga,
+                    <m>\wvec_1</m> dan <m>\wvec_2</m>, menentukan
+                    bidang <m>W</m>. Terdapat vektor <m>\bvec</m> yang
+                    tidak berada pada bidang tersebut beserta proyeksi
+                    ortogonalnya <m>\bhat</m> pada <m>W</m>. Vektor
+                    <m>\bvec-\bhat</m> digambarkan sebagai vektor yang
+                    ortogonal terhadap <m>W</m>.</p>
                   </description>
                   <prefigure xmlns="https://prefigure.org"
                              label="pf-3d-orthog-proj-2">
@@ -915,34 +917,33 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      The vector <m>\bvec-\bhat</m> is orthogonal to <m>W</m>.
-		      What does this say about the dot products:
-		      <m>(\bvec-\bhat)\cdot\wvec_1</m> and
+		      Vektor <m>\bvec-\bhat</m> ortogonal terhadap <m>W</m>.
+		      Apa artinya bagi hasil kali titik
+		      <m>(\bvec-\bhat)\cdot\wvec_1</m> dan
 		      <m>(\bvec-\bhat)\cdot\wvec_2</m>?
 		    </p>
 		  </li>
 		  
 		  <li>
 		    <p>
-		      Since <m>\bhat</m> is in the plane
-		      <m>W</m>, we can write it as a linear combination
+		      Karena <m>\bhat</m> berada pada bidang <m>W</m>, kita
+		      dapat menuliskannya sebagai kombinasi linear
 		      <m>\bhat = c_1\wvec_1 + c_2\wvec_2</m>.
-		      Then
+		      Dengan demikian,
 		      <md>
 			\bvec-\bhat = \bvec - (c_1\wvec_1+c_2\wvec_2)\text{.}
 		      </md>
-		      Find the weight <m>c_1</m> by dotting
-		      <m>\bvec-\bhat</m> with 
-		      <m>\wvec_1</m> and applying the distributive
-		      property of dot products.  Similarly, find the weight
-		      <m>c_2</m>.
+		      Carilah bobot <m>c_1</m> dengan mengambil hasil kali
+		      titik <m>\bvec-\bhat</m> dengan <m>\wvec_1</m> dan
+		      menerapkan sifat distributif hasil kali titik. Dengan
+		      cara serupa, carilah bobot <m>c_2</m>.
 		    </p>
 		  </li>
 		  
 		  <li>
 		    <p>
-		      What is the vector <m>\bhat</m>, the orthogonal
-		      projection of <m>\bvec</m> onto the plane <m>W</m>?
+		      Apakah vektor <m>\bhat</m>, yaitu proyeksi ortogonal
+		      <m>\bvec</m> pada bidang <m>W</m>?
 		    </p>
 		  </li>
 		</ol>
@@ -951,12 +952,11 @@
 	    
 	    <li>
 	      <p>
-		Suppose that <m>W</m> is a subspace of <m>\real^m</m>
-		with orthogonal basis
-		<m>\wvec_1,\wvec_2,\ldots,\wvec_n</m> and that
-		<m>\bvec</m> is a vector in <m>\real^m</m>.  Explain why
-		the orthogonal projection of <m>\bvec</m> onto <m>W</m>
-		is the vector
+		Misalkan <m>W</m> adalah subruang dari <m>\real^m</m>
+		dengan basis ortogonal
+		<m>\wvec_1,\wvec_2,\ldots,\wvec_n</m>, dan <m>\bvec</m>
+		adalah vektor dalam <m>\real^m</m>. Jelaskan mengapa proyeksi
+		ortogonal <m>\bvec</m> pada <m>W</m> adalah vektor
 		<md>
 		  \bhat =
 		  \frac{\bvec\cdot\wvec_1}{\wvec_1\cdot\wvec_1}~\wvec_1 + 
@@ -969,11 +969,10 @@
 
 	    <li>
 	      <p>
-		Suppose that <m>\uvec_1,\uvec_2,\ldots,\uvec_n</m> is
-		an <em>orthonormal</em> basis for <m>W</m>;  that is,
-		the vectors are orthogonal to one another and have unit
-		length.  Explain 
-		why the orthogonal projection is
+		Misalkan <m>\uvec_1,\uvec_2,\ldots,\uvec_n</m> adalah basis
+		<em>ortonormal</em> bagi <m>W</m>; yaitu, vektor-vektornya
+		saling ortogonal dan memiliki panjang satuan. Jelaskan mengapa
+		proyeksi ortogonalnya adalah
 		<md>
 		  \bhat=
 		  (\bvec\cdot\uvec_1)~\uvec_1 + 
@@ -985,12 +984,12 @@
 	    </li>
 	    <li>
 	      <p>
-		If <m>Q=\begin{bmatrix}
+		Jika <m>Q=\begin{bmatrix}
 		\uvec_1 \amp \uvec_2 \amp \ldots \amp \uvec_n
 		\end{bmatrix}
-		</m> is the matrix whose columns are an orthonormal
-		basis of <m>W</m>, use <xref
-		ref="prop-transpose-multiplication" /> to explain why
+		</m> adalah matriks yang kolom-kolomnya membentuk basis
+		ortonormal bagi <m>W</m>, gunakan <xref
+		ref="prop-transpose-multiplication" /> untuk menjelaskan mengapa
 		<m>\bhat = QQ^T\bvec</m>.
 	      </p>
 	    </li>
@@ -1049,8 +1048,8 @@
 	    </li>
 	    <li>
 	      <p>
-		We require that <m>\bvec-\bhat</m> be orthogonal to
-		every vector <m>\wvec_i</m>.
+		Kita mensyaratkan agar <m>\bvec-\bhat</m> ortogonal terhadap
+		setiap vektor <m>\wvec_i</m>.
 	      </p>
 	    </li>
 	    <li>
@@ -1061,7 +1060,7 @@
 	    </li>
 	    <li>
 	      <p>
-		Use the fact that <m>Q^T\bvec =
+		Gunakan fakta bahwa <m>Q^T\bvec =
 		\threevec{\bvec\cdot\uvec_1}{\vdots}{\bvec\cdot\uvec_n}</m>
 	      </p>
 	    </li>
@@ -1076,19 +1075,19 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      This dot product should be 0 since the vectors
-		      are orthogonal.
+		      Hasil kali titik ini harus bernilai 0 karena kedua
+		      vektor ortogonal.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      <m>\bhat=\frac{b\cdot\wvec}{\wvec\cdot\wvec}\wvec
+		      <m>\bhat=\frac{\bvec\cdot\wvec}{\wvec\cdot\wvec}\wvec
 		      = \twovec{16/5}{8/5}</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      As before, <m>\bhat=
+		      Seperti sebelumnya, <m>\bhat=
 		      \frac{\bvec\cdot\wvec}{\wvec\cdot\wvec}\wvec</m>
 		    </p>
 		  </li>
@@ -1100,7 +1099,7 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      These dot products are 0.
+		      Hasil kali titik tersebut bernilai 0.
 		    </p>
 		  </li>
 		  <li>
@@ -1123,27 +1122,27 @@
 	    </li>
 	    <li>
 	      <p>
-		We know <m>\bhat=c_1\wvec_1 + c_2\wvec_2 + \cdots +
-		c_n\wvec_n</m> and we can find
+		Kita mengetahui <m>\bhat=c_1\wvec_1 + c_2\wvec_2 + \cdots +
+		c_n\wvec_n</m>, dan kita dapat mencari
 		<m>c_i=\frac{\bvec\cdot\wvec_i}{\wvec_i\cdot\wvec_i}</m>
-		by requiring that <m>\bvec-\bhat</m> be orthogonal to
-		every vector <m>\wvec_i</m>.
+		dengan mensyaratkan agar <m>\bvec-\bhat</m> ortogonal terhadap
+		setiap vektor <m>\wvec_i</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The vectors <m>\uvec_i</m> form an orthogonal set and
-		since <m>\uvec_i\cdot\uvec_i = \len{\uvec_i}^2 =
-		1</m>, the weights are
+		Vektor-vektor <m>\uvec_i</m> membentuk himpunan ortogonal,
+		dan karena <m>\uvec_i\cdot\uvec_i = \len{\uvec_i}^2 =
+		1</m>, bobotnya adalah
 		<m>c_i=\frac{\bvec\cdot\uvec_i}{\uvec_i\cdot\uvec_i} =
 		\bvec\cdot\uvec_i</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have <m>Q^T\bvec =
+		Kita memiliki <m>Q^T\bvec =
 		\cthreevec{\bvec\cdot\uvec_1}{\vdots}{\bvec\cdot\uvec_n}</m>
-		so that
+		sehingga
 		<md>QQ^T\bvec = 
 		  (\bvec\cdot\uvec_1)~\uvec_1 + 
 		  (\bvec\cdot\uvec_2)~\uvec_2 +
@@ -1160,18 +1159,18 @@
     </activity>
 
     <p>
-      In all the cases considered in the activity, we are looking
-      for <m>\bhat</m>, the vector in a subspace <m>W</m> closest to a 
-      vector <m>\bvec</m>, which is found by requiring that
-      <m>\bvec-\bhat</m> be orthogonal to <m>W</m>.  This means
-      that <m>(\bvec-\bhat)\cdot\wvec = 0</m> for any vector
-      <m>\wvec</m> in <m>W</m>.
+      Dalam semua kasus yang dibahas dalam aktivitas tersebut, kita
+      mencari <m>\bhat</m>, yakni vektor dalam subruang <m>W</m> yang
+      paling dekat dengan vektor <m>\bvec</m>. Vektor ini ditemukan
+      dengan mensyaratkan agar <m>\bvec-\bhat</m> ortogonal terhadap
+      <m>W</m>. Artinya, <m>(\bvec-\bhat)\cdot\wvec = 0</m> untuk
+      sembarang vektor <m>\wvec</m> dalam <m>W</m>.
     </p>
 
     <p>
-      If we have an orthogonal basis
-      <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m> for <m>W</m>, then
-      <m>\bhat = c_1\wvec_1+c_w\wvec_2+\cdots+c_n\wvec_n</m>.  Therefore, 
+      Jika kita memiliki basis ortogonal
+      <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m> bagi <m>W</m>, maka
+      <m>\bhat = c_1\wvec_1+c_2\wvec_2+\cdots+c_n\wvec_n</m>. Dengan demikian,
       <md>
 	<mrow>
 	  (\bvec-\bhat)\cdot\wvec_i \amp = 0
@@ -1190,18 +1189,17 @@
 	  c_i \amp = \frac{\bvec\cdot\wvec_i}{\wvec_i\cdot\wvec_i}.
 	</mrow>
       </md>
-      This leads to the projection formula:
+      Hal ini menghasilkan rumus proyeksi:
     </p>
 
     <proposition xml:id="prop-proj-formula">
-      <title> Projection formula </title>
+      <title> Rumus proyeksi </title>
       <statement>
 	<p>
-	  If <m>W</m> is a subspace of <m>\real^m</m> having
-	  an orthogonal basis <m>\wvec_1,\wvec_2,\ldots, \wvec_n</m>
-	  and <m>\bvec</m> is a vector in <m>\real^m</m>, then
-	  the
-	  orthogonal projection of <m>\bvec</m> onto <m>W</m> is
+	  Jika <m>W</m> adalah subruang dari <m>\real^m</m> yang memiliki
+	  basis ortogonal <m>\wvec_1,\wvec_2,\ldots, \wvec_n</m> dan
+	  <m>\bvec</m> adalah vektor dalam <m>\real^m</m>, maka proyeksi
+	  ortogonal <m>\bvec</m> pada <m>W</m> adalah
 	  <md>
 	    \bhat=
 	    \frac{\bvec\cdot\wvec_1}{\wvec_1\cdot\wvec_1}~\wvec_1 + 
@@ -1214,19 +1212,19 @@
     </proposition>
 
     <assemblage>
-      <title> Caution </title>
+      <title> Perhatian </title>
       <p>
-	Remember that the projection formula given in <xref
-	ref="prop-proj-formula" /> applies only when the basis
-	<m>\wvec_1,\wvec_2,\cdots,\wvec_n</m> of <m>W</m> is
-	<em>orthogonal</em>.
+	Ingatlah bahwa rumus proyeksi dalam <xref
+	ref="prop-proj-formula" /> hanya berlaku ketika basis
+	<m>\wvec_1,\wvec_2,\cdots,\wvec_n</m> dari <m>W</m> bersifat
+	<em>ortogonal</em>.
       </p>
     </assemblage>
 
     <p>
-      If we have an orthonormal basis
-      <m>\uvec_1,\uvec_2,\ldots,\uvec_n</m> for <m>W</m>, the
-      projection formula simplifies to
+      Jika kita memiliki basis ortonormal
+      <m>\uvec_1,\uvec_2,\ldots,\uvec_n</m> bagi <m>W</m>, rumus
+      proyeksi menyederhana menjadi
       <md>
 	\bhat=
 	(\bvec\cdot\uvec_1)~\uvec_1 + 
@@ -1234,14 +1232,14 @@
 	\cdots + 
 	(\bvec\cdot\uvec_n)~\uvec_n\text{.}
       </md>
-      If we then form the matrix
+      Jika kemudian kita membentuk matriks
       <md>
 	Q =
 	\begin{bmatrix}
 	\uvec_1 \amp \uvec_2 \amp \ldots \amp \uvec_n 
 	\end{bmatrix}\text{,}
       </md>
-      this expression may be succintly written
+      pernyataan ini dapat ditulis secara ringkas sebagai
       <md>
 	<mrow>
 	  \bhat \amp {}={}
@@ -1269,16 +1267,16 @@
     </p>
 
     <p>
-      This leads to the following proposition.
+      Hal ini menghasilkan proposisi berikut.
     </p>
 
     <proposition xml:id="prop-proj-orthonormal">
       <statement>
-	<p> If <m>\uvec_1,\uvec_2,\ldots,\uvec_n</m> is an orthonormal
-	basis for a subspace <m>W</m> of <m>\real^m</m>, then 
-	the matrix transformation that projects
-	vectors in <m>\real^m</m> orthogonally onto <m>W</m> is
-	represented by the matrix <m>P=QQ^T</m> where 
+	<p> Jika <m>\uvec_1,\uvec_2,\ldots,\uvec_n</m> adalah basis
+	ortonormal bagi suatu subruang <m>W</m> dari <m>\real^m</m>, maka
+	transformasi matriks yang memproyeksikan vektor dalam
+	<m>\real^m</m> secara ortogonal pada <m>W</m> dinyatakan oleh
+	matriks <m>P=QQ^T</m>, dengan
 	<md>
 	  Q =
 	  \begin{bmatrix}
@@ -1292,21 +1290,21 @@
     <example xml:id="example-projection-matrix">
       <statement>
 	<p>
-	  In the previous activity, we looked at the plane <m>W</m>
-	  defined by the two orthogonal vectors
+	  Dalam aktivitas sebelumnya, kita membahas bidang <m>W</m> yang
+	  ditentukan oleh dua vektor ortogonal
 	  <md>
 	    \wvec_1=\threevec22{-1},\hspace{24pt}
 	    \wvec_2=\threevec102\text{.}
 	  </md>
-	  We can form an orthonormal basis by scalar multiplying these
-	  vectors to have unit length:
+	  Kita dapat membentuk basis ortonormal dengan mengalikan
+	  vektor-vektor ini dengan skalar agar panjangnya menjadi satuan:
 	  <md>
 	    \uvec_1=\frac13\threevec22{-1} =
 	    \threevec{2/3}{2/3}{-1/3},\hspace{24pt}
 	    \uvec_2=\frac1{\sqrt{5}}\threevec102 =
 	    \threevec{1/\sqrt{5}}0{2/\sqrt{5}}\text{.}
 	  </md>
-	  Using these vectors, we form the matrix
+	  Dengan menggunakan vektor-vektor ini, kita membentuk matriks
 	  <md>
 	    Q =
 	    \begin{bmatrix}
@@ -1315,8 +1313,7 @@
 	    -1/3 \amp 2/\sqrt{5} \\
 	    \end{bmatrix}\text{.}
 	  </md>
-	  The projection onto the plane <m>W</m> is then given by
-	  the matrix
+	  Proyeksi pada bidang <m>W</m> kemudian diberikan oleh matriks
 	  <md>
 	    QQ^T =
 	    \begin{bmatrix}
@@ -1338,12 +1335,11 @@
 	</p>
 
 	<p>
-	  Let's check that this works by considering the vector
-	  <m>\bvec=\threevec100</m> and finding <m>\bhat</m>, its
-	  orthogonal projection 
-	  onto the plane <m>W</m>.  In terms of the original basis
-	  <m>\wvec_1</m> and <m>\wvec_2</m>, the projection formula
-	  from <xref ref="prop-proj-formula" /> tells us that
+	  Mari kita periksa bahwa cara ini bekerja dengan memperhatikan
+	  vektor <m>\bvec=\threevec100</m> dan mencari <m>\bhat</m>, yakni
+	  proyeksi ortogonalnya pada bidang <m>W</m>. Dalam basis semula
+	  <m>\wvec_1</m> dan <m>\wvec_2</m>, rumus proyeksi dari <xref
+	  ref="prop-proj-formula" /> menyatakan bahwa
 	  <md>
 	    \bhat=\frac{\bvec\cdot\wvec_1}
 	    {\wvec_1\cdot\wvec_1}~\wvec_1 + 
@@ -1355,8 +1351,8 @@
 	</p>
 
 	<p>
-	  Alternatively, we use the matrix <m>QQ^T</m>,
-	  as in <xref ref="prop-proj-orthonormal" />, to find that
+	  Sebagai alternatif, kita menggunakan matriks <m>QQ^T</m>,
+	  seperti dalam <xref ref="prop-proj-orthonormal" />, untuk memperoleh
 	  <md>
 	    \bhat = QQ^T\bvec = 
 	    \begin{bmatrix}
@@ -1377,8 +1373,8 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Suppose that <m>L</m> is the line in <m>\real^3</m>
-		defined by the vector
+		Misalkan <m>L</m> adalah garis dalam <m>\real^3</m> yang
+		ditentukan oleh vektor
 		<m>\wvec=\threevec{1}{2}{-2}</m>.
               </p>
 	      <sage>
@@ -1389,30 +1385,30 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      Find an orthonormal basis <m>\uvec</m> for
+		      Carilah basis ortonormal <m>\uvec</m> bagi
 		      <m>L</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Construct the matrix
-		      <m>Q = \begin{bmatrix}\uvec\end{bmatrix}</m> and
-		      use it to construct the matrix <m>P</m> that
-		      projects vectors orthogonally onto <m>L</m>.
+		      Bentuklah matriks
+		      <m>Q = \begin{bmatrix}\uvec\end{bmatrix}</m> dan
+		      gunakan matriks itu untuk membentuk matriks <m>P</m>
+		      yang memproyeksikan vektor secara ortogonal pada <m>L</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Use your matrix to find <m>\bhat</m>, the
-		      orthogonal projection 
-		      of <m>\bvec=\threevec111</m> onto <m>L</m>.
+		      Gunakan matriks Anda untuk mencari <m>\bhat</m>, yaitu
+		      proyeksi ortogonal <m>\bvec=\threevec111</m> pada
+		      <m>L</m>.
 		    </p>
 		  </li>
 
 		  <li>
 		    <p>
-		      Find <m>\rank(P)</m> and explain its geometric
-		      significance.
+		      Carilah <m>\rank(P)</m> dan jelaskan makna
+		      geometrisnya.
 		    </p>
 		  </li>
 		</ol>
@@ -1421,14 +1417,13 @@
 
 	    <li>
 	      <p>
-		The vectors
+		Vektor-vektor
 		<md>
 		  \wvec_1 = \fourvec1111,\hspace{24pt}
 		  \wvec_2 = \fourvec011{-2}
 		</md>
-		form an orthogonal basis of <m>W</m>, a two-dimensional
-		subspace 
-		of <m>\real^4</m>.
+		membentuk basis ortogonal bagi <m>W</m>, suatu subruang
+		berdimensi dua dari <m>\real^4</m>.
               </p>
 	      <sage>
 		<input>
@@ -1438,41 +1433,40 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      Use the projection formula from <xref
-		      ref="prop-proj-formula" /> to find <m>\bhat</m>,
-		      the orthogonal projection of
-		      <m>\bvec=\fourvec92{-2}3</m> onto <m>W</m>.
+		      Gunakan rumus proyeksi dari <xref
+		      ref="prop-proj-formula" /> untuk mencari <m>\bhat</m>,
+		      yaitu proyeksi ortogonal <m>\bvec=\fourvec92{-2}3</m>
+		      pada <m>W</m>.
 		    </p>
 		  </li>
 
 		  <li>
 		    <p>
-		      Find an orthonormal basis <m>\uvec_1</m> and
-		      <m>\uvec_2</m> for <m>W</m> and use it to
-		      construct the matrix 
-		      <m>P</m> that projects vectors orthogonally onto
-		      <m>W</m>.  Check that <m>P\bvec = \bhat</m>, the
-		      orthogonal projection you found in the previous
-		      part of this activity.
+		      Carilah basis ortonormal <m>\uvec_1</m> dan
+		      <m>\uvec_2</m> bagi <m>W</m>, lalu gunakan basis itu
+		      untuk membentuk matriks <m>P</m> yang memproyeksikan
+		      vektor secara ortogonal pada <m>W</m>. Periksalah bahwa
+		      <m>P\bvec = \bhat</m>, yaitu proyeksi ortogonal yang
+		      Anda temukan pada bagian sebelumnya dalam aktivitas ini.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Find <m>\rank(P)</m> and explain its geometric
-		      significance.
-		    </p>
-		  </li>
-
-		  <li>
-		    <p>
-		      Find a basis for <m>W^\perp</m>.
+		      Carilah <m>\rank(P)</m> dan jelaskan makna
+		      geometrisnya.
 		    </p>
 		  </li>
 
 		  <li>
 		    <p>
-		      Find a vector <m>\bvec^\perp</m> in <m>W^\perp</m>
-		      such that
+		      Carilah basis bagi <m>W^\perp</m>.
+		    </p>
+		  </li>
+
+		  <li>
+		    <p>
+		      Carilah vektor <m>\bvec^\perp</m> dalam <m>W^\perp</m>
+		      sedemikian sehingga
 		      <md>
 			\bvec = \bhat + \bvec^\perp.
 		      </md>
@@ -1481,9 +1475,9 @@
 
 		  <li>
 		    <p>
-		      If <m>Q</m> is the matrix whose columns are
-		      <m>\uvec_1</m> and <m>\uvec_2</m>, find the
-		      product <m>Q^TQ</m> and explain your result.
+		      Jika <m>Q</m> adalah matriks yang kolom-kolomnya
+		      <m>\uvec_1</m> dan <m>\uvec_2</m>, carilah hasil kali
+		      <m>Q^TQ</m> dan jelaskan hasil Anda.
 		    </p>
 		  </li>
 		</ol>
@@ -1530,7 +1524,7 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      <m>\bhat = \fourvec3235</m>
+		      <m>\bhat = \fourvec3225</m>
 		    </p>
 		  </li>
 		  <li>
@@ -1538,7 +1532,7 @@
 		      <m>P = \begin{bmatrix}
 		      1/4 \amp 1/4 \amp 1/4 \amp 1/4 \\
 		      1/4 \amp 5/12 \amp 5/12 \amp -1/12 \\
-		      1/4 \amp 5/12 \amp 5/12 \amp 1/12 \\
+		      1/4 \amp 5/12 \amp 5/12 \amp -1/12 \\
 		      1/4 \amp -1/12 \amp -1/12 \amp 11/12
 		      \end{bmatrix}
 		      </m>
@@ -1551,7 +1545,7 @@
 		  </li>
 		  <li>
 		    <p>
-		      <m>\vvec_1=\fourvec0{-1}10</m> and
+		      <m>\vvec_1=\fourvec0{-1}10</m> dan
 		      <m>\vvec_2=\fourvec{-3}{-2}01</m>
 		    </p>
 		  </li>
@@ -1602,9 +1596,9 @@
 		  </li>
 		  <li>
 		    <p>
-		      We find that <m>\rank(P)</m>, which makes sense
-		      because <m>\col(P) = L</m>, a 1-dimensional
-		      subspace of <m>\real^3</m>.
+		      Kita memperoleh <m>\rank(P)=1</m>, yang masuk akal
+		      karena <m>\col(P) = L</m>, suatu subruang berdimensi 1
+		      dari <m>\real^3</m>.
 		    </p>
 		  </li>
 		</ol>
@@ -1623,7 +1617,7 @@
 		      <m>P = \begin{bmatrix}
 		      1/4 \amp 1/4 \amp 1/4 \amp 1/4 \\
 		      1/4 \amp 5/12 \amp 5/12 \amp -1/12 \\
-		      1/4 \amp 5/12 \amp 5/12 \amp 1/12 \\
+		      1/4 \amp 5/12 \amp 5/12 \amp -1/12 \\
 		      1/4 \amp -1/12 \amp -1/12 \amp 11/12
 		      \end{bmatrix}
 		      </m>
@@ -1631,20 +1625,20 @@
 		  </li>
 		  <li>
 		    <p>
-		      <m>\rank(P)=2</m> since <m>\col(P) = W</m>
+		      <m>\rank(P)=2</m> karena <m>\col(P) = W</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Since <m>W=\col(P)</m>, then <m>W^\perp =
-		      \nul(P)</m>, which gives
-		      <m>\vvec_1=\fourvec0{-1}10</m> and
+		      Karena <m>W=\col(P)</m>, maka <m>W^\perp =
+		      \nul(P)</m>, sehingga diperoleh
+		      <m>\vvec_1=\fourvec0{-1}10</m> dan
 		      <m>\vvec_2=\fourvec{-3}{-2}01</m>
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      We can find <m>\bvec^\perp = \bvec - \bhat =
+		      Kita dapat mencari <m>\bvec^\perp = \bvec - \bhat =
 		      \fourvec60{-4}{-2}</m>
 		    </p>
 		  </li>
@@ -1654,8 +1648,8 @@
 		      1 \amp 0 \\
 		      0 \amp 1
 		      \end{bmatrix}
-		      </m> since this product computes the dot
-		      products between the columns of <m>Q</m>.
+		      </m> karena hasil kali ini menghitung hasil kali titik
+		      antar-kolom <m>Q</m>.
 		    </p>
 		  </li>
 		</ol>
@@ -1668,54 +1662,51 @@
     </activity>
 
     <p>
-      This activity demonstrates one issue of note.  We found
-      <m>\bhat</m>, the orthogonal projection of <m>\bvec</m> onto
-      <m>W</m>, by requiring that <m>\bvec-\bhat</m> be orthogonal to
-      <m>W</m>.  In other words, <m>\bvec-\bhat</m> is a vector in the
-      orthogonal complement
-      <m>W^\perp</m>, which we may denote <m>\bvec^\perp</m>.  This
-      explains the following proposition, which is illustrated in
-      <xref ref="fig-orthog-decomp" />
+      Aktivitas ini memperlihatkan satu hal penting. Kita menemukan
+      <m>\bhat</m>, yaitu proyeksi ortogonal <m>\bvec</m> pada
+      <m>W</m>, dengan mensyaratkan agar <m>\bvec-\bhat</m> ortogonal
+      terhadap <m>W</m>. Dengan kata lain, <m>\bvec-\bhat</m> adalah
+      vektor dalam komplemen ortogonal <m>W^\perp</m>, yang dapat kita
+      nyatakan sebagai <m>\bvec^\perp</m>. Hal ini menjelaskan proposisi
+      berikut, yang diilustrasikan dalam <xref ref="fig-orthog-decomp" />.
     </p>
 
     <proposition xml:id="prop-orthog-decomp">
       <statement>
         <p>
-	  If <m>W</m> is a subspace of <m>\real^n</m> with orthogonal
-	  complement <m>W^\perp</m>, then any <m>n</m>-dimensional
-	  vector <m>\bvec</m> can be uniquely written as
+	  Jika <m>W</m> adalah subruang dari <m>\real^n</m> dengan
+	  komplemen ortogonal <m>W^\perp</m>, maka setiap vektor
+	  berdimensi <m>n</m>, <m>\bvec</m>, dapat ditulis secara unik sebagai
 	  <md>
 	    \bvec = \bhat + \bvec^\perp
 	  </md>
-	  where <m>\bhat</m> is in <m>W</m> and <m>\bvec^\perp</m> is in
-	  <m>W^\perp</m>.  The vector <m>\bhat</m> is the orthogonal
-	  projection of <m>\bvec</m> onto <m>W</m> and
-	  <m>\bvec^\perp</m> is the orthogonal projection of
-	  <m>\bvec</m> onto <m>W^\perp</m>.
+	  dengan <m>\bhat</m> berada dalam <m>W</m> dan
+	  <m>\bvec^\perp</m> berada dalam <m>W^\perp</m>. Vektor
+	  <m>\bhat</m> adalah proyeksi ortogonal <m>\bvec</m> pada
+	  <m>W</m>, sedangkan <m>\bvec^\perp</m> adalah proyeksi
+	  ortogonal <m>\bvec</m> pada <m>W^\perp</m>.
         </p>
       </statement>
     </proposition>
 
     <figure xml:id="fig-orthog-decomp">
       <caption>
-	A vector <m>\bvec</m> along with <m>\bhat</m>, its orthogonal
-	projection onto the line <m>L</m>, and <m>\bvec^\perp</m>, its
-	orthogonal projection onto the orthogonal complement
-	<m>L^\perp</m>.
+	Sebuah vektor <m>\bvec</m> bersama <m>\bhat</m>, yaitu proyeksi
+	ortogonalnya pada garis <m>L</m>, dan <m>\bvec^\perp</m>, yaitu
+	proyeksi ortogonalnya pada komplemen ortogonal <m>L^\perp</m>.
       </caption>
       <image width="45%">
         <shortdescription>
-          A two dimensional vector orthogonally projected onto a
-          line and the orthogonal complement of the line.
+          Sebuah vektor dua dimensi yang diproyeksikan secara ortogonal
+          pada suatu garis dan pada komplemen ortogonal garis tersebut.
         </shortdescription>
         <description>
-          <p>A two dimensional line <m>L</m> and its orthogonal
-          complement <m>L^\perp</m>, which is another two
-          dimensional line.  There is a vector <m>\bvec</m> and its
-          orthogonal projection <m>\bhat</m> onto <m>L</m> and its
-          orthogonal projection <m>\bvec^\perp</m> onto
-          <m>L^\perp</m>.  This shows that <m>\bvec=\bhat +
-          \bvec^\perp</m>.</p>
+          <p>Sebuah garis dua dimensi <m>L</m> dan komplemen
+          ortogonalnya <m>L^\perp</m>, yang juga merupakan garis dua
+          dimensi. Terdapat vektor <m>\bvec</m>, proyeksi ortogonalnya
+          <m>\bhat</m> pada <m>L</m>, dan proyeksi ortogonalnya
+          <m>\bvec^\perp</m> pada <m>L^\perp</m>. Hal ini memperlihatkan
+          bahwa <m>\bvec=\bhat + \bvec^\perp</m>.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-orthog-decomp">
@@ -1725,56 +1716,57 @@
     </figure>
     
     <p>
-      Let's summarize what we've found.  If <m>Q</m> is a matrix whose
-      columns <m>\uvec_1, \uvec_2,\ldots,\uvec_n</m> form an
-      orthonormal set in <m>\real^m</m>, then
+      Mari kita rangkum hasil yang telah kita peroleh. Jika <m>Q</m>
+      adalah matriks dengan kolom-kolom
+      <m>\uvec_1, \uvec_2,\ldots,\uvec_n</m> yang membentuk himpunan
+      ortonormal dalam <m>\real^m</m>, maka
       <ul>
 	<li>
 	  <p>
-	    <m>Q^TQ = I_n</m>, the <m>n\times n</m> identity
-	    matrix, because this product computes the dot products
-	    between the columns of <m>Q</m>.
+	    <m>Q^TQ = I_n</m>, yaitu matriks identitas
+	    <m>n\times n</m>, karena hasil kali ini menghitung hasil kali
+	    titik antar-kolom <m>Q</m>.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    <m>QQ^T</m> is the matrix the projects vectors
-	    orthogonally onto <m>W</m>, the subspace of <m>\real^m</m>
-	    spanned by <m>\uvec_1,\ldots,\uvec_n</m>.
+	    <m>QQ^T</m> adalah matriks yang memproyeksikan vektor secara
+	    ortogonal pada <m>W</m>, yaitu subruang dari <m>\real^m</m>
+	    yang direntang oleh <m>\uvec_1,\ldots,\uvec_n</m>.
 	  </p>
 	</li>
       </ul>
-      As we've said before, matrix multiplication depends on the order
-      in which we multiply the matrices, and we see this clearly here.
+      Seperti telah kita nyatakan sebelumnya, perkalian matriks bergantung
+      pada urutan perkalian, dan hal ini tampak jelas di sini.
     </p>
 
     <p>
-      Because <m>Q^TQ=I</m>, there is a temptation to say that
-      <m>Q</m> is invertible.  This is usually not the case, however.
-      Remember that an invertible matrix must be a square matrix, and
-      the matrix <m>Q</m> will only be square if <m>n=m</m>.  In this
-      case, there are <m>m</m> vectors in the orthonormal set so the
-      subspace <m>W</m> spanned by the vectors
-      <m>\uvec_1,\uvec_2,\ldots,\uvec_m</m> is <m>\real^m</m>.  If
-      <m>\bvec</m> is a vector in <m>\real^m</m>, then
-      <m>\bhat=QQ^T\bvec</m> is the orthogonal projection of
-      <m>\bvec</m> onto <m>\real^m</m>.  In other words,
-      <m>QQ^T\bvec</m> is the closest vector in <m>\real^m</m> to
-      <m>\bvec</m>, and this closest vector must be <m>\bvec</m>
-      itself.  Therefore, <m>QQ^T\bvec = \bvec</m>, which means that
-      <m>QQ^T=I</m>.  In this case, <m>Q</m> is an invertible matrix.
+      Karena <m>Q^TQ=I</m>, kita mungkin tergoda untuk menyatakan bahwa
+      <m>Q</m> invertibel. Namun, biasanya hal itu tidak benar. Ingatlah
+      bahwa matriks invertibel harus merupakan matriks persegi, sedangkan
+      matriks <m>Q</m> hanya akan persegi jika <m>n=m</m>. Dalam kasus
+      ini, terdapat <m>m</m> vektor dalam himpunan ortonormal, sehingga
+      subruang <m>W</m> yang direntang oleh vektor
+      <m>\uvec_1,\uvec_2,\ldots,\uvec_m</m> adalah <m>\real^m</m>. Jika
+      <m>\bvec</m> adalah vektor dalam <m>\real^m</m>, maka
+      <m>\bhat=QQ^T\bvec</m> adalah proyeksi ortogonal <m>\bvec</m>
+      pada <m>\real^m</m>. Dengan kata lain, <m>QQ^T\bvec</m> adalah
+      vektor dalam <m>\real^m</m> yang paling dekat dengan <m>\bvec</m>,
+      dan vektor terdekat itu tentulah <m>\bvec</m> sendiri. Karena itu,
+      <m>QQ^T\bvec = \bvec</m>, yang berarti <m>QQ^T=I</m>. Dalam kasus
+      ini, <m>Q</m> merupakan matriks invertibel.
     </p>
 
     <example>
       <statement>
 	<p>
-	  Consider the orthonormal set of vectors
+	  Perhatikan himpunan ortonormal vektor
 	  <md>
 	    \uvec_1=\threevec{1/\sqrt{3}}{-1/\sqrt{3}}{1/\sqrt{3}},
 	    \hspace{24pt}
 	    \uvec_2=\threevec{1/\sqrt{2}}{1/\sqrt{2}}0
 	  </md>
-	  and the matrix they define
+	  dan matriks yang ditentukannya
 	  <md>
 	    Q = \begin{bmatrix}
 	    1/\sqrt{3} \amp 1/\sqrt{2} \\
@@ -1782,11 +1774,11 @@
 	    1/\sqrt{3} \amp 0 \\
 	    \end{bmatrix}\text{.}
 	  </md>
-	  In this case, <m>\uvec_1</m> and <m>\uvec_2</m> span a
-	  plane, a 2-dimensional subspace of <m>\real^3</m>.  We know
-	  that <m>Q^TQ = I_2</m> and <m>QQ^T</m> projects vectors
-	  orthogonally onto the plane.  However, <m>Q</m> is not a
-	  square matrix so it cannot be invertible.
+	  Dalam kasus ini, <m>\uvec_1</m> dan <m>\uvec_2</m> merentang
+	  sebuah bidang, yaitu subruang berdimensi 2 dari <m>\real^3</m>.
+	  Kita mengetahui bahwa <m>Q^TQ = I_2</m> dan <m>QQ^T</m>
+	  memproyeksikan vektor secara ortogonal pada bidang tersebut.
+	  Namun, <m>Q</m> bukan matriks persegi sehingga tidak invertibel.
 	</p>
       </statement>
     </example>
@@ -1794,7 +1786,7 @@
     <example>
       <statement>
 	<p>
-	  Now consider the orthonormal set of vectors
+	  Sekarang perhatikan himpunan ortonormal vektor
 	  <md>
 	    \uvec_1=\threevec{1/\sqrt{3}}{-1/\sqrt{3}}{1/\sqrt{3}},
 	    \hspace{24pt}
@@ -1802,7 +1794,7 @@
 	    \hspace{24pt}
 	    \uvec_3=\threevec{1/\sqrt{6}}{-1/\sqrt{6}}{-2/\sqrt{6}}
 	  </md>
-	  and the matrix they define
+	  dan matriks yang ditentukannya
 	  <md>
 	    Q = \begin{bmatrix}
 	    1/\sqrt{3} \amp 1/\sqrt{2} \amp 1/\sqrt{6} \\
@@ -1810,18 +1802,18 @@
 	    1/\sqrt{3} \amp 0 \amp -2/\sqrt{6} \\
 	    \end{bmatrix}\text{.}
 	  </md>
-	  Here, <m>\uvec_1</m>, <m>\uvec_2</m>, and <m>\uvec_3</m>
-	  form a basis for <m>\real^3</m> so that both <m>Q^TQ=I_3</m>
-	  and <m>QQ^T=I_3</m>.  Therefore, <m>Q</m> is a square matrix
-	  and is invertible.
+	  Di sini, <m>\uvec_1</m>, <m>\uvec_2</m>, dan <m>\uvec_3</m>
+	  membentuk basis bagi <m>\real^3</m>, sehingga
+	  <m>Q^TQ=I_3</m> dan <m>QQ^T=I_3</m>. Karena itu, <m>Q</m>
+	  merupakan matriks persegi dan invertibel.
 	</p>
 
 	<p>
-	  Moreover, since <m>Q^TQ = I</m>, we see that <m>Q^{-1} =
-	  Q^T</m> so finding the inverse of <m>Q</m> is as simple as
-	  writing its transpose.  Matrices with this property are very
-	  special and will play an important role in our upcoming
-	  work.  We will therefore give them a special name.
+	  Selain itu, karena <m>Q^TQ = I</m>, kita melihat bahwa
+	  <m>Q^{-1} = Q^T</m>, sehingga mencari invers <m>Q</m> cukup
+	  dengan menuliskan transposenya. Matriks dengan sifat ini sangat
+	  istimewa dan akan memegang peranan penting dalam pembahasan
+	  berikutnya. Oleh karena itu, kita akan memberinya nama khusus.
 	</p>
       </statement>
     </example>
@@ -1829,50 +1821,48 @@
     <definition>
       <statement>
 	<p>
-	  <idx> orthogonal matrix </idx>
-	  A square <m>m\times m</m> matrix <m>Q</m> whose columns form
-	  an orthonormal basis for <m>\real^m</m> is called <em>
-	  orthogonal</em>.  
+	  <idx> matriks ortogonal </idx>
+	  Matriks persegi <m>m\times m</m>, <m>Q</m>, yang kolom-kolomnya
+	  membentuk basis ortonormal bagi <m>\real^m</m> disebut
+	  <em>ortogonal</em>.
 	</p>
       </statement>
     </definition>
 
     <p>
-      This terminology can be a little confusing.  We call a basis
-      orthogonal if the basis vectors are orthogonal to one another.
-      However, a matrix is orthogonal if the columns are orthogonal to
-      one another and have unit length.  It pays to keep
-      this in mind
-      when reading statements about orthogonal bases and orthogonal
-      matrices.  In the meantime, we record the following
-      proposition. 
+      Terminologi ini dapat sedikit membingungkan. Kita menyebut sebuah
+      basis ortogonal jika vektor-vektor basisnya saling ortogonal.
+      Namun, sebuah matriks disebut ortogonal jika kolom-kolomnya saling
+      ortogonal dan memiliki panjang satuan. Hal ini perlu diingat ketika
+      membaca pernyataan mengenai basis ortogonal dan matriks ortogonal.
+      Sementara itu, kita catat proposisi berikut.
     </p>
 
     <proposition xml:id="prop-orthog-matrix">
       <statement>
 	<p>
-	  An orthogonal matrix <m>Q</m> is invertible and its inverse
-	  <m>Q^{-1} = Q^T</m>.
+	  Matriks ortogonal <m>Q</m> bersifat invertibel dan inversnya
+	  adalah <m>Q^{-1} = Q^T</m>.
 	</p>
       </statement>
     </proposition>
   </subsection>
   
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
     <p>
-      This section introduced orthogonal sets and the projection
-      formula that allows us to project vectors orthogonally onto a
-      subspace.
+      Bagian ini memperkenalkan himpunan ortogonal dan rumus proyeksi
+      yang memungkinkan kita memproyeksikan vektor secara ortogonal
+      pada suatu subruang.
       <ul>
 	<li>
 	  <p>
-	    Given an orthogonal set <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m>
-	    that spans an <m>n</m>-dimensional
-	    subspace <m>W</m> of <m>\real^m</m>, the orthogonal 
-	    projection of <m>\bvec</m> onto <m>W</m> is the vector in <m>W</m>
-	    closest to <m>\bvec</m> and may be written as
+	    Diberikan himpunan ortogonal
+	    <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m> yang merentang subruang
+	    berdimensi <m>n</m>, <m>W</m>, dari <m>\real^m</m>, proyeksi
+	    ortogonal <m>\bvec</m> pada <m>W</m> adalah vektor dalam
+	    <m>W</m> yang paling dekat dengan <m>\bvec</m> dan dapat ditulis sebagai
 	    <md>
 	      \bhat =
 	      \frac{\bvec\cdot\wvec_1}{\wvec_1\cdot\wvec_1}~\wvec_1 + 
@@ -1885,26 +1875,26 @@
 	  
 	<li>
 	  <p>
-	    If <m>\uvec_1,\uvec_2,\ldots,\uvec_n</m> is an
-	    orthonormal basis of <m>W</m> and <m>Q</m> is the matrix
-	    whose columns are <m>\uvec_i</m>, then the matrix <m>P=QQ^T</m>
-	    projects vectors orthogonally onto <m>W</m>. 
+	    Jika <m>\uvec_1,\uvec_2,\ldots,\uvec_n</m> adalah basis
+	    ortonormal bagi <m>W</m> dan <m>Q</m> adalah matriks yang
+	    kolom-kolomnya <m>\uvec_i</m>, maka matriks <m>P=QQ^T</m>
+	    memproyeksikan vektor secara ortogonal pada <m>W</m>.
 	  </p>
 	</li>
 	
 	<li>
 	  <p>
-	    If the columns of <m>Q</m> form an orthonormal basis for
-	    an <m>n</m>-dimensional subspace of <m>\real^m</m>, then
+	    Jika kolom-kolom <m>Q</m> membentuk basis ortonormal bagi
+	    subruang berdimensi <m>n</m> dari <m>\real^m</m>, maka
 	    <m>Q^TQ=I_n</m>.  
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    An orthogonal matrix <m>Q</m> is a square matrix whose
-	    columns form an orthonormal basis.  In this case,
-	    <m>QQ^T=Q^TQ = I</m> so that <m>Q^{-1} = Q^T</m>.
+	    Matriks ortogonal <m>Q</m> adalah matriks persegi yang
+	    kolom-kolomnya membentuk basis ortonormal. Dalam kasus ini,
+	    <m>QQ^T=Q^TQ = I</m>, sehingga <m>Q^{-1} = Q^T</m>.
 	  </p>
 	</li>
 	
@@ -1913,20 +1903,20 @@
 
     <exercise component="proteus"
               label="ula-proteus-6-3-determining-weights-from-dot-products">
-      <title>Determining weights from dot products</title>
+      <title>Menentukan bobot dari hasil kali titik</title>
       <statement>
         <p>
-          Suppose that <m>\{\vvec_1,\vvec_2,\vvec_3\}</m> is an
-          orthogonal basis of <m>\real^3</m>
-          and that <m>|\vvec_1|=5</m>, <m>|\vvec_2|=2</m>, and
-          <m>|\vvec_3|=3</m>.
-          Suppose that <m>\xvec</m> is a vector in <m>\real^3</m>
-          satisfying <m>\xvec\cdot \vvec_1=50</m>, <m>\xvec\cdot
-          \vvec_2=12</m>,
-          and <m>\xvec\cdot \vvec_3=-9</m>.
+          Misalkan <m>\{\vvec_1,\vvec_2,\vvec_3\}</m> adalah basis
+          ortogonal bagi <m>\real^3</m> dan
+          <m>|\vvec_1|=5</m>, <m>|\vvec_2|=2</m>, serta
+          <m>|\vvec_3|=3</m>. Misalkan <m>\xvec</m> adalah vektor
+          dalam <m>\real^3</m> yang memenuhi
+          <m>\xvec\cdot \vvec_1=50</m>,
+          <m>\xvec\cdot \vvec_2=12</m>, dan
+          <m>\xvec\cdot \vvec_3=-9</m>.
         </p>
         <p>
-          Fill in the weights:
+          Isilah bobot-bobot berikut:
           <blockquote>
             <m>\xvec =</m>
             <fillin answer="2"  width="1" mode="math"/> <m>\vvec_1+</m>
@@ -1956,55 +1946,53 @@
 
     <exercise component="proteus"
               label="ula-proteus-6-3-reasoning-orthog-basis">
-      <title>Reasoning about an orthogonal basis</title>
+      <title>Bernalar tentang basis ortogonal</title>
 
       <statement>
-        <p>Suppose that <m>\wvec_1,\wvec_2,\ldots,\wvec_6</m> is an
-        orthogonal set spanning a <m>6</m>-dimensional subspace
-        <m>W</m> of
-        <m>\real^9</m> and that
+        <p>Misalkan <m>\wvec_1,\wvec_2,\ldots,\wvec_6</m> adalah
+        himpunan ortogonal yang merentang subruang berdimensi <m>6</m>,
+        <m>W</m>, dari <m>\real^9</m>, dan
         <md>
           P = \begin{bmatrix}
           \wvec_1 \amp \wvec_2 \amp \ldots \amp \wvec_6
           \end{bmatrix}
         </md>.
-        Determine whether each of the following statements is Always
-        True, Never True, or Sometimes True.
+        Tentukan apakah setiap pernyataan berikut Selalu Benar, Tidak
+        Pernah Benar, atau Kadang-kadang Benar.
         </p>
       </statement>
 
       <cardsort>
         <match>
-          <premise><m>P^TP</m> is a diagonal matrix.</premise>
-          <premise>If <m>P^TP=I</m>, then
-          <m>\wvec_1,\ldots,\wvec_6</m> is an orthonormal set.
+          <premise><m>P^TP</m> adalah matriks diagonal.</premise>
+          <premise>Jika <m>P^TP=I</m>, maka
+          <m>\wvec_1,\ldots,\wvec_6</m> merupakan himpunan ortonormal.
           </premise>
           <premise><m>\dim\nul(P^T)=3</m>.</premise>
-          <response>Always True</response>
+          <response>Selalu Benar</response>
         </match>
         <match>
-          <premise><m>PP^T\bvec</m> is the orthogonal projection of
-          <m>\bvec</m> onto <m>W</m>.</premise>
-          <response>Sometimes True</response>
+          <premise><m>PP^T\bvec</m> adalah proyeksi ortogonal
+          <m>\bvec</m> pada <m>W</m>.</premise>
+          <response>Kadang-kadang Benar</response>
         </match>
         <match>
           <premise><m>PP^T=I.</m></premise>
-          <premise><m>P</m> is invertible.</premise>
+          <premise><m>P</m> invertibel.</premise>
           <premise><m>\dim\col(P)=3</m>.</premise>
           <premise><m>P^T\wvec_1=\zerovec</m>.</premise>
-          <response>Never True</response>
+          <response>Tidak Pernah Benar</response>
         </match>
       </cardsort>
     </exercise>
 
     <exercise component="proteus"
         label="ula-proteus-6-1-othogonalsort-v1">
-      <title>Determining orthogonality</title>
+      <title>Menentukan ortogonalitas</title>
       <statement>
-        <p>Determine whether each of the following sets of vectors is
-        orthonormal, orthogonal but not orthonormal, linearly
-        independent but not orthogonal, or not linearly
-        independent.</p>
+        <p>Tentukan apakah setiap himpunan vektor berikut bersifat
+        ortonormal, ortogonal tetapi tidak ortonormal, bebas linear
+        tetapi tidak ortogonal, atau tidak bebas linear.</p>
       </statement>
       <cardsort>
         <match>
@@ -2013,12 +2001,12 @@
           <premise><m>\threevec{1/\sqrt{3}}{1/\sqrt{3}}{1/\sqrt{3}},
           \threevec{1/\sqrt{2}}{-1/\sqrt{2}}{0},
           \threevec{0}{-1/\sqrt{2}}{1/\sqrt{2}}</m></premise>
-          <response><p>Linearly independent, not orthogonal</p></response>
+          <response><p>Bebas linear, tidak ortogonal</p></response>
         </match>
         <match>
           <premise><m>\threevec{1}{1}{0}, \threevec{-1}{1}{0},
           \threevec{0}{0}{2}</m></premise>
-          <response><p>Orthogonal, not orthonormal</p></response>
+          <response><p>Ortogonal, tidak ortonormal</p></response>
         </match>
         <match>
           <premise><m>\threevec{1}{0}{0}, \threevec{0}{1}{0},
@@ -2026,106 +2014,104 @@
           <premise><m>\threevec{1/\sqrt{2}}{0}{1/\sqrt{2}},
           \threevec{1/\sqrt{2}}{0}{-1/\sqrt{2}},
           \threevec{0}{1}{0}</m></premise>
-          <response><p>Orthonormal</p></response>
+          <response><p>Ortonormal</p></response>
         </match>
         <match>
           <premise><m>\threevec{1}{0}{-1}, \threevec{1}{0}{1},
           \threevec{0}{0}{0}</m></premise>
-          <response><p>Not linearly independent</p></response>
+          <response><p>Tidak bebas linear</p></response>
         </match>
       </cardsort>
     </exercise>
 
     <exercise component="proteus"
               label="ula-proteus-6-3-matching-orthog-proj">
-      <title>Reasoning about orthogonal projections</title>
+      <title>Bernalar tentang proyeksi ortogonal</title>
 
       <statement>
-        <p>Suppose that <m>W</m> is a <m>3</m>-dimensional subspace of
-        <m>\real^5</m>, that <m>\bvec</m> is a nonzero vector in
-        <m>\real^5</m>, and that <m>\bhat</m> is the orthogonal
-        projection of <m>\bvec</m> onto <m>W</m>. Suppose also that
-        <m>Q</m> is a matrix whose columns form an orthonormal basis
-        for <m>W</m>.
-        Determine whether
-        each of the following statements is Always True, Never True,
-        or Sometimes True.</p>
+        <p>Misalkan <m>W</m> adalah subruang berdimensi <m>3</m> dari
+        <m>\real^5</m>, <m>\bvec</m> adalah vektor tak nol dalam
+        <m>\real^5</m>, dan <m>\bhat</m> adalah proyeksi ortogonal
+        <m>\bvec</m> pada <m>W</m>. Misalkan pula bahwa <m>Q</m>
+        adalah matriks yang kolom-kolomnya membentuk basis ortonormal
+        bagi <m>W</m>. Tentukan apakah setiap pernyataan berikut Selalu
+        Benar, Tidak Pernah Benar, atau Kadang-kadang Benar.</p>
       </statement>
 
       <cardsort>
         <match>
-          <premise><m>\bhat</m> is the vector in <m>W</m> that is
-          closest to <m>\bvec</m>.</premise>
-          <premise><m>\bhat</m> is in <m>W</m>.</premise>
+          <premise><m>\bhat</m> adalah vektor dalam <m>W</m> yang
+          paling dekat dengan <m>\bvec</m>.</premise>
+          <premise><m>\bhat</m> berada dalam <m>W</m>.</premise>
           <premise><m>Q^T(\bvec-\bhat) = \zerovec</m>.</premise>
-          <premise>If <m>Q^T\bhat=\zerovec</m>, then <m>\bvec</m> is
-          in <m>W^\perp</m>.</premise>
+          <premise>Jika <m>Q^T\bhat=\zerovec</m>, maka <m>\bvec</m>
+          berada dalam <m>W^\perp</m>.</premise>
           <premise><m>QQ^T\bhat = \bhat</m>.</premise>
-          <response>Always True</response>
+          <response>Selalu Benar</response>
         </match>
 
         <match>
-          <premise>If <m>\bhat=\zerovec</m>, then <m>\bvec</m> is in
-          <m>W</m>. </premise>
+          <premise>Jika <m>\bhat=\zerovec</m>, maka <m>\bvec</m>
+          berada dalam <m>W</m>. </premise>
           <premise><m>Q^TQ\bvec=\bhat</m>.</premise>
-          <premise>If <m>\bvec=\bhat</m>, then <m>\bvec</m> is in
-          <m>W^\perp</m>.</premise>
-          <response>Never True</response>
+          <premise>Jika <m>\bvec=\bhat</m>, maka <m>\bvec</m> berada
+          dalam <m>W^\perp</m>.</premise>
+          <response>Tidak Pernah Benar</response>
         </match>
 
         <match>
-          <response>Sometimes True</response>
+          <response>Kadang-kadang Benar</response>
         </match>
       </cardsort>
     </exercise>
 
     <exercise component="proteus"
               label="ula-proteus-6-3-process-for-decomposing-a-vector">
-      <title>Writing a vector as a sum of a vector in <m>W</m> and a
-      vector orthogonal to <m>W</m></title>
+      <title>Menuliskan suatu vektor sebagai jumlah vektor dalam
+      <m>W</m> dan vektor yang ortogonal terhadap <m>W</m></title>
       <statement>
         <p>
-          Suppose <m>\{\wvec_1,\wvec_2,\wvec_3\}</m> is an orthogonal
-          basis of a subspace <m>W</m> of <m>\real^n</m>.  Create a
-          list of steps that will write a vector <m>\xvec</m> in
-          <m>\real^n</m> as <m>\xvec = \uvec+\vvec</m> where
-          <m>\uvec</m> is in <m>W</m> and <m>\vvec</m> is in
-          <m>W^\perp</m>.  Note that not all blocks will be used.
+          Misalkan <m>\{\wvec_1,\wvec_2,\wvec_3\}</m> adalah basis
+          ortogonal bagi suatu subruang <m>W</m> dari <m>\real^n</m>.
+          Susunlah daftar langkah yang akan menuliskan vektor
+          <m>\xvec</m> dalam <m>\real^n</m> sebagai
+          <m>\xvec = \uvec+\vvec</m>, dengan <m>\uvec</m> berada dalam
+          <m>W</m> dan <m>\vvec</m> berada dalam <m>W^\perp</m>.
+          Perhatikan bahwa tidak semua blok akan digunakan.
         </p>
       </statement>
 
       <blocks>
         <block>
-          <p>Divide each of the vectors <m>\wvec_1</m>,
-          <m>\wvec_2</m>, and <m>\wvec_3</m>
-          by its length to give an orthonormal basis
-          <m>\{\uvec_1,\uvec_2,\uvec_3\}</m> of <m>W</m>.</p>
+          <p>Bagilah setiap vektor <m>\wvec_1</m>, <m>\wvec_2</m>,
+          dan <m>\wvec_3</m> dengan panjangnya untuk memperoleh basis
+          ortonormal <m>\{\uvec_1,\uvec_2,\uvec_3\}</m> bagi <m>W</m>.</p>
         </block>
         <block>
-          <p>Let <m>Q = \begin{bmatrix} \uvec_1 &amp; \uvec_2 &amp; \uvec_3 \end{bmatrix}</m>.</p>
+          <p>Misalkan <m>Q = \begin{bmatrix} \uvec_1 &amp; \uvec_2 &amp; \uvec_3 \end{bmatrix}</m>.</p>
         </block>
         <block>
-          <p>Find <m>P = QQ^T</m>.</p>
+          <p>Carilah <m>P = QQ^T</m>.</p>
         </block>
         <block>
-          <p>Compute <m>\uvec = P\xvec</m>.</p>
+          <p>Hitunglah <m>\uvec = P\xvec</m>.</p>
         </block>
         <block>
-          <p>Compute <m>\vvec = \wvec - \uvec</m>.</p>
+          <p>Hitunglah <m>\vvec = \xvec - \uvec</m>.</p>
         </block>
         <block>
-          <p>Check that <m>\wvec = \uvec + \vvec</m>, <m>\uvec</m> is
-          in <m>W</m>,
-          and <m>\vvec</m> is in <m>W^\perp</m>.</p>
+          <p>Periksalah bahwa <m>\xvec = \uvec + \vvec</m>,
+          <m>\uvec</m> berada dalam <m>W</m>, dan <m>\vvec</m> berada
+          dalam <m>W^\perp</m>.</p>
         </block>
         <block correct="no">
-          <p>Let <m>Q = \begin{bmatrix} \wvec_1 &amp; \wvec_2 &amp; \wvec_3 \end{bmatrix}</m>.</p>
+          <p>Misalkan <m>Q = \begin{bmatrix} \wvec_1 &amp; \wvec_2 &amp; \wvec_3 \end{bmatrix}</m>.</p>
         </block>
         <block correct="no">
-          <p>Find <m>P = Q^TQ</m>.</p>
+          <p>Carilah <m>P = Q^TQ</m>.</p>
         </block>
         <block correct="no">
-          <p>Compute <m>\uvec = \xvec P</m>.</p>
+          <p>Hitunglah <m>\uvec = \xvec P</m>.</p>
         </block>
       </blocks>
     </exercise>
@@ -2135,4 +2121,3 @@
   <xi:include href="exercises/exercises6-3.xml" />
 	      
 </section>
-

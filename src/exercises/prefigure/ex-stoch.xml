@@ -13,14 +13,14 @@
     </network>
   </coordinates>
 
-  <annotations text="A sample transition diagram with unspecified transition probabilities">
+  <annotations text="Contoh diagram transisi dengan probabilitas transisi yang belum ditentukan">
     <annotation ref="node-1"
-                text="This is state P from which we can transition to Q or stay at P">
+                text="Ini adalah keadaan P; dari sini sistem dapat bertransisi ke Q atau tetap di P">
       <annotation ref="loop-1"/>
       <annotation ref="edge-1-2"/>
     </annotation>
     <annotation ref="node-2"
-                text="This is state Q from which we can transition to P or stay at Q">
+                text="Ini adalah keadaan Q; dari sini sistem dapat bertransisi ke P atau tetap di Q">
       <annotation ref="edge-2-1"/>
       <annotation ref="loop-2"/>
     </annotation>

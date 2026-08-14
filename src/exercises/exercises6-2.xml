@@ -5,8 +5,8 @@
   <exercise>
     <statement>
       <p>
-	Suppose that <m>W</m> is a subspace of <m>\real^4</m> with
-	basis 
+	Misalkan <m>W</m> adalah subruang dari <m>\real^4</m> dengan
+	basis
 	<md>
 	  \wvec_1=\fourvec{-2}22{-4},\hspace{24pt}
 	  \wvec_2=\fourvec{-2}35{-5}.
@@ -14,19 +14,19 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      What are the dimensions <m>\dim W</m> and <m>\dim
+	      Berapakah dimensi <m>\dim W</m> dan <m>\dim
 	      W^\perp</m>?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find a basis for <m>W^\perp</m>.
+	      Tentukan sebuah basis bagi <m>W^\perp</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Verify that each of the basis vectors for <m>W^\perp</m>
-	      are orthogonal to <m>\wvec_1</m> and <m>\wvec_2</m>.
+	      Verifikasikan bahwa setiap vektor basis bagi <m>W^\perp</m>
+	      ortogonal terhadap <m>\wvec_1</m> dan <m>\wvec_2</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -37,18 +37,18 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>\dim W = 2</m> and <m>\dim W^\perp = 2</m>.
+	      <m>\dim W = 2</m> dan <m>\dim W^\perp = 2</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>\vvec_1 = \fourvec{-2}{-3}10</m> and
+	      <m>\vvec_1 = \fourvec{-2}{-3}10</m> dan
 	      <m>\vvec_2=\fourvec{-1}101</m>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Use the dot product.
+	      Gunakan hasil kali titik.
 	    </p>
 	  </li>
 	</ol>
@@ -59,19 +59,19 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>\dim W = 2</m> and <m>\dim W^\perp = 4-2 = 2</m>.
+	      <m>\dim W = 2</m> dan <m>\dim W^\perp = 4-2 = 2</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>\vvec_1 = \fourvec{-2}{-3}10</m> and
+	      <m>\vvec_1 = \fourvec{-2}{-3}10</m> dan
 	      <m>\vvec_2=\fourvec{-1}101</m>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Verify that <m>\wvec_i\cdot\vvec_j = 0</m> for all
-	      <m>i</m> and <m>j</m>.
+	      Verifikasikan bahwa <m>\wvec_i\cdot\vvec_j = 0</m> untuk
+	      semua <m>i</m> dan <m>j</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -83,7 +83,7 @@
   <exercise>
     <statement>
       <p>
-	Consider the matrix
+	Perhatikan matriks
 	<m> A = \begin{bmatrix}
 	-1 \amp -2 \amp -2 \\
 	1 \amp 3 \amp 4 \\
@@ -92,13 +92,13 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find <m>\rank(A)</m> and a basis for <m>\col(A)</m>.
+	      Tentukan <m>\rank(A)</m> dan sebuah basis bagi <m>\col(A)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Determine the dimension of <m>\col(A)^\perp</m> and find
-	      a basis for it.
+	      Tentukan dimensi <m>\col(A)^\perp</m> dan carilah
+	      sebuah basis baginya.
 	    </p>
 	  </li>
 	</ol>
@@ -109,13 +109,13 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>\rank(A) = 2</m> and a basis for <m>\col(A)</m> is
-	      <m>\threevec{-1}12</m> and <m>\threevec{-2}31</m>
+	      <m>\rank(A) = 2</m> dan sebuah basis bagi <m>\col(A)</m> adalah
+	      <m>\threevec{-1}12</m> dan <m>\threevec{-2}31</m>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>\dim\col(A)^\perp = 1</m> with basis
+	      <m>\dim\col(A)^\perp = 1</m> dengan basis
 	      <m>\threevec531</m>.
 	    </p>
 	  </li>
@@ -132,19 +132,19 @@
 	      0 \amp 1 \amp 2 \\
 	      0 \amp 0 \amp 0
 	      \end{bmatrix}
-	      </m> so <m>\rank(A) = 2</m> since there are two pivot
-	      positions. 
-	      The reduced row echelon form shows that the third column
-	      is a linear combination of the first two so
-	      <m>\threevec{-1}12</m> and <m>\threevec{-2}31</m> form a
-	      basis for <m>\col(A)</m>.
+	      </m>, sehingga <m>\rank(A) = 2</m> karena terdapat dua
+	      posisi pivot. Bentuk eselon baris tereduksi menunjukkan
+	      bahwa kolom ketiga merupakan kombinasi linear dari dua
+	      kolom pertama, sehingga <m>\threevec{-1}12</m> dan
+	      <m>\threevec{-2}31</m> membentuk basis bagi <m>\col(A)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      We know that <m>\dim \col(A)^\perp = 3 - 2 = 1</m>.  To
-	      find a basis, solve the equation <m>A^T\xvec =
-	      \zerovec</m> to obtain <m>\threevec531</m>.
+	      Kita mengetahui bahwa <m>\dim \col(A)^\perp = 3 - 2 = 1</m>.
+	      Untuk mencari sebuah basis, selesaikan persamaan
+	      <m>A^T\xvec = \zerovec</m> sehingga diperoleh
+	      <m>\threevec531</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -155,32 +155,32 @@
   <exercise>
     <statement>
       <p>
-	Suppose that <m>W</m> is the subspace of <m>\real^4</m> defined
-	as the solution set of the equation
+	Misalkan <m>W</m> adalah subruang dari <m>\real^4</m> yang
+	didefinisikan sebagai himpunan solusi persamaan
 	<md>
 	  x_1 - 3x_2 + 5x_3 - 2x_4 = 0.
 	</md>
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      What are the dimensions <m>\dim W</m> and <m>\dim
+	      Berapakah dimensi <m>\dim W</m> dan <m>\dim
 	      W^\perp</m>? 
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find a basis for <m>W</m>.
+	      Tentukan sebuah basis bagi <m>W</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find a basis for <m>W^\perp</m>.
+	      Tentukan sebuah basis bagi <m>W^\perp</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      In general, how can you easily find a basis for
-	      <m>W^\perp</m> when <m>W</m> is defined by
+	      Secara umum, bagaimana cara mudah mencari sebuah basis
+	      bagi <m>W^\perp</m> ketika <m>W</m> didefinisikan oleh
 	      <md>
 		Ax_1+Bx_2+Cx_3+Dx_4 = 0?
 	      </md>
@@ -200,7 +200,7 @@
 	  <li>
 	    <p>
 	      <m>\fourvec3100</m>,
-	      <m>\fourvec{-5}010</m>, and <m>\fourvec2001</m>.
+	      <m>\fourvec{-5}010</m>, dan <m>\fourvec2001</m>.
 	    </p>
 	  </li>
 	  <li>
@@ -221,22 +221,23 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>W = \nul(B)</m> where <m>B = \begin{bmatrix}1 \amp -3
-	      \amp 5 \amp -2 \end{bmatrix}</m> so <m>\dim W = 4 -1
-	      =3</m>.  Therefore, <m>\dim W^\perp = 4-3 = 1</m>.
+	      <m>W = \nul(B)</m>, dengan <m>B = \begin{bmatrix}1 \amp -3
+	      \amp 5 \amp -2 \end{bmatrix}</m>, sehingga
+	      <m>\dim W = 4 -1 =3</m>. Oleh karena itu,
+	      <m>\dim W^\perp = 4-3 = 1</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      A basis for <m>W</m> is <m>\fourvec3100</m>,
-	      <m>\fourvec{-5}010</m>, and <m>\fourvec2001</m>.
+	      Sebuah basis bagi <m>W</m> adalah <m>\fourvec3100</m>,
+	      <m>\fourvec{-5}010</m>, dan <m>\fourvec2001</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Since every vector in <m>W</m> satisfies
-	      <m>\fourvec1{-3}5{-2}\cdot\xvec = 0</m>, a basis for
-	      <m>W^\perp</m> is <m>\fourvec1{-3}5{-2}</m>
+	      Karena setiap vektor di <m>W</m> memenuhi
+	      <m>\fourvec1{-3}5{-2}\cdot\xvec = 0</m>, sebuah basis bagi
+	      <m>W^\perp</m> adalah <m>\fourvec1{-3}5{-2}</m>.
 	    </p>
 	  </li>
 	  <li>
@@ -253,50 +254,50 @@
   <exercise>
     <statement>
       <p>
-	Determine whether the following statements are true or false
-	and explain your reasoning.
+	Tentukan apakah pernyataan-pernyataan berikut benar atau salah,
+	dan jelaskan penalaran Anda.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      If
+	      Jika
 	      <m>A=\begin{bmatrix}
 	      2 \amp 1 \\
 	      1 \amp 1 \\
 	      -3 \amp 1
-	      \end{bmatrix}</m>, then <m>\xvec=\threevec{4}{-5}1</m>
-	      is in <m>\col(A)^\perp</m>.
+	      \end{bmatrix}</m>, maka <m>\xvec=\threevec{4}{-5}1</m>
+	      berada di <m>\col(A)^\perp</m>.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      If <m>A</m> is a <m>2\times3</m> matrix and <m>B</m> is
-	      a <m>3\times4</m> matrix, then
-	      <m>(AB)^T = A^TB^T</m> is a <m>4\times2</m> matrix.
+	      Jika <m>A</m> adalah matriks <m>2\times3</m> dan <m>B</m>
+	      adalah matriks <m>3\times4</m>, maka
+	      <m>(AB)^T = A^TB^T</m> adalah matriks <m>4\times2</m>.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      If the columns of <m>A</m> are <m>\vvec_1</m>,
-	      <m>\vvec_2</m>, and <m>\vvec_3</m> and <m>A^T\xvec =
-	      \threevec{2}01</m>, then <m>\xvec</m> is orthogonal to
+	      Jika kolom-kolom <m>A</m> adalah <m>\vvec_1</m>,
+	      <m>\vvec_2</m>, dan <m>\vvec_3</m>, serta <m>A^T\xvec =
+	      \threevec{2}01</m>, maka <m>\xvec</m> ortogonal terhadap
 	      <m>\vvec_2</m>.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      If <m>A</m> is a <m>4\times 4</m> matrix with
-	      <m>\rank(A) = 3</m>, then <m>\col(A)^\perp</m> is a line
-	      in <m>\real^4</m>.
+	      Jika <m>A</m> adalah matriks <m>4\times 4</m> dengan
+	      <m>\rank(A) = 3</m>, maka <m>\col(A)^\perp</m> adalah
+	      sebuah garis di <m>\real^4</m>.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      If <m>A</m> is a <m>5\times 7</m> matrix with
-	      <m>\rank(A) = 5</m>, then <m>\rank(A^T) = 7</m>.
+	      Jika <m>A</m> adalah matriks <m>5\times 7</m> dengan
+	      <m>\rank(A) = 5</m>, maka <m>\rank(A^T) = 7</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -307,27 +308,27 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      True
+	      Benar
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False
+	      Salah
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True
+	      Benar
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True
+	      Benar
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False
+	      Salah
 	    </p>
 	  </li>
 	</ol>
@@ -338,31 +339,31 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      True, since <m>A^T\xvec=\zerovec</m>, <m>\xvec</m> is in
+	      Benar, karena <m>A^T\xvec=\zerovec</m>, <m>\xvec</m> berada di
 	      <m>\col(A)^\perp</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False, <m>(AB)^T</m> is a <m>4\times2</m> matrix, but it
-	      is given by <m>(AB)^T=B^TA^T</m>.
+	      Salah, <m>(AB)^T</m> adalah matriks <m>4\times2</m>, tetapi
+	      diberikan oleh <m>(AB)^T=B^TA^T</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True, because the second component of <m>A^T\xvec =
+	      Benar, karena komponen kedua dari <m>A^T\xvec =
 	      \vvec_2\cdot\xvec=0</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True, because <m>\dim\col(A)^\perp = 4-\dim\col(A) =
+	      Benar, karena <m>\dim\col(A)^\perp = 4-\dim\col(A) =
 	      4-3 = 1</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False, <m>\rank(A^T) = \rank(A) = 5</m>.
+	      Salah, <m>\rank(A^T) = \rank(A) = 5</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -374,8 +375,8 @@
   <exercise>
     <statement>
       <p>
-	Apply properties of matrix operations to simplify the
-	following expressions.
+	Terapkan sifat-sifat operasi matriks untuk menyederhanakan
+	ekspresi-ekspresi berikut.
 	<ol marker="a.">
 	  <li>
 	    <p>
@@ -457,18 +458,18 @@
   <exercise>
     <statement>
       <p>
-	A symmetric matrix <m>A</m> is one for which <m>A=A^T</m>.
+	Matriks simetris <m>A</m> adalah matriks yang memenuhi <m>A=A^T</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Explain why a symmetric matrix must be square.
+	      Jelaskan mengapa matriks simetris harus berbentuk persegi.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>A</m> and <m>B</m> are general matrices and
-	      <m>D</m> is a square diagonal matrix, which of the
-	      following matrices can you guarantee are symmetric?
+	      Jika <m>A</m> dan <m>B</m> adalah matriks umum, sedangkan
+	      <m>D</m> adalah matriks diagonal persegi, manakah di antara
+	      matriks berikut yang dapat dijamin simetris?
 	      <ol marker="1.">
 		<li>
 		  <p>
@@ -501,7 +502,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      They must have the same number of rows and columns.
+	      Matriks tersebut harus memiliki jumlah baris dan kolom yang sama.
 	    </p>
 	  </li>
 	  <li>
@@ -509,22 +510,22 @@
 	      <ol marker="1.">
 		<li>
 		  <p>
-		    Yes
+		    Ya
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    No
+		    Tidak
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    No
+		    Ya
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    Yes
+		    Ya
 		  </p>
 		</li>
 	      </ol>
@@ -538,9 +539,9 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      If <m>A</m> is an <m>m\times n</m> matrix, then
-	      <m>A^T</m> is <m>n\times m</m>  If these matrices are
-	      the same, then <m>m=n</m>.
+	      Jika <m>A</m> adalah matriks <m>m\times n</m>, maka
+	      <m>A^T</m> berukuran <m>n\times m</m>. Jika kedua
+	      matriks ini sama, maka <m>m=n</m>.
 	    </p>
 	  </li>
 	  <li>
@@ -548,25 +549,25 @@
 	      <ol marker="1.">
 		<li>
 		  <p>
-		    If <m>D</m> is diagonal, then <m>D^T = D</m>.
+		    Jika <m>D</m> diagonal, maka <m>D^T = D</m>.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    <m>(BAB^{-1})^T = (B^{-1})^TA^TB^T</m> so this
-		    matrix need not be symmetric.
+		    <m>(BAB^{-1})^T = (B^{-1})^TA^TB^T</m>, sehingga
+		    matriks ini belum tentu simetris.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    <m>(AA^T)^T = (A^T)^TA^T = AA^T</m> so this matrix
-		    is symmetric.
+		    <m>(AA^T)^T = (A^T)^TA^T = AA^T</m>, sehingga
+		    matriks ini simetris.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    <m>(BDB^T)^T = (B^T)^TD^TB^T = BDB^T</m> so this
-		    matrix is symmetric.
+		    <m>(BDB^T)^T = (B^T)^TD^TB^T = BDB^T</m>, sehingga
+		    matriks ini simetris.
 		  </p>
 		</li>
 	      </ol>
@@ -581,28 +582,28 @@
   <exercise>
     <statement>
       <p>
-	If <m>A</m> is a square matrix, remember that the
-	characteristic polynomial of <m>A</m> is <m>\det(A-\lambda
-	I)</m> and that the roots of the characteristic polynomial are
-	the eigenvalues of <m>A</m>.
+	Jika <m>A</m> adalah matriks persegi, ingat bahwa polinom
+	karakteristik <m>A</m> adalah <m>\det(A-\lambda I)</m> dan
+	akar-akar polinom karakteristik tersebut merupakan nilai eigen
+	dari <m>A</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Explain why <m>A</m> and <m>A^T</m> have the same
-	      characteristic polynomial.
+	      Jelaskan mengapa <m>A</m> dan <m>A^T</m> memiliki
+	      polinom karakteristik yang sama.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Explain why <m>A</m> and <m>A^T</m> have the same set of 
-	      eigenvalues.
+	      Jelaskan mengapa <m>A</m> dan <m>A^T</m> memiliki
+	      himpunan nilai eigen yang sama.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Suppose that <m>A</m> is diagonalizable with
-	      diagonalization <m>A=PDP^{-1}</m>.  Explain why
-	      <m>A^T</m> is diagonalizable and find a diagonalization. 
+	      Misalkan <m>A</m> dapat didiagonalkan dengan diagonalisasi
+	      <m>A=PDP^{-1}</m>. Jelaskan mengapa <m>A^T</m> dapat
+	      didiagonalkan dan tentukan suatu diagonalisasinya.
 	    </p>
 	  </li>
 	</ol>
@@ -613,12 +614,12 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Use properties of the matrix transpose.
+	      Gunakan sifat-sifat transpos matriks.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Because they have the same characteristic polynomial.
+	      Karena keduanya memiliki polinom karakteristik yang sama.
 	    </p>
 	  </li>
 	  <li>
@@ -634,17 +635,17 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>(A-\lambda I)^T = A^T - \lambda I</m> and therefore
+	      <m>(A-\lambda I)^T = A^T - \lambda I</m>, sehingga
 	      <m>\det(A^T-\lambda I) = \det[(A-\lambda I)^T] =
 	      \det(A-\lambda I)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The eigenvalues of a matrix are given by the roots of
-	      its characteristic polynomial.  Since <m>A</m> and
-	      <m>A^T</m> have the same characteristic polynomial, they
-	      have the same eigenvalues.
+	      Nilai eigen suatu matriks diberikan oleh akar-akar polinom
+	      karakteristiknya. Karena <m>A</m> dan <m>A^T</m> memiliki
+	      polinom karakteristik yang sama, keduanya memiliki nilai
+	      eigen yang sama.
 	    </p>
 	  </li>
 	  <li>
@@ -661,14 +662,13 @@
   <exercise>
     <statement>
       <p>
-	This exercise introduces a version of the Pythagorean theorem
-	that we'll use later.
+	Latihan ini memperkenalkan suatu bentuk teorema Pythagoras yang
+	akan kita gunakan kemudian.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Suppose that <m>\vvec</m> and <m>\wvec</m> are
-	      orthogonal to one another.  Use the dot product to
-	      explain why 
+	      Misalkan <m>\vvec</m> dan <m>\wvec</m> saling
+	      ortogonal. Gunakan hasil kali titik untuk menjelaskan mengapa
 	      <md>
 		\len{\vvec+\wvec}^2 = \len{\vvec}^2 + \len{\wvec}^2.
 	      </md>
@@ -676,17 +676,16 @@
 	  </li>
 	  <li>
 	    <p>
-	      Suppose that <m>W</m> is a subspace of <m>\real^m</m>
-	      and that <m>\zvec</m> is a vector in <m>\real^m</m> for
-	      which
+	      Misalkan <m>W</m> adalah subruang dari <m>\real^m</m>
+	      dan <m>\zvec</m> adalah vektor di <m>\real^m</m> yang
+	      memenuhi
 	      <md>\zvec = \xvec + \yvec,</md>
-	      where <m>\xvec</m>
-	      is in <m>W</m> and <m>\yvec</m> is in <m>W^\perp</m>.
-	      Explain why
+	      dengan <m>\xvec</m> berada di <m>W</m> dan <m>\yvec</m>
+	      berada di <m>W^\perp</m>. Jelaskan mengapa
 	      <md>
 		\len{\zvec}^2 = \len{\xvec}^2 + \len{\yvec}^2,
 	      </md>
-	      which is an expression of the Pythagorean theorem.
+	      yang merupakan salah satu bentuk teorema Pythagoras.
 	    </p>
 	  </li>
 	</ol>
@@ -703,7 +702,7 @@
 	  </li>
 	  <li>
 	    <p>
-	      Because <m>\xvec</m> and <m>\yvec</m> are orthogonal.
+	      Karena <m>\xvec</m> dan <m>\yvec</m> saling ortogonal.
 	    </p>
 	  </li>
 	</ol>
@@ -721,7 +720,7 @@
 	  </li>
 	  <li>
 	    <p>
-	      Because <m>\xvec</m> and <m>\yvec</m> are orthogonal.
+	      Karena <m>\xvec</m> dan <m>\yvec</m> saling ortogonal.
 	    </p>
 	  </li>
 	</ol>
@@ -732,48 +731,47 @@
   <exercise>
     <statement>
       <p>
-	In the next chapter, symmetric matrices---that is, matrices for
-	which <m>A=A^T</m>---play an important role.  It turns out that
-	eigenvectors of a symmetric matrix that are associated to
-	different eigenvalues are orthogonal.  We will explain this
-	fact in this exercise.
+	Dalam bab berikut, matriks simetris---yaitu matriks yang memenuhi
+	<m>A=A^T</m>---memegang peranan penting. Ternyata, vektor-vektor
+	eigen suatu matriks simetris yang berkaitan dengan nilai eigen
+	berbeda saling ortogonal. Kita akan menjelaskan fakta ini dalam
+	latihan ini.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Viewing a vector as a matrix having one column, we may
-	      write <m>\xvec\cdot\yvec = 
-	      \xvec^T\yvec</m>.
-	      If <m>A</m> is a matrix,
-	      explain why <m>\xvec\cdot (A\yvec) = (A^T\xvec) \cdot
+	      Dengan memandang vektor sebagai matriks yang memiliki satu
+	      kolom, kita dapat menuliskan <m>\xvec\cdot\yvec =
+	      \xvec^T\yvec</m>. Jika <m>A</m> adalah suatu matriks,
+	      jelaskan mengapa <m>\xvec\cdot (A\yvec) = (A^T\xvec) \cdot
 	      \yvec</m>. 
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      We have seen that the matrix
+	      Kita telah melihat bahwa matriks
 	      <m>A=\begin{bmatrix}
 	      1 \amp 2 \\
 	      2 \amp 1 
 	      \end{bmatrix}
-	      </m> has eigenvectors <m>\vvec_1=\twovec11</m>, with
-	      associated eigenvalue <m>\lambda_1=3</m>, and <m>\vvec_2
-	      = \twovec{1}{-1}</m>, with associated eigenvalue
-	      <m>\lambda_2 = -1</m>.  Verify that <m>A</m> is
-	      symmetric and that <m>\vvec_1</m> and
-	      <m>\vvec_2</m> are orthogonal.
+	      </m> memiliki vektor eigen <m>\vvec_1=\twovec11</m> dengan
+	      nilai eigen terkait <m>\lambda_1=3</m>, serta
+	      <m>\vvec_2 = \twovec{1}{-1}</m> dengan nilai eigen terkait
+	      <m>\lambda_2 = -1</m>. Verifikasikan bahwa <m>A</m>
+	      simetris dan bahwa <m>\vvec_1</m> serta <m>\vvec_2</m>
+	      saling ortogonal.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      Suppose that <m>A</m> is a general symmetric matrix and
-	      that <m>\vvec_1</m> is an eigenvector associated to
-	      eigenvalue <m>\lambda_1</m> and that <m>\vvec_2</m> is
-	      an eigenvector associated to a different eigenvalue
-	      <m>\lambda_2</m>.  Beginning with <m>\vvec_1\cdot
-	      (A\vvec_2)</m>, apply the identity from the first part
-	      of this exercise to explain why <m>\vvec_1</m> and
-	      <m>\vvec_2</m> are orthogonal.
+	      Misalkan <m>A</m> adalah matriks simetris umum,
+	      <m>\vvec_1</m> merupakan vektor eigen yang berkaitan
+	      dengan nilai eigen <m>\lambda_1</m>, dan <m>\vvec_2</m>
+	      merupakan vektor eigen yang berkaitan dengan nilai eigen
+	      berbeda <m>\lambda_2</m>. Dengan memulai dari
+	      <m>\vvec_1\cdot (A\vvec_2)</m>, terapkan identitas dari
+	      bagian pertama latihan ini untuk menjelaskan mengapa
+	      <m>\vvec_1</m> dan <m>\vvec_2</m> saling ortogonal.
 	    </p>
 	  </li>
 	</ol>
@@ -785,18 +783,18 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Use properties of the transpose.
+	      Gunakan sifat-sifat transpos.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Compute the dot product of <m>\vvec_1</m> and
+	      Hitung hasil kali titik <m>\vvec_1</m> dan
 	      <m>\vvec_2</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      It follows that
+	      Diperoleh bahwa
 	      <m>(\lambda_1-\lambda_2)\vvec_1\cdot\vvec_2 = 0</m>
 	    </p>
 	  </li>
@@ -814,7 +812,7 @@
 	  </li>
 	  <li>
 	    <p>
-	      <m>A^T = A</m> and <m>\vvec_1\cdot\vvec_2=0</m>.
+	      <m>A^T = A</m> dan <m>\vvec_1\cdot\vvec_2=0</m>.
 	    </p>
 	  </li>
 	  <li>
@@ -832,7 +830,7 @@
 		  (\lambda_1-\lambda_2)\vvec_1\cdot\vvec_2\amp{}={} 0
 		</mrow>
 	      </md>
-	      so <m>\vvec_1\cdot\vvec_2=0</m> since
+	      sehingga <m>\vvec_1\cdot\vvec_2=0</m> karena
 	      <m>\lambda_1-\lambda_2\neq 0</m>.
 	    </p>
 	  </li>
@@ -845,31 +843,33 @@
   <exercise>
     <statement>
       <p>
-	Given an <m>m\times n</m> matrix <m>A</m>, the <em>row
-	space</em> of <m>A</m> is the column space of <m>A^T</m>;
-	that is, <m>\row(A) = \col(A^T)</m>.
+	Diberikan matriks <m>m\times n</m> <m>A</m>, <em>ruang
+	baris</em> dari <m>A</m> adalah ruang kolom <m>A^T</m>;
+	yaitu, <m>\row(A) = \col(A^T)</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Suppose that <m>A</m> is a <m>7\times 15</m> matrix.
-	      For what <m>p</m> is <m>\row(A)</m> a subspace of
+	      Misalkan <m>A</m> adalah matriks <m>7\times 15</m>.
+	      Untuk nilai <m>p</m> berapakah <m>\row(A)</m> merupakan
+	      subruang dari
 	      <m>\real^p</m>?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      How can <xref ref="prop-col-orthog" /> help us describe 
+	      Bagaimana <xref ref="prop-col-orthog" /> dapat membantu kita
+	      mendeskripsikan
 	      <m>\row(A)^\perp</m>? 
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Suppose that
+	      Misalkan
 	      <m>A = \begin{bmatrix}
 	      -1 \amp -2 \amp 2 \amp 1 \\
 	      2 \amp 4 \amp -1 \amp 5 \\
 	      1 \amp 2 \amp 0 \amp 3
-	      \end{bmatrix}</m>.  Find bases for <m>\row(A)</m> and
+	      \end{bmatrix}</m>. Tentukan basis bagi <m>\row(A)</m> dan
 	      <m>\row(A)^\perp</m>.
 	    </p>
 	  </li>
@@ -887,15 +887,15 @@
 	  </li>
 	  <li>
 	    <p>
-	      <m>\row(A)^\perp = \
+	      <m>\row(A)^\perp =
 	      \nul(A)</m>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      A basis for <m>\row(A)</m> are the
-	      three rows of <m>A</m>.  A basis for <m>\row(A)^\perp =
-	      \nul(A)</m> is <m>\fourvec{-2}100</m>.
+	      Sebuah basis bagi <m>\row(A)</m> terdiri atas tiga baris
+	      <m>A</m>. Sebuah basis bagi <m>\row(A)^\perp =
+	      \nul(A)</m> adalah <m>\fourvec{-2}100</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -906,8 +906,9 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Since <m>A^T</m> is <m>15\times7</m>, it follows that
-	      <m>\row(A)=\col(A^T)</m> is a subspace of <m>\real^{15}</m>.
+	      Karena <m>A^T</m> berukuran <m>15\times7</m>, diperoleh
+	      bahwa <m>\row(A)=\col(A^T)</m> merupakan subruang dari
+	      <m>\real^{15}</m>.
 	    </p>
 	  </li>
 	  <li>
@@ -918,10 +919,11 @@
 	  </li>
 	  <li>
 	    <p>
-	      <m>\rank(A) = 3</m> so <m>\rank(A^T)=\dim\col(A^T) =
-	      \dim\row(A) = 3</m>.  A basis for <m>\row(A)</m> are the
-	      three rows of <m>A</m>.  <m>\row(A)^\perp = \nul(A)</m> is
-	      one-dimensional with basis <m>\fourvec{-2}100</m>.
+	      <m>\rank(A) = 3</m>, sehingga <m>\rank(A^T)=\dim\col(A^T) =
+	      \dim\row(A) = 3</m>. Sebuah basis bagi <m>\row(A)</m>
+	      terdiri atas tiga baris <m>A</m>. <m>\row(A)^\perp =
+	      \nul(A)</m> berdimensi satu dengan basis
+	      <m>\fourvec{-2}100</m>.
 	    </p>
 	  </li>
 	</ol>

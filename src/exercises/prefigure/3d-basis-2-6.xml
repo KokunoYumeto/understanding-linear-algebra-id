@@ -39,23 +39,23 @@
     </vector>
   </transform>
 
-  <annotations text="The vectors e one, e two, and e three drawn in three dimensions.">
+  <annotations text="Vektor e satu, e dua, dan e tiga digambar pada sistem koordinat tiga dimensi.">
     <annotation ref="axes"
-                text="A set of three dimensional coordinate axes">
+                text="Sumbu x, y, dan z bertemu di titik asal dan membentuk sistem koordinat tiga dimensi">
       <annotation ref="x-axis"/>
       <annotation ref="y-axis"/>
       <annotation ref="z-axis"/>
     </annotation>
     <annotation ref="e1"
-                text="The vector e one has length one and points along the x axis">
+                text="Vektor e satu sama dengan satu nol nol, panjangnya satu, dan searah sumbu x positif">
       <annotation ref="x-axis"/>
     </annotation>
     <annotation ref="e2"
-                text="The vector e two has length one and points along the y axis">
+                text="Vektor e dua sama dengan nol satu nol, panjangnya satu, dan searah sumbu y positif">
       <annotation ref="y-axis"/>
     </annotation>
     <annotation ref="e3"
-                text="The vector e three has length one and points along the z axis">
+                text="Vektor e tiga sama dengan nol nol satu, panjangnya satu, dan searah sumbu z positif">
       <annotation ref="z-axis"/>
     </annotation>
   </annotations>

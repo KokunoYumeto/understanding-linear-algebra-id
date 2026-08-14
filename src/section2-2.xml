@@ -4,43 +4,44 @@
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    Matrix multiplication and linear combinations
+    Perkalian matriks dan kombinasi linear
   </title>
 
   <introduction>
     <p>
-      The previous section introduced vectors and linear combinations
-      and demonstrated how they provide a way to think about linear
-      systems geometrically.  In particular, we saw that the vector
-      <m>\bvec</m> is a linear combination of the vectors
-      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> precisely when the linear
-      system corresponding to the augmented matrix
+      Bagian sebelumnya memperkenalkan vektor dan kombinasi linear serta
+      menunjukkan bagaimana keduanya menyediakan cara untuk memikirkan
+      sistem linear secara geometris. Secara khusus, kita melihat bahwa
+      vektor <m>\bvec</m> merupakan kombinasi linear dari vektor-vektor
+      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> tepat ketika sistem linear
+      yang bersesuaian dengan matriks diperbesar
       <md>
 	\left[\begin{array}{rrrr|r}
 	\vvec_1 \amp \vvec_2 \amp \cdots \amp \vvec_n \amp \bvec
 	\end{array}\right]
       </md>
-      is consistent.
+      konsisten.
     </p>
 
     <p>
-      Our goal in this section is to introduce matrix
-      multiplication, another algebraic operation that deepens the
-      connection between linear 
-      systems and linear combinations.  
+      Tujuan kita dalam bagian ini adalah memperkenalkan perkalian
+      matriks, suatu operasi aljabar lain yang memperdalam kaitan antara
+      sistem linear dan kombinasi linear.
     </p>
     
   </introduction>
 
   <subsection>
-    <title> Scalar multiplication and addition of matrices </title>
+    <title> Perkalian skalar dan penjumlahan matriks </title>
 
     <p>
-      <idx>matrix, shape</idx>
-      We first thought of a matrix as a rectangular array of numbers.
-      If we say that the <em>shape</em> of a matrix is <m>m\times
-      n</m>, we mean that it has <m>m</m> rows and <m>n</m> columns.
-      For instance, the shape of the matrix below is <m>3\times4</m>:
+      <idx>matriks, ukuran</idx>
+      Mula-mula kita memandang matriks sebagai susunan bilangan berbentuk
+      persegi panjang. Jika kita mengatakan bahwa <em>ukuran</em> suatu
+      matriks adalah <m>m\times
+      n</m>, maksudnya matriks tersebut memiliki <m>m</m> baris dan
+      <m>n</m> kolom. Sebagai contoh, ukuran matriks di
+      bawah ini adalah <m>3\times4</m>:
       <md>
 	\left[
 	\begin{array}{rrrr}
@@ -53,8 +54,9 @@
     </p>
 
     <p>
-      We may also think of the columns of a matrix as a set of
-      vectors.  For instance, the matrix above may be represented as
+      Kita juga dapat memandang kolom-kolom suatu matriks sebagai
+      sekumpulan vektor. Sebagai contoh, matriks di atas dapat
+      direpresentasikan sebagai
       <md>
 	\left[
 	\begin{array}{rrrr}
@@ -62,24 +64,24 @@
 	\end{array}
 	\right]
       </md>
-      where
+      dengan
       <md>
 	\vvec_1=\left[\begin{array}{r}0\\3\\2\\ \end{array}\right],
 	\vvec_2=\left[\begin{array}{r}4\\-1\\0\\ \end{array}\right],
 	\vvec_3=\left[\begin{array}{r}-3\\2\\-1\\ \end{array}\right],
 	\vvec_4=\left[\begin{array}{r}1\\0\\1\\ \end{array}\right]
       </md>.
-	In this way, we see that the <m>3\times 4</m> matrix is
-	equivalent to an ordered set of 4 vectors in <m>\real^3</m>.
+	Dengan cara ini, kita melihat bahwa matriks <m>3\times 4</m>
+	ekuivalen dengan himpunan terurut yang terdiri atas 4 vektor dalam
+	<m>\real^3</m>.
     </p>
 
     <p>
-      <idx> matrix, addition </idx>
-      <idx> matrix, scalar multiplication </idx>
-      This means that we may define scalar multiplication and matrix
-      addition operations using the corresponding column-wise vector
-      operations.
-      For instance,
+      <idx> matriks, penjumlahan </idx>
+      <idx> matriks, perkalian skalar </idx>
+      Ini berarti bahwa kita dapat mendefinisikan operasi perkalian
+      skalar dan penjumlahan matriks menggunakan operasi vektor per kolom
+      yang bersesuaian. Sebagai contoh,
       <md>
 	\begin{aligned}
 	c\left[\begin{array}{rrrr}
@@ -112,11 +114,11 @@
     </p>
 
     <exploration label="ula-preview-2-2">
-      <title> Matrix operations </title>
+      <title> Operasi matriks </title>
 
       <task label="ula-preview-2-2-a">
         <statement>
-	  <p> Compute the scalar multiple
+	  <p> Hitunglah kelipatan skalar
 	  <md>
 	    -3\left[
 	    \begin{array}{rrr}
@@ -150,7 +152,7 @@
 
       <task label="ula-preview-2-2-b">
         <statement>
-	  <p> Find the sum
+	  <p> Tentukan jumlah
 	  <md>
 	    \left[
 	    \begin{array}{rr}
@@ -161,7 +163,7 @@
 	    \right]
 	    +
 	    \left[
-	    \begin{array}{rrr}
+	    \begin{array}{rr}
 	    4 \amp -1 \\
 	    -2 \amp 2 \\
 	    1 \amp 1 \\
@@ -195,31 +197,31 @@
 
       <task label="ula-preview-2-2-c">
         <statement>
-	  <p> Suppose that <m>A</m> and <m>B</m> are two matrices.
-	  What do we need to know about their shapes before we can
-	  form the sum <m>A+B</m>? </p>
+	  <p> Misalkan <m>A</m> dan <m>B</m> adalah dua matriks.
+	  Apa yang perlu kita ketahui mengenai ukurannya sebelum kita dapat
+	  membentuk jumlah <m>A+B</m>? </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
 	  <p>
-	    The shapes must be the same.
+	    Ukurannya harus sama.
 	  </p>
         </answer>
         <solution>
 	  <p>
-	    The shapes must be the same.
+	    Ukurannya harus sama.
 	  </p>
         </solution>
       </task>
 
       <task label="ula-preview-2-2-d">
         <statement>
-	  <p> The matrix <m>I_n</m>, which we call the <em>
-	  identity </em> matrix, is the <m>n\times n</m> matrix whose
-	  entries are zero except for the diagonal entries, all of which
-	  are 1.
-          <idx> matrix, identity </idx>
-          For instance,
+	  <p> Matriks <m>I_n</m>, yang kita sebut matriks <em>
+	  identitas </em>, adalah matriks <m>n\times n</m> yang semua
+	  entrinya bernilai nol kecuali entri-entri diagonalnya, yang semuanya
+	  bernilai 1.
+          <idx> matriks, identitas </idx>
+          Sebagai contoh,
 	  <md>
 	    I_3 =
 	    \left[
@@ -230,19 +232,19 @@
 	    \end{array}
 	    \right]
 	    </md>.
-	    If we can form the sum <m>A+I_n</m>, what must be true about the
-	    matrix <m>A</m>?
+	    Jika kita dapat membentuk jumlah <m>A+I_n</m>, apa yang harus
+	    berlaku bagi matriks <m>A</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
 	  <p>
-	    The shape of <m>A</m> must be <m>n\times n</m>.
+	    Ukuran <m>A</m> harus <m>n\times n</m>.
 	  </p>
         </answer>
         <solution>
 	  <p>
-	    The shape of <m>A</m> must be <m>n\times n</m>.
+	    Ukuran <m>A</m> harus <m>n\times n</m>.
 	  </p>
         </solution>
       </task>
@@ -250,7 +252,7 @@
       <task label="ula-preview-2-2-e">
         <statement>
 	  <p>
-	    Find the matrix <m> A - 2I_3</m> where
+	    Tentukan matriks <m> A - 2I_3</m> dengan
 	    <md>
 	      A =
 	      \left[
@@ -291,14 +293,14 @@
       <task component="rs-preview">
         <query label="ula-preview-2-2-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin dengan materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -306,8 +308,8 @@
       <task component="rs-preview"
             label="ula-preview-2-2-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          terhadap materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -315,31 +317,32 @@
     </exploration>
 
     <p>
-      As this preview activity shows, the operations of scalar
-      multiplication and addition of matrices are natural extensions
-      of their vector counterparts.  Some care, however, is required
-      when adding matrices.  Since we need the same number of vectors
-      to add and since those vectors must be of the same dimension, two
-      matrices must have the same shape if we wish to
-      form their sum.
+      Seperti ditunjukkan oleh aktivitas pratinjau ini, operasi perkalian
+      skalar dan penjumlahan matriks merupakan perluasan alami dari
+      operasi yang bersesuaian pada vektor. Namun, kita perlu berhati-hati
+      saat menjumlahkan matriks. Karena matriks-matriks yang dijumlahkan
+      harus memuat jumlah vektor yang sama dan vektor-vektor tersebut
+      harus berdimensi sama, dua matriks harus berukuran sama jika kita
+      ingin membentuk jumlahnya.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> Matrix-vector multiplication and linear combinations </title>
+    <title> Perkalian matriks-vektor dan kombinasi linear </title>
 
     <p>
-      A more important operation will be matrix multiplication as it
-      allows us to compactly express linear systems.  We now
-      introduce the product of a matrix and a vector with an example.
+      Operasi yang lebih penting adalah perkalian matriks karena operasi
+      ini memungkinkan kita menyatakan sistem linear secara ringkas.
+      Sekarang kita memperkenalkan hasil kali matriks dan vektor melalui
+      sebuah contoh.
     </p>
 
     <example>
-      <title> Matrix-vector multiplication </title>
+      <title> Perkalian matriks-vektor </title>
       <statement>
 	<p>
-	Suppose we have the matrix <m>A</m> and vector <m>\xvec</m>:
+	Misalkan kita memiliki matriks <m>A</m> dan vektor <m>\xvec</m>:
 	<md>
 	  A = \left[\begin{array}{rr}
 	  -2 \amp 3 \\
@@ -349,9 +352,9 @@
 	  \xvec = \left[\begin{array}{r}
 	  2 \\ 3 \\ \end{array}\right]
 	</md>.
-	Their product will be defined to be the linear combination of
-	the columns of <m>A</m> using the components of <m>\xvec</m>
-	as weights.  This means that
+	Hasil kalinya didefinisikan sebagai kombinasi linear dari
+	kolom-kolom <m>A</m> dengan menggunakan komponen-komponen
+	<m>\xvec</m> sebagai bobot. Ini berarti bahwa
 	<md>
 	  \begin{aligned}
 	  A\xvec = 
@@ -375,41 +378,40 @@
 	</p>
 
 	<p>
-	  Because <m>A</m> has two columns, we
-	  need two weights to form a linear combination of those
-	  columns, which means that <m>\xvec</m> must have two
-	  components.  
-	  In other words, the number of columns of <m>A</m> must equal
-	  the dimension of the vector <m>\xvec</m>.
+	  Karena <m>A</m> memiliki dua kolom, kita memerlukan dua bobot
+	  untuk membentuk kombinasi linear dari kolom-kolom tersebut, yang
+	  berarti bahwa <m>\xvec</m> harus memiliki dua komponen.
+	  Dengan kata lain, banyaknya kolom <m>A</m> harus sama dengan
+	  dimensi vektor <m>\xvec</m>.
 	</p>
 
 	<p>
-	  Similarly, the columns of <m>A</m> are 3-dimensional
-	  so any linear combination of them is 3-dimensional as well.
-	  Therefore, <m> A\xvec</m> will be 3-dimensional.
+	  Demikian pula, kolom-kolom <m>A</m> berdimensi 3 sehingga setiap
+	  kombinasi linearnya juga berdimensi 3. Oleh karena itu,
+	  <m> A\xvec</m> akan berdimensi 3.
 	</p>
 
 	<p>
-	  We then see that if <m>A</m> is a <m>3\times2</m> matrix,
-	  <m>\xvec</m> must be a 2-dimensional vector and
-	  <m>A\xvec</m> will be 3-dimensional.
+	  Dengan demikian, kita melihat bahwa jika <m>A</m> adalah matriks
+	  <m>3\times2</m>, maka <m>\xvec</m> harus berupa vektor berdimensi 2
+	  dan <m>A\xvec</m> akan berdimensi 3.
 	</p>
       </statement>
     </example>
 
     <p>
-      More generally, we have the following definition.
+      Secara lebih umum, kita memiliki definisi berikut.
     </p>
 
     <definition>
-      <title> Matrix-vector multiplication</title>
-      <idx> matrix-vector multiplication </idx>
+      <title> Perkalian matriks-vektor</title>
+      <idx> perkalian matriks-vektor </idx>
       <statement>
 	<p>
-	  The product of a matrix <m>A</m> by a vector
-	  <m>\xvec</m> will be the linear combination of the columns of
-	  <m>A</m> using the components of <m>\xvec</m> as weights.
-	  More specifically, if
+	  Hasil kali suatu matriks <m>A</m> dengan vektor <m>\xvec</m>
+	  adalah kombinasi linear dari kolom-kolom <m>A</m> dengan
+	  menggunakan komponen-komponen <m>\xvec</m> sebagai bobot.
+	  Lebih tepatnya, jika
 	  <md>
 	    A=\left[\begin{array}{rrrr}
 	    \vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n
@@ -417,32 +419,31 @@
 	    \xvec = \left[\begin{array}{r}
 	    c_1 \\ c_2 \\ \vdots \\ c_n \end{array}\right],
 	  </md>
-	  then
+	  maka
 	  <md>
 	    A\xvec = c_1\vvec_1 + c_2\vvec_2 + \ldots + c_n\vvec_n
 	    </md>.
 	</p>
 	
 	<p>
-	  If <m>A</m> is an <m>m\times n</m> matrix, then <m>\xvec</m>
-	  must be an <m>n</m>-dimensional vector, and the product
-	  <m>A\xvec</m> will be an <m>m</m>-dimensional vector.
+	  Jika <m>A</m> adalah matriks <m>m\times n</m>, maka <m>\xvec</m>
+	  harus berupa vektor berdimensi <m>n</m>, dan hasil kali
+	  <m>A\xvec</m> akan berupa vektor berdimensi <m>m</m>.
 	</p>
       </statement>
     </definition>
 
     <p>
-      The next activity explores some properties of matrix
-      multiplication. 
+      Aktivitas berikut menelaah beberapa sifat perkalian matriks.
     </p>
 
     <activity>
-      <title> Matrix-vector multiplication </title>
+      <title> Perkalian matriks-vektor </title>
 
       <statement><p>
       <ol marker="a.">
 	<li xml:id = "li-example-product"> <p>
-	  Find the matrix product
+	  Tentukan hasil kali matriks
 	  <md>
 	    \left[
 	    \begin{array}{rrrr}
@@ -460,7 +461,7 @@
 	</p></li>
 
 	<li> <p>
-	  Suppose that <m>A</m> is the matrix
+	  Misalkan <m>A</m> adalah matriks
 	  <md>
 	    \left[
 	    \begin{array}{rrr}
@@ -471,32 +472,31 @@
 	    \end{array}
 	    \right]
 	  </md>.
-	  If <m>A\xvec</m> is defined, what is the dimension of the
-	  vector <m>\xvec</m> and what is the dimension of
-	  <m>A\xvec</m>?  
+	  Jika <m>A\xvec</m> terdefinisi, berapakah dimensi vektor
+	  <m>\xvec</m> dan berapakah dimensi <m>A\xvec</m>?
 	</p></li>
 
 	<li> <p>
-	  A vector whose entries are all zero is denoted by
-	  <m>\zerovec</m>.  If <m>A</m> is a matrix, what is the
-	  product <m>A\zerovec</m>?  
+	  Vektor yang semua entrinya bernilai nol dinotasikan dengan
+	  <m>\zerovec</m>. Jika <m>A</m> adalah matriks, berapakah hasil
+	  kali <m>A\zerovec</m>?
 	</p> </li>
 
 	<li><p>
-	  Suppose that <m>I = \left[\begin{array}{rrr}
+	  Misalkan <m>I = \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
 	  0 \amp 1 \amp 0 \\
 	  0 \amp 0 \amp 1 \\
 	  \end{array}\right]
-	  </m> is the identity matrix and
-	  <m>\xvec=\threevec{x_1}{x_2}{x_3}</m>.  Find the product
-	  <m>I\xvec</m> and explain why <m>I</m> is called the
-	  identity matrix.
+	  </m> adalah matriks identitas dan
+	  <m>\xvec=\threevec{x_1}{x_2}{x_3}</m>. Tentukan hasil kali
+	  <m>I\xvec</m> dan jelaskan mengapa <m>I</m> disebut matriks
+	  identitas.
 	</p></li>
 
 	<li> <p>
-	  Suppose we write the matrix <m>A</m> in terms of its columns
-	  as 
+	  Misalkan kita menuliskan matriks <m>A</m> berdasarkan kolom-kolomnya
+	  sebagai
 	  <md>
 	    A = \left[
 	    \begin{array}{rrrr}
@@ -504,16 +504,16 @@
 	    \end{array}
 	    \right]
 	  </md>.
-	  If the vector <m>\evec_1 = \left[\begin{array}{c} 1 \\ 0 \\
-	  \vdots \\ 0 \end{array}\right]</m>, what is the product
+	  Jika vektor <m>\evec_1 = \left[\begin{array}{c} 1 \\ 0 \\
+	  \vdots \\ 0 \end{array}\right]</m>, berapakah hasil kali
 	  <m>A\evec_1</m>?
 	</p> </li>
 
 	<li> <p>
-	  Suppose that
+	  Misalkan
 	  <md>
 	    A = \left[
-	    \begin{array}{rrrr}
+	    \begin{array}{rr}
 	    1 \amp 2 \\
 	    -1 \amp 1 \\
 	    \end{array}
@@ -524,7 +524,8 @@
 	    \end{array}
 	    \right]
 	  </md>.
-	  Is there a vector <m>\xvec</m> such that <m>A\xvec = \bvec</m>?
+	  Apakah terdapat vektor <m>\xvec</m> sedemikian sehingga
+	  <m>A\xvec = \bvec</m>?
 	</p> </li>
       </ol>
       </p></statement>
@@ -532,13 +533,13 @@
       <answer>
 	<p><ol marker="a.">
 	  <li><p>
-	    <m>\threevec{4}{11}{9}\text{.}
+	    <m>\threevec{4}{11}{-10}\text{.}
 	    </m>
 	  </p></li>
 
 	  <li><p>
-	    The dimension of <m>\xvec</m> must three, and the
-	    dimension of <m>A\xvec</m> must be four.
+	    Dimensi <m>\xvec</m> harus tiga, dan dimensi <m>A\xvec</m>
+	    harus empat.
 	  </p></li>
 
 	  <li><p> <m>A\zerovec = \zerovec</m>. </p></li>
@@ -551,19 +552,18 @@
 	  </p></li>
 
 	  <li><p>
-	    <m>\xvec=\twovec{2}{2}</m> is the unique
-	    solution.
+	    <m>\xvec=\twovec{2}{2}</m> adalah solusi tunggal.
 	  </p></li>
 	</ol></p>
       </answer>
       <solution>
 	<p><ol marker="a.">
 	  <li><p>
-	    We have
+	    Kita memperoleh
 	    <md>
 	      \begin{alignedat}{2}
 	      \left[\begin{array}{rrrr}
-	      1 \amp 2 \amp 0 \amp -2 \\
+	      1 \amp 2 \amp 0 \amp -1 \\
 	      2 \amp 4 \amp -3 \amp -2 \\
 	      -1 \amp -2 \amp 6 \amp 1 \\
 	      \end{array}\right]
@@ -573,40 +573,39 @@
 	      \threevec{3(1)+1(2)-1(0)+1(-1)}
 	      {3(2)+1(4)-1(-3)+1(-2)}
 	      {3(-1)+1(-2)-1(6)+1(1)} \\
-	      \amp =\threevec{4}{11}{10}\text{.}
+	      \amp =\threevec{4}{11}{-10}\text{.}
 	      \end{alignedat}
 	    </md>
 	  </p></li>
 
 	  <li><p>
-	    The dimension of <m>\xvec</m> must be the same as the
-	    number of columns of <m>A</m> so <m>\xvec</m> is
-	    three-dimensional.  The dimension of <m>A\xvec</m> equals
-	    the number of rows of <m>A</m> so <m>A\xvec</m> is
-	    four-dimensional.
+	    Dimensi <m>\xvec</m> harus sama dengan banyaknya kolom <m>A</m>,
+	    sehingga <m>\xvec</m> berdimensi tiga. Dimensi <m>A\xvec</m>
+	    sama dengan banyaknya baris <m>A</m>, sehingga <m>A\xvec</m>
+	    berdimensi empat.
 	  </p></li>
 
-	  <li><p> We have <m>A\zerovec = \zerovec</m>. </p></li>
+	  <li><p> Kita memperoleh <m>A\zerovec = \zerovec</m>. </p></li>
 
-	  <li><p> We have <m>I\xvec=\xvec</m>;  that is, multiplying a
-	  vector by <m>I</m> produces the same vector.
+	  <li><p> Kita memperoleh <m>I\xvec=\xvec</m>; artinya, mengalikan
+	  suatu vektor dengan <m>I</m> menghasilkan vektor yang sama.
 	  </p></li>
 
 	  <li><p>
-	    The product
+	    Hasil kalinya adalah
 	    <m> A\evec_1 = 1\vvec_1+0\vvec_2+\ldots+0\vvec_n =
 	    \vvec_1</m>.
 	  </p></li>
 
 	  <li><p>
-	    If <m>A\xvec=\bvec</m>, then we have
+	    Jika <m>A\xvec=\bvec</m>, maka kita memperoleh
 	    <md>
 	      \begin{alignedat}{3}
 	      x_1 \amp {}+{} \amp 2x_2 \amp {}={} \amp 6 \\
 	      -x_1 \amp {}+{} \amp x_2 \amp {}={} \amp 0\text{.} \\
 	      \end{alignedat}
 	    </md>
-	    with corresponding augmented matrix
+	    dengan matriks diperbesar yang bersesuaian
 	    <md>
 	      \left[\begin{array}{rr|r}
 	      1 \amp 2 \amp 6 \\
@@ -618,8 +617,8 @@
 	      0 \amp 1 \amp 2
 	      \end{array}\right]\text{.}
 	    </md>
-	    This means that <m>\xvec=\twovec{2}{2}</m> is the unique
-	    solution to the equation <m>A\xvec=\bvec</m>.
+	    Ini berarti bahwa <m>\xvec=\twovec{2}{2}</m> adalah solusi
+	    tunggal dari persamaan <m>A\xvec=\bvec</m>.
 	  </p></li>
 	</ol></p>
       </solution>
@@ -628,11 +627,11 @@
     </activity>
 
     <p>
-      Multiplication of a matrix <m>A</m> and a vector is
-      defined as a linear combination of the columns of <m>A</m>.
-      However, there is a shortcut for computing such a
-      product.  Let's look at our previous example and focus on the
-      first row of the product.
+      Perkalian suatu matriks <m>A</m> dengan sebuah vektor didefinisikan
+      sebagai kombinasi linear dari kolom-kolom <m>A</m>. Namun, terdapat
+      cara singkat untuk menghitung hasil kali tersebut. Mari kita tinjau
+      kembali contoh sebelumnya dan berfokus pada baris pertama hasil
+      kalinya.
       <md>
 	\left[\begin{array}{rr}
 	-2 \amp 3 \\
@@ -651,28 +650,27 @@
     </p>
 
     <p>
-      To find the first component of the product, we consider the
-      first row of the matrix.  We then multiply the first entry in
-      that row by the first component of the vector, the second entry
-      by the second component of the vector, and so on, and add the
-      results.  In this way, we see that the third component of the
-      product would be obtained from the third row of the matrix by
-      computing
+      Untuk menentukan komponen pertama hasil kali, kita meninjau baris
+      pertama matriks. Kemudian kita mengalikan entri pertama pada baris
+      tersebut dengan komponen pertama vektor, entri kedua dengan
+      komponen kedua vektor, dan seterusnya, lalu menjumlahkan hasilnya.
+      Dengan cara ini, kita melihat bahwa komponen ketiga hasil kali akan
+      diperoleh dari baris ketiga matriks dengan menghitung
       <m>2(3) + 3(1) = 9</m>.
     </p>
     
     <p>
-      You are encouraged to evaluate the product <xref
-      ref="li-example-product" /> of the previous activity
-      using this shortcut and compare the result to what you found
-      while completing that activity.
+      Anda dianjurkan untuk menghitung hasil kali pada <xref
+      ref="li-example-product" /> dari aktivitas sebelumnya dengan
+      menggunakan cara singkat ini dan membandingkan hasilnya dengan
+      hasil yang Anda peroleh ketika menyelesaikan aktivitas tersebut.
     </p>
 
     <activity>
       <statement>
       <p>
-	Sage can find the product of a matrix and vector
-	using the <c>*</c> operator.  For example,
+	Sage dapat menentukan hasil kali suatu matriks dan vektor
+	dengan menggunakan operator <c>*</c>. Sebagai contoh,
       </p>
 	<sage>
 	  <input>
@@ -683,7 +681,7 @@
 	</sage>
         <p>
 	<ol marker="a.">
-	  <li> <p> Use Sage to evaluate the product
+	  <li> <p> Gunakan Sage untuk menghitung hasil kali
 	  <md>
 	    \left[
 	    \begin{array}{rrrr}
@@ -698,7 +696,7 @@
 	    \end{array}
 	    \right]
 	  </md>
-	  from <xref ref="li-example-product" /> of the previous activity.
+	  dari <xref ref="li-example-product" /> pada aktivitas sebelumnya.
           </p>
 	  <sage>
 	    <input>
@@ -706,10 +704,10 @@
 	  </sage>
 	  </li>
 
-	  <li> <p> In Sage, define the matrix and vectors
+	  <li> <p> Dalam Sage, definisikan matriks dan vektor-vektor
 	  <md>
 	    A = \left[
-	    \begin{array}{rrr}
+	    \begin{array}{rr}
 	    -2 \amp 0 \\
 	    3 \amp 1 \\
 	    4 \amp 2 \\
@@ -732,16 +730,16 @@
 	  </sage>
           </li>
 
-	  <li><p> What do you find when you evaluate <m>A\zerovec</m>?
+	  <li><p> Apa yang Anda peroleh ketika menghitung <m>A\zerovec</m>?
 	  </p></li>
 
-	  <li><p> What do you find when you evaluate
-	  <m>A(3\vvec)</m> and <m>3(A\vvec)</m> 
-	  and compare your results? </p></li>
+	  <li><p> Apa yang Anda peroleh ketika menghitung
+	  <m>A(3\vvec)</m> dan <m>3(A\vvec)</m>, lalu membandingkan hasilnya?
+	  </p></li>
 	  
-	  <li><p> What do you find when you evaluate
-	  <m>A(\vvec+\wvec)</m> and <m>A\vvec + A\wvec</m> 
-	  and compare your results? </p></li>
+	  <li><p> Apa yang Anda peroleh ketika menghitung
+	  <m>A(\vvec+\wvec)</m> dan <m>A\vvec + A\wvec</m>, lalu
+	  membandingkan hasilnya? </p></li>
 
 	</ol>
       </p>
@@ -749,7 +747,7 @@
 
       <answer>
 	<p><ol marker="a.">
-	  <li><p> We define
+	  <li><p> Kita mendefinisikan
 	    <cd>
 A = matrix(3, 4, [1, 2, 0, -1,
                   2, 4, -3, -2,
@@ -759,9 +757,9 @@ A*v
 	    </cd>
 	  </p></li>
 
-	  <li><p> We define
+	  <li><p> Kita mendefinisikan
 	    <cd>
-A = matrix(2, 3, [-2, 0, 3, 1, 4, 2])
+A = matrix(3, 2, [-2, 0, 3, 1, 4, 2])
 zero = vector([0, 0])
 v = vector([-2, 3])
 w = vector([1, 2])
@@ -784,7 +782,7 @@ w = vector([1, 2])
       </answer>
       <solution>
 	<p><ol marker="a.">
-	  <li><p> We define
+	  <li><p> Kita mendefinisikan
 	    <cd>
 A = matrix(3, 4, [1, 2, 0, -1,
                   2, 4, -3, -2,
@@ -794,9 +792,9 @@ A*v
 	    </cd>
 	  </p></li>
 
-	  <li><p> We define
+	  <li><p> Kita mendefinisikan
 	    <cd>
-A = matrix(2, 3, [-2, 0, 3, 1, 4, 2])
+A = matrix(3, 2, [-2, 0, 3, 1, 4, 2])
 zero = vector([0, 0])
 v = vector([-2, 3])
 w = vector([1, 2])
@@ -822,15 +820,16 @@ w = vector([1, 2])
     </activity>
 
     <p>
-      This activity demonstrates several general properties satisfied
-      by matrix multiplication that we record here.
+      Aktivitas ini memperlihatkan beberapa sifat umum perkalian matriks
+      yang kita catat di sini.
     </p>
 
     <proposition xml:id = "prop-matrix-mult-prop">
-      <title> Linearity of matrix multiplication </title>
+      <title> Linearitas perkalian matriks </title>
       <statement>
-	<p> If <m>A</m> is a matrix, <m>\vvec</m> and <m>\wvec</m>
-	vectors of the appropriate dimensions, and <m>c</m> a scalar, then
+	<p> Jika <m>A</m> adalah matriks, <m>\vvec</m> dan <m>\wvec</m>
+	adalah vektor-vektor dengan dimensi yang sesuai, dan <m>c</m> adalah
+	skalar, maka
 	<ul>
 	  <li> <p> <m>A\zerovec = \zerovec</m>. </p></li>
 	  <li> <p> <m>A(c\vvec) = cA\vvec</m>. </p></li>
@@ -843,27 +842,27 @@ w = vector([1, 2])
   </subsection>
 
   <subsection>
-    <title> Matrix-vector multiplication and linear systems </title>
+    <title> Perkalian matriks-vektor dan sistem linear </title>
 
     <p>
-      So far, we have begun
-      with a matrix <m>A</m> and a vector <m>\xvec</m> and formed
-      their product <m>A\xvec = \bvec</m>.  We would now like to turn
-      this around:  beginning with a matrix <m>A</m> and a vector
-      <m>\bvec</m>, we will ask if we can find a vector <m>\xvec</m> such
-      that <m>A\xvec = \bvec</m>.  This will naturally lead back to
-      linear systems.
+      Sejauh ini, kita memulai dengan suatu matriks <m>A</m> dan vektor
+      <m>\xvec</m>, lalu membentuk hasil kalinya <m>A\xvec = \bvec</m>.
+      Sekarang kita ingin membalik persoalan ini: dimulai dengan suatu
+      matriks <m>A</m> dan vektor <m>\bvec</m>, kita akan menanyakan
+      apakah kita dapat menentukan vektor <m>\xvec</m> sedemikian sehingga
+      <m>A\xvec = \bvec</m>. Hal ini secara alami akan membawa kita
+      kembali kepada sistem linear.
     </p>
 
     <p>
-      To see the connection between the matrix equation <m>A\xvec =
-      \bvec</m> and linear systems, let's write the matrix <m>A</m> in
-      terms of its columns <m>\vvec_i</m> and <m>\xvec</m> in terms of
-      its components.
+      Untuk melihat kaitan antara persamaan matriks <m>A\xvec =
+      \bvec</m> dan sistem linear, mari kita tuliskan matriks <m>A</m>
+      berdasarkan kolom-kolomnya <m>\vvec_i</m> dan <m>\xvec</m>
+      berdasarkan komponen-komponennya.
       <md>
 	A = \left[
 	\begin{array}{rrrr}
-	\vvec_1 \amp \vvec_2 \amp \ldots \vvec_n
+	\vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n
 	\end{array}
 	\right],
 	\xvec = \left[
@@ -875,17 +874,17 @@ w = vector([1, 2])
     </p>
 
     <p>
-      We know that the matrix product <m>A\xvec</m> forms a linear
-      combination of the columns of <m>A</m>.  Therefore, the equation
-      <m>A\xvec = \bvec</m> is merely a compact way of writing the
-      equation for the weights <m>c_i</m>:
+      Kita mengetahui bahwa hasil kali matriks <m>A\xvec</m> membentuk
+      kombinasi linear dari kolom-kolom <m>A</m>. Oleh karena itu,
+      persamaan <m>A\xvec = \bvec</m> hanyalah cara ringkas untuk
+      menuliskan persamaan bagi bobot-bobot <m>c_i</m>:
       <md>
 	c_1\vvec_1 + c_2\vvec_2 + \ldots + c_n\vvec_n = \bvec
       </md>.
-      We have seen this equation before:  Remember that
-      <xref ref="prop-system-comb" /> says that the solutions of this
-      equation are the same as the solutions to the linear system
-      whose augmented matrix is
+      Kita telah menjumpai persamaan ini sebelumnya. Ingatlah bahwa
+      <xref ref="prop-system-comb" /> menyatakan bahwa solusi-solusi
+      persamaan ini sama dengan solusi-solusi sistem linear yang matriks
+      diperbesarnya adalah
       <md>
 	\left[\begin{array}{rrrr|r}
 	\vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n \amp \bvec
@@ -894,31 +893,31 @@ w = vector([1, 2])
     </p>
 
     <p>
-      This gives us three different ways of looking at the same
-      solution space.
+      Hal ini memberi kita tiga cara berbeda untuk memandang ruang
+      solusi yang sama.
     </p>
 
     <proposition xml:id="prop-matrix-eq-solution">
       <statement>
-	<p> If <m>A=\left[\begin{array}{rrrr}
-	\vvec_1\amp\vvec_2\amp\ldots\vvec_n
-	\end{array}\right]</m> and <m>\xvec=\left[
+	<p> Jika <m>A=\left[\begin{array}{rrrr}
+	\vvec_1\amp\vvec_2\amp\ldots\amp\vvec_n
+	\end{array}\right]</m> dan <m>\xvec=\left[
 	\begin{array}{c}
 	x_1 \\ x_2 \\ \vdots \\ x_n \\
 	\end{array}\right]
-	</m>, then the following statements are equivalent.
+	</m>, maka pernyataan-pernyataan berikut ekuivalen.
 	<ul>
-	  <li> <p> The vector <m>\xvec</m> satisfies the equation <m>A\xvec = \bvec
+	  <li> <p> Vektor <m>\xvec</m> memenuhi persamaan <m>A\xvec = \bvec
 	  </m>. </p></li> 
 
-	  <li> <p> The vector <m>\bvec</m> is a linear combination of
-	  the columns of <m>A</m> with weights <m>x_j</m>:
+	  <li> <p> Vektor <m>\bvec</m> merupakan kombinasi linear dari
+	  kolom-kolom <m>A</m> dengan bobot <m>x_j</m>:
 	    <md>
 	      x_1\vvec_1 + x_2\vvec_2 + \ldots + x_n\vvec_n = \bvec
 	  </md>. </p></li>
 
-	  <li> <p> The components of <m>\xvec</m> form a solution to
-	  the linear system corresponding to the augmented matrix
+	  <li> <p> Komponen-komponen <m>\xvec</m> membentuk solusi dari
+	  sistem linear yang bersesuaian dengan matriks diperbesar
 	    <md>
 	    \left[\begin{array}{rrrr|r}
 	    \vvec_1 \amp \vvec_2 \amp \cdots \amp \vvec_n \amp \bvec
@@ -931,28 +930,28 @@ w = vector([1, 2])
     </proposition>
 
     <p>
-      When the matrix <m>A = \left[\begin{array}{rrrr}
+      Jika matriks <m>A = \left[\begin{array}{rrrr}
       \vvec_1\amp\vvec_2\amp\cdots\amp\vvec_n\end{array}\right]</m>,
-      we will frequently write
+      kita akan sering menuliskan
       <md>
 	\left[\begin{array}{rrrr|r}
 	\vvec_1\amp\vvec_2\amp\cdots\amp\vvec_n\amp\bvec\end{array}\right]
 	= \left[ \begin{array}{r|r} A \amp \bvec \end{array}\right]
       </md>
-      and say that the matrix <m>A</m> is augmented by the
-      vector <m>\bvec</m>.
+      dan mengatakan bahwa matriks <m>A</m> diperbesar dengan vektor
+      <m>\bvec</m>.
     </p>
 
     <p>
-      The equation <m>A\xvec = \bvec</m> gives a notationally compact
-      way to write a linear system.  Moreover, this notation will
-      allow us to focus on important features of the system that
-      determine its solution space.
+      Persamaan <m>A\xvec = \bvec</m> merupakan notasi ringkas untuk
+      menuliskan suatu sistem linear. Selain itu,
+      notasi ini memungkinkan kita berfokus pada ciri-ciri penting sistem
+      yang menentukan ruang solusinya.
     </p>
 
     <example>
       <statement>
-	<p> We will describe the solution space of the equation
+	<p> Kita akan mendeskripsikan ruang solusi persamaan
 	<md>
 	  \left[\begin{array}{rrr}
 	  2 \amp 0 \amp 2 \\
@@ -968,15 +967,16 @@ w = vector([1, 2])
 	</p>
 
 	<p>
-	  By <xref ref="prop-matrix-eq-solution" />, this equation may
-	  be equivalently expressed as 
+	  Berdasarkan <xref ref="prop-matrix-eq-solution" />, persamaan ini
+	  dapat dinyatakan secara ekuivalen sebagai
 	  <md>
 	    x_1\left[\begin{array}{r}2\\4\\1\end{array}\right] +
 	    x_2\left[\begin{array}{r}0\\-1\\3\end{array}\right]+
 	    x_3\left[\begin{array}{r}2\\6\\-5\end{array}\right]=
 	    \left[\begin{array}{r}0\\-5\\15\end{array}\right]
 	  </md>,
-	  which is the linear system corresponding to the augmented matrix
+	  yang merupakan sistem linear yang bersesuaian dengan matriks
+	  diperbesar
 	  <md>
 	    \left[\begin{array}{rrr|r}
 	    2 \amp 0 \amp 2 \amp 0 \\
@@ -984,8 +984,8 @@ w = vector([1, 2])
 	    1 \amp 3 \amp -5 \amp 15 \\
 	    \end{array} \right]
 	  </md>.
-	  The reduced row echelon form of the augmented
-	  matrix is
+	  Bentuk eselon baris tereduksi dari matriks diperbesar tersebut
+	  adalah
 	  <md>
 	    \left[\begin{array}{rrr|r}
 	    2 \amp 0 \amp 2 \amp 0 \\
@@ -999,15 +999,15 @@ w = vector([1, 2])
 	    0 \amp 0 \amp 0 \amp 0 \\
 	    \end{array} \right],
 	  </md>
-	  which corresponds to the linear system
+	  yang bersesuaian dengan sistem linear
 	  <md>
 	    \begin{alignedat}{4}
 	    x_1 \amp \amp \amp {}+{} \amp x_3 \amp {}={} \amp 0 \\
 	    \amp \amp x_2 \amp {}-{} \amp 2x_3 \amp {}={} \amp 5. \\
 	    \end{alignedat}
 	  </md>
-	  The variable <m>x_3</m> is free so we may write the solution
-	  space parametrically as
+	  Variabel <m>x_3</m> bebas sehingga kita dapat menuliskan ruang
+	  solusi secara parametrik sebagai
 	  <md>
 	    \begin{aligned}
 	    x_1 \amp {}={} -x_3 \\
@@ -1017,9 +1017,9 @@ w = vector([1, 2])
 	</p>
 
 	<p>
-	  Since we originally asked to describe the solutions to
-	  the equation <m>A\xvec = \bvec</m>, we will express the
-	  solution in terms of the vector <m>\xvec</m>:
+	  Karena semula kita diminta mendeskripsikan solusi-solusi persamaan
+	  <m>A\xvec = \bvec</m>, kita akan menyatakan solusi-solusi tersebut
+	  dalam bentuk vektor <m>\xvec</m>:
 	  <md>
 	    \xvec
 	    =\left[
@@ -1036,25 +1036,25 @@ w = vector([1, 2])
 	    =\left[\begin{array}{r}0\\5\\0\end{array}\right]
 	    +x_3\left[\begin{array}{r}-1\\2\\1\end{array}\right]
 	  </md>
-	  As before, we call this a parametric description of the
-	  solution space.
+	  Seperti sebelumnya, kita menyebut ini deskripsi parametrik dari
+	  ruang solusi.
 	</p>
 	<p>
-	  This shows that the solutions <m>\xvec</m> may be written in
-	  the form <m>\vvec + x_3\wvec</m>, for appropriate vectors
-	  <m>\vvec</m> and <m>\wvec</m>.  Geometrically, the solution
-	  space is a line in <m>\real^3</m> through <m>\vvec</m>
-	  moving parallel to <m>\wvec</m>.
+	  Hal ini menunjukkan bahwa solusi-solusi <m>\xvec</m> dapat
+	  dituliskan dalam bentuk <m>\vvec + x_3\wvec</m>, untuk
+	  vektor-vektor <m>\vvec</m> dan <m>\wvec</m> yang sesuai. Secara
+	  geometris, ruang solusi merupakan garis dalam <m>\real^3</m> yang
+	  melalui <m>\vvec</m> dan sejajar dengan <m>\wvec</m>.
 	</p>
 	  
 	</statement>
     </example>
 
     <activity>
-      <title> The equation <m>A\xvec = \bvec</m> </title>
+      <title> Persamaan <m>A\xvec = \bvec</m> </title>
       <statement><p>
       <ol marker="a.">
-	<li> <p> Consider the linear system
+	<li> <p> Perhatikan sistem linear
 	<md>
 	  \begin{alignedat}{4}
 	  2x \amp {}+{} \amp y \amp {}-{} \amp 3z \amp {}={} \amp 4 \\
@@ -1062,14 +1062,14 @@ w = vector([1, 2])
 	  3x \amp {}-{} \amp y \amp \amp \amp {}={} \amp -4. \\
 	  \end{alignedat}
 	</md>
-	Identify the matrix <m>A</m> and vector <m>\bvec</m> to
-	express this system in the form <m>A\xvec = \bvec</m>.
+	Tentukan matriks <m>A</m> dan vektor <m>\bvec</m> untuk
+	menyatakan sistem ini dalam bentuk <m>A\xvec = \bvec</m>.
 	</p></li>
 
-	<li> <p> If <m>A</m> and <m>\bvec</m> are as below, write the
-	linear system corresponding to the equation
-	<m>A\xvec=\bvec</m> and describe its solution space, using a
-	parametric description if appropriate:
+	<li> <p> Jika <m>A</m> dan <m>\bvec</m> diberikan seperti di bawah
+	ini, tuliskan sistem linear yang bersesuaian dengan persamaan
+	<m>A\xvec=\bvec</m> dan deskripsikan ruang solusinya dengan
+	menggunakan deskripsi parametrik jika sesuai:
 	<md>
 	  A = \left[\begin{array}{rrr}
 	  3 \amp -1 \amp 0 \\
@@ -1089,7 +1089,7 @@ w = vector([1, 2])
 	</li>
 
 	<li><p>
-	  Describe the solution space of the equation
+	  Deskripsikan ruang solusi persamaan
 	  <md>
 	    \left[
 	    \begin{array}{rrrr}
@@ -1112,9 +1112,9 @@ w = vector([1, 2])
 	  </sage>
 	</li>
 
-	<li><p> Suppose <m>A</m> is an <m>m\times n</m> matrix.  What
-	can you guarantee about the solution space of the equation <m>A\xvec
-	= \zerovec</m>?  </p></li>
+	<li><p> Misalkan <m>A</m> adalah matriks <m>m\times n</m>. Apa yang
+	dapat Anda pastikan mengenai ruang solusi persamaan <m>A\xvec
+	= \zerovec</m>? </p></li>
       </ol>
       </p></statement>
 
@@ -1127,7 +1127,7 @@ w = vector([1, 2])
 	    3 \amp -1 \amp 0 \\
 	    \end{array}\right]
 	    </m>
-	    and <m>\bvec=\threevec{4}{3}{-4}</m>.
+	    dan <m>\bvec=\threevec{4}{3}{-4}</m>.
 	  </p></li>
 
 	  <li><p>
@@ -1138,11 +1138,11 @@ w = vector([1, 2])
 	  </p></li>
 
 	  <li><p>
-	    There are no solutions.
+	    Tidak terdapat solusi.
 	  </p></li>
 
 	  <li><p>
-	    There is at least one solution, namely,
+	    Terdapat setidaknya satu solusi, yaitu
 	    <m>\xvec=\zerovec</m>.
 	  </p></li>
 
@@ -1157,11 +1157,11 @@ w = vector([1, 2])
 	    3 \amp -1 \amp 0 \\
 	    \end{array}\right]
 	    </m>
-	    and <m>\bvec=\threevec{4}{3}{-4}</m>.
+	    dan <m>\bvec=\threevec{4}{3}{-4}</m>.
 	  </p></li>
 
 	  <li><p>
-	    Form the augmented matrix
+	    Bentuklah matriks diperbesar
 	    <md>
 	      \left[\begin{array}{rrrr}
 	      3 \amp -1 \amp 0 \amp -6 \\
@@ -1173,7 +1173,7 @@ w = vector([1, 2])
 	      0 \amp 1 \amp -9 \amp 3
 	      \end{array}\right]
 	    </md>
-	    so that
+	    sehingga
 	    <md>
 	      \xvec = \threevec{x_1}{x_2}{x_3} =
 	      \threevec{-1+3x_3}{3+9x_3}{x_3} =
@@ -1182,7 +1182,7 @@ w = vector([1, 2])
 	  </p></li>
 
 	  <li><p>
-	    We have the augmented matrix
+	    Kita memperoleh matriks diperbesar
 	    <md>
 	      \left[\begin{array}{rrrrr}
 	      1 \amp 2 \amp 0 \amp -1 \amp -1 \\
@@ -1196,12 +1196,12 @@ w = vector([1, 2])
 	      0 \amp 0 \amp 0 \amp 0 \amp 1
 	      \end{array}\right]\text{.}
 	    </md>
-	    Since this system is inconsistent, there are no solutions
-	    to the matrix equation.
+	    Karena sistem ini tidak konsisten, tidak terdapat solusi untuk
+	    persamaan matriks tersebut.
 	  </p></li>
 
 	  <li><p>
-	    We know that there is at least one solution, namely,
+	    Kita mengetahui bahwa terdapat setidaknya satu solusi, yaitu
 	    <m>\xvec=\zerovec</m>.
 	  </p></li>
 
@@ -1213,27 +1213,27 @@ w = vector([1, 2])
   </subsection>
 
   <subsection>
-    <title> Matrix-matrix products </title>
+    <title> Hasil kali matriks-matriks </title>
 
-    <p> In this section, we have developed some algebraic operations
-    on matrices with the aim of simplifying our description of linear
-    systems.  We now introduce a final operation, the product of
-    two matrices, that will become important when we study linear
-    transformations in <xref ref="sec-linear-trans" />.  
+    <p> Dalam bagian ini, kita telah mengembangkan beberapa operasi
+    aljabar pada matriks dengan tujuan menyederhanakan deskripsi sistem
+    linear. Sekarang kita memperkenalkan operasi terakhir, yaitu hasil
+    kali dua matriks, yang akan menjadi penting ketika kita mempelajari
+    transformasi linear dalam <xref ref="sec-linear-trans" />.
     </p>
 
     <definition>
-      <title> Matrix-matrix multiplication </title>
+      <title> Perkalian matriks-matriks </title>
       <statement>
-	<p> Given matrices <m>A</m> and <m>B</m>, we form their
-	product <m>AB</m> by first writing <m>B</m> in terms of its
-	columns
+	<p> Untuk matriks <m>A</m> dan <m>B</m>, kita membentuk hasil
+	kalinya <m>AB</m> dengan terlebih dahulu menuliskan <m>B</m>
+	berdasarkan kolom-kolomnya
 	<md>
 	  B = \left[\begin{array}{rrrr}
 	  \vvec_1 \amp \vvec_2 \amp \cdots \amp \vvec_p
 	  \end{array}\right]
 	</md>
-	and then defining
+	lalu mendefinisikan
 	<md>
 	  AB = \left[\begin{array}{rrrr}
 	  A\vvec_1 \amp A\vvec_2 \amp \cdots \amp A\vvec_p
@@ -1245,7 +1245,7 @@ w = vector([1, 2])
 
     <example>
       <statement>
-	<p> Given the matrices
+	<p> Untuk matriks-matriks
 	<md>
 	  A = \left[\begin{array}{rr}
 	  4 \amp 2 \\
@@ -1258,7 +1258,7 @@ w = vector([1, 2])
 	  1 \amp 2 \amp -2 \\
 	  \end{array}\right]
 	</md>,
-	we have
+	kita memperoleh
 	<md>
 	  AB = \left[\begin{array}{rrr}
 	  A \twovec{-2}{1} \amp
@@ -1277,21 +1277,20 @@ w = vector([1, 2])
     </example>
 
     <observation>
-      <p> It is important to note that we can only multiply matrices if
-      the shapes of the matrices are compatible.  More specifically,
-      when constructing the product <m>AB</m>, the matrix <m>A</m>
-      multiplies the columns of <m>B</m>.  Therefore, the number of
-      columns of <m>A</m> must equal the number of rows of
-      <m>B</m>.  When this condition is met, the number of rows of
-      <m>AB</m> is the number of rows of <m>A</m>, and the
-      number of columns of <m>AB</m> is the number of columns of
-      <m>B</m>. 
+      <p> Penting untuk diperhatikan bahwa kita hanya dapat mengalikan
+      matriks jika ukuran matriks-matriks tersebut kompatibel. Lebih
+      tepatnya, ketika membentuk hasil kali <m>AB</m>, matriks <m>A</m>
+      mengalikan kolom-kolom <m>B</m>. Oleh karena itu, banyaknya kolom
+      <m>A</m> harus sama dengan banyaknya baris <m>B</m>. Ketika syarat
+      ini terpenuhi, banyaknya baris <m>AB</m> sama dengan banyaknya
+      baris <m>A</m>, dan banyaknya kolom <m>AB</m> sama dengan banyaknya
+      kolom <m>B</m>.
       </p>
     </observation>
 
     <activity>
       <statement>
-      <p> Consider the matrices
+      <p> Perhatikan matriks-matriks
 	<md>
 	  A = \left[\begin{array}{rrr}
 	  1 \amp 3 \amp 2 \\
@@ -1306,31 +1305,30 @@ w = vector([1, 2])
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Before
-	      computing, first explain why the shapes of
-	      <m>A</m> and <m>B</m> enable us to form the product <m>AB</m>.
-	      Then describe the shape of <m>AB</m>.
+	      Sebelum menghitung, jelaskan terlebih dahulu mengapa ukuran
+	      <m>A</m> dan <m>B</m> memungkinkan kita membentuk hasil kali
+	      <m>AB</m>. Kemudian deskripsikan ukuran <m>AB</m>.
 	    </p>
 	  </li>
 
-	  <li><p> Compute the product <m>AB</m>. </p></li>
+	  <li><p> Hitunglah hasil kali <m>AB</m>. </p></li>
 
-	  <li><p> Sage can multiply matrices using the <c>*</c>
-	  operator.  Define the matrices <m>A</m> and <m>B</m> in the
-	  Sage cell below and
-	  check your work by computing <m>AB</m>.</p>
+	  <li><p> Sage dapat mengalikan matriks dengan menggunakan operator
+	  <c>*</c>. Definisikan matriks <m>A</m> dan <m>B</m> dalam sel
+	  Sage di bawah ini, lalu periksa pekerjaan Anda dengan menghitung
+	  <m>AB</m>.</p>
 	  <sage>
 	    <input>
 	    </input>
 	  </sage>
 	  </li>
 	  
-	  <li><p> Are we able to form the matrix product <m>BA</m>?  If
-	  so, use the Sage cell above to find <m>BA</m>.  Is it
-	  generally true that <m>AB = BA</m>?
+	  <li><p> Apakah kita dapat membentuk hasil kali matriks <m>BA</m>?
+	  Jika dapat, gunakan sel Sage di atas untuk menentukan <m>BA</m>.
+	  Apakah <m>AB = BA</m> berlaku secara umum?
 	  </p></li>
 	  
-	  <li><p> Suppose we form the three matrices.
+	  <li><p> Misalkan kita membentuk tiga matriks berikut.
 	  <md>
 	    A = \left[\begin{array}{rr}
 	    1 \amp 2 \\
@@ -1345,8 +1343,9 @@ w = vector([1, 2])
 	    4 \amp 3 \\
 	    \end{array}\right]
 	    </md>.
-	    Compare what happens when you compute <m>A(B+C)</m> and <m>AB
-	    + AC</m>.  State your finding as a general principle.</p>
+	    Bandingkan apa yang terjadi ketika Anda menghitung
+	    <m>A(B+C)</m> dan <m>AB
+	    + AC</m>. Nyatakan temuan Anda sebagai suatu prinsip umum.</p>
 	    <sage>
 	      <input>
 	      </input>
@@ -1354,13 +1353,13 @@ w = vector([1, 2])
 	    
 	  </li>
 	  
-	  <li><p> Compare the results of evaluating <m>A(BC)</m> and
-	  <m>(AB)C</m> and state your finding as a general
-	  principle. </p></li> 
+	  <li><p> Bandingkan hasil penghitungan <m>A(BC)</m> dan
+	  <m>(AB)C</m>, lalu nyatakan temuan Anda sebagai suatu prinsip
+	  umum. </p></li>
 	  
-	  <li><p> When we are dealing with real numbers, we know if
-	  <m>a\neq 0</m> and <m>ab = ac</m>, then <m>b=c</m>.  Define
-	  matrices 
+	  <li><p> Ketika bekerja dengan bilangan real, kita mengetahui bahwa
+	  jika <m>a\neq 0</m> dan <m>ab = ac</m>, maka <m>b=c</m>.
+	  Definisikan matriks-matriks
 	  <md>
 	    A = \left[\begin{array}{rr}
 	    1 \amp 2 \\
@@ -1375,18 +1374,19 @@ w = vector([1, 2])
 	    2 \amp 2 \\
 	    \end{array}\right]
 	  </md>
-	  and compute <m>AB</m> and <m>AC</m>.</p>
+	  lalu hitunglah <m>AB</m> dan <m>AC</m>.</p>
 	  <sage>
 	    <input>
 	    </input>
 	  </sage>
           <p>
-	    If <m>AB = AC</m>, is it necessarily true that <m>B = C</m>?
+	    Jika <m>AB = AC</m>, apakah <m>B = C</m> harus berlaku?
           </p>
 	  </li>
 	  
-	  <li><p> Again, with real numbers, we know that if <m>ab =
-	  0</m>, then either <m>a = 0</m> or <m>b=0</m>.  Define
+	  <li><p> Sekali lagi, untuk bilangan real, kita mengetahui bahwa
+	  jika <m>ab =
+	  0</m>, maka <m>a = 0</m> atau <m>b=0</m>. Definisikan
 	  <md>
 	    A = \left[\begin{array}{rr}
 	    1 \amp 2 \\
@@ -1397,14 +1397,14 @@ w = vector([1, 2])
 	    -1 \amp 2 \\
 	    \end{array}\right]
 	  </md>
-	  and compute <m>AB</m>.</p>
+	  lalu hitunglah <m>AB</m>.</p>
 	  <sage>
 	    <input>
 	    </input>
 	  </sage>
           <p>
-	  If <m>AB = 0</m>, is it necessarily true that either
-	  <m>A=0</m> or <m>B=0</m>?
+	  Jika <m>AB = 0</m>, apakah harus berlaku bahwa <m>A=0</m> atau
+	  <m>B=0</m>?
 	  </p></li>
 	</ol>
       </p>
@@ -1413,13 +1413,13 @@ w = vector([1, 2])
       <answer>
 	<p><ol marker="a.">
 	  <li><p>
-	    The product <m>AB</m> exists because the number of columns
-	    of <m>A</m> equals the number of rows of <m>B</m>.  The
-	    dimensions of <m>AB</m> are <m>2\times 2</m>.
+	    Hasil kali <m>AB</m> ada karena banyaknya kolom <m>A</m> sama
+	    dengan banyaknya baris <m>B</m>. Ukuran <m>AB</m> adalah
+	    <m>2\times 2</m>.
 	  </p></li>
 
 	  <li><p>
-	    We have
+	    Kita memperoleh
 	    <m>AB =
 	    \left[\begin{array}{rr}
 	    2 \amp 4 \\
@@ -1428,7 +1428,7 @@ w = vector([1, 2])
 	    </m>.
 	  </p></li>
 
-	  <li><p> Define
+	  <li><p> Definisikan
 	    <cd>
 A = matrix(2, 3, [1, 3, 2, -3, 4, -1])
 B = matrix(3, 2, [3, 0, 1, 2, -2, -1])
@@ -1437,21 +1437,24 @@ A*B
 	  </p></li>
 
 	  <li><p>
-	    It is not generally true that <m>AB=BA</m>.
+	    Kita memperoleh <m>BA=\left[\begin{array}{rrr}
+	    3\amp9\amp6\\-5\amp11\amp0\\1\amp-10\amp-3
+	    \end{array}\right]</m>, yang tidak sama dengan hasil kali sebelumnya;
+	    secara umum, perkalian matriks tidak komutatif.
 	  </p></li>
 
-	  <li><p> We find that <m>A(B+C)=AB + AC</m>.
+	  <li><p> Kita memperoleh <m>A(B+C)=AB + AC</m>.
 	  </p></li>
 
-	  <li><p> We find that <m>A(BC) = (AB)C</m>.
+	  <li><p> Kita memperoleh <m>A(BC) = (AB)C</m>.
 	  </p></li>
 
 	  <li><p>
-	    It is not generally true that <m>B=C</m> if <m>AB=AC</m>.
+	    Tidak berlaku secara umum bahwa <m>B=C</m> jika <m>AB=AC</m>.
 	  </p></li>
 
 	  <li><p>
-	    It is not generally true that <m>A=0</m> or <m>B=0</m> if
+	    Tidak berlaku secara umum bahwa <m>A=0</m> atau <m>B=0</m> jika
 	    <m>AB=0</m>.
 	  </p></li>
 
@@ -1460,13 +1463,13 @@ A*B
       <solution>
 	<p><ol marker="a.">
 	  <li><p>
-	    The product <m>AB</m> exists because the number of columns
-	    of <m>A</m> equals the number of rows of <m>B</m>.  The
-	    dimensions of <m>AB</m> are <m>2\times 2</m>.
+	    Hasil kali <m>AB</m> ada karena banyaknya kolom <m>A</m> sama
+	    dengan banyaknya baris <m>B</m>. Ukuran <m>AB</m> adalah
+	    <m>2\times 2</m>.
 	  </p></li>
 
 	  <li><p>
-	    We have
+	    Kita memperoleh
 	    <m>AB =
 	    \left[\begin{array}{rr}
 	    2 \amp 4 \\
@@ -1475,7 +1478,7 @@ A*B
 	    </m>.
 	  </p></li>
 
-	  <li><p> Define
+	  <li><p> Definisikan
 	    <cd>
 A = matrix(2, 3, [1, 3, 2, -3, 4, -1])
 B = matrix(3, 2, [3, 0, 1, 2, -2, -1])
@@ -1484,26 +1487,28 @@ A*B
 	  </p></li>
 
 	  <li><p>
-	    Yes, we can form the product <m>BA</m> because the number
-	    of columns of <m>B</m> equals the number of rows of
-	    <m>A</m>.  This product <m>AB</m> will be <m>3\times3</m>,
-	    however, so it must be true that <m>AB\neq BA</m>.
+	    Ya, kita dapat membentuk hasil kali <m>BA=\left[\begin{array}{rrr}
+	    3\amp9\amp6\\-5\amp11\amp0\\1\amp-10\amp-3
+	    \end{array}\right]</m> karena banyaknya kolom <m>B</m> sama dengan
+	    banyaknya baris <m>A</m>. Hasil kali <m>BA</m> ini akan berukuran
+	    <m>3\times3</m>, sehingga
+	    harus berlaku bahwa <m>AB\neq BA</m>.
 	  </p></li>
 
-	  <li><p> We find that <m>A(B+C)=AB + AC</m>.
+	  <li><p> Kita memperoleh <m>A(B+C)=AB + AC</m>.
 	  </p></li>
 
-	  <li><p> We find that <m>A(BC) = (AB)C</m>.
-	  </p></li>
-
-	  <li><p>
-	    It is not generally true that <m>B=C</m> if <m>AB=AC</m>,
-	    as illustrated by this example.
+	  <li><p> Kita memperoleh <m>A(BC) = (AB)C</m>.
 	  </p></li>
 
 	  <li><p>
-	    It is not generally true that <m>A=0</m> or <m>B=0</m> if
-	    <m>AB=0</m>, as illustrated by this example.
+	    Tidak berlaku secara umum bahwa <m>B=C</m> jika <m>AB=AC</m>,
+	    seperti diperlihatkan oleh contoh ini.
+	  </p></li>
+
+	  <li><p>
+	    Tidak berlaku secara umum bahwa <m>A=0</m> atau <m>B=0</m> jika
+	    <m>AB=0</m>, seperti diperlihatkan oleh contoh ini.
 	  </p></li>
 
 	</ol></p>
@@ -1513,22 +1518,21 @@ A*B
       
     </activity>
 
-    <p> This activity demonstrated some general properties about
-    products of matrices, which mirror some properties about
-    operations with real numbers.
+    <p> Aktivitas ini memperlihatkan beberapa sifat umum hasil kali
+    matriks, yang mencerminkan beberapa sifat operasi pada bilangan real.
     </p>
 
     <assemblage>
-      <title> Properties of Matrix-matrix Multiplication </title>
+      <title> Sifat-sifat perkalian matriks-matriks </title>
 
-      <p> If <m>A</m>, <m>B</m>, and <m>C</m> are matrices such that
-      the following operations are defined, it follows
-      that 
+      <p> Jika <m>A</m>, <m>B</m>, dan <m>C</m> adalah matriks-matriks
+      sedemikian sehingga operasi-operasi berikut terdefinisi, maka
+      berlaku
 	<dl>
-	  <li><title> Associativity: </title>
+	  <li><title> Asosiativitas: </title>
 	  <p> <m>A(BC) =  (AB)C</m>. </p></li>
 
-	  <li><title> Distributivity: </title>
+	  <li><title> Distributivitas: </title>
 	  <p> <m> A(B+C) = AB+AC</m>. </p>
 	  <p> <m> (A+B)C = AC+BC</m>. </p>
 	  </li>
@@ -1536,29 +1540,28 @@ A*B
       </p>
     </assemblage>
 
-    <p> At the same time, there are a few properties that hold for
-    real numbers that do not hold for matrices.
+    <p> Pada saat yang sama, terdapat beberapa sifat yang berlaku bagi
+    bilangan real tetapi tidak berlaku bagi matriks.
     </p>
 
     <assemblage>
-      <title> Caution </title>
+      <title> Perhatian </title>
 
-      <p> The following properties hold for real numbers but not for
-      matrices.  
+      <p> Sifat-sifat berikut berlaku bagi bilangan real, tetapi tidak
+      bagi matriks.
 	<dl>
-	  <li><title> Commutativity: </title>
-	  <p> It is <em>not</em> generally true that <m>AB = BA</m>. </p>
+	  <li><title> Komutativitas: </title>
+	  <p> Secara umum, <em>tidak</em> berlaku bahwa <m>AB = BA</m>. </p>
 	  </li>
 
-	  <li><title> Cancellation: </title>
-	  <p> It is <em>not</em> generally true that <m>AB = AC</m>
-	  implies that <m>B = C</m>. </p>
+	  <li><title> Pembatalan: </title>
+	  <p> Secara umum, <em>tidak</em> berlaku bahwa <m>AB = AC</m>
+	  mengakibatkan <m>B = C</m>. </p>
 	  </li>
 
-	  <li><title> Zero divisors: </title>
-	  <p> It is <em>not</em> generally true that <m>AB = 0</m>
-	  implies that 
-	  either <m>A=0</m> or <m>B=0</m>. </p>
+	  <li><title> Pembagi nol: </title>
+	  <p> Secara umum, <em>tidak</em> berlaku bahwa <m>AB = 0</m>
+	  mengakibatkan <m>A=0</m> atau <m>B=0</m>. </p>
 	  </li>
 	</dl>
       </p>
@@ -1568,53 +1571,55 @@ A*B
 
   <subsection>
     <title>
-      Summary
+      Ringkasan
     </title>
 
-    <p> In this section, we have found an especially simple way to
-    express linear systems using matrix multiplication.
+    <p> Dalam bagian ini, kita telah menemukan cara yang sangat sederhana
+    untuk menyatakan sistem linear dengan menggunakan perkalian matriks.
     <ul>
-      <li> <p> If <m>A</m> is an <m>m\times n</m> matrix and
-      <m>\xvec</m> an <m>n</m>-dimensional vector, then <m>A\xvec</m>
-      is the linear combination of the columns of <m>A</m> using the
-      components of <m>\xvec</m> as weights. The vector <m>A\xvec</m>
-      is <m>m</m>-dimensional. </p></li>
+      <li> <p> Jika <m>A</m> adalah matriks <m>m\times n</m> dan
+      <m>\xvec</m> adalah vektor berdimensi <m>n</m>, maka <m>A\xvec</m>
+      merupakan kombinasi linear dari kolom-kolom <m>A</m> dengan
+      menggunakan komponen-komponen <m>\xvec</m> sebagai bobot. Vektor
+      <m>A\xvec</m> berdimensi <m>m</m>. </p></li>
 
-      <li> <p> The solution space to the equation <m>A\xvec =
-      \bvec</m> is the same as the solution space to the linear system
-      corresponding to the augmented matrix
+      <li> <p> Ruang solusi persamaan <m>A\xvec =
+      \bvec</m> sama dengan ruang solusi sistem linear yang bersesuaian
+      dengan matriks diperbesar
       <m>\left[ \begin{array}{r|r} A \amp \bvec \end{array}\right]</m>.
       </p></li>
 
-      <li><p> If <m>A</m> is an <m>m\times n</m> matrix and <m>B</m>
-      is an <m>n\times p</m> matrix, we can form the product <m>AB</m>,
-      which is an <m>m\times p</m> matrix whose columns are the
-      products of <m>A</m> and the columns of <m>B</m>. </p></li>
+      <li><p> Jika <m>A</m> adalah matriks <m>m\times n</m> dan <m>B</m>
+      adalah matriks <m>n\times p</m>, kita dapat membentuk hasil kali
+      <m>AB</m>, yaitu matriks <m>m\times p</m> yang kolom-kolomnya
+      merupakan hasil kali <m>A</m> dengan kolom-kolom <m>B</m>.
+      </p></li>
     </ul>
     </p>
 
     <exercise component="proteus"
               label="ula_proteus_2-2_Linear_Combinations3_v1">
-      <title>Connecting linear combinations and matrix
-      multiplication</title> 
+      <title>Menghubungkan kombinasi linear dan perkalian
+      matriks</title>
       <statement>
-        <p>Suppose <m>\vvec_1</m>, <m>\vvec_2</m>,
+        <p>Misalkan <m>\vvec_1</m>, <m>\vvec_2</m>,
         <m>\vvec_3</m>  
-        are vectors in <m>\real^3</m>, and let
+        adalah vektor-vektor dalam <m>\real^3</m>, dan misalkan
         <m>
           A=\begin{bmatrix} \vvec_1 \amp \vvec_2 \amp \vvec_3
           \end{bmatrix}
         </m>.
-        Suppose that a solution to 
+        Misalkan suatu solusi dari
         <m>A\xvec= \threevec{11}{5}{-7}</m>
-        is given by
+        diberikan oleh
         <m>
           \xvec = \threevec4{-1}2
         </m>.
-        Find constants <m>c_1</m>, <m>c_2</m>, and <m>c_3</m> with
+        Tentukan konstanta <m>c_1</m>, <m>c_2</m>, dan <m>c_3</m> yang
+        memenuhi
         <md>c_1 \vvec_1 + c_2 \vvec_2 + c_3\vvec_3 = 
         \threevec{11}5{-7}</md>.
-        Explain your thinking.
+        Jelaskan pemikiran Anda.
         </p>
       </statement>
       <response/>
@@ -1622,56 +1627,55 @@ A*B
 
     <exercise component="proteus"
               label="ula-proteus-2-2-algprop-v1">
-      <title>Algebraic properties of matrix multiplication</title>
+      <title>Sifat-sifat aljabar perkalian matriks</title>
 
       <statement>
         <p>
-          Suppose <m>b</m> and <m>c</m> are scalars, <m>\vvec,
-          \wvec</m> are vectors in
-          <m>\real^5</m>, and <m>A</m> is a <m>5\times 5</m>
-          matrix.
-          Determine whether each of the following algebraic
-          properties is Always True, Never True, or Sometimes True.
+          Misalkan <m>a,b</m> dan <m>c</m> adalah skalar, <m>\vvec,
+          \wvec</m> adalah vektor-vektor dalam <m>\real^5</m>, dan
+          <m>A</m> adalah matriks <m>5\times 5</m>. Tentukan apakah
+          masing-masing sifat aljabar berikut Selalu Benar, Tidak Pernah
+          Benar, atau Kadang-kadang Benar.
         </p>
       </statement> 
       <cardsort>
         <match>
-          <response>Always True</response>
+          <response>Selalu Benar</response>
           <premise order="7"><m>A(b\vvec +c\wvec)=bA\vvec +
           cA\wvec</m></premise> 
           <premise order="1"><m>A\zerovec=\zerovec</m></premise>
           <premise order="5"><m>(a+b)\vvec=a\vvec+b\vvec</m></premise>
           <premise order="4"><m>A(b\vvec)=bA\vvec</m></premise>
-          <premise order="8"><m>I\vvec=\vvec</m> where <m>I</m> is the
-          <m>5\times5</m> identity</premise>
+          <premise order="8"><m>I\vvec=\vvec</m> dengan <m>I</m> adalah
+          matriks identitas <m>5\times5</m></premise>
           <premise order="2"><m>0\vvec=\zerovec</m></premise>
         </match>
         <match>
-          <response>Never True</response>
-          <premise order="6"><m>A\vvec=\vvec A</m></premise>
-          <premise order="10"><p>If <m>A\vvec=3\vvec</m>, then
-          <m>A=3</m>.</p></premise> 
+          <response>Tidak Pernah Benar</response>
+          <premise order="6">Hasil kali <m>\vvec A</m>
+          terdefinisi.</premise>
         </match>
         <match>
-          <response>Sometimes True</response>
-          <premise order="9"><p>If <m>A\vvec=A\wvec</m>, then
+          <response>Kadang-kadang Benar</response>
+          <premise order="9"><p>Jika <m>A\vvec=A\wvec</m>, maka
           <m>\vvec=\wvec</m>.</p></premise> 
-          <premise order="3"><p>If <m>A\vvec=\zerovec</m>, then
+          <premise order="3"><p>Jika <m>A\vvec=\zerovec</m>, maka
           <m>\vvec=\zerovec</m>.</p></premise> 
+          <premise order="10"><p>Jika <m>A\vvec=3\vvec</m>, maka
+          <m>A=3I</m>.</p></premise> 
         </match>
       </cardsort>
     </exercise>
 
     <exercise component="proteus"
               label="ula-proteus-2-2-equivalence-representations-v1">
-      <title>Representing linear systems</title>
+      <title>Merepresentasikan sistem linear</title>
 
       <statement>
         <p>
-          Given below is a series of tasks in two columns.  If
-          possible, match each
-          task in the left column with an equivalent task in the right
-          column. 
+          Di bawah ini diberikan serangkaian tugas dalam dua kolom. Jika
+          memungkinkan, pasangkan setiap tugas di kolom kiri dengan tugas
+          yang ekuivalen di kolom kanan.
         </p>
       </statement>
 
@@ -1679,7 +1683,7 @@ A*B
         <match>
           <premise>
             <p>
-              Find all vectors <m>\xvec</m> for which
+              Tentukan semua vektor <m>\xvec</m> yang memenuhi
               <m>
                 \begin{bmatrix}
                 3 \amp 3 \amp -1 \\
@@ -1693,15 +1697,15 @@ A*B
           
           <premise>
             <p>
-              Find scalars <m>c_1</m>, <m>c_2</m>, and <m>c_3</m> so
-              that 
+              Tentukan skalar <m>c_1</m>, <m>c_2</m>, dan <m>c_3</m>
+              sedemikian sehingga
               <m>c_1\threevec324 + c_2\threevec3{-1}0 +
               c_3\threevec{-1}3{-1} = \threevec043</m>.
             </p>
           </premise>
 
           <response>
-            <p>Find <m>x</m>, <m>y</m>, and <m>z</m> that satisfy
+            <p>Tentukan <m>x</m>, <m>y</m>, dan <m>z</m> yang memenuhi
             <m>\begin{alignedat}{4}
             3x \amp {}+{} \amp 3y \amp {}-{} \amp z \amp {}={} \amp 0 \\
             2x \amp {}-{} \amp  y \amp {}+{} \amp 3z \amp {}={} \amp 4 \\
@@ -1715,17 +1719,17 @@ A*B
 
         <match>
           <premise>
-            <p> Find the linear combinations of the vectors
+            <p> Tentukan kombinasi linear dari vektor-vektor
             <m>\threevec324</m>, <m>\threevec30{-1}</m>,
-            <m>\threevec{-1}2{-1}</m> that form the
-            vector <m>\threevec043</m>.
+            <m>\threevec{-1}2{-1}</m> yang menghasilkan vektor
+            <m>\threevec043</m>.
             </p>
           </premise>
 
           <response>
             <p>
-              Find the set of solutions to the linear system represented
-              by the augmented matrix
+              Tentukan himpunan solusi sistem linear yang
+              direpresentasikan oleh matriks diperbesar
               <m>\left[
               \begin{array}{ccc|c}
               3 \amp 3 \amp -1 \amp 0 \\
@@ -1740,7 +1744,7 @@ A*B
 
         <match>
           <premise>
-            <p>Find the product
+            <p>Tentukan hasil kali
             <m>
               \begin{bmatrix}
               3 \amp 3 \amp -1 \\
@@ -1754,10 +1758,10 @@ A*B
 
           <response>
             <p>
-              Find the linear combination of the vectors
+              Tentukan kombinasi linear dari vektor-vektor
               <m>\threevec324</m>, <m>\threevec{3}{-1}0</m>,
-              <m>\threevec{-1}3{-1}</m> with weights
-              <m>c_1=0</m>, <m>c_2=4</m>, and 
+              <m>\threevec{-1}3{-1}</m> dengan bobot
+              <m>c_1=0</m>, <m>c_2=4</m>, dan
               <m>c_3=3</m>.
             </p>
           </response>
@@ -1767,17 +1771,16 @@ A*B
         <match>
           <premise>
             <p>
-              Describe the ways in which <m>\threevec324</m> can be
-              expressed as a linear combination of
+              Deskripsikan cara-cara untuk menyatakan <m>\threevec324</m>
+              sebagai kombinasi linear dari
               <m>\threevec30{-1}</m>, <m>\threevec{-1}{2}{-1}</m>,
               <m>\threevec043</m>.
             </p>
           </premise>
 
           <premise>
-            <p>Find vectors <m>\vvec_1</m>, <m>\vvec_2</m>, and
-            <m>\vvec_3</m> that satisfy 
-            the linear system described by
+            <p>Tentukan vektor <m>\vvec_1</m>, <m>\vvec_2</m>, dan
+            <m>\vvec_3</m> yang membentuk tiga kolom pertama dari
             <m>\left[
             \begin{array}{ccc|c}
             3 \amp 3 \amp -1 \amp 0 \\
@@ -1796,4 +1799,3 @@ A*B
   <xi:include href="exercises/exercises2-2.xml" /> 
   
 </section>
-

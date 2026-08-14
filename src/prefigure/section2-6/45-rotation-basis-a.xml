@@ -13,10 +13,10 @@
     </vector>
   </coordinates>
 
-  <annotations text="The standard vectors e one and e two">
+  <annotations text="Vektor standar e satu dan e dua">
     <annotation ref="e1"
-                text="The vector e one whose components are one zero"/>
+                text="Vektor e satu dengan komponen satu dan nol"/>
     <annotation ref="e2"
-                text="The vector e two whose components are zero one"/>
+                text="Vektor e dua dengan komponen nol dan satu"/>
   </annotations>
 </diagram>

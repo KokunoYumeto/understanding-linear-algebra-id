@@ -13,11 +13,11 @@
     </vector>
   </coordinates>
 
-  <annotations text="A vector v and a scalar multiple c times v">
+  <annotations text="Vektor v dan kelipatan skalarnya, c kali v">
     <annotation ref="v"
-                text="The vector v"/>
+                text="Vektor v"/>
     <annotation ref="cv"
-                text="The scalar multiple c times v lies on the same line as v"/>
+                text="Kelipatan skalar c kali v terletak pada garis yang sama dengan v"/>
   </annotations>
 </diagram>
 

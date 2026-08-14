@@ -20,14 +20,14 @@
       <m>\vvec_4</m>
     </point>
   </coordinates>
-  <annotations text="A collection of four data points in the plane">
+  <annotations text="Kumpulan empat titik data pada bidang koordinat">
     <annotation ref="v1"
-                text="The first data point v one"/>
+                text="Titik data pertama, v satu"/>
     <annotation ref="v2"
-                text="The second data point v two"/>
+                text="Titik data kedua, v dua"/>
     <annotation ref="v3"
-                text="The third data point v three"/>
+                text="Titik data ketiga, v tiga"/>
     <annotation ref="v4"
-                text="The fourth data point v four"/>
+                text="Titik data keempat, v empat"/>
   </annotations>
 </diagram>

@@ -66,16 +66,16 @@
   <rectangle lower-left="(0,0)" dimensions="(bbox[2],bbox[3])"
              stroke="black"/>
 
-  <annotations text="A plane in R three along with a vector b that is not in the plane.  If b hat is in the plane and closest to b, then b minus b hat must be perpendicular to the plane">
-    <annotation ref="axes" text="The three dimensional coordinate axes"/>
-    <annotation ref="plane" text="A plane in R three spanned by two vectors w one and w two">
-      <annotation ref="v1" text="The vector w one"/>
-      <annotation ref="v2" text="The vector w two"/>
-      <annotation ref="grid" text="A grid of linear combinations of w one and w two"/>
+  <annotations text="Sebuah bidang dalam R tiga bersama vektor b yang tidak berada pada bidang. Jika b topi berada pada bidang dan paling dekat dengan b, maka b dikurangi b topi harus tegak lurus terhadap bidang">
+    <annotation ref="axes" text="Tiga sumbu koordinat tiga dimensi"/>
+    <annotation ref="plane" text="Bidang dalam R tiga yang direntang oleh vektor w satu dan w dua">
+      <annotation ref="v1" text="Vektor w satu"/>
+      <annotation ref="v2" text="Vektor w dua"/>
+      <annotation ref="grid" text="Kisi kombinasi linear w satu dan w dua"/>
     </annotation>
-    <annotation ref="b" text="The vector b is not in the plane"/>
-    <annotation ref="bhat" text="The vector b hat that is in the plane and closest to b"/>
-    <annotation ref="bperp" text="The vector b minus b hat must be perpendicular to the plane">
+    <annotation ref="b" text="Vektor b tidak berada pada bidang"/>
+    <annotation ref="bhat" text="Vektor b topi berada pada bidang dan paling dekat dengan b"/>
+    <annotation ref="bperp" text="Vektor b dikurangi b topi harus tegak lurus terhadap bidang">
       <annotation ref="angle"/>
     </annotation>
   </annotations>

@@ -19,16 +19,16 @@
       <m>\vvec</m>
     </vector>
   </coordinates>
-  <annotations text="A vector v and several scalar multiples all of which lie on the same line">
+  <annotations text="Vektor v dan beberapa kelipatan skalarnya yang semuanya terletak pada garis yang sama">
     <annotation ref="v"
-                text="The vector v having components two, one"/>
+                text="Vektor v dengan komponen dua dan satu"/>
     <annotation ref="line"
-                text="All the scalar multiples of v lie on this line"/>
+                text="Semua kelipatan skalar v terletak pada garis ini"/>
     <annotation ref="v2"
-                text="The vector 2 times v whose components are four, two"/>
+                text="Vektor dua kali v dengan komponen empat dan dua"/>
     <annotation ref="v-1"
-                text="The vector minus 1 times v whose components are negative two, negative one"/>
+                text="Vektor negatif satu kali v dengan komponen negatif dua dan negatif satu"/>
     <annotation ref="v-2"
-                text="The vector minus 2 times v whose components are negative four, negative two"/>
+                text="Vektor negatif dua kali v dengan komponen negatif empat dan negatif dua"/>
   </annotations>
 </diagram>

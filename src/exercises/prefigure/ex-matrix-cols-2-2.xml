@@ -22,11 +22,11 @@
       <m>\bvec</m>
     </vector>
   </coordinates>
-  <annotations text="The matrix A has columns v one and v two, which are shown here, along with a grid representing their linear combinations.">
-    <annotation ref="v1" text="The vector v one"/>
-    <annotation ref="v2" text="The vector v two"/>
+  <annotations text="Matriks A memiliki kolom-kolom v satu dan v dua, yang ditampilkan di sini, beserta kisi yang merepresentasikan kombinasi linear keduanya.">
+    <annotation ref="v1" text="Vektor v satu"/>
+    <annotation ref="v2" text="Vektor v dua"/>
     <annotation ref="grid"
-                text="A grid representing the linear combinations of v one and v two"/>
-    <annotation ref="b" text="The vector b"/>
+                text="Kisi yang merepresentasikan kombinasi linear dari v satu dan v dua"/>
+    <annotation ref="b" text="Vektor b"/>
   </annotations>
 </diagram>

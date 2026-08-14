@@ -15,15 +15,15 @@
     </vector>
   </coordinates>
 
-  <annotations text="The parallelogram formed by the columns of the second matrix A">
+  <annotations text="Jajar genjang yang dibentuk oleh kolom-kolom matriks kedua A">
     <annotation ref="grid"
-                text="A one by one grid"/>
+                text="Kisi satu kali satu"/>
     <annotation ref="v1"
-                text="The vector v one, which is negative two zero"/>
+                text="Vektor v satu, yaitu negatif dua nol"/>
     <annotation ref="v2"
-                text="The vector v two, which is zero one"/>
+                text="Vektor v dua, yaitu nol satu"/>
     <annotation ref="poly"
-                text="The parallelogram formed by these vectors"/>
+                text="Jajar genjang yang dibentuk oleh vektor-vektor ini"/>
   </annotations>
   
 </diagram>

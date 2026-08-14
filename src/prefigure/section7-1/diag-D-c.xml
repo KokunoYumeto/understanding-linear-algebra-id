@@ -1,12 +1,17 @@
 <diagram xmlns="https://prefigure.org"
          dimensions="(250, 250)" margins="5">
   <coordinates bbox="(-4,-4,4,4)">
-    <grid-axes/>
-    <vector v="(3,-2)" stroke="blue" alignment="sw">
-      <m>D(\evec_1+\evec_2)</m>
+    <grid-axes at="axes"/>
+    <vector at="Dx" v="(3,-2)" stroke="blue" alignment="sw">
+      <m>D(\evec_1+2\evec_2)</m>
     </vector>
-    <vector v="(1,2)" stroke="black" alignment="ne">
-      <m>\evec_1+\evec_2</m>
+    <vector at="x" v="(1,2)" stroke="black" alignment="ne">
+      <m>\evec_1+2\evec_2</m>
     </vector>
   </coordinates>
+  <annotations text="Matriks diagonal D memetakan e satu ditambah dua e dua ke vektor berkomponen tiga dan negatif dua">
+    <annotation ref="axes" text="Kisi dan sumbu koordinat"/>
+    <annotation ref="x" text="Vektor e satu ditambah dua e dua berkomponen satu dan dua"/>
+    <annotation ref="Dx" text="Hasil D kali vektor tersebut berkomponen tiga dan negatif dua"/>
+  </annotations>
 </diagram>

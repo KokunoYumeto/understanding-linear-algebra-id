@@ -8,9 +8,9 @@
     <grid-axes spacings="((-3,3,3), (-4,1,4))"/>
   </coordinates>
 
-  <annotations text="Multiplying by A transforms the unit square into a rectangle that is stretched by a factor of three and flipped in the horizontal axis">
+  <annotations text="Perkalian dengan D mentransformasikan persegi satuan menjadi persegi panjang yang diregangkan dengan faktor tiga dan dicerminkan terhadap sumbu horizontal">
     <annotation ref="square"
-                  text="The result of mulitplying the unit square by A is a rectangle of width three and height one"/>
+                  text="Hasil perkalian persegi satuan dengan D adalah persegi panjang dengan lebar tiga dan tinggi satu"/>
   </annotations>
     
 </diagram>

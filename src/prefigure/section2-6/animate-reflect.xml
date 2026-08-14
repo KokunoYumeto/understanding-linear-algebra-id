@@ -17,8 +17,8 @@
     </transform>
   </coordinates>
 
-  <annotations text="The character has been reflected in the vertical axis.">
+  <annotations text="Karakter telah dicerminkan terhadap sumbu vertikal.">
     <annotation ref="char"
-                text="The reflected character"/>
+                text="Karakter hasil pencerminan"/>
   </annotations>
 </diagram>

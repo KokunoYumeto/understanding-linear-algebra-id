@@ -21,20 +21,20 @@
     </label>
   </coordinates>
 
-  <annotations text="The number line showing possible locations of the eigenvalues">
+  <annotations text="Garis bilangan yang menunjukkan kemungkinan letak nilai-nilai eigen">
     <annotation ref="axes"
-                text="The number line"/>
+                text="Garis bilangan"/>
     <annotation ref="l1"
-                text="The largest eigenvalue lambda one">
+                text="Nilai eigen terbesar, lambda satu">
       <annotation ref="l1-label"/>
     </annotation>
     <annotation ref="l2"
-                text="The smallest eigenvalue lambda two">
+                text="Nilai eigen terkecil, lambda dua">
       <annotation ref="l2-label"/>
     </annotation>
     <annotation ref="right-rect"
-                text="The other eigenvalues possibly lie in this region between the smallest and largest eigenvalues"/>
+                text="Nilai-nilai eigen lainnya mungkin terletak di daerah ini, antara nilai eigen terkecil dan terbesar"/>
     <annotation ref="left-rect"
-                text="Alternatively, the other eigenvalues may lie in this region between the minus the smallest and minus the largest eigenvalues"/>
+                text="Kemungkinan lain, nilai-nilai eigen lainnya terletak di daerah antara negatif nilai eigen terbesar dan negatif nilai eigen terkecil"/>
   </annotations>
 </diagram>

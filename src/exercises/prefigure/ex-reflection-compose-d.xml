@@ -2,7 +2,7 @@
          dimensions="(250, 250)" margins="5">
   <definition>v=(-0.75,1.5)</definition>
   <definition>Rv=(1.628,-0.403)</definition>
-  <definition>theta=degrees(atan2(1.5,1))</definition>
+  <definition>theta=degrees(atan2(1.25,1))</definition>
   <coordinates bbox="(-2,-2,2,2)">
     <axes at="axes" decorations="no"/>
     <line at="line" endpoints="((0,0),(1,1.25))" infinite="yes"
@@ -12,18 +12,18 @@
     </label>
 
     <vector at="Rv" v="Rv" stroke="blue" alignment="sw">
-        <m>T(S(R(\xvec)))</m>
+        <m>P_\theta(\xvec)=T(S(R(\xvec)))</m>
     </vector>
   </coordinates>
 
-  <annotations text="Finally, we rotate the line and reflected axis counterclockwise by an angle theta">
+  <annotations text="Terakhir, garis horizontal dan vektor hasil pencerminan dirotasikan berlawanan arah jarum jam sebesar theta; garis kembali menjadi L dan vektor akhirnya adalah P subskrip theta dari x, yang sama dengan T dari S dari R dari x">
     <annotation ref="axes"
-                text="The horizontal and vertical axes"/>
+                text="Sumbu horizontal dan vertikal yang berpotongan di titik asal"/>
     <annotation ref="line"
-                text="The line L">
+                text="Garis L melalui titik asal dengan arah satu koma satu koma dua lima">
       <annotation ref="line-label"/>
     </annotation>
     <annotation ref="Rv"
-                text="The final vector T of S of R of x"/>
+                text="Vektor akhir P subskrip theta dari x, yang sama dengan T dari S dari R dari x, dari titik asal ke kira-kira satu koma enam dua delapan, negatif nol koma empat nol tiga"/>
   </annotations>
 </diagram>

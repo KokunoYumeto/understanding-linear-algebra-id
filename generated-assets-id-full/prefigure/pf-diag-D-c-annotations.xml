@@ -1,0 +1,70 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-diag-D-c-figure" speech2="Matriks diagonal D memetakan e satu ditambah dua e dua ke vektor berkomponen tiga dan negatif dua">
+      <grouped>pf-diag-D-c-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-diag-D-c-grid-axes</active>
+        <active>pf-diag-D-c-axes</active>
+        <active>pf-diag-D-c-x</active>
+        <active>pf-diag-D-c-Dx</active>
+      </children>
+      <components>
+        <active>pf-diag-D-c-grid-axes</active>
+        <active>pf-diag-D-c-axes</active>
+        <active>pf-diag-D-c-x</active>
+        <active>pf-diag-D-c-Dx</active>
+      </components>
+    </annotation>
+    <annotation id="pf-diag-D-c-grid-axes" speech2="The coordinate grid and axes">
+      <grouped>pf-diag-D-c-grid-axes</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-diag-D-c-grid</active>
+        <active>pf-diag-D-c-axes</active>
+      </children>
+      <components>
+        <active>pf-diag-D-c-grid</active>
+        <active>pf-diag-D-c-axes</active>
+      </components>
+      <parents>
+        <grouped>pf-diag-D-c-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-diag-D-c-grid" speech2="The coordinate grid">
+      <active>pf-diag-D-c-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-diag-D-c-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-diag-D-c-axes" speech2="The coordinate axes">
+      <active>pf-diag-D-c-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-diag-D-c-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-diag-D-c-axes" speech2="Kisi dan sumbu koordinat">
+      <active>pf-diag-D-c-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-diag-D-c-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-diag-D-c-x" speech2="Vektor e satu ditambah dua e dua berkomponen satu dan dua">
+      <active>pf-diag-D-c-x</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-diag-D-c-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-diag-D-c-Dx" speech2="Hasil D kali vektor tersebut berkomponen tiga dan negatif dua">
+      <active>pf-diag-D-c-Dx</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-diag-D-c-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

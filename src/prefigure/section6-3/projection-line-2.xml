@@ -28,16 +28,16 @@
     </group>
   </coordinates>
 
-  <annotations text="A line L is defined by a vector w.  The vector b hat is the vector on the line that is closest to the vector b, which is not on the line">
-    <annotation ref="grid" text="The coordinate grid and axes">
+  <annotations text="Garis L didefinisikan oleh vektor w. Vektor b topi adalah vektor pada garis yang paling dekat dengan vektor b, yang tidak terletak pada garis">
+    <annotation ref="grid" text="Kisi dan sumbu koordinat">
       <annotation ref="axes"/>
     </annotation>
-    <annotation ref="L" text="The line L consists of all scalar multiples of w">
-      <annotation ref="v" text="The vector w"/>
+    <annotation ref="L" text="Garis L terdiri atas semua kelipatan skalar w">
+      <annotation ref="v" text="Vektor w"/>
       <annotation ref="L-label"/>
     </annotation>
-    <annotation ref="b" text="The vector b is not on the line"/>
-    <annotation ref="bhat" text="The vector b hat, which is the closest vector to b on the line, is a scalar multiple s times w"/>
-    <annotation ref="bperp" text="The vector b perp, which is the difference between b and s times w, is perpendicular to the line L"/>
+    <annotation ref="b" text="Vektor b tidak terletak pada garis"/>
+    <annotation ref="bhat" text="Vektor b topi, yaitu vektor pada garis yang paling dekat dengan b, merupakan kelipatan skalar s kali w"/>
+    <annotation ref="bperp" text="Vektor b tegak lurus, yaitu selisih antara b dan s kali w, tegak lurus terhadap garis L"/>
   </annotations>
 </diagram>

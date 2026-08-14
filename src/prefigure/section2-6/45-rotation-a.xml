@@ -7,8 +7,8 @@
     </vector>
   </coordinates>
 
-  <annotations text="A two dimensional vector x">
+  <annotations text="Sebuah vektor dua dimensi x">
     <annotation ref="v"
-                text="The vector x whose components are three one"/>
+                text="Vektor x dengan komponen tiga dan satu"/>
   </annotations>
 </diagram>

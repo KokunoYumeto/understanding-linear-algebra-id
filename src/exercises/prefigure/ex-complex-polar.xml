@@ -14,14 +14,14 @@
     </label>
   </coordinates>
 
-  <annotations text="A two dimensional vector represented in polar coordinates">
+  <annotations text="Vektor dua dimensi a b dinyatakan dalam koordinat polar melalui panjang r dan sudut theta">
     <annotation ref="axes"
-                text="The horizontal and vertical axes"/>
+                text="Sumbu horizontal dan vertikal yang berpotongan di titik asal"/>
     <annotation ref="v"
-                text="A two dimensional vector whose components are a and b"/>
+                text="Vektor dua dimensi dari titik asal ke titik a b"/>
     <annotation ref="angle"
-                text="The measure of the angle v makes with the positive horizontal axis is theta"/>
+                text="Sudut berlawanan arah jarum jam dari sumbu horizontal positif ke vektor adalah theta"/>
     <annotation ref="r"
-                text="The length of the vector is r"/>
+                text="Panjang vektor adalah r"/>
   </annotations>
 </diagram>

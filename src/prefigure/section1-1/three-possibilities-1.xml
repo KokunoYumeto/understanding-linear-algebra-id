@@ -5,8 +5,8 @@
     <line at="line1" endpoints="((0,-1),(1,0))" stroke="blue" infinite="yes"/>
   </coordinates>
 
-  <annotations text="A single line in the plane.">
+  <annotations text="Satu garis pada bidang.">
     <annotation ref="line1" 
-                text="The line passes through zero minus one and has slope one"/>
+                text="Garis tersebut melalui titik dengan x sama dengan nol dan y sama dengan negatif satu serta memiliki gradien satu"/>
   </annotations>
 </diagram>

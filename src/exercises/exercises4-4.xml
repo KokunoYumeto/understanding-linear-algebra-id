@@ -4,11 +4,11 @@
 
   <exercise>
     <statement>
-      <p> For each of the <m>2\times2</m> matrices below, find
-      the eigenvalues and, when appropriate, the eigenvectors to
-      classify the dynamical system
-      <m>\xvec_{k+1}=A\xvec_k</m>.  Use this information to sketch the
-      phase portraits.
+      <p> Untuk setiap matriks <m>2\times2</m> di bawah ini, tentukan
+      nilai eigen dan, jika sesuai, vektor eigennya untuk
+      mengklasifikasikan sistem dinamis
+      <m>\xvec_{k+1}=A\xvec_k</m>. Gunakan informasi ini untuk membuat
+      sketsa potret fase.
       <ol marker="a.">
 	<li><p>
 	  <m>A = \left[\begin{array}{rr}
@@ -43,19 +43,19 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> Repellor </p></li>
-	<li><p> Spiral repellor </p></li>
-	<li><p> Saddle </p></li>
-	<li><p> Attractor </p></li>
+	<li><p> Repelor </p></li>
+	<li><p> Repelor spiral </p></li>
+	<li><p> Titik pelana </p></li>
+	<li><p> Atraktor </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> There are two real eigenvalues <m>\lambda_1=4</m> and
-	<m>\lambda_2=2</m> with associated eigenvectors
-	<m>\vvec_1=\twovec11</m> and <m>\vvec=\twovec{-1}{1}</m>.  
-	This dynamical system is a repellor so trajectories are
-	pushed away from the origin.</p>
+	<li><p> Terdapat dua nilai eigen real <m>\lambda_1=4</m> dan
+	<m>\lambda_2=2</m> dengan vektor eigen terkait
+	<m>\vvec_1=\twovec11</m> dan <m>\vvec_2=\twovec{-1}{1}</m>.
+	Sistem dinamis ini merupakan repelor, sehingga trajektori didorong
+	menjauhi titik asal.</p>
 	<sidebyside widths="45% 45%">
 	  <image>
             <prefigure xmlns="https://prefigure.org"
@@ -72,10 +72,10 @@
 	</sidebyside>
         </li>
 
-	<li><p> This is a spiral repellor because there are complex
-	eigenvalues <m>1\pm 2i</m> whose length is greater
-	than one.  Trajectories will spiral away from the
-	origin.</p>
+	<li><p> Sistem ini merupakan repelor spiral karena terdapat
+	nilai eigen kompleks <m>1\pm 2i</m> yang modulusnya lebih besar
+	daripada satu. Trajektori akan bergerak spiral menjauhi titik
+	asal.</p>
 	<sidebyside widths="45% 45%">
 	  <image>
             <prefigure xmlns="https://prefigure.org"
@@ -92,13 +92,12 @@
 	</sidebyside>
         </li>
 
-	<li><p> This is a saddle because there are two real
-	eigenvalues <m>\lambda_1=1.2</m> and <m>\lambda_2=0.5</m> with
-	associated eigenvectors <m>\vvec_1=\twovec{-2}1</m> and
-	<m>\vvec_2=\twovec{-1}1</m>. 
-	Most trajectories will move away from the origin along the
-	line defined
-	by the eigenvector <m>\vvec_1</m>.</p>
+	<li><p> Sistem ini merupakan titik pelana karena terdapat dua
+	nilai eigen real <m>\lambda_1=1.2</m> dan <m>\lambda_2=0.5</m>
+	dengan vektor eigen terkait <m>\vvec_1=\twovec{-2}1</m> dan
+	<m>\vvec_2=\twovec{-1}1</m>. Kebanyakan trajektori akan bergerak
+	menjauhi titik asal sepanjang garis yang didefinisikan oleh vektor
+	eigen <m>\vvec_1</m>.</p>
 	<sidebyside widths="45% 45%">
 	  <image>
             <prefigure xmlns="https://prefigure.org"
@@ -115,11 +114,10 @@
 	</sidebyside>
         </li>
 
-	<li><p> This is an attractor because there are two real
-	eigenvalues <m>0.9</m> and <m>0.7</m> with associated
-	eigenvectors <m>\vvec_1=\twovec11</m> and
-	<m>\vvec_2=\twovec12</m>. 
-	Trajectories will be pulled in toward the origin.</p>
+	<li><p> Sistem ini merupakan atraktor karena terdapat dua nilai
+	eigen real <m>0.9</m> dan <m>0.7</m> dengan vektor eigen terkait
+	<m>\vvec_1=\twovec11</m> dan <m>\vvec_2=\twovec12</m>.
+	Trajektori akan ditarik menuju titik asal.</p>
 	<sidebyside widths="45% 45%">
 	  <image>
             <prefigure xmlns="https://prefigure.org"
@@ -142,24 +140,24 @@
 
   <exercise>
     <statement>
-      <p> We will consider matrices that have the form
-      <m>A=PDP^{-1}</m> where
+      <p> Kita akan meninjau matriks-matriks yang berbentuk
+      <m>A=PDP^{-1}</m>, dengan
       <md>
 	D = \mattwo p00{\frac12},
 	P = \mattwo 2{-2}11
       </md>
-      where <m>p</m> is a parameter that we will vary.
-      Sketch phase portraits for <m>D</m> and <m>A</m> below when
+      dengan <m>p</m> sebagai parameter yang akan kita ubah-ubah.
+      Sketsalah potret fase untuk <m>D</m> dan <m>A</m> di bawah ini
+      ketika
       <ol marker="a.">
 	<li><p> <m>p=\frac12</m>.</p>
 	<sidebyside widths="45% 45%">
           <image>
             <shortdescription>
-              The standard coordinate grid 
+              Kisi koordinat standar 
             </shortdescription>
             <description>
-              <p>A standard <m>1\times1</m>
-              coordinate grid and axes.</p>
+              <p>Kisi dan sumbu koordinat standar <m>1\times1</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-empty-6-4-4-1">
@@ -168,11 +166,11 @@
           </image>
 	  <image>
             <shortdescription>
-              A skewed grid and axes defined by the eigenvectors
+              Kisi dan sumbu miring yang didefinisikan oleh vektor-vektor eigen
             </shortdescription>
             <description>
-              <p>A skewed grid and axes defined by the
-              eigenvectors.</p>
+              <p>Kisi dan sumbu miring yang didefinisikan oleh
+              vektor-vektor eigen.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-phase-parameter-1">
@@ -186,11 +184,10 @@
 	<sidebyside widths="45% 45%">
           <image>
             <shortdescription>
-              The standard coordinate grid 
+              Kisi koordinat standar 
             </shortdescription>
             <description>
-              <p>A standard <m>1\times1</m>
-              coordinate grid and axes.</p>
+              <p>Kisi dan sumbu koordinat standar <m>1\times1</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-empty-6-4-4-2">
@@ -199,11 +196,11 @@
           </image>
 	  <image>
             <shortdescription>
-              A skewed grid and axes defined by the eigenvectors
+              Kisi dan sumbu miring yang didefinisikan oleh vektor-vektor eigen
             </shortdescription>
             <description>
-              <p>A skewed grid and axes defined by the
-              eigenvectors.</p>
+              <p>Kisi dan sumbu miring yang didefinisikan oleh
+              vektor-vektor eigen.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-phase-parameter-2">
@@ -217,11 +214,10 @@
 	<sidebyside widths="45% 45%">
           <image>
             <shortdescription>
-              The standard coordinate grid 
+              Kisi koordinat standar 
             </shortdescription>
             <description>
-              <p>A standard <m>1\times1</m>
-              coordinate grid and axes.</p>
+              <p>Kisi dan sumbu koordinat standar <m>1\times1</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-empty-6-4-4-3">
@@ -230,11 +226,11 @@
           </image>
 	  <image>
             <shortdescription>
-              A skewed grid and axes defined by the eigenvectors
+              Kisi dan sumbu miring yang didefinisikan oleh vektor-vektor eigen
             </shortdescription>
             <description>
-              <p>A skewed grid and axes defined by the
-              eigenvectors.</p>
+              <p>Kisi dan sumbu miring yang didefinisikan oleh
+              vektor-vektor eigen.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-phase-parameter-3">
@@ -244,20 +240,20 @@
 	</sidebyside>
         </li>
 
-	<li><p> For the different values of <m>p</m>, determine which
-	types of dynamical system results.  For what range of <m>p</m>
-	values do we have an attractor?  For what range of <m>p</m>
-	values do we have a saddle?  For what value does the
-	transition between the two types occur?
+	<li><p> Untuk nilai <m>p</m> yang berbeda-beda, tentukan jenis
+	sistem dinamis yang dihasilkan. Untuk rentang nilai <m>p</m> mana kita
+	memperoleh atraktor? Untuk rentang nilai <m>p</m> mana kita memperoleh
+	titik pelana? Pada nilai berapakah transisi antara kedua jenis tersebut
+	terjadi?
 
 	</p></li>
       </ol></p>
     </statement>
 
     <answer>
-      <p> The phase portraits are as shown.
+      <p> Potret fasenya ditampilkan sebagai berikut.
 	<ol marker="a.">
-	<li><p> When <m>p=\frac12</m>.</p>
+	<li><p> Ketika <m>p=\frac12</m>.</p>
 	<sidebyside widths="45% 45%">
           <image>
             <prefigure xmlns="https://prefigure.org"
@@ -274,7 +270,7 @@
 	</sidebyside>
         </li>
 
-	<li><p> When <m>p=1</m>.</p>
+	<li><p> Ketika <m>p=1</m>.</p>
 	<sidebyside widths="45% 45%">
           <image>
             <prefigure xmlns="https://prefigure.org"
@@ -290,7 +286,7 @@
           </image>
 	</sidebyside>
         </li>
-	<li><p> When <m>p=2</m>.</p>
+	<li><p> Ketika <m>p=2</m>.</p>
 	<sidebyside widths="45% 45%">
           <image>
             <prefigure xmlns="https://prefigure.org"
@@ -307,16 +303,16 @@
 	</sidebyside>
         </li>
 
-	<li><p> If <m>p\lt1</m>, we have an attractor.  If
-	<m>p\gt1</m>, we have a saddle.  The transition between the
-	two types occurs at <m>p=1</m>.
+	<li><p> Jika <m>p\lt1</m>, kita memperoleh atraktor. Jika
+	<m>p\gt1</m>, kita memperoleh titik pelana. Transisi antara kedua
+	jenis tersebut terjadi pada <m>p=1</m>.
 	</p></li>
       </ol></p>
     </answer>
     <solution>
-      <p> The phase portraits are as shown.
+      <p> Potret fasenya ditampilkan sebagai berikut.
 	<ol marker="a.">
-	<li><p> When <m>p=\frac12</m>.</p>
+	<li><p> Ketika <m>p=\frac12</m>.</p>
 	<sidebyside widths="45% 45%">
           <image>
             <prefigure xmlns="https://prefigure.org"
@@ -333,7 +329,7 @@
 	</sidebyside>
         </li>
 	
-	<li><p> When <m>p=1</m>.</p>
+	<li><p> Ketika <m>p=1</m>.</p>
 	<sidebyside widths="45% 45%">
           <image>
             <prefigure xmlns="https://prefigure.org"
@@ -350,7 +346,7 @@
 	</sidebyside>
         </li>
 	
-	<li><p> When <m>p=2</m>.</p>
+	<li><p> Ketika <m>p=2</m>.</p>
 	<sidebyside widths="45% 45%">
           <image>
             <prefigure xmlns="https://prefigure.org"
@@ -367,9 +363,9 @@
 	</sidebyside>
         </li>
 
-	<li><p> If <m>p\lt1</m>, we have an attractor.  If
-	<m>p\gt1</m>, we have a saddle.  The transition between the
-	two types occurs at <m>p=1</m>.
+	<li><p> Jika <m>p\lt1</m>, kita memperoleh atraktor. Jika
+	<m>p\gt1</m>, kita memperoleh titik pelana. Transisi antara kedua
+	jenis tersebut terjadi pada <m>p=1</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -379,32 +375,30 @@
 
   <exercise>
     <statement>
-      <p> Suppose that the populations of two species interact
-      according to the relationships
+      <p> Misalkan populasi dua spesies berinteraksi menurut hubungan
       <md>
 	\begin{aligned}
 	R_{k+1} \amp {}={} \frac12 R_k + \frac12S_k \\
 	S_{k+1} \amp {}={} -pR_k + 2S_k \\
 	\end{aligned}
       </md>
-      where <m>p</m> is a parameter.  As we saw in the text, this
-      dynamical system represents a typical predator-prey
-      relationship, and the parameter <m>p</m> represents the rate at
-      which species <m>R</m> preys on <m>S</m>.  We will denote the
-      matrix <m>A=\mattwo{\frac12}{\frac12}{-p}2</m>. 
+      dengan <m>p</m> sebagai parameter. Seperti yang kita lihat dalam
+      teks, sistem dinamis ini merepresentasikan hubungan pemangsa-mangsa
+      tipikal, dan parameter <m>p</m> merepresentasikan laju spesies
+      <m>R</m> memangsa <m>S</m>. Kita akan menyatakan matriksnya dengan
+      <m>A=\mattwo{\frac12}{\frac12}{-p}2</m>. 
       <ol marker="a.">
-	<li><p> If <m>p = 0</m>, determine the eigenvectors and
-	eigenvalues of the system and classify it as one of the six
-	types.  Sketch the phase portraits for the diagonal matrix
-	<m>D</m> to which <m>A</m> is similar as well as the phase
-	portrait for <m>A</m>.</p>
+	<li><p> Jika <m>p = 0</m>, tentukan vektor dan nilai eigen sistem,
+	lalu klasifikasikan sistem tersebut sebagai salah satu dari keenam
+	jenis. Sketsalah potret fase untuk matriks diagonal <m>D</m> yang serupa
+	dengan <m>A</m>, serta potret fase untuk <m>A</m>.</p>
 	<sidebyside widths="45% 45%">
 	  <image>
             <shortdescription>
-              The standard coordinate grid and axes.
+              Kisi dan sumbu koordinat standar.
             </shortdescription>
             <description>
-              <p>The standard coordinate grid and axes.</p>
+              <p>Kisi dan sumbu koordinat standar.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-empty-6-empty-4-4-1">
@@ -413,12 +407,11 @@
           </image>
 	  <image>
             <shortdescription>
-              The standard coordinate grid and axes labeled R and S
+              Kisi dan sumbu koordinat standar yang berlabel R dan S
             </shortdescription>
             <description>
-              <p>The standard coordinate grid and axes
-              with the horizontal axis is labelled <m>R</m> and the
-              vertical axis <m>S</m>.</p>
+              <p>Kisi dan sumbu koordinat standar, dengan sumbu horizontal
+              berlabel <m>R</m> dan sumbu vertikal berlabel <m>S</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-empty-6-empty-S-R-1">
@@ -428,17 +421,16 @@
 	</sidebyside>
         </li>
 
-	<li><p> If <m>p=1</m>, determine the eigenvectors and
-	eigenvalues of the system.  Sketch the phase portraits for the
-	diagonal matrix <m>D</m> to which <m>A</m> is similar as well
-	as the phase portrait for <m>A</m>.</p>
+	<li><p> Jika <m>p=1</m>, tentukan vektor dan nilai eigen sistem.
+	Sketsalah potret fase untuk matriks diagonal <m>D</m> yang serupa
+	dengan <m>A</m>, serta potret fase untuk <m>A</m>.</p>
 	<sidebyside widths="45% 45%">
 	  <image>
             <shortdescription>
-              The standard coordinate grid and axes.
+              Kisi dan sumbu koordinat standar.
             </shortdescription>
             <description>
-              <p>The standard coordinate grid and axes.</p>
+              <p>Kisi dan sumbu koordinat standar.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-empty-6-empty-4-4-2">
@@ -447,12 +439,11 @@
           </image>
 	  <image>
             <shortdescription>
-              The standard coordinate grid and axes labeled R and S
+              Kisi dan sumbu koordinat standar yang berlabel R dan S
             </shortdescription>
             <description>
-              <p>The standard coordinate grid and axes
-              with the horizontal axis is labelled <m>R</m> and the
-              vertical axis <m>S</m>.</p>
+              <p>Kisi dan sumbu koordinat standar, dengan sumbu horizontal
+              berlabel <m>R</m> dan sumbu vertikal berlabel <m>S</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-empty-6-empty-S-R-2">
@@ -462,39 +453,40 @@
 	</sidebyside>
         </li>
 
-	<li><p> For what values of <m>p</m> is the origin a saddle?
-	What can you say about the populations when this happens?
-	</p></li>
+	<li><p> Untuk nilai <m>p</m> berapakah titik asal merupakan
+	titik pelana? Apa yang dapat Anda katakan tentang populasi ketika hal
+	ini terjadi? </p></li>
 
-	<li><p> Describe the evolution of the dynamical system as
-	<m>p</m> begins at <m>0</m> and increases to <m>p=1</m>.
+	<li><p> Deskripsikan perkembangan sistem dinamis ketika <m>p</m>
+	berawal dari <m>0</m> dan meningkat hingga <m>p=1</m>.
 	</p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> <m>\lambda_1=\frac12</m> and <m>\lambda_2=2</m></p>
+	<li><p> <m>\lambda_1=\frac12</m> dan <m>\lambda_2=2</m></p>
 	<image source="images/ex-predator-sol-a" width="90%" />
 	</li>
 
-	<li><p> <m>\lambda_1=1</m> and <m>\lambda_2=1.5</m></p>
+	<li><p> <m>\lambda_1=1</m> dan <m>\lambda_2=1.5</m></p>
 	<image source="images/ex-predator-sol-b" width="90%"/>
 	</li>
 
 	<li><p> <m>p\lt 1</m> </p></li>
 
-	<li><p> As <m>p</m> grows, there needs to be a sufficient
-	<m>S</m> population to
-	ensure the survival of both species. </p></li>
+	<li><p> Ketika <m>p</m> meningkat, diperlukan populasi <m>S</m>
+	yang memadai untuk memastikan kelangsungan hidup kedua spesies.
+	</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> If <m>p = 0</m>, the eigenvectors are
-	<m>\vvec_1=\twovec10</m> with associated eigenvalue
-	<m>\lambda_1=\frac12</m> and <m>\vvec_2=\twovec13</m> with
-	eigenvalue <m>\lambda_2=2</m>.  The phase portraits are as</p>
+	<li><p> Jika <m>p = 0</m>, vektor eigennya adalah
+	<m>\vvec_1=\twovec10</m> dengan nilai eigen terkait
+	<m>\lambda_1=\frac12</m> dan <m>\vvec_2=\twovec13</m> dengan
+	nilai eigen <m>\lambda_2=2</m>. Potret fasenya ditampilkan di bawah
+	ini.</p>
 	<sidebyside widths="45% 45%">
 	  <image>
             <prefigure xmlns="https://prefigure.org"
@@ -511,10 +503,10 @@
 	</sidebyside>
         </li>
 
-	<li><p> With <m>p=1</m>, we have eigenvectors
-	<m>\vvec_1=\twovec11</m> with eigenvalue <m>\lambda_1=1</m>
-	and <m>\vvec_2=\twovec12</m> with eigenvalue
-	<m>\lambda_2=1.5</m>.  The phase portraits appear as</p>
+	<li><p> Dengan <m>p=1</m>, kita mempunyai vektor eigen
+	<m>\vvec_1=\twovec11</m> dengan nilai eigen <m>\lambda_1=1</m>
+	dan <m>\vvec_2=\twovec12</m> dengan nilai eigen
+	<m>\lambda_2=1.5</m>. Potret fasenya ditampilkan di bawah ini.</p>
 	<sidebyside widths="45% 45%">
 	  <image>
             <prefigure xmlns="https://prefigure.org"
@@ -531,17 +523,16 @@
 	</sidebyside>
         </li>
 
-	<li><p> We find the characteristic polynomial of
-	<m>A</m> to be
+	<li><p> Kita memperoleh polinom karakteristik <m>A</m>, yaitu
 	<md>
 	  \det(A-\lambda I) = \lambda^2-\frac52\lambda+\frac12
 	  p\text{,} 
 	</md>
-	which has roots
+	yang mempunyai akar
 	<md>\lambda=\frac 54 \pm \frac12\sqrt{\frac94-2p}\text{.}
 	</md>
-	So long as <m>\frac94 - 2p\geq 0</m>, one root will be real
-	and larger than <m>1</m>.  We have a saddle when
+	Selama <m>\frac94 - 2p\geq 0</m>, salah satu akar real dan lebih
+	besar daripada <m>1</m>. Kita memperoleh titik pelana ketika
 	<md>
 	  \begin{aligned}
 	  \frac 54 - \frac12\sqrt{\frac94-2p} \amp \lt 1 \\
@@ -549,25 +540,24 @@
 	  p \amp \lt 1\text{.} \\
 	  \end{aligned}
 	</md>
-	This shows that we have a saddle whenever <m>p\lt1</m>.
+	Ini menunjukkan bahwa kita memperoleh titik pelana setiap kali
+	<m>p\lt1</m>.
 	</p></li>
 
-	<li><p> When <m>p=0</m>, we have a saddle.  Notice that
-	<m>R</m> will go extinct if the initial population of <m>S</m>
-	is zero.  As we increase <m>p</m>, we still have a saddle,
-	but it is now possible for <m>R</m> to go extinct even when
-        the initial <m>S</m> 
-	population is positive.  Only when the initial ratio of
-        <m></m> to <m>R</m> is greater than a minimum value, which
-        depends on <m>p</m>, will <m>R</m> not go extinct.
-        Eventually, when <m>p=1</m>, we see
-	that <m>R</m> will go extinct as long as <m>R_0\gt S_0</m>.</p>
+	<li><p> Ketika <m>p=0</m>, kita memperoleh titik pelana.
+	Perhatikan bahwa <m>R</m> akan punah jika populasi awal <m>S</m> sama
+	dengan nol. Ketika kita meningkatkan <m>p</m>, kita masih memperoleh
+	titik pelana, tetapi sekarang <m>R</m> dapat punah meskipun populasi
+	awal <m>S</m> positif. Hanya jika rasio awal <m>S</m> terhadap
+	<m>R</m> lebih besar daripada suatu nilai minimum yang bergantung pada
+	<m>p</m>, <m>R</m> tidak akan punah. Pada akhirnya, ketika <m>p=1</m>, kita
+	melihat bahwa <m>R</m> akan punah selama <m>R_0\gt S_0</m>.</p>
 
-	<p> As we increase the predation rate, the population of
-	<m>S</m> is lowered by <m>R</m>.  However, <m>S</m> is
-	necessary to <m>R</m>'s survival.  When the predation rate
-	grows too large, there needs to be a sufficiently large
-	initial <m>S</m> population to support both species.</p>
+	<p> Ketika kita meningkatkan laju pemangsaan, populasi <m>S</m>
+	berkurang akibat <m>R</m>. Namun, <m>S</m> diperlukan agar <m>R</m>
+	dapat bertahan hidup. Ketika laju pemangsaan menjadi terlalu besar,
+	diperlukan populasi awal <m>S</m> yang cukup besar untuk menopang kedua
+	spesies.</p>
 	</li>      
 
       </ol></p>
@@ -578,7 +568,7 @@
 
   <exercise>
     <statement>
-      <p> Consider the matrices
+      <p> Tinjaulah matriks
       <md>
 	A = \left[\begin{array}{cc}
 	3 \amp 2 \\
@@ -590,36 +580,34 @@
 	\end{array}\right]\text{.}
       </md>
       <ol marker="a.">
-	<li><p> Find the eigenvalues of <m>A</m>.  To which of the six 
-	types does the system <m>\xvec_{k+1}=A\xvec_{k}</m> belong?
-	</p> </li>
+	<li><p> Tentukan nilai-nilai eigen <m>A</m>. Sistem
+	<m>\xvec_{k+1}=A\xvec_{k}</m> termasuk ke dalam jenis yang mana
+	dari keenam jenis tersebut? </p> </li>
 
-	<li><p> Using the eigenvalues of <m>A</m>, we can
-	write <m>A=PEP^{-1}</m> for some matrices <m>E</m> and
-	<m>P</m>.  What is the matrix <m>E</m> and what geometric
-	effect does multiplication by <m>E</m> have on vectors in the
-	plane?  </p></li> 
+	<li><p> Dengan menggunakan nilai-nilai eigen <m>A</m>, kita dapat
+	menuliskan <m>A=PEP^{-1}</m> untuk suatu matriks <m>E</m> dan
+	<m>P</m>. Apakah matriks <m>E</m> itu, dan apakah pengaruh geometris
+	perkalian oleh <m>E</m> terhadap vektor-vektor pada bidang? </p></li> 
 
-	<li><p> If we remember that <m>A^k = PE^kP^{-1}</m>, determine
-	the smallest positive value of <m>k</m> for which <m>A^k=I</m>.
+	<li><p> Dengan mengingat bahwa <m>A^k = PE^kP^{-1}</m>, tentukan
+	nilai positif terkecil <m>k</m> yang membuat <m>A^k=I</m>.
 	</p></li>
 
-	<li><p> Find the eigenvalues of <m>B</m>. </p></li>
+	<li><p> Tentukan nilai-nilai eigen <m>B</m>. </p></li>
 
-	<li><p> Find a matrix <m>E</m> such that <m>B =
-	PEP^{-1}</m> for some matrix <m>P</m>.  What geometric effect
-	does multiplication by <m>E</m> have on vectors in the plane?
+	<li><p> Tentukan matriks <m>E</m> sedemikian sehingga
+	<m>B = PEP^{-1}</m> untuk suatu matriks <m>P</m>. Apakah pengaruh
+	geometris perkalian oleh <m>E</m> terhadap vektor-vektor pada bidang?
 	</p></li>
 
-	<li><p> Determine the smallest positive value of <m>k</m> for which
-	<m>B^k=I</m>.  </p></li>
+	<li><p> Tentukan nilai positif terkecil <m>k</m> yang membuat
+	<m>B^k=I</m>. </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> This
-	dynamical system is a center. </p></li>
+	<li><p> Sistem dinamis ini merupakan pusat. </p></li>
 
 	<li><p> <m>E=\left[\begin{array}{rr}
 	0 \amp -1 \\
@@ -644,30 +632,29 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The eigenvalues are <m>\lambda=\pm i</m> so this
-	dynamical system is a center. </p></li>
+	<li><p> Nilai eigennya adalah <m>\lambda=\pm i</m>, sehingga
+	sistem dinamis ini merupakan pusat. </p></li>
 
-	<li><p> The matrix is <m>E=\left[\begin{array}{rr}
+	<li><p> Matriksnya adalah <m>E=\left[\begin{array}{rr}
 	0 \amp -1 \\
 	1 \amp 0 \\
-	\end{array}\right]</m>, which is a <m>90^\circ</m> rotation.
+	\end{array}\right]</m>, yang merupakan rotasi <m>90^\circ</m>.
 	</p></li>
 
-	<li><p> If we rotate by <m>90^\circ</m> four times, we obtain
-	the identity.  Therefore, <m>A^4=I</m>. </p></li>
+	<li><p> Jika kita melakukan rotasi <m>90^\circ</m> empat kali,
+	kita memperoleh identitas. Oleh karena itu, <m>A^4=I</m>. </p></li>
 
-	<li><p> Here, we find the eigenvalues <m>\lambda=\frac12\pm
-	\frac{\sqrt{3}}2 i</m>. </p></li>
+	<li><p> Di sini, kita memperoleh nilai eigen
+	<m>\lambda=\frac12\pm \frac{\sqrt{3}}2 i</m>. </p></li>
 
-	<li><p> The matrix is
+	<li><p> Matriksnya adalah
 	<m>E=\left[\begin{array}{rr}
 	\frac 12 \amp -\frac{\sqrt{3}}2 \\
-	\frac{\sqrt{3}}2 \amp \frac 12\end{array}\right]</m>, which is
-	a <m>60^\circ</m> 
-	rotation.  </p></li>
+	\frac{\sqrt{3}}2 \amp \frac 12\end{array}\right]</m>, yang
+	merupakan rotasi <m>60^\circ</m>. </p></li>
 
-	<li><p> If we rotate by <m>60^\circ</m> six times, we obtain
-	the identity.  Therefore, <m>B^6=I</m>. </p></li>
+	<li><p> Jika kita melakukan rotasi <m>60^\circ</m> enam kali,
+	kita memperoleh identitas. Oleh karena itu, <m>B^6=I</m>. </p></li>
       </ol></p>
     </solution>
 
@@ -676,97 +663,96 @@
 
   <exercise>
     <statement>
-      <p> Suppose we have the female population of a species is
-      divided into juveniles, yearlings, and adults and that each year
+      <p> Misalkan populasi betina suatu spesies dibagi menjadi anak,
+      individu muda, dan individu dewasa, dan setiap tahun
       <ul>
-	<li><p> 90% of the juveniles live to be yearlings. </p></li>
+	<li><p> 90% anak bertahan hidup hingga menjadi individu muda. </p></li>
 
-	<li><p> 80% of the yearlings live to be adults. </p></li>
+	<li><p> 80% individu muda bertahan hidup hingga menjadi dewasa. </p></li>
 
-	<li><p> 60% of the adults survive to the next year. </p></li>
+	<li><p> 60% individu dewasa bertahan hidup hingga tahun berikutnya. </p></li>
 
-	<li><p> 50% of the adults give birth to a juvenile. </p></li>
+	<li><p> 50% individu dewasa melahirkan seekor anak. </p></li>
       </ul>
       </p>
 
       <p>
 	<ol marker="a.">
-	  <li><p> Set up a system of the form
-	  <m>\xvec_{k+1}=A\xvec_k</m> that describes this
-	  situation. </p></li>
+	  <li><p> Susunlah sistem berbentuk
+	  <m>\xvec_{k+1}=A\xvec_k</m> yang mendeskripsikan situasi ini.
+	  </p></li>
 
-	  <li><p> Find the eigenvalues of the matrix <m>A</m>.</p>
+	  <li><p> Tentukan nilai-nilai eigen matriks <m>A</m>.</p>
 	  <sage>
 	    <input>
 	    </input>
 	  </sage>
 	  </li>
 
-	  <li><p> What prediction can you make about these populations
-	  after a very long time? </p></li>
+	  <li><p> Prediksi apa yang dapat Anda buat tentang populasi-populasi
+	  ini setelah waktu yang sangat lama? </p></li>
 
-	  <li><p> If the birth rate goes up to 80%, what prediction
-	  can you make about these populations after a very long time?
-	  For every 100 adults, how many juveniles, and yearlings are
-	  there? </p></li>
+	  <li><p> Jika angka kelahiran meningkat menjadi 80%, prediksi apa
+	  yang dapat Anda buat tentang populasi-populasi ini setelah waktu yang
+	  sangat lama? Untuk setiap 100 individu dewasa, ada berapa anak dan
+	  individu muda? </p></li>
 	</ol>
       </p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> If we write <m>\xvec_k=\threevec{J_k}{Y_k}{A_k}</m>,
-	we have
+	<li><p> Jika kita menuliskan
+	<m>\xvec_k=\threevec{J_k}{Y_k}{A_k}</m>, kita mempunyai
 	<md>
 	  \xvec_{k+1} = \left[\begin{array}{rrr}
 	  0 \amp 0 \amp 0.5 \\
 	  0.9 \amp 0 \amp 0 \\
-	  0.6 \amp 0.8 \amp 0 \\
+	  0 \amp 0.8 \amp 0.6 \\
 	  \end{array}\right]
 	  \xvec_k\text{.}
 	</md>
 	</p></li>
 
-	<li><p> <m>\lambda_1 = 0.85</m> and
+	<li><p> <m>\lambda_1 = 0.85</m> dan
 	<m>\lambda_{2,3} = -0.43\pm 0.49i</m>. </p></li>
 
-	<li><p> The populations will eventually become
-	extinct. </p></li>
-
-	<li><p> All the populations grow by <m>2</m>%, and
-	there are about <m>78</m>
-	juveniles and <m>69</m> yearlings for every <m>100</m> adults.
+	<li><p> Populasi-populasi tersebut pada akhirnya akan punah.
 	</p></li>
+
+	<li><p> Semua kelompok populasi bertambah sebesar <m>2</m>%, dan
+	terdapat sekitar <m>78</m> anak dan <m>69</m> individu muda untuk
+	setiap <m>100</m> individu dewasa. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> If we write <m>\xvec_k=\threevec{J_k}{Y_k}{A_k}</m>,
-	we have
+	<li><p> Jika kita menuliskan
+	<m>\xvec_k=\threevec{J_k}{Y_k}{A_k}</m>, kita mempunyai
 	<md>
 	  \xvec_{k+1} = \left[\begin{array}{rrr}
 	  0 \amp 0 \amp 0.5 \\
 	  0.9 \amp 0 \amp 0 \\
-	  0.6 \amp 0.8 \amp 0 \\
+	  0 \amp 0.8 \amp 0.6 \\
 	  \end{array}\right]
 	  \xvec_k\text{.}
 	</md>
 	</p></li>
 
-	<li><p> We find the eigenvalues <m>\lambda_1 = 0.85</m> and
+	<li><p> Kita memperoleh nilai eigen <m>\lambda_1 = 0.85</m> dan
 	<m>\lambda_{2,3} = -0.43\pm 0.49i</m>. </p></li>
 
-	<li><p> All three eigenvalues have a length less than one.
-	Therefore, the populations will eventually become
-	extinct. </p></li>
-
-	<li><p> With a birth rate of <m>80</m>%, the first
-	eigenvalue goes up to <m>\lambda_1=1.02</m>, which means that,
-	eventually, all the populations grow by <m>2</m>%.
-	An eigenvector is approximately <m>\vvec_1 =
-	\threevec{78}{69}{100}</m> so there are about <m>78</m>
-	juveniles and <m>69</m> yearlings for every <m>100</m> adults.
+	<li><p> Ketiga nilai eigen mempunyai modulus kurang dari satu. Oleh
+	karena itu, populasi-populasi tersebut pada akhirnya akan punah.
 	</p></li>
+
+	<li><p> Dengan angka kelahiran <m>80</m>%, nilai eigen pertama
+	meningkat menjadi <m>\lambda_1=1.02</m>, yang berarti bahwa pada
+	akhirnya semua kelompok populasi bertambah sebesar <m>2</m>%.
+	Sebuah vektor eigen kira-kira adalah
+	<m>\vvec_1 = \threevec{78}{69}{100}</m>, sehingga terdapat sekitar
+	<m>78</m> anak dan <m>69</m> individu muda untuk setiap <m>100</m>
+	individu dewasa. </p></li>
       </ol></p>
     </solution>
 
@@ -774,63 +760,63 @@
 
   <exercise>
     <statement>
-      <p> Determine whether the following statements are true or false
-      and provide a justification for your response.  In each case, we
-      are considering a dynamical system of the form <m>\xvec_{k+1} =
-      A\xvec_k</m>. 
+      <p> Tentukan apakah pernyataan-pernyataan berikut benar atau salah,
+      dan berikan alasan untuk jawaban Anda. Dalam setiap kasus, kita
+      meninjau sistem dinamis berbentuk
+      <m>\xvec_{k+1} = A\xvec_k</m>. 
       <ol marker="a.">
-	<li><p> If the <m>2\times2</m> matrix <m>A</m> has a complex
-	eigenvalue, we cannot make a prediction about the behavior of
-	the trajectories. </p></li>
+	<li><p> Jika matriks <m>2\times2</m> <m>A</m> mempunyai nilai
+	eigen kompleks, kita tidak dapat membuat prediksi tentang perilaku
+	trajektori. </p></li>
 
-	<li><p> If <m>A</m> has eigenvalues whose absolute value is
-	smaller than 1, then all the trajectories are pulled in toward
-	the origin. </p></li>
+	<li><p> Jika <m>A</m> mempunyai nilai-nilai eigen yang nilai
+	mutlaknya lebih kecil daripada 1, maka semua trajektori ditarik menuju
+	titik asal. </p></li>
 
-	<li><p> If the origin is a repellor, then it is an attractor
-	for the system <m>\xvec_{k+1} = A^{-1}\xvec_k</m>. </p></li>
+	<li><p> Jika titik asal merupakan repelor, maka titik asal merupakan
+	atraktor untuk sistem <m>\xvec_{k+1} = A^{-1}\xvec_k</m>. </p></li>
 
-	<li><p> If a <m>4\times4</m> matrix has complex eigenvalues
-	<m>\lambda_1</m>, <m>\lambda_2</m>, <m>\lambda_3</m>, and
-	<m>\lambda_4</m>, all of which satisfy <m>|\lambda_j| \gt
-	1</m>, then all the trajectories are pushed away from the
-	origin. </p></li> 
+	<li><p> Jika suatu matriks <m>4\times4</m> mempunyai nilai eigen
+	kompleks <m>\lambda_1</m>, <m>\lambda_2</m>, <m>\lambda_3</m>, dan
+	<m>\lambda_4</m>, yang semuanya memenuhi
+	<m>|\lambda_j| \gt 1</m>, maka semua trajektori didorong menjauhi
+	titik asal. </p></li> 
 	
-	<li><p> If the origin is a saddle, then all the trajectories
-	are pushed away from the origin. </p></li>
+	<li><p> Jika titik asal merupakan titik pelana, maka semua
+	trajektori didorong menjauhi titik asal. </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> False </p></li>
-	<li><p> True </p></li>
-	<li><p> True </p></li>
-	<li><p> True </p></li>
-	<li><p> False </p></li>
+	<li><p> Salah </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Salah </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> False.  We know that the dynamical system is either a
-	spiral repellor, center, or spiral attractor. </p></li>
+	<li><p> Salah. Kita mengetahui bahwa sistem dinamis tersebut
+	merupakan repelor spiral, pusat, atau atraktor spiral. </p></li>
 
-	<li><p> True.  In this case, we have either an attractor or
-	spiral attractor. </p></li>
+	<li><p> Benar. Dalam kasus ini, kita memperoleh atraktor atau
+	atraktor spiral. </p></li>
 
-	<li><p> True.  If <m>A</m> is an attractor, then all the
-	eigenvalues <m>|\lambda_j| \gt 1</m>.  The eigenvalues for
-	<m>A^{-1}</m> are <m>\frac1{\lambda_j}</m>, which satisfy
+	<li><p> Benar. Jika <m>A</m> merupakan repelor, maka semua nilai
+	eigennya memenuhi <m>|\lambda_j| \gt 1</m>. Nilai eigen untuk
+	<m>A^{-1}</m> adalah <m>\frac1{\lambda_j}</m>, yang memenuhi
 	<m>\left|\frac1{\lambda_j}\right| \lt 1</m>.
 	</p></li>
 
-	<li><p> True.  We can decompose <m>\real^4</m> into two
-	two-dimensional subspaces on which <m>A</m> acts as a spiral
-	repellor. </p></li>
+	<li><p> Benar. Kita dapat menguraikan <m>\real^4</m> menjadi dua
+	subruang dua dimensi, yang masing-masing menjadi tempat <m>A</m>
+	bertindak sebagai repelor spiral. </p></li>
 
-	<li><p> False.  There are trajectories along the line defined by
-	the eigenvector associated to the smaller eigenvalue that are
-	pulled in toward the origin. </p></li>
+	<li><p> Salah. Terdapat trajektori sepanjang garis yang didefinisikan
+	oleh vektor eigen terkait nilai eigen yang lebih kecil, yang ditarik
+	menuju titik asal. </p></li>
       </ol></p>
     </solution>
 
@@ -839,9 +825,9 @@
 
   <exercise>
     <statement>
-      <p> The Fibonacci numbers form the sequence of numbers that begins
-      <m>0, 1, 1, 2, 3, 5, 8, 13, \ldots</m>.  If we let <m>F_n</m>
-      denote the <m>n^{th}</m> Fibonacci number, then
+      <p> Bilangan Fibonacci membentuk barisan bilangan yang dimulai
+      dengan <m>0, 1, 1, 2, 3, 5, 8, 13, \ldots</m>. Jika <m>F_n</m>
+      menyatakan bilangan Fibonacci berindeks <m>n^{th}</m>, maka
       <md>
 	F_0 =0, 
 	F_1 =1,
@@ -849,9 +835,9 @@
 	F_3 =2, 
 	F_4 =3,\ldots
       </md>.
-      In general, a Fibonacci number is the sum of the previous two
-      Fibonacci numbers;  that is, <m>F_{n+2} = F_{n}+F_{n+1}</m> so
-      that we have
+      Secara umum, sebuah bilangan Fibonacci merupakan jumlah dua
+      bilangan Fibonacci sebelumnya; yakni,
+      <m>F_{n+2} = F_{n}+F_{n+1}</m>, sehingga kita mempunyai
       <md>
 	\begin{aligned}
 	F_{n+2} \amp {}={} F_{n} + F_{n+1} \\
@@ -862,11 +848,11 @@
 
       <p> 
       <ol marker="a.">
-	<li><p> If we write <m>\xvec_n = \twovec{F_{n+1}}{F_n}</m>,
-	find the matrix <m>A</m> such that <m>\xvec_{n+1} =
-	A\xvec_n</m>. </p></li>
+	<li><p> Jika kita menuliskan
+	<m>\xvec_n = \twovec{F_{n+1}}{F_n}</m>, tentukan matriks <m>A</m>
+	sedemikian sehingga <m>\xvec_{n+1} = A\xvec_n</m>. </p></li>
 
-	<li><p> Show that <m>A</m> has eigenvalues
+	<li><p> Tunjukkan bahwa <m>A</m> mempunyai nilai eigen
 	<md>
 	  \begin{aligned}
 	  \lambda_1 \amp {}={} \frac{1+\sqrt{5}}{2}\approx 1.61803\ldots \\
@@ -874,41 +860,43 @@
 	  -0.61803\ldots \\
 	  \end{aligned}
 	</md>
-	with associated eigenvectors
-	<m>\vvec_1=\twovec{\lambda_1}{1}</m> and
+	dengan vektor eigen terkait
+	<m>\vvec_1=\twovec{\lambda_1}{1}</m> dan
 	<m>\vvec_2=\twovec{\lambda_2}{1}</m>. 
 	</p></li>
 
-	<li><p> Classify this dynamical system as one of the six types
-	that we have seen in this section.  What happens to
-	<m>\xvec_n</m> as <m>n</m> becomes very large? </p></li>
+	<li><p> Klasifikasikan sistem dinamis ini sebagai salah satu dari
+	keenam jenis yang telah kita lihat dalam bagian ini. Apa yang terjadi
+	pada <m>\xvec_n</m> ketika <m>n</m> menjadi sangat besar? </p></li>
 
-	<li><p> Write the initial vector <m>\xvec_0 =
-	\twovec{1}{0}</m> as a linear combination of
-	eigenvectors <m>\vvec_1</m> and <m>\vvec_2</m>. </p></li>
+	<li><p> Tuliskan vektor awal <m>\xvec_0 =
+	\twovec{1}{0}</m> sebagai kombinasi linear vektor eigen
+	<m>\vvec_1</m> dan <m>\vvec_2</m>. </p></li>
 
-	<li><p> Write the vector <m>\xvec_n</m> as a linear
-	combinations of <m>\vvec_1</m> and <m>\vvec_2</m>. </p></li>
+	<li><p> Tuliskan vektor <m>\xvec_n</m> sebagai kombinasi linear
+	<m>\vvec_1</m> dan <m>\vvec_2</m>. </p></li>
 
-	<li><p> Explain why the <m>n^{th}</m> Fibonacci number
+	<li><p> Jelaskan mengapa bilangan Fibonacci berindeks
+	<m>n^{th}</m> adalah
 	<md>F_{n} = \frac{1}{\sqrt{5}}\left[
 	\left(\frac{1+\sqrt{5}}{2}\right)^n -
 	\left(\frac{1-\sqrt{5}}{2}\right)^n\right]\text{.}
 	</md>
 	</p></li>
 
-	<li><p> Use this relationship to compute <m>F_{20}</m>. </p></li>
+	<li><p> Gunakan hubungan ini untuk menghitung <m>F_{20}</m>. </p></li>
 
-	<li><p> Explain why <m>F_{n+1}/F_{n}\approx \lambda_1</m> when
-	<m>n</m> is very large.</p></li>
+	<li><p> Jelaskan mengapa
+	<m>F_{n+1}/F_{n}\approx \lambda_1</m> ketika <m>n</m> sangat besar.
+	</p></li>
 
       </ol>
       </p>
 
       <p>
-      The number <m>\lambda_1=\frac{1+\sqrt{5}}{2} = \phi</m> is
-      called the <em>golden ratio</em> and is one of mathematics'
-      special numbers.
+      Bilangan <m>\lambda_1=\frac{1+\sqrt{5}}{2} = \phi</m> disebut
+      <em>rasio emas</em> dan merupakan salah satu bilangan istimewa
+      dalam matematika.
       </p>
     </statement>
 
@@ -922,16 +910,16 @@
 	</m>
 	</p></li>
 
-	<li><p> Find the roots of the characteristic polynomial.
+	<li><p> Tentukan akar-akar polinom karakteristik.
 	</p></li>
 
-	<li><p> <m>A</m> defines a saddle. </p></li>
+	<li><p> <m>A</m> mendefinisikan titik pelana. </p></li>
 
 	<li><p> <m>\xvec_0 = \frac1{\sqrt{5}}\vvec_1
 	-\frac1{\sqrt{5}}\vvec_2</m>.
 	</p></li>
 
-	<li><p> We have
+	<li><p> Kita mempunyai
 	<m>
 	  \xvec_n =
 	  \frac1{\sqrt5}\left(\frac{1+\sqrt5}{2}\right)^n
@@ -942,7 +930,7 @@
 	</p></li>
 
 	<li><p>
-	From the second component, we see that
+	Dari komponen kedua, kita melihat bahwa
 	<md>F_{n} = \frac{1}{\sqrt{5}}\left[
 	\left(\frac{1+\sqrt{5}}{2}\right)^n -
 	\left(\frac{1-\sqrt{5}}{2}\right)^n\right]\text{.}
@@ -951,7 +939,7 @@
 
 	<li><p> <m>F_{20} = 6765</m> </p></li>
 
-	<li><p> For large values of <m>n</m>, we have
+	<li><p> Untuk nilai <m>n</m> yang besar, kita mempunyai
 	<m>\xvec_n\approx\frac1{\sqrt5}\lambda_1^n\twovec{\lambda_1}{1}</m>.
 	</p></li>
 
@@ -959,7 +947,7 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We have
+	<li><p> Kita mempunyai
 	<md>\xvec_{n+1}=\twovec{F_{n+2}}{F_{n+1}} =
 	\twovec{F_{n+1}+F_n}{F_{n+1}}
 	= \left[\begin{array}{rr}
@@ -970,27 +958,29 @@
 	</md>
 	</p></li>
 
-	<li><p> The characteristic equation is
+	<li><p> Persamaan karakteristiknya adalah
 	<md>
 	  \det(A-\lambda I) = (1-\lambda)(-\lambda)-1 =
 	  \lambda^2-\lambda-1 = 0\text{.}
 	</md>
-	Applying the quadratic formula, we see that the two
-	eigenvalues are <m>\lambda_1=\frac{1+\sqrt5}{2}</m> and
+	Dengan menerapkan rumus kuadrat, kita melihat bahwa kedua nilai
+	eigennya adalah <m>\lambda_1=\frac{1+\sqrt5}{2}</m> dan
 	<m>\lambda_2=\frac{1-\sqrt{5}}2</m>. </p>
 
-	<p> We find the eigenvectors by row reducing the matrices
-	<m>A-\lambda_jI</m>. </p>
+	<p> Kita menentukan vektor-vektor eigen dengan mereduksi baris
+	matriks <m>A-\lambda_jI</m>. </p>
 	</li>
 
-	<li><p> Because <m>|\lambda_1| \gt 1</m> and <m>|\lambda_2|
-	\lt 1</m>, this is a saddle. </p></li>
+	<li><p> Karena <m>|\lambda_1| \gt 1</m> dan
+	<m>|\lambda_2| \lt 1</m>, sistem ini merupakan titik pelana.
+	</p></li>
 
-	<li><p> We find <m>\xvec_0=\twovec10 = \frac1{\sqrt{5}}\vvec_1
+	<li><p> Kita memperoleh
+	<m>\xvec_0=\twovec10 = \frac1{\sqrt{5}}\vvec_1
 	-\frac1{\sqrt{5}}\vvec_2</m>.
 	</p></li>
 
-	<li><p> We have
+	<li><p> Kita mempunyai
 	<md>
 	  \begin{aligned}
 	  \xvec_n \amp =\frac1{\sqrt5}\lambda_1^n\vvec_1 -
@@ -1005,22 +995,22 @@
 	</p></li>
 
 	<li><p>
-	From the second component, we see that
+	Dari komponen kedua, kita melihat bahwa
 	<md>F_{n} = \frac{1}{\sqrt{5}}\left[
 	\left(\frac{1+\sqrt{5}}{2}\right)^n -
 	\left(\frac{1-\sqrt{5}}{2}\right)^n\right]\text{.}
 	</md>
 	</p></li>
 
-	<li><p> Using this relationship, we compute that <m>F_{20} =
-	6765</m>. </p></li>
+	<li><p> Dengan menggunakan hubungan ini, kita menghitung
+	<m>F_{20} = 6765</m>. </p></li>
 
-	<li><p> For large values of <m>n</m>, we have
+	<li><p> Untuk nilai <m>n</m> yang besar, kita mempunyai
 	<m>\xvec_n\approx\frac1{\sqrt5}\lambda_1^n\twovec{\lambda_1}{1}</m>,
-	which says that
-	<m>F_{n+1} \approx \frac1{\sqrt5}\lambda_1^{n+1}</m> and 
-	<m>F_{n} \approx \frac1{\sqrt5}\lambda_1^{n}</m>.  This gives
-	the ratio <m>F_{n+1}/F_n\approx \lambda_1</m>.
+	yang berarti bahwa
+	<m>F_{n+1} \approx \frac1{\sqrt5}\lambda_1^{n+1}</m> dan
+	<m>F_{n} \approx \frac1{\sqrt5}\lambda_1^{n}</m>. Ini memberikan
+	rasio <m>F_{n+1}/F_n\approx \lambda_1</m>.
 	</p></li>
 	
       </ol></p>
@@ -1031,21 +1021,21 @@
 
   <exercise>
     <statement>
-      <p> This exercise is a continuation of the previous one.</p>
+      <p> Latihan ini merupakan kelanjutan dari latihan sebelumnya.</p>
 
-      <p> The Lucas numbers <m>L_n</m> are defined by the same
-      relationship as the Fibonacci numbers:
-      <m>L_{n+2}=L_{n+1}+L_n</m>.  However, we begin with <m>L_0=2</m>
-      and <m>L_1=1</m>, 
-      which leads to the sequence <m>2,1,3,4,7,11,\ldots</m>.
+      <p> Bilangan Lucas <m>L_n</m> didefinisikan oleh hubungan yang
+      sama dengan bilangan Fibonacci:
+      <m>L_{n+2}=L_{n+1}+L_n</m>. Namun, kita memulai dengan
+      <m>L_0=2</m> dan <m>L_1=1</m>, yang menghasilkan barisan
+      <m>2,1,3,4,7,11,\ldots</m>.
       <ol marker="a.">
-	<li><p> As before, form the vector
-	<m>\xvec_n=\twovec{L_{n+1}}{L_n}</m> so that
-	<m>\xvec_{n+1}=A\xvec_n</m>.  Express <m>\xvec_0</m> as a
-	linear combination of <m>\vvec_1</m> and <m>\vvec_2</m>,
-	eigenvectors of <m>A</m>. </p></li>
+	<li><p> Seperti sebelumnya, bentuklah vektor
+	<m>\xvec_n=\twovec{L_{n+1}}{L_n}</m> sehingga
+	<m>\xvec_{n+1}=A\xvec_n</m>. Nyatakan <m>\xvec_0</m> sebagai
+	kombinasi linear <m>\vvec_1</m> dan <m>\vvec_2</m>, yaitu
+	vektor-vektor eigen <m>A</m>. </p></li>
 
-	<li><p> Explain why
+	<li><p> Jelaskan mengapa
 	<md>
 	  L_n = 
 	  \left(\frac{1+\sqrt{5}}{2}\right)^n +
@@ -1053,11 +1043,12 @@
 	</md>
 	</p></li>
 
-	<li><p> Explain why <m>L_n</m> is the closest integer to
-	<m>\phi^n</m> when <m>n</m> is large, where <m>\phi =
-	\lambda_1</m> is the golden ratio. </p></li>
+	<li><p> Jelaskan mengapa <m>L_n</m> merupakan bilangan bulat
+	terdekat dengan <m>\phi^n</m> ketika <m>n</m> besar, dengan
+	<m>\phi = \lambda_1</m> sebagai rasio emas. </p></li>
 
-	<li><p> Use this observation to find <m>L_{20}</m>. </p></li>
+	<li><p> Gunakan pengamatan ini untuk menentukan <m>L_{20}</m>.
+	</p></li>
       </ol>
       </p>
     </statement>
@@ -1070,29 +1061,30 @@
 	\lambda_1^n\vvec_1 + \lambda_2^n\vvec_2</m>
 	</p></li>
 
-	<li><p> Because <m>|\lambda_2| \lt 1</m>, larger powers
-	<m>\lambda_2^n</m> are very close to zero.  </p></li>
+	<li><p> Karena <m>|\lambda_2| \lt 1</m>, pangkat besar
+	<m>\lambda_2^n</m> sangat dekat dengan nol. </p></li>
 
 	<li><p> <m>L_{20} = 15127</m>.</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Constructing the augmented matrix and row reducing
-	shows that <m>\xvec_0 = \vvec_1+\vvec_2</m>. </p></li>
+	<li><p> Menyusun matriks diperbesar dan mereduksi barisnya
+	menunjukkan bahwa <m>\xvec_0 = \vvec_1+\vvec_2</m>. </p></li>
 
-	<li><p> Then we have <m>\xvec_n = A^n\xvec_0 =
-	\lambda_1^n\vvec_1 + \lambda_2^n\vvec_2</m>.  Since <m>L_n</m>
-	is the second component of <m>\xvec_n</m>, we have <m>L_n =
-	\lambda_1^n + \lambda_2^n</m>. </p></li>
+	<li><p> Kemudian kita mempunyai <m>\xvec_n = A^n\xvec_0 =
+	\lambda_1^n\vvec_1 + \lambda_2^n\vvec_2</m>. Karena <m>L_n</m>
+	merupakan komponen kedua <m>\xvec_n</m>, kita mempunyai
+	<m>L_n = \lambda_1^n + \lambda_2^n</m>. </p></li>
 
-	<li><p> Because <m>|\lambda_2| \lt 1</m>, larger powers
-	<m>\lambda_2^n</m> are very close to zero.  Therefore,
+	<li><p> Karena <m>|\lambda_2| \lt 1</m>, pangkat besar
+	<m>\lambda_2^n</m> sangat dekat dengan nol.
+	Oleh karena itu,
 	<m>L_n\approx \lambda_1^n =
 	\left(\frac{1+\sqrt5}{2}\right)^n</m>. </p></li>
 
-	<li><p> We compute that <m>\lambda_1^{20}= 15126.9999</m> so
-	that <m>L_{20} = 15127</m>.</p></li>
+	<li><p> Kita menghitung bahwa <m>\lambda_1^{20}= 15126.9999</m>,
+	sehingga <m>L_{20} = 15127</m>.</p></li>
       </ol></p>
     </solution>
 
@@ -1100,11 +1092,12 @@
 
   <exercise>
     <statement>
-      <p> Gil Strang defines the <em>Gibonacci numbers</em> <m>G_n</m> as
-      follows.  We begin with <m>G_0 = 0</m> and <m>G_1=1</m>.  A
-      subsequent Gibonacci number is the average of the two previous;
-      that is, <m>G_{n+2} = \frac12(G_{n}+G_{n+1})</m>.  We then
-      have
+      <p> Gil Strang mendefinisikan <em>bilangan Gibonacci</em>
+      <m>G_n</m> sebagai berikut. Kita memulai dengan <m>G_0 = 0</m> dan
+      <m>G_1=1</m>. Bilangan Gibonacci berikutnya adalah rata-rata dari
+      dua bilangan sebelumnya; yakni,
+      <m>G_{n+2} = \frac12(G_{n}+G_{n+1})</m>. Dengan demikian, kita
+      mempunyai
       <md>
 	\begin{aligned}
 	G_{n+2} \amp {}={} \frac12 G_{n} + \frac 12 G_{n+1} \\
@@ -1112,25 +1105,25 @@
 	\end{aligned}
       </md>
       <ol marker="a.">
-	<li><p> If <m>\xvec_n=\twovec{G_{n+1}}{G_n}</m>, find the
-	matrix <m>A</m> such that <m>\xvec_{n+1} =
-	A\xvec_n</m>. </p></li>
+	<li><p> Jika <m>\xvec_n=\twovec{G_{n+1}}{G_n}</m>, tentukan
+	matriks <m>A</m> sedemikian sehingga
+	<m>\xvec_{n+1} = A\xvec_n</m>. </p></li>
 
-	<li><p> Find the eigenvalues and associated eigenvectors of
-	<m>A</m>.  </p></li>
+	<li><p> Tentukan nilai eigen dan vektor eigen terkait dari
+	<m>A</m>. </p></li>
 
-	<li><p> Explain why this dynamical system does not neatly fit
-	into one of the six types that we saw in this
-	section. </p></li>
+	<li><p> Jelaskan mengapa sistem dinamis ini tidak tepat termasuk
+	ke dalam salah satu dari keenam jenis yang kita lihat dalam bagian ini.
+	</p></li>
 
-	<li><p> Write <m>\xvec_{0}</m> as a linear combination of
-	eigenvectors of <m>A</m>.  </p></li>
+	<li><p> Tuliskan <m>\xvec_{0}</m> sebagai kombinasi linear
+	vektor-vektor eigen <m>A</m>. </p></li>
 
-	<li><p> Write <m>\xvec_n</m> as a linear combination of
-	eigenvectors of <m>A</m>.  </p></li>
+	<li><p> Tuliskan <m>\xvec_n</m> sebagai kombinasi linear
+	vektor-vektor eigen <m>A</m>. </p></li>
 
-	<li><p> What happens to <m>G_n</m> as <m>n</m> becomes very
-	large? </p></li>
+	<li><p> Apa yang terjadi pada <m>G_n</m> ketika <m>n</m> menjadi
+	sangat besar? </p></li>
       </ol>
       </p>
     </statement>
@@ -1139,53 +1132,52 @@
       <p><ol marker="a.">
 	<li><p><m>A=\mattwo{\frac12}{\frac12}10</m></p></li>
 
-	<li><p> The eigenvalues are <m>\lambda_1=1</m> and
-	<m>\lambda_2=-\frac12</m> with associated eigenvectors
-	<m>\vvec_1=\twovec11</m> and <m>\vvec_2=\twovec{1}{-2}</m>.
+	<li><p> Nilai eigennya adalah <m>\lambda_1=1</m> dan
+	<m>\lambda_2=-\frac12</m> dengan vektor eigen terkait
+	<m>\vvec_1=\twovec11</m> dan <m>\vvec_2=\twovec{1}{-2}</m>.
 	</p></li>
 
-	<li><p> We have one eigenvalue <m>|\lambda_1| = 1</m>, which
-	means this system does not fall into any of our
-	cases. </p></li>
+	<li><p> Kita mempunyai satu nilai eigen
+	<m>|\lambda_1| = 1</m>, yang berarti bahwa sistem ini tidak termasuk
+	ke dalam satu pun kasus kita. </p></li>
 
 	<li><p> <m>\xvec_0 = \frac23\vvec_1 +
 	\frac13\vvec_2</m> </p></li>
 
 	<li><p>
 	<m>\xvec_n=\frac23\vvec_1+
-	\frac13\left(-\frac12\right)^n\vvec_n</m> </p></li>
+	\frac13\left(-\frac12\right)^n\vvec_2</m> </p></li>
 
-	<li><p> <m>G_n</m>
-	stabilizes at <m>\frac23</m>. </p></li>
+	<li><p> <m>G_n</m> menjadi stabil pada <m>\frac23</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> If <m>A=\mattwo{\frac12}{\frac12}10</m>, then we have
-	<m>\xvec_{n+1} = A\xvec_n</m>. </p></li>
+	<li><p> Jika <m>A=\mattwo{\frac12}{\frac12}10</m>, maka kita
+	mempunyai <m>\xvec_{n+1} = A\xvec_n</m>. </p></li>
 
-	<li><p> The eigenvalues are <m>\lambda_1=1</m> and
-	<m>\lambda_2=-\frac12</m> with associated eigenvectors
-	<m>\vvec_1=\twovec11</m> and <m>\vvec_2=\twovec{1}{-2}</m>.
+	<li><p> Nilai eigennya adalah <m>\lambda_1=1</m> dan
+	<m>\lambda_2=-\frac12</m> dengan vektor eigen terkait
+	<m>\vvec_1=\twovec11</m> dan <m>\vvec_2=\twovec{1}{-2}</m>.
 	</p></li>
 
-	<li><p> We have one eigenvalue <m>|\lambda_1| = 1</m>, which
-	means this system does not fall into any of our
-	cases. </p></li>
+	<li><p> Kita mempunyai satu nilai eigen
+	<m>|\lambda_1| = 1</m>, yang berarti bahwa sistem ini tidak termasuk
+	ke dalam satu pun kasus kita. </p></li>
 
-	<li><p> After constructing an augmented matrix and row
-	reducing, we find <m>\xvec_0 = \frac23\vvec_1 +
+	<li><p> Setelah menyusun matriks diperbesar dan mereduksi barisnya,
+	kita memperoleh <m>\xvec_0 = \frac23\vvec_1 +
 	\frac13\vvec_2</m>. </p></li>
 
-	<li><p> We have
+	<li><p> Kita mempunyai
 	<m>\xvec_n=\frac23\vvec_1+
-	\frac13\left(-\frac12\right)^n\vvec_n</m>. </p></li>
+	\frac13\left(-\frac12\right)^n\vvec_2</m>. </p></li>
 
-	<li><p> As <m>n</m> becomes large, the coefficient
-	<m>\left(-\frac12\right)^n</m> becomes very small.  Therefore,
+	<li><p> Ketika <m>n</m> membesar, koefisien
+	<m>\left(-\frac12\right)^n</m> menjadi sangat kecil. Oleh karena itu,
 	<m>\xvec_n\approx \frac23\vvec_1 =
-	\twovec{\frac23}{\frac23}</m>. This shows that <m>G_n</m>
-	stabilizes at <m>\frac23</m>. </p></li>
+	\twovec{\frac23}{\frac23}</m>. Ini menunjukkan bahwa <m>G_n</m>
+	menjadi stabil pada <m>\frac23</m>. </p></li>
       </ol></p>
     </solution>
 
@@ -1194,50 +1186,52 @@
 
   <exercise>
     <statement>
-      <p> Consider a small rodent that lives for three years.  Once
-      again, we can separate a population of females into juveniles,
-      yearlings, and adults.  Suppose that, each year,
+      <p> Tinjaulah sejenis hewan pengerat kecil yang hidup selama tiga
+      tahun. Sekali lagi, kita dapat membagi populasi betina menjadi anak,
+      individu muda, dan individu dewasa. Misalkan setiap tahun,
       <ul>
-	<li><p> Half of the juveniles live to be yearlings. </p></li>
+	<li><p> Separuh anak bertahan hidup hingga menjadi individu muda.
+	</p></li>
 
-	<li><p> One quarter of the yearlings live to be
-	adults. </p></li>
+	<li><p> Seperempat individu muda bertahan hidup hingga menjadi
+	dewasa. </p></li>
 
-	<li><p> Adult females produce eight female
-	offspring. </p></li>
+	<li><p> Betina dewasa menghasilkan delapan anak betina. </p></li>
 
-	<li><p> None of the adults survive to the next year. </p></li>
+	<li><p> Tidak ada individu dewasa yang bertahan hidup hingga tahun
+	berikutnya. </p></li>
       </ul>
       </p>
 
       <p>
 	<ol marker="a.">
-	  <li><p> Writing the populations of juveniles, yearlings, and
-	  adults in year <m>k</m> using the vector
-	  <m>\xvec_k=\threevec{J_k}{Y_k}{A_k}</m>, find the matrix
-	  <m>A</m> such that <m>\xvec_{k+1} = A\xvec_k</m>.</p></li>
+	  <li><p> Dengan menuliskan populasi anak, individu muda, dan
+	  individu dewasa pada tahun <m>k</m> menggunakan vektor
+	  <m>\xvec_k=\threevec{J_k}{Y_k}{A_k}</m>, tentukan matriks
+	  <m>A</m> sedemikian sehingga
+	  <m>\xvec_{k+1} = A\xvec_k</m>.</p></li>
 
-	  <li><p> Show that <m>A^3=I</m>. </p></li>
+	  <li><p> Tunjukkan bahwa <m>A^3=I</m>. </p></li>
 
-	  <li><p> What are the eigenvalues of <m>A^3</m>?  What does
-	  this say about the eigenvalues of <m>A</m>?  </p></li>
+	  <li><p> Apakah nilai-nilai eigen <m>A^3</m>? Apa yang dinyatakan
+	  oleh hal ini mengenai nilai-nilai eigen <m>A</m>? </p></li>
 
-	  <li><p> Verify your observation by finding the eigenvalues
-	  of <m>A</m>. </p>
+	  <li><p> Verifikasilah pengamatan Anda dengan menentukan
+	  nilai-nilai eigen <m>A</m>. </p>
 	  <sage>
 	    <input>
 	    </input>
 	  </sage>
 	  </li>
 
-	  <li><p> What can you say about the trajectories of this
-	  dynamical system? </p></li>
+	  <li><p> Apa yang dapat Anda katakan tentang trajektori sistem
+	  dinamis ini? </p></li>
 
-	  <li><p> What does this mean about the population of rodents?
+	  <li><p> Apakah artinya bagi populasi hewan pengerat tersebut?
 	  </p></li> 
 
-	  <li><p> Find a population vector <m>\xvec_0</m> that is
-	  unchanged from year to year. </p></li>
+	  <li><p> Tentukan vektor populasi <m>\xvec_0</m> yang tidak
+	  berubah dari tahun ke tahun. </p></li>
 
 	</ol>
       </p>
@@ -1253,31 +1247,31 @@
 	\end{array}\right]</m>.
 	</p></li>
 
-	<li><p> We can use Sage to compute that
+	<li><p> Kita dapat menggunakan Sage untuk menghitung bahwa
 	<m>A^3=I</m>. </p></li>
 
-	<li><p> Any
-	eigenvalue <m>\lambda</m> of <m>A</m> must satisfy
-	<m>\lambda^3=1</m>.  </p></li>
+	<li><p> Setiap nilai eigen <m>\lambda</m> dari <m>A</m> harus
+	memenuhi <m>\lambda^3=1</m>. </p></li>
 
 	<li><p>
-	<m>\lambda_1=1</m> and <m>\lambda_{2,3} =
+	<m>\lambda_1=1</m> dan <m>\lambda_{2,3} =
 	-\frac12\pm\frac{\sqrt3}{2}i</m>
 	</p></li>
 
 	<li><p>
-	  The trajectories lie on
-	circles about the line defined by <m>\threevec841</m>. </p></li>
+	  Trajektori terletak pada lingkaran-lingkaran yang mengelilingi
+	garis yang didefinisikan oleh <m>\threevec841</m>. </p></li>
 
-	<li><p> After every three years, the populations return to
-	their initial values. </p></li>
+	<li><p> Setiap tiga tahun, populasi kembali ke nilai awalnya.
+	</p></li>
 
 	<li><p> <m>\xvec_0=\vvec_1 = \threevec841</m></p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We have <m>\xvec_{k+1} = A\xvec_k</m> where <m>A =
+	<li><p> Kita mempunyai <m>\xvec_{k+1} = A\xvec_k</m>, dengan
+	<m>A =
 	\left[\begin{array}{rrr}
 	0 \amp 0 \amp 8 \\
 	\frac 12 \amp 0 \amp 0 \\
@@ -1285,30 +1279,30 @@
 	\end{array}\right]</m>.
 	</p></li>
 
-	<li><p> We can use Sage to compute that
+	<li><p> Kita dapat menggunakan Sage untuk menghitung bahwa
 	<m>A^3=I</m>. </p></li>
 
-	<li><p> The only eigenvalues of <m>I</m> are <m>1</m> so any
-	eigenvalue <m>\lambda</m> of <m>A</m> must satisfy
-	<m>\lambda^3=1</m>.  </p></li>
+	<li><p> Satu-satunya nilai eigen <m>I</m> adalah <m>1</m>, sehingga
+	setiap nilai eigen <m>\lambda</m> dari <m>A</m> harus memenuhi
+	<m>\lambda^3=1</m>. </p></li>
 
-	<li><p> Sage tells us that the eigenvalues are
-	<m>\lambda_1=1</m> and <m>\lambda_{2,3} =
+	<li><p> Sage memberi tahu kita bahwa nilai eigennya adalah
+	<m>\lambda_1=1</m> dan <m>\lambda_{2,3} =
 	-\frac12\pm\frac{\sqrt3}{2}i</m>.
 	</p></li>
 
-	<li><p> The eigenvector <m>\vvec_1=\threevec841</m> satisfies
-	<m>A\vvec_1 = \vvec_1</m> so it is unchanged.  The complex
-	eigenvalues cause a <m>120^\circ</m> rotation about the axis
-	defined by <m>\vvec_1</m>.  Therefore, the trajectories lie on
-	circles about this line. </p></li>
+	<li><p> Vektor eigen <m>\vvec_1=\threevec841</m> memenuhi
+	<m>A\vvec_1 = \vvec_1</m>, sehingga tidak berubah. Nilai eigen
+	kompleks menghasilkan rotasi <m>120^\circ</m> mengelilingi sumbu yang
+	didefinisikan oleh <m>\vvec_1</m>. Oleh karena itu, trajektori terletak
+	pada lingkaran-lingkaran yang mengelilingi garis ini. </p></li>
 
-	<li><p> After every three years, the populations return to
-	their initial values. </p></li>
+	<li><p> Setiap tiga tahun, populasi kembali ke nilai awalnya.
+	</p></li>
 
-	<li><p> If <m>\xvec_0=\vvec_1 = \threevec841</m>, we know that
-	<m>A\xvec_0 = \xvec_0</m> so this population vector is
-	unchanged. </p></li>
+	<li><p> Jika <m>\xvec_0=\vvec_1 = \threevec841</m>, kita
+	mengetahui bahwa <m>A\xvec_0 = \xvec_0</m>, sehingga vektor populasi
+	ini tidak berubah. </p></li>
       </ol></p>
     </solution>
 

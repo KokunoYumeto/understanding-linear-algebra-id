@@ -28,7 +28,7 @@
                         arrows="1" arrow-width="5"
                         arrow-location="-1" stroke="blue"/>
       <repeat at="points" parameter="k=0..2"
-              annotate="yes" text="Successive iterations of the state vector">
+              annotate="yes" text="Iterasi berturut-turut dari vektor keadaan">
         <point at="point" p="f(k)" fill="black" stroke="none"
                annotate="yes" text="${text[k]}" cliptobbox="yes"/>
       </repeat>
@@ -39,14 +39,14 @@
     </transform>
   </coordinates>
 
-  <annotations text="This diagram shows how the state vector evolves in the standard coordinate system.">
-    <annotation ref="std-axes" text="The standard axes"/>
+  <annotations text="Diagram ini menunjukkan perkembangan vektor keadaan dalam sistem koordinat standar.">
+    <annotation ref="std-axes" text="Sumbu-sumbu standar"/>
     <annotation ref="grid"
-                text="The coordinate grid and axes in the coordinate system defined by the eigenvectors">
+                text="Kisi dan sumbu koordinat dalam sistem koordinat yang didefinisikan oleh vektor-vektor eigen">
       <annotation ref="axes"/>
     </annotation>
     <annotation ref="curve"
-                text="The state vector will be pushed along this curve."/>
+                text="Vektor keadaan akan didorong sepanjang kurva ini."/>
     <annotation ref="points"/>
   </annotations>
 </diagram>

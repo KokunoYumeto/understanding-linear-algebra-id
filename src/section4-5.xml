@@ -2,42 +2,42 @@
 
 <section xml:id="sec-stochastic"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title> Markov chains and Google's PageRank algorithm  </title>
+  <title> Rantai Markov dan algoritma PageRank Google </title>
 
   <introduction>
-    <p> In the last section, we used our understanding of eigenvalues
-    and eigenvectors to describe the long-term behavior of some
-    discrete dynamical systems.  The state of the system, which could
-    record, say, the populations of a few interacting species, at one
-    time is described by a vector <m>\xvec_k</m>.  The state vector
-    then evolves according to a linear rule <m>\xvec_{k+1} =
+    <p> Dalam bagian sebelumnya, kita menggunakan pemahaman tentang nilai
+    eigen dan vektor eigen untuk mendeskripsikan perilaku jangka panjang
+    beberapa sistem dinamis diskret. Keadaan sistem pada suatu waktu,
+    yang misalnya dapat mencatat populasi beberapa spesies yang saling
+    berinteraksi, dideskripsikan oleh vektor <m>\xvec_k</m>. Vektor keadaan
+    kemudian berkembang menurut aturan linear <m>\xvec_{k+1} =
     A\xvec_k</m>. </p>
 
-    <p> This section continues this exploration by looking at
-    <em>Markov chains</em>, which form a specific type of discrete
-    dynamical system.  For instance, we could be interested in a
-    rental car company that rents cars from several locations.  From
-    one day to the next, the number of cars at different locations can
-    change, but the total number of cars stays the same.  Once again,
-    an understanding of eigenvalues and eigenvectors will help us make
-    predictions about the long-term behavior of the system. </p>
+    <p> Bagian ini melanjutkan penelaahan tersebut dengan membahas
+    <em>rantai Markov</em>, yang merupakan jenis khusus sistem dinamis
+    diskret. Sebagai contoh, kita dapat menelaah sebuah perusahaan
+    penyewaan mobil yang menyewakan mobil dari beberapa lokasi. Dari satu
+    hari ke hari berikutnya, jumlah mobil di berbagai lokasi dapat berubah,
+    tetapi jumlah total mobil tetap sama. Sekali lagi, pemahaman tentang
+    nilai eigen dan vektor eigen akan membantu kita membuat prediksi tentang
+    perilaku jangka panjang sistem tersebut. </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration label="ula-preview-4-5">
       <introduction>
-        <p> Suppose that our rental car company rents from two locations
-        <m>P</m> and <m>Q</m>.  We find that 80% of the cars rented from
-        location <m>P</m> are returned to <m>P</m> while the other 20% are
-        returned to <m>Q</m>.  For cars rented from location <m>Q</m>,
-        60% are returned to <m>Q</m> and 40% to <m>P</m>. </p>
+        <p> Misalkan perusahaan penyewaan mobil kita menyewakan mobil dari
+        dua lokasi <m>P</m> dan <m>Q</m>. Kita mendapati bahwa 80% mobil yang
+        disewa dari lokasi <m>P</m> dikembalikan ke <m>P</m>, sedangkan 20%
+        sisanya dikembalikan ke <m>Q</m>. Dari mobil yang disewa dari lokasi
+        <m>Q</m>, 60% dikembalikan ke <m>Q</m> dan 40% ke <m>P</m>. </p>
 
-        <p> We will use <m>P_k</m> and <m>Q_k</m> to denote the number
-        of cars at the two locations on day <m>k</m>.  The following
-        day, the number of cars at <m>P</m> equals 80% of <m>P_k</m> and
-        40% of <m>Q_k</m>.  This shows that
+        <p> Kita akan menggunakan <m>P_k</m> dan <m>Q_k</m> untuk menyatakan
+        jumlah mobil di kedua lokasi pada hari ke-<m>k</m>. Pada hari
+        berikutnya, jumlah mobil di <m>P</m> sama dengan 80% dari <m>P_k</m>
+        ditambah 40% dari <m>Q_k</m>. Hal ini menunjukkan bahwa
         <md>
 	  \begin{aligned}
 	  P_{k+1} \amp {}={} 0.8 P_k + 0.4Q_k \\
@@ -49,15 +49,15 @@
 
       <task label="ula-preview-4-5-a">
         <statement>
-	  <p> If we use the vector <m>\xvec_k =
-	  \twovec{P_k}{Q_k}</m> to represent the distribution of cars on
-	  day <m>k</m>, find a matrix <m>A</m> such that
+	  <p> Jika kita menggunakan vektor <m>\xvec_k =
+	  \twovec{P_k}{Q_k}</m> untuk menyatakan distribusi mobil pada
+	  hari ke-<m>k</m>, tentukan matriks <m>A</m> sedemikian sehingga
 	  <m>\xvec_{k+1} = A\xvec_k</m>. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> Expressing the set of equations in matrix form, we
-	  see that
+	  <p> Dengan menyatakan sistem persamaan tersebut dalam bentuk matriks,
+	  kita memperoleh
 	  <m>A = \mattwo{0.8}{0.4}{0.2}{0.6}</m>.
 	  </p>
         </solution>
@@ -65,28 +65,28 @@
 
       <task label="ula-preview-4-5-b">
         <statement>
-	  <p> Find the eigenvalues and associated eigenvectors of
+	  <p> Tentukan nilai-nilai eigen dan vektor-vektor eigen terkait dari
 	  <m>A</m>.  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We have eigenvalues <m>\lambda_1 = 1</m> and
-	  <m>\lambda_2 = 0.4</m> with associated eigenvectors
-	  <m>\vvec_1 = \twovec21</m> and
+	  <p> Kita mempunyai nilai eigen <m>\lambda_1 = 1</m> dan
+	  <m>\lambda_2 = 0.4</m> dengan vektor eigen terkait
+	  <m>\vvec_1 = \twovec21</m> dan
 	  <m>\vvec_2=\twovec{-1}{1}</m>. </p>
         </solution>
       </task>
 
       <task label="ula-preview-4-5-c">
         <statement>
-	  <p> Suppose that there are initially 1500 cars, all of
-	  which are at location <m>P</m>.  Write the vector
-	  <m>\xvec_0</m> as a linear combination of eigenvectors of
+	  <p> Misalkan pada awalnya terdapat 1500 mobil dan semuanya
+	  berada di lokasi <m>P</m>. Nyatakan vektor
+	  <m>\xvec_0</m> sebagai kombinasi linear vektor-vektor eigen dari
 	  <m>A</m>. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We find that
+	  <p> Kita memperoleh
 	  <m>\xvec_0=\twovec{1500}{0} = 500\vvec_1-500\vvec_2</m>.
 	  </p>
         </solution>
@@ -94,14 +94,14 @@
 
       <task label="ula-preview-4-5-d">
         <statement>
-	  <p> Write the vectors <m>\xvec_k</m> as a linear
-	  combination of eigenvectors of <m>A</m>. </p>
+	  <p> Nyatakan vektor-vektor <m>\xvec_k</m> sebagai kombinasi
+	  linear vektor-vektor eigen dari <m>A</m>. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> Multiplying by the matrix <m>A</m> has the effect of
-	  multiplying the eigenvectors by their associated
-	  eigenvalues.  Therefore,
+	  <p> Perkalian dengan matriks <m>A</m> menghasilkan pengaruh berupa
+	  perkalian vektor-vektor eigen dengan nilai eigen masing-masing.
+	  Oleh karena itu,
 	  <m>\xvec_k=500\vvec_1-500(0.4)^k\vvec_2</m>.
 	  </p>
         </solution>
@@ -109,15 +109,15 @@
 
       <task label="ula-preview-4-5-e">
         <statement>
-	  <p> What happens to the distribution of cars after a long
-	  time? </p>
+	  <p> Apa yang terjadi pada distribusi mobil setelah waktu yang
+	  lama? </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> As <m>k</m> becomes large, <m>0.4^k</m> becomes very
-	  close to zero.  Therefore <m>\xvec_k\approx500\vvec_1 =
-	  \twovec{1000}{500}</m>.  This tells us that <m>1000</m> cars
-	  are at location <m>P</m> and <m>500</m> are at <m>Q</m>.
+	  <p> Ketika <m>k</m> membesar, <m>0.4^k</m> menjadi sangat dekat
+	  dengan nol. Oleh karena itu, <m>\xvec_k\approx500\vvec_1 =
+	  \twovec{1000}{500}</m>. Hal ini menunjukkan bahwa <m>1000</m> mobil
+	  berada di lokasi <m>P</m> dan <m>500</m> berada di <m>Q</m>.
 	  </p>
         </solution>
       </task>
@@ -125,14 +125,14 @@
       <task component="rs-preview">
         <query label="ula-preview-4-5-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin dengan materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -140,8 +140,8 @@
       <task component="rs-preview"
             label="ula-preview-4-5-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          dengan materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -150,10 +150,10 @@
   </subsection>
 
   <subsection>
-    <title> A first example </title>
+    <title> Contoh pertama </title>
 
-    <p> In the preview activity, the distribution of rental cars was
-    described by the discrete dynamical system
+    <p> Dalam aktivitas pratinjau, distribusi mobil sewaan dideskripsikan
+    oleh sistem dinamis diskret
     <md>
       \xvec_{k+1} = A\xvec_k=\left[\begin{array}{rr}
       0.8 \amp 0.4 \\
@@ -161,65 +161,62 @@
       \end{array}\right]
       \xvec_k
     </md>.
-    This matrix has some special properties.  First, each entry
-    represents the probability that a car 
-    rented at one location is returned to another.  For instance,
-    there is an 80% chance that a car rented at <m>P</m> is
-    returned to <m>P</m>, which explains the entry of 0.8 in the upper
-    left corner.  Therefore, the entries of the matrix are between 0
-    and 1. </p>
+    Matriks ini memiliki beberapa sifat khusus. Pertama, setiap entri
+    menyatakan probabilitas bahwa sebuah mobil yang disewa di satu lokasi
+    dikembalikan ke suatu lokasi. Sebagai contoh, terdapat peluang 80%
+    bahwa mobil yang disewa di <m>P</m> dikembalikan ke <m>P</m>, yang
+    menjelaskan entri 0.8 di sudut kiri atas. Oleh karena itu, entri-entri
+    matriks berada di antara 0 dan 1. </p>
 
-    <p> Second, a car rented at one location must be returned to one
-    of the locations.  For example, since 80% of the cars rented at
-    <m>P</m> are returned to <m>P</m>, it follows that the other 20%
-    of cars rented at <m>P</m> are returned to <m>Q</m>.  This implies
-    that the entries in each column must add to 1.  This will occur 
-    frequently in our discussion so we introduce the following
-    definitions. </p>
+    <p> Kedua, sebuah mobil yang disewa di suatu lokasi harus dikembalikan
+    ke salah satu lokasi. Sebagai contoh, karena 80% mobil yang disewa di
+    <m>P</m> dikembalikan ke <m>P</m>, maka 20% mobil lainnya yang disewa di
+    <m>P</m> dikembalikan ke <m>Q</m>. Hal ini menyiratkan bahwa jumlah entri dalam setiap kolom
+    harus sama dengan 1. Situasi ini akan sering muncul dalam pembahasan
+    kita, sehingga kita memperkenalkan definisi berikut. </p>
 
     <definition>
       <statement>
         <p>
-          <idx> probability vector </idx>
-          <idx> stochastic matrix </idx>
-          A vector whose entries are nonnegative and add to 1 is
-          called a <em>probability vector</em>.  A square matrix whose
-          columns are probability vectors is called a
-        <em>stochastic</em> matrix. </p>
+          <idx> vektor probabilitas </idx>
+          <idx> matriks stokastik </idx>
+          Vektor yang entri-entrinya taknegatif dan berjumlah 1 disebut
+          <em>vektor probabilitas</em>. Matriks persegi yang kolom-kolomnya
+          merupakan vektor probabilitas disebut matriks
+          <em>stokastik</em>. </p>
       </statement>
     </definition>
 
     <activity>
       <statement>
-      <p> Suppose you live in a country with three political parties
-      <m>P</m>, <m>Q</m>, and <m>R</m>.  We use <m>P_k</m>,
-      <m>Q_k</m>, and <m>R_k</m> to denote the percentage of voters
-      voting for that party in election <m>k</m>.  </p>
+      <p> Misalkan Anda tinggal di sebuah negara dengan tiga partai politik
+      <m>P</m>, <m>Q</m>, dan <m>R</m>. Kita menggunakan <m>P_k</m>,
+      <m>Q_k</m>, dan <m>R_k</m> untuk menyatakan persentase pemilih yang
+      memilih partai tersebut dalam pemilu ke-<m>k</m>. </p>
 
       <sidebyside widths="55% 45%">
-	<p> Voters will change parties from one election to the next as
-	shown in the figure.  We see that 60% of voters stay with the
-	same party.  However, 40% of those who vote for party <m>P</m>
-	will vote for party <m>Q</m> in the next election. </p>
+	<p> Pemilih akan berpindah partai dari satu pemilu ke pemilu berikutnya
+	seperti ditunjukkan pada gambar. Kita melihat bahwa 60% pemilih tetap
+	memilih partai yang sama. Namun, 40% pemilih partai <m>P</m> akan
+	memilih partai <m>Q</m> pada pemilu berikutnya. </p>
 
 	<image>
           <shortdescription>
-            A description of how voters change parties from one
-            election to the next.
+            Deskripsi tentang cara pemilih berpindah partai dari satu
+            pemilu ke pemilu berikutnya.
           </shortdescription>
           <description>
-            <p>Three boxes labelled <q>P</q>, <q>Q</q>, and <q>R</q>
-            are arranged in a triangle.</p>
-            <p>From the box labelled P, there is an arrow
-            pointing to Q labelled with <m>0.4</m>, an arrow to R
-            labelled by <m>0</m>, and a loop pointing back to P
-            labelled <m>0.6</m>.</p>
-            <p>From Q, there is an arrow pointing to P labelled
-            <m>0</m>, an arrow to R labelled <m>0.4</m>, and a loop
-            pointing back to Q labelled <m>0.6</m>.</p>
-            <p>From R, there is an arrow pointing to P labelled
-            <m>0.2</m>, an arrow to Q labelled <m>0.2</m>, and a loop
-            pointing back to R labelled <m>0.6</m>.</p>
+            <p>Tiga kotak berlabel <q>P</q>, <q>Q</q>, dan <q>R</q>
+            disusun membentuk segitiga.</p>
+            <p>Dari kotak berlabel P, terdapat panah menuju Q berlabel
+            <m>0.4</m>, panah menuju R berlabel <m>0</m>, dan gelung yang
+            kembali ke P berlabel <m>0.6</m>.</p>
+            <p>Dari Q, terdapat panah menuju P berlabel <m>0</m>, panah
+            menuju R berlabel <m>0.4</m>, dan gelung yang kembali ke Q
+            berlabel <m>0.6</m>.</p>
+            <p>Dari R, terdapat panah menuju P berlabel <m>0.2</m>, panah
+            menuju Q berlabel <m>0.2</m>, dan gelung yang kembali ke R
+            berlabel <m>0.6</m>.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-stoch-parties">
@@ -230,65 +227,63 @@
 
       <p>
 	<ol marker="a.">
-	  <li><p> Write expressions for <m>P_{k+1}</m>,
-	  <m>Q_{k+1}</m>, and <m>R_{k+1}</m> in terms of <m>P_k</m>,
-	  <m>Q_k</m>, and <m>R_k</m>.  </p></li>
+	  <li><p> Tuliskan ekspresi untuk <m>P_{k+1}</m>,
+	  <m>Q_{k+1}</m>, dan <m>R_{k+1}</m> dalam <m>P_k</m>,
+	  <m>Q_k</m>, dan <m>R_k</m>. </p></li>
 
-	  <li><p> If we write <m>\xvec_k =
-	  \threevec{P_k}{Q_k}{R_k}</m>, find the matrix <m>A</m> such
-	  that <m>\xvec_{k+1} = A\xvec_k</m>.  </p></li>
+	  <li><p> Jika kita menuliskan <m>\xvec_k =
+	  \threevec{P_k}{Q_k}{R_k}</m>, tentukan matriks <m>A</m> sedemikian
+	  sehingga <m>\xvec_{k+1} = A\xvec_k</m>. </p></li>
 
-	  <li><p> Explain why <m>A</m> is a stochastic
-	  matrix. </p></li>
+	  <li><p> Jelaskan mengapa <m>A</m> merupakan matriks
+	  stokastik. </p></li>
 
-	  <li><p> Suppose that initially 40% of citizens vote for
-	  party <m>P</m>, 30% vote for party <m>Q</m>, and 30% vote
-	  for party <m>R</m>.  Form the vector <m>\xvec_0</m> and
-	  explain why <m>\xvec_0</m> is a probability
-	  vector. </p></li>
+	  <li><p> Misalkan pada awalnya 40% warga memilih partai <m>P</m>,
+	  30% memilih partai <m>Q</m>, dan 30% memilih partai <m>R</m>.
+	  Bentuklah vektor <m>\xvec_0</m> dan jelaskan mengapa
+	  <m>\xvec_0</m> merupakan vektor probabilitas. </p></li>
 
-	  <li><p> Find <m>\xvec_1</m>, the percentages who vote for
-	  the three parties in the next election.  Verify that
-	  <m>\xvec_1</m> is 
-	  also a probability vector and explain why <m>\xvec_k</m> will
-	  be a probability vector for every <m>k</m>.</p>
+	  <li><p> Tentukan <m>\xvec_1</m>, yaitu persentase pemilih ketiga
+	  partai pada pemilu berikutnya. Verifikasikan bahwa
+	  <m>\xvec_1</m> juga merupakan vektor probabilitas dan jelaskan mengapa
+	  <m>\xvec_k</m>
+	  akan menjadi vektor probabilitas untuk setiap <m>k</m>.</p>
 	  <sage>
 	    <input>
 	    </input>
 	  </sage>
 	  </li>
 
-	  <li><p> Find the eigenvalues of the matrix <m>A</m> and 
-	  explain why the eigenspace <m>E_1</m> is a one-dimensional
-	  subspace 
-	  of <m>\real^3</m>.  Then verify that
-	  <m>\vvec=\threevec{1}{2}{2}</m> is a basis vector for
+	  <li><p> Tentukan nilai-nilai eigen matriks <m>A</m> dan jelaskan
+	  mengapa ruang eigen <m>E_1</m> merupakan subruang berdimensi satu
+	  dari <m>\real^3</m>. Kemudian verifikasikan bahwa
+	  <m>\vvec=\threevec{1}{2}{2}</m> merupakan vektor basis untuk
 	  <m>E_1</m>.  </p></li> 
 
-	  <li><p> As every vector in <m>E_1</m> is a scalar multiple
-	  of <m>\vvec</m>, find a probability vector in <m>E_1</m> and
-	  explain why it is the only probability vector in
+	  <li><p> Karena setiap vektor dalam <m>E_1</m> merupakan kelipatan
+	  skalar dari <m>\vvec</m>, tentukan sebuah vektor probabilitas dalam
+	  <m>E_1</m> dan jelaskan mengapa vektor tersebut merupakan satu-satunya
+	  vektor probabilitas dalam
 	  <m>E_1</m>.  </p></li>
 
-	  <li><p> Describe what happens to <m>\xvec_k</m> after a very
-	  long time. </p></li>
+	  <li><p> Deskripsikan apa yang terjadi pada <m>\xvec_k</m> setelah
+	  waktu yang sangat lama. </p></li>
 	</ol>
       </p>
       </statement>
 
       <solution>
-	<p> The solutions to this activity are given in the following
-	text. </p>
+	<p> Penyelesaian aktivitas ini diberikan dalam uraian berikut. </p>
       </solution>
     </activity>
 
-    <p> The previous activity illustrates some important points that
-    we wish to emphasize. </p>
+    <p> Aktivitas sebelumnya menggambarkan beberapa hal penting yang ingin
+    kita tekankan. </p>
 
-    <p> First, to determine <m>P_{k+1}</m>, we note that in election
-    <m>k+1</m>, party <m>P</m> retains 60% of its voters from the
-    previous election and adds 20% of those who voted for party <m>R</m>.
-    In this way, we see that
+    <p> Pertama, untuk menentukan <m>P_{k+1}</m>, kita mencatat bahwa dalam
+    pemilu ke-<m>k+1</m>, partai <m>P</m> mempertahankan 60% pemilihnya dari
+    pemilu sebelumnya dan memperoleh tambahan 20% pemilih yang sebelumnya
+    memilih partai <m>R</m>. Dengan demikian, kita melihat bahwa
     <md>
       \begin{alignedat}{6}
       P_{k+1} \amp {}={} 0.6P_k \amp \amp \amp + 0.2 R_k \\
@@ -298,7 +293,7 @@
       0.6R_k\\
       \end{alignedat}
     </md>
-    We therefore define the matrix
+    Oleh karena itu, kita mendefinisikan matriks
     <md>
       A = \left[\begin{array}{rrr}
       0.6 \amp 0 \amp 0.2 \\
@@ -306,23 +301,22 @@
       0 \amp 0.4 \amp 0.6 \\
       \end{array}\right]
     </md>
-    and note that <m>\xvec_{k+1} = A\xvec_k</m>.  </p>
+    dan mencatat bahwa <m>\xvec_{k+1} = A\xvec_k</m>. </p>
 
-    <p> If we consider the first column of <m>A</m>, we see that the
-    entries represent the percentages of party <m>P</m>'s voters in
-    the last election who vote for each of the three parties in the
-    next election.  Since everyone who voted for party <m>P</m>
-    previously votes for one of the three parties in the next
-    election, the sum of these percentages must be 1.  This is true
-    for each of the columns of <m>A</m>, which explains why <m>A</m>
-    is a stochastic matrix. </p>
+    <p> Jika kita memperhatikan kolom pertama <m>A</m>, kita melihat bahwa
+    entri-entrinya menyatakan persentase pemilih partai <m>P</m> pada pemilu
+    sebelumnya yang memilih masing-masing dari ketiga partai pada pemilu
+    berikutnya. Karena setiap orang yang sebelumnya memilih partai <m>P</m>
+    akan memilih salah satu dari ketiga partai pada pemilu berikutnya,
+    jumlah persentase tersebut harus 1. Hal ini berlaku untuk setiap kolom
+    <m>A</m>, yang menjelaskan mengapa <m>A</m> merupakan matriks stokastik. </p>
 
-    <p> We begin with the vector <m>\xvec_0 =
-    \threevec{0.4}{0.3}{0.3}</m>, the entries of which represent the
-    percentage of voters voting for each of the three parties.  Since
-    every voter votes for one of the three parties, the sum of these
-    entries must be 1, which means that <m>\xvec_0</m> is a
-    probability vector. We then find that
+    <p> Kita mulai dengan vektor <m>\xvec_0 =
+    \threevec{0.4}{0.3}{0.3}</m>, yang entri-entrinya menyatakan persentase
+    pemilih untuk masing-masing dari ketiga partai. Karena setiap pemilih
+    memilih salah satu dari ketiga partai, jumlah entri tersebut harus 1,
+    yang berarti bahwa <m>\xvec_0</m> merupakan vektor probabilitas.
+    Selanjutnya kita memperoleh
     <md>
       \begin{array}{cccc}
       \xvec_1=\threevec{0.300}{0.400}{0.300},\amp
@@ -335,26 +329,26 @@
       \ldots \\
       \end{array}
     </md>.
-    Notice that the vectors <m>\xvec_k</m> are also probability
-    vectors and that the sequence <m>\xvec_k</m> seems to be
-    converging to <m>\threevec{0.2}{0.4}{0.4}</m>.  It is this
-    behavior that we would like to understand more fully by
-    investigating the eigenvalues and eigenvectors of <m>A</m>.
+    Perhatikan bahwa vektor-vektor <m>\xvec_k</m> juga merupakan vektor
+    probabilitas dan barisan <m>\xvec_k</m> tampaknya konvergen ke
+    <m>\threevec{0.2}{0.4}{0.4}</m>. Kita ingin memahami perilaku ini
+    secara lebih menyeluruh dengan menyelidiki nilai eigen dan vektor eigen
+    dari <m>A</m>.
     </p>
     
-    <p> We find that the eigenvalues of <m>A</m> are
+    <p> Kita memperoleh bahwa nilai-nilai eigen <m>A</m> adalah
     <md>
       \lambda_1 = 1, \qquad \lambda_2 = 0.4 + 0.2i, \qquad\lambda_3 =
       0.4-0.2i 
     </md>.
-    Notice that if <m>\vvec</m> is an eigenvector of <m>A</m> with
-    associated eigenvalue <m>\lambda_1=1</m>, then <m>A\vvec = 1\vvec
-    = \vvec</m>.  That is, <m>\vvec</m> is unchanged when we multiply
-    it by <m>A</m>.
+    Perhatikan bahwa jika <m>\vvec</m> merupakan vektor eigen <m>A</m>
+    dengan nilai eigen terkait <m>\lambda_1=1</m>, maka <m>A\vvec = 1\vvec
+    = \vvec</m>. Artinya, <m>\vvec</m> tidak berubah ketika dikalikan
+    dengan <m>A</m>.
     </p>
 
     <sidebyside widths="55% 45%">
-      <p> Otherwise, we have <m>A=PEP^{-1}</m> where
+      <p> Di sisi lain, kita mempunyai <m>A=PEP^{-1}</m>, dengan
       <md>
 	E = \left[\begin{array}{rrr}
 	1 \amp 0 \amp 0 \\
@@ -362,26 +356,25 @@
 	0 \amp 0.2 \amp 0.4 \\
 	\end{array}\right]
       </md>
-      Notice that <m>|\lambda_2| = |\lambda_3| \lt 1</m> so the
-      trajectories <m>\xvec_k</m> spiral into the
-      eigenspace <m>E_1</m> as indicated in the figure.
+      Perhatikan bahwa <m>|\lambda_2| = |\lambda_3| \lt 1</m>, sehingga
+      trajektori <m>\xvec_k</m> bergerak spiral menuju ruang eigen
+      <m>E_1</m> seperti ditunjukkan pada gambar.
       </p>
 
       <image>
         <shortdescription>
-          Trajectories created by a three dimensional stochastic
-          dynamical system.
+          Trajektori yang dibentuk oleh sistem dinamis stokastik tiga
+          dimensi.
         </shortdescription>
         <description>
-          <p>A three dimensional diagram with standard coordinate axes
-          labelled <m>x_1</m>, <m>x_2</m>, and <m>x_3</m>.  In the
-          <m>x_2x_3</m>-plane, there is a coordinate grid that
-          indicates the plane.  There is also a trajectory in that
-          plane that spirals toward the origin as in a two dimensional
-          spiralling attractor.</p>
-          <p>There are a number of similar trajectories that are
-          contained in planes parallel to the <m>x_2x_3</m>-plane that
-          spiral in toward the <m>x_1</m> axis.</p>
+          <p>Diagram tiga dimensi dengan sumbu-sumbu koordinat baku berlabel
+          <m>x_1</m>, <m>x_2</m>, dan <m>x_3</m>. Pada bidang
+          <m>x_2x_3</m>, terdapat kisi koordinat yang menunjukkan bidang
+          tersebut. Terdapat pula trajektori pada bidang itu yang bergerak
+          spiral menuju titik asal seperti pada atraktor spiral dua dimensi.</p>
+          <p>Terdapat sejumlah trajektori serupa pada bidang-bidang yang
+          sejajar dengan bidang <m>x_2x_3</m>; trajektori-trajektori tersebut
+          bergerak spiral menuju sumbu <m>x_1</m>.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-eigen-3d-stoch">
@@ -390,87 +383,85 @@
       </image>
     </sidebyside>
 
-    <p> This tells us that the sequence <m>\xvec_k</m> converges to a
-    vector in <m>E_1</m>.  
-    In the usual way, we see
-    that <m>\vvec=\threevec{1}{2}{2}</m> is a basis vector for
-    <m>E_1</m> because <m>A\vvec = \vvec</m> so we expect that
-    <m>\xvec_k</m> will converge to a scalar multiple of <m>\vvec</m>.
-    Indeed, since the vectors <m>\xvec_k</m>
-    are probability vectors, we expect them to converge to a
-    probability vector in <m>E_1</m>.
+    <p> Hal ini menunjukkan bahwa barisan <m>\xvec_k</m> konvergen ke suatu
+    vektor dalam <m>E_1</m>. Seperti biasa, kita melihat bahwa
+    <m>\vvec=\threevec{1}{2}{2}</m> merupakan vektor basis untuk
+    <m>E_1</m> karena <m>A\vvec = \vvec</m>, sehingga kita memperkirakan
+    bahwa <m>\xvec_k</m> akan konvergen ke suatu kelipatan skalar dari
+    <m>\vvec</m>. Memang, karena vektor-vektor <m>\xvec_k</m> merupakan
+    vektor probabilitas, kita memperkirakan vektor-vektor tersebut akan
+    konvergen ke suatu vektor probabilitas dalam <m>E_1</m>.
     </p>
 
-    <p> We can find the probability vector in <m>E_1</m> by finding
-    the appropriate scalar multiple of <m>\vvec</m>.  Notice that
-    <m>c\vvec = \threevec{c}{2c}{2c}</m> is a probability vector when
-    <m>c+2c+2c=5c = 1</m>, which implies that <m>c = 1/5</m>.
-    Therefore, <m>\qvec=\threevec{0.2}{0.4}{0.4}</m> is the unique
-    probability vector in <m>E_1</m>.  Since the sequence
-    <m>\xvec_k</m> converges to a probability vector in <m>E_1</m>, we
-    see that <m>\xvec_k</m> converges to <m>\qvec</m>, which agrees
-    with the computations we showed above. </p>
+    <p> Kita dapat menentukan vektor probabilitas dalam <m>E_1</m> dengan
+    mencari kelipatan skalar <m>\vvec</m> yang sesuai. Perhatikan bahwa
+    <m>c\vvec = \threevec{c}{2c}{2c}</m> merupakan vektor probabilitas jika
+    <m>c+2c+2c=5c = 1</m>, yang menyiratkan bahwa <m>c = 1/5</m>. Oleh
+    karena itu, <m>\qvec=\threevec{0.2}{0.4}{0.4}</m> merupakan satu-satunya
+    vektor probabilitas dalam <m>E_1</m>. Karena barisan <m>\xvec_k</m>
+    konvergen ke suatu vektor probabilitas dalam <m>E_1</m>, kita melihat
+    bahwa <m>\xvec_k</m> konvergen ke <m>\qvec</m>, sesuai dengan perhitungan
+    yang ditunjukkan di atas. </p>
 
-    <p> The role of the eigenvalues is important in this example.
-    Since <m>\lambda_1=1</m>, we can find a probability vector
-    <m>\qvec</m> that is unchanged by multiplication by <m>A</m>.
-    Also, the other eigenvalues satisfy <m>|\lambda_j| \lt 1</m>,
-    which means that all the trajectories get pulled in to the
-    eigenspace <m>E_1</m>.  Since <m>\xvec_k</m> is a sequence of
-    probability vectors, these vectors converge to the probability
-    vector <m>\qvec</m> as they are pulled into <m>E_1</m>. </p>
+    <p> Peran nilai eigen penting dalam contoh ini. Karena
+    <m>\lambda_1=1</m>, kita dapat menemukan vektor probabilitas
+    <m>\qvec</m> yang tidak berubah akibat perkalian dengan <m>A</m>.
+    Selain itu, nilai-nilai eigen lainnya memenuhi <m>|\lambda_j| \lt 1</m>,
+    yang berarti bahwa semua trajektori tertarik menuju ruang eigen
+    <m>E_1</m>. Karena <m>\xvec_k</m> merupakan barisan vektor probabilitas,
+    vektor-vektor tersebut konvergen ke vektor probabilitas <m>\qvec</m>
+    ketika tertarik menuju <m>E_1</m>. </p>
     
   </subsection>
 
   <subsection>
-    <title> Markov chains </title>
+    <title> Rantai Markov </title>
 
-    <p> If we have a stochastic matrix <m>A</m> and a probability
-    vector <m>\xvec_0</m>, we can form the sequence <m>\xvec_k</m>
-    where <m>\xvec_{k+1} = A \xvec_k</m>.  We call this sequence of
-    vectors a <em>Markov chain</em>.
+    <p> Jika kita mempunyai matriks stokastik <m>A</m> dan vektor
+    probabilitas <m>\xvec_0</m>, kita dapat membentuk barisan
+    <m>\xvec_k</m> dengan <m>\xvec_{k+1} = A \xvec_k</m>. Barisan vektor
+    ini disebut <em>rantai Markov</em>.
     <xref ref="exercise-stochastic-probability" /> 
-    explains why we can guarantee that the vectors
-    <m>\xvec_k</m> are probability vectors.
-    <idx> Markov chain </idx>
+    menjelaskan mengapa kita dapat menjamin bahwa vektor-vektor
+    <m>\xvec_k</m> merupakan vektor probabilitas.
+    <idx> rantai Markov </idx>
     </p>
 
-    <p> In the example that studied voting patterns, we constructed a
-    Markov chain that described how the percentages of voters choosing
-    different parties changed from one election to the next.  We saw that
-    the Markov chain converges to
-    <m>\qvec=\threevec{0.2}{0.4}{0.4}</m>, a probability vector in the
-    eigenspace <m>E_1</m>.  In other words, <m>\qvec</m> is a
-    probability vector that is unchanged under multiplication by
-    <m>A</m>; that is, <m>A\qvec = \qvec</m>.  This implies that,
-    after a long time, 20% of voters choose party <m>P</m>, 40% choose
-    <m>Q</m>, and 40% choose <m>R</m>. </p>
+    <p> Dalam contoh yang menelaah pola pemilihan, kita membentuk rantai
+    Markov yang mendeskripsikan perubahan persentase pemilih berbagai
+    partai dari satu pemilu ke pemilu berikutnya. Kita melihat bahwa rantai
+    Markov tersebut konvergen ke <m>\qvec=\threevec{0.2}{0.4}{0.4}</m>,
+    yaitu vektor probabilitas dalam ruang eigen <m>E_1</m>. Dengan kata lain,
+    <m>\qvec</m> merupakan vektor probabilitas yang tidak berubah akibat
+    perkalian dengan <m>A</m>; yaitu, <m>A\qvec = \qvec</m>. Hal ini
+    menyiratkan bahwa setelah waktu yang lama, 20% pemilih memilih partai
+    <m>P</m>, 40% memilih <m>Q</m>, dan 40% memilih <m>R</m>. </p>
 
     <definition>
       <statement>
         <p>
-          <idx> steady-state vector </idx>
-          <idx> stationary vector </idx>
-          If <m>A</m> is a stochastic matrix, we say that a
-          probability vector <m>\qvec</m>
-          is a <em>steady-state</em> or <em>stationary</em> vector if
+          <idx> vektor keadaan tunak </idx>
+          <idx> vektor stasioner </idx>
+          Jika <m>A</m> merupakan matriks stokastik, vektor probabilitas
+          <m>\qvec</m> disebut vektor <em>keadaan tunak</em> atau
+          <em>stasioner</em> jika
           <m>A\qvec = \qvec</m>.
         </p>
       </statement>
     </definition>
 
-    <p> An important question that arises from our previous example is
+    <p> Sebuah pertanyaan penting yang muncul dari contoh sebelumnya adalah
     </p>
 
     <question>
-      <p> If <m>A</m> is a stochastic matrix and <m>\xvec_k</m> a
-      Markov chain, does <m>\xvec_k</m> converge to a steady-state
-      vector? </p>
+      <p> Jika <m>A</m> merupakan matriks stokastik dan <m>\xvec_k</m>
+      merupakan rantai Markov, apakah <m>\xvec_k</m> konvergen ke vektor
+      keadaan tunak? </p>
     </question>
 
     <activity>
       <statement>
-      <p> Consider the matrices
+      <p> Perhatikan matriks-matriks
       <md>
 	A=\left[\begin{array}{rr}
 	0 \amp 1 \\
@@ -482,84 +473,83 @@
 	\end{array}\right]
       </md>.
       <ol marker="a.">
-	<li><p> Verify that both <m>A</m> and <m>B</m> are stochastic
-	matrices. </p></li>
+	<li><p> Verifikasikan bahwa <m>A</m> dan <m>B</m> merupakan matriks
+	stokastik. </p></li>
 
-	<li><p> Find the eigenvalues of <m>A</m> and then find a
-	steady-state vector for <m>A</m>.  </p></li>
+	<li><p> Tentukan nilai-nilai eigen <m>A</m>, kemudian tentukan sebuah
+	vektor keadaan tunak untuk <m>A</m>. </p></li>
 
-	<li><p> We will form the Markov chain beginning with the
-	vector <m>\xvec_0 = \twovec{1}{0}</m> and defining
-	<m>\xvec_{k+1} = A\xvec_k</m>.  The Sage cell below 
-	constructs the first <m>N</m> terms of the Markov chain with
-	the command <c>markov_chain(A, x0, N)</c>.  Define the matrix
-	<c>A</c> and vector <c>x0</c> and evaluate the cell to find
-	the first 10 terms of the Markov chain.</p>
+	<li><p> Kita akan membentuk rantai Markov yang diawali dengan vektor
+	<m>\xvec_0 = \twovec{1}{0}</m> dan didefinisikan oleh
+	<m>\xvec_{k+1} = A\xvec_k</m>. Sel Sage di bawah membentuk <m>N</m>
+	suku pertama rantai Markov dengan perintah
+	<c>markov_chain(A, x0, N)</c>. Definisikan matriks <c>A</c> dan vektor
+	<c>x0</c>, lalu evaluasi sel tersebut untuk menentukan 10 suku pertama
+	rantai Markov.</p>
 	<sage>
 	  <input>
 def markov_chain(A, x0, N):
     for i in range(N):
         x0 = A*x0
         print (x0)
-## define the matrix A and x0
+## definisikan matriks A dan x0
 A =
 x0 =
 markov_chain(A, x0, 10)
 	  </input>
 	</sage>
         <p>
-	What do you notice about the Markov chain?  Does it converge
-	to the steady-state vector for <m>A</m>? </p></li>
+	Apa yang Anda amati tentang rantai Markov tersebut? Apakah rantai itu
+	konvergen ke vektor keadaan tunak untuk <m>A</m>? </p></li>
 
-	<li><p> Now find the eigenvalues of <m>B</m> along with a
-	steady-state vector for <m>B</m>. </p></li>
+	<li><p> Sekarang tentukan nilai-nilai eigen <m>B</m> beserta sebuah
+	vektor keadaan tunak untuk <m>B</m>. </p></li>
 
-	<li><p> As before, find the first 10 terms in the Markov chain
-	beginning with <m>\xvec_0 = \twovec{1}{0}</m> and
-	<m>\xvec_{k+1} = B\xvec_k</m>.  What do you notice about the
-	Markov chain?  Does it converge to the steady-state vector for
-	<m>B</m>? </p></li>
+	<li><p> Seperti sebelumnya, tentukan 10 suku pertama rantai Markov
+	yang diawali dengan <m>\xvec_0 = \twovec{1}{0}</m> dan
+	<m>\xvec_{k+1} = B\xvec_k</m>. Apa yang Anda amati tentang rantai
+	Markov tersebut? Apakah rantai itu konvergen ke vektor keadaan tunak
+	untuk <m>B</m>? </p></li>
 
-	<li><p> What condition on the eigenvalues of a stochastic
-	matrix will guarantee that a Markov chain will converge to a
-	steady-state vector? </p></li>
+	<li><p> Syarat apa pada nilai-nilai eigen suatu matriks stokastik yang
+	menjamin bahwa rantai Markov akan konvergen ke vektor keadaan tunak? </p></li>
       </ol></p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> If we add the entries in each column of <m>A</m>
-	  and each column of <m>B</m>, we obtain <m>1</m>.  Also, all
-	  the entries in both matrices are nonnegative.
+	  <li><p> Jika kita menjumlahkan entri-entri dalam setiap kolom
+	  <m>A</m> dan setiap kolom <m>B</m>, kita memperoleh <m>1</m>.
+	  Selain itu, semua entri dalam kedua matriks bersifat taknegatif.
 	  </p></li>
 
-	  <li><p> The matrix <m>A</m> has the eigenvalues <m>\lambda_1
-	  = 1</m> and <m>\lambda_2=-1</m> with associated eigenvectors
-	  <m>\vvec_1=\twovec11</m> and
-	  <m>\vvec_2=\twovec{-1}{1}</m>.  The steady-state vector is
-	  <m>\qvec=\twovec{\frac12}{\frac12}</m> as this is the unique
-	  probability vector in <m>E_1</m>. 
+	  <li><p> Matriks <m>A</m> memiliki nilai eigen <m>\lambda_1
+	  = 1</m> dan <m>\lambda_2=-1</m> dengan vektor eigen terkait
+	  <m>\vvec_1=\twovec11</m> dan
+	  <m>\vvec_2=\twovec{-1}{1}</m>. Vektor keadaan tunaknya adalah
+	  <m>\qvec=\twovec{\frac12}{\frac12}</m> karena inilah satu-satunya
+	  vektor probabilitas dalam <m>E_1</m>. 
 	  </p></li>
 
-	  <li><p> The terms in the Markov chain are
+	  <li><p> Suku-suku dalam rantai Markov adalah
 	  <md>
 	    \xvec_0 = \twovec10,
 	    \xvec_1 = \twovec01,
 	    \xvec_2 = \twovec10,
 	    \xvec_3 = \twovec01,\ldots
 	  </md>
-	  so the chain does not converge to any vector, much less the
-	  steady-state vector.
+	  sehingga rantai tersebut tidak konvergen ke vektor apa pun, terlebih
+	  lagi ke vektor keadaan tunak.
 	  </p></li>
 
-	  <li><p> The matrix <m>B</m> has eigenvalues
-	  <m>\lambda_1=1</m> and <m>\lambda_2=0.1</m> with associated
-	  eigenvectors <m>\vvec_1=\twovec12</m> and
-	  <m>\vvec_2=\twovec{-1}{1}</m>.  The unique steady-state
-	  vector is <m>\qvec=\twovec{\frac13}{\frac23}</m> since this
-	  is the only probability vector in <m>E_1</m>. </p></li>
+	  <li><p> Matriks <m>B</m> memiliki nilai eigen
+	  <m>\lambda_1=1</m> dan <m>\lambda_2=0.1</m> dengan vektor eigen terkait
+	  <m>\vvec_1=\twovec12</m> dan
+	  <m>\vvec_2=\twovec{-1}{1}</m>. Satu-satunya vektor keadaan tunak
+	  adalah <m>\qvec=\twovec{\frac13}{\frac23}</m> karena inilah satu-satunya
+	  vektor probabilitas dalam <m>E_1</m>. </p></li>
 
-	  <li><p> Here we find
+	  <li><p> Di sini kita memperoleh
 	  <md>
 	    \begin{array}{rrrr}
 	    \xvec_0 = \twovec10, \amp
@@ -570,166 +560,160 @@ markov_chain(A, x0, 10)
 	    \xvec_5 = \twovec{0.33334}{0.66666},\amp\ldots
 	    \end{array}
 	  </md>
-	  which appears to be converging to the steady-state vector
+	  yang tampaknya konvergen ke vektor keadaan tunak
 	  <m>\qvec=\twovec{\frac13}{\frac23}</m>.
 	  </p></li>
 
-	  <li><p> If there is one eigenvalue <m>\lambda_1=1</m> having
-	  multiplicity one with the other eigenvalues satisfying
-	  <m>|\lambda_j|\lt 1</m>, we can guarantee that any Markov
-	  chain will converge to a unique steady-state vector.
+	  <li><p> Jika terdapat satu nilai eigen <m>\lambda_1=1</m> yang
+	  memiliki multiplisitas satu dan nilai-nilai eigen lainnya memenuhi
+	  <m>|\lambda_j|\lt 1</m>, kita dapat menjamin bahwa setiap rantai
+	  Markov akan konvergen ke vektor keadaan tunak yang unik.
 	  </p></li>
 	</ol></p>
       </solution>
 
     </activity>
 
-    <p> As this activity implies, the eigenvalues of a stochastic
-    matrix tell us whether a Markov chain will converge to a
-    steady-state vector. 
-    Here are a few important facts about the
-    eigenvalues of a stochastic matrix.  
+    <p> Seperti yang ditunjukkan aktivitas ini, nilai-nilai eigen suatu
+    matriks stokastik memberi tahu kita apakah rantai Markov akan konvergen
+    ke vektor keadaan tunak. Berikut beberapa fakta penting tentang
+    nilai-nilai eigen matriks stokastik.
     <ul>
-      <li><p> As is demonstrated in
+      <li><p> Seperti diperlihatkan dalam
       <xref ref="exercise-stochastic-eigenvalue" />,
-      <m>\lambda=1</m> is
-      an eigenvalue of any stochastic matrix.  We usually order the
-      eigenvalues so it is the first eigenvalue meaning that
+      <m>\lambda=1</m> merupakan nilai eigen setiap matriks stokastik.
+      Biasanya kita mengurutkan nilai-nilai eigen sehingga nilai ini menjadi
+      nilai eigen pertama, yang berarti bahwa
       <m>\lambda_1=1</m>. </p> </li>
 
-      <li><p> All other eigenvalues satisfy the property that
+      <li><p> Semua nilai eigen lainnya memenuhi sifat
       <m>|\lambda_j| \leq 1</m>.  </p></li>
 
-      <li><p> Any stochastic matrix has at least one steady-state vector
+      <li><p> Setiap matriks stokastik memiliki setidaknya satu vektor
+      keadaan tunak
       <m>\qvec</m>. </p></li>
 
     </ul></p>
 
-    <p> As illustrated in the activity, a Markov chain could fail to
-    converge to a steady-state vector if <m>|\lambda_2| = 1</m>.  This
-    happens for the matrix
+    <p> Seperti digambarkan dalam aktivitas tersebut, rantai Markov dapat
+    gagal konvergen ke vektor keadaan tunak jika <m>|\lambda_2| = 1</m>.
+    Hal ini terjadi untuk matriks
     <m>
       A = \left[\begin{array}{rr}
       0 \amp 1 \\
       1 \amp 0 \\
       \end{array}\right]
-    </m>, whose eigenvalues are <m>\lambda_1=1</m> and <m>\lambda_2 =
+    </m>, yang nilai-nilai eigennya adalah <m>\lambda_1=1</m> dan <m>\lambda_2 =
     -1</m>. </p>
 
-    <p> However, if all but the first eigenvalue satisfy
-    <m>|\lambda_j|\lt 1</m>, then there is a unique steady-state vector
-    <m>\qvec</m> 
-    and any Markov chain will converge to <m>\qvec</m>.  This was the
-    case for the matrix
+    <p> Namun, jika semua nilai eigen selain yang pertama memenuhi
+    <m>|\lambda_j|\lt 1</m>, maka terdapat tepat satu vektor keadaan tunak
+    <m>\qvec</m> dan setiap rantai Markov akan konvergen ke <m>\qvec</m>.
+    Hal ini berlaku untuk matriks
     <m>
       B = \left[\begin{array}{rr}
       0.4 \amp 0.3 \\
       0.6 \amp 0.7 \\
       \end{array}\right]
-    </m>, whose eigenvalues are <m>\lambda_1=1</m> and <m>\lambda_2 =
-    0.1</m>.  In this case, any Markov chain will converge to the
-    unique steady-state vector <m>\qvec =
+    </m>, yang nilai-nilai eigennya adalah <m>\lambda_1=1</m> dan
+    <m>\lambda_2 = 0.1</m>. Dalam kasus ini, setiap rantai Markov akan
+    konvergen ke satu-satunya vektor keadaan tunak <m>\qvec =
     \twovec{\frac13}{\frac23}</m>. 
     </p>
 
-    <p> In this way, we see that the eigenvalues of a stochastic matrix
-    tell us whether a Markov chain will converge to a steady-state
-    vector.  However, it is somewhat inconvenient to compute the
-    eigenvalues to answer this question.  Is there some way to 
-    conclude that every Markov chain will converge to a steady-state
-    vector without actually computing the eigenvalues?  It turns out
-    that there is a simple condition on the matrix <m>A</m> that
-    guarantees this.
+    <p> Dengan demikian, kita melihat bahwa nilai-nilai eigen suatu matriks
+    stokastik memberi tahu kita apakah rantai Markov akan konvergen ke
+    vektor keadaan tunak. Namun, menghitung nilai eigen untuk menjawab
+    pertanyaan ini agak merepotkan. Adakah cara untuk menyimpulkan bahwa
+    setiap rantai Markov akan konvergen ke vektor keadaan tunak tanpa
+    benar-benar menghitung nilai-nilai eigennya? Ternyata terdapat syarat
+    sederhana pada matriks <m>A</m> yang menjamin hal tersebut.
     </p>
 
     <definition>
       <statement>
         <p>
-          <idx> positive matrix </idx>
-          We say that a matrix <m>A</m> is <em>positive</em> if either
-          <m>A</m> or some power <m>A^k</m> has all positive entries.
+          <idx> matriks positif </idx>
+          Matriks <m>A</m> disebut <em>positif</em> jika <m>A</m> atau suatu
+          pangkat <m>A^k</m> memiliki semua entri positif.
         </p>
       </statement>
     </definition>
 
     <example>
       <statement>
-	<p> The matrix
+	<p> Matriks
 	<m>A = \left[\begin{array}{rr}
 	0 \amp 1 \\
 	1 \amp 0 \\
 	\end{array}\right]
-	</m> is not positive.  We can see this because some of the
-	entries of <m>A</m> are zero and therefore not positive.  In
-	addition, we see that <m>A^2 = I</m>,
-	<m>A^3 = A</m> and so forth.  Therefore, every power of
-	<m>A</m> also has some zero entries, which means that <m>A</m>
-	is not positive.</p>
+	</m> tidak positif. Hal ini terlihat karena beberapa entri <m>A</m>
+	bernilai nol sehingga tidak positif. Selain itu, kita melihat bahwa
+	<m>A^2 = I</m>, <m>A^3 = A</m>, dan seterusnya. Oleh karena itu,
+	setiap pangkat <m>A</m> juga memiliki beberapa entri nol, yang berarti
+	bahwa <m>A</m> tidak positif.</p>
 
-	<p> The matrix
+	<p> Matriks
 	<m>B = \left[\begin{array}{rr}
 	0.4 \amp 0.3 \\
 	0.6 \amp 0.7 \\
 	\end{array}\right]
-	</m> is positive because every entry of <m>B</m> is
-	positive. </p>
+	</m> positif karena setiap entri <m>B</m> positif. </p>
 
-	<p> Also, the matrix
+	<p> Selain itu, matriks
 	<m>C = \left[\begin{array}{rr}
 	0 \amp 0.5 \\
 	1 \amp 0.5 \\
 	\end{array}\right]
-	</m> clearly has a zero entry.  However,
+	</m> jelas memiliki sebuah entri nol. Namun,
 	<m>C^2 = \left[\begin{array}{rr}
 	0.5 \amp 0.25 \\
 	0.5 \amp 0.75 \\
 	\end{array}\right]
-	</m>, which has all positive entries.  Therefore, we see that
-	<m>C</m> is a positive matrix.</p>
+	</m>, yang semua entrinya positif. Oleh karena itu, kita melihat bahwa
+	<m>C</m> merupakan matriks positif.</p>
       </statement>
     </example>
 
-    <p> Positive matrices are important because of the following
-    theorem. </p>
+    <p> Matriks positif penting karena teorema berikut. </p>
 
     <theorem xml:id="theorem-perron">
       <title> Perron-Frobenius </title>
       <statement>
-	<p> If <m>A</m> is a positive stochastic matrix, then the
-	eigenvalues satisfy <m>\lambda_1=1</m> and <m>|\lambda_j| \lt
-	1</m> for <m>j\gt 1</m>.  This means that <m>A</m> has a
-	unique positive, steady-state vector <m>\qvec</m> and 
-	that every Markov chain defined by <m>A</m>
-	will converge to <m>\qvec</m>.
+	<p> Jika <m>A</m> merupakan matriks stokastik positif, nilai-nilai
+	eigennya memenuhi <m>\lambda_1=1</m> dan <m>|\lambda_j| \lt
+	1</m> untuk <m>j\gt 1</m>. Ini berarti bahwa <m>A</m> memiliki
+	satu-satunya vektor keadaan tunak positif <m>\qvec</m> dan bahwa setiap
+	rantai Markov yang didefinisikan oleh <m>A</m> akan konvergen ke
+	<m>\qvec</m>.
 	</p>
       </statement>
     </theorem>
 
     <activity>
-      <statement>  <p> We will explore the meaning of the
-      Perron-Frobenius theorem in this activity. 
+      <statement>  <p> Kita akan menelaah makna teorema Perron-Frobenius
+      dalam aktivitas ini.
       <ol marker="a.">
-	<li><p> Consider the matrix
+	<li><p> Perhatikan matriks
 	<m>C = \left[\begin{array}{rr}
 	0 \amp 0.5 \\
 	1 \amp 0.5 \\
 	\end{array}\right]
 	</m>.
-	This is a positive matrix, as we saw in the
-	previous example.  Find the eigenvectors of <m>C</m> and
-	verify there is a unique
-	steady-state vector.</p></li>
+	Matriks ini positif, seperti yang kita lihat dalam contoh sebelumnya.
+	Tentukan vektor-vektor eigen <m>C</m> dan verifikasikan bahwa terdapat
+	satu-satunya vektor keadaan tunak.</p></li>
 
-	<li><p> Using the Sage cell below, construct the Markov chain
-	with initial vector <m>\xvec_0= \twovec{1}{0}</m> and describe
-	what happens to <m>\xvec_k</m> as <m>k</m> becomes large.</p>
+	<li><p> Dengan menggunakan sel Sage di bawah, bentuklah rantai Markov
+	dengan vektor awal <m>\xvec_0= \twovec{1}{0}</m> dan deskripsikan apa
+	yang terjadi pada <m>\xvec_k</m> ketika <m>k</m> membesar.</p>
 	<sage>
 	  <input>
 def markov_chain(A, x0, N):
     for i in range(N):
         x0 = A*x0
         print (x0)
-## define the matrix C and x0
+## definisikan matriks C dan x0
 C =
 x0 =
 markov_chain(C, x0, 10)
@@ -737,88 +721,79 @@ markov_chain(C, x0, 10)
 	</sage>
 	</li>
 
-	<li><p> Construct another Markov chain with initial vector
-	<m>\xvec_0=\twovec{0.2}{0.8}</m> and describe what happens to
-	<m>\xvec_k</m> as <m>k</m> becomes large. </p></li>
+	<li><p> Bentuklah rantai Markov lain dengan vektor awal
+	<m>\xvec_0=\twovec{0.2}{0.8}</m> dan deskripsikan apa yang terjadi
+	pada <m>\xvec_k</m> ketika <m>k</m> membesar. </p></li>
 
-	<li><p> Consider the matrix
+	<li><p> Perhatikan matriks
 	<m>D = \left[\begin{array}{rrr}
 	0 \amp 0.5 \amp 0 \\
 	1 \amp 0.5 \amp 0 \\
 	0 \amp 0 \amp 1 \\
 	\end{array}\right]
-	</m> and compute several powers of <m>D</m> below.</p>
+	</m> dan hitunglah beberapa pangkat <m>D</m> di bawah.</p>
 	<sage>
 	  <input>
 	  </input>
 	</sage>
         <p>
-	Determine whether <m>D</m> is a positive matrix.
+	Tentukan apakah <m>D</m> merupakan matriks positif.
         </p></li>
 
-	<li><p> Find the eigenvalues of <m>D</m> and then find the
-	steady-state vectors.  Is there a unique steady-state
-	vector? </p></li>
+	<li><p> Tentukan nilai-nilai eigen <m>D</m>, kemudian tentukan
+	vektor-vektor keadaan tunaknya. Apakah vektor keadaan tunaknya unik? </p></li>
 
-	<li><p> What happens to the Markov chain defined by <m>D</m>
-	with initial vector 
-	<m>\xvec_0 =\threevec{1}{0}{0}</m>?  What happens to the
-	Markov chain with initial vector
+	<li><p> Apa yang terjadi pada rantai Markov yang didefinisikan oleh
+	<m>D</m> dengan vektor awal <m>\xvec_0 =\threevec{1}{0}{0}</m>?
+	Apa yang terjadi pada rantai Markov dengan vektor awal
 	<m>\xvec_0=\threevec{0}{0}{1}</m>.  </p></li>
 
-	<li><p> Explain how the matrices <m>C</m> and <m>D</m>, which
-	we have considered in this activity, relate to the
-	Perron-Frobenius theorem. </p></li>
+	<li><p> Jelaskan kaitan matriks <m>C</m> dan <m>D</m> yang telah kita
+	telaah dalam aktivitas ini dengan teorema Perron-Frobenius. </p></li>
       </ol></p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> We find that <m>C</m> has eigenvalues
-	  <m>\lambda_1=1</m> and <m>\lambda_2 = -\frac12</m> with
-	  eigenvectors <m>\vvec_1=\twovec12</m> and <m>\vvec_2 =
-	  \twovec{-1}{1}</m>.  Therefore, the unique steady-state
-	  vector is <m>\qvec=\twovec{\frac13}{\frac23}</m> for this is
-	  the only probability vector in the eigenspace
+	  <li><p> Kita memperoleh bahwa <m>C</m> memiliki nilai eigen
+	  <m>\lambda_1=1</m> dan <m>\lambda_2 = -\frac12</m> dengan
+	  vektor eigen <m>\vvec_1=\twovec12</m> dan <m>\vvec_2 =
+	  \twovec{-1}{1}</m>. Oleh karena itu, satu-satunya vektor keadaan tunak
+	  adalah <m>\qvec=\twovec{\frac13}{\frac23}</m> karena inilah
+	  satu-satunya vektor probabilitas dalam ruang eigen
 	  <m>E_1</m>. </p></li>
 
-	  <li><p> We see that the Markov chain converges to the
-	  steady-state vector <m>\qvec=\twovec{\frac13}{\frac23}</m>
-	  as the Perron-Frobenius theorem tells us to
-	  expect. </p></li> 
+	  <li><p> Kita melihat bahwa rantai Markov konvergen ke vektor keadaan
+	  tunak <m>\qvec=\twovec{\frac13}{\frac23}</m>, seperti yang diprediksi
+	  oleh teorema Perron-Frobenius. </p></li> 
 
-	  <li><p> Another Markov chain converges to the unique
-	  steady-state vector <m>\qvec=\twovec{\frac13}{\frac23}</m>
-	  as the Perron-Frobenius theorem tells us to
-	  expect. </p></li>
+	  <li><p> Rantai Markov yang lain juga konvergen ke satu-satunya
+	  vektor keadaan tunak <m>\qvec=\twovec{\frac13}{\frac23}</m>, seperti
+	  yang diprediksi oleh teorema Perron-Frobenius. </p></li>
 
-	  <li><p> The matrix <m>D</m> is not positive because the
-	  first two entries in the bottom row of any
-	  power <m>D^k</m> are zero. </p></li>
+	  <li><p> Matriks <m>D</m> tidak positif karena dua entri pertama pada
+	  baris paling bawah dari setiap pangkat <m>D^k</m> bernilai nol. </p></li>
 
-	  <li><p> The eigenvalues are <m>\lambda_1=1</m>, which has
-	  multiplicity two, and <m>\lambda_2=-1</m>.  The eigenspace
-	  <m>E_1</m> is two-dimensional and spanned by the probability
-	  vectors <m>\qvec_1=\threevec{\frac13}{\frac23}0</m> and
-	  <m>\qvec_2=\threevec001</m>.  Both of these vectors are
-	  steady-state vectors so there is not a unique steady-state
-	  vector. </p></li>
+	  <li><p> Nilai-nilai eigennya adalah <m>\lambda_1=1</m>, yang
+	  memiliki multiplisitas dua, dan <m>\lambda_2=-\frac12</m>. Ruang eigen
+	  <m>E_1</m> berdimensi dua dan direntang oleh vektor probabilitas
+	  <m>\qvec_1=\threevec{\frac13}{\frac23}0</m> dan
+	  <m>\qvec_2=\threevec001</m>. Kedua vektor ini merupakan vektor keadaan
+	  tunak, sehingga vektor keadaan tunaknya tidak unik. </p></li>
 
-	  <li><p> If <m>\xvec_0=\threevec100</m>, then the Markov
-	  chain converges to
-	  <m>\qvec_1=\threevec{\frac13}{\frac23}0</m>.  If
-	  <m>\xvec_0=\threevec001</m>, then the Markov 
-	  chain converges to
-	  <m>\qvec_1=\threevec001</m>.  </p></li>
+	  <li><p> Jika <m>\xvec_0=\threevec100</m>, maka rantai Markov
+	  konvergen ke
+	  <m>\qvec_1=\threevec{\frac13}{\frac23}0</m>. Jika
+	  <m>\xvec_0=\threevec001</m>, maka rantai Markov konvergen ke
+	  <m>\qvec_2=\threevec001</m>.  </p></li>
 
-	  <li><p> Because <m>C</m> is a positive matrix, the
-	  Perron-Frobenius theorem tells us that there is a unique
-	  steady-state vector to which any Markov chain will
-	  converge.  Because <m>D</m> is not a positive matrix, the
-	  Perron-Frobenius theorem does not tell us anything, and,
-	  indeed, we see that there is not a unique steady-state
-	  vector and different Markov chains can converge to different
-	  vectors. </p></li>
+	  <li><p> Karena <m>C</m> merupakan matriks positif, teorema
+	  Perron-Frobenius memberi tahu kita bahwa terdapat tepat satu vektor
+	  keadaan tunak yang menjadi tujuan konvergensi setiap rantai Markov.
+	  Karena <m>D</m> bukan matriks positif, teorema Perron-Frobenius tidak
+	  memberi kesimpulan apa pun. Memang, kita melihat bahwa vektor keadaan
+	  tunaknya tidak unik dan rantai Markov yang berbeda dapat
+	  konvergen ke vektor yang berbeda. </p></li>
 	</ol></p>
       </solution>
     </activity>
@@ -826,58 +801,55 @@ markov_chain(C, x0, 10)
   </subsection>
 	
   <subsection xml:id="subsec-google">
-    <title> Google's PageRank algorithm </title>
+    <title> Algoritma PageRank Google </title>
 
-    <p> Markov chains and the Perron-Frobenius theorem are the central
-    ingredients in Google's PageRank algorithm, developed by Google to
-    assess the quality of web pages. </p>
+    <p> Rantai Markov dan teorema Perron-Frobenius merupakan unsur utama
+    dalam algoritma PageRank Google, yang dikembangkan Google untuk menilai
+    kualitas halaman web. </p>
 
-    <p> Suppose we enter <q>linear algebra</q> into Google's search
-    engine.  Google responds by telling us there are 138 million web
-    pages containing those terms.  On the first page, however, there
-    are links to ten web pages that Google judges to have the highest
-    quality and to be the ones we are most likely to be interested
-    in. How does Google assess the quality of web pages? </p>
+    <p> Misalkan kita memasukkan <q>aljabar linear</q> ke mesin pencari
+    Google. Google memberi tahu kita bahwa terdapat 138 juta halaman web
+    yang memuat istilah tersebut. Namun, pada halaman pertama terdapat
+    tautan ke sepuluh halaman web yang dinilai Google memiliki kualitas
+    tertinggi dan paling mungkin menarik minat kita. Bagaimana Google
+    menilai kualitas halaman web? </p>
 
-    <p> At the time this is being written, Google is tracking 35
-    trillion web pages.  Clearly, this is too many for humans to
-    evaluate.  Plus, human evaluators may inject their own biases into
-    their evaluations, perhaps even unintentionally.  Google's idea is
-    to use the structure of the Internet to assess the quality of web
-    pages without any human intervention.  For instance,
-    if a web page has quality content, other web pages will link to
-    it.  This means that the number of links to a page reflect the
-    quality of that page.  In addition, we would expect a page to have
-    even higher quality content if those links are coming from
-    pages that are themselves assessed to have high quality.  Simply
-    said, if many quality pages link to a page, that page must itself
-    be of high quality.  This
-    is the essence of the PageRank algorithm, which we introduce in
-    the next activity.  </p>
+    <p> Ketika uraian ini ditulis, Google melacak 35 triliun halaman web.
+    Jelas, jumlah ini terlalu banyak untuk dinilai manusia. Selain itu,
+    penilai manusia dapat memasukkan bias mereka sendiri ke dalam penilaian,
+    bahkan mungkin tanpa sengaja. Gagasan Google adalah menggunakan struktur
+    Internet untuk menilai kualitas halaman web tanpa campur tangan manusia.
+    Sebagai contoh, jika sebuah halaman web memiliki konten berkualitas,
+    halaman web lain akan menaut kepadanya. Artinya, jumlah tautan menuju
+    suatu halaman mencerminkan kualitas halaman tersebut. Selain itu, kita
+    memperkirakan bahwa sebuah halaman memiliki konten berkualitas lebih
+    tinggi lagi jika tautan-tautan itu berasal dari halaman yang juga dinilai
+    berkualitas tinggi. Sederhananya, jika banyak halaman berkualitas menaut
+    ke sebuah halaman, halaman itu sendiri pastilah berkualitas tinggi. Inilah
+    inti algoritma PageRank, yang kita perkenalkan dalam aktivitas berikut. </p>
 
     <activity>
       <statement>
       <sidebyside widths="50% 45%">
-	<p> We will consider a simple model of the Internet that has
-	three pages and links between them as shown here.  For
-	instance, page 1 links to both pages 2 and 3, but page 2 only
-	links to page 1.</p>
+	<p> Kita akan menelaah model sederhana Internet yang memiliki tiga
+	halaman dengan tautan di antaranya seperti ditunjukkan di sini. Sebagai
+	contoh, halaman 1 menaut ke halaman 2 dan 3, tetapi halaman 2 hanya
+	menaut ke halaman 1.</p>
 	<figure xml:id="fig-google-intro">
-	  <caption> Our first Internet. </caption>
+	  <caption> Internet pertama kita. </caption>
 	  <image>
             <shortdescription>
-              A model of an Internet with three web pages.
+              Model Internet dengan tiga halaman web.
             </shortdescription>
             <description>
-              <p>Three circles, representing three web pages, are
-              arranged at the vertices of a
-              triangle and labelled <q>1</q>, <q>2</q>, and <q>3</q>.
-              A link from one page to another is represented by an
-              arrow pointing from one circle to another.</p>
-              <p>From the web page labelled 1, there are arrows
-              pointing to the web pages 2 and 3.  From the page
-              labelled 2, there is an arrow pointing to 1.  From the
-              page 3, there are arrows pointing to 1 and 2.</p>
+              <p>Tiga lingkaran yang menyatakan tiga halaman web disusun
+              pada titik-titik sudut segitiga dan diberi label <q>1</q>,
+              <q>2</q>, dan <q>3</q>. Tautan dari satu halaman ke halaman
+              lain dinyatakan oleh panah dari satu lingkaran ke lingkaran
+              lain.</p>
+              <p>Dari halaman web berlabel 1, terdapat panah menuju halaman
+              web 2 dan 3. Dari halaman berlabel 2, terdapat panah menuju 1.
+              Dari halaman 3, terdapat panah menuju 1 dan 2.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-google-intro">
@@ -887,18 +859,19 @@ markov_chain(C, x0, 10)
 	</figure>
       </sidebyside>
 
-      <p> We will measure the quality of the <m>j^{th}</m> page with
-      a number <m>x_j</m>, which is called the PageRank of page
-      <m>j</m>.  The PageRank is determined by the following rule:  each
-      page divides its PageRank into equal pieces, one for each
-      outgoing link, and gives one piece to each of the pages it links
-      to.  A page's PageRank is the sum of all the PageRank it
-      receives from pages linking to it. </p>
+      <p> Kita akan mengukur kualitas halaman ke-<m>j^{th}</m> dengan bilangan
+      <m>x_j</m>, yang disebut PageRank halaman <m>j</m>. PageRank ditentukan
+      oleh aturan berikut: setiap halaman membagi PageRank-nya menjadi
+      bagian-bagian sama besar, satu untuk setiap tautan keluar, dan
+      memberikan satu bagian kepada setiap halaman yang ditautnya. PageRank
+      suatu halaman adalah jumlah seluruh PageRank yang diterimanya dari
+      halaman-halaman yang menaut kepadanya. </p>
 
-      <p> For instance, page 3 has two outgoing links.  It therefore
-      divides its PageRank <m>x_3</m> in half and gives half to page
-      1.  Page 2 has only one outgoing link so it gives all of its
-      PageRank <m>x_2</m> to page 1.  We therefore have
+      <p> Sebagai contoh, halaman 3 memiliki dua tautan keluar. Oleh karena
+      itu, halaman tersebut membagi dua PageRank <m>x_3</m> dan memberikan
+      separuhnya kepada halaman 1. Halaman 2 hanya memiliki satu tautan
+      keluar sehingga memberikan seluruh PageRank <m>x_2</m>-nya kepada
+      halaman 1. Dengan demikian, kita mempunyai
       <md>
 	x_1 = x_2 + \frac12 x_3
       </md>.
@@ -906,52 +879,50 @@ markov_chain(C, x0, 10)
 
       <p>
 	<ol marker="a.">
-	  <li><p> Find similar expressions for <m>x_2</m> and
+	  <li><p> Tentukan ekspresi serupa untuk <m>x_2</m> dan
 	  <m>x_3</m>. </p></li>
 
-	  <li><p> We now form the PageRank vector <m>\xvec =
-	  \threevec{x_1}{x_2}{x_3}</m>.  Find a matrix <m>G</m> such
-	  that the expressions for
-	  <m>x_1</m>, <m>x_2</m>, and <m>x_3</m> can be written in the
-	  form <m>G\xvec = \xvec</m>.  The matrix <m>G</m> is called
-	  the <q>Google matrix</q>. </p></li>
+	  <li><p> Sekarang kita membentuk vektor PageRank <m>\xvec =
+	  \threevec{x_1}{x_2}{x_3}</m>. Tentukan matriks <m>G</m> sedemikian
+	  sehingga ekspresi untuk <m>x_1</m>, <m>x_2</m>, dan <m>x_3</m>
+	  dapat dituliskan dalam bentuk <m>G\xvec = \xvec</m>. Matriks
+	  <m>G</m> disebut <q>matriks Google</q>. </p></li>
 
-	  <li><p> Explain why <m>G</m> is a stochastic
-	  matrix. </p></li>
+	  <li><p> Jelaskan mengapa <m>G</m> merupakan matriks
+	  stokastik. </p></li>
 
-	  <li><p> Since <m>\xvec</m> is defined by
-	  the equation <m>G\xvec = \xvec</m>, any vector in the
-	  eigenspace <m>E_1</m> satisfies this equation.  So that we
-	  might work with a specific vector, we will define the
-	  PageRank vector to be the steady-state vector of the
-	  stochastic matrix <m>G</m>.  Find this steady-state vector.</p>
+	  <li><p> Karena <m>\xvec</m> didefinisikan oleh persamaan
+	  <m>G\xvec = \xvec</m>, setiap vektor dalam ruang eigen <m>E_1</m>
+	  memenuhi persamaan ini. Agar kita dapat bekerja dengan suatu vektor
+	  tertentu, kita mendefinisikan vektor PageRank sebagai vektor keadaan
+	  tunak dari matriks stokastik <m>G</m>. Tentukan vektor keadaan tunak
+	  ini.</p>
 	  <sage>
 	    <input>
 	    </input>
 	  </sage>
 	  </li>
 
-	  <li><p> The PageRank vector <m>\xvec</m> is composed of the
-	  PageRanks for each of the three pages.  Which page of the
-	  three is assessed to have the highest quality?  By referring
-	  to the structure of this small model of the Internet,
-	  explain why this is a good choice. </p></li>
+	  <li><p> Vektor PageRank <m>\xvec</m> tersusun atas PageRank setiap
+	  halaman dari ketiga halaman tersebut. Halaman manakah yang dinilai
+	  memiliki kualitas tertinggi? Dengan mengacu pada struktur model kecil
+	  Internet ini, jelaskan mengapa pilihan tersebut tepat. </p></li>
 
-	  <li><p> If we begin with the initial vector <m>\xvec_0 =
-	  \threevec{1}{0}{0}</m> and form the Markov chain
-	  <m>\xvec_{k+1} = G\xvec_k</m>, what does the
-	  Perron-Frobenius theorem tell us about the long-term
-	  behavior of the Markov chain? </p></li>
+	  <li><p> Jika kita memulai dengan vektor awal <m>\xvec_0 =
+	  \threevec{1}{0}{0}</m> dan membentuk rantai Markov
+	  <m>\xvec_{k+1} = G\xvec_k</m>, apa yang dinyatakan teorema
+	  Perron-Frobenius tentang perilaku jangka panjang rantai Markov
+	  tersebut? </p></li>
 
-	  <li><p> Verify that this Markov chain converges to the steady-state
-	    PageRank vector.</p>
+	  <li><p> Verifikasikan bahwa rantai Markov ini konvergen ke vektor
+	    PageRank keadaan tunak.</p>
 	    <sage>
 	      <input>
 def markov_chain(A, x0, N):
     for i in range(N):
         x0 = A*x0
         print (x0.numerical_approx(digits=3))
-## define the matrix G and x0
+## definisikan matriks G dan x0
 G =
 x0 =
 markov_chain(G, x0, 20)		
@@ -964,17 +935,17 @@ markov_chain(G, x0, 20)
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> Notice that page <m>2</m> receives half of the
-	  PageRank from pages
-	  <m>1</m> and <m>3</m>.  This means that
-	  <m>x_2=\frac12x_2+\frac12x_3</m>.  </p>
+	  <li><p> Perhatikan bahwa halaman <m>2</m> menerima separuh PageRank
+	  dari halaman <m>1</m> dan <m>3</m>. Artinya,
+	  <m>x_2=\frac12x_1+\frac12x_3</m>.  </p>
 
-	  <p> Also, page <m>3</m> receives half of the PageRank from
-	  page <m>1</m> and none from page <m>2</m> so we have
+	  <p> Selain itu, halaman <m>3</m> menerima separuh PageRank dari
+	  halaman <m>1</m> dan tidak menerima apa pun dari halaman <m>2</m>,
+	  sehingga kita mempunyai
 	  <m>x_3=\frac12 x_1</m>.
 	  </p>
 
-	  <p> This means that
+	  <p> Artinya,
 	  <md>
 	    \begin{alignedat}{4}
 	    x_1 \amp {}={} \amp \amp \amp x_2 \amp {}+{} \amp
@@ -986,7 +957,7 @@ markov_chain(G, x0, 20)
 	  </md>
 	  </p></li>
 
-	  <li><p> From the equations, we see that
+	  <li><p> Dari persamaan-persamaan tersebut, kita melihat bahwa
 	  <m> G=\left[\begin{array}{rrr}
 	  0 \amp 1 \amp \frac12 \\
 	  \frac12 \amp 0 \amp \frac12 \\
@@ -994,79 +965,80 @@ markov_chain(G, x0, 20)
 	  \end{array}\right]</m>.
 	  </p></li>
 
-	  <li><p> All of the entries of <m>G</m> are nonnegative and
-	  the columns each add to <m>1</m>.  This tells us that
-	  <m>G</m> is stochastic.  </p></li>
+	  <li><p> Semua entri <m>G</m> bersifat taknegatif dan jumlah setiap
+	  kolomnya adalah <m>1</m>. Hal ini menunjukkan bahwa <m>G</m>
+	  stokastik. </p></li>
 
-	  <li><p> We see that <m>\lambda_1=1</m> is an eigenvalue and
-	  that the eigenspace <m>E_1</m> is spanned by
-	  <m>\threevec432</m>.  The unique steady-state vector is then
+	  <li><p> Kita melihat bahwa <m>\lambda_1=1</m> merupakan nilai eigen
+	  dan bahwa ruang eigen <m>E_1</m> direntang oleh
+	  <m>\threevec432</m>. Dengan demikian, satu-satunya vektor keadaan tunak
+	  adalah
 	  <m>\qvec=\threevec{\frac49}{\frac39}{\frac29}</m>. </p></li>
 
-	  <li><p> Page <m>1</m> is assessed to have the highest
-	  quality because its PageRank <m>x_1=\frac49</m> is the
-	  largest.  This makes sense as a reflection of the structure
-	  of this Internet.  Since Page <m>2</m> only links to Page
-	  <m>1</m> and not Page <m>3</m>, it is not as useful as Page
-	  <m>1</m>.  Furthermore, Page <m>3</m> only has one incoming
-	  link so it is not viewed by Page <m>2</m> as being useful.
+	  <li><p> Halaman <m>1</m> dinilai memiliki kualitas tertinggi karena
+	  PageRank-nya, <m>x_1=\frac49</m>, adalah yang terbesar. Hal ini masuk
+	  akal sebagai cerminan struktur Internet ini. Karena halaman <m>2</m>
+	  hanya menaut ke halaman <m>1</m> dan tidak ke halaman <m>3</m>, halaman
+	  2 tidak seberguna halaman <m>1</m>. Selain itu, halaman <m>3</m> hanya
+	  memiliki satu tautan masuk sehingga halaman <m>2</m> tidak memandangnya
+	  berguna.
 	  </p></li>
 
-	  <li><p> Since all the entries of <m>G^4</m> are positive, we
-	  can conclude that <m>G</m> is a positive matrix.  The
-	  Perron-Frobenius theorem tells us there is a unique
-	  steady-state vector, which we have already seen, and that
-	  any Markov chain will converge to it.
+	  <li><p> Karena semua entri <m>G^4</m> positif, kita dapat menyimpulkan
+	  bahwa <m>G</m> merupakan matriks positif. Teorema Perron-Frobenius
+	  memberi tahu kita bahwa terdapat tepat satu vektor keadaan tunak,
+	  yang telah kita lihat, dan bahwa setiap rantai Markov akan konvergen
+	  kepadanya.
 	  </p></li>
 
-	  <li><p> We verify that the Markov chain converges to the
-	  unique steady-state vector
+	  <li><p> Kita memverifikasi bahwa rantai Markov konvergen ke
+	  satu-satunya vektor keadaan tunak
 	  <m>\qvec=\threevec{\frac49}{\frac39}{\frac29}</m>. </p></li>
 	</ol></p>
       </solution>
 
     </activity>
 
-    <p> This activity shows us two ways to find the PageRank vector.
-    In the first, we determine a steady-state vector directly by
-    finding a description of the eigenspace <m>E_1</m> and then
-    finding the appropriate scalar multiple of a basis vector that
-    gives us the steady-state vector.  To find a description of the
-    eigenspace <m>E_1</m>, however, we need to find the null space
-    <m>\nul(G-I)</m>.  Remember that the real Internet has
-    35 trillion pages so finding <m>\nul(G-I)</m> requires us to row
-    reduce a matrix with 35 trillion rows and columns.  As we saw in 
-    <xref ref="subsec-compute-effort" />, that is not computationally
-    feasible.  </p>
+    <p> Aktivitas ini menunjukkan dua cara untuk menentukan vektor PageRank.
+    Pada cara pertama, kita menentukan vektor keadaan tunak secara langsung
+    dengan mencari deskripsi ruang eigen <m>E_1</m>, kemudian mencari
+    kelipatan skalar yang sesuai dari sebuah vektor basis yang menghasilkan
+    vektor keadaan tunak. Namun, untuk mencari deskripsi ruang eigen
+    <m>E_1</m>, kita perlu menentukan ruang nol <m>\nul(G-I)</m>. Ingatlah
+    bahwa Internet sebenarnya memiliki 35 triliun halaman, sehingga
+    menentukan <m>\nul(G-I)</m> mengharuskan kita mereduksi baris matriks
+    dengan 35 triliun baris dan kolom. Seperti yang kita lihat dalam
+    <xref ref="subsec-compute-effort" />, hal itu tidak layak secara
+    komputasional. </p>
 
-    <p> As suggested by the activity, the second way to find the
-    PageRank vector is to use a Markov chain that converges to the
-    PageRank vector.  Since multiplying a vector by a matrix is
-    significantly less work than row reducing the matrix, this
-    approach is computationally feasible, and it is, in fact, how
-    Google computes the PageRank vector. </p>
+    <p> Seperti yang disarankan aktivitas tersebut, cara kedua untuk
+    menentukan vektor PageRank adalah menggunakan rantai Markov yang
+    konvergen ke vektor PageRank. Karena mengalikan vektor dengan matriks
+    memerlukan jauh lebih sedikit usaha daripada mereduksi baris matriks,
+    pendekatan ini layak secara komputasional. Sebenarnya, beginilah cara
+    Google menghitung vektor PageRank. </p>
 
     <activity>
       <statement>
-      <p> Consider the Internet with eight web pages, shown in <xref
+      <p> Perhatikan Internet dengan delapan halaman web, yang ditunjukkan dalam <xref
       ref="fig-google-irreducible" />. </p>
 
       <figure xml:id="fig-google-irreducible">
 	<caption>
-	  A simple model of the Internet with eight web pages. 
+	  Model sederhana Internet dengan delapan halaman web.
 	</caption>
 	<image width="90%">
           <shortdescription>
-            A model of an Internet with eight web pages
+            Model Internet dengan delapan halaman web.
           </shortdescription>
           <description>
-            <p>A more complicated model of an Internet with eight
-            pages, labelled 1 through 8.  Page 1 links to pages 2
-            and 3.  Page 2 links to page 4.  Page 3 links to pages 2
-            and 5.  Page 4 links to pages 2 and 6.  Page 5 links to
-            pages 6, 7, and 8.  Page 6 links to page 8.  Page 7
-            links to pages 1, 5 and 8.  Page 8 links to pages 6 and
-            7.</p>
+            <p>Model Internet yang lebih rumit dengan delapan halaman
+            berlabel 1 hingga 8. Halaman 1 menaut ke halaman 2 dan 3.
+            Halaman 2 menaut ke halaman 4. Halaman 3 menaut ke halaman 2
+            dan 5. Halaman 4 menaut ke halaman 2 dan 6. Halaman 5 menaut
+            ke halaman 6, 7, dan 8. Halaman 6 menaut ke halaman 8. Halaman
+            7 menaut ke halaman 1, 5, dan 8. Halaman 8 menaut ke halaman
+            6 dan 7.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-google-irreducible">
@@ -1077,16 +1049,16 @@ markov_chain(G, x0, 20)
       
       <p>
 	<ol marker="a.">
-	  <li><p> Construct the Google matrix <m>G</m> for this
-	  Internet.  Then use a Markov chain to find the steady-state
-	  PageRank vector <m>\xvec</m>.</p>
+	  <li><p> Bentuklah matriks Google <m>G</m> untuk Internet ini.
+	  Kemudian gunakan rantai Markov untuk menentukan vektor PageRank
+	  keadaan tunak <m>\xvec</m>.</p>
 	  <sage>
 	    <input>
 def markov_chain(A, x0, N):
     for i in range(N):
         x0 = A*x0
         print (x0.numerical_approx(digits=3))
-## define the matrix G and x0
+## definisikan matriks G dan x0
 G =
 x0 =
 markov_chain(G, x0, 20)		
@@ -1094,26 +1066,26 @@ markov_chain(G, x0, 20)
 	  </sage>
 	  </li>
 
-	  <li><p> What does this vector tell us about the relative
-	  quality of the pages in this Internet?  Which page has the
-	  highest quality and which the lowest? </p></li>
+	  <li><p> Apa yang dinyatakan vektor ini tentang kualitas relatif
+	  halaman-halaman dalam Internet ini? Halaman mana yang memiliki kualitas
+	  tertinggi dan mana yang terendah? </p></li>
 
-	  <li><p> Now consider the Internet with five pages, shown in
+	  <li><p> Sekarang perhatikan Internet dengan lima halaman, yang ditunjukkan dalam
 	  <xref ref="fig-google-cyclic" />. </p>
 
 	  <figure xml:id="fig-google-cyclic">
 	    <caption>
-	      A model of the Internet with five web pages. 
+	      Model Internet dengan lima halaman web.
 	    </caption>
 	    <image width="50%">
               <shortdescription>
-                Model of an Internet with five web pages.
+                Model Internet dengan lima halaman web.
               </shortdescription>
               <description>
-                <p>There are five web pages labelled one through 5.
-                Page 1 links to page 2.  Page 2 links to page 3.
-                Page 3 links to page 4.  Page 4 links to page 5.
-                Page 5 links to page 1.</p>
+                <p>Terdapat lima halaman web berlabel 1 hingga 5.
+                Halaman 1 menaut ke halaman 2. Halaman 2 menaut ke halaman
+                3. Halaman 3 menaut ke halaman 4. Halaman 4 menaut ke
+                halaman 5. Halaman 5 menaut ke halaman 1.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-google-cyclic">
@@ -1122,38 +1094,37 @@ markov_chain(G, x0, 20)
             </image>
 	  </figure>	    
 
-	  <p> What happens when you begin the Markov chain with the
-	  vector <m>\xvec_0=\fivevec{1}{0}{0}{0}{0}</m>?  Explain why
-	  this behavior is consistent with the Perron-Frobenius
-	  theorem.  </p></li>
+	  <p> Apa yang terjadi ketika Anda memulai rantai Markov dengan
+	  vektor <m>\xvec_0=\fivevec{1}{0}{0}{0}{0}</m>? Jelaskan mengapa
+	  perilaku ini konsisten dengan teorema Perron-Frobenius. </p></li>
 
-	  <li><p> What do you think the PageRank vector for this
-	  Internet should be?  Is any one page of a higher quality
-	  than another? </p></li>
+	  <li><p> Menurut Anda, seperti apa seharusnya vektor PageRank untuk
+	  Internet ini? Apakah ada satu halaman yang kualitasnya lebih tinggi
+	  daripada halaman lain? </p></li>
 
-	  <li><p> Now consider the Internet with eight web pages,
-	  shown in <xref ref="fig-google-reducible" />. </p>
+	  <li><p> Sekarang perhatikan Internet dengan delapan halaman web,
+	  yang ditunjukkan dalam <xref ref="fig-google-reducible" />. </p>
 
 	  <figure xml:id="fig-google-reducible">
 	    <caption>
-	      Another model of the Internet with eight web pages. 
+	      Model lain Internet dengan delapan halaman web.
 	    </caption>
 	    <image width="90%">
               <shortdescription>
-                Another model Internet with eight pages.
+                Model Internet lain dengan delapan halaman.
               </shortdescription>
               <description>
-                <p>A model of an Internet having eight pages.  It is
-                exactly the same as that represented in <xref
-                ref="fig-google-irreducible"/> except that the link
-                from page 7 to page 1 has been remvoed.</p>
-                <p>In more detail, there are eight
-                pages, labelled 1 through 8.  Page 1 links to pages 2
-                and 3.  Page 2 links to page 4.  Page 3 links to pages 2
-                and 5.  Page 4 links to pages 2 and 6.  Page 5 links to
-                pages 6, 7, and 8.  Page 6 links to page 8.  Page 7
-                links to pages 5 and 8.  Page 8 links to pages 6 and
-                7.</p>
+                <p>Model Internet dengan delapan halaman. Model ini persis
+                sama dengan yang dinyatakan dalam <xref
+                ref="fig-google-irreducible"/>, kecuali tautan dari halaman
+                7 ke halaman 1 telah dihapus.</p>
+                <p>Secara lebih terperinci, terdapat delapan halaman
+                berlabel 1 hingga 8. Halaman 1 menaut ke halaman 2 dan 3.
+                Halaman 2 menaut ke halaman 4. Halaman 3 menaut ke halaman
+                2 dan 5. Halaman 4 menaut ke halaman 2 dan 6. Halaman 5
+                menaut ke halaman 6, 7, dan 8. Halaman 6 menaut ke halaman
+                8. Halaman 7 menaut ke halaman 5 dan 8. Halaman 8 menaut
+                ke halaman 6 dan 7.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-google-reducible">
@@ -1162,23 +1133,23 @@ markov_chain(G, x0, 20)
             </image>
 	  </figure>
 
-	  <p> Notice that this version of the Internet is identical to
-	  the first one that we saw in this activity, except that a single
-	  link from page 7 to page 1 has been removed.  We can
-	  therefore find its Google matrix <m>G</m> by slightly
-	  modifying the earlier matrix. </p>
+	  <p> Perhatikan bahwa versi Internet ini identik dengan versi pertama
+	  yang kita lihat dalam aktivitas ini, kecuali satu tautan dari halaman 7
+	  ke halaman 1 telah dihapus. Oleh karena itu, kita dapat menentukan
+	  matriks Google <m>G</m>-nya dengan sedikit memodifikasi matriks
+	  sebelumnya. </p>
 
-	  <p> What is the long-term behavior of a Markov chain defined
-	  by <m>G</m> and why is this behavior not desirable?  How is
-	  this behavior consistent with the Perron-Frobenius theorem? </p></li>
+	  <p> Bagaimana perilaku jangka panjang rantai Markov yang didefinisikan
+	  oleh <m>G</m>, dan mengapa perilaku ini tidak diinginkan? Bagaimana
+	  perilaku ini konsisten dengan teorema Perron-Frobenius? </p></li>
 	</ol>
       </p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> After creating a Markov chain to find the
-	  steady-state vector, we find
+	  <li><p> Setelah membentuk rantai Markov untuk menentukan vektor
+	  keadaan tunak, kita memperoleh
 	  <md>
 	    \begin{array}{rrrr}
 	    x_1 = 0.057, \amp x_2=0.085, \amp x_3=0.028, \amp
@@ -1189,15 +1160,15 @@ markov_chain(G, x0, 20)
 	  </md>
 	  </p></li>
 
-	  <li><p> This shows us that page <m>8</m> is judged to be the
-	  most important and page <m>3</m> the least important.  The
-	  pages <m>6</m>, <m>7</m>, and <m>8</m>, are the most
-	  important.  This makes sense because there are a lot of
-	  links between these pages without many links going out from
-	  these pages to the others.
+	  <li><p> Hal ini menunjukkan bahwa halaman <m>8</m> dinilai paling
+	  penting dan halaman <m>3</m> paling tidak penting. Halaman <m>6</m>,
+	  <m>7</m>, dan <m>8</m> adalah yang paling penting. Hal ini masuk akal
+	  karena terdapat banyak tautan di antara halaman-halaman tersebut,
+	  tetapi tidak banyak tautan keluar dari halaman-halaman ini menuju
+	  halaman lainnya.
 	  </p></li>
 
-	  <li><p> We have the matrix
+	  <li><p> Kita mempunyai matriks
 	  <md>
 	    G = \left[\begin{array}{rrrrr}
 	    0 \amp 0 \amp 0 \amp 0 \amp 1 \\
@@ -1207,7 +1178,7 @@ markov_chain(G, x0, 20)
 	    0 \amp 0 \amp 0 \amp 1 \amp 0 \\
 	    \end{array}\right]\text{,}
 	  </md>
-	  which leads to the Markov chain
+	  yang menghasilkan rantai Markov
 	  <md>
 	    \xvec_0=\left[\begin{array}{c} 1\\ 0\\ 0 \\ 0
 	    \\0\end{array}\right], 
@@ -1220,11 +1191,10 @@ markov_chain(G, x0, 20)
 	    \xvec_4=\left[\begin{array}{c} 0\\ 0\\ 0 \\ 0
 	    \\1\end{array}\right], \ldots
 	  </md>
-	  This Markov chain does not converge to a steady-state
-	  vector. </p></li>
+	  Rantai Markov ini tidak konvergen ke vektor keadaan tunak. </p></li>
 
-	  <li><p> As all of the pages seem equally important, we
-	  should expect the PageRank vector to be
+	  <li><p> Karena semua halaman tampak sama penting, kita seharusnya
+	  memperkirakan vektor PageRank berupa
 	  <md>
 	    \xvec=\left[\begin{array}{c}
 	    \frac 15 \\
@@ -1236,8 +1206,8 @@ markov_chain(G, x0, 20)
 	  </md>
 	  </p></li>
 
-	  <li><p> After generating some terms of a Markov chain, we
-	  see that 
+	  <li><p> Setelah membentuk beberapa suku rantai Markov, kita melihat
+	  bahwa
 	  <md>
 	    \begin{array}{rrrr}
 	    x_1 = 0.000, \amp x_2=0.000, \amp x_3=0.000, \amp
@@ -1246,52 +1216,51 @@ markov_chain(G, x0, 20)
 	    x_8=0.400\text{.}
 	    \end{array}
 	  </md>
-	  These are not the components of a steady-state vector
-	  because some of the entries are zero.  The Google matrix
-	  <m>G</m> cannot be a positive matrix in this example.  This
-	  is not desirable because we lose any information about the
-	  importance of the first four pages.  All the PageRank drains
-	  out of the left side into the pages on the right side.
+	  Komponen-komponen ini bukan komponen vektor keadaan tunak positif
+	  karena beberapa entrinya nol. Matriks Google <m>G</m> tidak mungkin
+	  merupakan matriks positif dalam contoh ini. Hal ini tidak diinginkan
+	  karena kita kehilangan semua informasi tentang pentingnya empat
+	  halaman pertama. Seluruh PageRank mengalir keluar dari sisi kiri
+	  menuju halaman-halaman di sisi kanan.
 	  </p></li>
 	</ol></p>
       </solution>
     </activity>
 
-    <p> The Perron-Frobenius theorem <xref ref="theorem-perron" />
-    tells us that a Markov chain <m>\xvec_{k+1}=G\xvec_k</m> converges
-    to a unique steady-state vector when the matrix <m>G</m> is
-    positive.  This means that <m>G</m> or some power of <m>G</m>
-    should have only positive entries.  Clearly, this is not the case
-    for the matrix formed from the Internet in <xref
+    <p> Teorema Perron-Frobenius <xref ref="theorem-perron" /> menyatakan
+    bahwa rantai Markov <m>\xvec_{k+1}=G\xvec_k</m> konvergen ke satu-satunya
+    vektor keadaan tunak jika matriks <m>G</m> positif. Artinya, <m>G</m>
+    atau suatu pangkat <m>G</m> seharusnya hanya memiliki entri positif.
+    Jelas bahwa hal ini tidak berlaku untuk matriks yang dibentuk dari
+    Internet dalam <xref
     ref="fig-google-cyclic" />.  </p>
 
-    <p> We can understand the problem with the Internet shown in <xref
-    ref="fig-google-reducible" /> by adding a box around some of the
-    pages as shown in <xref ref="fig-google-reducible-box" />.  Here
-    we see that the pages outside of the box give up all of their
-    PageRank to the pages inside the box.  This is not desirable
-    because the PageRanks of the pages outside of the box are found to
-    be zero.  Once again, the Google matrix <m>G</m> is not a positive
-    matrix. </p>
+    <p> Kita dapat memahami masalah pada Internet yang ditunjukkan dalam
+    <xref ref="fig-google-reducible" /> dengan menambahkan kotak yang
+    mengelilingi beberapa halaman seperti ditunjukkan dalam <xref
+    ref="fig-google-reducible-box" />. Di sini kita melihat bahwa halaman
+    di luar kotak menyerahkan seluruh PageRank-nya kepada halaman di dalam
+    kotak. Hal ini tidak diinginkan karena PageRank halaman di luar kotak
+    menjadi nol. Sekali lagi, matriks Google <m>G</m> bukan matriks positif. </p>
 
     <figure xml:id="fig-google-reducible-box">
       <caption>
-	The pages outside the box give up all of their PageRank to the
-	pages inside the box.
+	Halaman di luar kotak menyerahkan seluruh PageRank-nya kepada
+	halaman di dalam kotak.
       </caption>
       <image width="80%">
         <shortdescription>
-          The previous Internet with eight pages and a box drawn
-          around pages 5, 6, 7, and 8.
+          Internet delapan halaman sebelumnya dengan kotak yang digambar
+          mengelilingi halaman 5, 6, 7, dan 8.
         </shortdescription>
         <description>
-          <p>The same Internet as represented in <xref
-          ref="fig-google-reducible"/> with a box drawn around pages
-          5, 6, 7, and 8.  There are two arrows leading into the box
-          and none leading out.  This shows that PageRank flows into
-          the box but can never leave.  Therefore, the pages outside
-          of the box give up all their PageRank to those inside the
-          box.</p>
+          <p>Internet yang sama dengan yang dinyatakan dalam <xref
+          ref="fig-google-reducible"/>, dengan kotak yang digambar
+          mengelilingi halaman 5, 6, 7, dan 8. Terdapat dua panah menuju
+          bagian dalam kotak dan tidak ada panah yang keluar. Hal ini
+          menunjukkan bahwa PageRank mengalir masuk ke kotak tetapi tidak
+          pernah dapat keluar. Oleh karena itu, halaman di luar kotak
+          menyerahkan seluruh PageRank-nya kepada halaman di dalam kotak.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-google-reducible-box">
@@ -1300,16 +1269,16 @@ markov_chain(G, x0, 20)
       </image>
     </figure>
 
-    <p> Google solves this problem by slightly modifying the Google
-    matrix <m>G</m> to obtain a positive matrix <m>G'</m>.  To
-    understand this, think of the entries in the Google matrix as
-    giving the probability that an Internet user follows a link from
-    one page of another.  To create a positive matrix, we will allow
-    that user to randomly jump to any other page on the Internet with
-    a small probability.   </p>
+    <p> Google mengatasi masalah ini dengan sedikit memodifikasi matriks
+    Google <m>G</m> untuk memperoleh matriks positif <m>G'</m>. Untuk
+    memahaminya, anggaplah entri-entri dalam matriks Google menyatakan
+    probabilitas bahwa pengguna Internet mengikuti tautan dari satu halaman
+    ke halaman lain. Untuk membentuk matriks positif, kita akan mengizinkan
+    pengguna tersebut melompat secara acak ke halaman lain mana pun di
+    Internet dengan probabilitas kecil. </p>
 
-    <p> To make sense of this, suppose that there are <m>n</m> pages
-    on our internet.  The matrix
+    <p> Untuk memahami hal ini, misalkan terdapat <m>n</m> halaman di
+    Internet kita. Matriks
     <md>
       H_n = \left[\begin{array}{rrrr}
       \frac1n \amp \frac1n \amp \ldots \amp \frac1n \\
@@ -1318,33 +1287,33 @@ markov_chain(G, x0, 20)
       \frac1n \amp \frac1n \amp \ldots \amp \frac1n \\
       \end{array}\right]
     </md>
-    is a positive stochastic matrix describing a process where we can
-    move from 
-    any page to another with equal probability.  To form the modified
-    Google matrix <m>G'</m>, we choose a parameter <m>\alpha</m> that
-    is used to mix <m>G</m> and <m>H_n</m> together;  that is,
-    <m>G'</m> is the positive stochastic matrix
+    merupakan matriks stokastik positif yang mendeskripsikan proses ketika
+    kita dapat berpindah dari halaman mana pun ke halaman lain dengan
+    probabilitas yang sama. Untuk membentuk matriks Google termodifikasi
+    <m>G'</m>, kita memilih parameter <m>\alpha</m> yang digunakan untuk
+    mencampurkan <m>G</m> dan <m>H_n</m>; yaitu, <m>G'</m> merupakan matriks
+    stokastik positif
     <md>
       G' = \alpha G +(1-\alpha)H_n
     </md>.
-    In practice, it is thought that Google uses a value of
-    <m>\alpha=0.85</m> (Google doesn't publish this number as it is
-    a trade secret) so that we have
+    Dalam praktiknya, Google diperkirakan menggunakan nilai
+    <m>\alpha=0.85</m> (Google tidak memublikasikan angka ini karena
+    merupakan rahasia dagang), sehingga kita mempunyai
     <md>
       G' = 0.85 G + 0.15H_n
     </md>.
-    Intuitively, this means that an Internet user will randomly follow
-    a link from one page to another 85% of the time and will randomly
-    jump to any other page on the Internet 15% of the time.  Since the
-    matrix <m>G'</m> is positive, the Perron-Frobenius theorem tells
-    us that any Markov chain will converge to a
-    unique steady-state vector that we call the PageRank vector. </p>
+    Secara intuitif, ini berarti bahwa pengguna Internet akan mengikuti
+    tautan secara acak dari satu halaman ke halaman lain sebanyak 85% dari
+    waktu dan melompat secara acak ke halaman lain mana pun di Internet
+    sebanyak 15% dari waktu. Karena matriks <m>G'</m> positif, teorema
+    Perron-Frobenius menyatakan bahwa setiap rantai Markov akan konvergen
+    ke satu-satunya vektor keadaan tunak yang kita sebut vektor PageRank. </p>
 
     <activity>
       <statement>
-      <p> The following Sage cell will generate the Markov chain for
-      the modified Google matrix <m>G</m> if you simply enter the
-      original Google matrix <m>G</m> in the appropriate line.</p>
+      <p> Sel Sage berikut akan menghasilkan rantai Markov untuk matriks
+      Google termodifikasi <m>G'</m> jika Anda cukup memasukkan matriks
+      Google asli <m>G</m> pada baris yang sesuai.</p>
 	  <sage>
 	    <input>
 def modified_markov_chain(A, x0, N):
@@ -1353,9 +1322,9 @@ def modified_markov_chain(A, x0, N):
     for i in range(N):
         x0 = A*x0
         print (x0.numerical_approx(digits=3))
-## Define original Google matrix G and initial vector x0.
-## The function above finds the modified Google matrix
-## and resulting Markov chain 
+## Definisikan matriks Google asli G dan vektor awal x0.
+## Fungsi di atas menentukan matriks Google termodifikasi
+## dan rantai Markov yang dihasilkan
 G =
 x0 =
 modified_markov_chain(G, x0, 20)		
@@ -1363,36 +1332,35 @@ modified_markov_chain(G, x0, 20)
 	  </sage>
       <p>
       <ol marker="a.">
-	<li><p> Consider the original Internet with three pages shown
-	in <xref ref="fig-google-intro" /> and find the PageRank vector
-	<m>\xvec</m> using the modified Google matrix in the Sage cell
-	above. How does this modified PageRank vector compare to the
-	vector we found using the original Google matrix <m>G</m>?
+	<li><p> Perhatikan Internet asli dengan tiga halaman yang ditunjukkan
+	dalam <xref ref="fig-google-intro" />, lalu tentukan vektor PageRank
+	<m>\xvec</m> dengan menggunakan matriks Google termodifikasi pada sel
+	Sage di atas. Bagaimana perbandingan vektor PageRank termodifikasi ini
+	dengan vektor yang kita peroleh menggunakan matriks Google asli <m>G</m>?
 	</p></li>
 
-	<li><p> Find the modified PageRank vector for the Internet
-	shown in <xref ref="fig-google-cyclic" />.  Explain why this
-	vector seems to be the correct one. </p></li>
+	<li><p> Tentukan vektor PageRank termodifikasi untuk Internet yang
+	ditunjukkan dalam <xref ref="fig-google-cyclic" />. Jelaskan mengapa
+	vektor ini tampaknya merupakan vektor yang tepat. </p></li>
 
-	<li><p> Find the modified PageRank vector for the Internet
-	shown in <xref ref="fig-google-reducible" />.  Explain why
-	this modified PageRank vector fixes the problem that appeared
-	with the original PageRank vector. </p></li>
+	<li><p> Tentukan vektor PageRank termodifikasi untuk Internet yang
+	ditunjukkan dalam <xref ref="fig-google-reducible" />. Jelaskan mengapa
+	vektor PageRank termodifikasi ini memperbaiki masalah yang muncul pada
+	vektor PageRank asli. </p></li>
       </ol></p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> The modified Google matrix has the steady-state
-	  vector <m>\threevec{0.433}{0.333}{0.234}</m>, which compares
-	  to <m>\threevec{0.444}{0.333}{0.222}</m>, the steady-state
-	  vector of the original Google matrix.  These vectors are
-	  quite close so it appears that the modification does not
-	  change the PageRank significantly.
+	  <li><p> Matriks Google termodifikasi memiliki vektor keadaan tunak
+	  <m>\threevec{0.433}{0.333}{0.234}</m>, dibandingkan dengan
+	  <m>\threevec{0.444}{0.333}{0.222}</m>, yaitu vektor keadaan tunak
+	  matriks Google asli. Kedua vektor ini cukup dekat, sehingga tampaknya
+	  modifikasi tersebut tidak banyak mengubah PageRank.
 	  </p></li>
 
-	  <li><p> We see that the Markov chain generated by the
-	  modified Google matrix converges to the steady-state vector
+	  <li><p> Kita melihat bahwa rantai Markov yang dihasilkan oleh matriks
+	  Google termodifikasi konvergen ke vektor keadaan tunak
 	  <m>
 	    \left[\begin{array}{c}
 	    \frac15 \\
@@ -1401,11 +1369,11 @@ modified_markov_chain(G, x0, 20)
 	    \frac15 \\
 	    \frac15 \\
 	    \end{array}\right]
-	  </m>, which seems correct as all five pages should have the
-	  same PageRank.
+	  </m>, yang tampaknya tepat karena kelima halaman seharusnya memiliki
+	  PageRank yang sama.
 	  </p></li>
 
-	  <li><p> We find that
+	  <li><p> Kita memperoleh bahwa
 	  <md>
 	    \begin{array}{rrrr}
 	    x_1 = 0.019, \amp x_2=0.072, \amp x_3=0.027, \amp
@@ -1414,56 +1382,55 @@ modified_markov_chain(G, x0, 20)
 	    x_8=0.305\text{.}
 	    \end{array}
 	  </md>
-	  Now the entries are all positive so we can make assessments about
-	  the relative quality of all the pages.  Due to the presence
-	  of the matrix <m>H_n</m> in the modified Google matrix, the
-	  PageRank is allowed to flow back from the four pages on the
-	  right to the four pages on the left. </p></li>
+	  Sekarang semua entrinya positif sehingga kita dapat menilai kualitas
+	  relatif semua halaman. Karena matriks <m>H_n</m> terdapat dalam matriks
+	  Google termodifikasi, PageRank dapat mengalir kembali dari empat
+	  halaman di sebelah kanan ke empat halaman di sebelah kiri. </p></li>
 	</ol></p>
       </solution>
 	  
     </activity>
 
-    <p> The ability to access almost anything we want to know through
-    the Internet is something we take for granted in today's society.
-    Without Google's PageRank algorithm, however, the Internet would
-    be a chaotic place indeed; imagine trying to find a useful web
-    page among the 30 trillion available pages without it.  (There are, of
-    course, other search algorithms, but Google's is the most widely
-    used.)  The fundamental role that Markov chains and the
-    Perron-Frobenius theorem play in Google's algorithm demonstrates
-    the vast power that mathematics has to shape our society. </p>
+    <p> Kemampuan mengakses hampir segala sesuatu yang ingin kita ketahui
+    melalui Internet merupakan hal yang kita anggap biasa dalam masyarakat
+    masa kini. Namun, tanpa algoritma PageRank Google, Internet tentu akan
+    menjadi tempat yang kacau; bayangkan harus mencari halaman web yang
+    berguna di antara 30 triliun halaman yang tersedia tanpa algoritma itu.
+    (Tentu saja terdapat algoritma pencarian lain, tetapi algoritma Google
+    paling luas digunakan.) Peran mendasar rantai Markov dan teorema
+    Perron-Frobenius dalam algoritma Google menunjukkan kekuatan luar biasa
+    matematika dalam membentuk masyarakat kita. </p>
 
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
-    <p> This section explored stochastic matrices and Markov chains.
+    <p> Bagian ini menelaah matriks stokastik dan rantai Markov.
     <ul>
-      <li><p> A probability vector is one whose entries are
-      nonnegative and whose columns add to 1.  A stochastic matrix is
-      a square matrix whose columns are probability vectors. </p></li>
+      <li><p> Vektor probabilitas adalah vektor yang entri-entrinya
+      taknegatif dan berjumlah 1. Matriks stokastik adalah matriks persegi
+      yang kolom-kolomnya merupakan vektor probabilitas. </p></li>
 
-      <li><p> A Markov chain is formed from a stochastic matrix <m>A</m>
-      and an initial probability vector <m>\xvec_0</m> using
-      the rule <m>\xvec_{k+1}=A\xvec_k</m>.  We may think of the sequence
-      <m>\xvec_k</m> as describing the evolution of some conserved
-      quantity, such as the number of rental cars or voters, among a
-      number of possible states over time. </p></li>
+      <li><p> Rantai Markov dibentuk dari matriks stokastik <m>A</m> dan
+      vektor probabilitas awal <m>\xvec_0</m> dengan menggunakan aturan
+      <m>\xvec_{k+1}=A\xvec_k</m>. Kita dapat memandang barisan
+      <m>\xvec_k</m> sebagai deskripsi perkembangan suatu kuantitas yang
+      kekal, seperti jumlah mobil sewaan atau pemilih, di antara sejumlah
+      keadaan yang mungkin seiring waktu. </p></li>
 
-      <li><p> A steady-state vector <m>\qvec</m> for a stochastic
-      matrix <m>A</m> is a probability vector that satisfies <m>A\qvec
-      = \qvec</m>. </p></li>
+      <li><p> Vektor keadaan tunak <m>\qvec</m> untuk matriks stokastik
+      <m>A</m> adalah vektor probabilitas yang memenuhi <m>A\qvec =
+      \qvec</m>. </p></li>
 
-      <li><p> The Perron-Frobenius theorem tells us that, if <m>A</m>
-      is a positive stochastic matrix, then every Markov chain defined
-      by <m>A</m> converges to a unique, positive steady-state
-      vector. </p></li>
+      <li><p> Teorema Perron-Frobenius menyatakan bahwa jika <m>A</m>
+      merupakan matriks stokastik positif, maka setiap rantai Markov yang
+      didefinisikan oleh <m>A</m> konvergen ke satu-satunya vektor keadaan
+      tunak positif. </p></li>
 
-      <li><p> Google's PageRank algorithm uses Markov chains and the
-      Perron-Frobenius theorem to assess the relative quality of web
-      pages on the Internet. </p></li>
+      <li><p> Algoritma PageRank Google menggunakan rantai Markov dan
+      teorema Perron-Frobenius untuk menilai kualitas relatif halaman web
+      di Internet. </p></li>
     </ul></p>
 
   </subsection>

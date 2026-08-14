@@ -4,35 +4,35 @@
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    Invertibility
+    Invertibilitas
   </title>
 
   <introduction>
-    <p> Up to this point, we have used the Gaussian elimination
-    algorithm to find solutions to linear systems.  We now
-    investigate another way to find solutions to the 
-    equation <m>A\xvec=\bvec</m> when the matrix <m>A</m> has the same
-    number of rows and columns.  To get started, let's look at some
-    familiar examples.
+    <p> Sampai di sini, kita telah menggunakan algoritma eliminasi
+    Gauss untuk menentukan solusi sistem linear. Sekarang kita akan
+    menelaah cara lain untuk menentukan solusi persamaan
+    <m>A\xvec=\bvec</m> ketika matriks <m>A</m> memiliki jumlah baris
+    dan kolom yang sama. Sebagai awal, mari kita perhatikan beberapa
+    contoh yang sudah dikenal.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration label="ula-preview-3-1">
       <task label="ula-preview-3-1-a">
         <statement>
           <p>
-            Explain how you would solve the equation <m>3x =
-	    5</m> using multiplication rather than
-	  division. </p>
+            Jelaskan bagaimana Anda akan menyelesaikan persamaan <m>3x =
+	    5</m> dengan menggunakan perkalian, bukan
+	  pembagian. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-          <p> Dividing by <m>3</m> is the same as
-	  multiplying by <m>\frac13</m>, the multiplicative inverse
-	  <m>\frac13</m> of <m>3</m>.  We have
+          <p> Membagi dengan <m>3</m> sama dengan
+	  mengalikan dengan <m>\frac13</m>, yaitu invers perkalian
+	  <m>\frac13</m> dari <m>3</m>. Kita memperoleh
 	    <md>
 	      \begin{array}{rl}
 	      \frac13(3x) \amp = \dfrac13 5  \\
@@ -47,14 +47,14 @@
 
       <task label="ula-preview-3-1-b">
 	<statement>
-          <p> Find the <m>2\times2</m> matrix <m>A</m> that
-	  rotates vectors counterclockwise by
-	  <m>90^\circ</m>. </p>
+          <p> Tentukan matriks <m>2\times2</m> <m>A</m> yang
+	  memutar vektor sebesar <m>90^\circ</m> berlawanan arah jarum jam.
+	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    As we have seen a few times, the matrix is
+	    Seperti yang telah beberapa kali kita lihat, matriksnya adalah
 	    <m>A=\left[\begin{array}{rr}
 	    0 \amp -1 \\
 	    1 \amp 0 \\
@@ -66,14 +66,15 @@
 
       <task label="ula-preview-3-1-c">
         <statement>
-	  <p> Find the <m>2\times2</m> matrix <m>B</m> that
-	  rotates vectors <em>clockwise</em> by
-	  <m>90^\circ</m>. </p>
+	  <p> Tentukan matriks <m>2\times2</m> <m>B</m> yang
+	  memutar vektor <em>searah jarum jam</em> sebesar
+	  <m>90^\circ</m>.
+	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    Here, the matrix is
+	    Dalam hal ini, matriksnya adalah
 	    <m>B=\left[\begin{array}{rr}
 	    0 \amp 1 \\
 	    -1 \amp 0 \\
@@ -85,25 +86,25 @@
 
       <task label="ula-preview-3-1-d">
         <statement>
-	  <p> What do you expect the product <m>AB</m> to be?
-	  Explain the reasoning behind your expectation and then
-	  compute <m>AB</m> to verify it. </p>
+	  <p> Menurut Anda, apakah hasil kali <m>AB</m> itu?
+	  Jelaskan alasan di balik dugaan Anda, lalu
+	  hitung <m>AB</m> untuk memverifikasinya. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We should expect that <m>AB=I</m> since the effect
-	  of rotating by <m>90^\circ</m> clockwise followed by
-	  rotating <m>90^\circ</m> counterclockwise is to leave a
-	  vector unchanged.  We can verify this by performing the
-	  matrix multiplication. 
+	  <p> Kita seharusnya menduga bahwa <m>AB=I</m> karena memutar
+	  sebesar <m>90^\circ</m> searah jarum jam, kemudian memutar
+	  sebesar <m>90^\circ</m> berlawanan arah jarum jam, membuat
+	  vektor tidak berubah. Kita dapat memverifikasi hal ini dengan
+	  melakukan perkalian matriks.
 	  </p>
         </solution>
       </task>
 
       <task label="ula-preview-3-1-e">
         <statement>
-	  <p> Solve the equation <m>A\xvec = \twovec{3}{-2}</m>
-	  using Gaussian elimination.</p>
+	  <p> Selesaikan persamaan <m>A\xvec = \twovec{3}{-2}</m>
+	  dengan menggunakan eliminasi Gauss.</p>
 	  <sage>
 	    <input>
 	    </input>
@@ -111,7 +112,7 @@
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We have
+	  <p> Kita memperoleh
 	  <md>
 	    \left[\begin{array}{rr|r}
 	    0 \amp -1 \amp 3 \\
@@ -123,26 +124,25 @@
 	    0 \amp 1 \amp -3 \\
 	    \end{array}\right]
 	  </md>
-	  so the solution is <m>\xvec=\twovec{-2}{-3}</m>.
+	  sehingga solusinya adalah <m>\xvec=\twovec{-2}{-3}</m>.
 	  </p>
         </solution>
       </task>
 
       <task label="ula-preview-3-1-f">
         <statement>
-	  <p> Explain why your solution may also be found by
-	  computing <m>\xvec = B\twovec{3}{-2}</m>. </p>
+	  <p> Jelaskan mengapa solusi Anda juga dapat ditentukan dengan
+	  menghitung <m>\xvec = B\twovec{3}{-2}</m>. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The equation <m>A\xvec=\twovec{3}{-2}</m> is asking us to
-	    find the vector that becomes <m>\twovec{3}{-2}</m> after
-	    being rotated by <m>90^\circ</m>.  If we rotate
-	    <m>\twovec{3}{-2}</m> by <m>90^\circ</m> in the opposite
-	    direction, it will 
-	    have this property.  That is,
-	    if <m>\xvec = B\twovec3{-2}</m>, then
+	    Persamaan <m>A\xvec=\twovec{3}{-2}</m> meminta kita
+	    menentukan vektor yang menjadi <m>\twovec{3}{-2}</m> setelah
+	    diputar sebesar <m>90^\circ</m>. Jika kita memutar
+	    <m>\twovec{3}{-2}</m> sebesar <m>90^\circ</m> ke arah yang
+	    berlawanan, vektor itu akan memiliki sifat tersebut. Artinya,
+	    jika <m>\xvec = B\twovec3{-2}</m>, maka
 	    <md>
 	      A\xvec = A(B\twovec3{-2})
 	      = (AB)\twovec{3}{-2} 
@@ -156,14 +156,14 @@
       <task component="rs-preview">
         <query label="ula-preview-3-1-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin dengan materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -171,8 +171,8 @@
       <task component="rs-preview"
             label="ula-preview-3-1-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa
+          lebih yakin dengan materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -181,51 +181,51 @@
   </subsection>
 
   <subsection xml:id="subsec-invertible-matrices">
-    <title> Invertible matrices </title>
+    <title> Matriks invertibel </title>
 
-    <p> The preview activity began with a familiar type of 
-    equation, <m>3x = 5</m>, and asked for a strategy to solve it.
-    One possible response is to divide both sides by 3.
-    Instead, let's rephrase this as multiplying by <m>3^{-1} = \frac
-    13</m>, the multiplicative inverse of 3.  
+    <p> Aktivitas pratinjau dimulai dengan jenis persamaan yang sudah
+    dikenal, <m>3x = 5</m>, dan meminta strategi untuk menyelesaikannya.
+    Salah satu jawaban yang mungkin adalah membagi kedua ruas dengan 3.
+    Sebagai gantinya, mari kita nyatakan kembali langkah ini sebagai perkalian
+    dengan <m>3^{-1} = \frac
+    13</m>, yaitu invers perkalian dari 3.
     </p>
 
-    <p> Now that we are interested in solving equations of the form
-    <m>A\xvec = \bvec</m>, we might try to find a similar approach.
-    Is there a matrix <m>A^{-1}</m> that plays the role of the
-    multiplicative inverse of <m>A</m>?  Of course, the real number
-    <m>0</m> does not have a multiplicative inverse so we probably
-    shouldn't expect every matrix to have a multiplicative inverse.
-    We will see, however, that many do.
+    <p> Karena sekarang kita hendak menyelesaikan persamaan berbentuk
+    <m>A\xvec = \bvec</m>, kita dapat mencoba menemukan pendekatan yang
+    serupa. Adakah matriks <m>A^{-1}</m> yang berperan sebagai invers
+    perkalian dari <m>A</m>? Tentu saja, bilangan real <m>0</m> tidak
+    memiliki invers perkalian, sehingga kita tidak dapat mengharapkan setiap
+    matriks memiliki invers perkalian. Namun, kita akan melihat bahwa banyak
+    matriks memilikinya.
     </p>
 
     <definition>
       <statement>
         <p>
-	  <idx> invertible </idx>
-	  <idx> matrix, inverse </idx>
-	  An <m>n\times n</m> matrix <m>A</m> is called
-	  <em>invertible</em> if there is a matrix <m>B</m> such that
-	  <m>AB = I_n</m>, where <m>I_n</m> is the <m>n\times n</m>
-	  identity matrix.  The matrix <m>B</m> is called the
-	  <em>inverse</em> of <m>A</m> and denoted <m>A^{-1}</m>.
+	  <idx> invertibel </idx>
+	  <idx> matriks, invers </idx>
+	  Matriks <m>n\times n</m> <m>A</m> disebut
+	  <em>invertibel</em> jika terdapat matriks <m>B</m> sedemikian sehingga
+	  <m>AB = I_n</m>, dengan <m>I_n</m> matriks identitas
+	  <m>n\times n</m>. Matriks <m>B</m> disebut
+	  <em>invers</em> dari <m>A</m> dan dinotasikan dengan <m>A^{-1}</m>.
 	</p>
       </statement>
     </definition>
 
     <p>
-      <idx> matrix, square </idx> Notice that we only define
-      invertibility for matrices that have the same number of rows and
-      columns in which case we say that the matrix is <em>square</em>.
+      <idx> matriks, persegi </idx> Perhatikan bahwa kita hanya mendefinisikan
+      invertibilitas untuk matriks yang memiliki jumlah baris dan kolom yang
+      sama; dalam hal ini kita mengatakan bahwa matriks tersebut <em>persegi</em>.
     </p>
 
     <example>
       <statement>
 	<p>
-	  Suppose that <m>A</m> is the matrix that rotates
-	  two-dimensional vectors counterclockwise by <m>90^\circ</m>
-	  and that <m>B</m> rotates vectors
-	  by <m>-90^\circ</m>.  We have
+	  Misalkan <m>A</m> adalah matriks yang memutar vektor dua dimensi
+	  sebesar <m>90^\circ</m> berlawanan arah jarum jam dan <m>B</m>
+	  memutar vektor sebesar <m>-90^\circ</m>. Kita memperoleh
 	  <md>
 	    A=\left[\begin{array}{rr}
 	    0 \amp -1 \\
@@ -236,7 +236,7 @@
 	    -1 \amp 0 \\
 	    \end{array}\right].
 	  </md>
-	  We can check that
+	  Kita dapat memeriksa bahwa
 	  <md>
 	    AB = \begin{bmatrix}
 	    0 \amp -1 \\
@@ -252,15 +252,14 @@
 	    \end{bmatrix}
 	    = I 
 	  </md>
-	  which shows that <m>A</m> is invertible and that
-	  <m>A^{-1}=B</m>. 
+	  yang menunjukkan bahwa <m>A</m> invertibel dan
+	  <m>A^{-1}=B</m>.
 	</p>
 	<p>
-	  Notice that if we multiply the matrices in the opposite
-	  order, we find that <m>BA=I</m>, which says that
-	  <m>B</m> is also invertible and that <m>B^{-1} = A</m>.  In
-	  other words, <m>A</m> and <m>B</m> are inverses of each
-	  other.  
+	  Perhatikan bahwa jika kita mengalikan matriks-matriks tersebut dengan
+	  urutan yang berlawanan, kita memperoleh <m>BA=I</m>. Hal ini menyatakan
+	  bahwa <m>B</m> juga invertibel dan <m>B^{-1} = A</m>. Dengan kata lain,
+	  <m>A</m> dan <m>B</m> saling merupakan invers.
 	</p>
       </statement>
     </example>
@@ -268,19 +267,19 @@
     <activity>
       <statement>
 	<p>
-	  This activity demonstrates a procedure for finding the
-	  inverse of a matrix <m>A</m>.
+	  Aktivitas ini memperagakan suatu prosedur untuk menentukan
+	  invers matriks <m>A</m>.
 
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Suppose that <m>A = \begin{bmatrix}
+		Misalkan <m>A = \begin{bmatrix}
 		3 \amp -2 \\
 		1 \amp -1 \\
 		\end{bmatrix}
-		</m>.  To find an inverse <m>B</m>, we write its columns
-		as <m>B = \begin{bmatrix}\bvec_1 \amp \bvec_2
-		\end{bmatrix}</m> and require that
+		</m>. Untuk menentukan invers <m>B</m>, kita menuliskan kolom-kolomnya
+		sebagai <m>B = \begin{bmatrix}\bvec_1 \amp \bvec_2
+		\end{bmatrix}</m> dan mensyaratkan bahwa
 		<md>
 		  \begin{aligned}
 		  AB \amp = I \\
@@ -294,17 +293,16 @@
 		  \end{bmatrix}.
 		  \end{aligned}
 		</md>
-		In other words, we can find the columns of <m>B</m> by
-		solving the equations
+		Dengan kata lain, kita dapat menentukan kolom-kolom <m>B</m> dengan
+		menyelesaikan persamaan
 		<md>
 		  A\bvec_1 = \twovec10,~~~
 		  A\bvec_2 = \twovec01.
 		</md>
-		Solve these equations to find <m>\bvec_1</m> and
-		<m>\bvec_2</m>.  Then write the matrix <m>B</m> and
-		verify that <m>AB=I</m>.  This is enough for us to
-		conclude that <m>B</m> is
-		the inverse of <m>A</m>.
+		Selesaikan persamaan-persamaan ini untuk menentukan <m>\bvec_1</m> dan
+		<m>\bvec_2</m>. Kemudian tuliskan matriks <m>B</m> dan
+		verifikasi bahwa <m>AB=I</m>. Hal ini cukup untuk menyimpulkan
+		bahwa <m>B</m> adalah invers dari <m>A</m>.
               </p>
 	      <sage>
 		<input>
@@ -313,8 +311,8 @@
 	    </li>
 	    <li>
 	      <p>
-		Find the product <m>BA</m> and explain why we now know
-		that <m>B</m> is invertible and <m>B^{-1}=A</m>.
+		Tentukan hasil kali <m>BA</m> dan jelaskan mengapa sekarang kita
+		mengetahui bahwa <m>B</m> invertibel dan <m>B^{-1}=A</m>.
               </p>
 	      <sage>
 		<input>
@@ -323,7 +321,7 @@
 	    </li>
 	    <li>
 	      <p>
-		What happens when you try to find the inverse of
+		Apa yang terjadi ketika Anda mencoba menentukan invers dari
 		<m>C = \begin{bmatrix}
 		-2 \amp 1 \\
 		4 \amp -2 \\
@@ -333,37 +331,35 @@
 
 	    <li>
 	      <p>
-		We now develop a condition that must be satisfied by
-		an invertible matrix.
-		Suppose that <m>A</m> is an invertible
-		<m>n\times n</m> matrix with inverse <m>B</m> and 
-		suppose that <m>\bvec</m> is any <m>n</m>-dimensional
-		vector. Since <m>AB=I</m>, we have
+		Sekarang kita akan mengembangkan suatu syarat yang harus dipenuhi
+		oleh matriks invertibel. Misalkan <m>A</m> adalah matriks
+		<m>n\times n</m> invertibel dengan invers <m>B</m>, dan
+		misalkan <m>\bvec</m> adalah sembarang vektor berdimensi <m>n</m>.
+		Karena <m>AB=I</m>, kita memperoleh
 		<md>
 		  A(B\bvec) = (AB)\bvec = I\bvec = \bvec.
 		</md>
-		This says that the equation <m>A\xvec = \bvec</m> is
-		consistent and that <m>\xvec=B\bvec</m> is a solution.
+		Hal ini menyatakan bahwa persamaan <m>A\xvec = \bvec</m>
+		konsisten dan bahwa <m>\xvec=B\bvec</m> merupakan suatu solusi.
 	      </p>
 
 	      <p>
-		Since we know that <m>A\xvec = \bvec</m> is consistent
-		for any vector <m>\bvec</m>, what does this say about
-		the span of the columns of <m>A</m>?
+		Karena kita mengetahui bahwa <m>A\xvec = \bvec</m> konsisten
+		untuk setiap vektor <m>\bvec</m>, apa yang dinyatakan hal ini
+		tentang rentang linear kolom-kolom <m>A</m>?
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Since <m>A</m> is a square matrix,
-		what does this say
-		about the pivot positions of <m>A</m>? What is the
-		reduced row echelon form of <m>A</m>?
+		Karena <m>A</m> adalah matriks persegi, apa yang dinyatakan hal ini
+		tentang posisi-posisi pivot <m>A</m>? Apa bentuk eselon baris
+		tereduksi dari <m>A</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		In this activity, we have studied the matrices
+		Dalam aktivitas ini, kita telah mempelajari matriks-matriks
 		<md>
 		  A = \begin{bmatrix}
 		  3 \amp -2 \\
@@ -374,9 +370,9 @@
 		  4 \amp -2 \\
 		  \end{bmatrix}.
 		</md>
-		Find the reduced row echelon form of each and explain
-		how those forms enable us to conclude that one matrix
-		is invertible and the other is not.
+		Tentukan bentuk eselon baris tereduksi masing-masing matriks dan
+		jelaskan bagaimana bentuk-bentuk itu memungkinkan kita menyimpulkan
+		bahwa satu matriks invertibel, sedangkan yang lain tidak.
 	      </p>
 	    </li>
 	  </ol>
@@ -386,42 +382,42 @@
       <solution>
 	<p><ol marker="a.">
 	  <li><p>
-	    Solving the two equations for <m>\bvec_1</m> and
-	    <m>\bvec_2</m> gives
+	    Dengan menyelesaikan kedua persamaan untuk <m>\bvec_1</m> dan
+	    <m>\bvec_2</m>, kita memperoleh
 	    <m>B = \begin{bmatrix}
 	    1 \amp -2 \\
 	    1 \amp -3 \\
-	    \end{bmatrix}</m>.  We can verify that, as we
-	    expect, <m>AB=I</m>.
+	    \end{bmatrix}</m>. Kita dapat memverifikasi bahwa, sesuai
+	    dugaan kita, <m>AB=I</m>.
 	  </p></li>
 
 	  <li><p>
-	    We find that <m>BA=I</m>, which is the condition that
-	    tells us that <m>B</m> is invertible.
+	    Kita memperoleh <m>BA=I</m>, yaitu syarat yang menyatakan
+	    bahwa <m>B</m> invertibel.
 	  </p></li>
 
 	  <li><p>
-	    Seeking the first column of <m>C^{-1}</m>, we see that
-	    the equation <m>C\xvec = \twovec10</m> is not consistent.
-	    This means that <m>C</m> is not invertible.
+	    Ketika menentukan kolom pertama <m>C^{-1}</m>, kita melihat bahwa
+	    persamaan <m>C\xvec = \twovec10</m> tidak konsisten. Artinya,
+	    <m>C</m> tidak invertibel.
 	  </p></li>
 
 	  <li><p>
-	    Since the equation <m>A\xvec = \bvec</m> is consistent for
-	    every <m>\bvec</m>, we know that the span of the columns
-	    of <m>A</m> is <m>\real^n</m>.
+	    Karena persamaan <m>A\xvec = \bvec</m> konsisten untuk setiap
+	    <m>\bvec</m>, kita mengetahui bahwa rentang linear kolom-kolom
+	    <m>A</m> adalah <m>\real^n</m>.
 	  </p></li>
 
 	  <li><p>
-	    Because the span of the columns of <m>A</m> is
-	    <m>\real^n</m>, there is a pivot position in every row.
-	    Since <m>A</m> is square, there is also a pivot position
-	    in every column.  This means that the reduced row echelon
-	    form of <m>A</m> must be the identity matrix <m>I_n</m>.
+	    Karena rentang linear kolom-kolom <m>A</m> adalah
+	    <m>\real^n</m>, terdapat posisi pivot pada setiap baris.
+	    Karena <m>A</m> persegi, terdapat pula posisi pivot pada setiap
+	    kolom. Artinya, bentuk eselon baris tereduksi dari <m>A</m>
+	    pasti berupa matriks identitas <m>I_n</m>.
 	  </p></li>
 
 	  <li><p>
-	    We see that
+	    Kita melihat bahwa
 	    <md>
 	      A\sim \begin{bmatrix}
 	      1 \amp 0 \\
@@ -433,8 +429,8 @@
 	      0 \amp 0 \\
 	      \end{bmatrix},
 	    </md>
-	    which shows that <m>A</m> is invertible and <m>C</m> is
-	    not. 
+	    yang menunjukkan bahwa <m>A</m> invertibel, sedangkan <m>C</m>
+	    tidak.
 	  </p></li>
 	</ol></p>
       </solution>
@@ -444,28 +440,28 @@
     <example xml:id="example-inverse-augment-I">
       <statement>
 	<p>
-	  We can reformulate this procedure for finding the inverse of a
-	  matrix.  For the sake of convenience, suppose that <m>A</m> is a
-	  <m>2\times2</m> invertible matrix with inverse
+	  Kita dapat merumuskan kembali prosedur untuk menentukan invers suatu
+	  matriks. Agar mudah, misalkan <m>A</m> adalah matriks invertibel
+	  <m>2\times2</m> dengan invers
 	  <m>B=\begin{bmatrix} \bvec_1 \amp \bvec_2 \end{bmatrix}</m>.  
-	  Rather than solving the equations
+	  Alih-alih menyelesaikan persamaan
 	  <md>
 	    A\bvec_1 = \twovec10,~~~
 	    A\bvec_2 = \twovec01
 	  </md>
-	  separately, we can solve them at the same time by augmenting
-	  <m>A</m> by both vectors <m>\twovec10</m> and <m>\twovec01</m>
-	  and finding the reduced row echelon form.
+	  secara terpisah, kita dapat menyelesaikan keduanya sekaligus dengan
+	  memperbesar <m>A</m> menggunakan kedua vektor <m>\twovec10</m> dan
+	  <m>\twovec01</m>, lalu menentukan bentuk eselon baris tereduksinya.
 	</p>
 	
 	<p>
-	  For example, if
+	  Sebagai contoh, jika
 	  <m>A =
 	  \begin{bmatrix}
 	  1 \amp 2 \\
 	  1 \amp 1 \\
 	  \end{bmatrix}</m>,
-	  we form
+	  kita membentuk
 	  <md>
 	    \left[
 	    \begin{array}{rr|rr}
@@ -481,18 +477,18 @@
 	    \end{array}
 	    \right].
 	  </md>
-	  This shows that the matrix
+	  Hal ini menunjukkan bahwa matriks
 	  <m> B =
 	  \begin{bmatrix}
 	  -1 \amp 2 \\
-	  1 \amp 1 \\
+	  1 \amp -1 \\
 	  \end{bmatrix}
-	  </m> is the inverse of <m>A</m>.
+	  </m> adalah invers dari <m>A</m>.
 	</p>
 	<p>
-	  In other words, beginning with <m>A</m>, we augment by the
-	  identify and find the reduced row echelon form to determine
-	  <m>A^{-1}</m>:
+	  Dengan kata lain, mulai dari <m>A</m>, kita memperbesarnya dengan
+	  matriks identitas dan menentukan bentuk eselon baris tereduksi untuk
+	  memperoleh <m>A^{-1}</m>:
 	  <md>
 	    \left[
 	    \begin{array}{r|r}
@@ -511,12 +507,11 @@
     </example>
 
     <p>
-      In fact, this reformulation will always work.  Suppose that
-      <m>A</m> is an invertible <m>n\times n</m> matrix with inverse
-      <m>B</m>.  Suppose furthermore that
-      <m>\bvec</m> is any <m>n</m>-dimensional vector and consider the
-      equation <m>A\xvec = \bvec</m>.  We know that <m>x=B\bvec</m> is
-      a solution because
+      Sebenarnya, perumusan kembali ini selalu berlaku. Misalkan
+      <m>A</m> adalah matriks invertibel <m>n\times n</m> dengan invers
+      <m>B</m>. Misalkan pula <m>\bvec</m> adalah sembarang vektor
+      berdimensi <m>n</m>, dan perhatikan persamaan <m>A\xvec = \bvec</m>.
+      Kita mengetahui bahwa <m>\xvec=B\bvec</m> merupakan solusi karena
       <m>
 	A(B\bvec) = (AB)\bvec = I\bvec = \bvec.
       </m>
@@ -525,37 +520,37 @@
     <proposition xml:id="proposition-inverse-solve">
       <statement>
 	<p>
-	  If <m>A</m> is an invertible matrix with inverse <m>B</m>,
-	  then any equation <m>A\xvec = \bvec</m> is consistent and
-	  <m>\xvec = B\bvec</m> is a solution.  In other words, the
-	  solution to <m>A\xvec = \bvec</m> is <m>\xvec =
+	  Jika <m>A</m> adalah matriks invertibel dengan invers <m>B</m>,
+	  maka setiap persamaan <m>A\xvec = \bvec</m> konsisten dan
+	  <m>\xvec = B\bvec</m> merupakan solusi. Dengan kata lain, solusi
+	  persamaan <m>A\xvec = \bvec</m> adalah <m>\xvec =
 	  A^{-1}\bvec</m>. 
 	</p>
       </statement>
     </proposition>
 
     <p>
-      Notice that this is similar to saying that the solution to
-      <m>3x=5</m> is <m>x = \frac13\cdot 5</m>, as we saw in the
-      preview activity.
+      Perhatikan bahwa hal ini serupa dengan menyatakan bahwa solusi
+      <m>3x=5</m> adalah <m>x = \frac13\cdot 5</m>, seperti yang kita
+      lihat dalam aktivitas pratinjau.
     </p>
 
     <p>
-      Now since <m>A\xvec=\bvec</m> is consistent for every vector
-      <m>\bvec</m>, the columns of <m>A</m>
-      must span <m>\real^n</m> so there is a pivot position in every
-      row.  Since <m>A</m> is also square, this means that the reduced
-      row echelon form of <m>A</m> is the identity matrix.  
+      Karena <m>A\xvec=\bvec</m> konsisten untuk setiap vektor
+      <m>\bvec</m>, kolom-kolom <m>A</m> harus merentang <m>\real^n</m>,
+      sehingga terdapat posisi pivot pada setiap baris. Karena <m>A</m>
+      juga persegi, hal ini berarti bahwa bentuk eselon baris tereduksi
+      dari <m>A</m> adalah matriks identitas.
     </p>
 
     <proposition xml:id="proposition-invertible-rref">
       <statement>
 	<p>
-	  The matrix <m>A</m> is invertible if and only if
-	  the reduced row echelon form of <m>A</m> is the identity
-	  matrix:  <m>A\sim I</m>.
-	  In addition, we can find the inverse by augmenting <m>A</m>
-	  by the identity and finding the reduced row echelon form:
+	  Matriks <m>A</m> invertibel jika dan hanya jika bentuk eselon baris
+	  tereduksi dari <m>A</m> adalah matriks identitas: <m>A\sim I</m>.
+	  Selain itu, kita dapat menentukan inversnya dengan memperbesar
+	  <m>A</m> menggunakan matriks identitas dan menentukan bentuk eselon
+	  baris tereduksi:
 	  <md>
 	    \left[
 	    \begin{array}{r|r}
@@ -574,33 +569,31 @@
     </proposition>
 
     <p>
-      You may have noticed that <xref
-      ref="proposition-inverse-solve"/> says that <em>the</em>
-      solution to the equation <m>A\xvec = \bvec</m> is <m>\xvec =
-      A^{-1}\bvec</m>.  Indeed, we know that this equation has a
-      unique solution because <m>A</m> has a pivot position in every
-      column.
+      Anda mungkin memperhatikan bahwa <xref
+      ref="proposition-inverse-solve"/> menyatakan bahwa <em>solusi</em>
+      persamaan <m>A\xvec = \bvec</m> adalah <m>\xvec =
+      A^{-1}\bvec</m>. Memang, kita mengetahui bahwa persamaan ini memiliki
+      solusi tunggal karena <m>A</m> memiliki posisi pivot pada setiap kolom.
     </p>
       
     <p>
-      It is important to remember that the product of two matrices
-      depends on the order in which they are multiplied.  That is, if
-      <m>C</m> and <m>D</m> are matrices, then it sometimes happens
-      that <m>CD \neq DC</m>.  However, something fortunate happens
-      when we consider invertibility.  It turns out that if <m>A</m> is an
-      <m>n\times n</m> matrix and that <m>AB=I</m>, then it is also
-      true that <m>BA=I</m>.  We have verified this in a few examples
-      so far, and <xref ref="ex-right-inverse" /> explains why it 
-      always happens.  This leads to the following proposition.
+      Penting untuk diingat bahwa hasil kali dua matriks bergantung pada
+      urutan perkaliannya. Artinya, jika <m>C</m> dan <m>D</m> adalah
+      matriks, kadang-kadang berlaku <m>CD \neq DC</m>. Namun, sesuatu
+      yang menguntungkan terjadi ketika kita memperhatikan invertibilitas.
+      Ternyata, jika <m>A</m> adalah matriks <m>n\times n</m> dan
+      <m>AB=I</m>, maka <m>BA=I</m> juga berlaku. Sejauh ini kita telah
+      memverifikasi hal tersebut dalam beberapa contoh, dan <xref
+      ref="ex-right-inverse" /> menjelaskan mengapa hal itu selalu terjadi.
+      Hal ini menghasilkan proposisi berikut.
     </p>
 
     <proposition xml:id="proposition-inverse-inverse">
       <statement>
 	<p>
-	  If <m>A</m> is a <m>n\times n</m> invertible matrix with
-	  inverse <m>B</m>, then <m>BA=I</m>, which tells us that
-	  <m>B</m> is invertible with inverse <m>A</m>.  In other
-	  words,
+	  Jika <m>A</m> adalah matriks invertibel <m>n\times n</m> dengan
+	  invers <m>B</m>, maka <m>BA=I</m>, yang menyatakan bahwa
+	  <m>B</m> invertibel dengan invers <m>A</m>. Dengan kata lain,
 	  <md>
 	    (A^{-1})^{-1} = A.
 	  </md>
@@ -611,21 +604,20 @@
   </subsection>
 
   <subsection>
-    <title> Solving equations with an inverse </title>
+    <title> Menyelesaikan persamaan dengan invers </title>
 
     <p>
-      If <m>A</m> is an invertible matrix,
-      then
+      Jika <m>A</m> adalah matriks invertibel, maka
       <xref ref="proposition-inverse-solve"/>
-      shows us how to use <m>A^{-1}</m> to solve equations involving
-      <m>A</m>.  In particular, the solution to <m>A\xvec = \bvec</m>
-      is <m>\xvec = A^{-1}\bvec</m>.
+      menunjukkan cara menggunakan <m>A^{-1}</m> untuk menyelesaikan
+      persamaan yang melibatkan <m>A</m>. Secara khusus, solusi persamaan
+      <m>A\xvec = \bvec</m> adalah <m>\xvec = A^{-1}\bvec</m>.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  We'll begin by considering the square matrix
+	  Kita mulai dengan memperhatikan matriks persegi
 	  <md>
 	    A = \begin{bmatrix}
 	    1 \amp 0 \amp 2 \\
@@ -637,9 +629,9 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Describe the solution space to the equation <m>A\xvec
-		= \threevec343</m> by augmenting <m>A</m> and finding
-		the reduced row echelon form.
+		Deskripsikan ruang solusi persamaan <m>A\xvec
+		= \threevec343</m> dengan memperbesar <m>A</m> dan menentukan
+		bentuk eselon baris tereduksinya.
               </p>
 	      <sage>
 		<input>
@@ -648,25 +640,24 @@
 	    </li>
 	    <li>
 	      <p>
-		Using <xref ref="proposition-invertible-rref"/>,
-		explain why <m>A</m> is invertible and find its
-		inverse.
+		Dengan menggunakan <xref ref="proposition-invertible-rref"/>,
+		jelaskan mengapa <m>A</m> invertibel dan tentukan inversnya.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Now use the inverse to solve the equation <m>A\xvec =
-		\threevec343</m> and verify that your result agrees
-		with what you found in part a.
+		Sekarang gunakan invers tersebut untuk menyelesaikan persamaan
+		<m>A\xvec =
+		\threevec343</m> dan verifikasi bahwa hasil Anda
+		sesuai dengan yang Anda peroleh pada bagian a.
 	      </p>
 	    </li>
 		
 	    <li>
 	      <p>
-		If you have defined a matrix <c>B</c> in Sage, you can
-		find it's inverse as <c>B.inverse()</c> or
-		<c>B^-1</c>.  Use Sage to 
-		find the inverse of the matrix
+		Jika Anda telah mendefinisikan matriks <c>B</c> dalam Sage, Anda
+		dapat menentukan inversnya sebagai <c>B.inverse()</c> atau
+		<c>B^-1</c>. Gunakan Sage untuk menentukan invers matriks
 		<md>
 		  B = \left[\begin{array}{rrr}
 		  1 \amp -2 \amp -1 \\
@@ -674,7 +665,7 @@
 		  5 \amp -4 \amp 6 \\
 		  \end{array}\right]
 		</md>
-		and use it to solve the equation <m>B\xvec =
+		dan gunakan invers tersebut untuk menyelesaikan persamaan <m>B\xvec =
 		\threevec83{36}</m>.
               </p>
 	      <sage>
@@ -685,27 +676,27 @@
 	    
 	    <li>
 	      <p>
-		If <m>A</m> and <m>B</m> are the two matrices defined
-		in this activity, find their product <m>AB</m> and
-		verify that it is invertible.
+		Jika <m>A</m> dan <m>B</m> adalah kedua matriks yang didefinisikan
+		dalam aktivitas ini, tentukan hasil kalinya <m>AB</m> dan
+		verifikasi bahwa hasil tersebut invertibel.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Compute the products <m>A^{-1}B^{-1}</m> and
-		<m>B^{-1}A^{-1}</m>.  Which one agrees with
+		Hitung hasil kali <m>A^{-1}B^{-1}</m> dan
+		<m>B^{-1}A^{-1}</m>. Manakah yang sama dengan
 		<m>(AB)^{-1}</m>?
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Explain your finding by considering the product
+		Jelaskan temuan Anda dengan memperhatikan hasil kali
 		<md>
 		  (AB)(B^{-1}A^{-1})
 		</md>
-		and using associativity to regroup the products so
-		that the middle two terms are multiplied first.
+		dan menggunakan sifat asosiatif untuk mengelompokkan kembali hasil
+		kali sehingga kedua suku di tengah dikalikan terlebih dahulu.
 	      </p>
 	    </li>
 	  </ol>
@@ -715,7 +706,7 @@
       <solution>
 	<p><ol marker="a.">
 	  <li><p>
-	    Constructing the augmented matrix, we see that
+	    Dengan membentuk matriks diperbesar, kita melihat bahwa
 	    <md>
 	      \left[\begin{array}{rrr|r}
 	      1 \amp 0 \amp 2 \amp 3 \\
@@ -729,16 +720,16 @@
 	      0 \amp 0 \amp 1 \amp 2
 	      \end{array}\right],
 	    </md>
-	    which says that there is a unique solution <m>\xvec =
+	    yang menyatakan bahwa terdapat solusi tunggal <m>\xvec =
 	    \threevec{-1}22</m>.
 	  </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      Our work in part a shows that <m>A\sim I</m> from which
-	      we conclude that <m>A</m> is invertible.  To find the
-	      inverse,
+	      Hasil kita pada bagian a menunjukkan bahwa <m>A\sim I</m>,
+	      sehingga kita menyimpulkan bahwa <m>A</m> invertibel. Untuk
+	      menentukan inversnya,
 	      <md>
 		\left[\begin{array}{rrr|rrr}
 		1 \amp 0 \amp 2 \amp 1 \amp 0 \amp 0 \\
@@ -752,7 +743,7 @@
 		0 \amp 0 \amp 1 \amp 0 \amp -1 \amp 2
 		\end{array}\right],
 	      </md>
-	      which says that
+	      yang menyatakan bahwa
 	      <md>
 		A^{-1} = \begin{bmatrix}
 		1 \amp 2 \amp -4 \\
@@ -764,29 +755,29 @@
 	  </li>
 	  <li>
 	    <p>
-	      We see that <m>A^{-1}\threevec343 = \threevec{-1}22</m>.
+	      Kita melihat bahwa <m>A^{-1}\threevec343 = \threevec{-1}22</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Sage tells us that <m>B^{-1}\threevec{8}3{36} =
+	      Sage memberi tahu kita bahwa <m>B^{-1}\threevec{8}3{36} =
 	      \threevec{76}{47}{-26}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Sage helps us see that <m>(AB)\sim I</m>, which tells us
-	      that <m>AB</m> is invertible.
+	      Sage membantu kita melihat bahwa <m>(AB)\sim I</m>, yang
+	      menyatakan bahwa <m>AB</m> invertibel.
 	    </p>
 	  </li>
 
 	  <li><p>
-	    We find that <m>(AB)^{-1} = B^{-1}A^{-1}</m>.
+	    Kita memperoleh <m>(AB)^{-1} = B^{-1}A^{-1}</m>.
 	  </p></li>
 
 	  <li>
 	    <p>
-	      We see that
+	      Kita melihat bahwa
 	      <md>
 		(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} =
 		AA^{-1} = I.
@@ -799,41 +790,41 @@
     </activity>
 
     <p>
-      The next proposition summarizes much of what we have found about
-      invertible matrices.
+      Proposisi berikut merangkum banyak hal yang telah kita temukan tentang
+      matriks invertibel.
     </p>
     
     <proposition xml:id="proposition-invertible-properties">
-      <title> Properties of invertible matrices </title>
+      <title> Sifat-sifat matriks invertibel </title>
       <statement>
 	<p> 
 	  <ul>
-	    <li><p> An <m>n\times n</m> matrix <m>A</m> is invertible if
-	    and only if <m>A\sim I</m>. </p></li>
+	    <li><p> Matriks <m>n\times n</m> <m>A</m> invertibel jika
+	    dan hanya jika <m>A\sim I</m>. </p></li>
 
-	    <li><p> If <m>A</m> is invertible, then the solution to the
-	    equation <m>A\xvec = \bvec</m> is given by <m>\xvec =
+	    <li><p> Jika <m>A</m> invertibel, maka solusi persamaan
+	    <m>A\xvec = \bvec</m> diberikan oleh <m>\xvec =
 	    A^{-1}\bvec</m>. </p></li>
 
-	    <li><p> We can find <m>A^{-1}</m> by finding the reduced row
-	    echelon form of <m>\left[\begin{array}{r|r} A \amp I
-	    \end{array}\right]</m>; namely,
+	    <li><p> Kita dapat menentukan <m>A^{-1}</m> dengan menentukan
+	    bentuk eselon baris tereduksi dari <m>\left[\begin{array}{r|r} A \amp I
+	    \end{array}\right]</m>, yaitu
 	    <md>
 	      \left[\begin{array}{r|r} A \amp I \end{array}\right]
 	      \sim
 	      \left[\begin{array}{r|r} I \amp A^{-1} \end{array}\right]
 	    </md>.</p></li>
 
-	    <li><p> If <m>A</m> and <m>B</m> are two invertible <m>n\times
-	    n</m> matrices, then their product <m>AB</m> is also
-	    invertible and <m>(AB)^{-1} = B^{-1}A^{-1}</m>. </p></li>
+	    <li><p> Jika <m>A</m> dan <m>B</m> adalah dua matriks invertibel <m>n\times
+	    n</m>, maka hasil kalinya <m>AB</m> juga invertibel dan
+	    <m>(AB)^{-1} = B^{-1}A^{-1}</m>. </p></li>
 	  </ul>
 	</p>
       </statement>
     </proposition>
     
-    <p> There is a simple formula for finding the inverse of a
-    <m>2\times2</m> matrix:
+    <p> Terdapat rumus sederhana untuk menentukan invers matriks
+    <m>2\times2</m>:
     <md>
       \left[\begin{array}{rr}
       a \amp b \\
@@ -846,50 +837,50 @@
       -c \amp a \\
       \end{array}\right]
     </md>,
-    which can be easily checked.  The condition that <m>A</m> be
-    invertible is, in this case, reduced to the condition that
-    <m>ad-bc\neq 0</m>.  We will understand this condition better once
-    we have explored determinants in
+    yang dapat diperiksa dengan mudah. Dalam hal ini, syarat agar <m>A</m>
+    invertibel dapat disederhanakan menjadi <m>ad-bc\neq 0</m>. Kita akan
+    memahami syarat ini dengan lebih baik setelah mempelajari determinan dalam
     <xref ref="sec-determinants" />.
-    There is a similar formula for the inverse of a <m>3\times
-    3</m> matrix, but there is not a good reason to write it here.
+    Terdapat rumus serupa untuk invers matriks <m>3\times
+    3</m>, tetapi
+    tidak ada alasan yang memadai untuk menuliskannya di sini.
     </p>
 
   </subsection>
 
   <subsection xml:id="subsec-triangular-invertible">
-    <title> Triangular matrices and Gaussian elimination </title>
+    <title> Matriks segitiga dan eliminasi Gauss </title>
 
     <p>
-      With some of the ideas we've developed, we can recast the
-      Gaussian elimination algorithm in terms of matrix multiplication
-      and invertibility.  This will be especially helpful later when
-      we consider
+      Dengan beberapa gagasan yang telah kita kembangkan, kita dapat
+      merumuskan kembali algoritma eliminasi Gauss dalam kerangka perkalian
+      matriks dan invertibilitas. Hal ini akan sangat berguna nanti ketika
+      kita mempelajari
       <xref ref="sec-determinants" text="custom">
-	determinants
+	determinan
       </xref>
-      and 
+      dan
       <xref ref="sec-gaussian-revisited" text="custom">
-	LU factorizations.
+	faktorisasi LU.
       </xref>
-      Triangular matrices will play an important role.
+      Matriks segitiga akan memainkan peran penting.
     </p>
 
     <definition>
       <statement>
         <p>
-	  <idx> lower triangular matrix </idx>
-	  <idx> upper triangular matrix </idx>
-	  We say that a matrix <m>A</m> is <em>lower triangular</em>
-	  if all its entries above the diagonal are zero.  Similarly,
-	  <m>A</m> is <em>upper triangular</em> if all the entries below
-	  the diagonal are zero.
+	  <idx> matriks segitiga bawah </idx>
+	  <idx> matriks segitiga atas </idx>
+	  Kita mengatakan bahwa matriks <m>A</m> adalah <em>segitiga bawah</em>
+	  jika semua entrinya di atas diagonal bernilai nol. Demikian pula,
+	  <m>A</m> adalah <em>segitiga atas</em> jika semua entri di bawah
+	  diagonal bernilai nol.
 	</p>
       </statement>
     </definition>
 
-    <p> For example, the matrix <m>L</m> below is a lower triangular
-    matrix while <m>U</m> is an upper triangular one.
+    <p> Sebagai contoh, matriks <m>L</m> di bawah ini merupakan matriks
+    segitiga bawah, sedangkan <m>U</m> merupakan matriks segitiga atas.
     <md>
       L = \left[\begin{array}{rrrr}
       * \amp 0 \amp 0 \amp 0 \\
@@ -908,10 +899,10 @@
     </md>.
     </p>
 
-    <p> We can develop a simple test to determine whether an
-    <m>n\times n</m> lower triangular matrix is invertible.  Let's
-    use Gaussian elimination to find the reduced row echelon form of
-    the lower triangular matrix
+    <p> Kita dapat mengembangkan uji sederhana untuk menentukan apakah
+    suatu matriks segitiga bawah <m>n\times n</m> invertibel. Mari kita
+    gunakan eliminasi Gauss untuk menentukan bentuk eselon baris tereduksi
+    dari matriks segitiga bawah
     <md>
       \begin{aligned}
       \left[\begin{array}{rrr}
@@ -940,15 +931,15 @@
       \end{array}\right]\text{.}
       \end{aligned}
     </md>
-      Because the entries on the diagonal are nonzero, we find a pivot
-      position in every row, which tells us that the matrix is
-      invertible.
+      Karena entri-entri pada diagonal tidak nol, kita memperoleh posisi
+      pivot pada setiap baris, yang menyatakan bahwa matriks tersebut
+      invertibel.
     </p>
     <p>
-      If, however, there is a zero entry on the diagonal,
-      the matrix cannot be invertible.  Considering the matrix below,
-      we see that having a zero on the diagonal leads to a row without
-      a pivot position.
+      Namun, jika terdapat entri nol pada diagonal, matriks tersebut tidak
+      mungkin invertibel. Dengan memperhatikan matriks di bawah ini, kita
+      melihat bahwa keberadaan nol pada diagonal menghasilkan baris tanpa
+      posisi pivot.
     <md>
       \left[\begin{array}{rrr}
       1 \amp 0 \amp 0 \\
@@ -972,22 +963,22 @@
 
     <proposition xml:id="proposition-triangular-invertibility">
       <statement>
-	<p> An <m>n\times n</m> triangular matrix is invertible if and
-	only if the entries on the diagonal are all nonzero.
+	<p> Matriks segitiga <m>n\times n</m> invertibel jika dan hanya jika
+	semua entri pada diagonal tidak nol.
 	</p>
       </statement>
     </proposition>
 
     <activity>
-      <title> Gaussian elimination and matrix multiplication </title>
+      <title> Eliminasi Gauss dan perkalian matriks </title>
       <statement>
 	<p>
-	  This activity explores how the row operations of scaling,
-	  interchange, and replacement can be performed using matrix
-	  multiplication.
+	  Aktivitas ini menelaah bagaimana operasi baris penskalaan,
+	  pertukaran, dan penggantian dapat dilakukan dengan menggunakan
+	  perkalian matriks.
 	</p>
 	<p>
-	  As an example, we consider the matrix
+	  Sebagai contoh, kita perhatikan matriks
 	  <md>
 	    A = \left[\begin{array}{rrr}
 	    1 \amp 2 \amp 1 \\
@@ -995,12 +986,11 @@
 	    -1 \amp 2 \amp -1 \\
 	    \end{array}\right]
 	  </md>
-	  and apply a replacement operation that multiplies the first
-	  row by <m>-2</m> and adds it to the second row.  Rather than
-	  performing this operation in the usual way, we construct a
-	  new matrix by applying the desired replacement operation to
-	  the identity matrix.  To illustrate, we begin with the
-	  identity matrix
+	  dan menerapkan operasi penggantian yang mengalikan baris pertama
+	  dengan <m>-2</m> dan menambahkannya ke baris kedua. Alih-alih
+	  melakukan operasi ini dengan cara biasa, kita membentuk matriks baru
+	  dengan menerapkan operasi penggantian yang diinginkan pada matriks
+	  identitas. Sebagai ilustrasi, kita mulai dengan matriks identitas
 	  <md>
 	    I = \begin{bmatrix}
 	    1 \amp 0 \amp 0 \\
@@ -1008,8 +998,8 @@
 	    0 \amp 0 \amp 1 \\
 	    \end{bmatrix}
 	  </md>
-	  and form a new matrix by multiplying the first row by
-	  <m>-2</m> and adding it to the second row to obtain
+	  dan membentuk matriks baru dengan mengalikan baris pertama dengan
+	  <m>-2</m> dan menambahkannya ke baris kedua sehingga diperoleh
 	  <md>
 	    R = \begin{bmatrix}
 	    1 \amp 0 \amp 0 \\
@@ -1019,44 +1009,44 @@
 	  </md>
 	  <ol marker="a.">
 	    <li><p>
-	      Show that the product <m>RA</m> is the result of
-	      applying the replacement operation to <m>A</m>.</p>
+	      Tunjukkan bahwa hasil kali <m>RA</m> merupakan hasil penerapan
+	      operasi penggantian pada <m>A</m>.</p>
 	      <sage>
 		<input>
 		</input>
 	      </sage>
 	    </li>
 
-	    <li><p> Explain why <m>R</m> is invertible and find its
-	    inverse <m>R^{-1}</m>.
+	    <li><p> Jelaskan mengapa <m>R</m> invertibel dan tentukan
+	    inversnya <m>R^{-1}</m>.
 	    </p></li>
 	    
-	    <li><p> Describe the relationship between <m>R</m> and
-	    <m>R^{-1}</m> and use the connection 
-	    to replacement operations to explain why it holds.
+	    <li><p> Deskripsikan hubungan antara <m>R</m> dan <m>R^{-1}</m>,
+	    lalu gunakan kaitannya dengan operasi penggantian untuk menjelaskan
+	    mengapa hubungan tersebut berlaku.
 	    </p></li>
 
-	    <li><p> Other row operations can be performed using a
-	    similar procedure.  For instance, suppose we want to scale
-	    the second row of <m>A</m> by <m>4</m>.  Find a matrix
-	    <m>S</m> so that <m>SA</m> is the same as that obtained
-	    from the scaling operation.  Why is <m>S</m> invertible
-	    and what is <m>S^{-1}</m>?</p>
+	    <li><p> Operasi baris lainnya dapat dilakukan dengan prosedur
+	    serupa. Misalnya, misalkan kita ingin menskalakan baris kedua
+	    <m>A</m> dengan faktor <m>4</m>. Tentukan matriks <m>S</m>
+	    sedemikian sehingga <m>SA</m> sama dengan matriks yang diperoleh
+	    dari operasi penskalaan tersebut. Mengapa <m>S</m> invertibel,
+	    dan berapakah <m>S^{-1}</m>?</p>
 	    <sage>
 	      <input>
 	      </input>
 	    </sage>
 	    </li>
 
-	    <li><p> Finally, suppose we want to interchange the first
-	    and third rows of <m>A</m>.  Find a matrix <m>P</m>,
-	    usually called a <em>permutation matrix</em> that performs
-	    this operation.  What is <m>P^{-1}</m>?
+	    <li><p> Terakhir, misalkan kita ingin mempertukarkan baris pertama
+	    dan ketiga dari <m>A</m>. Tentukan matriks <m>P</m>, yang biasanya
+	    disebut <em>matriks permutasi</em>, yang melakukan operasi ini.
+	    Berapakah <m>P^{-1}</m>?
 	    </p></li>
 	      
-	    <li><p> The original matrix <m>A</m> is seen to be row
-	    equivalent to the upper triangular matrix <m>U</m> by
-	    performing three replacement operations on <m>A</m>:
+	    <li><p> Matriks semula <m>A</m> terlihat ekuivalen baris dengan
+	    matriks segitiga atas <m>U</m> setelah melakukan tiga operasi
+	    penggantian pada <m>A</m>:
 	    <md>
 	      A = \left[\begin{array}{rrr}
 	      1 \amp 2 \amp 1 \\
@@ -1070,14 +1060,14 @@
 	      0 \amp 0 \amp -4 \\
 	      \end{array}\right] = U.
 	      </md>
-	      Find the matrices <m>L_1</m>, <m>L_2</m>, and <m>L_3</m>
-	      that perform these row replacement operations so that
+	      Tentukan matriks <m>L_1</m>, <m>L_2</m>, dan <m>L_3</m>
+	      yang melakukan operasi-operasi penggantian baris ini sehingga
 	      <m>L_3L_2L_1 A = U</m>.  </p></li>
 	    
-	      <li><p> Explain why the matrix product <m>L_3L_2L_1</m> is
-	      invertible and use this fact to write <m>A = LU</m>.  What
-	      is the matrix <m>L</m> that you find?  Why do you think we
-	      denote it by <m>L</m>?</p>
+	      <li><p> Jelaskan mengapa hasil kali matriks <m>L_3L_2L_1</m>
+	      invertibel, lalu gunakan fakta ini untuk menuliskan <m>A = LU</m>.
+	      Matriks <m>L</m> apakah yang Anda peroleh? Menurut Anda, mengapa
+	      kita menotasikannya dengan <m>L</m>?</p>
 	      <sage>
 		<input>
 		</input>
@@ -1091,7 +1081,7 @@
       <solution>
 	<p><ol marker="a.">
 	  <li><p>
-	    Performing the matrix multiplication, we find that
+	    Dengan melakukan perkalian matriks, kita memperoleh
 	    <md>
 	      RA = 
 	      \left[\begin{array}{rrr}
@@ -1113,9 +1103,9 @@
 	    </md>
 	  </p></li>
 
-	  <li><p> We know that <m>R</m> is invertible because
-	  it is a lower triangular matrix whose diagonal entries are
-	  all 1.  We find that
+	  <li><p> Kita mengetahui bahwa <m>R</m> invertibel karena matriks
+	  tersebut merupakan matriks segitiga bawah yang semua entri
+	  diagonalnya bernilai 1. Kita memperoleh
 	  <m>
 	    R^{-1}
 	    = \left[\begin{array}{rrr}
@@ -1123,18 +1113,18 @@
 	    2 \amp 1 \amp 0 \\
 	    0 \amp 0 \amp 1 \\
 	    \end{array}\right]
-	    </m>, which can be verified.
+	    </m>, yang dapat diverifikasi.
 	  </p></li>
 
 	  <li><p>
-	    But we can see this in another way as well.
-	    The replacement operation is reversible;  that is, 
-	    multiplying the first row by <m>-2</m> and adding it to the
-	    second row can be undone by multiplying the first row by
-	    <m>2</m> and adding it to the second row.  
+	    Namun, kita juga dapat melihat hal ini dengan cara lain.
+	    Operasi penggantian dapat dibalik; artinya, mengalikan baris
+	    pertama dengan <m>-2</m> dan menambahkannya ke baris kedua dapat
+	    dibatalkan dengan mengalikan baris pertama dengan <m>2</m> dan
+	    menambahkannya ke baris kedua.
 	  </p></li>
 
-	  <li><p> We find that
+	  <li><p> Kita memperoleh
 	  <md>
 	    S = \begin{bmatrix}
 	    1 \amp 0 \amp 0 \\
@@ -1147,11 +1137,12 @@
 	    0 \amp 0 \amp 1 \\
 	    \end{bmatrix}.
 	  </md>
-	  This makes sense because scaling a row by <m>4</m> can be
-	  undone by scaling the same row by <m>\frac14</m>.
+	  Hal ini masuk akal karena menskalakan suatu baris dengan faktor
+	  <m>4</m> dapat dibatalkan dengan menskalakan baris yang sama dengan
+	  faktor <m>\frac14</m>.
 	  </p></li>
 
-	  <li><p> We find that
+	  <li><p> Kita memperoleh
 	  <md>
 	    P = \begin{bmatrix}
 	    0 \amp 0 \amp 1 \\
@@ -1159,13 +1150,13 @@
 	    1 \amp 0 \amp 0 \\
 	    \end{bmatrix}.
 	  </md>
-	  Moreover, <m>P=P^{-1}</m> because we can undo the
-	  interchange operation by repeating it.
+	  Selain itu, <m>P=P^{-1}</m> karena kita dapat membatalkan operasi
+	  pertukaran dengan mengulanginya.
 	  </p></li>
 
 	  <li><p>
-	    Continuing with the Gaussian elimination algorithm, we
-	    have <m>L_1 = R</m>, as above, 
+	    Dengan melanjutkan algoritma eliminasi Gauss, kita memperoleh
+	    <m>L_1 = R</m>, seperti di atas,
 	    <md>
 	      L_2 = \left[\begin{array}{rrr}
 	      1 \amp 0 \amp 0 \\
@@ -1178,24 +1169,24 @@
 	      0 \amp 1 \amp 1 \\
 	      \end{array}\right]\text{.}
 	    </md>
-	    we then have
+	    sehingga kita memperoleh
 	    <m>L_3L_2L_1A = U</m>.
 	  </p></li>
 
 	  <li><p>
-	    Each of the matrices <m>L_1</m>, <m>L_2</m>, and
-	    <m>L_3</m> is invertible so their product will be as
-	    well.  Since <m>(L_3L_2L_1)A = U</m>, we have <m>A =
+	    Setiap matriks <m>L_1</m>, <m>L_2</m>, dan <m>L_3</m>
+	    invertibel, sehingga hasil kalinya juga invertibel. Karena
+	    <m>(L_3L_2L_1)A = U</m>, kita memperoleh <m>A =
 	    (L_3L_2L_1)^{-1}U</m>.  
-	    Moreover,
+	    Selain itu,
 	    <m>L = (L_3L_2L_1)^{-1} = L_1^{-1}L_2^{-1}L_3^{-1}</m>
-	    gives
+	    menghasilkan
 	    <m>L=\left[\begin{array}{rrr}
 	    1 \amp 0 \amp 0 \\
 	    2 \amp 1 \amp 0 \\
 	    -1 \amp -1 \amp 1 \\
-	    \end{array}\right]</m>.  Notice that this matrix is lower
-	    triangular so we call it <m>L</m>.
+	    \end{array}\right]</m>. Perhatikan bahwa matriks ini segitiga
+	    bawah, sehingga kita menyebutnya <m>L</m>.
 	  </p></li>
 
 	</ol></p>
@@ -1204,25 +1195,25 @@
     </activity>
 
     <p>
-      <idx> matrix, elementary </idx>
-      The following are examples of matrices, known as 
-      <em>elementary matrices</em>,
-      that perform the row operations on a matrix having three rows.
+      <idx> matriks, elementer </idx>
+      Berikut ini adalah contoh-contoh matriks, yang dikenal sebagai
+      <em>matriks elementer</em>, yang melakukan operasi baris pada
+      matriks yang memiliki tiga baris.
       <dl>
-	<li><title> Replacement </title>
-	<p> Multiplying the second row by 3 and adding it to the third
-	row is performed by
+	<li><title> Penggantian </title>
+	<p> Mengalikan baris kedua dengan 3 dan menambahkannya ke baris
+	ketiga dilakukan oleh
 	<md>
 	  L = \begin{bmatrix}
 	  1 \amp 0 \amp 0 \\
 	  0 \amp 1 \amp 0 \\
 	  0 \amp 3 \amp 1 \\
 	  \end{bmatrix}.
-	</md>  We often use <m>L</m> to describe these matrices because
-	they are lower triangular.
+	</md> Kita sering menggunakan <m>L</m> untuk mendeskripsikan
+	matriks-matriks ini karena matriks tersebut segitiga bawah.
 	</p></li>
-	<li><title> Scaling </title>
-	<p> Multiplying the third row by 2 is performed by
+	<li><title> Penskalaan </title>
+	<p> Mengalikan baris ketiga dengan 2 dilakukan oleh
 	<md>
 	  S = \begin{bmatrix}
 	  1 \amp 0 \amp 0 \\
@@ -1232,8 +1223,8 @@
 	</md>
 	</p></li>
 
-	<li><title> Interchange </title>
-	<p> Interchanging the first two rows is performed by
+	<li><title> Pertukaran </title>
+	<p> Mempertukarkan dua baris pertama dilakukan oleh
 	<md>
 	  P = \begin{bmatrix}
 	  0 \amp 1 \amp 0 \\
@@ -1247,7 +1238,7 @@
     
     <example>
       <statement>
-	<p> Suppose we have 
+	<p> Misalkan kita memiliki
 	<md>
 	  A = \left[\begin{array}{rrr}
 	  1 \amp 3 \amp -2 \\
@@ -1255,12 +1246,11 @@
 	  2 \amp 0 \amp -2 \\
 	  \end{array}\right].
 	</md>
-	For the forward substitution phase of Gaussian elimination, we
-	perform a sequence of three replacement operations.
-	The first replacement operation multiplies the first row
-	by <m>3</m> and adds the result to the second row.  We can perform
-	this operation by multiplying <m>A</m> by the lower triangular
-	matrix <m>L_1</m> where 
+	Untuk tahap substitusi maju dalam eliminasi Gauss, kita melakukan
+	serangkaian tiga operasi penggantian. Operasi penggantian pertama
+	mengalikan baris pertama dengan <m>3</m> dan menambahkan hasilnya ke
+	baris kedua. Kita dapat melakukan operasi ini dengan mengalikan <m>A</m>
+	dengan matriks segitiga bawah <m>L_1</m>, yaitu
 	<md>
 	  L_1A =
 	  \left[\begin{array}{rrr}
@@ -1282,8 +1272,7 @@
 	  </md>
 	</p>
 
-	<p> The next two replacement operations are performed by the
-	matrices
+	<p> Dua operasi penggantian berikutnya dilakukan oleh matriks
 	<md>
 	  L_2 = \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
@@ -1297,7 +1286,7 @@
 	  0 \amp 2 \amp 1 \\
 	  \end{array}\right]
 	</md>
-	so that
+	sehingga
 	<md>L_3L_2L_1A = U = \begin{bmatrix}
 	1 \amp 3 \amp -2 \\
 	0 \amp 3 \amp -3 \\
@@ -1306,7 +1295,7 @@
 	</md>
 	</p>
 	
-	<p> Notice that the inverse of <m>L_1</m> has the simple form:
+	<p> Perhatikan bahwa invers dari <m>L_1</m> memiliki bentuk sederhana:
 	<md>
 	  L_1 = \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
@@ -1320,13 +1309,14 @@
 	  0 \amp 0 \amp 1 \\
 	  \end{array}\right]
 	  </md>.
-	  This says that if we want to undo the operation of multiplying
-	  the first row by <m>3</m> and adding to the second row, we should
-	  multiply the first row by <m>-3</m> and add it to the second row.
-	  That is the effect of <m>L_1^{-1}</m>.
+	  Hal ini menyatakan bahwa jika kita ingin membatalkan operasi
+	  mengalikan baris pertama dengan <m>3</m> dan menambahkannya ke baris
+	  kedua, kita harus mengalikan baris pertama dengan <m>-3</m> dan
+	  menambahkannya ke baris kedua. Itulah pengaruh <m>L_1^{-1}</m>.
 	</p>
 	
-	<p> Notice that we now have <m>L_3L_2L_1A = U</m>, which gives
+	<p> Perhatikan bahwa sekarang kita memiliki <m>L_3L_2L_1A = U</m>,
+	yang menghasilkan
 	<md>
 	  \begin{aligned}
 	  (L_3L_2L_1)A \amp = U \\
@@ -1335,17 +1325,17 @@
 	  A \amp = (L_3L_2L_1)^{-1}U = LU\\
 	  \end{aligned}
 	</md>
-	where <m>L</m> is the lower triangular matrix
+	dengan <m>L</m> merupakan matriks segitiga bawah
 	<md> L = (L_3L_2L_1)^{-1}=\begin{bmatrix}
 	1 \amp 0 \amp 0 \\
 	-3 \amp 1 \amp 0 \\
 	2 \amp -2 \amp 1 \\
 	\end{bmatrix}.
 	</md>
-	This way of writing <m>A=LU</m> as the product of a lower and
-	an upper triangular matrix is known as an <m>LU</m>
-	factorization of <m>A</m>, and its usefulness will be explored
-	in <xref ref="sec-gaussian-revisited"/>.
+	Cara menuliskan <m>A=LU</m> sebagai hasil kali matriks segitiga bawah
+	dan matriks segitiga atas ini dikenal sebagai faktorisasi <m>LU</m>
+	dari <m>A</m>, dan kegunaannya akan dipelajari dalam
+	<xref ref="sec-gaussian-revisited"/>.
 	</p>
 
       </statement>
@@ -1354,57 +1344,54 @@
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
-    <p> In this section, we found conditions guaranteeing that a
-    matrix has an inverse.  When these conditions hold, we also found
-    an algorithm for finding the inverse.
+    <p> Dalam bagian ini, kita menentukan syarat-syarat yang menjamin
+    bahwa suatu matriks memiliki invers. Ketika syarat-syarat tersebut
+    terpenuhi, kita juga memperoleh algoritma untuk menentukan inversnya.
     <ul>
-      <li><p> A square matrix is invertible if there is a matrix
-      <m>B</m>, known as the inverse of <m>A</m>, such that <m>AB =
-      I</m>.  We usually write <m>A^{-1} = B</m>.  </p></li>
+      <li><p> Matriks persegi invertibel jika terdapat matriks <m>B</m>,
+      yang disebut invers dari <m>A</m>, sedemikian sehingga <m>AB =
+      I</m>. Kita biasanya menuliskan <m>A^{-1} = B</m>. </p></li>
 
-      <li><p> The <m>n\times n</m> matrix <m>A</m> is
-      invertible if and only if it is row equivalent to <m>I_n</m>,
-      the <m>n\times n</m> identity matrix. </p></li>
+      <li><p> Matriks <m>n\times n</m> <m>A</m> invertibel jika dan hanya
+      jika ekuivalen baris dengan <m>I_n</m>, yaitu matriks identitas
+      <m>n\times n</m>. </p></li>
 
-      <li><p> If a matrix <m>A</m> is invertible, we can use Gaussian 
-      elimination to find its inverse:
+      <li><p> Jika matriks <m>A</m> invertibel, kita dapat menggunakan
+      eliminasi Gauss untuk menentukan inversnya:
       <md>
 	\left[\begin{array}{r|r} A \amp I \end{array}\right] \sim 
 	\left[\begin{array}{r|r} I \amp A^{-1} \end{array}\right]
       </md>. </p></li>
 
-      <li><p> If a matrix <m>A</m> is invertible, then the solution to
-      the equation <m>A\xvec = \bvec</m> is <m>\xvec =
+      <li><p> Jika matriks <m>A</m> invertibel, maka solusi persamaan
+      <m>A\xvec = \bvec</m> adalah <m>\xvec =
       A^{-1}\bvec</m>. </p></li> 
 
-      <li><p> The row operations of replacement, scaling, and
-      interchange can be performed 
-      by multiplying by elementary
-      matrices.  </p></li>
+      <li><p> Operasi baris penggantian, penskalaan, dan pertukaran dapat
+      dilakukan dengan mengalikan dengan matriks elementer. </p></li>
     </ul>
     </p>
 
     <exercise component="proteus"
               label="ula-proteus-3-1-matching-matrix-invertibility">
-      <title>Determining the invertibility of matrices</title>
+      <title>Menentukan invertibilitas matriks</title>
 
       <statement>
         <p>
-          Given below are some descriptions of matrices where <m>*</m>
-          represents a nonzero number.  For each matrix, determine if
-          it is invertibile, not invertible, or whether more information is 
-          needed. 
+          Di bawah ini diberikan beberapa deskripsi matriks, dengan <m>*</m>
+          menyatakan bilangan tak nol. Untuk setiap matriks, tentukan apakah
+          matriks tersebut invertibel, tidak invertibel, atau apakah diperlukan
+          informasi tambahan.
         </p>
       </statement>
 
       <feedback>
-        <p>You may wish to review how the structure of a triangular
-        matrix determines its invertibility.  
-        The chapter summary
-        above may help as well as material in <xref
-        ref="subsec-triangular-invertible"/>.
+        <p>Anda mungkin perlu meninjau bagaimana struktur matriks segitiga
+        menentukan invertibilitasnya. Ringkasan bab di atas dan materi
+        dalam <xref
+        ref="subsec-triangular-invertible"/> mungkin dapat membantu.
         </p>
       </feedback>
 
@@ -1442,7 +1429,7 @@
             \end{bmatrix}
             </m>
           </premise>
-          <response>Definitely invertible</response>
+          <response>Pasti invertibel</response>
         </match>
         <match>
           <premise>
@@ -1461,7 +1448,7 @@
             \end{bmatrix}
             </m>
           </premise>
-          <response>Definitely not invertible</response>
+          <response>Pasti tidak invertibel</response>
         </match>
         <match>
           <premise>
@@ -1472,82 +1459,82 @@
             \end{bmatrix}
             </m>
           </premise>
-          <response> More information needed</response>
+          <response> Diperlukan informasi tambahan</response>
         </match>
       </cardsort>
     </exercise>
 
     <exercise component="proteus"
               label="ula-proteus-3-1-matching-invertibility-conditions">
-      <title>Determining conditions for invertibility</title>
+      <title>Menentukan syarat-syarat invertibilitas</title>
 
       <statement>
         <p>
-          Suppose that <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> are
-          vectors in <m>\real^n</m> and let
+          Misalkan <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> adalah
+          vektor-vektor dalam <m>\real^n</m> dan misalkan
           <m>A=\begin{bmatrix}
           \vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n
           \end{bmatrix}
-          </m>.  Match each of the following conditions with
-          the appropriate description of <m>A</m>, if possible.
+          </m>. Pasangkan setiap syarat berikut dengan deskripsi <m>A</m>
+          yang sesuai, jika memungkinkan.
         </p>
       </statement>
 
       <feedback>
-        <p>You may wish to review how the reduced row
-        echelon form of a matrix determines whether it is invertible
-        and what consequences arise as a result.  The chapter summary
-        above may help as well as material in <xref
-        ref="subsec-invertible-matrices"/>.
+        <p>Anda mungkin perlu meninjau bagaimana bentuk eselon baris
+        tereduksi suatu matriks menentukan apakah matriks tersebut invertibel
+        dan konsekuensi apa yang timbul. Ringkasan bab di atas dan materi
+        dalam <xref
+        ref="subsec-invertible-matrices"/> mungkin dapat membantu.
         </p>
       </feedback>
 
       <cardsort>
         <match>
           <premise>
-            <m>\{\vvec_1,\vvec_2,\ldots,\vvec_n\}</m> is a linearly
-            independent set of vectors.
+            <m>\{\vvec_1,\vvec_2,\ldots,\vvec_n\}</m> adalah himpunan
+            vektor bebas linear.
           </premise>
           <premise>
-            <m>A</m> is row equivalent to the identity matrix <m>I</m>.
+            <m>A</m> ekuivalen baris dengan matriks identitas <m>I</m>.
           </premise>
           <premise>
-            <m>A\xvec = \zerovec</m> has exactly one solution.
+            <m>A\xvec = \zerovec</m> memiliki tepat satu solusi.
           </premise>
           <premise>
             <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n} = \real^n
             </m>.
           </premise>
-          <response><m>A</m> is invertible</response>
+          <response><m>A</m> invertibel</response>
         </match>
         <match>
           <premise>
-            The reduced row echelon form of <m>A</m> has a row whose
-            entries are all zero.
+            Bentuk eselon baris tereduksi dari <m>A</m> memiliki satu baris
+            yang semua entrinya bernilai nol.
           </premise>
           <premise>
             <m>A\threevec1{-1}{-3} = \zerovec</m>.
           </premise>
-          <response><m>A</m> is not invertible</response>
+          <response><m>A</m> tidak invertibel</response>
         </match>
         <match>
           <premise>
-            <m>A\xvec = \zerovec</m> has the solution
+            <m>A\xvec = \zerovec</m> memiliki solusi
             <m>\xvec=\zerovec</m>.
           </premise>
-          <response>Not possible to determine</response>
+          <response>Tidak dapat ditentukan</response>
         </match>
       </cardsort>
     </exercise>
 
     <exercise component="proteus"
               label="ula-proteus-3-1-reading-invertibility">
-      <title>Connecting invertibility to solutions of equations</title>
+      <title>Menghubungkan invertibilitas dengan solusi persamaan</title>
       <statement>
-        <p>If <m>A</m> is a matrix such that
-        <m>A\xvec=\threevec1{-1}0</m> has the unique solution <m>\xvec
-        = \threevec102</m>, is there anything that we can conclude
-        about the invertibility of <m>A</m>?  Explain your thinking.</p>
+        <p>Jika <m>A</m> adalah matriks sedemikian sehingga
+        <m>A\xvec=\threevec1{-1}0</m> memiliki solusi tunggal <m>\xvec
+        = \threevec102</m>, adakah yang dapat kita simpulkan tentang
+        invertibilitas <m>A</m>? Jelaskan pemikiran Anda.</p>
       </statement>
       <response/>
     </exercise>
@@ -1556,6 +1543,5 @@
   <xi:include href="exercises/exercises3-1.xml" />
   
 </section>
-
 
 

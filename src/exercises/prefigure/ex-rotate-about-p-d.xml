@@ -6,8 +6,8 @@
     <point at="p" p="(1,2)" fill="gray" size="2"/>
   </coordinates>
 
-  <annotations text="Finally, we translate the rotated vector back to the point p">
-    <annotation ref="p" text="The point p"/>
-    <annotation ref="v" text="The rotated vector has been translated back to p"/>
+  <annotations text="Terakhir, vektor hasil rotasi negatif dua dua ditranslasikan sehingga pangkalnya kembali ke titik p sama dengan satu dua dan ujungnya di negatif satu empat">
+    <annotation ref="p" text="Titik p sama dengan satu dua"/>
+    <annotation ref="v" text="Vektor negatif dua dua dengan pangkal di p dan ujung di negatif satu empat"/>
   </annotations>
 </diagram>    

@@ -2,53 +2,53 @@
 
 <section xml:id="sec-transpose"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title> Orthogonal complements and the matrix transpose </title>
+  <title> Komplemen ortogonal dan transpos matriks </title>
 
   <introduction>
     <p>
-      We've now seen how the dot product enables us to determine the
-      angle between two vectors and, more specifically, when two
-      vectors are orthogonal.  Moving forward, we will explore how the
-      orthogonality condition simplifies many common tasks, such as
-      expressing a vector as a linear combination of a given set of
-      vectors.
+      Kita telah melihat bagaimana hasil kali titik memungkinkan kita
+      menentukan sudut antara dua vektor dan, secara lebih khusus, kapan
+      dua vektor saling ortogonal. Selanjutnya, kita akan menyelidiki
+      bagaimana syarat ortogonalitas menyederhanakan banyak tugas umum,
+      seperti menyatakan suatu vektor sebagai kombinasi linear dari
+      himpunan vektor tertentu.
     </p>
 
     <p>
-      This section introduces the notion of an orthogonal complement,
-      the set of vectors each of which is orthogonal to a prescribed
-      subspace.  We'll also find a way to describe dot products using
-      matrix products, which allows us to study orthogonality using
-      many of the tools for understanding linear systems that we
-      developed earlier.
+      Bagian ini memperkenalkan gagasan komplemen ortogonal, yaitu himpunan
+      vektor yang masing-masing ortogonal terhadap suatu subruang yang
+      ditentukan. Kita juga akan menemukan cara menyatakan hasil kali titik
+      dengan menggunakan hasil kali matriks. Cara ini memungkinkan kita
+      mempelajari ortogonalitas dengan berbagai perangkat untuk memahami
+      sistem linear yang telah kita kembangkan sebelumnya.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration label="ula-preview-6-2">
       <task label="ula-preview-6-2-a"
             attachment="yes">
         <statement>
-	  <p> Sketch the vector <m>\vvec=\twovec{-1}2</m> on
-	  <xref ref="fig-pa-6-2" /> and one vector that is orthogonal to it.
+	  <p> Gambarkan vektor <m>\vvec=\twovec{-1}2</m> pada
+	  <xref ref="fig-pa-6-2" /> beserta sebuah vektor yang ortogonal terhadapnya.
           </p>
-          <p component="rs-preview">You can upload a scan of your
-          sketch below.</p>
+          <p component="rs-preview">Anda dapat mengunggah hasil pindai
+          gambar Anda di bawah ini.</p>
 	  <figure xml:id="fig-pa-6-2">
 	    <caption>
-	      Sketch the vector <m>\vvec</m> and one vector
-	      orthogonal to it.
+	      Gambarkan vektor <m>\vvec</m> dan sebuah vektor yang
+	      ortogonal terhadapnya.
 	    </caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and set of axes.
+                Kisi koordinat dan sepasang sumbu.
               </shortdescription>
               <description>
-                <p>A <m>1\times1</m> standard coordinate grid and
-                set of axes.  The horizontal and vertical ranges
-                both run from <m>-4</m> to <m>4</m>.</p>
+                <p>Kisi koordinat baku berukuran <m>1\times1</m> beserta
+                sepasang sumbu. Rentang horizontal dan vertikal
+                sama-sama membentang dari <m>-4</m> hingga <m>4</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                              label="pf-empty-4-6-2">
@@ -60,8 +60,8 @@
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The vector <m>\wvec=\twovec21</m> is an example of a
-	    vector orthogonal to <m>\vvec</m>.
+	    Vektor <m>\wvec=\twovec21</m> merupakan salah satu contoh
+	    vektor yang ortogonal terhadap <m>\vvec</m>.
 	  </p>
         </solution>
       </task>
@@ -69,15 +69,15 @@
       <task label="ula-preview-6-2-b">
         <statement>
 	  <p>
-	    If a vector <m>\xvec</m> is orthogonal to
-	    <m>\vvec</m>, what do we know about the dot product
+	    Jika suatu vektor <m>\xvec</m> ortogonal terhadap
+	    <m>\vvec</m>, apa yang kita ketahui tentang hasil kali titik
 	    <m>\vvec\cdot\xvec</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The dot product must be zero.
+	    Hasil kali titik tersebut harus sama dengan nol.
 	  </p>
         </solution>
       </task>
@@ -85,9 +85,9 @@
       <task label="ula-preview-6-2-c">
         <statement>
 	  <p>
-	    If we write <m>\xvec=\twovec xy</m>, use the dot product to
-	    write an equation for the vectors orthogonal to <m>\vvec</m>
-	    in terms of <m>x</m> and <m>y</m>.
+	    Jika kita menuliskan <m>\xvec=\twovec xy</m>, gunakan hasil kali
+	    titik untuk menuliskan persamaan bagi vektor-vektor yang ortogonal
+	    terhadap <m>\vvec</m> dalam <m>x</m> dan <m>y</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -101,14 +101,14 @@
       <task label="ula-preview-6-2-d">
         <statement>
           <p>
-	    Use this equation to sketch the set of all vectors orthogonal
-	    to <m>\vvec</m> in <xref ref="fig-pa-6-2" />.
+	    Gunakan persamaan ini untuk menggambarkan himpunan semua vektor
+	    yang ortogonal terhadap <m>\vvec</m> pada <xref ref="fig-pa-6-2" />.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    This is the line <m>y=\frac12 x</m>.
+	    Himpunan ini adalah garis <m>y=\frac12 x</m>.
 	  </p>
         </solution>
       </task>
@@ -116,17 +116,16 @@
       <task label="ula-preview-6-2-e">
         <statement>
 	  <p>
-	    <xref ref="sec-subspaces" /> introduced the
-	    column space <m>\col(A)</m> and null space
-	    <m>\nul(A)</m> of a matrix <m>A</m>.
-	    If <m>A</m> is a matrix, what is the meaning of the null
-	    space <m>\nul(A)</m>?
+	    <xref ref="sec-subspaces" /> memperkenalkan ruang kolom
+	    <m>\col(A)</m> dan ruang nol <m>\nul(A)</m> dari suatu
+	    matriks <m>A</m>. Jika <m>A</m> adalah suatu matriks,
+	    apa arti ruang nol <m>\nul(A)</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    It is the set of vectors <m>\xvec</m> for which
+	    Ruang nol adalah himpunan vektor <m>\xvec</m> yang memenuhi
 	    <m>A\xvec = \zerovec</m>.
 	  </p>
         </solution>
@@ -135,14 +134,14 @@
       <task label="ula-preview-6-2-f">
         <statement>
 	  <p>
-	    What is the meaning of the column space <m>\col(A)</m>?
+	    Apa arti ruang kolom <m>\col(A)</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    It is the set of vector <m>\bvec</m> for which the
-	    equation <m>A\xvec=\bvec</m> is consistent.
+	    Ruang kolom adalah himpunan vektor <m>\bvec</m> yang membuat
+	    persamaan <m>A\xvec=\bvec</m> konsisten.
 	  </p>
         </solution>
       </task>
@@ -150,14 +149,14 @@
       <task component="rs-preview">
         <query label="ula-preview-6-2-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin dengan materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -165,8 +164,8 @@
       <task component="rs-preview"
             label="ula-preview-6-2-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa
+          lebih yakin dengan materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -174,40 +173,39 @@
   </subsection>
 
   <subsection>
-    <title> Orthogonal complements </title>
+    <title> Komplemen ortogonal </title>
 
     <p>
-      The preview activity presented us with a vector <m>\vvec</m> and
-      led us through the process of describing all the vectors
-      orthogonal to <m>\vvec</m>.  Notice that the set of scalar
-      multiples of <m>\vvec</m>
-      describes a line <m>L</m>, a
-      1-dimensional subspace of <m>\real^2</m>.
-      We then described a second line consisting of all the vectors
-      orthogonal to <m>\vvec</m>.  Notice that every vector on this
-      line is orthogonal to every vector on the line <m>L</m>.  We
-      call this new line the <em>orthogonal complement</em> of
-      <m>L</m> and denote it by <m>L^\perp</m>.  The lines <m>L</m>
-      and <m>L^\perp</m> are illustrated on the left of <xref
+      Aktivitas pratinjau menyajikan sebuah vektor <m>\vvec</m> dan
+      menuntun kita melalui proses mendeskripsikan semua vektor yang
+      ortogonal terhadap <m>\vvec</m>. Perhatikan bahwa himpunan kelipatan
+      skalar <m>\vvec</m> membentuk sebuah garis <m>L</m>, yaitu
+      subruang berdimensi 1 dari <m>\real^2</m>. Kemudian kita
+      mendeskripsikan garis kedua yang terdiri atas semua vektor yang
+      ortogonal terhadap <m>\vvec</m>. Perhatikan bahwa setiap vektor pada
+      garis ini ortogonal terhadap setiap vektor pada garis <m>L</m>.
+      Garis baru ini kita sebut <em>komplemen ortogonal</em> dari
+      <m>L</m> dan kita notasikan dengan <m>L^\perp</m>. Garis <m>L</m>
+      dan <m>L^\perp</m> digambarkan di sebelah kiri <xref
       ref="fig-orthog-comps" />.
     </p>
 
     <figure xml:id="fig-orthog-comps">
       <caption>
-	On the left is a line <m>L</m> and its orthogonal complement
-	<m>L^\perp</m>.  On the right is a plane <m>W</m> and its
-	orthogonal complement <m>W^\perp</m> in <m>\real^3</m>.
+	Di sebelah kiri terdapat sebuah garis <m>L</m> beserta komplemen
+	ortogonalnya <m>L^\perp</m>. Di sebelah kanan terdapat sebuah bidang
+	<m>W</m> beserta komplemen ortogonalnya <m>W^\perp</m> di <m>\real^3</m>.
       </caption>
       <sidebyside widths="45% 45%">
 	<image>
           <shortdescription>
-            A line in two dimensions and its orthogonal complement.
+            Sebuah garis dalam dua dimensi dan komplemen ortogonalnya.
           </shortdescription>
           <description>
-            <p>A two dimensional vector <m>\vvec</m> and the line
-            <m>L</m> that it defines.  The orthogonal complement
-            <m>L^\perp</m>, which is a line orthogonal to <m>L</m>, is
-            also shown.</p>
+            <p>Sebuah vektor dua dimensi <m>\vvec</m> dan garis
+            <m>L</m> yang dibentuknya. Komplemen ortogonal
+            <m>L^\perp</m>, yang merupakan garis ortogonal terhadap
+            <m>L</m>, juga ditampilkan.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-orthog-lines">
@@ -216,12 +214,12 @@
         </image>
 	<image>
           <shortdescription>
-            A plane in three dimensions and its orthogonal complement.
+            Sebuah bidang dalam tiga dimensi dan komplemen ortogonalnya.
           </shortdescription>
           <description>
-            <p>A plane <m>W</m> in three dimensions and its orthogonal
-            complement <m>W^\perp</m>, which is a line orthogonal to
-            <m>W</m>.</p>
+            <p>Sebuah bidang <m>W</m> dalam tiga dimensi dan komplemen
+            ortogonalnya <m>W^\perp</m>, yang merupakan garis ortogonal
+            terhadap <m>W</m>.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-orthog-comp">
@@ -232,97 +230,99 @@
     </figure>
 
     <p>
-      The next definition places this example into a more general context.
+      Definisi berikut menempatkan contoh ini dalam konteks yang lebih umum.
     </p>
 
     <definition>
-      <idx>orthogonal complement</idx>
+      <idx>komplemen ortogonal</idx>
       <statement>
 	<p>
-	  Given a subspace <m>W</m> of <m>\real^m</m>, the
-	  <term>orthogonal complement</term> of <m>W</m> is the set of
-	  vectors in <m>\real^m</m> each of which is orthogonal to
-	  every vector in <m>W</m>.  We denote the orthogonal
-	  complement by <m>W^\perp</m>.
+	  Diberikan suatu subruang <m>W</m> dari <m>\real^m</m>,
+	  <term>komplemen ortogonal</term> dari <m>W</m> adalah himpunan
+	  vektor di <m>\real^m</m> yang masing-masing ortogonal terhadap
+	  setiap vektor di <m>W</m>. Komplemen ortogonal ini kita notasikan
+	  dengan <m>W^\perp</m>.
 	</p>
       </statement>
     </definition>
 
     <p>
-      A typical example appears on the right of <xref
-      ref="fig-orthog-comps" />.  Here we see a plane <m>W</m>, a
-      two-dimensional subspace of <m>\real^3</m>, and its orthogonal
-      complement <m>W^\perp</m>, which is a line in <m>\real^3</m>.
+      Sebuah contoh tipikal tampak di sebelah kanan <xref
+      ref="fig-orthog-comps" />. Di sini kita melihat sebuah bidang
+      <m>W</m>, yaitu subruang berdimensi dua dari <m>\real^3</m>,
+      beserta komplemen ortogonalnya <m>W^\perp</m>, yang merupakan
+      sebuah garis di <m>\real^3</m>.
     </p>
 
     <p>
-      As the next activity demonstrates, the orthogonal complement of
-      a subspace <m>W</m> is itself a subspace of <m>\real^m</m>.
+      Seperti diperlihatkan oleh aktivitas berikut, komplemen ortogonal
+      dari suatu subruang <m>W</m> juga merupakan subruang dari
+      <m>\real^m</m>.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  Suppose that <m>\wvec_1=\threevec10{-2}</m> and
-	  <m>\wvec_2=\threevec11{-1}</m> form a basis for
-	  <m>W</m>, a two-dimensional subspace of
-	  <m>\real^3</m>.  We will find a description of the
-	  orthogonal complement <m>W^\perp</m>. 
+	  Misalkan <m>\wvec_1=\threevec10{-2}</m> dan
+	  <m>\wvec_2=\threevec11{-1}</m> membentuk basis bagi
+	  <m>W</m>, suatu subruang berdimensi dua dari
+	  <m>\real^3</m>. Kita akan mencari deskripsi komplemen
+	  ortogonal <m>W^\perp</m>.
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Suppose that the vector <m>\xvec</m> is orthogonal to
-		<m>\wvec_1</m>.  If we write
+		Misalkan vektor <m>\xvec</m> ortogonal terhadap
+		<m>\wvec_1</m>. Jika kita menuliskan
 		<m>\xvec=\threevec{x_1}{x_2}{x_3}</m>,
-		use the fact that <m>\wvec_1\cdot\xvec =
-		0</m> to write a linear
-		equation for <m>x_1</m>, <m>x_2</m>, and <m>x_3</m>.
+		gunakan fakta bahwa <m>\wvec_1\cdot\xvec =
+		0</m> untuk menuliskan persamaan linear dalam
+		<m>x_1</m>, <m>x_2</m>, dan <m>x_3</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Suppose that <m>\xvec</m> is also orthogonal to
-		<m>\wvec_2</m>.  In the same way, write a linear
-		equation for <m>x_1</m>, <m>x_2</m>, and <m>x_3</m>
-		that arises from the fact that <m>\wvec_2\cdot\xvec =
+		Misalkan <m>\xvec</m> juga ortogonal terhadap
+		<m>\wvec_2</m>. Dengan cara yang sama, tuliskan persamaan
+		linear dalam <m>x_1</m>, <m>x_2</m>, dan <m>x_3</m>
+		yang diperoleh dari fakta bahwa <m>\wvec_2\cdot\xvec =
 		0</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		If <m>\xvec</m> is orthogonal to both <m>\wvec_1</m>
-		and <m>\wvec_2</m>, these two equations give us a
-		linear system <m>B\xvec=\zerovec</m> for some matrix
-		<m>B</m>.  Identify the matrix <m>B</m> and write a
-		parametric description of the solution space to the
-		equation <m>B\xvec = \zerovec</m>.
+		Jika <m>\xvec</m> ortogonal terhadap <m>\wvec_1</m>
+		dan <m>\wvec_2</m>, kedua persamaan ini memberi kita
+		sistem linear <m>B\xvec=\zerovec</m> untuk suatu matriks
+		<m>B</m>. Tentukan matriks <m>B</m> dan tuliskan
+		deskripsi parametrik ruang solusi persamaan
+		<m>B\xvec = \zerovec</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Since <m>\wvec_1</m> and <m>\wvec_2</m> form a basis
-		for the two-dimensional subspace <m>W</m>, any vector
-		<m>\wvec</m> in <m>W</m> can be written as a linear
-		combination
+		Karena <m>\wvec_1</m> dan <m>\wvec_2</m> membentuk
+		basis bagi subruang berdimensi dua <m>W</m>, setiap vektor
+		<m>\wvec</m> di <m>W</m> dapat dituliskan sebagai
+		kombinasi linear
 		<md>
 		  \wvec = c_1\wvec_1 + c_2\wvec_2\text{.}
 		</md>
-		If <m>\xvec</m> is orthogonal to both <m>\wvec_1</m>
-		and <m>\wvec_2</m>, use the distributive property of
-		dot products to explain why <m>\xvec</m> is orthogonal
-		to <m>\wvec</m>.
+		Jika <m>\xvec</m> ortogonal terhadap <m>\wvec_1</m>
+		dan <m>\wvec_2</m>, gunakan sifat distributif hasil kali
+		titik untuk menjelaskan mengapa <m>\xvec</m> ortogonal
+		terhadap <m>\wvec</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Give a basis for the orthogonal complement
-		<m>W^\perp</m> and state the dimension <m>\dim W^\perp</m>.
+		Berikan sebuah basis bagi komplemen ortogonal
+		<m>W^\perp</m> dan nyatakan dimensinya <m>\dim W^\perp</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Describe <m>(W^\perp)^\perp</m>, the orthogonal
-		complement of <m>W^\perp</m>.
+		Deskripsikan <m>(W^\perp)^\perp</m>, yaitu komplemen
+		ortogonal dari <m>W^\perp</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -352,28 +352,28 @@
 		  1 \amp 1 \amp -1 \\
 		  \end{bmatrix}
 		</m>
-		so
+		sehingga
 		<m>\xvec=x_3\threevec2{-1}1</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		By distributivity,
+		Berdasarkan sifat distributif,
 		<m>(c_1\wvec_1+c_2\wvec_2)\cdot\xvec=
 		c_1\wvec_1\cdot\xvec + c_2\wvec_2\cdot\xvec = 0</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		A basis consists of
-		<m>\threevec1{-1}1</m>, and <m>W^\perp</m> is
-		one-dimensional.
+		Sebuah basis terdiri atas
+		<m>\threevec2{-1}1</m>, dan <m>W^\perp</m>
+		berdimensi satu.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The orthogonal complement of
-		<m>W^\perp</m> is <m>W</m>.
+		Komplemen ortogonal dari
+		<m>W^\perp</m> adalah <m>W</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -384,19 +384,19 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		We have the equation <m>\wvec_1\cdot\xvec = x_1 - 2x_3
+		Kita memperoleh persamaan <m>\wvec_1\cdot\xvec = x_1 - 2x_3
 		= 0</m>. 
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have the equation <m>\wvec_2\cdot\xvec = x_1+x_2 - x_3
+		Kita memperoleh persamaan <m>\wvec_2\cdot\xvec = x_1+x_2 - x_3
 		= 0</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		These two equations give <m>B\xvec=\zerovec</m> where
+		Kedua persamaan ini menghasilkan <m>B\xvec=\zerovec</m>, dengan
 		<md>
 		  B = \begin{bmatrix}
 		  1 \amp 0 \amp -2 \\
@@ -408,31 +408,31 @@
 		  0 \amp 1 \amp 1 \\
 		  \end{bmatrix}\text{,}
 		</md>
-		whose solutions have the parametric form
+		yang solusinya memiliki bentuk parametrik
 		<m>\xvec=x_3\threevec2{-1}1</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		By distributivity,
+		Berdasarkan sifat distributif,
 		<m>(c_1\wvec_1+c_2\wvec_2)\cdot\xvec=
 		c_1\wvec_1\cdot\xvec + c_2\wvec_2\cdot\xvec = 0</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>W^\perp</m> is the solution space to the equation
-		<m>B\xvec=\zerovec</m>.  Therefore, a basis consists
-		of the single vector
-		<m>\threevec2{-1}1</m>, and <m>W^\perp</m> is
-		one-dimensional.
+		<m>W^\perp</m> adalah ruang solusi persamaan
+		<m>B\xvec=\zerovec</m>. Oleh karena itu, sebuah basisnya
+		terdiri atas satu vektor
+		<m>\threevec2{-1}1</m>, dan <m>W^\perp</m>
+		berdimensi satu.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Since every vector in <m>W^\perp</m> is orthogonal to
-		every vector in <m>W</m>, the orthogonal complement of
-		<m>W^\perp</m> is <m>W</m>.
+		Karena setiap vektor di <m>W^\perp</m> ortogonal terhadap
+		setiap vektor di <m>W</m>, komplemen ortogonal dari
+		<m>W^\perp</m> adalah <m>W</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -444,32 +444,32 @@
     <example xml:id="example-orthog-comp-line">
       <statement>
 	<p>
-	  If <m>L</m> is the line 
-	  defined by <m>\vvec=\threevec1{-2}3</m> in <m>\real^3</m>,
-	  we will describe the orthogonal complement <m>L^\perp</m>,
-	  the set of vectors orthogonal to <m>L</m>.
+	  Jika <m>L</m> adalah garis yang dibentuk oleh
+	  <m>\vvec=\threevec1{-2}3</m> di <m>\real^3</m>, kita akan
+	  mendeskripsikan komplemen ortogonal <m>L^\perp</m>, yaitu
+	  himpunan vektor yang ortogonal terhadap <m>L</m>.
 	</p>
 
 	<p>
-	  If <m>\xvec</m> is orthogonal to <m>L</m>, it must be
-	  orthogonal to <m>\vvec</m> so we have
+	  Jika <m>\xvec</m> ortogonal terhadap <m>L</m>, vektor ini
+	  harus ortogonal terhadap <m>\vvec</m>, sehingga kita memperoleh
 	  <md>
 	    \vvec\cdot\xvec = x_1-2x_2+3x_3 = 0\text{.}
 	  </md>
 	</p>
 
 	<p>
-	  We can describe the solutions to this equation
-	  parametrically as
+	  Kita dapat mendeskripsikan solusi persamaan ini secara
+	  parametrik sebagai
 	<md>
 	  \xvec=\threevec{x_1}{x_2}{x_3} =
 	  \cthreevec{2x_2-3x_3}{x_2}{x_3} = 
 	  x_2\threevec210+x_3\threevec{-3}01\text{.}
 	</md>
-	Therefore, the orthogonal complement <m>L^\perp</m> is a
-	plane, a two-dimensional subspace of <m>\real^3</m>,
-	spanned by the vectors <m>\threevec210</m> and
-	<m>\threevec{-3}01</m>. 
+	Oleh karena itu, komplemen ortogonal <m>L^\perp</m> adalah sebuah
+	bidang, yaitu subruang berdimensi dua dari <m>\real^3</m>, yang
+	direntang oleh vektor <m>\threevec210</m> dan
+	<m>\threevec{-3}01</m>.
 	</p>
       </statement>
     </example>
@@ -477,20 +477,20 @@
     <example xml:id="example-orthog-comp-gen">
       <statement>
 	<p>
-	  Suppose that <m>W</m> is the <m>2</m>-dimensional subspace
-	  of <m>\real^5</m> with basis
+	  Misalkan <m>W</m> adalah subruang berdimensi <m>2</m>
+	  dari <m>\real^5</m> dengan basis
 	  <md>
 	    \wvec_1=\fivevec{-1}{-2}23{-4},\hspace{24pt}
 	    \wvec_2=\fivevec24202\text{.}
 	  </md>
-	  We will give a description of the orthogonal complement
+	  Kita akan memberikan deskripsi komplemen ortogonal
 	  <m>W^\perp</m>.
 	</p>
 
 	<p>
-	  If <m>\xvec</m> is in <m>W^\perp</m>, we know that
-	  <m>\xvec</m> is orthogonal to both <m>\wvec_1</m> and
-	  <m>\wvec_2</m>.  Therefore,
+	  Jika <m>\xvec</m> berada di <m>W^\perp</m>, kita mengetahui bahwa
+	  <m>\xvec</m> ortogonal terhadap <m>\wvec_1</m> dan
+	  <m>\wvec_2</m>. Oleh karena itu,
 	  <md>
 	    <mrow>
 	      \wvec_1\cdot\xvec \amp {}={}-x_1-2x_2+2x_3+3x_4-4x_5
@@ -501,7 +501,7 @@
 	      \amp {}={} 0
 	    </mrow>
 	  </md>
-	  In other words, <m>B\xvec=\zerovec</m> where
+	  Dengan kata lain, <m>B\xvec=\zerovec</m>, dengan
 	<md>
 	  B = 
 	  \begin{bmatrix}
@@ -514,30 +514,30 @@
 	  0 \amp 0 \amp 1 \amp 1 \amp -1
 	  \end{bmatrix}\text{.}
 	</md>
-	The solutions may be described parametrically as
+	Solusinya dapat dideskripsikan secara parametrik sebagai
 	<md>
 	  \xvec=\fivevec{x_1}{x_2}{x_3}{x_4}{x_5}
 	  =x_2\fivevec{-2}1000 + x_4\fivevec10{-1}10 +
 	  x_5\fivevec{-2}0101\text{.}
 	</md>
-	The distributive property of dot products implies that any
-	vector that is orthogonal to both <m>\wvec_1</m> and
-	<m>\wvec_2</m> is also orthogonal to any linear combination of
-	<m>\wvec_1</m> and <m>\wvec_2</m> since
+	Sifat distributif hasil kali titik menyiratkan bahwa setiap vektor
+	yang ortogonal terhadap <m>\wvec_1</m> dan <m>\wvec_2</m>
+	juga ortogonal terhadap setiap kombinasi linear dari
+	<m>\wvec_1</m> dan <m>\wvec_2</m> karena
 	<md>
 	  (c_1\wvec_1 + c_2\wvec_2)\cdot\xvec = c_1\wvec_1\cdot\xvec +
 	  c_2\wvec_2\cdot\xvec = 0\text{.}
 	</md>
-	Therefore, <m>W^\perp</m> is a <m>3</m>-dimensional subspace
-	of <m>\real^5</m> with basis
+	Oleh karena itu, <m>W^\perp</m> adalah subruang berdimensi
+	<m>3</m> dari <m>\real^5</m> dengan basis
 	<md>
 	  \vvec_1=\fivevec{-2}1000, \hspace{24pt}
 	  \vvec_2=\fivevec10{-1}10, \hspace{24pt}
 	  \vvec_3=\fivevec{-2}0101\text{.}
 	</md>
-	One may check that the vectors <m>\vvec_1</m>, <m>\vvec_2</m>,
-	and <m>\vvec_3</m> are each orthogonal to both <m>\wvec_1</m>
-	and <m>\wvec_2</m>.
+	Dapat diperiksa bahwa vektor <m>\vvec_1</m>, <m>\vvec_2</m>,
+	dan <m>\vvec_3</m> masing-masing ortogonal terhadap
+	<m>\wvec_1</m> dan <m>\wvec_2</m>.
 	</p>
       </statement>
     </example>
@@ -545,35 +545,35 @@
   </subsection>
   
   <subsection>
-    <title> The matrix transpose </title>
+    <title> Transpos matriks </title>
 
     <p>
-      The previous activity and examples show how we can describe the
-      orthogonal complement of a subspace as the solution set of a
-      particular linear system.  We will make this connection more
-      explicit by defining a new matrix operation called the
-      <em>transpose</em>.
+      Aktivitas dan contoh sebelumnya menunjukkan bagaimana kita dapat
+      mendeskripsikan komplemen ortogonal suatu subruang sebagai himpunan
+      solusi sistem linear tertentu. Kita akan memperjelas hubungan ini
+      dengan mendefinisikan operasi matriks baru yang disebut
+      <em>transpos</em>.
     </p>
 
     <definition>
-      <idx>transpose</idx>
+      <idx>transpos</idx>
       <statement>
-	<p> The <term>transpose</term> of the <m>m\times n</m> matrix
-	<m>A</m> is the <m>n\times m</m> matrix <m>A^T</m> whose rows
-	are the columns of <m>A</m>.
+	<p> <term>Transpos</term> dari matriks <m>m\times n</m>
+	<m>A</m> adalah matriks <m>n\times m</m> <m>A^T</m> yang
+	baris-barisnya merupakan kolom-kolom <m>A</m>.
 	</p>
       </statement>
     </definition>
 
     <example>
       <statement>
-	<p> If
+	<p> Jika
 	<m>A=\begin{bmatrix}
 	4 \amp -3 \amp 0 \amp 5 \\
 	-1 \amp 2 \amp 1 \amp 3 \\
 	\end{bmatrix}
 	</m>,
-	then
+	maka
 	<m>A^T=\begin{bmatrix}
 	4 \amp -1 \\
 	-3 \amp 2 \\
@@ -586,70 +586,70 @@
 
     <activity>
       <statement>
-	<p> This activity illustrates how multiplying a vector by
-	<m>A^T</m> is related to computing dot products with the columns
-	of <m>A</m>.  You'll develop a better understanding of this
-	relationship if you compute the dot products and matrix products
-	in this activity without using technology.
+	<p> Aktivitas ini menggambarkan bagaimana perkalian suatu vektor dengan
+	<m>A^T</m> berkaitan dengan perhitungan hasil kali titik dengan
+	kolom-kolom <m>A</m>. Anda akan memahami hubungan ini dengan lebih
+	baik jika menghitung hasil kali titik dan hasil kali matriks dalam
+	aktivitas ini tanpa menggunakan teknologi.
 	<ol marker="a.">
-	  <li><p> If
+	  <li><p> Jika
 	  <m>B =
 	  \begin{bmatrix}
 	  3 \amp 4 \\
 	  -1 \amp 2 \\
 	  0 \amp -2 \\
 	  \end{bmatrix}
-	  </m>, write the matrix <m>B^T</m>.
+	  </m>, tuliskan matriks <m>B^T</m>.
 	  </p></li>
 
-	  <li><p> Suppose that
+	  <li><p> Misalkan
 	  <md>
 	    \vvec_1=\threevec20{-2},\hspace{24pt}
 	    \vvec_2=\threevec112,\hspace{24pt}
 	    \wvec=\threevec{-2}23\text{.}
 	  </md>
-	  Find the dot products <m>\vvec_1\cdot\wvec</m> and
+	  Tentukan hasil kali titik <m>\vvec_1\cdot\wvec</m> dan
 	  <m>\vvec_2\cdot\wvec</m>.
 	  </p></li>
 
-	  <li><p> Now write the matrix
-	  <m>A = \begin{bmatrix} \vvec_1 \amp \vvec_2 \end{bmatrix}</m> and
-	  its transpose <m>A^T</m>.  Find the product <m>A^T\wvec</m> and
-	  describe how this product computes both dot products
-	  <m>\vvec_1\cdot\wvec</m> and <m>\vvec_2\cdot\wvec</m>.
+	  <li><p> Sekarang tuliskan matriks
+	  <m>A = \begin{bmatrix} \vvec_1 \amp \vvec_2 \end{bmatrix}</m> dan
+	  transposnya <m>A^T</m>. Tentukan hasil kali <m>A^T\wvec</m> dan
+	  jelaskan bagaimana hasil kali ini menghitung kedua hasil kali titik
+	  <m>\vvec_1\cdot\wvec</m> dan <m>\vvec_2\cdot\wvec</m>.
 	  </p></li>
 
-	  <li><p> Suppose that <m>\xvec</m> is a vector that is
-	  orthogonal to both <m>\vvec_1</m> and <m>\vvec_2</m>.  What
-	  does this say about the dot products <m>\vvec_1\cdot\xvec</m>
-	  and <m>\vvec_2\cdot\xvec</m>?  What does this say about the
-	  product <m>A^T\xvec</m>?
+	  <li><p> Misalkan <m>\xvec</m> adalah vektor yang ortogonal
+	  terhadap <m>\vvec_1</m> dan <m>\vvec_2</m>. Apa artinya
+	  ini bagi hasil kali titik <m>\vvec_1\cdot\xvec</m> dan
+	  <m>\vvec_2\cdot\xvec</m>? Apa artinya ini bagi hasil kali
+	  <m>A^T\xvec</m>?
 	  </p></li>
 
-	  <li><p> Use the matrix <m>A^T</m> to give a parametric
-	  description of all the vectors <m>\xvec</m> that are
-	  orthogonal to <m>\vvec_1</m>
-	  and <m>\vvec_2</m>.  
+	  <li><p> Gunakan matriks <m>A^T</m> untuk memberikan
+	  deskripsi parametrik semua vektor <m>\xvec</m> yang
+	  ortogonal terhadap <m>\vvec_1</m>
+	  dan <m>\vvec_2</m>.
 	  </p></li>
 
 	  <li>
 	    <p>
-	      Remember that <m>\nul(A^T)</m>, the null space of
-	      <m>A^T</m>, is the solution set of the equation
-	      <m>A^T\xvec=\zerovec</m>.  If <m>\xvec</m> is a vector in
-	      <m>\nul(A^T)</m>, explain why <m>\xvec</m> must be
-	      orthogonal to both <m>\vvec_1</m> and <m>\vvec_2</m>.
+	      Ingat bahwa <m>\nul(A^T)</m>, yaitu ruang nol
+	      <m>A^T</m>, adalah himpunan solusi persamaan
+	      <m>A^T\xvec=\zerovec</m>. Jika <m>\xvec</m> merupakan
+	      vektor di <m>\nul(A^T)</m>, jelaskan mengapa <m>\xvec</m>
+	      harus ortogonal terhadap <m>\vvec_1</m> dan <m>\vvec_2</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Remember that <m>\col(A)</m>, the column space of <m>A</m>,
-	      is the set of linear combinations of the columns of
-	      <m>A</m>.  Therefore, any vector in <m>\col(A)</m> can be
-	      written as <m>c_1\vvec_1+c_2\vvec_2</m>.
-	      If <m>\xvec</m> is a vector in <m>\nul(A^T)</m>, explain
-	      why <m>\xvec</m> is orthogonal to every vector in
-	      <m>\col(A)</m>.
+	      Ingat bahwa <m>\col(A)</m>, yaitu ruang kolom <m>A</m>,
+	      adalah himpunan kombinasi linear kolom-kolom <m>A</m>.
+	      Oleh karena itu, setiap vektor di <m>\col(A)</m> dapat
+	      dituliskan sebagai <m>c_1\vvec_1+c_2\vvec_2</m>.
+	      Jika <m>\xvec</m> merupakan vektor di <m>\nul(A^T)</m>,
+	      jelaskan mengapa <m>\xvec</m> ortogonal terhadap setiap
+	      vektor di <m>\col(A)</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -661,7 +661,7 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		<m>A^T = \begin{bmatrix}
+		<m>B^T = \begin{bmatrix}
 		3 \amp -1 \amp 0 \\
 		4 \amp 2 \amp -2
 		\end{bmatrix}
@@ -701,7 +701,7 @@
 	    </li>
 	    <li>
 	      <p>
-		Apply the distributive property of dot products.
+		Terapkan sifat distributif hasil kali titik.
 	      </p>
 	    </li>
 	  </ol>
@@ -712,7 +712,7 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		<m>A^T = \begin{bmatrix}
+		<m>B^T = \begin{bmatrix}
 		3 \amp -1 \amp 0 \\
 		4 \amp 2 \amp -2
 		\end{bmatrix}
@@ -744,20 +744,20 @@
 	    </li>
 	    <li>
 	      <p>
-		Both dot products are 0 so we have <m>A^T\xvec =
+		Kedua hasil kali titik sama dengan 0, sehingga <m>A^T\xvec =
 		\zerovec</m>.
 	      </p>
 	    </li>
 	    <li>
-	      <p> We need to solve the equation <m>A^T\xvec =
-	      \zerovec</m> so we find the reduced row echelon form 
+	      <p> Kita perlu menyelesaikan persamaan <m>A^T\xvec =
+	      \zerovec</m>, sehingga kita mencari bentuk eselon baris tereduksi
 	      <md>A^T \sim \begin{bmatrix}
 		1 \amp 0 \amp -1 \\
 		0 \amp 1 \amp 3\\
 		\end{bmatrix}\text{.}
 	      </md>
-	      The vectors orthogonal to both <m>\vvec_1</m> and
-	      <m>\vvec_2</m> have the form
+	      Vektor-vektor yang ortogonal terhadap <m>\vvec_1</m> dan
+	      <m>\vvec_2</m> memiliki bentuk
 	      <m>\xvec=x_3\threevec1{-3}1</m>.
 	      </p>
 	    </li>
@@ -765,14 +765,14 @@
 	      <p>
 		<m>A^T\xvec =
 		\twovec{\vvec_1\cdot\xvec}{\vvec_2\cdot\xvec} =
-		\twovec00</m> tells us that <m>\vvec_1\cdot\xvec=0</m>
-		and <m>\vvec_2\cdot\xvec=0</m>.
+		\twovec00</m> menyatakan bahwa <m>\vvec_1\cdot\xvec=0</m>
+		dan <m>\vvec_2\cdot\xvec=0</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Since <m>\xvec</m> is orthogonal to both
-		<m>\vvec_1</m> and <m>\vvec_2</m>, we have
+		Karena <m>\xvec</m> ortogonal terhadap
+		<m>\vvec_1</m> dan <m>\vvec_2</m>, kita memperoleh
 		<md>
 		  (c_1\vvec_1+c_2\vvec_2)\cdot\xvec =
 		  c_1\vvec_1\cdot\xvec + c_2\vvec_2\cdot\xvec = 0
@@ -787,19 +787,18 @@
     </activity>
 
     <p>
-      The previous activity demonstrates an important connection
-      between the matrix transpose and dot products.  More
-      specifically, the components of the product <m>A^T\xvec</m> are
-      simply the dot products of the columns of <m>A</m> with
-      <m>\xvec</m>.  We will make frequent use of this observation
-      so let's record it as a proposition.
+      Aktivitas sebelumnya memperlihatkan hubungan penting antara
+      transpos matriks dan hasil kali titik. Secara lebih khusus,
+      komponen-komponen hasil kali <m>A^T\xvec</m> adalah hasil kali
+      titik kolom-kolom <m>A</m> dengan <m>\xvec</m>. Kita akan sering
+      menggunakan pengamatan ini, sehingga kita catat sebagai proposisi.
     </p>
 
     <proposition xml:id="prop-transpose-multiplication">
       <statement>
 	<p>
-	  If <m>A</m> is the matrix whose columns are
-	  <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m>, then <md>A^T\xvec =
+	  Jika <m>A</m> adalah matriks yang kolom-kolomnya
+	  <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m>, maka <md>A^T\xvec =
 	  \begin{bmatrix}
 	  \vvec_1\cdot\xvec \\
 	  \vvec_2\cdot\xvec \\
@@ -814,72 +813,72 @@
     <example>
       <statement>
 	<p>
-	  Suppose that <m>W</m> is a subspace of <m>\real^4</m> having
-	  basis 
+	  Misalkan <m>W</m> adalah subruang dari <m>\real^4</m> yang
+	  memiliki basis
 	  <md>
 	    \wvec_1=\fourvec1021,\hspace{24pt}
 	    \wvec_2=\fourvec2134\text{,}
 	  </md>
-	  and that we wish to describe the orthogonal complement
+	  dan kita ingin mendeskripsikan komplemen ortogonal
 	  <m>W^\perp</m>.
 	</p>
 
 	<p>
-	  If <m>A</m> is 
-	  the matrix <m>A = \begin{bmatrix}\wvec_1 \amp
-	  \wvec_2\end{bmatrix}</m> and <m>\xvec</m> is in
-	  <m>W^\perp</m>, we have
+	  Jika <m>A</m> adalah matriks
+	  <m>A = \begin{bmatrix}\wvec_1 \amp
+	  \wvec_2\end{bmatrix}</m> dan <m>\xvec</m> berada di
+	  <m>W^\perp</m>, kita memperoleh
 	  <md>
 	    A^T\xvec = \twovec{\wvec_1\cdot\xvec}{\wvec_2\cdot\xvec} =
 	    \twovec00\text{.}
 	  </md>
-	  Describing vectors <m>\xvec</m> that are orthogonal to both
-	  <m>\wvec_1</m> and <m>\wvec_2</m> is therefore equivalent to
-	  the more familiar task of describing the solution set
-	  <m>A^T\xvec = \zerovec</m>.  To do so, we find the reduced
-	  row echelon form of <m>A^T</m> and write the solution set
-	  parametrically as
+	  Dengan demikian, mendeskripsikan vektor <m>\xvec</m> yang
+	  ortogonal terhadap <m>\wvec_1</m> dan <m>\wvec_2</m>
+	  ekuivalen dengan tugas yang lebih dikenal, yakni mendeskripsikan
+	  himpunan solusi <m>A^T\xvec = \zerovec</m>. Untuk itu, kita
+	  mencari bentuk eselon baris tereduksi dari <m>A^T</m> dan
+	  menuliskan himpunan solusinya secara parametrik sebagai
 	  <md>
 	    \xvec = x_3\fourvec{-2}{1}10 +
 	    x_4\fourvec{-1}{-2}01\text{.}
 	  </md>
-	  Once again, the distributive property of dot products tells
-	  us that such a vector is also orthogonal to any linear
-	  combination of <m>\wvec_1</m> and <m>\wvec_2</m> so this
-	  solution set is, in fact, the orthogonal complement
-	  <m>W^\perp</m>.  Indeed, we see that the vectors
+	  Sekali lagi, sifat distributif hasil kali titik menyatakan bahwa
+	  vektor semacam ini juga ortogonal terhadap setiap kombinasi
+	  linear dari <m>\wvec_1</m> dan <m>\wvec_2</m>, sehingga
+	  himpunan solusi ini memang merupakan komplemen ortogonal
+	  <m>W^\perp</m>. Kita melihat bahwa vektor
 	  <md>
 	    \vvec_1=\fourvec{-2}110,\hspace{24pt}
 	    \vvec_2=\fourvec{-1}{-2}01
 	  </md>
-	  form a basis for <m>W^\perp</m>, which is a two-dimensional
-	  subspace of <m>\real^4</m>.
+	  membentuk basis bagi <m>W^\perp</m>, yang merupakan subruang
+	  berdimensi dua dari <m>\real^4</m>.
 	</p>
       </statement>
     </example>
 
     <p>
-      To place this example in a slightly more general context, note that
-      <m>\wvec_1</m> and <m>\wvec_2</m>, the columns of
-      <m>A</m>, form a basis of <m>W</m>.  Since <m>\col(A)</m>, the
-      column space of <m>A</m> is the subspace of linear combinations
-      of the columns of <m>A</m>, we have <m>W=\col(A)</m>.
+      Untuk menempatkan contoh ini dalam konteks yang sedikit lebih umum,
+      perhatikan bahwa <m>\wvec_1</m> dan <m>\wvec_2</m>, yaitu
+      kolom-kolom <m>A</m>, membentuk basis bagi <m>W</m>. Karena
+      <m>\col(A)</m>, ruang kolom <m>A</m>, adalah subruang kombinasi
+      linear kolom-kolom <m>A</m>, kita memperoleh <m>W=\col(A)</m>.
     </p>
     
     <p>
-      This example also shows that the orthogonal complement
-      <m>W^\perp = \col(A)^\perp</m> is described by the solution set
-      of <m>A^T\xvec = \zerovec</m>.  This solution set is what we
-      have called <m>\nul(A^T)</m>, the null space of <m>A^T</m>.  In
-      this way, we see the following proposition, which is visually
-      represented in <xref ref="fig-orthog-comp" />.
+      Contoh ini juga menunjukkan bahwa komplemen ortogonal
+      <m>W^\perp = \col(A)^\perp</m> dideskripsikan oleh himpunan
+      solusi <m>A^T\xvec = \zerovec</m>. Himpunan solusi ini kita sebut
+      <m>\nul(A^T)</m>, yaitu ruang nol <m>A^T</m>. Dengan demikian,
+      kita memperoleh proposisi berikut, yang digambarkan secara visual
+      dalam <xref ref="fig-orthog-comp" />.
     </p>
 
     <proposition xml:id="prop-col-orthog">
       <statement>
-	<p> For any matrix <m>A</m>, the orthogonal complement of
-	<m>\col(A)</m> is 
-	<m>\nul(A^T)</m>; that is,
+	<p> Untuk setiap matriks <m>A</m>, komplemen ortogonal dari
+	<m>\col(A)</m> adalah
+	<m>\nul(A^T)</m>; yaitu,
 	<md>
 	  \col(A)^\perp = \nul(A^T)\text{.}
 	</md>
@@ -889,21 +888,20 @@
  	
     <figure xml:id="fig-orthog-comp">
       <caption>
-	The orthogonal complement of the column space of <m>A</m> is
-	the null space of <m>A^T</m>.
+	Komplemen ortogonal ruang kolom <m>A</m> adalah
+	ruang nol <m>A^T</m>.
       </caption>
       <image width="45%">
         <shortdescription>
-          The column space of a matrix and the null space of its
-          transpose.
+          Ruang kolom suatu matriks dan ruang nol transposnya.
         </shortdescription>
         <description>
-          <p>The column space <m>\col(A)</m> of a matrix is
-          represented as a plane in three dimensions.  The null
-          space of its transpose <m>\nul(A^T)</m> is shown as a line
-          orthogonal to <m>\col(A)</m> demonstrating that
-          <m>\col(A)</m> and <m>\nul(A^T)</m> are orthogonal
-          complements of one another.</p>
+          <p>Ruang kolom <m>\col(A)</m> suatu matriks digambarkan
+          sebagai bidang dalam tiga dimensi. Ruang nol transposnya
+          <m>\nul(A^T)</m> ditampilkan sebagai garis yang ortogonal
+          terhadap <m>\col(A)</m>, sehingga memperlihatkan bahwa
+          <m>\col(A)</m> dan <m>\nul(A^T)</m> saling menjadi
+          komplemen ortogonal.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-nul-at">
@@ -916,16 +914,16 @@
   </subsection>
 
   <subsection>
-    <title> Properties of the matrix transpose </title>
+    <title> Sifat-sifat transpos matriks </title>
  
-    <p> The transpose is a simple algebraic operation performed on a
-    matrix.  The next activity explores some of its properties.
+    <p> Transpos adalah operasi aljabar sederhana yang dilakukan pada
+    suatu matriks. Aktivitas berikut menyelidiki beberapa sifatnya.
     </p>
 
     <activity>
       <statement>
-	<p> In Sage, the transpose of a matrix <c>A</c> is given by
-	<c>A.T</c>.  Define the matrices
+	<p> Dalam Sage, transpos matriks <c>A</c> diberikan oleh
+	<c>A.T</c>. Definisikan matriks-matriks
 	<md>
 	  A =
 	  \begin{bmatrix}
@@ -952,38 +950,38 @@
 	</sage>
         <p>
 	<ol marker="a.">
-	  <li><p> Evaluate <m>(A+B)^T</m> and <m>A^T+B^T</m>.  What do
-	  you notice about the relationship between these two matrices?
+	  <li><p> Hitung <m>(A+B)^T</m> dan <m>A^T+B^T</m>. Apa yang
+	  Anda perhatikan tentang hubungan antara kedua matriks ini?
 	  </p></li>
 
-	  <li><p> What happens if you transpose a matrix twice;  that
-	  is, what is <m>(A^T)^T</m>?
+	  <li><p> Apa yang terjadi jika suatu matriks ditranspos dua kali;
+	  yaitu, apa hasil dari <m>(A^T)^T</m>?
 	  </p></li>
 
-	  <li><p> Find <m>\det(C)</m> and <m>\det(C^T)</m>.  What do you
-	  notice about the relationship between these determinants?
+	  <li><p> Tentukan <m>\det(C)</m> dan <m>\det(C^T)</m>. Apa yang
+	  Anda perhatikan tentang hubungan antara kedua determinan ini?
 	  </p></li>
 
 	  <li><p>
 	    <ol marker="1."> 
-	      <li><p> Find the product <m>AC</m> and its transpose
+	      <li><p> Tentukan hasil kali <m>AC</m> dan transposnya
 	      <m>(AC)^T</m>.
 	      </p></li>
-	      <li><p> Is it possible to compute the product <m>A^TC^T</m>?
-	      Explain why or why not.
+	      <li><p> Apakah hasil kali <m>A^TC^T</m> dapat dihitung?
+	      Jelaskan mengapa dapat atau tidak.
 	      </p></li>
-	      <li><p> Find the product <m>C^TA^T</m> and compare it to
-	      <m>(AC)^T</m>.  What do you notice about the relationship
-	      between these two matrices?
+	      <li><p> Tentukan hasil kali <m>C^TA^T</m> dan bandingkan dengan
+	      <m>(AC)^T</m>. Apa yang Anda perhatikan tentang hubungan
+	      antara kedua matriks ini?
 	      </p></li>
 	  </ol> </p></li>
 
-	  <li><p> What is the transpose of the identity matrix
+	  <li><p> Apa transpos dari matriks identitas
 	  <m>I</m>?
 	  </p></li>
 
-	  <li><p> If a square matrix <m>D</m> is invertible, explain why
-	  you can guarantee that <m>D^T</m> is invertible and why
+	  <li><p> Jika matriks persegi <m>D</m> invertibel, jelaskan mengapa
+	  kita dapat menjamin bahwa <m>D^T</m> invertibel dan mengapa
 	  <m>(D^T)^{-1} = (D^{-1})^T</m>.
 	  </p></li>
 
@@ -1053,7 +1051,7 @@
 		      -8 \amp -6 \amp -3 \\
 		      1 \amp 6 \amp -8
 		      \end{bmatrix}
-		      </m> and
+		      </m> dan
 		      <m>(AC)^T = \begin{bmatrix}
 		      -8 \amp 1 \\
 		      -6 \amp 6 \\
@@ -1064,9 +1062,9 @@
 		  </li>
 		  <li>
 		    <p>
-		      The product <m>A^TC^T</m> is not defined because
-		      <m>A^T</m> has two columns and <m>C^T</m> has
-		      three rows.
+		      Hasil kali <m>A^TC^T</m> tidak terdefinisi karena
+		      <m>A^T</m> memiliki dua kolom, sedangkan <m>C^T</m>
+		      memiliki tiga baris.
 		    </p>
 		  </li>
 		  <li>
@@ -1084,9 +1082,9 @@
 	    </li>
 	    <li>
 	      <p>
-		We have <m>DD^{-1} = I</m> so <m>(DD^{-1})^T =
+		Kita memiliki <m>DD^{-1} = I</m>, sehingga <m>(DD^{-1})^T =
 		(D^{-1})^TD^T = 
-		I^T=I</m>.  This means that <m>(D^T)^{-1} =
+		I^T=I</m>. Ini berarti bahwa <m>(D^T)^{-1} =
 		(D^{-1})^T</m>.
 	      </p>
 	    </li>
@@ -1097,22 +1095,20 @@
 
     </activity>
 	
-    <p> In spite of the fact that we are looking at some specific
-    examples, this activity demonstrates the following general
-    properties of the transpose, which may be verified with a little
-    effort. 
+    <p> Meskipun kita meninjau beberapa contoh khusus, aktivitas ini
+    memperlihatkan sifat-sifat umum transpos berikut, yang dapat
+    diverifikasi dengan sedikit upaya.
     </p>
 
     <assemblage xml:id="assemblage-prop-transpose">
-      <title> Properties of the transpose </title>
+      <title> Sifat-sifat transpos </title>
 
-      <p> Here are some properties of the matrix
-      transpose, expressed in terms of general matrices <m>A</m>,
-      <m>B</m>, and <m>C</m>.  We assume that <m>C</m> is a square
-      matrix. 
+      <p> Berikut adalah beberapa sifat transpos matriks, yang dinyatakan
+      dalam matriks umum <m>A</m>, <m>B</m>, dan <m>C</m>. Kita
+      mengasumsikan bahwa <m>C</m> adalah matriks persegi.
 
       <ul>
-	<li><p> If <m>A+B</m> is defined, then <m>(A+B)^T =
+	<li><p> Jika <m>A+B</m> terdefinisi, maka <m>(A+B)^T =
 	A^T+B^T</m>.
 	</p></li>
 
@@ -1124,11 +1120,11 @@
 	<li><p> <m>\det(C) = \det(C^T)</m>.
 	</p></li>
 
-	<li><p> If <m>AB</m> is defined, then <m>(AB)^T = B^TA^T</m>.
-	Notice that the order of the multiplication is reversed.
+	<li><p> Jika <m>AB</m> terdefinisi, maka <m>(AB)^T = B^TA^T</m>.
+	Perhatikan bahwa urutan perkaliannya dibalik.
 	</p></li>
 
-	<li><p> If <m>C</m> is invertible, then <m>(C^T)^{-1} =
+	<li><p> Jika <m>C</m> invertibel, maka <m>(C^T)^{-1} =
 	(C^{-1})^T</m>.
 	</p></li>
 
@@ -1136,54 +1132,55 @@
     </assemblage>
 
     <p>
-      There is one final property we wish to record though we will
-      wait until <xref ref="sec-svd-intro" /> to explain why it is
-      true.
+      Ada satu sifat terakhir yang ingin kita catat, meskipun kita akan
+      menunggu hingga <xref ref="sec-svd-intro" /> untuk menjelaskan
+      mengapa sifat tersebut benar.
     </p>
 
     <proposition xml:id="prop-col-row-rank">
       <statement>
         <p>
-	  For any matrix <m>A</m>, we have
+	  Untuk setiap matriks <m>A</m>, berlaku
 	  <md>\rank(A) = \rank(A^T)\text{.}</md>
         </p>
       </statement>
     </proposition>
 
     <p>
-      This proposition is important because it implies a relationship
-      between the dimensions of a subspace and its orthogonal
-      complement.  For instance, if <m>A</m> is an <m>m\times n</m>
-      matrix, we saw in <xref ref="sec-subspaces" /> that
-      <m>\dim\col(A) = \rank(A)</m> and <m>\dim\nul(A) =
+      Proposisi ini penting karena menyiratkan hubungan antara dimensi
+      suatu subruang dan komplemen ortogonalnya. Sebagai contoh, jika
+      <m>A</m> adalah matriks <m>m\times n</m>, kita telah melihat dalam
+      <xref ref="sec-subspaces" /> bahwa
+      <m>\dim\col(A) = \rank(A)</m> dan <m>\dim\nul(A) =
       n-\rank(A)</m>.
     </p>
 
     <p>
-      Now suppose that <m>W</m> is an <m>n</m>-dimensional subspace of
-      <m>\real^m</m> with basis
-      <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m>.  If we form the
-      <m>m\times n</m> matrix <m>A=\begin{bmatrix}\wvec_1 \amp \wvec_2
-      \amp \ldots \amp \wvec_n\end{bmatrix}</m>, then <m>\col(A) = W</m> so that
+      Sekarang misalkan <m>W</m> adalah subruang berdimensi <m>n</m>
+      dari <m>\real^m</m> dengan basis
+      <m>\wvec_1,\wvec_2,\ldots,\wvec_n</m>. Jika kita membentuk matriks
+      <m>m\times n</m> <m>A=\begin{bmatrix}\wvec_1 \amp \wvec_2
+      \amp \ldots \amp \wvec_n\end{bmatrix}</m>, maka
+      <m>\col(A) = W</m>, sehingga
       <md>
 	\rank(A) = \dim\col(A) = \dim W = n\text{.}
       </md>
     </p>
 
     <p>
-      The transpose <m>A^T</m> is an <m>n\times m</m> matrix having
-      <m>\rank(A^T) = \rank(A)= n</m>.  Since <m>W^\perp =
-      \nul(A^T)</m>, we have
+      Transpos <m>A^T</m> adalah matriks <m>n\times m</m> yang memenuhi
+      <m>\rank(A^T) = \rank(A)= n</m>. Karena <m>W^\perp =
+      \nul(A^T)</m>, kita memperoleh
       <md>
 	\dim W^\perp = \dim\nul(A^T) = m - \rank(A^T) = m-n =
 	m-\dim W\text{.}
       </md>
-      This explains the following proposition.
+      Hal ini menjelaskan proposisi berikut.
     </p>
 
     <proposition xml:id="prop-orthog-dim">
       <statement>
-	<p> If <m>W</m> is a subspace of <m>\real^m</m>, then
+	<p> Jika <m>W</m> adalah subruang dari <m>\real^m</m>, maka
 	<md>
 	  \dim W + \dim W^\perp = m\text{.}
 	</md>
@@ -1193,21 +1190,22 @@
 
     <example>
       <statement>
-	<p> In <xref ref="example-orthog-comp-line"/>, we
-	constructed the orthogonal complement of a line in
-	<m>\real^3</m>.  The dimension of the orthogonal complement
-	should be <m>3 - 1 = 2</m>, which explains why we found the
-	orthogonal complement to be a plane.
+	<p> Dalam <xref ref="example-orthog-comp-line"/>, kita
+	membangun komplemen ortogonal suatu garis di <m>\real^3</m>.
+	Dimensi komplemen ortogonal tersebut haruslah <m>3 - 1 = 2</m>,
+	yang menjelaskan mengapa kita memperoleh bidang sebagai komplemen
+	ortogonalnya.
 	</p>
       </statement>
     </example>
 
     <example>
       <statement>
-	<p> In <xref ref="example-orthog-comp-gen" />, we looked at
-	<m>W</m>, a <m>2</m>-dimensional subspace of <m>\real^5</m>
-	and found its orthogonal complement <m>W^\perp</m> to be a
-	<m>5-2=3</m>-dimensional subspace of <m>\real^5</m>.
+	<p> Dalam <xref ref="example-orthog-comp-gen" />, kita meninjau
+	<m>W</m>, suatu subruang berdimensi <m>2</m> dari
+	<m>\real^5</m>, dan memperoleh komplemen ortogonalnya
+	<m>W^\perp</m> sebagai subruang berdimensi <m>5-2=3</m>
+	dari <m>\real^5</m>.
 	</p>
       </statement>
     </example>
@@ -1218,33 +1216,34 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Suppose that <m>W</m> is a <m>5</m>-dimensional
-		subspace of <m>\real^9</m> and that <m>A</m> is a matrix whose
-		columns form a basis for <m>W</m>;  that is, <m>\col(A) =
+		Misalkan <m>W</m> adalah subruang berdimensi <m>5</m>
+		dari <m>\real^9</m> dan <m>A</m> adalah matriks yang
+		kolom-kolomnya membentuk basis bagi <m>W</m>; yaitu,
+		<m>\col(A) =
 		W</m>.
 		<ol marker="1.">
-		  <li><p> What is the shape of <m>A</m>? </p></li>
+		  <li><p> Berapakah ukuran <m>A</m>? </p></li>
 		  
-		  <li><p> What is the rank of <m>A</m>? </p></li>
+		  <li><p> Berapakah rank <m>A</m>? </p></li>
 		  
-		  <li><p> What is the shape of <m>A^T</m>? </p></li>
+		  <li><p> Berapakah ukuran <m>A^T</m>? </p></li>
 		  
-		  <li><p> What is the rank of <m>A^T</m>? </p></li>
+		  <li><p> Berapakah rank <m>A^T</m>? </p></li>
 		  
-		  <li><p> What is <m>\dim\nul(A^T)</m>?  </p></li>
+		  <li><p> Berapakah <m>\dim\nul(A^T)</m>? </p></li>
 		  
-		  <li><p> What is <m>\dim W^\perp</m>? </p></li>
+		  <li><p> Berapakah <m>\dim W^\perp</m>? </p></li>
 		  
-		  <li><p> How are the dimensions of <m>W</m> and
-		  <m>W^\perp</m> related? </p></li>
+		  <li><p> Bagaimana hubungan antara dimensi <m>W</m>
+		  dan <m>W^\perp</m>? </p></li>
 		</ol>
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Suppose that <m>W</m> is a subspace of <m>\real^4</m>
-		having basis
+		Misalkan <m>W</m> adalah subruang dari <m>\real^4</m>
+		yang memiliki basis
 		<md>
 		  \wvec_1 = \fourvec102{-1},\hspace{24pt}
 		  \wvec_2 = \fourvec{-1}2{-6}3.
@@ -1252,16 +1251,16 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      Find the dimensions <m>\dim W</m> and <m>\dim
+		      Tentukan dimensi <m>\dim W</m> dan <m>\dim
 		      W^\perp</m>.
 		    </p>
 		  </li>
 
 		  <li>
 		    <p>
-		      Find a basis for <m>W^\perp</m>.  It may be
-		      helpful to know that the Sage command
-		      <c>A.right_kernel()</c> produces a basis for
+		      Tentukan sebuah basis bagi <m>W^\perp</m>. Perlu
+		      diketahui bahwa perintah Sage
+		      <c>A.right_kernel()</c> menghasilkan basis bagi
 		      <m>\nul(A)</m>.
                     </p>
 		      <sage>
@@ -1272,9 +1271,9 @@
 
 		  <li>
 		    <p>
-		      Verify that each of the basis vectors you found
-		      for <m>W^\perp</m> are orthogonal to the basis
-		      vectors for <m>W</m>.
+		      Verifikasikan bahwa setiap vektor basis yang Anda
+		      peroleh bagi <m>W^\perp</m> ortogonal terhadap
+		      vektor-vektor basis bagi <m>W</m>.
 		    </p>
 		  </li>
 		</ol>
@@ -1337,13 +1336,13 @@
 		  </li>
 		  <li>
 		    <p>
-		    <m>\fourvec1{-1}01</m> and
+		    <m>\fourvec1{-1}01</m> dan
 		    <m>\fourvec0012</m> .
 		    </p>
 		  </li>
 		  <li>
-		    <p>Verify by computing the four dot
-		    products.
+		    <p>Verifikasikan dengan menghitung keempat hasil
+		    kali titik.
 		    </p>
 		  </li>
 		</ol>
@@ -1360,7 +1359,7 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      <m>A</m> is <m>9\times 5</m>.
+		      <m>A</m> berukuran <m>9\times 5</m>.
 		    </p>
 		  </li>
 		  <li>
@@ -1370,7 +1369,7 @@
 		  </li>
 		  <li>
 		    <p>
-		      <m>A^T</m> is <m>5\times 9</m>.
+		      <m>A^T</m> berukuran <m>5\times 9</m>.
 		    </p>
 		  </li>
 		  <li>
@@ -1390,8 +1389,8 @@
 		  </li>
 		  <li>
 		    <p>
-		      <m>\dim W + \dim W^\perp = 9 </m> since the
-		      subspaces live in <m>\real^9</m>.
+		      <m>\dim W + \dim W^\perp = 9 </m> karena kedua
+		      subruang berada di <m>\real^9</m>.
 		    </p>
 		  </li>
 		</ol>
@@ -1402,19 +1401,19 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      <m>\dim W = 2</m> so <m>\dim W^\perp =
+		      <m>\dim W = 2</m>, sehingga <m>\dim W^\perp =
 		      4-2=2</m>.
 		    </p>
 		  </li>
 		  <li>
-		    <p>A basis is
-		    <m>\vvec_1=\fourvec1{-1}01</m> and
+		    <p>Sebuah basis adalah
+		    <m>\vvec_1=\fourvec1{-1}01</m> dan
 		    <m>\vvec_2=\fourvec0012</m> .
 		    </p>
 		  </li>
 		  <li>
-		    <p>You can verify by computing the four dot
-		    products.
+		    <p>Anda dapat memverifikasinya dengan menghitung
+		    keempat hasil kali titik.
 		    </p>
 		  </li>
 		</ol>
@@ -1428,36 +1427,36 @@
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
     <p>
-      This section introduced the matrix transpose, its connection
-      to dot products, and its use in describing the orthogonal
-      complement of a subspace.
+      Bagian ini memperkenalkan transpos matriks, hubungannya dengan
+      hasil kali titik, dan penggunaannya untuk mendeskripsikan
+      komplemen ortogonal suatu subruang.
       <ul>
 	<li>
 	  <p>
-	    The columns of the matrix <m>A</m> are the rows of the
-	    matrix transpose <m>A^T</m>.
+	    Kolom-kolom matriks <m>A</m> adalah baris-baris matriks
+	    transpos <m>A^T</m>.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    The components of the product <m>A^T\xvec</m> are the dot
-	    products of <m>\xvec</m> with the columns of <m>A</m>.
+	    Komponen-komponen hasil kali <m>A^T\xvec</m> adalah hasil
+	    kali titik <m>\xvec</m> dengan kolom-kolom <m>A</m>.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    The orthogonal complement of the column space of
-	    <m>A</m> equals the null space of <m>A^T</m>;  that is,
+	    Komplemen ortogonal ruang kolom <m>A</m> sama dengan
+	    ruang nol <m>A^T</m>; yaitu,
 	    <m>\col(A)^\perp = \nul(A^T)</m>.
 	  </p>
 	</li>
 
 	<li>
-	  <p> If <m>W</m> is a subspace of <m>\real^p</m>, then
+	  <p> Jika <m>W</m> adalah subruang dari <m>\real^p</m>, maka
 	  <md>
 	    \dim W + \dim W^\perp = p.
 	  </md>
@@ -1468,39 +1467,40 @@
 
     <exercise component="proteus"
               label="ula-proteus-6-2-reasoning-with-transpose-orthog-comp">
-      <title>Reasoning about the matrix transpose and
-      orthogonality</title>
+      <title>Menalar tentang transpos matriks dan
+      ortogonalitas</title>
       <statement>
         <p>
           <ul>
             <li>
-              <p>If <m>A</m> is a <m>5\times 7</m> matrix, then
-              <m>A^T</m> has
-              <fillin answer="7" width="1" mode="math"/> rows and
-              <fillin answer="5" width="1" mode="math"/> columns.
+              <p>Jika <m>A</m> adalah matriks <m>5\times 7</m>, maka
+              <m>A^T</m> memiliki
+              <fillin answer="7" width="1" mode="math"/> baris dan
+              <fillin answer="5" width="1" mode="math"/> kolom.
               </p>
             </li>
             <li>
-              <p>If <m>W</m> is a <m>5</m>-dimensional subspace of
-              <m>\real^7</m>, then <m>W^\perp</m> is a
-              <fillin answer="2" width="1" mode="math"/>-dimensional subspace of
-              <m>\real^k</m> for <m>k=</m>
+              <p>Jika <m>W</m> adalah subruang berdimensi <m>5</m>
+              dari <m>\real^7</m>, maka <m>W^\perp</m> adalah subruang
+              berdimensi <fillin answer="2" width="1" mode="math"/> dari
+              <m>\real^k</m> dengan <m>k=</m>
               <fillin answer="7" width="1" mode="math"/>.
               </p>
             </li>
             <li>
-              <p>If <m>\xvec=\threevec{x_1}{x_2}{x_3}</m> is orthogonal
-              to <m>\threevec{-2}13</m>, then <m>-2x_1+x_2+3x_3 =</m>
+              <p>Jika <m>\xvec=\threevec{x_1}{x_2}{x_3}</m> ortogonal
+              terhadap <m>\threevec{-2}13</m>, maka
+              <m>-2x_1+x_2+3x_3 =</m>
               <fillin answer="0" width="1" mode="math"/>.
               </p>
             </li>
             <li>
-              <p>If <m>A=\begin{bmatrix}\vvec_1 \amp \vvec_2
-              \end{bmatrix}</m> and <m>A^T\xvec = \twovec{-2}4</m>,
-              then
+              <p>Jika <m>A=\begin{bmatrix}\vvec_1 \amp \vvec_2
+              \end{bmatrix}</m> dan <m>A^T\xvec = \twovec{-2}4</m>,
+              maka
               <m>\vvec_1\cdot\xvec = </m>
               <fillin answer="-2" width="1" mode="math"/>
-              and <m>\vvec_2\cdot\xvec = </m>
+              dan <m>\vvec_2\cdot\xvec = </m>
               <fillin answer="4" width="1" mode="math"/>.
               </p>
             </li>
@@ -1548,12 +1548,12 @@
 
     <exercise component="proteus"
               label="ula-proteus-6-2-vectors_in_W_and_W_perp">
-      <title>Determining whether vectors are in <m>W</m> or
+      <title>Menentukan apakah vektor berada di <m>W</m> atau
       <m>W^\perp</m></title>
       <statement>
-        <p>Let <m>W =
-        \laspan{\threevec{-1}{4}{-1}}</m>. Match
-        the following vectors with the responses. </p>
+        <p>Misalkan <m>W =
+        \laspan{\threevec{-1}{4}{-1}}</m>. Pasangkan
+        vektor-vektor berikut dengan tanggapan yang sesuai. </p>
       </statement>
       <cardsort>
         <match>
@@ -1564,7 +1564,7 @@
             <m>\threevec{-18}{72}{-18}</m>
           </premise>
           <response>
-            In <m>W</m> but not <m>W^\perp</m>.
+            Berada di <m>W</m>, tetapi tidak di <m>W^\perp</m>.
           </response>
         </match>
         <match>
@@ -1575,7 +1575,7 @@
             <m>\threevec{200}{100}{200}</m>
           </premise>
           <response>
-            In <m>W^\perp</m> but not <m>W</m>.
+            Berada di <m>W^\perp</m>, tetapi tidak di <m>W</m>.
           </response>
         </match>
         <match>
@@ -1583,7 +1583,7 @@
             <m>\threevec{1}{0}{1}</m>
           </premise>
           <response>
-            In neither <m>W</m> nor <m>W^\perp</m>.
+            Tidak berada di <m>W</m> maupun <m>W^\perp</m>.
           </response>
         </match>
         <match>
@@ -1591,35 +1591,34 @@
             <m>\threevec{0}{0}{0}</m>
           </premise>
           <response>
-            In both <m>W</m> and <m>W^\perp</m>.
+            Berada di <m>W</m> sekaligus <m>W^\perp</m>.
           </response>
         </match>
       </cardsort>
     </exercise>
 
     <exercise label="ula-proteus-6-2-intesectionorth-v1">
-      <title>Vectors in <m>W</m> and <m>W^\perp</m></title>
+      <title>Vektor di <m>W</m> dan <m>W^\perp</m></title>
       <statement>
-        <p>Can a nonzero vector be in both <m>W</m> and
-        <m>W^\perp</m>? Explain your thinking.</p>
+        <p>Dapatkah suatu vektor tak nol berada di <m>W</m> sekaligus
+        <m>W^\perp</m>? Jelaskan penalaran Anda.</p>
       </statement>
       <response />
     </exercise>
 
     <!--
     <exercise label="ula-proteus-6-2-complementofplane-v1">
-      <title>The complement of a plane</title>
+      <title>Komplemen suatu bidang</title>
       <statement>
-        <p>Look at <xref ref="fig-orthog-comps"/> and explain why the
-        orthogonal complement
-        of a line in <m>\real^2</m> is a line, but the orthogonal
-        complement of a plane in <m>\real^3</m> is a line (and not a
-        plane).
+        <p>Perhatikan <xref ref="fig-orthog-comps"/> dan jelaskan mengapa
+        komplemen ortogonal suatu garis di <m>\real^2</m> adalah garis,
+        sedangkan komplemen ortogonal suatu bidang di <m>\real^3</m>
+        adalah garis (dan bukan bidang).
         </p>
-        <p>You are talking to your friend who is in high school and
-        they see <xref ref="fig-orthog-comps" />. How do you explain
-        to your friend that the complement of <m>W</m> is a line in
-        <m>\real^3</m> and not a plane in <m>\real^3</m>?</p>
+        <p>Anda berbicara dengan teman yang masih bersekolah menengah,
+        lalu ia melihat <xref ref="fig-orthog-comps" />. Bagaimana Anda
+        menjelaskan kepadanya bahwa komplemen <m>W</m> adalah garis
+        di <m>\real^3</m>, bukan bidang di <m>\real^3</m>?</p>
 
       </statement>
       <response/>
@@ -1627,45 +1626,45 @@
     -->
     <exercise component="proteus"
               label="ula-proteus-6-2-determining-dims-of-col-and-nul">
-      <title>Dimensions of column spaces and null spaces</title>
+      <title>Dimensi ruang kolom dan ruang nol</title>
       <statement>
         <p>
-          Suppose that <m>A</m> is a <m>4\times 7</m> matrix with
+          Misalkan <m>A</m> adalah matriks <m>4\times 7</m> dengan
           <m>\rank(A)=3</m>.
           <ul>
             <li>
               <p>
-                <m>\col(A)</m> is a subspace of
-                <m>\real^k</m> for <m>k = </m>
+                <m>\col(A)</m> adalah subruang dari
+                <m>\real^k</m> dengan <m>k = </m>
                 <fillin answer="4" width="1" mode="math"/>
-                and <m>\dim \col(A) = </m>
+                dan <m>\dim \col(A) = </m>
                 <fillin answer="3"  width="1" mode="math"/>.
               </p>
             </li>
             <li>
               <p>
-                <m>\nul(A)</m> is a subspace of
-                <m>\real^k</m> for <m>k = </m>
+                <m>\nul(A)</m> adalah subruang dari
+                <m>\real^k</m> dengan <m>k = </m>
                 <fillin answer="7"  width="1" mode="math"/>
-                and <m>\dim \nul(A) = </m>
+                dan <m>\dim \nul(A) = </m>
                 <fillin answer="4"  width="1" mode="math"/>.
               </p>
             </li>
             <li>
               <p>
-                <m>\col(A^T)</m> is a subspace of
-                <m>\real^k</m> for <m>k = </m>
+                <m>\col(A^T)</m> adalah subruang dari
+                <m>\real^k</m> dengan <m>k = </m>
                 <fillin answer="7"  width="1" mode="math"/>
-                and <m>\dim \col(A^T) = </m>
+                dan <m>\dim \col(A^T) = </m>
                 <fillin answer="3"  width="1" mode="math"/>.
               </p>
             </li>
             <li>
               <p>
-                <m>\nul(A^T)</m> is a subspace of
-                <m>\real^k</m> for <m>k = </m>
+                <m>\nul(A^T)</m> adalah subruang dari
+                <m>\real^k</m> dengan <m>k = </m>
                 <fillin answer="4"  width="1" mode="math"/>
-                and <m>\dim \nul(A^T) = </m>
+                dan <m>\dim \nul(A^T) = </m>
                 <fillin answer="1"  width="1" mode="math"/>.
               </p>
             </li>
@@ -1718,17 +1717,17 @@
 
     <exercise component="proteus"
               label="ula-proteus-6-2-matching-vectors-col-nul">
-      <title>Placing vectors in subspaces</title>
+      <title>Menempatkan vektor dalam subruang</title>
 
       <statement>
-        <p>Suppose that
+        <p>Misalkan
         <m>A=\begin{bmatrix}
         2 \amp -1 \amp 4 \\
         1 \amp -2 \amp 5 \\
         2 \amp 1 \amp 0 \\
         \end{bmatrix}
-        </m>.  Place each vector on the left in its appropriate subspace
-        on the right.
+        </m>. Tempatkan setiap vektor di sebelah kiri ke dalam subruang
+        yang sesuai di sebelah kanan.
         </p>
       </statement>
 
@@ -1751,7 +1750,7 @@
         </match>
         <match>
           <premise><m>\threevec2{-1}4</m></premise>
-          <response>None of these subspaces</response>
+          <response>Tidak satu pun dari subruang ini</response>
         </match>
       </cardsort>
     </exercise>

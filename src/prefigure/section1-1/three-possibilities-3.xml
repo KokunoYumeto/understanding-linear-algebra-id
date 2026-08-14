@@ -7,12 +7,12 @@
     <line at="line3" endpoints="((-2,0),(0,-2))" stroke="blue" infinite="yes"/>
   </coordinates>
 
-  <annotations text="Three lines in the plane that have no common point of intersection">
+  <annotations text="Tiga garis pada bidang yang tidak memiliki titik potong bersama">
     <annotation ref="line1" 
-                text="The first line passes through zero negative one and has slope one"/>
+                text="Garis pertama melalui titik dengan x sama dengan nol dan y sama dengan negatif satu serta memiliki gradien satu"/>
     <annotation ref="line2"
-                text="The second line passes through the origin and has slope one half"/>
+                text="Garis kedua melalui titik asal dan memiliki gradien satu per dua"/>
     <annotation ref="line3"
-                text="The third line passes through zero negative two and has slope negative one."/>
+                text="Garis ketiga melalui titik dengan x sama dengan nol dan y sama dengan negatif dua serta memiliki gradien negatif satu."/>
   </annotations>
 </diagram>

@@ -5,11 +5,11 @@
   <exercise>
     <statement>
       <p>
-	For each of the following matrices, find the eigenvalues and a
-	basis for each eigenspace.  Determine whether the matrix is
-	diagonalizable and, if so, find a diagonalization.  Determine
-	whether the matrix is orthogonally diagonalizable and, if so,
-	find an orthogonal diagonalization.
+	Untuk setiap matriks berikut, tentukan nilai-nilai eigen dan sebuah
+	basis untuk setiap ruang eigen. Tentukan apakah matriks tersebut dapat
+	didiagonalisasi dan, jika ya, tentukan suatu diagonalisasinya. Tentukan
+	apakah matriks tersebut dapat didiagonalisasi secara ortogonal dan, jika
+	ya, tentukan suatu diagonalisasi ortogonal.
       </p>
       <sage>
 	<input>
@@ -68,7 +68,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Not diagonalizable
+	      Tidak dapat didiagonalisasi
 	    </p>
 	  </li>
 	  <li>
@@ -87,8 +87,7 @@
 	  </li>
 	  <li>
 	    <p>
-	      Diagonalizable, but not orthogonally
-	      diagonalizable.
+	      Dapat didiagonalisasi, tetapi tidak secara ortogonal.
 	      <md>
 		D = \begin{bmatrix}
 		4 \amp 0 \amp 0 \\
@@ -127,13 +126,13 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      This matrix is not diagonalizable because there is not a
-	      basis of <m>\real^2</m> consisting of eigenvectors.
+	      Matriks ini tidak dapat didiagonalisasi karena tidak terdapat
+	      basis <m>\real^2</m> yang terdiri atas vektor-vektor eigen.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      This matrix is symmetric so it is orthogonally diagonalizable:
+	      Matriks ini simetris sehingga dapat didiagonalisasi secara ortogonal:
 	      <md>
 		D = \begin{bmatrix}
 		1 \amp 0 \\
@@ -148,8 +147,7 @@
 	  </li>
 	  <li>
 	    <p>
-	      This matrix is diagonalizable but not orthogonally
-	      diagonalizable.
+	      Matriks ini dapat didiagonalisasi, tetapi tidak secara ortogonal.
 	      <md>
 		D = \begin{bmatrix}
 		4 \amp 0 \amp 0 \\
@@ -166,8 +164,8 @@
 	  </li>
 	  <li>
 	    <p>
-	      This matrix is symmetric so it's orthogonally
-	      diagonalizable.
+	      Matriks ini simetris sehingga dapat didiagonalisasi secara
+	      ortogonal.
 	      <md>
 		D = \begin{bmatrix}
 		6 \amp 0 \amp 0 \\
@@ -192,7 +190,7 @@
   <exercise>
     <statement>
       <p>
-	Consider the matrix 
+	Perhatikan matriks 
 	<m>
 	  A = 
 	  \begin{bmatrix}
@@ -201,8 +199,8 @@
 	  2 \amp 2 \amp 1 \\
 	  \end{bmatrix}
 	</m>
-	whose eigenvalues are <m>\lambda_1=5</m>,
-	<m>\lambda_2=-1</m>, and <m>\lambda_3 = -1</m>.
+	yang nilai-nilai eigennya adalah <m>\lambda_1=5</m>,
+	<m>\lambda_2=-1</m>, dan <m>\lambda_3 = -1</m>.
       </p>
       <sage>
 	<input>
@@ -213,27 +211,27 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Explain why <m>A</m> is orthogonally diagonalizable.
+	      Jelaskan mengapa <m>A</m> dapat didiagonalisasi secara ortogonal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find an orthonormal basis for the eigenspace <m>E_5</m>.
+	      Tentukan sebuah basis ortonormal untuk ruang eigen <m>E_5</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find a basis for the eigenspace <m>E_{-1}</m>.
+	      Tentukan sebuah basis untuk ruang eigen <m>E_{-1}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Now find an orthonormal basis for <m>E_{-1}</m>.
+	      Sekarang tentukan sebuah basis ortonormal untuk <m>E_{-1}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find matrices <m>D</m> and <m>Q</m> such that
+	      Tentukan matriks <m>D</m> dan <m>Q</m> sedemikian sehingga
 	      <m>A=QDQ^T</m>.
 	    </p>
 	  </li>
@@ -246,7 +244,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Because of the Spectral Theorem
+	      Berdasarkan Teorema Spektral
 	    </p>
 	  </li>
 	  <li>
@@ -257,13 +255,13 @@
 	  </li>
 	  <li>
 	    <p>
-	      <m>\vvec_1 = \threevec10{-1}</m> and
+	      <m>\vvec_1 = \threevec10{-1}</m> dan
 	      <m>\vvec_2=\threevec01{-1}</m>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>\uvec_2 = \threevec{1/\sqrt{2}}0{-1/\sqrt{2}}</m> and
+	      <m>\uvec_2 = \threevec{1/\sqrt{2}}0{-1/\sqrt{2}}</m> dan
 	      <m>\uvec_3 =
 	      \threevec{-1/\sqrt{6}}{2/\sqrt{6}}{-1/\sqrt{6}}</m>
 	    </p>
@@ -292,8 +290,8 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Since the matrix is symmetric, the Spectral Theorem says it
-	      is orthogonally diagonalizable.
+	      Karena matriks tersebut simetris, Teorema Spektral menyatakan bahwa
+	      matriks tersebut dapat didiagonalisasi secara ortogonal.
 	    </p>
 	  </li>
 	  <li>
@@ -304,13 +302,13 @@
 	  </li>
 	  <li>
 	    <p>
-	      <m>\vvec_1 = \threevec10{-1}</m> and
+	      <m>\vvec_1 = \threevec10{-1}</m> dan
 	      <m>\vvec_2=\threevec01{-1}</m>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>\uvec_2 = \threevec{1/\sqrt{2}}0{-1/\sqrt{2}}</m> and
+	      <m>\uvec_2 = \threevec{1/\sqrt{2}}0{-1/\sqrt{2}}</m> dan
 	      <m>\uvec_3 =
 	      \threevec{-1/\sqrt{6}}{2/\sqrt{6}}{-1/\sqrt{6}}</m> 
 	    </p>
@@ -341,8 +339,8 @@
   <exercise>
     <statement>
       <p>
-	Find an orthogonal diagonalization, if one exists, for the
-	following matrices.
+	Tentukan suatu diagonalisasi ortogonal, jika ada, untuk
+	matriks-matriks berikut.
       </p>
       <sage>
 	<input>
@@ -410,8 +408,8 @@
 	  </li>
 	  <li>
 	    <p>
-	      Not orthogonally
-	      diagonalizable
+	      Tidak dapat didiagonalisasi secara
+	      ortogonal
 	    </p>
 	  </li>
 	  <li>
@@ -456,8 +454,8 @@
 	  </li>
 	  <li>
 	    <p>
-	      This matrix is not symmetric so it is not orthogonally
-	      diagonalizable.
+	      Matriks ini tidak simetris sehingga tidak dapat didiagonalisasi
+	      secara ortogonal.
 	    </p>
 	  </li>
 	  <li>
@@ -488,37 +486,37 @@
   <exercise>
     <statement>
       <p>
-	Suppose that <m>A</m> is an <m>m\times n</m> matrix and that
+	Misalkan <m>A</m> adalah matriks <m>m\times n</m> dan
 	<m>B=A^TA</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Explain why <m>B</m> is orthogonally diagonalizable.
+	      Jelaskan mengapa <m>B</m> dapat didiagonalisasi secara ortogonal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Explain why <m>\vvec\cdot(B\vvec) = \len{A\vvec}^2</m>.
+	      Jelaskan mengapa <m>\vvec\cdot(B\vvec) = \len{A\vvec}^2</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Suppose that <m>\uvec</m> is an eigenvector of <m>B</m>
-	      with associated eigenvalue <m>\lambda</m> and that
-	      <m>\uvec</m> has unit length.  Explain why <m>\lambda =
+	      Misalkan <m>\uvec</m> adalah vektor eigen <m>B</m>
+	      dengan nilai eigen terkait <m>\lambda</m> dan
+	      <m>\uvec</m> memiliki panjang satu. Jelaskan mengapa <m>\lambda =
 	      \len{A\uvec}^2</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Explain why the eigenvalues of <m>B</m> are nonnegative.
+	      Jelaskan mengapa nilai-nilai eigen <m>B</m> taknegatif.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>C</m> is the covariance matrix associated to a
-	      demeaned dataset, explain why the eigenvalues of
-	      <m>C</m> are nonnegative.
+	      Jika <m>C</m> adalah matriks kovarians yang terkait dengan suatu
+	      himpunan data terpusat, jelaskan mengapa nilai-nilai eigen
+	      <m>C</m> taknegatif.
 	    </p>
 	  </li>
 	</ol>
@@ -530,7 +528,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>B</m> is symmetric
+	      <m>B</m> simetris
 	    </p>
 	  </li>
 	  <li>
@@ -563,9 +561,9 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Because <m>B^T = (A^TA)^T = A^TA = B</m>, the matrix
-	      <m>B</m> is symmetric and hence orthogonally
-	      diagonalizable.
+	      Karena <m>B^T = (A^TA)^T = A^TA = B</m>, matriks
+	      <m>B</m> simetris sehingga dapat didiagonalisasi secara
+	      ortogonal.
 	    </p>
 	  </li>
 	  <li>
@@ -582,14 +580,14 @@
 	  </li>
 	  <li>
 	    <p>
-	      Because <m>\lambda=|A\uvec|^2 \geq 0</m>.
+	      Hal ini berlaku karena <m>\lambda=|A\uvec|^2 \geq 0</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      In the same way, <m>C=\frac1N AA^T</m> so that
+	      Dengan cara yang sama, <m>C=\frac1N AA^T</m> sehingga
 	      <m>\uvec\cdot(C\uvec) = \frac1N(A^T\uvec)\cdot(A^T\uvec)
-	      = \frac1N |A^T\uvec|^2</m>.  Therefore, <m>\lambda =
+	      = \frac1N |A^T\uvec|^2</m>. Oleh karena itu, <m>\lambda =
 	      \frac1N|A^T\uvec|^2</m>. 
 	    </p>
 	  </li>
@@ -603,47 +601,47 @@
   <exercise>
     <statement>
       <p>
-	Suppose that you have the data points
+	Misalkan diberikan titik-titik data
 	<md>
 	  (2,0), (2,3), (4,1), (3,2), (4,4).
 	</md>
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find the demeaned data points.
+	      Tentukan titik-titik data terpusat.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the total variance <m>V</m> of the dataset.
+	      Tentukan varians total <m>V</m> dari himpunan data tersebut.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the variance in the direction <m>\evec_1 =
+	      Tentukan varians pada arah <m>\evec_1 =
 	      \twovec10</m> 
-	      and the 
-	      variance in the direction <m>\evec_2=\twovec01</m>.
+	      dan
+	      varians pada arah <m>\evec_2=\twovec01</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Project the demeaned data points onto the line defined
-	      by <m>\vvec_1=\twovec21</m> and find the variance of
-	      these projected points.
+	      Proyeksikan titik-titik data terpusat ke garis yang ditentukan
+	      oleh <m>\vvec_1=\twovec21</m>, lalu tentukan varians
+	      titik-titik hasil proyeksi tersebut.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Project the demeaned data points onto the line defined by
-	      <m>\vvec_2=\twovec1{-2}</m> and find the variance of
-	      these projected points.
+	      Proyeksikan titik-titik data terpusat ke garis yang ditentukan oleh
+	      <m>\vvec_2=\twovec1{-2}</m>, lalu tentukan varians
+	      titik-titik hasil proyeksi tersebut.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      How and why are the results of from the last two parts
-	      related to the total variance?
+	      Bagaimana hasil dari dua bagian terakhir berkaitan dengan varians
+	      total, dan mengapa hubungan itu berlaku?
 	    </p>
 	  </li>
 	</ol>
@@ -668,7 +666,7 @@
 	</li>
 	<li>
 	  <p>
-	    <m>V_{\evec_1} = 4/5</m> and <m>V_{\evec_2} = 2</m>
+	    <m>V_{\evec_1} = 4/5</m> dan <m>V_{\evec_2} = 2</m>
 	  </p>
 	</li>
 	<li>
@@ -678,13 +676,12 @@
 	</li>
 	<li>
 	  <p>
-	    <m>36/24</m>
+	    <m>36/25</m>
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    The variances add to the toal
-	    variance.
+	    Jumlah kedua varians tersebut sama dengan varians total.
 	  </p>
 	</li>
       </ol>
@@ -708,25 +705,25 @@
 	</li>
 	<li>
 	  <p>
-	    <m>V_{\evec_1} = 4/5</m> and <m>V_{\evec_2} = 2</m>
+	    <m>V_{\evec_1} = 4/5</m> dan <m>V_{\evec_2} = 2</m>
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    Let <m>\uvec_1</m> be the unit vector parallel to
-	    <m>\vvec_1</m> so that <m>V_{\uvec_1} = 34/25</m>.
+	    Misalkan <m>\uvec_1</m> adalah vektor satuan yang sejajar dengan
+	    <m>\vvec_1</m>. Dengan demikian, <m>V_{\uvec_1} = 34/25</m>.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    Let <m>\uvec_2</m> be the unit vector parallel to
-	    <m>\vvec_2</m> so that <m>V_{\uvec_2} = 36/25</m>.
+	    Misalkan <m>\uvec_2</m> adalah vektor satuan yang sejajar dengan
+	    <m>\vvec_2</m>. Dengan demikian, <m>V_{\uvec_2} = 36/25</m>.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    The vectors are parallel so the variances add to the toal
-	    variance.
+	    Kedua vektor tersebut ortogonal sehingga jumlah varians pada kedua
+	    arah itu sama dengan varians total.
 	  </p>
 	</li>
       </ol>
@@ -739,8 +736,8 @@
   <exercise>
     <statement>
       <p>
-	Suppose you have six 2-dimensional data points arranged in the
-	matrix
+	Misalkan terdapat enam titik data berdimensi dua yang disusun dalam
+	matriks
 	<md>
 	  \begin{bmatrix}
 	  2 \amp 0 \amp 4 \amp 4 \amp 5 \amp 3 \\
@@ -750,21 +747,21 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find the matrix <m>A</m> of demeaned data points and
-	      plot the points in <xref ref="ex-demean-plot"/>.
+	      Tentukan matriks <m>A</m> yang memuat titik-titik data terpusat dan
+	      gambarkan titik-titik tersebut pada <xref ref="ex-demean-plot"/>.
             </p>
 	      <figure xml:id="ex-demean-plot">
                 <caption>
-		  A plot for the demeaned data points.
+		  Plot titik-titik data terpusat.
 		</caption>
 		<image width="50%">
                   <shortdescription>
-                    A standard coordinate grid and set of axes.
+                    Kisi koordinat dan sepasang sumbu standar.
                   </shortdescription>
                   <description>
-                    <p>A standard <m>1\times1</m> coordinate grid
-                    and set of axes.  The horizontal and vertical
-                    ranges run from <m>-4</m> to <m>4</m>.</p>
+                    <p>Kisi koordinat standar dengan petak berukuran
+                    <m>1\times1</m> dan sepasang sumbu. Rentang horizontal
+                    dan vertikal membentang dari <m>-4</m> hingga <m>4</m>.</p>
                   </description>
                   <prefigure xmlns="https://prefigure.org"
                              label="pf-empty-4-ex-7-1">
@@ -775,25 +772,24 @@
 	  </li>
 	  <li>
 	    <p>
-	      Construct the covariance matrix <m>C</m> and explain why
-	      you know that it is orthogonally diagonalizable.
+	      Bentuklah matriks kovarians <m>C</m> dan jelaskan mengapa matriks
+	      tersebut dapat didiagonalisasi secara ortogonal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find an orthogonal diagonalization of <m>C</m>.
+	      Tentukan suatu diagonalisasi ortogonal dari <m>C</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Sketch the lines corresponding to the two eigenvectors
-	      on the plot above.
+	      Sketsalah garis-garis yang bersesuaian dengan kedua vektor eigen
+	      pada plot di atas.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the variances in the directions of the
-	      eigenvectors.  
+	      Tentukan varians pada arah kedua vektor eigen.
 	    </p>
 	  </li>
 	</ol>
@@ -836,13 +832,13 @@
 	  <li>
 	    <p>
 	      <m>\uvec_1=\twovec{0.63}{0.77}</m>
-	      and <m>\uvec_2=\twovec{0.77}{-0.63}</m>.
+	      dan <m>\uvec_2=\twovec{0.77}{-0.63}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
 	      <m>V_{\uvec_1}=5.72</m>
-	      and <m>V_{\uvec_2} = 0.62</m>
+	      dan <m>V_{\uvec_2} = 0.62</m>
 	    </p>
 	  </li>
 	</ol>
@@ -864,9 +860,8 @@
 	      <m>C=\begin{bmatrix}
 	      8/3 \amp 5/2 \\
 	      5/2 \amp 11/3
-	      \end{bmatrix}</m> is orthonally diagonalizable because
-	      it is 
-	      symmetric.
+	      \end{bmatrix}</m> dapat didiagonalisasi secara ortogonal karena
+	      matriks tersebut simetris.
 	    </p>
 	  </li>
 	  <li>
@@ -885,14 +880,14 @@
 	  </li>
 	  <li>
 	    <p>
-	      Sketch the lines defined by <m>\twovec{0.63}{0.77}</m>
-	      and <m>\twovec{0.77}{-0.63}</m>.
+	      Sketsalah garis-garis yang ditentukan oleh <m>\twovec{0.63}{0.77}</m>
+	      dan <m>\twovec{0.77}{-0.63}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The variances are the eigenvalues <m>\lambda_1=5.72</m>
-	      and <m>\lambda_2 = 0.62</m>
+	      Variansnya adalah nilai-nilai eigen <m>\lambda_1=5.72</m>
+	      dan <m>\lambda_2 = 0.62</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -906,21 +901,21 @@
   <exercise>
     <statement>
       <p>
-	Suppose that <m>C</m> is the covariance matrix of a demeaned
-	dataset.
+	Misalkan <m>C</m> adalah matriks kovarians dari suatu himpunan
+	data terpusat.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Suppose that <m>\uvec</m> is an eigenvector of <m>C</m>
-	      with associated 
-	      eigenvalue <m>\lambda</m> and that <m>\uvec</m> has unit
-	      length.  Explain why <m>V_{\uvec} = \lambda</m>.
+	      Misalkan <m>\uvec</m> adalah vektor eigen <m>C</m>
+	      dengan nilai eigen terkait <m>\lambda</m> dan <m>\uvec</m>
+	      memiliki panjang satu. Jelaskan mengapa
+	      <m>V_{\uvec} = \lambda</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Suppose that the covariance matrix of a demeaned dataset can
-	      be written as <m>C=QDQ^T</m> where
+	      Misalkan matriks kovarians suatu himpunan data terpusat dapat
+	      ditulis sebagai <m>C=QDQ^T</m>, dengan
 	      <md>
 		Q = \begin{bmatrix} \uvec_1 \amp \uvec_2 \end{bmatrix},
 		\hspace{24pt}
@@ -929,14 +924,14 @@
 		0 \amp 0 \\
 		\end{bmatrix}.
 	      </md>
-	      What is <m>V_{\uvec_2}</m>?  What does this tell you
-	      about the demeaned data?
+	      Berapakah <m>V_{\uvec_2}</m>? Apa yang dapat disimpulkan
+	      tentang data terpusat tersebut?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Explain why the total variance of a dataset equals the
-	      sum of the eigenvalues of the covariance matrix.
+	      Jelaskan mengapa varians total suatu himpunan data sama dengan
+	      jumlah nilai-nilai eigen matriks kovariansnya.
 	    </p>
 	  </li>
 	</ol>
@@ -970,7 +965,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The variance is <m>V_{\uvec} = \uvec\cdot(C\uvec) =
+	      Variansnya adalah <m>V_{\uvec} = \uvec\cdot(C\uvec) =
 	      \lambda\uvec\cdot\uvec = \lambda</m>.
 	    </p>
 	  </li>
@@ -994,38 +989,38 @@
   <exercise>
     <statement>
       <p>
-	Determine whether the following statements are true or false
-	and explain your thinking.
+	Tentukan apakah pernyataan-pernyataan berikut benar atau salah,
+	lalu jelaskan alasan Anda.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      If <m>A</m> is an invertible, orthogonally
-	      diagonalizable matrix, then so is <m>A^{-1}</m>.
+	      Jika <m>A</m> adalah matriks yang dapat dibalik dan dapat
+	      didiagonalisasi secara ortogonal, maka <m>A^{-1}</m> juga demikian.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>\lambda=2+i</m> is an eigenvalue of <m>A</m>, then
-	      <m>A</m> cannot be orthogonally diagonalizable.
+	      Jika <m>\lambda=2+i</m> adalah nilai eigen <m>A</m>, maka
+	      <m>A</m> tidak dapat didiagonalisasi secara ortogonal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If there is a basis for <m>\real^m</m> consisting of
-	      eigenvectors of <m>A</m>, then <m>A</m> is orthogonally
-	      diagonalizable.
+	      Jika terdapat basis <m>\real^m</m> yang terdiri atas
+	      vektor-vektor eigen <m>A</m>, maka <m>A</m> dapat didiagonalisasi
+	      secara ortogonal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>\uvec</m> and <m>\vvec</m> are eigenvectors of a
-	      symmetric matrix associated to eigenvalues -2 and 3,
-	      then <m>\uvec\cdot\vvec=0</m>.
+	      Jika <m>\uvec</m> dan <m>\vvec</m> adalah vektor-vektor eigen suatu
+	      matriks simetris yang terkait dengan nilai eigen -2 dan 3,
+	      maka <m>\uvec\cdot\vvec=0</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>A</m> is a square matrix, then
+	      Jika <m>A</m> adalah matriks persegi, maka
 	      <m>\uvec\cdot(A\vvec) = (A\uvec)\cdot\vvec</m>.
 	    </p>
 	  </li>
@@ -1038,27 +1033,27 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      True.
+	      Benar.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True.
+	      Benar.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False.
+	      Salah.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True.
+	      Benar.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False.
+	      Salah.
 	    </p>
 	  </li>
 	</ol>
@@ -1069,36 +1064,36 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      True.  If <m>A=QDQ^T</m> is invertible, then the
-	      eigenvalues are nonzero, which means that <m>D</m> is
-	      invertible.  Therefore, <m>A^{-1} =
-	      (Q^T)^{-1}D^{-1}Q^{-1} = QD^{-1}Q^T</m>, which says that
-	      <m>A^{-1}</m> is orthogonally diagonalizable.
+	      Benar. Jika <m>A=QDQ^T</m> dapat dibalik, maka nilai-nilai
+	      eigennya taknol, yang berarti bahwa <m>D</m> dapat dibalik.
+	      Oleh karena itu, <m>A^{-1} =
+	      (Q^T)^{-1}D^{-1}Q^{-1} = QD^{-1}Q^T</m>, yang menunjukkan bahwa
+	      <m>A^{-1}</m> dapat didiagonalisasi secara ortogonal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True.  In this case, there cannot be a basis for
-	      <m>\real^m</m> consisting of eigenvalues of <m>A</m> so
-	      <m>A</m> is not diagonalizable.
+	      Benar. Dalam kasus ini, tidak mungkin terdapat basis
+	      <m>\real^m</m> yang terdiri atas vektor-vektor eigen <m>A</m>,
+	      sehingga <m>A</m> tidak dapat didiagonalisasi.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False.  This condition implies that <m>A</m> is
-	      diagonalizable, but it may not be orthogonally
-	      diagonalizable.
+	      Salah. Syarat ini menyiratkan bahwa <m>A</m> dapat
+	      didiagonalisasi, tetapi belum tentu dapat didiagonalisasi secara
+	      ortogonal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True.  The eigenvectors of a symmetric matrix associated
-	      to different eigenvalues are orthogonal.
+	      Benar. Vektor-vektor eigen suatu matriks simetris yang terkait
+	      dengan nilai-nilai eigen berbeda saling ortogonal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False.  This is only true if <m>A</m> is symmetric.
+	      Salah. Pernyataan ini hanya benar jika <m>A</m> simetris.
 	    </p>
 	  </li>
 	</ol>
@@ -1111,15 +1106,15 @@
   <exercise>
     <statement>
       <p>
-	Suppose that <m>A</m> is a noninvertible, symmetric
-	<m>3\times3</m> matrix having eigenvectors
+	Misalkan <m>A</m> adalah matriks simetris <m>3\times3</m> yang
+	tidak dapat dibalik dan memiliki vektor-vektor eigen
 	<md>
 	  \vvec_1 = \threevec2{-1}2,\hspace{24pt}
 	  \vvec_2 = \threevec141
 	</md>
-	and associated eigenvalues <m>\lambda_1 = 20</m> and
+	dengan nilai-nilai eigen terkait <m>\lambda_1 = 20</m> dan
 	<m>\lambda_2 = -4</m>. 
-	Find matrices <m>Q</m> and <m>D</m> such that <m>A =
+	Tentukan matriks <m>Q</m> dan <m>D</m> sedemikian sehingga <m>A =
 	QDQ^T</m>. 
       </p>
     </statement>
@@ -1142,13 +1137,13 @@
     </answer>
     <solution>
       <p>
-	Since <m>A</m> is not invertible, the third eigenvalue must be
-	zero:  <m>\lambda_3=0</m>.  Also, an eigenvector associated to
-	<m>\lambda_3</m> must be orthogonal to both <m>\vvec_1</m> and
-	<m>\vvec_2</m>.  We can find such a vector by finding
-	<m>\nul(B^T)</m> where
-	<m>B=\begin{bmatrix}\vvec_1\amp\vvec_2\end{bmatrix}</m>. This
-	leads to
+	Karena <m>A</m> tidak dapat dibalik, nilai eigen ketiganya harus
+	nol: <m>\lambda_3=0</m>. Selain itu, vektor eigen yang terkait dengan
+	<m>\lambda_3</m> harus ortogonal terhadap <m>\vvec_1</m> maupun
+	<m>\vvec_2</m>. Kita dapat memperoleh vektor semacam itu dengan mencari
+	<m>\nul(B^T)</m>, dengan
+	<m>B=\begin{bmatrix}\vvec_1\amp\vvec_2\end{bmatrix}</m>. Hal ini
+	menghasilkan
 	<md>
 	  D = \begin{bmatrix}
 	  20 \amp 0 \amp 0 \\
@@ -1170,25 +1165,25 @@
   <exercise>
     <statement>
       <p>
-	Suppose that <m>W</m> is a plane in <m>\real^3</m> and that
-	<m>P</m> is the <m>3\times3</m> matrix that projects vectors
-	orthogonally onto <m>W</m>.
+	Misalkan <m>W</m> adalah suatu bidang dalam <m>\real^3</m> dan
+	<m>P</m> adalah matriks <m>3\times3</m> yang memproyeksikan vektor
+	secara ortogonal ke <m>W</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Explain why <m>P</m> is orthogonally
-	      diagonalizable.
+	      Jelaskan mengapa <m>P</m> dapat didiagonalisasi secara
+	      ortogonal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      What are the eigenvalues of <m>P</m>?
+	      Apa saja nilai eigen <m>P</m>?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Explain the relationship between the eigenvectors of
-	      <m>P</m> and the plane <m>W</m>.
+	      Jelaskan hubungan antara vektor-vektor eigen <m>P</m> dan
+	      bidang <m>W</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -1200,17 +1195,17 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>P</m> is symmetric
+	      <m>P</m> simetris
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      0 or 1
+	      0 atau 1
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The eigenspaces <m>E_1=W</m> and <m>E_0=W^{\perp}</m>
+	      Ruang-ruang eigennya adalah <m>E_1=W</m> dan <m>E_0=W^{\perp}</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -1221,24 +1216,24 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      If <m>Q</m> is a <m>3\times2</m> matrix whose columns
-	      are an orthonormal basis for <m>W</m>, then
-	      <m>P=QQ^T</m>.  This means that <m>P^T=(Q^T)^TQ^T = QQ^T
-	      = P</m> so <m>P</m> is symmetric and hence orthogonally
-	      diagonalizable.
+	      Jika <m>Q</m> adalah matriks <m>3\times2</m> yang kolom-kolomnya
+	      membentuk basis ortonormal bagi <m>W</m>, maka
+	      <m>P=QQ^T</m>. Ini berarti bahwa <m>P^T=(Q^T)^TQ^T = QQ^T
+	      = P</m>, sehingga <m>P</m> simetris dan karenanya dapat
+	      didiagonalisasi secara ortogonal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>\vvec</m> is in <m>W</m>, then <m>P\vvec=\vvec</m>
-	      and if <m>\vvec</m> is in <m>W^\perp</m>, then
-	      <m>P\vvec=0</m>.  This means that the eigenvalues of
-	      <m>P</m> are either 0 or 1.
+	      Jika <m>\vvec</m> berada dalam <m>W</m>, maka
+	      <m>P\vvec=\vvec</m>, dan jika <m>\vvec</m> berada dalam
+	      <m>W^\perp</m>, maka <m>P\vvec=0</m>. Ini berarti bahwa nilai-nilai
+	      eigen <m>P</m> adalah 0 atau 1.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The eigenspaces <m>E_1=W</m> and <m>E_0=W^{\perp}</m>
+	      Ruang-ruang eigennya adalah <m>E_1=W</m> dan <m>E_0=W^{\perp}</m>.
 	    </p>
 	  </li>
 	</ol>

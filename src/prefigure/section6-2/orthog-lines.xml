@@ -17,13 +17,13 @@
     </label>
   </coordinates>
 
-  <annotations text="A line L in the plane and its orthogonal complement">
-    <annotation ref="axes" text="A set of axes"/>
-    <annotation ref="v" text="A vector v"/>
-    <annotation ref="line-1" text="The line L defined by v">
+  <annotations text="Garis L pada bidang dan komplemen ortogonalnya">
+    <annotation ref="axes" text="Sepasang sumbu koordinat"/>
+    <annotation ref="v" text="Vektor v"/>
+    <annotation ref="line-1" text="Garis L yang didefinisikan oleh v">
       <annotation ref="line-1-label"/>
     </annotation>
-    <annotation ref="line-2" text="The orthogonal complement to the line L">
+    <annotation ref="line-2" text="Komplemen ortogonal garis L">
       <annotation ref="line-2-label"/>
     </annotation>
   </annotations>

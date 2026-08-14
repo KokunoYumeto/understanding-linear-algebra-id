@@ -18,14 +18,14 @@
     </label>
   </coordinates>
 
-  <annotations text="A line L is defined by a vector w.  We would like to find the vector on the line that is closest to the vector b, which is not on the line">
-    <annotation ref="grid" text="The coordinate grid and axes">
+  <annotations text="Garis L didefinisikan oleh vektor w. Kita ingin mencari vektor pada garis tersebut yang paling dekat dengan vektor b, yang tidak terletak pada garis">
+    <annotation ref="grid" text="Kisi dan sumbu koordinat">
       <annotation ref="axes"/>
     </annotation>
-    <annotation ref="L" text="The line L consists of all scalar multiples of w">
+    <annotation ref="L" text="Garis L terdiri atas semua kelipatan skalar w">
       <annotation ref="L-label"/>
-      <annotation ref="v" text="The vector w"/>
+      <annotation ref="v" text="Vektor w"/>
     </annotation>
-    <annotation ref="b" text="The vector b is not on the line"/>
+    <annotation ref="b" text="Vektor b tidak terletak pada garis"/>
   </annotations>
 </diagram>

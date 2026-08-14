@@ -1,106 +1,174 @@
-# <!-- Managed automatically by PreTeXt authoring tools -->
-# (delete the above line to manage this file manually)
+name: Validate Indonesian Chapter 1
 
-name: PreTeXt-CLI Actions
-on:
-    # Runs on pull requests
-    pull_request:
-        branches: ["*"]
-    # Runs on pushes to main
-    push:
-        branches: ["main"]
-    # Runs on demand
-    workflow_dispatch:
+"on":
+  pull_request:
+  push:
+    branches:
+      - main
+      - codex/id-id-main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
-        container: oscarlevin/pretext:full
+  validate-id-chapter1:
+    name: Generate, validate, and build id-ID Chapter 1
+    runs-on: ubuntu-latest
+    # `full` OCI index as resolved and content-digest-verified on 2026-08-13.
+    container: oscarlevin/pretext@sha256:a7302e7211cf91e25ae5bebf9f7c64b250aab5cffd6df7c14a563f0070c3b309
+    timeout-minutes: 90
 
-        steps:
-            - name: Checkout source
-              uses: actions/checkout@v4
+    steps:
+      - name: Checkout source
+        # actions/checkout v4.4.0
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
-            - name: install deps
-              run: pip install -r requirements.txt
+      - name: Install and verify pinned Python requirements
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip --version
+          python -m pip install --disable-pip-version-check --requirement requirements.txt
+          python -m pip check
+          python - <<'PY'
+          import importlib.metadata
 
-            - name: install local ptx files
-              run: pretext --version
+          expected = {"pretext": "2.39.0", "prefig": "0.7.2"}
+          actual = {name: importlib.metadata.version(name) for name in expected}
+          if actual != expected:
+              raise SystemExit(f"Pinned runtime mismatch: expected {expected}, found {actual}")
+          print(f"Pinned runtime verified: {actual}")
+          PY
+          test "$(pretext --version)" = "2.39.0"
 
-            - name: build deploy targets
-              run: |
-                version="$(pretext --version)"
-                major="$(echo $version | cut -d '.' -f 1)"
-                minor="$(echo $version | cut -d '.' -f 2)"
-                if [ "$major" -ge 2 -a "$minor" -ge 5 ]; then
-                    echo "PreTeXt version is 2.5 or greater; using new build command"
-                    pretext build --deploys
-                else
-                    echo "PreTeXt version is less than 2.5, using old build command"
-                    pretext build
-                fi
-            - name: stage deployment
-              run: pretext deploy --stage-only
+      - name: Bootstrap and verify the id-ID locale
+        run: python scripts/bootstrap_pretext_id_locale.py
 
-            - name: Bundle output/stage as artifact
-              uses: actions/upload-artifact@v4
-              with:
-                  name: deploy
-                  path: output/stage
+      - name: Bootstrap and verify PreFigure 0.7.2
+        run: python scripts/bootstrap_prefigure_072.py
 
-    deploy-cloudflare:
-        runs-on: ubuntu-latest
-        needs: build
-        if: vars.CLOUDFLARE_PROJECT_NAME != ''
-        permissions:
-          contents: read
-          deployments: write
+      - name: Generate raw Chapter 1 PreFigure assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf ci-qa
+          mkdir -p ci-qa
+          if [[ -d logs ]]; then
+            find logs -maxdepth 1 -type f -printf '%f\n' | LC_ALL=C sort > ci-qa/logs-before.txt
+          else
+            : > ci-qa/logs-before.txt
+          fi
 
-        steps:
-            - name: Download artifact
-              uses: actions/download-artifact@v4
-              with:
-                  name: deploy
-                  path: deploy
-            - name: Create 404.html
-              run: echo "404 page not found" >> deploy/404.html
-            - name: Publish to Cloudflare
-              uses: cloudflare/pages-action@v1
-              with:
-                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-                  projectName: ${{ vars.CLOUDFLARE_PROJECT_NAME }}
-                  gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-                  branch:  ${{ github.head_ref || github.ref_name }}
-                  directory: deploy
+          pretext generate --target html-id-chapter1 --force prefigure 2>&1 \
+            | tee ci-qa/prefigure-console.log
 
-    deploy-ghpages:
-        runs-on: ubuntu-latest
-        needs: build
-        if: vars.PTX_ENABLE_DEPLOY_GHPAGES == 'yes' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-        permissions:
-            contents: read
-            pages: write
-            id-token: write
-        concurrency:
-            group: "page"
-            cancel-in-progress: false
-        environment:
-            name: github-pages
-            url: ${{ steps.deployment.outputs.page_url }}
-        steps:
-            - name: Download website artifact
-              uses: actions/download-artifact@v4
-              with:
-                  name: deploy
-                  path: deploy
-            - name: Setup GitHub Pages
-              id: check
-              uses: actions/configure-pages@v4
-            - name: Upload artifact
-              uses: actions/upload-pages-artifact@v3
-              with:
-                  path: deploy
-            - name: Deploy to Github Pages
-              id: deployment
-              uses: actions/deploy-pages@v4
+          if [[ ! -d logs ]]; then
+            echo "PreTeXt did not create its logs directory." >&2
+            exit 1
+          fi
+          find logs -maxdepth 1 -type f -printf '%f\n' | LC_ALL=C sort > ci-qa/logs-after.txt
+          mapfile -t new_logs < <(comm -13 ci-qa/logs-before.txt ci-qa/logs-after.txt)
+          if [[ ${#new_logs[@]} -ne 1 ]]; then
+            printf 'Expected exactly one new PreTeXt log; found %s: %s\n' \
+              "${#new_logs[@]}" "${new_logs[*]-}" >&2
+            exit 1
+          fi
+          cp -- "logs/${new_logs[0]}" ci-qa/prefigure-pretext.log
+          test -s ci-qa/prefigure-console.log
+          test -s ci-qa/prefigure-pretext.log
+
+      - name: Test the postprocessor against the raw fixture
+        run: python scripts/test_postprocess_prefigure_id.py
+
+      - name: Postprocess generated PreFigure assets
+        run: python scripts/postprocess_prefigure_id.py
+
+      - name: Verify the exact postprocessed asset state
+        run: python scripts/postprocess_prefigure_id.py --check-only
+
+      - name: Run Chapter 1 PreFigure QA
+        run: |
+          python scripts/qa_prefigure_chapter1.py \
+            --console-log ci-qa/prefigure-console.log \
+            --pretext-log ci-qa/prefigure-pretext.log \
+            --manifest ci-qa/prefigure-manifest.json
+
+      - name: Build Indonesian Chapter 1 HTML without regeneration
+        run: pretext build html-id-chapter1 --no-generate
+
+      - name: Build Indonesian Chapter 1 PDF without regeneration
+        run: pretext build pdf-id-chapter1 --no-generate
+
+      - name: Verify the exact bounded reader outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          html_root=output/html-id-chapter1
+          pdf_root=output/pdf-id-chapter1
+
+          expected_html=(
+            chap1.html
+            frontmatter-4.html
+            frontmatter-6.html
+            frontmatter-7.html
+            frontmatter-8.html
+            frontmatter.html
+            id-edition-notice.html
+            index.html
+            sec-expect.html
+            sec-finding-solutions.html
+            sec-pivots.html
+            sec-sage-introduction.html
+            ula-id-chapter1.html
+          )
+
+          test -d "$html_root"
+          mapfile -t actual_html < <(
+            find "$html_root" -maxdepth 1 -type f -name '*.html' -printf '%f\n' \
+              | LC_ALL=C sort
+          )
+          if [[ ${#actual_html[@]} -ne ${#expected_html[@]} ]]; then
+            printf 'Expected %s top-level HTML files; found %s.\n' \
+              "${#expected_html[@]}" "${#actual_html[@]}" >&2
+            printf 'Actual HTML files: %s\n' "${actual_html[*]-}" >&2
+            exit 1
+          fi
+          for index in "${!expected_html[@]}"; do
+            if [[ "${actual_html[$index]}" != "${expected_html[$index]}" ]]; then
+              printf 'HTML output set mismatch at index %s: expected %s, found %s.\n' \
+                "$index" "${expected_html[$index]}" "${actual_html[$index]}" >&2
+              exit 1
+            fi
+            test -s "$html_root/${expected_html[$index]}"
+          done
+
+          test -d "$pdf_root"
+          mapfile -d '' -t actual_pdfs < <(
+            find "$pdf_root" -maxdepth 1 -type f -name '*.pdf' -print0
+          )
+          if [[ ${#actual_pdfs[@]} -ne 1 ]]; then
+            printf 'Expected exactly one bounded PDF; found %s.\n' \
+              "${#actual_pdfs[@]}" >&2
+            exit 1
+          fi
+          if [[ "${actual_pdfs[0]}" != "$pdf_root/ula-id-chapter1.pdf" ]]; then
+            printf 'Unexpected PDF path: %s\n' "${actual_pdfs[0]}" >&2
+            exit 1
+          fi
+          test -s "${actual_pdfs[0]}"
+
+      - name: Recheck postprocessed assets after both builds
+        run: python scripts/postprocess_prefigure_id.py --check-only
+
+      - name: Upload bounded reader artifacts
+        # actions/upload-artifact v4.6.2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: understanding-linear-algebra-id-chapter1
+          path: |
+            output/html-id-chapter1
+            output/pdf-id-chapter1/*.pdf
+            ci-qa
+          if-no-files-found: error
+          include-hidden-files: true

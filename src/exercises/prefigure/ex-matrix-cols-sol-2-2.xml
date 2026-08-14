@@ -11,7 +11,7 @@
     <axes decorations="no"/>
     <vector at="v1" v="v1" stroke="#808080" alignment="se"
             clear-background="yes">
-      <m>A\twovec10</m>
+      <m>A\twovec{1}{0}</m>
     </vector>
     <vector at="v2" v="v2" stroke="#808080" alignment="nw"
             clear-background="yes">
@@ -21,13 +21,21 @@
             clear-background="yes">
       <m>\bvec</m>
     </vector>
-    <vector v="2*v1+3*v2" stroke="black" alignment="east"
+    <vector at="a23" v="2*v1+3*v2" stroke="black" alignment="east"
             clear-background="yes">
-      <m>A\twovec23</m>
+      <m>A\twovec{2}{3}</m>
     </vector>
-    <vector v="-3*v2" stroke="black" alignment="east"
+    <vector at="a0m3" v="-3*v2" stroke="black" alignment="east"
             clear-background="yes">
-      <m>A\twovec0{-3}</m>
+      <m>A\twovec{0}{-3}</m>
     </vector>
   </coordinates>
+  <annotations text="Kisi kombinasi linear kolom v satu dan v dua dari matriks A, beserta vektor b dan tiga hasil kali matriks-vektor yang diminta.">
+    <annotation ref="grid" text="Kisi kombinasi linear dari v satu dan v dua"/>
+    <annotation ref="v1" text="Vektor A kali vektor dengan komponen satu dan nol, sama dengan v satu"/>
+    <annotation ref="v2" text="Vektor v dua"/>
+    <annotation ref="b" text="Vektor b, sama dengan negatif tiga v satu dikurangi tiga v dua"/>
+    <annotation ref="a23" text="Vektor A kali vektor dengan komponen dua dan tiga, sama dengan dua v satu ditambah tiga v dua"/>
+    <annotation ref="a0m3" text="Vektor A kali vektor dengan komponen nol dan negatif tiga, sama dengan negatif tiga v dua"/>
+  </annotations>
 </diagram>

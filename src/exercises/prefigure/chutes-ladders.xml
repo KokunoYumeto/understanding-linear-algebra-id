@@ -39,37 +39,37 @@
     </path>
   </coordinates>
 
-  <annotations text="Our version of Chutes and Ladders has eight positions with one ladder and one chute">
+  <annotations text="Versi permainan Ular Tangga ini memiliki delapan petak dengan satu tangga dan satu peluncur">
     <annotation ref="box-1"
-                text="This position labeled one is an ordinary position">
+                text="Petak berlabel satu ini adalah petak biasa">
       <annotation ref="label-1"/>
     </annotation>
     <annotation ref="box-2"
-                text="If we land on this position, we take the ladder three positions to the right to position four">
+                text="Jika berhenti di petak ini, kita menaiki tangga tiga petak ke kanan hingga petak empat">
       <annotation ref="path-2-5"/>
     </annotation>
     <annotation ref="box-3"
-                text="This position labeled two is an ordinary position">
+                text="Petak berlabel dua ini adalah petak biasa">
       <annotation ref="label-3"/>
     </annotation>
     <annotation ref="box-4"
-                text="This position labeled three is an ordinary position">
+                text="Petak berlabel tiga ini adalah petak biasa">
       <annotation ref="label-4"/>
     </annotation>
     <annotation ref="box-5"
-                text="This position labeled four is an ordinary position">
+                text="Petak berlabel empat ini adalah petak biasa">
       <annotation ref="label-5"/>
     </annotation>
     <annotation ref="box-6"
-                text="This position labeled five is an ordinary position">
+                text="Petak berlabel lima ini adalah petak biasa">
       <annotation ref="label-6"/>
     </annotation>
     <annotation ref="box-7"
-                text="If we land on this position, we take the chute back down to position one">
+                text="Jika berhenti di petak ini, kita menuruni peluncur kembali ke petak satu">
       <annotation ref="path-7-1"/>
     </annotation>
     <annotation ref="box-8"
-                text="This position labeled six is an ordinary position">
+                text="Petak berlabel enam ini adalah petak biasa">
       <annotation ref="label-8"/>
     </annotation>
   </annotations>

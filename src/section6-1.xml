@@ -2,31 +2,31 @@
 
 <section xml:id="sec-dot-product"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title> The dot product  </title>
+  <title> Hasil kali titik  </title>
 
   <introduction>
     <p>
-      Although we originally introduced vectors as a way to gain
-      geometric insight into systems of linear equations, we have yet
-      to leverage all the geometric information available from this
-      perspective.  In this section, we introduce a simple algebraic
-      operation, known as the <em>dot product</em>, that helps us
-      measure the length of vectors and the angle formed by a pair of
-      vectors.
+      Meskipun pada awalnya kita memperkenalkan vektor sebagai sarana untuk
+      memperoleh pemahaman geometris tentang sistem persamaan linear, kita
+      belum memanfaatkan seluruh informasi geometris yang tersedia dari
+      sudut pandang ini.  Dalam bagian ini, kita memperkenalkan suatu operasi
+      aljabar sederhana yang dikenal sebagai <em>hasil kali titik</em>. Operasi
+      ini membantu kita mengukur panjang vektor dan sudut yang dibentuk oleh
+      sepasang vektor.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
-    <p>For two-dimensional vectors <m>\vvec</m> and <m>\wvec</m>,
-    their dot product <m>\vvec\cdot\wvec</m> is the scalar defined to
-    be
+    <p>Untuk vektor dua dimensi <m>\vvec</m> dan <m>\wvec</m>,
+    hasil kali titik keduanya, <m>\vvec\cdot\wvec</m>, adalah skalar yang
+    didefinisikan sebagai
     <md>
       \vvec\cdot\wvec = \twovec{v_1}{v_2}\cdot\twovec{w_1}{w_2} =
       v_1w_1 + v_2w_2\text{.}
     </md>
-    For instance,
+    Sebagai contoh,
     <md>
       \twovec{2}{-3}\cdot\twovec{4}{1} = 2\cdot 4 + (-3)\cdot 1 = 5.
     </md>
@@ -35,7 +35,7 @@
     <exploration label="ula-preview-6-1">
       <task label="ula-preview-6-1-a">
         <statement>
-	  <p> Compute the dot product
+	  <p> Hitung hasil kali titik
 	  <md>\twovec{3}{4}\cdot\twovec{2}{-2}\text{.}
 	  </md>
 	  </p>
@@ -51,22 +51,22 @@
 
       <task label="ula-preview-6-1-b">
         <statement>
-	  <p> Sketch the vector <m>\vvec=\twovec{3}{4}</m> below.  Then
-	  use the Pythagorean theorem to find the length of
-          <m>\vvec</m>.</p>
+	  <p> Gambarkan vektor <m>\vvec=\twovec{3}{4}</m> di bawah ini.
+	  Kemudian gunakan teorema Pythagoras untuk mencari panjang
+	  <m>\vvec</m>.</p>
 	  <figure>
 	    <caption>
-	      Sketch the vector <m>\vvec</m> and find its length.
+	      Gambarkan vektor <m>\vvec</m> dan cari panjangnya.
 	    </caption>
 	    <sidebyside width="50%">
 	      <image>
                 <shortdescription>
-                  A coordinate grid and set of axes.
+                  Kisi koordinat dan sepasang sumbu.
                 </shortdescription>
                 <description>
-                  <p>A <m>1\times1</m> standard coordinate grid and
-                  set of labelled axes.  The horizontal and vertical
-                  ranges run from <m>-6</m> to <m>6</m>.</p>
+                  <p>Kisi koordinat baku <m>1\times1</m> beserta
+                  sumbu-sumbu berlabel. Rentang horizontal dan vertikal
+                  membentang dari <m>-6</m> hingga <m>6</m>.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-empty-6-6-1-1">
@@ -79,33 +79,33 @@
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The length of <m>\vvec</m> is 5.
+	    Panjang <m>\vvec</m> adalah 5.
 	  </p>
         </solution>
       </task>
 
       <task label="ula-preview-6-1-c">
         <statement>
-	  <p> Compute the dot product <m>\vvec\cdot\vvec</m>.  How
-	  is the dot product related to the length of <m>\vvec</m>?
+	  <p> Hitung hasil kali titik <m>\vvec\cdot\vvec</m>. Bagaimana
+	  hubungan hasil kali titik ini dengan panjang <m>\vvec</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    <m>\vvec\cdot\vvec = 25</m>, which is the square of
-	    the length of <m>\vvec</m>.
+	    <m>\vvec\cdot\vvec = 25</m>, yaitu kuadrat panjang
+	    <m>\vvec</m>.
 	  </p>
         </solution>
       </task>
 
       <task label="ula-preview-6-1-d">
         <statement>
-	  <p> Remember that the matrix <m>\mattwo0{-1}10</m>
-	  represents the matrix transformation that rotates vectors
-	  counterclockwise by <m>90^\circ</m>.  Beginning with the vector
-	  <m>\vvec = \twovec34</m>, find <m>\wvec</m>, the result
-	  of rotating <m>\vvec</m> by <m>90^\circ</m>, and sketch it above.
+	  <p> Ingat bahwa matriks <m>\mattwo0{-1}10</m>
+	  menyatakan transformasi matriks yang merotasi vektor
+	  sebesar <m>90^\circ</m> berlawanan arah jarum jam. Dengan bertolak dari
+	  vektor <m>\vvec = \twovec34</m>, cari <m>\wvec</m>, yaitu hasil
+	  rotasi <m>\vvec</m> sebesar <m>90^\circ</m>, lalu gambarkan di atas.
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -118,7 +118,7 @@
 
       <task label="ula-preview-6-1-e">
         <statement>
-	  <p> What is the dot product <m>\vvec\cdot\wvec</m>?
+	  <p> Berapakah hasil kali titik <m>\vvec\cdot\wvec</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -131,9 +131,9 @@
 
       <task label="ula-preview-6-1-f">
         <statement>
-	  <p> Suppose that <m>\vvec=\twovec ab</m>.  Find the
-	  vector <m>\wvec</m> that results from rotating <m>\vvec</m>
-	  by <m>90^\circ</m> and find the dot product
+	  <p> Misalkan <m>\vvec=\twovec ab</m>. Cari vektor
+	  <m>\wvec</m> yang diperoleh dengan merotasi <m>\vvec</m>
+	  sebesar <m>90^\circ</m>, lalu cari hasil kali titik
 	  <m>\vvec\cdot\wvec</m>.  </p>
         </statement>
         <response component="rs-preview"/>
@@ -146,15 +146,15 @@
 
       <task label="ula-preview-6-1-g">
         <statement>
-	  <p> Suppose that <m>\vvec</m> and <m>\wvec</m> are two
-	  perpendicular vectors.  What do you think their dot product
-	  <m>\vvec\cdot\wvec</m> is?
+	  <p> Misalkan <m>\vvec</m> dan <m>\wvec</m> adalah dua
+	  vektor yang saling tegak lurus. Menurut Anda, berapakah hasil kali
+	  titik keduanya, <m>\vvec\cdot\wvec</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The dot product should be zero.
+	    Hasil kali titiknya seharusnya nol.
 	  </p>
         </solution>
       </task>
@@ -162,14 +162,14 @@
       <task component="rs-preview">
         <query label="ula-preview-6-1-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -177,8 +177,8 @@
       <task component="rs-preview"
             label="ula-preview-6-1-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa
+          lebih yakin memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -186,11 +186,11 @@
   </subsection>
 
   <subsection>
-    <title> The geometry of the dot product </title>
+    <title> Geometri hasil kali titik </title>
 
-    <p> <idx> dot product </idx>
-      The dot product is defined, more generally, for any two
-      <m>m</m>-dimensional vectors:
+    <p> <idx> hasil kali titik </idx>
+      Secara lebih umum, hasil kali titik didefinisikan untuk sebarang dua
+      vektor berdimensi <m>m</m>:
       <md>
 	\vvec\cdot\wvec =
 	\left[
@@ -206,16 +206,17 @@
 	\right]
 	= v_1w_1 + v_2w_2 + \ldots + v_mw_m\text{.}
       </md>
-      The important thing to remember is that the dot product will
-      produce a scalar.  In other words, the two vectors are combined in
-      such a way as to create a number, and, as we'll see, this number
-      conveys useful geometric information.
+      Hal penting yang perlu diingat adalah bahwa hasil kali titik
+      menghasilkan suatu skalar. Dengan kata lain, kedua vektor digabungkan
+      sedemikian rupa sehingga menghasilkan sebuah bilangan dan, seperti yang
+      akan kita lihat, bilangan ini menyampaikan informasi geometris yang
+      berguna.
     </p>
 
     <example>
       <statement>
-	<p> We compute the dot product between two
-	four-dimensional vectors as
+	<p> Kita menghitung hasil kali titik antara dua
+	vektor empat dimensi sebagai
 	<md>
 	  \left[
 	  \begin{array}{c}
@@ -235,19 +236,19 @@
     </example>
     
     <assemblage>
-      <title> Properties of dot products </title>
-      <p> As with ordinary multiplication, the dot product enjoys some
-      familiar algebraic properties, such as commutativity and
-      distributivity.  More specifically, it doesn't matter in which order
-      we compute the dot product of two vectors:
+      <title> Sifat-sifat hasil kali titik </title>
+      <p> Seperti perkalian biasa, hasil kali titik memiliki beberapa
+      sifat aljabar yang sudah dikenal, seperti komutativitas dan
+      distributivitas. Secara khusus, urutan penghitungan hasil kali titik
+      dua vektor tidak berpengaruh:
       <md>
 	\vvec\cdot\wvec = \wvec\cdot\vvec\text{.}
       </md>
-      If <m>s</m> is a scalar, we have
+      Jika <m>s</m> adalah skalar, kita memperoleh
       <md>
 	(s\vvec)\cdot\wvec = s(\vvec\cdot\wvec)\text{.}
       </md>
-      We may also distribute the dot product across linear combinations:
+      Kita juga dapat mendistribusikan hasil kali titik pada kombinasi linear:
       <md>
 	(c_1\vvec_1+c_2\vvec_2)\cdot\wvec = c_1\vvec_1\cdot\wvec +
 	c_2\vvec_2\cdot\wvec\text{.}
@@ -257,8 +258,8 @@
 
     <example>
       <statement>
-	<p> Suppose that <m>\vvec_1\cdot\wvec = 4</m> and
-	<m>\vvec_2\cdot\wvec = -7</m>.  Then
+	<p> Misalkan <m>\vvec_1\cdot\wvec = 4</m> dan
+	<m>\vvec_2\cdot\wvec = -7</m>. Maka
 	<md>
 	  \begin{aligned}
 	  (2\vvec_1)\cdot\wvec \amp {}={} 2(\vvec_1\cdot\wvec) =
@@ -272,32 +273,30 @@
       </statement>
     </example>
 
-    <p> The most important property of the dot product, and
-    the real reason for our interest in it, is that it gives us
-    geometric information about vectors and their relationship to one
-    another.  Let's first think about the length of a vector by
-    looking at the vector <m>\vvec = \twovec32</m> as shown in <xref
+    <p> Sifat terpenting hasil kali titik, sekaligus alasan sebenarnya
+    kita menaruh perhatian padanya, ialah bahwa operasi ini memberikan
+    informasi geometris tentang vektor dan hubungan antarvektor. Mari
+    terlebih dahulu memikirkan panjang sebuah vektor dengan mengamati
+    vektor <m>\vvec = \twovec32</m> seperti ditunjukkan dalam <xref
     ref="fig-dot-length" />
     </p>
 
     <figure xml:id="fig-dot-length">
-      <caption> The vector <m>\vvec=\twovec32</m>.
+      <caption> Vektor <m>\vvec=\twovec32</m>.
       </caption>
       <image width="50%">
         <shortdescription>
-          A two dimensional vector against a coordinate grid and set
-          of axes.
+          Vektor dua dimensi pada kisi koordinat beserta sumbu-sumbunya.
         </shortdescription>
         <description>
-          <p>The vector <m>\vvec=\twovec32</m> shown against a
-          <m>1\times1</m> coordinate grid and set of axes.  From the
-          tip of the vector at the point <m>(3,2)</m>, there is a
-          vertical line segment drawn to the horizontal axis and a
-          horizontal line segment drawn to the vertical axis.  Along
-          with the coordinate axes, these line segments form two
-          right triangles whose legs have length <m>3</m> and
-          <m>2</m> and whose shared hypotenuse is the vector
-          <m>\vvec</m>.</p>
+          <p>Vektor <m>\vvec=\twovec32</m> ditampilkan pada kisi
+          koordinat <m>1\times1</m> beserta sumbu-sumbunya. Dari ujung
+          vektor di titik <m>(3,2)</m>, sebuah ruas garis vertikal ditarik
+          ke sumbu horizontal dan sebuah ruas garis horizontal ditarik ke
+          sumbu vertikal. Bersama sumbu-sumbu koordinat, ruas-ruas garis ini
+          membentuk dua segitiga siku-siku yang sisi-sisi tegaknya memiliki
+          panjang <m>3</m> dan <m>2</m>, dengan vektor <m>\vvec</m>
+          sebagai hipotenusa bersama.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-dot-length">
@@ -307,41 +306,41 @@
     </figure>
 
     <p>
-      We may find the length of this vector using the Pythagorean
-      theorem since the vector forms the hypotenuse of a right triangle
-      having a horizontal leg of length 3 and a vertical leg of length
-      2.  The length of <m>\vvec</m>, which we denote as
-      <m>\len{\vvec}</m>, is therefore <m>\len{\vvec} = \sqrt{3^2 +
-      2^2} = \sqrt{13}</m>.  Now notice that the dot product of
-      <m>\vvec</m> with itself is
+      Kita dapat mencari panjang vektor ini dengan teorema Pythagoras karena
+      vektor tersebut membentuk hipotenusa sebuah segitiga siku-siku yang
+      memiliki sisi horizontal sepanjang 3 dan sisi vertikal sepanjang 2.
+      Karena itu, panjang <m>\vvec</m>, yang kita nyatakan dengan
+      <m>\len{\vvec}</m>, adalah <m>\len{\vvec} = \sqrt{3^2 +
+      2^2} = \sqrt{13}</m>. Sekarang perhatikan bahwa hasil kali titik
+      <m>\vvec</m> dengan dirinya sendiri adalah
       <md>\vvec\cdot\vvec = 3(3) + 2(2) = 13 = \len{\vvec}^2</md>.
-      This is true in general;  that is, we have
+      Hal ini berlaku secara umum; yaitu,
       <md>
 	\vvec\cdot\vvec = \len{\vvec}^2\text{.}
       </md>
     </p>
 
-    <p> More than that, the dot product of two vectors records
-    information about the angle between them.  Consider <xref
+    <p> Lebih dari itu, hasil kali titik dua vektor menyimpan
+    informasi tentang sudut di antara keduanya. Perhatikan <xref
     ref="fig-dot-angle" />.
     </p>
 
     <figure xml:id="fig-dot-angle">
       <caption>
-	The dot product <m>\vvec\cdot\wvec</m> measures the angle  
+	Hasil kali titik <m>\vvec\cdot\wvec</m> mengukur sudut
 	<m>\theta</m>.
       </caption>
       <image width="50%">
         <shortdescription>
-          Two vectors, the angle between them, and their vector difference.
+          Dua vektor, sudut di antaranya, dan selisih vektornya.
         </shortdescription>
         <description>
-          <p>Two vectors <m>\vvec</m> and <m>\wvec</m> are shown
-          along with the angle <m>\theta</m> between them.  Between
-          the tips of the two vectors is drawn the vector
-          <m>\wvec-\vvec</m>.  The three vectors form a triangle
-          with <m>\theta</m> being an interior angle whose opposite side
-          is formed by <m>\wvec-\vvec</m>.</p>
+          <p>Dua vektor <m>\vvec</m> dan <m>\wvec</m> ditampilkan
+          bersama sudut <m>\theta</m> di antara keduanya. Di antara
+          ujung kedua vektor digambar vektor <m>\wvec-\vvec</m>.
+          Ketiga vektor itu membentuk segitiga, dengan <m>\theta</m>
+          sebagai sudut dalam yang sisi di hadapannya dibentuk oleh
+          <m>\wvec-\vvec</m>.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-dot-angle">
@@ -350,7 +349,7 @@
       </image>
     </figure>
 
-    <p> To see this, we will apply the Law of Cosines, which says that
+    <p> Untuk melihat hal ini, kita akan menerapkan Aturan Kosinus, yang menyatakan
     <md>
       \begin{aligned}
       \len{\wvec-\vvec}^2 \amp = \len{\vvec}^2 + \len{\wvec}^2 -
@@ -365,27 +364,26 @@
       \vvec\cdot\wvec \amp = \len{\vvec}\len{\wvec}\cos\theta \\
       \end{aligned}
     </md>
-    The upshot of this reasoning is that
+    Kesimpulan dari penalaran ini adalah
     <md>
       \vvec\cdot\wvec = \len{\vvec}\len{\wvec}\cos\theta\text{.}
     </md>
     </p>
 
-    <p> To summarize:
+    <p> Ringkasnya:
     </p>
 
     <assemblage>
-      <title> Geometric properties of the dot product </title>
+      <title> Sifat-sifat geometris hasil kali titik </title>
 
-      <p> The dot product gives us the following geometric
-      information:
+      <p> Hasil kali titik memberikan informasi geometris berikut:
       <md>
 	\begin{aligned}
 	\vvec\cdot\vvec\amp = \len{\vvec}^2 \\
 	\vvec\cdot\wvec\amp = \len{\vvec}\len{\wvec}\cos\theta \\
 	\end{aligned}
       </md>
-      where <m>\theta</m> is the angle between <m>\vvec</m> and
+      dengan <m>\theta</m> sebagai sudut antara <m>\vvec</m> dan
       <m>\wvec</m>.
       </p>
     </assemblage>
@@ -395,23 +393,23 @@
 	<p>
 	  <ol marker="a.">
 	    <li>
-	      <p> Sketch the vectors <m>\vvec=\twovec32</m> and
-	      <m>\wvec=\twovec{-1}3</m> using <xref
+	      <p> Gambarkan vektor <m>\vvec=\twovec32</m> dan
+	      <m>\wvec=\twovec{-1}3</m> menggunakan <xref
 	      ref="fig-dot-empty" />.
 	      </p>
 	
 	      <figure xml:id="fig-dot-empty">
 		<caption>
-		  Sketch the vectors <m>\vvec</m> and <m>\wvec</m> here.
+		  Gambarkan vektor <m>\vvec</m> dan <m>\wvec</m> di sini.
 		</caption>
 		<image width="50%">
                   <shortdescription>
-                    A coordinate grid and set of axes.
+                    Kisi koordinat dan sepasang sumbu.
                   </shortdescription>
                   <description>
-                    <p>A <m>1\times1</m> standard coordinate grid
-                    and set of coordinate axes.  The horizontal and
-                    vertical ranges both run from <m>-4</m> to
+                    <p>Kisi koordinat baku <m>1\times1</m> beserta
+                    sumbu-sumbu koordinat. Rentang horizontal dan
+                    vertikal sama-sama membentang dari <m>-4</m> hingga
                     <m>4</m>.</p>
                   </description>
                   <prefigure xmlns="https://prefigure.org"
@@ -423,42 +421,42 @@
 	      </figure>
 	    </li>
 	    
-	    <li><p> Find the lengths <m>\len{\vvec}</m> and
-	    <m>\len{\wvec}</m> using the dot product. </p></li>
+	    <li><p> Cari panjang <m>\len{\vvec}</m> dan
+	    <m>\len{\wvec}</m> menggunakan hasil kali titik. </p></li>
 	    
-	    <li><p> Find the dot product <m>\vvec\cdot\wvec</m> and use it
-	    to find the angle between <m>\vvec</m> and
+	    <li><p> Cari hasil kali titik <m>\vvec\cdot\wvec</m>, lalu gunakan
+	    hasilnya untuk mencari sudut antara <m>\vvec</m> dan
 	    <m>\wvec</m>.
 	    </p></li>
 	    
-	    <li><p> Consider the vector <m>\xvec = \twovec{-2}{3}</m>.
-	    Include it in your sketch in <xref ref="fig-dot-empty" /> and
-	    find the angle between <m>\vvec</m> and <m>\xvec</m>.
+	    <li><p> Perhatikan vektor <m>\xvec = \twovec{-2}{3}</m>.
+	    Sertakan vektor ini dalam gambar Anda di <xref ref="fig-dot-empty" />
+	    dan cari sudut antara <m>\vvec</m> dan <m>\xvec</m>.
 	    </p></li>
 	    
-	    <li><p> If two vectors are perpendicular, what can you say
-	    about their dot product?  Explain your thinking.
+	    <li><p> Jika dua vektor saling tegak lurus, apa yang dapat Anda
+	    katakan tentang hasil kali titik keduanya? Jelaskan penalaran Anda.
 	    </p></li>
 	    
-	    <li><p> For what value of <m>k</m> is the vector
-	    <m>\twovec6k</m> perpendicular to <m>\wvec</m>?
+	    <li><p> Untuk nilai <m>k</m> berapakah vektor
+	    <m>\twovec6k</m> tegak lurus terhadap <m>\wvec</m>?
 	    </p></li>
 	    
-	    <li><p> Sage can be used to find lengths of vectors and their
-	    dot products.  For instance, if <c>v</c> and <c>w</c> are
-	    vectors, then <c>v.norm()</c> gives the length of <c>v</c> and
-	    <c>v * w</c> gives <m>\vvec\cdot\wvec</m>.</p>
+	    <li><p> Sage dapat digunakan untuk mencari panjang vektor dan
+	    hasil kali titiknya. Sebagai contoh, jika <c>v</c> dan <c>w</c>
+	    adalah vektor, maka <c>v.norm()</c> memberikan panjang <c>v</c>,
+	    sedangkan <c>v * w</c> memberikan <m>\vvec\cdot\wvec</m>.</p>
 	    
-	    <p> Suppose that
+	    <p> Misalkan
 	    <md>
 	      \vvec=\fourvec203{-2}, \hspace{24pt}
 	      \wvec=\fourvec1{-3}41\text{.}
 	    </md>
-	    Use the Sage cell below to find <m>\len{\vvec}</m>,
-	    <m>\len{\wvec}</m>, <m>\vvec\cdot\wvec</m>, and the angle
-	    between <m>\vvec</m> and <m>\wvec</m>.  You may use
-	    <c>arccos</c> to find the angle's measure expressed in
-	    radians.</p>
+	    Gunakan sel Sage di bawah ini untuk mencari <m>\len{\vvec}</m>,
+	    <m>\len{\wvec}</m>, <m>\vvec\cdot\wvec</m>, dan sudut antara
+	    <m>\vvec</m> dan <m>\wvec</m>. Anda dapat menggunakan
+	    <c>arccos</c> untuk mencari besar sudut yang dinyatakan dalam
+	    radian.</p>
 	    <sage>
 	    </sage>
 	    </li>
@@ -479,7 +477,7 @@
 
 	    <li>
 	      <p>
-		<m>\len{\vvec} = \sqrt{13}</m> and <m>\len{\wvec} =
+		<m>\len{\vvec} = \sqrt{13}</m> dan <m>\len{\wvec} =
 		\sqrt{10}</m>.
 	      </p>
 	    </li>
@@ -488,6 +486,7 @@
 	      <p>
 		<m>
 		  \theta =
+		  \arccos\left(\frac{\vvec\cdot\wvec}{\len{\vvec}\len{\wvec}}\right)
 		  = 52.1^\circ.
 		</m>
 	      </p>
@@ -496,14 +495,15 @@
 	      <p>
 		<m>
 		  \theta =
+		  \arccos\left(\frac{\vvec\cdot\xvec}{\len{\vvec}\len{\xvec}}\right)
 		  = 90^\circ.
 		</m>
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Their dot product
-		must be zero.
+		Hasil kali titik keduanya
+		harus nol.
 	      </p>
 	    </li>
 	    <li>
@@ -535,7 +535,7 @@
 
 	    <li>
 	      <p>
-		We find that
+		Kita memperoleh
 		<md>
 		  <mrow>
 		    \vvec\cdot\vvec {}={} 13
@@ -544,15 +544,15 @@
 		    \wvec\cdot\wvec {}={} 10
 		  </mrow>
 		</md>
-		so that
-		<m>\len{\vvec} = \sqrt{13}</m> and <m>\len{\wvec} =
+		sehingga
+		<m>\len{\vvec} = \sqrt{13}</m> dan <m>\len{\wvec} =
 		\sqrt{10}</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		<m>\vvec\cdot\wvec = 3</m> so that
+		<m>\vvec\cdot\wvec = 3</m> sehingga
 		<md>
 		  \theta =
 		  \arccos\left(\frac{\vvec\cdot\wvec}{\len{\vvec}\len{\wvec}}\right)
@@ -562,7 +562,7 @@
 	    </li>
 	    <li>
 	      <p>
-		<m>\vvec\cdot\xvec = 0</m> so that
+		<m>\vvec\cdot\xvec = 0</m> sehingga
 		<md>
 		  \theta =
 		  \arccos\left(\frac{\vvec\cdot\xvec}{\len{\vvec}\len{\xvec}}\right)
@@ -572,22 +572,21 @@
 	    </li>
 	    <li>
 	      <p>
-		If two vectors are perpendicular, then the angle
-		between them is <m>90^\circ</m>.  Since
-		<m>\cos(90^\circ) = 0</m>, their dot product
-		must be zero.
+		Jika dua vektor saling tegak lurus, sudut di antara keduanya
+		adalah <m>90^\circ</m>. Karena <m>\cos(90^\circ) = 0</m>,
+		hasil kali titik keduanya harus nol.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The dot product is <m>-6 + 3k = 0</m> so <m>k=2</m>.
+		Hasil kali titiknya adalah <m>-6 + 3k = 0</m>, sehingga <m>k=2</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We find that <m>\len{\vvec} = \sqrt{17}</m>,
+		Kita memperoleh <m>\len{\vvec} = \sqrt{17}</m>,
 		<m>\len{\wvec} = 3\sqrt{3}</m>, <m>\vvec\cdot\wvec =
-		12</m>, and the angle between these vectors is
+		12</m>, dan sudut antara kedua vektor adalah
 		<m>55.9^\circ</m>.
 	      </p>
 	    </li>
@@ -597,64 +596,63 @@
 
     </activity>
 
-    <p> As we move forward, it will be important for us to recognize
-    when vectors are perpendicular to one another.  For instance, when
-    vectors <m>\vvec</m> and <m>\wvec</m> are perpendicular, the angle
-    between them <m>\theta=90^\circ</m> and we have
+    <p> Dalam pembahasan selanjutnya, penting bagi kita untuk mengenali
+    kapan vektor-vektor saling tegak lurus. Sebagai contoh, ketika vektor
+    <m>\vvec</m> dan <m>\wvec</m> saling tegak lurus, sudut di antara
+    keduanya adalah <m>\theta=90^\circ</m> dan kita memperoleh
     <md>
       \vvec\cdot\wvec=\len{\vvec}\len{\wvec}\cos\theta =
       \len{\vvec}\len{\wvec}\cos90^\circ = 0\text{.}
     </md>
-    Therefore, the dot product between perpendicular vectors must be
-    zero. 
-    This leads to the following definition.
+    Oleh karena itu, hasil kali titik antara vektor-vektor yang saling tegak
+    lurus harus nol. Hal ini mengantar kita pada definisi berikut.
     </p>
 
     <definition>
       <statement>
         <p>
-	  <idx> orthogonal </idx>
-	  We say that vectors <m>\vvec</m> and <m>\wvec</m> are
-	  orthogonal if <m>\vvec\cdot\wvec=0</m>.
+	  <idx> ortogonal </idx>
+	  Vektor <m>\vvec</m> dan <m>\wvec</m> disebut ortogonal jika
+	  <m>\vvec\cdot\wvec=0</m>.
         </p>
       </statement>
     </definition>
 
-    <p> In practical terms, two perpendicular vectors are
-    orthogonal.  However, the concept of orthogonality is somewhat
-    more general because it allows one or both of the vectors to
-    be the zero vector <m>\zerovec</m>.
+    <p> Secara praktis, dua vektor yang saling tegak lurus bersifat
+    ortogonal. Namun, konsep ortogonalitas sedikit lebih umum karena
+    memperbolehkan salah satu atau kedua vektor berupa vektor nol
+    <m>\zerovec</m>.
     </p>
 
     <p>
-      We've now seen that the dot product gives us geometric
-      information about vectors.  It also provides a way to compare
-      vectors.  For example, consider the vectors <m>\uvec</m>,
-      <m>\vvec</m>, and <m>\wvec</m>, shown in <xref
-      ref="fig-similar-vectors" />.  The vectors <m>\vvec</m> and
-      <m>\wvec</m> seem somewhat similar as the directions they define
-      are nearly the same.  By comparison, <m>\uvec</m> appears rather
-      dissimilar to both <m>\vvec</m> and <m>\wvec</m>.  We will
-      measure the similarity of vectors by finding the angle between
-      them; the smaller the angle, the more similar the vectors.
+      Kita telah melihat bahwa hasil kali titik memberikan informasi
+      geometris tentang vektor. Operasi ini juga menyediakan cara untuk
+      membandingkan vektor. Sebagai contoh, perhatikan vektor <m>\uvec</m>,
+      <m>\vvec</m>, dan <m>\wvec</m> yang ditampilkan dalam <xref
+      ref="fig-similar-vectors" />. Vektor <m>\vvec</m> dan
+      <m>\wvec</m> tampak agak serupa karena arah yang ditentukannya hampir
+      sama. Sebaliknya, <m>\uvec</m> tampak cukup berbeda dari
+      <m>\vvec</m> maupun <m>\wvec</m>. Kita akan mengukur kemiripan
+      vektor dengan mencari sudut di antaranya; semakin kecil sudutnya,
+      semakin mirip kedua vektor tersebut.
     </p>
 
     <figure xml:id="fig-similar-vectors">
       <caption>
-	Which of the vectors are most similar?
+	Vektor manakah yang paling mirip?
       </caption>
       <image width="50%">
         <shortdescription>
-          Three two dimensional vectors two of which nearly point in
-          the same direction.
+          Tiga vektor dua dimensi, dua di antaranya hampir menunjuk ke
+          arah yang sama.
         </shortdescription>
         <description>
-          <p>Three vectors <m>\vvec=\twovec31</m>,
-          <m>\wvec=\twovec32</m>, and <m>\uvec=\twovec{-2}3</m> are
-          shown against a standard coordinate grid and axes.  The
-          vectors <m>\vvec</m> and <m>\wvec</m> point in nearly the
-          same direction while <m>\uvec</m> points in a very
-          different direction.</p>
+          <p>Tiga vektor <m>\vvec=\twovec31</m>,
+          <m>\wvec=\twovec32</m>, dan <m>\uvec=\twovec{-2}3</m>
+          ditampilkan pada kisi dan sumbu koordinat baku. Vektor
+          <m>\vvec</m> dan <m>\wvec</m> menunjuk ke arah yang hampir
+          sama, sedangkan <m>\uvec</m> menunjuk ke arah yang sangat
+          berbeda.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-similar-vectors">
@@ -666,30 +664,28 @@
 
     <activity>
       <statement>
-	<p> This activity explores two further uses of the dot product
-	beginning with the similarity of vectors.
+	<p> Aktivitas ini menyelidiki dua penggunaan lain hasil kali titik,
+	dimulai dengan kemiripan vektor.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Our first task is to assess the similarity between various
-	      Wikipedia articles by forming vectors from each of five
-	      articles.  In particular, one may download the text from a
-	      Wikipedia article, remove common words, such as <q>the</q>
-	      and <q>and</q>, count the number of times the
-	      remaining words appear in the article, and represent
-	      these counts in a vector.
+	      Tugas pertama kita adalah menilai kemiripan berbagai artikel
+	      Wikipedia dengan membentuk vektor dari masing-masing lima
+	      artikel. Secara khusus, kita dapat mengunduh teks sebuah artikel
+	      Wikipedia, menghapus kata-kata umum seperti <q>the</q> dan
+	      <q>and</q>, menghitung berapa kali kata-kata yang tersisa muncul
+	      dalam artikel, lalu menyatakan jumlah kemunculan tersebut dalam
+	      sebuah vektor.
 	    </p>
 
 	    <p>
-	      For example, evaluate the following cell that loads 
-	      some special commands along with the vectors constructed
-	      from the Wikipedia articles on Veteran's Day, Memorial
-	      Day, Labor Day, the Golden Globe Awards, and the Super
-	      Bowl.  For each of the five articles, you will see a list
-	      of the number of times 10 words appear in these articles.
-	      For instance, the word <q>act</q> appears 3 times in the
-	      Veteran's Day article and 0 times in the Labor Day
-	      article.
+	      Sebagai contoh, jalankan sel berikut yang memuat beberapa
+	      perintah khusus beserta vektor-vektor yang dibentuk dari artikel
+	      Wikipedia tentang Veterans Day, Memorial Day, Labor Day,
+	      Golden Globe Awards, dan Super Bowl. Untuk masing-masing dari
+	      lima artikel itu, Anda akan melihat daftar jumlah kemunculan 10
+	      kata dalam artikel. Sebagai contoh, kata <q>act</q> muncul 3 kali
+	      dalam artikel Veterans Day dan 0 kali dalam artikel Labor Day.
             </p>
 
 	      <sage>
@@ -699,37 +695,36 @@ events.head(int(10))
 		</input>
 	      </sage>
               <p>
-	      For each of the five articles, we obtain 604-dimensional
-	      vectors, which are named <c>veterans</c>, <c>memorial</c>,
-	      <c>labor</c>, <c>golden</c>, and <c>super</c>.
+	      Dari masing-masing lima artikel, kita memperoleh vektor berdimensi
+	      604 yang dinamai <c>veterans</c>, <c>memorial</c>, <c>labor</c>,
+	      <c>golden</c>, dan <c>super</c>.
               </p>
 
 	    <p>
 	      <ol marker="1.">
 		<li>
-		  <p> Suppose that two articles have no words in
-		  common.  What is the value of the dot product between
-		  their corresponding vectors?  What does this say
-		  about the angle between these vectors?
+		  <p> Misalkan dua artikel tidak memiliki satu pun kata yang
+		  sama. Berapakah nilai hasil kali titik antara vektor yang
+		  bersesuaian dengan kedua artikel? Apa arti hasil ini bagi
+		  sudut antara kedua vektor tersebut?
 		  </p>
 		</li>
 
 		<li>
 		  <p>
-		    Suppose there are two articles on the same subject,
-		    yet one article is twice as long.  What approximate
-		    relationship would you expect to hold between the
-		    two vectors?  What does this say about the angle
-		    between them?
+		    Misalkan ada dua artikel tentang subjek yang sama, tetapi
+		    salah satu artikel dua kali lebih panjang. Hubungan hampiran
+		    apa yang Anda perkirakan berlaku antara kedua vektor? Apa
+		    artinya bagi sudut di antara keduanya?
 		  </p>
 		</li>
 
 		<li>
-		  <p> Use the Sage cell below to find the angle between
-		  the vector <c>veterans</c> and the other four
-		  vectors.  To express the angle in degrees, use the
-		  <c>degrees(x)</c> command, which gives the number of
-		  degrees in <c>x</c> radians.</p>
+		  <p> Gunakan sel Sage di bawah ini untuk mencari sudut antara
+		  vektor <c>veterans</c> dan keempat vektor lainnya. Untuk
+		  menyatakan sudut dalam derajat, gunakan perintah
+		  <c>degrees(x)</c>, yang memberikan besar sudut dalam derajat
+		  untuk <c>x</c> radian.</p>
 		  <sage>
 		    <input>
 		    </input>
@@ -738,10 +733,10 @@ events.head(int(10))
 
 		<li>
 		  <p>
-		    Compare the four angles you have found and discuss
-		    what they mean about the similarity between the
-		    Veteran's Day article and the other four.  How do
-		    your findings reflect the nature of these five events?
+		    Bandingkan keempat sudut yang telah Anda temukan dan bahas
+		    artinya bagi kemiripan antara artikel Veterans Day dan
+		    keempat artikel lainnya. Bagaimana temuan Anda mencerminkan
+		    sifat kelima peristiwa tersebut?
 		  </p>
 		</li>
 	      </ol>
@@ -750,17 +745,16 @@ events.head(int(10))
 
 	  <li>
 	    <p>
-	      Vectors are often used to represent how a quantity changes
-	      over time.  For instance, the vector
-	      <m>\svec=\fourvec{78.3}{81.2}{82.1}{79.0}</m> might
-	      represent the value of a company's stock on four
-	      consecutive days.  When interpreted in this way, we call the
-	      vector a <em>time series.</em> Evaluate the Sage cell
-	      below to see a representation of two time series
-	      <m>\svec_1</m>, in blue, and <m>\svec_2</m>, in orange,
-	      which we imagine represent the value of two stocks over a
-	      period of time.  (This cell relies on some data loaded by the
-	      first cell in this activity.)
+	      Vektor sering digunakan untuk menyatakan perubahan suatu besaran
+	      dari waktu ke waktu. Sebagai contoh, vektor
+	      <m>\svec=\fourvec{78.3}{81.2}{82.1}{79.0}</m> dapat menyatakan
+	      nilai saham sebuah perusahaan selama empat hari berturut-turut.
+	      Jika ditafsirkan demikian, vektor itu disebut <em>deret waktu</em>.
+	      Jalankan sel Sage di bawah ini untuk melihat representasi dua deret
+	      waktu, <m>\svec_1</m> berwarna biru dan <m>\svec_2</m> berwarna
+	      jingga, yang kita bayangkan menyatakan nilai dua saham selama suatu
+	      rentang waktu. (Sel ini bergantung pada beberapa data yang dimuat
+	      oleh sel pertama dalam aktivitas ini.)
             </p>
 
 	    <sage>
@@ -769,24 +763,22 @@ series_plot(s1, 'blue') + series_plot(s2, 'orange')
 	      </input>
 	    </sage>
             <p>
-	      Even though one stock has a higher value than the other,
-	      the two appear to be related since they seem to rise and
-	      fall at roughly similar ways.  We often say that they are
-	      <em>correlated</em>, and we would like to measure the degree
-	      to which they are correlated.
+	      Meskipun satu saham bernilai lebih tinggi daripada yang lain,
+	      keduanya tampak berhubungan karena naik dan turun dengan pola yang
+	      kurang lebih serupa. Kita sering mengatakan bahwa keduanya
+	      <em>berkorelasi</em>, dan kita ingin mengukur derajat korelasinya.
 
 	      <ol marker="1.">
 		<li>
 		  <p>
-		    In order to compare the ways in
-		    which they rise and fall, we will first
-		    <em>demean</em> the time series;  that is, for each
-		    time series, we will subtract its average value to
-		    obtain a new time series.  There is a command,
-		    <c>demean(s)</c>, that returns the demeaned time
-		    series of <c>s</c>.  Use the Sage cell below to
-		    demean the series <m>\svec_1</m> and <m>\svec_2</m> and
-		    plot.
+		    Untuk membandingkan pola naik dan turunnya, mula-mula kita
+		    akan <em>memusatkan</em> deret waktu dengan mengurangkan
+		    nilai rata-ratanya; yaitu, untuk setiap deret waktu, kita
+		    mengurangkan nilai rata-ratanya guna memperoleh deret waktu
+		    baru. Perintah <c>demean(s)</c> mengembalikan deret waktu
+		    <c>s</c> yang telah dipusatkan. Gunakan sel Sage di bawah ini
+		    untuk memusatkan deret <m>\svec_1</m> dan <m>\svec_2</m>,
+		    lalu buat plotnya.
                   </p>
 		    <sage>
 		      <input>
@@ -799,23 +791,22 @@ series_plot(ds1, 'blue') + series_plot(ds2, 'orange')
 
 		<li>
 		  <p>
-		    If the demeaned series are <m>\tilde{\svec}_1</m> and
-		    <m>\tilde{\svec}_2</m>, then the correlation between
-		    <m>\svec_1</m> and <m>\svec_2</m> is defined to be
+		    Jika deret yang telah dipusatkan adalah
+		    <m>\tilde{\svec}_1</m> dan <m>\tilde{\svec}_2</m>, korelasi
+		    antara <m>\svec_1</m> dan <m>\svec_2</m> didefinisikan sebagai
 		    <md>
 		      \corr(\svec_1, \svec_2) =
 		      \frac{\tilde{\svec}_1\cdot\tilde{\svec}_2}
 		      {\len{\tilde{\svec}_1}\len{\tilde{\svec}_2}}.
 		    </md>
-		    Given the geometric interpretation of the dot
-		    product, the correlation equals the cosine of the
-		    angle between the demeaned time series, and
-		    therefore <m>\corr(\svec_1,\svec_2)</m> is
-		    between -1 and 1.
+		    Berdasarkan penafsiran geometris hasil kali titik, korelasi
+		    sama dengan kosinus sudut antara deret waktu yang telah
+		    dipusatkan. Karena itu, <m>\corr(\svec_1,\svec_2)</m>
+		    berada di antara -1 dan 1.
 		  </p>
 
 		  <p>
-		    Find the correlation between <m>\svec_1</m> and
+		    Cari korelasi antara <m>\svec_1</m> dan
 		    <m>\svec_2</m>.
                   </p>
 		    <sage>
@@ -827,40 +818,37 @@ series_plot(ds1, 'blue') + series_plot(ds2, 'orange')
 
 		<li>
 		  <p>
-		    Suppose that two time series are such that their
-		    demeaned time series are scalar multiples of one
-		    another, as in <xref ref="fig-correlation" />
+		    Misalkan dua deret waktu sedemikian rupa sehingga deret
+		    waktu yang telah dipusatkan merupakan kelipatan skalar satu
+		    sama lain, seperti dalam <xref ref="fig-correlation" />
 		  </p>
 
 		  <figure xml:id="fig-correlation">
 		    <caption>
-		      On the left, the demeaned time series are positive
-		      scalar multiples of one another.  On the right,
-		      they are negative scalar multiples.
+		      Di sebelah kiri, deret waktu yang telah dipusatkan merupakan
+		      kelipatan skalar positif satu sama lain. Di sebelah kanan,
+		      keduanya merupakan kelipatan skalar negatif.
 		    </caption>
 		    <sidebyside widths="40% 40%">
 		      <image>
                         <shortdescription>
-                          Two time series that are positively correlated.
+                          Dua deret waktu yang berkorelasi positif.
                         </shortdescription>
                         <description>
-                          <p>A representation of two time series where
-                          each time series is shown as a set
-                          of plotted points.  There is a set of axes
-                          with tick marks on the horizontal axis
-                          representing time values <m>1</m>, <m>2</m>,
-                          <m>3</m>, and so on.  The components of each
-                          time series determine the vertical
-                          coordinates of the plotted points and each
-                          component is one time unit to the right of
-                          the preceeding component.  Adjacent points
-                          are connected by line segments, which gives
-                          the time series the appearance of the graph
-                          of a function.</p>
-                          <p>The two time series in this diagram
-                          roughly rise and fall at the same time as
-                          one another, which is why they are
-                          positively correlated.</p>
+                          <p>Representasi dua deret waktu, dengan setiap
+                          deret waktu ditampilkan sebagai sekumpulan titik
+                          yang diplot. Terdapat sepasang sumbu dengan tanda
+                          skala pada sumbu horizontal yang menyatakan waktu
+                          <m>1</m>, <m>2</m>, <m>3</m>, dan seterusnya.
+                          Komponen setiap deret waktu menentukan koordinat
+                          vertikal titik yang diplot, dan setiap komponen
+                          berada satu satuan waktu di sebelah kanan komponen
+                          sebelumnya. Titik-titik yang bersebelahan
+                          dihubungkan oleh ruas garis sehingga deret waktu
+                          tampak seperti grafik suatu fungsi.</p>
+                          <p>Kedua deret waktu dalam diagram ini kurang lebih
+                          naik dan turun pada saat yang sama; karena itulah
+                          keduanya berkorelasi positif.</p>
                         </description>
                         <prefigure xmlns="https://prefigure.org"
                                    label="pf-correlation-pos">
@@ -870,15 +858,14 @@ series_plot(ds1, 'blue') + series_plot(ds2, 'orange')
                       </image>
 		      <image>
                         <shortdescription>
-                          Two time series that are negatively correlated.
+                          Dua deret waktu yang berkorelasi negatif.
                         </shortdescription>
                         <description>
-                          <p>Two time series are represented in the
-                          same manner as the previous diagram.  In
-                          this diagram, however, when one of the time
-                          series rises, the other falls and vice
-                          versa.  This is why the time series are
-                          negatively correlated.</p>
+                          <p>Dua deret waktu direpresentasikan dengan cara
+                          yang sama seperti pada diagram sebelumnya. Namun,
+                          dalam diagram ini, ketika salah satu deret waktu
+                          naik, deret lainnya turun, dan sebaliknya. Karena
+                          itu, kedua deret waktu berkorelasi negatif.</p>
                         </description>
                         <prefigure xmlns="https://prefigure.org"
                                    label="pf-correlation-neg">
@@ -890,33 +877,28 @@ series_plot(ds1, 'blue') + series_plot(ds2, 'orange')
 		  </figure>
 
 		  <p>
-		    For instance, suppose we have time series
-		    <m>\tvec_1</m> and 
-		    <m>\tvec_2</m> whose
-		    demeaned time series <m>\tilde{\tvec}_1</m>
-		    and <m>\tilde{\tvec}_2</m> are positive scalar
-		    multiples of one another.  What is the angle between
-		    the demeaned vectors?  What does this say about the
-		    correlation <m>\corr(\tvec_1, \tvec_2)</m>?
+		    Sebagai contoh, misalkan kita memiliki deret waktu
+		    <m>\tvec_1</m> dan <m>\tvec_2</m>, sedangkan deret waktu
+		    terpusatnya, <m>\tilde{\tvec}_1</m> dan
+		    <m>\tilde{\tvec}_2</m>, merupakan kelipatan skalar positif
+		    satu sama lain. Berapakah sudut antara kedua vektor terpusat?
+		    Apa artinya bagi korelasi <m>\corr(\tvec_1, \tvec_2)</m>?
 		  </p>
 		</li>
 
 		<li>
 		  <p>
-		    Suppose the 
-		    demeaned time series <m>\tilde{\tvec}_1</m>
-		    and <m>\tilde{\tvec}_2</m> are negative scalar
-		    multiples of one another, what is the angle between
-		    the demeaned vectors?  What does this say about the
-		    correlation <m>\corr(\tvec_1, \tvec_2)</m>?
+		    Misalkan deret waktu terpusat <m>\tilde{\tvec}_1</m> dan
+		    <m>\tilde{\tvec}_2</m> merupakan kelipatan skalar negatif
+		    satu sama lain. Berapakah sudut antara kedua vektor terpusat?
+		    Apa artinya bagi korelasi <m>\corr(\tvec_1, \tvec_2)</m>?
 		  </p>
 		</li>
 
 		<li>
 		  <p>
-		    Use the Sage cell below to plot the time series
-		    <m>\svec_1</m> and <m>\svec_3</m> and find their
-		    correlation.
+		    Gunakan sel Sage di bawah ini untuk memplot deret waktu
+		    <m>\svec_1</m> dan <m>\svec_3</m>, lalu cari korelasinya.
                   </p>
 		    <sage>
 		      <input>
@@ -927,9 +909,8 @@ series_plot(s1, 'blue') + series_plot(s3, 'orange')
 
 		<li>
 		  <p>
-		    Use the Sage cell below to plot the time series
-		    <m>\svec_1</m> and <m>\svec_4</m> and find their
-		    correlation.
+		    Gunakan sel Sage di bawah ini untuk memplot deret waktu
+		    <m>\svec_1</m> dan <m>\svec_4</m>, lalu cari korelasinya.
                   </p>
 		    <sage>
 		      <input>
@@ -952,27 +933,27 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 	    <p>
 	      <ol marker="1.">
 		<li>
-		  <p> They are perpendicular.
+		  <p> Keduanya saling tegak lurus.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    The angle should be close to 0.
+		    Sudutnya seharusnya mendekati 0.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    The angle <c>veterans</c> makes with
-		    <c>memorial</c> is <m>46.4^\circ</m>, with
-		    <c>labor</c> is <m>59.2^\circ</m>, with
-		    <c>golden</c> is <m>86.2^\circ</m>, and with
-		    <c>super</c> is <m>86.4^\circ</m>.
+		    Sudut antara <c>veterans</c> dan <c>memorial</c> adalah
+		    <m>46.4^\circ</m>, dengan <c>labor</c> adalah
+		    <m>59.2^\circ</m>, dengan <c>golden</c> adalah
+		    <m>86.2^\circ</m>, dan dengan <c>super</c> adalah
+		    <m>86.4^\circ</m>.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    The articles on Veteran's Day and
-		    Memorial Day are most similar.
+		    Artikel tentang Veterans Day dan Memorial Day adalah yang
+		    paling mirip.
 		  </p>
 		</li>
 	      </ol>
@@ -983,8 +964,7 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 	      <ol marker="1.">
 		<li>
 		  <p>
-		    The graphs are now lowered so that their averages
-		    are zero.
+		    Grafik kini digeser ke bawah sehingga rata-ratanya nol.
 		  </p>
 		</li>
 		<li>
@@ -1025,36 +1005,35 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 	    <p>
 	      <ol marker="1.">
 		<li>
-		  <p> If there are no words in common, then the dot
-		  product between the two vectors will be zero.  This
-		  means that they are perpendicular to one another.
+		  <p> Jika tidak ada kata yang sama, hasil kali titik antara
+		  kedua vektor akan nol. Ini berarti kedua vektor tersebut
+		  saling tegak lurus.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    The vectors should be, at least approximately,
-		    scalar multiples of one another, which means that
-		    the angle between them is zero.
+		    Kedua vektor seharusnya, setidaknya secara hampiran,
+		    merupakan kelipatan skalar satu sama lain. Ini berarti
+		    sudut di antara keduanya adalah nol.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    The angle <c>veterans</c> makes with
-		    <c>memorial</c> is <m>46.4^\circ</m>, with
-		    <c>labor</c> is <m>59.2^\circ</m>, with
-		    <c>golden</c> is <m>86.2^\circ</m>, and with
-		    <c>super</c> is <m>86.4^\circ</m>.
+		    Sudut antara <c>veterans</c> dan <c>memorial</c> adalah
+		    <m>46.4^\circ</m>, dengan <c>labor</c> adalah
+		    <m>59.2^\circ</m>, dengan <c>golden</c> adalah
+		    <m>86.2^\circ</m>, dan dengan <c>super</c> adalah
+		    <m>86.4^\circ</m>.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    It appears that the articles on Veteran's Day and
-		    Memorial Day are most similar.  This makes sense
-		    because both are U.S. national holidays that honor
-		    military service.  The second most similar article is
-		    Labor Day, which is also a national holiday.  The
-		    other two are quite dissimilar as they are
-		    entertainment events.
+		    Artikel tentang Veterans Day dan Memorial Day tampaknya
+		    paling mirip. Hal ini masuk akal karena keduanya merupakan
+		    hari libur nasional Amerika Serikat yang menghormati dinas
+		    militer. Artikel paling mirip berikutnya adalah Labor Day,
+		    yang juga merupakan hari libur nasional. Dua artikel lainnya
+		    cukup berbeda karena membahas acara hiburan.
 		  </p>
 		</li>
 	      </ol>
@@ -1065,36 +1044,34 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 	      <ol marker="1.">
 		<li>
 		  <p>
-		    The graphs are now lowered so that their averages
-		    are zero.
+		    Grafik kini digeser ke bawah sehingga rata-ratanya nol.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    The correlation is <m>0.98</m>, which is quite close
-		    to 1.
+		    Korelasinya adalah <m>0.98</m>, yang cukup dekat dengan 1.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    The angle should be zero, which means that the
-		    correlation will be <m>1</m>.
+		    Sudutnya seharusnya nol, yang berarti korelasinya adalah
+		    <m>1</m>.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    The angle should be <m>180^\circ</m>, which means
-		    that the correlation should be <m>-1</m>.
+		    Sudutnya seharusnya <m>180^\circ</m>, yang berarti
+		    korelasinya adalah <m>-1</m>.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    The correlation is <m>-0.87</m>.
+		    Korelasinya adalah <m>-0.87</m>.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    The correlation is <m>-0.10</m>.
+		    Korelasinya adalah <m>-0.10</m>.
 		  </p>
 		</li>
 	      </ol>
@@ -1110,31 +1087,30 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 </subsection>
 
   <subsection>
-    <title> <m>k</m>-means clustering </title>
+    <title> Pengelompokan <m>k</m>-means </title>
 
     <p>
-      A typical problem in data science is to find some underlying
-      patterns in a dataset.  Suppose, for instance, that we have the
-      set of 177 data points plotted in <xref ref="fig-clusters" />.
-      Notice that the points are not scattered around haphazardly;
-      instead, they seem to form clusters.  Our goal here is to
-      develop a strategy for detecting the clusters.
+      Salah satu masalah yang umum dalam sains data adalah menemukan pola
+      yang mendasari suatu himpunan data. Misalkan, sebagai contoh, kita
+      memiliki 177 titik data yang diplot dalam <xref ref="fig-clusters" />.
+      Perhatikan bahwa titik-titik tersebut tidak tersebar secara acak;
+      sebaliknya, titik-titik itu tampak membentuk klaster. Tujuan kita di
+      sini adalah mengembangkan strategi untuk mendeteksi klaster tersebut.
     </p>
 
     <figure xml:id="fig-clusters">
       <caption>
-	A set of 177 data points.
+	Sekumpulan 177 titik data.
       </caption>
       <image width="80%">
         <shortdescription>
-          A scatter plot of 177 data points.
+          Diagram pencar 177 titik data.
         </shortdescription>
         <description>
-          <p>A scatter plot of <m>177</m> two dimensional data
-          points.  While the points appear to be somewhat randomly
-          scattered throughout the plane, there are
-          subsets of points that are close to one another and that
-          seem to form clusters.</p>
+          <p>Diagram pencar <m>177</m> titik data dua dimensi. Meskipun
+          titik-titik itu tampak agak acak tersebar pada bidang, terdapat
+          beberapa himpunan bagian titik yang saling berdekatan dan tampak
+          membentuk klaster.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-cluster-plot">
@@ -1144,45 +1120,44 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
     </figure>
 
     <p>
-      To see how this could be useful, suppose we have medical data
-      describing a group of patients, some of whom have been diagnosed
-      with a specific condition, such as diabetes.  Perhaps we have a
-      record of age, weight, blood sugar, cholesterol, and other
-      attributes for each patient.  It could be that the data points
-      for the group diagnosed as having the condition form a cluster
-      that is somewhat distinct from the rest of the data.  Suppose
-      that we are able to identify that cluster and that we are then
-      presented with a new patient that has not been tested for the
-      condition.  If the attributes for that patient place them in
-      that cluster, we might identify them as being at risk for the
-      condition and prioritize them for appropriate screenings.
+      Untuk melihat kegunaannya, misalkan kita memiliki data medis yang
+      menggambarkan sekelompok pasien, beberapa di antaranya telah didiagnosis
+      mengalami kondisi tertentu, misalnya diabetes. Barangkali kita memiliki
+      catatan usia, berat badan, gula darah, kolesterol, dan atribut lain untuk
+      setiap pasien. Titik-titik data bagi kelompok yang didiagnosis mengalami
+      kondisi tersebut mungkin membentuk klaster yang agak terpisah dari data
+      lainnya. Misalkan kita dapat mengenali klaster itu, lalu menerima pasien
+      baru yang belum menjalani pemeriksaan untuk kondisi tersebut. Jika
+      atribut pasien itu menempatkannya dalam klaster tersebut, kita mungkin
+      mengidentifikasinya sebagai pihak yang berisiko dan memprioritaskannya
+      untuk pemeriksaan yang sesuai.
     </p>
 
     <p>
-      If there are many attributes for each patient, the data may be
-      high-dimensional and not easily visualized.  We would therefore
-      like to develop an algorithm that separates the data points into
-      clusters without human intervention.  We call the result a
-      <em>clustering</em>.
+      Jika terdapat banyak atribut untuk setiap pasien, datanya mungkin
+      berdimensi tinggi dan tidak mudah divisualisasikan. Karena itu, kita
+      ingin mengembangkan algoritma yang memisahkan titik-titik data menjadi
+      klaster tanpa campur tangan manusia. Hasilnya kita sebut
+      <em>pengelompokan</em>.
     </p>
 
     <p>
-      The next activity introduces a technique, called <m>k</m>-means
-      clustering, that helps us find clusterings.  To do so, we will
-      view the data points as vectors so that the distance between two
-      data points equals the length of the vector joining them.  That
-      is, if two points are represented by the vectors <m>\vvec</m>
-      and <m>\wvec</m>, then the distance between the points is
+      Aktivitas berikut memperkenalkan teknik yang disebut pengelompokan
+      <m>k</m>-means, yang membantu kita menemukan pengelompokan. Untuk itu,
+      kita akan memandang titik data sebagai vektor sehingga jarak antara dua
+      titik data sama dengan panjang vektor yang menghubungkannya. Artinya,
+      jika dua titik dinyatakan oleh vektor <m>\vvec</m> dan <m>\wvec</m>,
+      maka jarak antara kedua titik tersebut adalah
       <m>\len{\vvec-\wvec}</m>. 
     </p>
 
     <activity>
       <statement>
 	<p>
-	  To begin, we identify the <em>centroid</em>, or the
-	  average, of a set of vectors
+	  Sebagai langkah awal, kita mendefinisikan <em>sentroid</em>, atau
+	  rata-rata, dari sekumpulan vektor
 	  <m>\vvec_1, \vvec_2, \ldots,\vvec_n</m> 
-	  as
+	  sebagai
 	  <md>
 	    \frac1n\left(\vvec_1+\vvec_2+\ldots+\vvec_n\right).
 	  </md>
@@ -1190,31 +1165,31 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Find the centroid of the vectors
+		Cari sentroid dari vektor-vektor
 		<md>
 		  \vvec_1=\twovec11,
 		  \vvec_2=\twovec41,
 		  \vvec_3=\twovec44.
 		</md>
-		and sketch the vectors and the centroid using <xref
-		ref="fig-centroid-plot" />.  You may wish to simply plot
-		the points represented by the tips of the vectors rather
-		than drawing the vectors themselves.
+		dan gambarkan vektor-vektor beserta sentroidnya menggunakan
+		<xref ref="fig-centroid-plot" />. Anda dapat memilih untuk
+		sekadar memplot titik-titik yang dinyatakan oleh ujung vektor,
+		alih-alih menggambar vektornya sendiri.
 	      </p>
 
 	      <figure xml:id="fig-centroid-plot">
 		<caption>
-		  The vectors <m>\vvec_1</m>, <m>\vvec_2</m>,
-		  <m>\vvec_3</m> and their centroid.
+		  Vektor <m>\vvec_1</m>, <m>\vvec_2</m>, <m>\vvec_3</m>,
+		  dan sentroidnya.
 		</caption>
 		<image width="50%">
                   <shortdescription>
-                    A coordinate grid and set of coordinate axes.
+                    Kisi koordinat dan sepasang sumbu koordinat.
                   </shortdescription>
                   <description>
-                    <p>A <m>1\times1</m> standard coordinate grid
-                    and set of axes.  The horizontal and vertical
-                    ranges both extend from <m>-1</m> to
+                    <p>Kisi koordinat baku <m>1\times1</m> beserta
+                    sumbu-sumbunya. Rentang horizontal dan vertikal
+                    sama-sama membentang dari <m>-1</m> hingga
                     <m>5</m>.</p>
                   </description>
                   <prefigure xmlns="https://prefigure.org"
@@ -1225,41 +1200,39 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 	      </figure>
 
 	      <p>
-		Notice that the centroid lies in the center of the
-		points defined by the vectors.
+		Perhatikan bahwa sentroid terletak di pusat titik-titik yang
+		didefinisikan oleh vektor-vektor tersebut.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Now we'll illustrate an algorithm
-		that forms clusterings.  To begin, consider the
-		following 
-		points, represented as vectors,
+		Sekarang kita akan mengilustrasikan algoritma yang membentuk
+		pengelompokan. Sebagai langkah awal, perhatikan titik-titik
+		berikut yang dinyatakan sebagai vektor,
 		<md>
 		  \vvec_1=\twovec{-2}{1},
 		  \vvec_2=\twovec11,
 		  \vvec_3=\twovec12,
 		  \vvec_4=\twovec32,
 		</md>
-		which are shown in <xref ref="fig-clustering-ex" />.
+		yang ditampilkan dalam <xref ref="fig-clustering-ex" />.
 	      </p>
 
 	      <figure xml:id="fig-clustering-ex">
 		<caption>
-		  We will group this set of four points into two
-		  clusters.
+		  Kita akan mengelompokkan empat titik ini menjadi dua klaster.
 		</caption>
 		<image width="50%">
                   <shortdescription>
-                    A scatter plot of four data points.
+                    Diagram pencar empat titik data.
                   </shortdescription>
                   <description>
-                    <p>A <m>1\times1</m> coordinate grid and set of
-                    axes that contain four data points corresponding
-                    to the vectors <m>\vvec_1=\twovec{-2}1</m>,
+                    <p>Kisi koordinat <m>1\times1</m> beserta
+                    sumbu-sumbunya, yang memuat empat titik data yang
+                    bersesuaian dengan vektor <m>\vvec_1=\twovec{-2}1</m>,
                     <m>\vvec_2=\twovec11</m>,
-                    <m>\vvec_3=\twovec12</m>, and
+                    <m>\vvec_3=\twovec12</m>, dan
                     <m>\vvec_4=\twovec32</m>.</p>
                   </description>
                   <prefigure xmlns="https://prefigure.org"
@@ -1270,62 +1243,58 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 	      </figure>
 
 	      <p> 
-		Suppose that we would like to group these points into
-		<m>k=2</m> clusters. (Later on, we'll see how to choose
-		an appropriate value for <m>k</m>, the number of
-		clusters.)  We begin by choosing two points
-		<m>c_1</m> and <m>c_2</m> at random and declaring them
-		to be the <q>centers</q>' of the two clusters.
+		Misalkan kita ingin mengelompokkan titik-titik ini menjadi
+		<m>k=2</m> klaster. (Nanti kita akan melihat cara memilih nilai
+		<m>k</m>, yaitu jumlah klaster, yang sesuai.) Kita mulai dengan
+		memilih dua titik <m>c_1</m> dan <m>c_2</m> secara acak lalu
+		menetapkannya sebagai <q>pusat</q> kedua klaster.
 	      </p>
 
 	      <p>
-		For example, suppose we randomly choose
-		<m>c_1=\vvec_2</m> and <m>c_2=\vvec_3</m> as the center
-		of two clusters.  The cluster centered on
-		<m>c_1=\vvec_2</m> will be the set of points that are
-		closer to <m>c_1=\vvec_2</m> than to <m>c_2=\vvec_3</m>.
-		Determine which of the four data points are in this
-		cluster, which we denote by <m>C_1</m>, and circle them
-		in <xref ref="fig-clustering-ex" />.
+		Sebagai contoh, misalkan kita secara acak memilih
+		<m>c_1=\vvec_2</m> dan <m>c_2=\vvec_3</m> sebagai pusat dua
+		klaster. Klaster yang berpusat di <m>c_1=\vvec_2</m> adalah
+		himpunan titik yang lebih dekat ke <m>c_1=\vvec_2</m> daripada
+		ke <m>c_2=\vvec_3</m>. Tentukan mana dari keempat titik data yang
+		berada dalam klaster ini, yang kita nyatakan dengan <m>C_1</m>,
+		lalu lingkari titik-titik itu dalam <xref ref="fig-clustering-ex" />.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		The second cluster will consist of the data points that
-		are closer to <m>c_2=\vvec_3</m> than
-		<m>c_1=\vvec_2</m>.  Determine which of the four points
-		are in this cluster, which we denote by <m>C_2</m>, and
-		circle them in <xref ref="fig-clustering-ex" />.
+		Klaster kedua terdiri atas titik-titik data yang lebih dekat ke
+		<m>c_2=\vvec_3</m> daripada ke <m>c_1=\vvec_2</m>. Tentukan mana
+		dari keempat titik yang berada dalam klaster ini, yang kita
+		nyatakan dengan <m>C_2</m>, lalu lingkari titik-titik itu dalam
+		<xref ref="fig-clustering-ex" />.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		We now have a clustering with two clusters, but we will
-		try to improve upon it in the following way.  First,
-		find the centroids of the two clusters;  that is,
-		redefine <m>c_1</m> to be the centroid of cluster
-		<m>C_1</m> and <m>c_2</m> to be the centroid of
-		<m>C_2</m>. 
-		Find those centroids and
-		indicate them in <xref ref="fig-clustering-ex-2" />
+		Kita kini memiliki pengelompokan dengan dua klaster, tetapi akan
+		mencoba memperbaikinya dengan cara berikut. Pertama, cari sentroid
+		kedua klaster; yaitu, definisikan ulang <m>c_1</m> sebagai sentroid
+		klaster <m>C_1</m> dan <m>c_2</m> sebagai sentroid <m>C_2</m>.
+		Cari kedua sentroid itu dan tandai dalam
+		<xref ref="fig-clustering-ex-2" />.
 	      </p>
 
 	      <figure xml:id="fig-clustering-ex-2">
 		<caption>
-		  Indicate the new centroids and clusters.
+		  Tandai sentroid dan klaster yang baru.
 		</caption>
 		<image width="50%">
                   <shortdescription>
-                    A scatter plot of four data points.
+                    Diagram pencar empat titik data.
                   </shortdescription>
                   <description>
-                    <p>A <m>1\times1</m> coordinate grid and set of
-                    axes that contain four data points corresponding
-                    to the vectors <m>\vvec_1=\twovec{-2}1</m>,
+                    <p>Kisi koordinat <m>1\times1</m> beserta
+                    sumbu-sumbunya, yang memuat empat titik data yang
+                    bersesuaian dengan vektor <m>\vvec_1=\twovec{-2}1</m>,
                     <m>\vvec_2=\twovec11</m>,
-                    <m>\vvec_3=\twovec12</m>, and
+                    <m>\vvec_3=\twovec12</m>, dan
                     <m>\vvec_4=\twovec32</m>.</p>
                   </description>
                   <prefigure xmlns="https://prefigure.org"
@@ -1337,37 +1306,35 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 	      </figure>
 
 	      <p>
-		Now update the cluster <m>C_1</m> to be
-		the set of points closer to <m>c_1</m> than <m>c_2</m>.
-		Update the cluster <m>C_2</m> in a similar way and
-		indicate the clusters in <xref ref="fig-clustering-ex-2"
-		/>.
+		Sekarang perbarui klaster <m>C_1</m> menjadi himpunan titik yang
+		lebih dekat ke <m>c_1</m> daripada ke <m>c_2</m>. Perbarui
+		klaster <m>C_2</m> dengan cara serupa, lalu tandai klaster-klaster
+		tersebut dalam <xref ref="fig-clustering-ex-2" />.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Let's perform this last step again.  That is, update the
-		centroids <m>c_1</m> and <m>c_2</m> from the new
-		clusters and then update the clusters <m>C_1</m> and
-		<m>C_2</m>.  Indicate your centroids and clusters in 
-		<xref ref="fig-clustering-ex-3" />.
+		Mari lakukan langkah terakhir ini sekali lagi. Yaitu, perbarui
+		sentroid <m>c_1</m> dan <m>c_2</m> berdasarkan klaster yang baru,
+		lalu perbarui klaster <m>C_1</m> dan <m>C_2</m>. Tandai sentroid
+		dan klaster Anda dalam <xref ref="fig-clustering-ex-3" />.
 	      </p>
 
 	      <figure xml:id="fig-clustering-ex-3">
 		<caption>
-		  Indicate the new centroids and clusters.
+		  Tandai sentroid dan klaster yang baru.
 		</caption>
 		<image width="50%">
                   <shortdescription>
-                    A scatter plot of four data points.
+                    Diagram pencar empat titik data.
                   </shortdescription>
                   <description>
-                    <p>A <m>1\times1</m> coordinate grid and set of
-                    axes that contain four data points corresponding
-                    to the vectors <m>\vvec_1=\twovec{-2}1</m>,
+                    <p>Kisi koordinat <m>1\times1</m> beserta
+                    sumbu-sumbunya, yang memuat empat titik data yang
+                    bersesuaian dengan vektor <m>\vvec_1=\twovec{-2}1</m>,
                     <m>\vvec_2=\twovec11</m>,
-                    <m>\vvec_3=\twovec12</m>, and
+                    <m>\vvec_3=\twovec12</m>, dan
                     <m>\vvec_4=\twovec32</m>.</p>
                   </description>
                   <prefigure xmlns="https://prefigure.org"
@@ -1378,9 +1345,9 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 	      </figure>
 
 	      <p>
-		Notice that this last step produces the same set of
-		clusters so there is no point in repeating it.  We
-		declare this to be our final clustering.
+		Perhatikan bahwa langkah terakhir ini menghasilkan kumpulan
+		klaster yang sama, sehingga tidak ada gunanya mengulanginya. Kita
+		menetapkan hasil ini sebagai pengelompokan akhir.
 	      </p>
 	    </li>
 
@@ -1393,7 +1360,7 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The centroid is <m>c = \twovec32</m>.
+		Sentroidnya adalah <m>c = \twovec32</m>.
 	      </p>
 	      <image width="50%">
                 <prefigure xmlns="https://prefigure.org"
@@ -1418,19 +1385,19 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 
 	    <li>
 	      <p>
-		<m>c_1 = \twovec{-1/2}{0}</m> and <m>c_2 =
+		<m>c_1 = \twovec{-1/2}{0}</m> dan <m>c_2 =
 		\twovec22</m>
 	      </p>
 	      <p>
-		<m>C_1 = \{\vvec_1\}</m> and <m>C_2=\{\vvec_2, \vvec_3,
+		<m>C_1 = \{\vvec_1\}</m> dan <m>C_2=\{\vvec_2, \vvec_3,
 		\vvec_4\}</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>c_1 = \twovec{-2}1</m> and
-		<m>c_2 = \twovec{5/3}{5/3}</m>.  The clusters
-		<m>C_1</m> and <m>C_2</m> are unchanged.
+		<m>c_1 = \twovec{-2}1</m> dan
+		<m>c_2 = \twovec{5/3}{5/3}</m>. Klaster <m>C_1</m> dan
+		<m>C_2</m> tidak berubah.
 	      </p>
 	    </li>
 	  </ol>
@@ -1441,7 +1408,7 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The centroid is <m>c = \twovec32</m>.
+		Sentroidnya adalah <m>c = \twovec32</m>.
 	      </p>
 	      <image width="50%">
                 <prefigure xmlns="https://prefigure.org"
@@ -1453,31 +1420,31 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
 
 	    <li>
 	      <p>
-		The first cluster is <m>C_1 = \{\vvec_1,
+		Klaster pertama adalah <m>C_1 = \{\vvec_1,
 		\vvec_2\}</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		The second cluster is 
+		Klaster kedua adalah
 		<m>C_2=\{\vvec_3,\vvec_4\}</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		We redefine <m>c_1 = \twovec{-1/2}{0}</m> and <m>c_2 =
-		\twovec22</m>. This leads to new clusters <m>C_1 =
-		\{\vvec_1\}</m> and <m>C_2=\{\vvec_2, \vvec_3,
+		Kita mendefinisikan ulang <m>c_1 = \twovec{-1/2}{0}</m> dan <m>c_2 =
+		\twovec22</m>. Hal ini menghasilkan klaster baru <m>C_1 =
+		\{\vvec_1\}</m> dan <m>C_2=\{\vvec_2, \vvec_3,
 		\vvec_4\}</m>. 
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have new centroids <m>c_1 = \twovec{-2}1</m> and
-		<m>c_2 = \twovec{5/3}{5/3}</m>, and the clusters
-		<m>C_1</m> and <m>C_2</m> are unchanged.
+		Kita memperoleh sentroid baru <m>c_1 = \twovec{-2}1</m> dan
+		<m>c_2 = \twovec{5/3}{5/3}</m>, sedangkan klaster
+		<m>C_1</m> dan <m>C_2</m> tidak berubah.
 	      </p>
 	    </li>
 	  </ol>
@@ -1487,37 +1454,35 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
     </activity>
 
     <p>
-      This activity demonstrates our algorithm for finding a
-      clustering.  We first choose a value <m>k</m> and seek to break
-      the data points into <m>k</m> clusters. The algorithm 
-      proceeds in the following way:
+      Aktivitas ini memperagakan algoritma kita untuk menemukan suatu
+      pengelompokan. Mula-mula kita memilih nilai <m>k</m> dan berusaha
+      membagi titik-titik data menjadi <m>k</m> klaster. Algoritma berjalan
+      sebagai berikut:
       <ul>
 	<li>
 	  <p>
-	    Choose <m>k</m> points <m>c_1, c_2, \ldots, c_k</m> at
-	    random from our dataset. 
+	    Pilih secara acak <m>k</m> titik <m>c_1, c_2, \ldots, c_k</m>
+	    dari himpunan data kita.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    Construct the cluster <m>C_1</m> as the set of data points
-	    closest to <m>c_1</m>, <m>C_2</m> as the set of data
-	    points closest to <m>c_2</m>, and so forth.
+	    Bentuk klaster <m>C_1</m> sebagai himpunan titik data yang paling
+	    dekat ke <m>c_1</m>, <m>C_2</m> sebagai himpunan titik data yang
+	    paling dekat ke <m>c_2</m>, dan seterusnya.
 	  </p>
 	</li>
 	<li>
-	  <p> Repeat the following until the clusters no longer
-	  change: 
+	  <p> Ulangi langkah berikut sampai klaster tidak lagi berubah:
 	  <ul>
 	    <li>
 	      <p>
-		Find the centroids <m>c_1, c_2,\ldots,c_k</m> of the
-		current clusters.
+		Cari sentroid <m>c_1, c_2,\ldots,c_k</m> dari klaster saat ini.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Update the clusters <m>C_1,C_2,\ldots,C_k</m>.
+		Perbarui klaster <m>C_1,C_2,\ldots,C_k</m>.
 	      </p>
 	    </li>
 	  </ul>
@@ -1527,10 +1492,11 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
     </p>
 
     <p>
-      The clusterings we find depend on the initial random choice of
-      points <m>c_1, c_2,\ldots, c_k</m>.  For instance, in the
-      previous activity, we arrived, with the initial choice <m>c_1=
-      \vvec_2</m> and <m>c_2=\vvec_3</m>, at the clustering:
+      Pengelompokan yang kita temukan bergantung pada pemilihan acak awal
+      titik <m>c_1, c_2,\ldots, c_k</m>. Sebagai contoh, dalam aktivitas
+      sebelumnya, dengan pilihan awal <m>c_1=
+      \vvec_2</m> dan
+      <m>c_2=\vvec_3</m>, kita memperoleh pengelompokan:
       <md>
 	\begin{array}{rcl}
 	C_1 \amp {}={} \amp \{\vvec_1\} \\
@@ -1540,9 +1506,9 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
     </p>
 
     <p>
-      If we instead choose the initial points to be <m>c_1 =
-      \vvec_3</m> and <m>c_2=\vvec_4</m>, we eventually find the
-      clustering:
+      Jika kita memilih titik awal <m>c_1 =
+      \vvec_3</m> dan
+      <m>c_2=\vvec_4</m>, pada akhirnya kita memperoleh pengelompokan:
       <md>
 	\begin{array}{rcl}
 	C_1 \amp {}={} \amp \{\vvec_1, \vvec_2, \vvec_3\} \\
@@ -1552,29 +1518,27 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
     </p>
 
     <p>
-      Is there a way that we can determine which clustering is the
-      better of the two?  It seems like a better clustering will be
-      one for which the points in a cluster are, on average, closer to
-      the centroid of their cluster.  If we have a clustering, we
-      therefore define a function, called the <em>objective</em>,
-      which measures the average of the square of the distance from
-      each point to the centroid of the cluster to which that point
-      belongs.  A clustering with a smaller objective will have
-      clusters more tightly centered around their centroids, which
-      should result in a better clustering.
+      Adakah cara untuk menentukan pengelompokan mana yang lebih baik?
+      Pengelompokan yang lebih baik tampaknya adalah pengelompokan yang
+      titik-titik dalam setiap klasternya, secara rata-rata, lebih dekat ke
+      sentroid klaster tersebut. Karena itu, untuk suatu pengelompokan, kita
+      mendefinisikan fungsi yang disebut <em>fungsi objektif</em>. Fungsi ini
+      mengukur rata-rata kuadrat jarak dari setiap titik ke sentroid klaster
+      tempat titik itu berada. Pengelompokan dengan nilai objektif lebih kecil
+      memiliki klaster yang lebih rapat di sekitar sentroidnya, sehingga
+      semestinya menghasilkan pengelompokan yang lebih baik.
     </p>
 
     <p>
-      For example, when we obtain the clustering:
+      Sebagai contoh, ketika kita memperoleh pengelompokan:
       <md>
 	\begin{array}{rcl}
 	C_1 \amp {}={} \amp \{\vvec_1, \vvec_2, \vvec_3\} \\
 	C_2 \amp {}={} \amp \{\vvec_4\}.
 	\end{array}
       </md>
-      with centroids <m>c_1=\ctwovec{0}{4/3}</m> and
-      <m>c_2=\vvec_4=\twovec32</m>, we find the objective to
-      be
+      dengan sentroid <m>c_1=\ctwovec{0}{4/3}</m> dan
+      <m>c_2=\vvec_4=\twovec32</m>, kita memperoleh nilai objektif
       <md>
 	\frac14\left(
 	\len{\vvec_1-c_1}^2 + 
@@ -1589,40 +1553,39 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
     <activity>
       <statement>
 	<p>
-	  We'll now use the objective to compare clusterings and to
-	  choose an appropriate value of <m>k</m>.
+	  Sekarang kita akan menggunakan fungsi objektif untuk membandingkan
+	  pengelompokan dan memilih nilai <m>k</m> yang sesuai.
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		In the previous activity, one initial choice of
-		<m>c_1</m> and <m>c_2</m> led to the
-		clustering:
+		Dalam aktivitas sebelumnya, salah satu pilihan awal
+		<m>c_1</m> dan <m>c_2</m> menghasilkan pengelompokan:
 		<md>
 		  \begin{array}{rcl}
 		  C_1 \amp {}={} \amp \{\vvec_1\} \\
 		  C_2 \amp {}={} \amp \{\vvec_2, \vvec_3,\vvec_4\}
 		  \end{array}
 		</md>
-		with centroids <m>c_1=\vvec_1</m> and
-		<m>c_2=\twovec{5/3}{5/3}</m>.  
-		Find the objective of this clustering.
+		dengan sentroid <m>c_1=\vvec_1</m> dan
+		<m>c_2=\twovec{5/3}{5/3}</m>. Cari nilai objektif
+		pengelompokan ini.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have now seen two clusterings and computed their
-		objectives.  Recall that our dataset is shown in <xref
-		ref="fig-clustering-ex" />.  Which of the two
-		clusterings feels like the better fit?  How is this fit
-		reflected in the values of the objectives?
+		Kita kini telah melihat dua pengelompokan dan menghitung nilai
+		objektifnya. Ingat bahwa himpunan data kita ditampilkan dalam
+		<xref ref="fig-clustering-ex" />. Manakah dari kedua
+		pengelompokan itu yang tampak lebih sesuai? Bagaimana kesesuaian
+		ini tercermin pada nilai objektifnya?
 	      </p>
 	    </li>
 
 	    <li xml:id="li-guess-clusters">
 	      <p>
-		Evaluating the following cell will load and display a
-		dataset consisting of 177 data points.  This dataset
-		has the name <c>data</c>.
+		Menjalankan sel berikut akan memuat dan menampilkan himpunan data
+		yang terdiri atas 177 titik data. Himpunan data ini bernama
+		<c>data</c>.
               </p>
 		<sage>
 		  <input>
@@ -1631,26 +1594,25 @@ list_plot(data, color='blue', size=20, aspect_ratio=1)
 		  </input>
 		</sage>
                 <p>
-		Given this plot of the data, what would seem like a
-		reasonable number of clusters?
+		Berdasarkan plot data ini, berapa jumlah klaster yang tampaknya
+		masuk akal?
                 </p>
 	    </li>
 
 	    <li>
 	      <p>
-		In the following cell, you may choose a value of
-		<m>k</m> and then run the algorithm to determine and
-		display a clustering and its objective.  If you run the
-		algorithm a few 
-		times with the same value of <m>k</m>, you will likely
-		see different clusterings having different objectives.
-		This is natural since our algorithm starts by making a
-		random choice of points <m>c_1,c_2,\ldots,c_k</m>, and a
-		different choices may lead to different clusterings.
-		Choose a value of <m>k</m> and run the algorithm a few
-		times.  Notice that clusterings having lower objectives
-		seem to fit the data better.  Repeat this experiment
-		with a few different values of <m>k</m>.
+		Dalam sel berikut, Anda dapat memilih nilai <m>k</m>, lalu
+		menjalankan algoritma untuk menentukan dan menampilkan suatu
+		pengelompokan beserta nilai objektifnya. Jika Anda menjalankan
+		algoritma beberapa kali dengan nilai <m>k</m> yang sama,
+		kemungkinan besar Anda akan melihat pengelompokan berbeda dengan
+		nilai objektif berbeda. Hal ini wajar karena algoritma dimulai
+		dengan pemilihan acak titik <m>c_1,c_2,\ldots,c_k</m>, dan pilihan
+		yang berbeda dapat menghasilkan pengelompokan yang berbeda. Pilih
+		suatu nilai <m>k</m> dan jalankan algoritma beberapa kali. Perhatikan
+		bahwa pengelompokan dengan nilai objektif lebih rendah tampak lebih
+		sesuai dengan data. Ulangi percobaan ini dengan beberapa nilai
+		<m>k</m> yang berbeda.
               </p>
 		<sage>
 		  <input>
@@ -1664,12 +1626,11 @@ plotclusters(clusters, centroids)
 	    
 	    <li>
 	      <p>
-		For a given value of <m>k</m>, our strategy is to run
-		the algorithm several times and choose the clustering
-		with the smallest objective.  After choosing a value of
-		<m>k</m>, the following cell will run the
-		algorithm 10 times and display the clustering having the
-		smallest objective.
+		Untuk suatu nilai <m>k</m>, strategi kita adalah menjalankan
+		algoritma beberapa kali dan memilih pengelompokan dengan nilai
+		objektif terkecil. Setelah memilih nilai <m>k</m>, sel berikut
+		akan menjalankan algoritma 10 kali dan menampilkan pengelompokan
+		dengan nilai objektif terkecil.
               </p>
 		<sage>
 		  <input>
@@ -1681,29 +1642,28 @@ plotclusters(clusters, centroids)
 		</sage>
 	      
 	      <p>
-		For each value of <m>k</m> between 2 and 9, find the
-		clustering having the smallest objective and plot your
-		findings in <xref ref="fig-clustering-elbow" />.
+		Untuk setiap nilai <m>k</m> antara 2 dan 9, cari pengelompokan
+		dengan nilai objektif terkecil, lalu plot hasil Anda dalam
+		<xref ref="fig-clustering-elbow" />.
 	      </p>
 	      
 	      <figure xml:id="fig-clustering-elbow">
 		<caption>
-		  Construct a plot of the minimal objective as it
-		  depends on the choice of <m>k</m>.
+		  Buat plot nilai objektif minimum sebagai fungsi dari pilihan
+		  <m>k</m>.
 		</caption>
 		<image width="80%">
                   <shortdescription>
-                    A horizontal axis labelled k and a vertical axis
-                    labelled Objective.
+                    Sumbu horizontal berlabel k dan sumbu vertikal
+                    berlabel Objektif.
                   </shortdescription>
                   <description>
-                    <p>A set of coordinate axes where the horizontal
-                    axis is labelled <m>k</m> and the vertical axis
-                    is labelled <q>Objective</q>.  The horizontal
-                    range is from <m>0</m> to <m>9</m> while the
-                    vertical range is from <m>0</m> to <m>4</m>.
-                    There is also a
-                    coordinate grid to help in plotting points.</p>
+                    <p>Sepasang sumbu koordinat dengan sumbu horizontal
+                    berlabel <m>k</m> dan sumbu vertikal berlabel
+                    <q>Objektif</q>. Rentang horizontal membentang dari
+                    <m>0</m> hingga <m>9</m>, sedangkan rentang vertikal
+                    membentang dari <m>0</m> hingga <m>4</m>. Terdapat pula
+                    kisi koordinat untuk membantu memplot titik.</p>
                   </description>
                   <prefigure xmlns="https://prefigure.org"
                              label="pf-clustering-elbow">
@@ -1713,34 +1673,30 @@ plotclusters(clusters, centroids)
 	      </figure>
 
 	      <p>
-		This plot is called an <em>elbow plot</em> due to its
-		shape.  Notice how the objective decreases
-		sharply when <m>k</m> is small and then flattens out.
-		This leads to a location, called the elbow, where the
-		objective transitions from being sharply decreasing to
-		relatively flat.  This means that increasing <m>k</m>
-		beyond the elbow does not significantly decrease the
-		objective, which makes the elbow a good choice for
-		<m>k</m>.
+		Plot ini disebut <em>plot siku</em> karena bentuknya. Perhatikan
+		bagaimana nilai objektif turun tajam ketika <m>k</m> kecil, lalu
+		melandai. Hal ini menghasilkan sebuah lokasi yang disebut siku,
+		tempat nilai objektif beralih dari penurunan tajam menjadi relatif
+		datar. Artinya, menaikkan <m>k</m> melampaui siku tidak menurunkan
+		nilai objektif secara berarti, sehingga siku merupakan pilihan
+		yang baik untuk <m>k</m>.
 	      </p>
 
 	      <p>
-		Where does the elbow occur in your plot above?  How does
-		this compare to the best value of <m>k</m> that you
-		estimated by simply looking at the data in <xref
-		ref="li-guess-clusters" />.
+		Di manakah siku muncul pada plot Anda di atas? Bagaimana hasilnya
+		dibandingkan dengan nilai <m>k</m> terbaik yang Anda perkirakan
+		hanya dengan mengamati data dalam <xref ref="li-guess-clusters" />?
 	      </p>
 	    </li>
 	  </ol>
 	</p>
 
 	<p>
-	  Of course, we could increase <m>k</m> until each data
-	  point is its own cluster.  However, this defeats the
-	  point of the technique, which is to group together
-	  nearby data points in the hope that they share common
-	  features, thus providing insight into the structure
-	  of the data.
+	  Tentu saja, kita dapat menaikkan <m>k</m> sampai setiap titik data
+	  menjadi klaster tersendiri. Namun, hal ini menggagalkan tujuan
+	  teknik tersebut, yaitu mengelompokkan titik-titik data yang
+	  berdekatan dengan harapan bahwa titik-titik itu memiliki ciri yang
+	  sama, sehingga memberi pemahaman tentang struktur data.
 	</p>
       </statement>
 
@@ -1749,33 +1705,33 @@ plotclusters(clusters, centroids)
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The objective is <m>5/6</m>.
+		Nilai objektifnya adalah <m>5/6</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		The clustering <m>C_1=\{\vvec_1\}</m> and <m>C_2
-		= \{\vvec_2, \vvec_3, \vvec_4\}</m> has a smaller
-		objective.
+		Pengelompokan <m>C_1=\{\vvec_1\}</m> dan <m>C_2
+		= \{\vvec_2, \vvec_3, \vvec_4\}</m> memiliki nilai objektif
+		yang lebih kecil.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>k=6</m> or <m>k=7</m>.
+		<m>k=6</m> atau <m>k=7</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		With a fixed value of <m>k</m>, running the algorithm
-		several times leads to different clusterings with
-		different objectives.  If we increase <m>k</m>, the
-		objective generally decreases.
+		Dengan nilai <m>k</m> yang tetap, menjalankan algoritma beberapa
+		kali menghasilkan pengelompokan yang berbeda dengan nilai
+		objektif yang berbeda. Jika <m>k</m> dinaikkan, nilai objektif
+		pada umumnya menurun.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The elbow occurs around <m>k=6</m> or <m>k=7</m>.
+		Siku muncul di sekitar <m>k=6</m> atau <m>k=7</m>.
 	      </p>
 	      <image width="90%">
                 <prefigure xmlns="https://prefigure.org"
@@ -1792,7 +1748,7 @@ plotclusters(clusters, centroids)
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The objective is
+		Nilai objektifnya adalah
 		<md> \frac14\left(\len{(\vvec_1 - c_1)}^2
 		+ \len{(\vvec_2 - c_2)}^2
 		+ \len{(\vvec_3 - c_2)}^2
@@ -1804,30 +1760,29 @@ plotclusters(clusters, centroids)
 
 	    <li>
 	      <p>
-		The clustering with <m>C_1=\{\vvec_1\}</m> and <m>C_2
-		= \{\vvec_2, \vvec_3, \vvec_4\}</m> appears to be a
-		tighter clustering and has a smaller objective.
+		Pengelompokan dengan <m>C_1=\{\vvec_1\}</m> dan <m>C_2
+		= \{\vvec_2, \vvec_3, \vvec_4\}</m> tampak lebih rapat dan
+		memiliki nilai objektif yang lebih kecil.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		It appears that the best clustering is either
-		<m>k=6</m> or <m>k=7</m>.
+		Pengelompokan terbaik tampaknya diperoleh untuk <m>k=6</m> atau
+		<m>k=7</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		With a fixed value of <m>k</m>, running the algorithm
-		several times leads to different clusterings with
-		different objectives.  If we increase <m>k</m>, the
-		objective generally decreases.
+		Dengan nilai <m>k</m> yang tetap, menjalankan algoritma beberapa
+		kali menghasilkan pengelompokan yang berbeda dengan nilai
+		objektif yang berbeda. Jika <m>k</m> dinaikkan, nilai objektif
+		pada umumnya menurun.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The elbow occurs around <m>k=6</m> or <m>k=7</m>,
-		which are the values that we felt led to the best
-		clusterings.
+		Siku muncul di sekitar <m>k=6</m> atau <m>k=7</m>, yaitu nilai
+		yang menurut kita menghasilkan pengelompokan terbaik.
 	      </p>
 	      <image width="90%">
                 <prefigure xmlns="https://prefigure.org"
@@ -1844,28 +1799,28 @@ plotclusters(clusters, centroids)
     </activity>
 
     <p>
-      We have now seen how our algorithm and the objective identify
-      a reasonable value for <m>k</m>, the number of the clusters, and
-      produce a good clustering having <m>k</m> clusters.  Notice that
-      we don't claim to have found the best clustering as the true
-      test of any clustering will be in how it helps us understand the
-      dataset and helps us make predictions about any new data that we
-      may encounter.
+      Kita telah melihat bagaimana algoritma dan fungsi objektif mengenali
+      nilai <m>k</m>, yaitu jumlah klaster, yang masuk akal serta menghasilkan
+      pengelompokan yang baik dengan <m>k</m> klaster. Perhatikan bahwa kita
+      tidak mengklaim telah menemukan pengelompokan terbaik, sebab ujian
+      sesungguhnya bagi setiap pengelompokan ialah sejauh mana pengelompokan
+      itu membantu kita memahami himpunan data dan membuat prediksi tentang
+      data baru yang mungkin kita jumpai.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
     <p>
-      This section introduced the dot product and the ability to
-      investigate geometric relationships between vectors.
+      Bagian ini memperkenalkan hasil kali titik dan cara menyelidiki
+      hubungan geometris antarvektor.
       <ul>
 	<li>
 	  <p>
-	    The dot product of two vectors <m>\vvec</m> and
-	    <m>\wvec</m> satisfies these properties:
+	    Hasil kali titik dua vektor <m>\vvec</m> dan <m>\wvec</m>
+	    memenuhi sifat-sifat berikut:
 	    <md>
 	      \begin{array}{rcl}
 	      \vvec\cdot\vvec \amp {}={} \amp \len{\vvec}^2 \\
@@ -1873,23 +1828,22 @@ plotclusters(clusters, centroids)
 	      \len{\vvec}\len{\wvec}\cos\theta \\
 	      \end{array}
 	    </md>
-	    where <m>\theta</m> is the angle between <m>\vvec</m> and
+	    dengan <m>\theta</m> sebagai sudut antara <m>\vvec</m> dan
 	    <m>\wvec</m>.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    The vectors <m>\vvec</m> and <m>\wvec</m> are orthogonal
-	    when <m>\vvec\cdot\wvec= 0</m>.
+	    Vektor <m>\vvec</m> dan <m>\wvec</m> ortogonal ketika
+	    <m>\vvec\cdot\wvec= 0</m>.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    We explored some applications of the dot product to the
-	    similarity of vectors, correlation of time series, and
-	    <m>k</m>-means clustering.
+	    Kita menyelidiki beberapa penerapan hasil kali titik pada kemiripan
+	    vektor, korelasi deret waktu, dan pengelompokan <m>k</m>-means.
 	  </p>
 	</li>
       </ul>
@@ -1898,18 +1852,18 @@ plotclusters(clusters, centroids)
     <exercise component="proteus-playground"
               label="ula-proteus-6-1-Sign-of-Dot-Product-v1">
       <title>
-        Determine whether each dot product is positive, negative,
-        or zero
+        Tentukan apakah setiap hasil kali titik positif, negatif,
+        atau nol
       </title>
       <introduction>
-        <p>Use the set of vectors shown in <xref
-        ref="fig-ex-vector-diag"/> to determine the sign of the
-        following dot products.</p>
+        <p>Gunakan kumpulan vektor yang ditampilkan dalam <xref
+        ref="fig-ex-vector-diag"/> untuk menentukan tanda hasil kali
+        titik berikut.</p>
         <figure xml:id="fig-ex-vector-diag">
-          <caption>Four vectors <m>\uvec</m>, <m>\vvec</m>,
-          <m>\wvec</m>, and <m>\xvec</m>.</caption>
+          <caption>Empat vektor <m>\uvec</m>, <m>\vvec</m>,
+          <m>\wvec</m>, dan <m>\xvec</m>.</caption>
           <image width="50%">
-            <shortdescription>A set of four vectors</shortdescription>
+            <shortdescription>Himpunan empat vektor</shortdescription>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-6-1-vector-diagram">
               <xi:include href="prefigure/section6-1/checkpoint-vector-diag.xml"/>
@@ -1919,89 +1873,84 @@ plotclusters(clusters, centroids)
       </introduction>
       <task label="ula-proteus-6-1-Sign-of-Dot-Product-v1-a">
         <statement>
-          <p>The dot product <m>\xvec \cdot \vvec
-          </m> is</p>
+          <p>Hasil kali titik <m>\xvec \cdot \vvec
+          </m> adalah</p>
         </statement>
         <choices>
           <choice correct="yes">
             <statement>
-              <p>Positive.</p>
+              <p>Positif.</p>
             </statement>
             <feedback>
               <p>
-                Correct!
+                Benar!
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>Negative.</p>
+              <p>Negatif.</p>
             </statement>
             <feedback>
-              <p> Remember that
+              <p> Ingat bahwa
               <m>\xvec \cdot \vvec =
               \len{\xvec}\len{\vvec} \cos\theta</m>,
-              where
-              <m>\theta</m> is the angle formed by the two
-              vectors. What will the sign of
-              <m>\cos\theta</m> be in this case? </p>
+              dengan <m>\theta</m> sebagai sudut yang dibentuk oleh kedua
+              vektor. Apakah tanda <m>\cos\theta</m> dalam kasus ini? </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>Zero.</p>
+              <p>Nol.</p>
             </statement>
             <feedback>
-              <p> Remember that
+              <p> Ingat bahwa
               <m>\xvec \cdot \vvec = \len{\xvec}\len{\vvec}
               \cos\theta</m>,
-              where
-              <m>\theta</m> is the angle formed by the two
-              vectors. What will the sign of
-              <m>\cos\theta</m> be in this case? </p>
+              dengan <m>\theta</m> sebagai sudut yang dibentuk oleh kedua
+              vektor. Apakah tanda <m>\cos\theta</m> dalam kasus ini? </p>
             </feedback>
           </choice>
         </choices>
       </task>
       <task label="ula-proteus-6-1-Sign-of-Dot-Product-v1-b">
         <statement>
-          <p>The dot product <m>\uvec \cdot \vvec
-          </m> is</p>
+          <p>Hasil kali titik <m>\uvec \cdot \vvec
+          </m> adalah</p>
         </statement>
         <choices>
           <choice>
             <statement>
-              <p>Positive.</p>
+              <p>Positif.</p>
             </statement>
             <feedback>
-              <p> Remember that <m>\uvec \cdot \vvec =
-              \len{\uvec}\len{\vvec} \cos\theta</m>, where <m>
-              \theta</m> is the angle formed by the two vectors. What
-              will the sign of <m>\cos
-              \theta</m> be in this case? </p>
+              <p> Ingat bahwa <m>\uvec \cdot \vvec =
+              \len{\uvec}\len{\vvec} \cos\theta</m>, dengan
+              <m>
+              \theta</m> sebagai sudut yang dibentuk oleh kedua vektor.
+              Apakah tanda <m>\cos
+              \theta</m> dalam kasus ini? </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>Negative.</p>
+              <p>Negatif.</p>
             </statement>
             <feedback>
-              <p> Remember that
+              <p> Ingat bahwa
               <m>\uvec \cdot \vvec = \len{\uvec}\len{\vvec}
               \cos\theta</m>,
-              where
-              <m>\theta</m> is the angle formed by the two
-              vectors. What will the sign of
-              <m>\cos\theta</m> be in this case? </p>
+              dengan <m>\theta</m> sebagai sudut yang dibentuk oleh kedua
+              vektor. Apakah tanda <m>\cos\theta</m> dalam kasus ini? </p>
             </feedback>
           </choice>
           <choice correct="yes">
             <statement>
-              <p>Zero.</p>
+              <p>Nol.</p>
             </statement>
             <feedback>
               <p>
-                Correct!
+                Benar!
               </p>
             </feedback>
           </choice>
@@ -2009,125 +1958,131 @@ plotclusters(clusters, centroids)
       </task>
       <task label="ula-proteus-6-1-Sign-of-Dot-Product-v1-c">
         <statement>
-          <p>The dot product <m>\xvec \cdot \uvec
-          </m> is</p>
+          <p>Hasil kali titik <m>\xvec \cdot \uvec
+          </m> adalah</p>
         </statement>
         <choices>
           <choice>
             <statement>
-              <p>Positive.</p>
+              <p>Positif.</p>
             </statement>
             <feedback>
-              <p> Remember that <m>\xvec \cdot \uvec =
-              \len{\xvec}\len{\uvec} \cos\theta</m>, where <m>
-              \theta</m> is the angle formed by the two vectors. What
-              will the sign of <m>\cos
-              \theta</m> be in this case? </p>
+              <p> Ingat bahwa <m>\xvec \cdot \uvec =
+              \len{\xvec}\len{\uvec} \cos\theta</m>, dengan
+              <m>
+              \theta</m> sebagai sudut yang dibentuk oleh kedua vektor.
+              Apakah tanda <m>\cos
+              \theta</m> dalam kasus ini? </p>
             </feedback>
           </choice>
           <choice correct="yes">
             <statement>
-              <p>Negative.</p>
+              <p>Negatif.</p>
             </statement>
             <feedback>
               <p>
-                Correct!
+                Benar!
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>Zero.</p>
+              <p>Nol.</p>
             </statement>
             <feedback>
-              <p> Remember that <m>\xvec \cdot \uvec =
-              \len{\xvec}\len{\uvec} \cos\theta</m>, where <m>
-              \theta</m> is the angle formed by the two vectors. What
-              will the sign of <m>\cos
-              \theta</m> be in this case? </p>
+              <p> Ingat bahwa <m>\xvec \cdot \uvec =
+              \len{\xvec}\len{\uvec} \cos\theta</m>, dengan
+              <m>
+              \theta</m> sebagai sudut yang dibentuk oleh kedua vektor.
+              Apakah tanda <m>\cos
+              \theta</m> dalam kasus ini? </p>
             </feedback>
           </choice>
         </choices>
       </task>
       <task label="ula-proteus-6-1-Sign-of-Dot-Product-v1-d">
         <statement>
-          <p>The dot product <m>\wvec \cdot \uvec
-          </m> is</p>
+          <p>Hasil kali titik <m>\wvec \cdot \uvec
+          </m> adalah</p>
         </statement>
         <choices>
           <choice>
             <statement>
-              <p>Positive.</p>
+              <p>Positif.</p>
             </statement>
             <feedback>
-              <p> Remember that <m>\wvec \cdot \uvec =
-              \len{\wvec}\len{\uvec} \cos\theta</m>, where <m>
-              \theta</m> is the angle formed by the two vectors. What
-              will the sign of <m>\cos
-              \theta</m> be in this case? </p>
+              <p> Ingat bahwa <m>\wvec \cdot \uvec =
+              \len{\wvec}\len{\uvec} \cos\theta</m>, dengan
+              <m>
+              \theta</m> sebagai sudut yang dibentuk oleh kedua vektor.
+              Apakah tanda <m>\cos
+              \theta</m> dalam kasus ini? </p>
             </feedback>
           </choice>
           <choice correct="yes">
             <statement>
-              <p>Negative.</p>
+              <p>Negatif.</p>
             </statement>
             <feedback>
               <p>
-                Correct!
+                Benar!
               </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>Zero.</p>
+              <p>Nol.</p>
             </statement>
             <feedback>
-              <p> Remember that <m>\wvec \cdot \uvec =
-              \len{\wvec}\len{\uvec} \cos\theta</m>, where <m>
-              \theta</m> is the angle formed by the two vectors. What
-              will the sign of <m>\cos
-              \theta</m> be in this case? </p>
+              <p> Ingat bahwa <m>\wvec \cdot \uvec =
+              \len{\wvec}\len{\uvec} \cos\theta</m>, dengan
+              <m>
+              \theta</m> sebagai sudut yang dibentuk oleh kedua vektor.
+              Apakah tanda <m>\cos
+              \theta</m> dalam kasus ini? </p>
             </feedback>
           </choice>
         </choices>
       </task>
       <task label="ula-proteus-6-1-Sign-of-Dot-Product-v1-e">
         <statement>
-          <p>The dot product <m>\wvec \cdot \xvec
-          </m> is</p>
+          <p>Hasil kali titik <m>\wvec \cdot \xvec
+          </m> adalah</p>
         </statement>
         <choices>
           <choice>
             <statement>
-              <p>Positive.</p>
+              <p>Positif.</p>
             </statement>
             <feedback>
-              <p> Remember that <m>\wvec \cdot \xvec =
-              \len{\wvec}\len{\xvec} \cos\theta</m>, where <m>
-              \theta</m> is the angle formed by the two vectors. What
-              will the sign of <m>\cos
-              \theta</m> be in this case? </p>
+              <p> Ingat bahwa <m>\wvec \cdot \xvec =
+              \len{\wvec}\len{\xvec} \cos\theta</m>, dengan
+              <m>
+              \theta</m> sebagai sudut yang dibentuk oleh kedua vektor.
+              Apakah tanda <m>\cos
+              \theta</m> dalam kasus ini? </p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p>Negative.</p>
+              <p>Negatif.</p>
             </statement>
             <feedback>
-              <p> Remember that <m>\wvec \cdot \xvec =
-              \len{\wvec}\len{\xvec} \cos\theta</m>, where <m>
-              \theta</m> is the angle formed by the two vectors. What
-              will the sign of <m>\cos
-              \theta</m> be in this case? </p>
+              <p> Ingat bahwa <m>\wvec \cdot \xvec =
+              \len{\wvec}\len{\xvec} \cos\theta</m>, dengan
+              <m>
+              \theta</m> sebagai sudut yang dibentuk oleh kedua vektor.
+              Apakah tanda <m>\cos
+              \theta</m> dalam kasus ini? </p>
             </feedback>
           </choice>
           <choice correct="yes">
             <statement>
-              <p>Zero.</p>
+              <p>Nol.</p>
             </statement>
             <feedback>
               <p>
-                Correct!
+                Benar!
               </p>
             </feedback>
           </choice>
@@ -2137,17 +2092,17 @@ plotclusters(clusters, centroids)
 
     <exercise component="proteus-playground"
               label="ula-proteus-6-1-compdotprod-v1">
-      <title>Finding dot products</title>
+      <title>Mencari hasil kali titik</title>
       <introduction>
         <p>
-          Let <m>\vvec_1=\threevec{2}{1}{-3}</m>,
-          <m>\vvec_2=\threevec{-1}{2}{0}</m>, and
+          Misalkan <m>\vvec_1=\threevec{2}{1}{-3}</m>,
+          <m>\vvec_2=\threevec{-1}{2}{0}</m>, dan
           <m>\vvec_3=\threevec{-2}{1}{2}</m>.
         </p>
       </introduction>
       <task label="ula-proteus-6-1-compdotprod-a-v1">
         <statement>
-          <p> Find the following dot products.
+          <p> Cari hasil kali titik berikut.
           <ul>
             <li>
               <p>
@@ -2213,44 +2168,44 @@ plotclusters(clusters, centroids)
       <task label="ula-proteus-6-1-compdotprod-b-v1">
         <statement>
           <p>
-            Which of the vectors are orthogonal to each other?
+            Vektor-vektor manakah yang saling ortogonal?
           </p>
         </statement>
         <choices randomize="no">
           <choice correct="yes">
             <statement>
-              <p><m>\vvec_1</m> and <m>\vvec_2</m></p>
+              <p><m>\vvec_1</m> dan <m>\vvec_2</m></p>
             </statement>
           </choice>
           <choice>
             <statement>
-              <p><m>\vvec_2</m> and <m>\vvec_3</m></p>
+              <p><m>\vvec_2</m> dan <m>\vvec_3</m></p>
             </statement>
             <feedback>
-              <p>What does the dot product tell you about
-              orthogonality?</p>
+              <p>Apa yang disampaikan hasil kali titik tentang
+              ortogonalitas?</p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p><m>\vvec_1</m> and <m>\vvec_3</m></p>
+              <p><m>\vvec_1</m> dan <m>\vvec_3</m></p>
             </statement>
             <feedback>
-              <p>What does the dot product tell you about
-              orthogonality?</p>
+              <p>Apa yang disampaikan hasil kali titik tentang
+              ortogonalitas?</p>
             </feedback>
           </choice>
           <choice>
             <statement>
-              <p><m>\vvec_1</m> and <m>-\vvec_1</m></p>
+              <p><m>\vvec_1</m> dan <m>-\vvec_1</m></p>
             </statement>
             <feedback>
-              <p>Can parallel vectors be orthogonal?</p>
+              <p>Dapatkah vektor-vektor sejajar bersifat ortogonal?</p>
             </feedback>
           </choice>
           <choice correct="yes">
             <statement>
-              <p><m>2\vvec_1</m> and <m>3\vvec_2</m></p>
+              <p><m>2\vvec_1</m> dan <m>3\vvec_2</m></p>
             </statement>
           </choice>
         </choices>
@@ -2259,11 +2214,11 @@ plotclusters(clusters, centroids)
 
     <exercise component="proteus-playground"
               label="ula-proteus-6-1-dot-product-distributivity-v1">
-      <title>Distributivity of the dot product</title>
+      <title>Distributivitas hasil kali titik</title>
       <introduction>
         <p>
-          Suppose we have vectors <m>\vvec</m> and <m>\wvec</m> for
-          which
+          Misalkan kita memiliki vektor <m>\vvec</m> dan <m>\wvec</m>
+          yang memenuhi
           <md>
             <mrow>
               \vvec\cdot\vvec\amp=29
@@ -2280,7 +2235,7 @@ plotclusters(clusters, centroids)
       <task label="ula-proteus-6-1-dot-product-distributivity-a-v1">
         <statement>
           <p>
-            What is <m>\len{\wvec}</m>, the length of <m>\wvec</m>?
+            Berapakah <m>\len{\wvec}</m>, yaitu panjang <m>\wvec</m>?
             <fillin answer="5" width="3" mode="math"/>
           </p>
         </statement>
@@ -2292,7 +2247,7 @@ plotclusters(clusters, centroids)
             <test>
               <strcmp>.*</strcmp>
               <feedback>
-                <p>Please try again.</p>
+                <p>Silakan coba lagi.</p>
               </feedback>
             </test>
           </evaluate>
@@ -2301,9 +2256,9 @@ plotclusters(clusters, centroids)
       <task label="ula-proteus-6-1-dot-product-distributivity-b-v1">
         <statement>
           <p>
-            What is the angle between <m>\vvec</m> and <m>\wvec</m>?
-            Express your result in degrees rounded
-            to the nearest tenths place.
+            Berapakah sudut antara <m>\vvec</m> dan <m>\wvec</m>?
+            Nyatakan hasil Anda dalam derajat yang dibulatkan ke satu
+            angka di belakang koma.
           </p>
           <p>
             <fillin answer="31.3" width="3" mode="math"/>
@@ -2317,7 +2272,7 @@ plotclusters(clusters, centroids)
             <test>
               <strcmp>.*</strcmp>
               <feedback>
-                <p>Please try again.</p>
+                <p>Silakan coba lagi.</p>
               </feedback>
             </test>
           </evaluate>
@@ -2326,10 +2281,9 @@ plotclusters(clusters, centroids)
       <task label="ula-proteus-6-1-dot-product-distributivity-c-v1">
         <statement>
           <p>
-            Suppose that <m>s</m> is a scalar. Find the value of
-            <m>s</m> for which <m>s\vvec-\wvec</m> is orthogonal to
-            <m>\wvec</m>. Round your answer to the nearest tenths
-            place.
+            Misalkan <m>s</m> adalah skalar. Cari nilai <m>s</m> yang
+            membuat <m>s\vvec-\wvec</m> ortogonal terhadap <m>\wvec</m>.
+            Bulatkan jawaban Anda ke satu angka di belakang koma.
           </p>
           <p>
             <fillin answer="1.1" width="3" mode="math"/>
@@ -2343,7 +2297,7 @@ plotclusters(clusters, centroids)
             <test>
               <strcmp>.*</strcmp>
               <feedback>
-                <p>Please try again.</p>
+                <p>Silakan coba lagi.</p>
               </feedback>
             </test>
           </evaluate>
@@ -2353,50 +2307,50 @@ plotclusters(clusters, centroids)
 
     <exercise component="proteus-playground"
               label="ula-proteus-6-1-proofzerocond-v1">
-      <title>Proving the zero condition of the dot product</title>
+      <title>Membuktikan syarat nol hasil kali titik</title>
       <statement>
-        <p>Suppose <m>\vvec=\threevec{x_1}{x_2}{x_3}</m>. Prove if
-        <m>\vvec\cdot\vvec=0</m> then <m>\vvec=\zerovec.</m>
+        <p>Misalkan <m>\vvec=\threevec{x_1}{x_2}{x_3}</m>. Buktikan bahwa
+        jika <m>\vvec\cdot\vvec=0</m>, maka <m>\vvec=\zerovec.</m>
         </p>
       </statement>
 
       <blocks>
         <block>
-          <p>Assume <m>\vvec\cdot\vvec = 0</m>.</p>
+          <p>Andaikan <m>\vvec\cdot\vvec = 0</m>.</p>
         </block>
         <block>
           <p><m>x_1^2+x_2^2+x_3^2=0</m>.</p>
         </block>
 
         <block>
-          <p>Since the sum is 0 and <m>x_i^2</m> is greater than or
-          equal to 0 for all <m>i</m>, <m>x_i^2=0</m> for all
-          <m>i</m>.</p>
+          <p>Karena jumlah tersebut adalah 0 dan <m>x_i^2</m> lebih besar
+          daripada atau sama dengan 0 untuk setiap <m>i</m>, maka
+          <m>x_i^2=0</m> untuk setiap <m>i</m>.</p>
         </block>
         <block>
-          <p><m>x_i=0</m> for all <m>i</m>.</p>
+          <p><m>x_i=0</m> untuk setiap <m>i</m>.</p>
         </block>
         <block>
-          <p>Therefore, <m>\vvec=\zerovec</m>.</p>
+          <p>Oleh karena itu, <m>\vvec=\zerovec</m>.</p>
         </block>
         <block correct="no">
-          <p>Therefore, <m>\vvec\cdot\vvec = 0</m>.</p>
+          <p>Oleh karena itu, <m>\vvec\cdot\vvec = 0</m>.</p>
         </block>
         <block correct="no">
           <p><m>x_1+x_2+x_3=0</m>.</p>
         </block>
         <block correct="no">
-          <p>Assume <m>\vvec = \zerovec</m>.</p>
+          <p>Andaikan <m>\vvec = \zerovec</m>.</p>
         </block>
       </blocks>
     </exercise>
 
     <exercise component="proteus-playground"
               label="ula-proteus-6-1-proofmagnitudesquared-v1">
-      <title>Proving the relationship between dot product and
-      magnitude</title>
+      <title>Membuktikan hubungan antara hasil kali titik dan
+      panjang</title>
       <statement>
-        <p>Suppose <m>\vvec=\twovec{x_1}{x_2}</m>. Prove
+        <p>Misalkan <m>\vvec=\twovec{x_1}{x_2}</m>. Buktikan bahwa
         <m>\vvec\cdot\vvec=\len{\vvec}^2</m>.</p>
       </statement>
 
@@ -2418,37 +2372,36 @@ plotclusters(clusters, centroids)
 
     <exercise component="proteus-playground"
               label="ula-proteus-6-1-findorthvectors-v1">
-      <title>Finding orthogonal vectors</title>
+      <title>Mencari vektor ortogonal</title>
       <introduction>
-        <p>We can use a system of equations to find orthogonal
-        vectors.</p>
+        <p>Kita dapat menggunakan sistem persamaan untuk mencari vektor
+        ortogonal.</p>
       </introduction>
       <task label="ula-proteus-6-1-findorthvectors-a-v1">
         <statement>
-          <p>Find a linear equation that describe the
-          vectors <m>\xvec=\threevec xyz</m> that are orthogonal to
+          <p>Cari persamaan linear yang mendeskripsikan vektor
+          <m>\xvec=\threevec xyz</m> yang ortogonal terhadap
           <m>\vvec_1=\threevec{2}{-3}{4}</m>.</p>
         </statement>
         <hint>
-          <p>What do we know about the dot product of two orthogonal
-          vectors?</p>
+          <p>Apa yang kita ketahui tentang hasil kali titik dua vektor
+          ortogonal?</p>
         </hint>
         <response />
       </task>
       <task label="ula-proteus-6-1-findorthvectors-b-v1">
         <statement>
-          <p>Find a system of linear equations that describes
-          the vectors <m>\xvec=\threevec xyz</m> that are
-          orthogonal to
-          <m>\vvec_1=\threevec{2}{-3}{4}</m> and
+          <p>Cari sistem persamaan linear yang mendeskripsikan vektor
+          <m>\xvec=\threevec xyz</m> yang ortogonal terhadap
+          <m>\vvec_1=\threevec{2}{-3}{4}</m> dan
           <m>\vvec_2=\threevec{-1}{5}{-2}</m>.</p>
         </statement>
         <response />
       </task>
       <task label="ula-proteus-6-1-findorthvectors-c-v1">
         <statement>
-          <p>Why must there always exist a vector orthogonal to a set of
-          two vectors in <m>\real^3</m>?</p>
+          <p>Mengapa selalu ada vektor yang ortogonal terhadap suatu
+          himpunan dua vektor di <m>\real^3</m>?</p>
         </statement>
         <response />
       </task>

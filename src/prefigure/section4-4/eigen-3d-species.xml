@@ -32,39 +32,39 @@
                fill="white" stroke="black"/>
     <rectangle at="jp" center="jp" dimensions="(2.3,1.2)"
                fill="white" stroke="black"/>
-    <label at="ap-label" anchor="ap" alignment="center">Adults</label>
-    <label at="yp-label" anchor="yp" alignment="center">Yearlings</label>
-    <label at="jp-label" anchor="jp" alignment="center">Juveniles</label>
+    <label at="ap-label" anchor="ap" alignment="center">Dewasa</label>
+    <label at="yp-label" anchor="yp" alignment="center">Muda</label>
+    <label at="jp-label" anchor="jp" alignment="center">Anak</label>
 
   </coordinates>
 
-  <annotations text="This diagram represents the three populations of bisons and the percentages that move form one populations to another in a given year">
+  <annotations text="Diagram ini merepresentasikan tiga kelompok populasi bison dan persentase yang berpindah dari satu kelompok populasi ke kelompok lainnya dalam satu tahun">
     <annotation ref="jp"
-                text="The juvenile population">
+                text="Populasi anak">
       <annotation ref="jp-label"/>
     </annotation>
     <annotation ref="yp"
-                text="The yearling population">
+                text="Populasi bison muda">
       <annotation ref="yp-label"/>
     </annotation>
     <annotation ref="ap"
-                text="The adult population">
+                text="Populasi bison dewasa">
       <annotation ref="ap-label"/>
     </annotation>
     <annotation ref="jp-yp"
-                text="Each year, eighty percent of the juvenile survive to be yearlings">
+                text="Setiap tahun, delapan puluh persen anak bertahan hidup hingga menjadi bison muda">
       <annotation ref="jp-yp-label"/>
     </annotation>
     <annotation ref="yp-ap"
-                text="Each year, ninety percent of the yearlings survive to adulthood">
+                text="Setiap tahun, sembilan puluh persen bison muda bertahan hidup hingga dewasa">
       <annotation ref="yp-jp-label"/>
     </annotation>
     <annotation ref="ap-ap"
-                text="Each year, eighty percent of the adults survive">
+                text="Setiap tahun, delapan puluh persen bison dewasa bertahan hidup">
       <annotation ref="ap-ap-label"/>
     </annotation>
     <annotation ref="ap-jp"
-                text="Each year, forty percent of the adults give birth to a juvenile">
+                text="Setiap tahun, empat puluh persen bison dewasa melahirkan seekor anak">
       <annotation ref="ap-jp-label"/>
     </annotation>
   </annotations>

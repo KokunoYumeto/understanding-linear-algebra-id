@@ -7,7 +7,7 @@
   <coordinates bbox="(-6,-6,6,6)">
     <grid at="grid" spacings="((-6,1,6),(-6,1,6))"/>
     <repeat at="curves" parameter="p in x"
-            annotate="yes" text="A set of trajectories">
+            annotate="yes" text="Sekumpulan trajektori">
       <repeat at="permute" parameter="k=0..3">
         <definition>f(t)=g(t,p)</definition>
         <parametric-curve function="f" stroke="blue" domain="(-10,10)"
@@ -22,9 +22,9 @@
     </repeat>
   </coordinates>
 
-  <annotations text="Trajectories for a saddle shown in the coordinate system defined by the eigenvectors">
+  <annotations text="Trajektori titik pelana dalam sistem koordinat yang didefinisikan oleh vektor-vektor eigen">
     <annotation ref="grid"
-                text="The standard grid and axes">
+                text="Kisi dan sumbu standar">
       <annotation ref="axes"/>
     </annotation>
     <annotation ref="curves"/>

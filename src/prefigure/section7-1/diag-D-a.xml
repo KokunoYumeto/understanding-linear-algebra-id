@@ -1,12 +1,17 @@
 <diagram xmlns="https://prefigure.org"
          dimensions="(250, 250)" margins="5">
   <coordinates bbox="(-4,-4,4,4)">
-    <grid-axes/>
-    <vector v="(3,0)" stroke="blue" alignment="ne">
+    <grid-axes at="axes"/>
+    <vector at="De1" v="(3,0)" stroke="blue" alignment="ne">
       <m>D\evec_1</m>
     </vector>
-    <vector v="(1,0)" stroke="black" alignment="ne">
+    <vector at="e1" v="(1,0)" stroke="black" alignment="ne">
       <m>\evec_1</m>
     </vector>
   </coordinates>
+  <annotations text="Matriks diagonal D memetakan vektor basis standar e satu ke tiga kali e satu">
+    <annotation ref="axes" text="Kisi dan sumbu koordinat"/>
+    <annotation ref="e1" text="Vektor e satu berkomponen satu dan nol"/>
+    <annotation ref="De1" text="Vektor D kali e satu berkomponen tiga dan nol"/>
+  </annotations>
 </diagram>

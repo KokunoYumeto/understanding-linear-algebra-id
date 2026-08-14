@@ -12,8 +12,8 @@
     </vector>
   </coordinates>
 
-  <annotations text="Two vectors in the plane, v one and v two">
-    <annotation ref="v1" text="The vector v one"/>
-    <annotation ref="v2" text="The vector v two"/>
+  <annotations text="Dua vektor pada bidang, v satu dan v dua">
+    <annotation ref="v1" text="Vektor v satu"/>
+    <annotation ref="v2" text="Vektor v dua"/>
   </annotations>
 </diagram>

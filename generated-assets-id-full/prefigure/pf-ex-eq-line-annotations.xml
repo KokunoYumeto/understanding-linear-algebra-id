@@ -1,0 +1,57 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-eq-line-figure" speech2="Sebuah garis, sebuah titik pada garis tersebut, dan sebuah vektor yang tegak lurus terhadap garis tersebut">
+      <grouped>pf-ex-eq-line-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-eq-line-axes</active>
+        <active>pf-ex-eq-line-line</active>
+        <active>pf-ex-eq-line-p</active>
+        <active>pf-ex-eq-line-n</active>
+        <active>pf-ex-eq-line-x</active>
+      </children>
+      <components>
+        <active>pf-ex-eq-line-axes</active>
+        <active>pf-ex-eq-line-line</active>
+        <active>pf-ex-eq-line-p</active>
+        <active>pf-ex-eq-line-n</active>
+        <active>pf-ex-eq-line-x</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-eq-line-axes" speech2="Sepasang sumbu koordinat">
+      <active>pf-ex-eq-line-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-eq-line-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eq-line-line" speech2="Sebuah garis pada bidang">
+      <active>pf-ex-eq-line-line</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-eq-line-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eq-line-p" speech2="Titik p pada garis tersebut">
+      <active>pf-ex-eq-line-p</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-eq-line-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eq-line-n" speech2="Vektor n yang tegak lurus terhadap garis tersebut">
+      <active>pf-ex-eq-line-n</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex-eq-line-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eq-line-x" speech2="Titik x lainnya pada garis tersebut">
+      <active>pf-ex-eq-line-x</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-ex-eq-line-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

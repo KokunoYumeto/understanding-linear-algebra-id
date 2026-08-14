@@ -19,33 +19,33 @@
     </network>
   </coordinates>
 
-  <annotations text="This diagram describes the percentages that move between urban, suburaban and rural communities">
+  <annotations text="Diagram ini menunjukkan persentase penduduk yang berpindah di antara komunitas perkotaan, pinggiran kota, dan perdesaan">
     <annotation ref="node-1"
-                text="The urban population">
+                text="Penduduk perkotaan">
       <annotation ref="edge-1-2"
-                  text="7 percent of the people will move to a suburban community"/>
+                  text="Tujuh persen penduduk akan berpindah ke komunitas pinggiran kota"/>
       <annotation ref="edge-1-3"
-                  text="5 percent of the people will move to a rural community"/>
+                  text="Lima persen penduduk akan berpindah ke komunitas perdesaan"/>
       <annotation ref="loop-1"
-                  text="Eighty eight percent of the people will stay in their urban community"/>
+                  text="Delapan puluh delapan persen penduduk akan tetap tinggal di komunitas perkotaannya"/>
     </annotation>
     <annotation ref="node-2"
-                text="The suburban community">
+                text="Komunitas pinggiran kota">
       <annotation ref="edge-2-1"
-                  text="8 percent of the people will move to an urban community"/>
+                  text="Delapan persen penduduk akan berpindah ke komunitas perkotaan"/>
       <annotation ref="edge-2-3"
-                  text="6 percent of the people will move to a rural community"/>
+                  text="Enam persen penduduk akan berpindah ke komunitas perdesaan"/>
       <annotation ref="loop-2"
-                  text="Eight six percent will stay in their suburban community"/>
+                  text="Delapan puluh enam persen penduduk akan tetap tinggal di komunitas pinggiran kotanya"/>
     </annotation>
     <annotation ref="node-3"
-                text="The rural community">
+                text="Komunitas perdesaan">
       <annotation ref="edge-3-1"
-                  text="8 percent of the people will move to an urban community"/>
+                  text="Delapan persen penduduk akan berpindah ke komunitas perkotaan"/>
       <annotation ref="edge-3-2"
-                  text="7 percent of the people will move to a suburban community"/>
+                  text="Tujuh persen penduduk akan berpindah ke komunitas pinggiran kota"/>
       <annotation ref="loop-3"
-                  text="Eighty five percent will stay in their rural community"/>
+                  text="Delapan puluh lima persen penduduk akan tetap tinggal di komunitas perdesaannya"/>
     </annotation>
   </annotations>
 </diagram>

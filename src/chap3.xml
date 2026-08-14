@@ -1,23 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="chap3" xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title>Invertibility, bases, and coordinate systems</title>
+  <title>Invertibilitas, basis, dan sistem koordinat</title>
 
   <introduction>
     <p>
-      In <xref ref="chap2" />, we examined the
+      Dalam <xref ref="chap2" />, kita mengkaji
       <xref ref="fundamental-questions" text="custom">
-	two fundamental	questions
+	dua pertanyaan mendasar
       </xref>
-      concerning the existence and uniqueness of solutions to linear
-      systems independently of one another.  We found that every
-      equation of the form <m>A\xvec = \bvec</m> has a solution when
-      the span of the columns of <m>A</m> is <m>\real^m</m>.  We
-      also found that the solution <m>\xvec=\zerovec</m> of the
-      homogeneous equation <m>A\xvec = \zerovec</m> is unique when the
-      columns of <m>A</m> are linearly independent.  In this chapter,
-      we explore the situation in which these two conditions hold
-      simultaneously.
+      mengenai keberadaan dan ketunggalan solusi sistem linear secara
+      terpisah. Kita menemukan bahwa setiap persamaan berbentuk
+      <m>A\xvec = \bvec</m> memiliki solusi jika rentang linear kolom-kolom
+      <m>A</m> adalah <m>\real^m</m>. Kita juga menemukan bahwa solusi
+      <m>\xvec=\zerovec</m> dari persamaan homogen
+      <m>A\xvec = \zerovec</m> bersifat tunggal jika kolom-kolom <m>A</m>
+      bebas linear. Dalam bab ini, kita menyelidiki keadaan ketika kedua
+      kondisi tersebut berlaku secara bersamaan.
     </p>
   </introduction>
 

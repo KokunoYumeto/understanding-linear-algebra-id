@@ -1,0 +1,4 @@
+# Preserve the exact reviewed worktree bytes.  This edition contains a mixed
+# but deliberate inherited line-ending profile in source and generated assets;
+# Git must not rewrite it during add/checkout operations.
+* -text

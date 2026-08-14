@@ -3,35 +3,30 @@
 <frontmatter xml:id="preface" xmlns:xi="http://www.w3.org/2001/XInclude">
 -->
   <preface component="print">
-    <title>A note on the print version</title>
-
+    <title>Catatan tentang versi cetak</title>
     <p>
-      This book aims to develop readers' ability to reason about
-      linear algebraic concepts and to apply that reasoning in a
-      computational environment.  In particular, Sage is introduced as
-      a platform for performing many linear algebraic computations
-      since it is freely available and its syntax mirrors common
-      mathematical notation.
+      Buku ini bertujuan mengembangkan kemampuan pembaca untuk bernalar
+      tentang konsep-konsep aljabar linear dan menerapkan penalaran tersebut
+      dalam lingkungan komputasi. Secara khusus, Sage diperkenalkan sebagai
+      platform untuk melakukan banyak perhitungan aljabar linear karena
+      tersedia secara bebas dan sintaksnya menyerupai notasi matematika yang
+      umum.
     </p>
-
     <p>
       <!--
-      The online version of this book has many embedded Sage cells
-      that allow readers to perform computations from within the
-      book.
+      Versi daring buku ini memiliki banyak sel Sage tertanam yang memungkinkan
+      pembaca melakukan perhitungan dari dalam buku.
       -->
-      Print readers may access Sage online using either
-      <url href="https://sagecell.sagemath.org/">the Sage cell
-      server</url> or a provided <url href="https://gvsu.edu/s/0Ng">
-      page of Sage cells.</url>
+      Pembaca versi cetak dapat mengakses Sage secara daring melalui
+      <url href="https://sagecell.sagemath.org/">server sel Sage</url> atau
+      <url href="https://gvsu.edu/s/0Ng">halaman sel Sage yang telah
+      disediakan.</url>
     </p>
-
     <p>
-      Throughout the book, Sage cells appear in various places to
-      encourage readers to use Sage to complete some relevant
-      computation.  In the print version, these may appear with some
-      pre-populated code, such as the one below, that you will want to
-      copy into an online Sage cell.
+      Di berbagai bagian buku, terdapat sel Sage yang mendorong pembaca
+      menggunakan Sage untuk menyelesaikan perhitungan yang relevan. Dalam
+      versi cetak, sel tersebut dapat berisi kode awal, seperti contoh di
+      bawah ini, yang perlu Anda salin ke sel Sage daring.
     </p>
     <sage>
       <input>
@@ -39,11 +34,10 @@ A = matrix([[1,2], [2,1]])
       </input>
     </sage>
     <p>
-      Empty cells appear as shown below and are included to indicate
-      part of an exercise or activity that is meant to be completed in
-      Sage.
+      Sel kosong ditampilkan seperti di bawah ini dan disertakan untuk
+      menunjukkan bagian latihan atau aktivitas yang dimaksudkan untuk
+      diselesaikan dengan Sage.
     </p>
-
     <sage>
       <input>
 

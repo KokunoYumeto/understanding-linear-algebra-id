@@ -2,37 +2,37 @@
 
 <section xml:id="sec-pca"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title> Principal Component Analysis </title>
+  <title> Analisis Komponen Utama </title>
 
   <introduction>
     <p>
-      We are sometimes presented with a dataset having many data
-      points that live in a high dimensional space.  For instance, we
-      looked at a dataset describing body fat index (BFI) in
-      <xref ref="activity-BFI" /> where each data point is
-      six-dimensional.  Developing an intuitive understanding of the
-      data is hampered by the fact that it cannot be visualized.
+      Terkadang kita berhadapan dengan himpunan data yang memuat banyak
+      titik data di dalam ruang berdimensi tinggi. Misalnya, dalam
+      <xref ref="activity-BFI" /> kita menelaah himpunan data yang
+      menggambarkan indeks lemak tubuh (BFI), dengan setiap titik data
+      berdimensi enam. Pemahaman intuitif terhadap data tersebut sulit
+      dibangun karena data itu tidak dapat divisualisasikan.
     </p>
 
     <p>
-      This section explores a technique called <em> principal
-      component analysis</em>, which enables us to reduce the
-      dimension of a dataset so that it may be visualized or studied
-      in a way so that interesting features more readily stand out.
-      Our previous work with variance and the orthogonal
-      diagonalization of symmetric matrices provides the key ideas.
+      Bagian ini menelaah teknik yang disebut <em>analisis komponen
+      utama</em>, yang memungkinkan kita mengurangi dimensi suatu himpunan
+      data agar dapat divisualisasikan atau dipelajari sedemikian rupa
+      sehingga ciri-ciri yang menarik lebih mudah terlihat. Pembahasan
+      sebelumnya tentang varians dan diagonalisasi ortogonal matriks
+      simetris menyediakan gagasan-gagasan utamanya.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration label="ula-preview-7-3">
       <introduction>
 	<p>
-	  We will begin by recalling our earlier discussion of
-	  variance.  Suppose we have a dataset that leads to the
-	  covariance matrix
+	  Kita mulai dengan mengingat kembali pembahasan terdahulu tentang
+	  varians. Misalkan kita mempunyai himpunan data yang menghasilkan
+	  matriks kovarians
 	  <md>
 	    C = \begin{bmatrix}
 	    7 \amp -4 \\
@@ -45,10 +45,9 @@
       <task label="ula-preview-7-3-a">
         <statement>
 	  <p>
-	    Suppose that <m>\uvec</m> is a unit eigenvector of
-	    <m>C</m> with eigenvalue <m>\lambda</m>.  What is the
-	    variance <m>V_{\uvec}</m> in the <m>\uvec</m>
-	    direction?
+	    Misalkan <m>\uvec</m> adalah vektor eigen satuan dari
+	    <m>C</m> dengan nilai eigen <m>\lambda</m>. Berapakah
+	    varians <m>V_{\uvec}</m> pada arah <m>\uvec</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -63,7 +62,7 @@
       <task label="ula-preview-7-3-b">
         <statement>
 	  <p>
-	    Find an orthogonal diagonalization of <m>C</m>.
+	    Tentukan diagonalisasi ortogonal dari <m>C</m>.
           </p>
 	  <sage>
 	    <input>
@@ -73,7 +72,7 @@
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    We can write <m>C=QDQ^T</m> where
+	    Kita dapat menuliskan <m>C=QDQ^T</m>, dengan
 	    <md>
 	      D=\begin{bmatrix}
 	      15 \amp 0 \\
@@ -91,13 +90,13 @@
       <task label="ula-preview-7-3-c">
         <statement>
 	  <p>
-	    What is the total variance?
+	    Berapakah varians totalnya?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The total variance is the sum of the eigenvalues,
+	    Varians total adalah jumlah nilai-nilai eigennya,
 	    <m>V=\lambda_1 + \lambda_2 = 15 + 5 = 20</m>.
 	  </p>
         </solution>
@@ -106,20 +105,19 @@
       <task label="ula-preview-7-3-d">
         <statement>
 	  <p>
-	    In
-	    which direction is the variance greatest and what is
-	    the variance in this direction?  If we project the
-	    data onto this line, how much variance is lost?
+	    Pada arah manakah varians bernilai paling besar, dan berapakah
+	    varians pada arah tersebut? Jika data diproyeksikan ke garis
+	    ini, berapa banyak varians yang hilang?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The variance is greatest in the direction of the
-	    eigenvector associated to the largest eigenvalue.
-	    This direction is defined by
+	    Varians paling besar pada arah vektor eigen yang berkaitan
+	    dengan nilai eigen terbesar. Arah ini didefinisikan oleh
 	    <m>\twovec{\frac{1}{\sqrt{5}}}{-\frac2{\sqrt{5}}}</m>,
-	    and the variance is 15 in this direction.
+	    dan varians pada arah ini adalah 15. Karena varians totalnya
+	    20, proyeksi ke garis ini menghilangkan varians sebesar 5.
 	  </p>
         </solution>
       </task>
@@ -127,16 +125,16 @@
       <task label="ula-preview-7-3-e">
         <statement>
 	  <p>
-	    In which direction is the variance smallest and how is
-	    this direction related to the direction of maximum
-	    variance?
+	    Pada arah manakah varians bernilai paling kecil, dan bagaimana
+	    hubungan arah ini dengan arah varians maksimum?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The variance is smallest in the direction defined by
-	    <m>\twovec{\frac2{\sqrt{5}}}{\frac1{\sqrt{5}}}</m>.
+	    Varians paling kecil pada arah yang didefinisikan oleh
+	    <m>\twovec{\frac2{\sqrt{5}}}{\frac1{\sqrt{5}}}</m>. Arah ini
+	    ortogonal terhadap arah varians maksimum.
 	  </p>
         </solution>
       </task>
@@ -144,14 +142,14 @@
       <task component="rs-preview">
         <query label="ula-preview-7-3-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -159,8 +157,8 @@
       <task component="rs-preview"
             label="ula-preview-7-3-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa
+          lebih yakin memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -168,33 +166,32 @@
     </exploration>
 
     <p>
-      Here are some ideas we've seen previously that will be
-      particularly useful for us in this section.  Remember that 
-      the covariance matrix of a dataset is <m>C=\frac 1N AA^T</m>
-      where <m>A</m> is the matrix of <m>N</m> demeaned
-      data points.
+      Berikut beberapa gagasan terdahulu yang akan sangat berguna dalam
+      bagian ini. Ingat bahwa matriks kovarians suatu himpunan data adalah
+      <m>C=\frac 1N AA^T</m>, dengan <m>A</m> sebagai matriks yang
+      kolom-kolomnya merupakan <m>N</m> titik data terpusat.
       <ul>
 	<li>
 	  <p>
-	    When <m>\uvec</m> is a unit vector, the variance of the
-	    demeaned data after projecting onto the line defined by
-	    <m>\uvec</m> is given by the quadratic form <m>V_{\uvec} =
+	    Jika <m>\uvec</m> adalah vektor satuan, varians data terpusat
+	    setelah diproyeksikan ke garis yang didefinisikan oleh
+	    <m>\uvec</m> diberikan oleh bentuk kuadratik <m>V_{\uvec} =
 	    \uvec\cdot(C\uvec)</m>.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    In particular, if <m>\uvec</m> is a unit eigenvector of
-	    <m>C</m> with associated eigenvalue <m>\lambda</m>, then
+	    Secara khusus, jika <m>\uvec</m> adalah vektor eigen satuan dari
+	    <m>C</m> dengan nilai eigen terkait <m>\lambda</m>, maka
 	    <m>V_{\uvec} = \lambda</m>.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    Moreover, variance is additive, as we recorded in <xref
-	    ref="prop-variance-additivity" />: if <m>W</m> is a subspace
-	    having an orthonormal basis
-	    <m>\uvec_1,\uvec_2,\ldots,\uvec_n</m>, then the variance
+	    Selain itu, varians bersifat aditif, seperti yang dinyatakan
+	    dalam <xref ref="prop-variance-additivity" />: jika <m>W</m>
+	    adalah subruang dengan basis ortonormal
+	    <m>\uvec_1,\uvec_2,\ldots,\uvec_n</m>, maka variansnya adalah
 	    <md>
 	      V_W = V_{\uvec_1} + V_{\uvec_2} + \ldots +
 	      V_{\uvec_n}\text{.} 
@@ -206,23 +203,23 @@
   </subsection>
 
   <subsection>
-    <title> Principal Component Analysis </title>
+    <title> Analisis Komponen Utama </title>
 
     <p>
-      Let's begin by looking at an example that illustrates the
-      central theme of this technique.
+      Mari kita mulai dengan sebuah contoh yang menggambarkan gagasan
+      utama teknik ini.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  Suppose that we work with a dataset having 100
-	  five-dimensional data points.  The demeaned data matrix
-	  <m>A</m> is therefore <m>5\times100</m> and leads to the
-	  covariance matrix <m>C=\frac1{100}~AA^T</m>, which is a
-	  <m>5\times5</m> matrix.  Because <m>C</m> is symmetric, the
-	  Spectral Theorem tells us it is orthogonally diagonalizable
-	  so suppose that <m>C = QDQ^T</m> where
+	  Misalkan kita bekerja dengan himpunan data yang memiliki 100 titik
+	  data berdimensi lima. Dengan demikian, matriks data terpusat
+	  <m>A</m> berukuran <m>5\times100</m> dan menghasilkan matriks
+	  kovarians <m>C=\frac1{100}~AA^T</m> yang berukuran
+	  <m>5\times5</m>. Karena <m>C</m> simetris, Teorema Spektral
+	  menyatakan bahwa matriks ini dapat didiagonalisasi secara
+	  ortogonal. Misalkan <m>C = QDQ^T</m>, dengan
 	  <md>
 	    Q = \begin{bmatrix}
 	    \uvec_1 \amp \uvec_2 \amp \uvec_3 \amp \uvec_4 \amp \uvec_5
@@ -238,47 +235,45 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		What is <m>V_{\uvec_2}</m>, the variance in the
-		<m>\uvec_2</m> direction?
+		Berapakah <m>V_{\uvec_2}</m>, yaitu varians pada arah
+		<m>\uvec_2</m>?
 	      </p>
 	    </li>
 	    
 	    <li>
 	      <p>
-		Find the variance of the data projected onto the line
-		defined by <m>\uvec_4</m>.  What does this say about the
-		data?
+		Tentukan varians data yang diproyeksikan ke garis yang
+		didefinisikan oleh <m>\uvec_4</m>. Apa yang dapat disimpulkan
+		tentang data tersebut?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		What is the total variance of the data?
+		Berapakah varians total data tersebut?
 	      </p>
 	    </li>
 	    
 	    <li>
 	      <p>
-		Consider the 2-dimensional subspace spanned by
-		<m>\uvec_1</m> and <m>\uvec_2</m>.  If we project the
-		data onto this subspace, what fraction 
-		of the total variance is represented by the variance of the
-		projected data?
+		Perhatikan subruang berdimensi 2 yang direntang oleh
+		<m>\uvec_1</m> dan <m>\uvec_2</m>. Jika data diproyeksikan
+		ke subruang ini, berapa bagian dari varians total yang
+		dinyatakan oleh varians data hasil proyeksi?
 	      </p>
 	    </li>
 	    
 	    <li>
 	      <p>	    
-		How does this question change if we project onto the
-		3-dimensional subspace 
-		spanned by <m>\uvec_1</m>, <m>\uvec_2</m>, and
-		<m>\uvec_3</m>?
+		Bagaimana jawabannya berubah jika kita memproyeksikan data
+		ke subruang berdimensi 3 yang direntang oleh
+		<m>\uvec_1</m>, <m>\uvec_2</m>, dan <m>\uvec_3</m>?
 	      </p>
 	    </li>
 	    
 	    <li>
 	      <p>
-		What does this tell us about the data?
+		Apa yang dapat kita simpulkan tentang data tersebut?
 	      </p>
 	    </li>
 	  </ol>
@@ -295,9 +290,8 @@
 	    </li>
 	    <li>
 	      <p>
-		<m>0</m>, which tells us
-		every data point is in the
-		orthogonal complement of <m>\uvec_4</m>.
+		<m>0</m>, yang menunjukkan bahwa setiap titik data berada
+		dalam komplemen ortogonal dari <m>\uvec_4</m>.
 	      </p>
 	    </li>
 	    <li>
@@ -307,19 +301,19 @@
 	    </li>
 	    <li>
 	      <p>
-		<m>92\%</m> of the variance
+		<m>92\%</m> dari varians
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>100\%</m> of the variance.
+		<m>100\%</m> dari varians.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		All of the data lies in the <m>3</m>-dimensional
-		subspace spanned by
-		<m>\uvec_1</m>, <m>\uvec_1</m>, and <m>\uvec_1</m>.
+		Seluruh data berada dalam subruang berdimensi <m>3</m>
+		yang direntang oleh <m>\uvec_1</m>, <m>\uvec_2</m>, dan
+		<m>\uvec_3</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -335,12 +329,12 @@
 	    </li>
 	    <li>
 	      <p>
-		<m>V_{\uvec_4} = \lambda_4 = 0</m>, which tells us
-		there is no variance in the <m>\uvec_4</m> direction.
-		Therefore, when we project onto the line defined by
-		<m>\uvec_4</m>, every data point projects to
-		<m>\zerovec</m> so every data point is in the
-		orthogonal complement of <m>\uvec_4</m>.
+		<m>V_{\uvec_4} = \lambda_4 = 0</m>, yang menunjukkan bahwa
+		tidak ada varians pada arah <m>\uvec_4</m>. Oleh karena itu,
+		ketika kita memproyeksikan data ke garis yang didefinisikan
+		oleh <m>\uvec_4</m>, setiap titik data diproyeksikan ke
+		<m>\zerovec</m>, sehingga setiap titik data berada dalam
+		komplemen ortogonal dari <m>\uvec_4</m>.
 	      </p>
 	    </li>
 	    <li>
@@ -351,22 +345,22 @@
 	    </li>
 	    <li>
 	      <p>
-		The variance of the data projected onto this subspace
-		is <m>13+10=23</m>, which represents <m>23/25=92\%</m>
-		of the variance.
+		Varians data yang diproyeksikan ke subruang ini adalah
+		<m>13+10=23</m>, yang merupakan <m>23/25=92\%</m> dari
+		varians total.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Projecting onto this 3-dimensional subspace retains
-		all of the variance.
+		Proyeksi ke subruang berdimensi 3 ini mempertahankan
+		seluruh varians.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		All of the data lies in the <m>3</m>-dimensional
-		subspace spanned by
-		<m>\uvec_1</m>, <m>\uvec_1</m>, and <m>\uvec_1</m>.
+		Seluruh data berada dalam subruang berdimensi <m>3</m>
+		yang direntang oleh <m>\uvec_1</m>, <m>\uvec_2</m>, dan
+		<m>\uvec_3</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -377,93 +371,91 @@
     </activity>
 
     <p>
-      This activity demonstrates how the eigenvalues of the covariance
-      matrix can tell us when data are clustered around, or even wholly
-      contained within, a smaller dimensional subspace.  In
-      particular, the original data is 5-dimensional, but we see
-      that it actually lies in a 3-dimensional subspace of
-      <m>\real^5</m>.  Later in this section, we'll see how to use
-      this observation to work with the data as if it were
-      three-dimensional, an idea known as <em>dimensional
-      reduction</em>.
+      Aktivitas ini memperlihatkan bagaimana nilai-nilai eigen matriks
+      kovarians dapat menunjukkan kapan data mengelompok di sekitar,
+      atau bahkan seluruhnya termuat dalam, subruang berdimensi lebih
+      rendah. Secara khusus, data semula berdimensi 5, tetapi ternyata
+      seluruhnya berada dalam suatu subruang berdimensi 3 dari
+      <m>\real^5</m>. Nanti dalam bagian ini kita akan melihat cara
+      memanfaatkan pengamatan tersebut untuk mengolah data seolah-olah
+      data itu berdimensi tiga, sebuah gagasan yang disebut
+      <em>reduksi dimensi</em>.
     </p>
 
     <p>
-      <idx> principal components</idx> The eigenvectors <m>\uvec_j</m>
-      of the covariance matrix are called <em>principal
-      components</em>, and we will order them so that their associated
-      eigenvalues decrease.  Generally speaking, we hope that the
-      first few principal components retain most of the variance, as
-      the example in the activity demonstrates.  In that example, we
-      have the sequence of subspaces
+      <idx> komponen utama</idx> Vektor-vektor eigen <m>\uvec_j</m>
+      dari matriks kovarians disebut <em>komponen utama</em>. Kita
+      mengurutkannya agar nilai eigen terkait tersusun menurun. Secara
+      umum, kita berharap beberapa komponen utama pertama mempertahankan
+      sebagian besar varians, seperti diperlihatkan oleh contoh dalam
+      aktivitas. Dalam contoh tersebut, kita mempunyai barisan subruang
       <ul>
 	<li>
 	  <p>
-	    <m>W_1</m>, the 1-dimensional subspace spanned by
-	    <m>\uvec_1</m>, which retains <m>13/25 = 52\%</m> of the
-	    total variance,
+	    <m>W_1</m>, subruang berdimensi 1 yang direntang oleh
+	    <m>\uvec_1</m>, yang mempertahankan <m>13/25 = 52\%</m>
+	    dari varians total,
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    <m>W_2</m>, the 2-dimensional subspace spanned by
-	    <m>\uvec_1</m> and <m>\uvec_2</m>, which retains <m>23/25
-	    = 92\%</m> of the variance, and
+	    <m>W_2</m>, subruang berdimensi 2 yang direntang oleh
+	    <m>\uvec_1</m> dan <m>\uvec_2</m>, yang mempertahankan <m>23/25
+	    = 92\%</m> dari varians, dan
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    <m>W_3</m>, the 3-dimensional subspace spanned by
-	    <m>\uvec_1</m>, <m>\uvec_2</m>, and <m>\uvec_3</m>, which
-	    retains all of the variance.
+	    <m>W_3</m>, subruang berdimensi 3 yang direntang oleh
+	    <m>\uvec_1</m>, <m>\uvec_2</m>, dan <m>\uvec_3</m>, yang
+	    mempertahankan seluruh varians.
 	  </p>
 	</li>
       </ul>
     </p>
 
     <p>
-      Notice how we retain more of the total variance as we increase
-      the dimension of the subspace onto which the data are projected.
-      Eventually, projecting the data onto <m>W_3</m> retains all the
-      variance, which tells us the data must lie in <m>W_3</m>, a
-      smaller dimensional subspace of <m>\real^5</m>.
+      Perhatikan bahwa semakin besar dimensi subruang tempat data
+      diproyeksikan, semakin banyak varians total yang dipertahankan.
+      Pada akhirnya, proyeksi data ke <m>W_3</m> mempertahankan seluruh
+      varians. Ini menunjukkan bahwa data harus berada dalam
+      <m>W_3</m>, suatu subruang <m>\real^5</m> yang berdimensi lebih
+      rendah.
     </p>
 
     <p>
-      In fact, these subspaces are the best possible.  We know that
-      the first principal component <m>\uvec_1</m> is the eigenvector
-      of <m>C</m> associated to the largest eigenvalue.  This means
-      that the variance is as large as possible in the <m>\uvec_1</m>
-      direction.  In other words, projecting onto any other line
-      will retain a smaller amount of variance.  Similarly, projecting
-      onto any other 2-dimensional subspace besides <m>W_2</m> will
-      retain less variance than projecting onto <m>W_2</m>.  The
-      principal components have the wonderful ability to pick out the
-      best possible subspaces to retain as much variance as
-      possible.
+      Bahkan, subruang-subruang ini adalah pilihan terbaik yang mungkin.
+      Kita mengetahui bahwa komponen utama pertama <m>\uvec_1</m>
+      merupakan vektor eigen <m>C</m> yang berkaitan dengan nilai eigen
+      terbesar. Artinya, varians pada arah <m>\uvec_1</m> adalah sebesar
+      mungkin. Dengan kata lain, proyeksi ke garis lain mana pun akan
+      mempertahankan varians yang lebih sedikit. Demikian pula, proyeksi
+      ke subruang berdimensi 2 selain <m>W_2</m> akan mempertahankan
+      varians lebih sedikit daripada proyeksi ke <m>W_2</m>. Komponen
+      utama mempunyai kemampuan istimewa untuk memilih subruang terbaik
+      yang mempertahankan varians sebanyak mungkin.
     </p>
 
     <p>
-      Of course, this is a contrived example.  Typically, the presence
-      of noise in a dataset means that we do not expect all the points
-      to be wholly contained in a smaller dimensional subspace.  In
-      fact, the 2-dimensional subspace <m>W_2</m> retains
-      <m>92\%</m> of the variance.  Depending on the situation, we may
-      want to write off the remaining <m>8\%</m> of the variance as
-      noise in exchange for the convenience of working with a smaller
-      dimensional subspace.  As we'll see later, we will seek a
-      balance using a number of principal components large enough to
-      retain most of the variance but small enough to be easy to work
-      with. 
+      Tentu saja, ini merupakan contoh yang sengaja disederhanakan.
+      Biasanya, keberadaan derau dalam suatu himpunan data membuat kita
+      tidak berharap semua titik seluruhnya termuat dalam subruang
+      berdimensi lebih rendah. Dalam contoh ini, subruang berdimensi 2
+      <m>W_2</m> mempertahankan <m>92\%</m> varians. Bergantung pada
+      keadaan, kita dapat menganggap sisa <m>8\%</m> varians sebagai
+      derau demi kemudahan bekerja dengan subruang yang dimensinya lebih
+      rendah. Seperti yang akan kita lihat, kita mencari keseimbangan:
+      memakai cukup banyak komponen utama untuk mempertahankan sebagian
+      besar varians, tetapi cukup sedikit agar mudah diolah.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  We will work here with a dataset having 100 3-dimensional
-	  demeaned data points.  Evaluating the following cell will
-	  plot those data points and define the demeaned data matrix
-	  <c>A</c> whose shape is <m>3\times100</m>.
+	  Di sini kita akan bekerja dengan himpunan data yang memuat 100
+	  titik data terpusat berdimensi 3. Menjalankan sel berikut akan
+	  memplot titik-titik data tersebut dan mendefinisikan matriks data
+	  terpusat <c>A</c> yang berukuran <m>3\times100</m>.
         </p>
 	<sage>
 	  <input>
@@ -471,16 +463,14 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	  </input>
 	</sage>
         <p>
-	  Notice that the data appears to cluster around a plane
-	  though it does not seem to be wholly contained within that
-	  plane.
+	  Perhatikan bahwa data tampak mengelompok di sekitar suatu bidang,
+	  walaupun tampaknya tidak seluruhnya termuat dalam bidang tersebut.
 
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Use the matrix <c>A</c> to construct the covariance
-		matrix <m>C</m>.  Then determine the variance in the
-		direction of 
+		Gunakan matriks <c>A</c> untuk membentuk matriks kovarians
+		<m>C</m>. Kemudian tentukan varians pada arah
 		<m>\uvec=\threevec{1/3}{2/3}{2/3}</m>?
               </p>
 	      <sage>
@@ -492,61 +482,59 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 
 	    <li>
 	      <p>
-		Find the eigenvalues of <m>C</m> and determine the
-		total variance.
+		Tentukan nilai-nilai eigen <m>C</m> dan varians totalnya.
               </p>
 	      <sage>
 		<input>
 		</input>
 	      </sage>
               <p>
-		Notice that Sage does not necessarily sort the
-		eigenvalues in decreasing order.
+		Perhatikan bahwa Sage tidak selalu mengurutkan nilai-nilai
+		eigen secara menurun.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Use the <c>right_eigenmatrix()</c> command to find the
-		eigenvectors of <m>C</m>.  Remembering that the Sage
-		command <c>B.column(1)</c> retrieves the vector
-		represented by the second column of <c>B</c>,
-		define vectors <c>u1</c>, <c>u2</c>, and <c>u3</c>
-		representing the three principal components in order of
-		decreasing eigenvalues.  How can you check if these
-		vectors are an orthonormal basis for <m>\real^3</m>?
+		Gunakan perintah <c>right_eigenmatrix()</c> untuk menentukan
+		vektor-vektor eigen <m>C</m>. Ingat bahwa perintah Sage
+		<c>B.column(1)</c> mengambil vektor yang dinyatakan oleh
+		kolom kedua <c>B</c>. Definisikan vektor <c>u1</c>,
+		<c>u2</c>, dan <c>u3</c> yang menyatakan ketiga komponen utama
+		menurut urutan nilai eigen yang menurun. Bagaimana Anda dapat
+		memeriksa bahwa vektor-vektor ini merupakan basis ortonormal
+		untuk <m>\real^3</m>?
 	      </p>  
 	    </li>
 
 	    <li>
 	      <p>
-		What fraction of the total variance is retained by
-		projecting the data onto <m>W_1</m>, the subspace
-		spanned by <m>\uvec_1</m>?  What fraction of the total
-		variance is retained by projecting onto <m>W_2</m>,
-		the subspace spanned by <m>\uvec_1</m> and
-		<m>\uvec_2</m>?  What fraction of the total variance
-		do we lose by projecting onto <m>W_2</m>?
+		Berapa bagian dari varians total yang dipertahankan dengan
+		memproyeksikan data ke <m>W_1</m>, yaitu subruang yang
+		direntang oleh <m>\uvec_1</m>? Berapa bagian dari varians
+		total yang dipertahankan dengan memproyeksikan data ke
+		<m>W_2</m>, yaitu subruang yang direntang oleh
+		<m>\uvec_1</m> dan <m>\uvec_2</m>? Berapa bagian varians
+		total yang hilang ketika data diproyeksikan ke <m>W_2</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		If we project a data point <m>\xvec</m> onto
-		<m>W_2</m>, the Projection Formula tells us we obtain
+		Jika titik data <m>\xvec</m> diproyeksikan ke <m>W_2</m>,
+		Rumus Proyeksi menyatakan bahwa kita memperoleh
 		<md>
 		  \xhat = (\uvec_1\cdot\xvec) \uvec_1 +
 		  (\uvec_2\cdot\xvec) \uvec_2.
 		</md>
-		Rather than viewing the projected data in
-		<m>\real^3</m>, we will record the coordinates of
-		<m>\xhat</m> in the basis defined by <m>\uvec_1</m>
-		and <m>\uvec_2</m>;  that is, we will record the
-		coordinates
+		Alih-alih memandang data hasil proyeksi di dalam
+		<m>\real^3</m>, kita akan mencatat koordinat <m>\xhat</m>
+		dalam basis yang didefinisikan oleh <m>\uvec_1</m> dan
+		<m>\uvec_2</m>; dengan kata lain, kita mencatat koordinat
 		<md>
 		  \twovec{\uvec_1\cdot\xvec}{\uvec_2\cdot\xvec}.  
 		</md>
-		Construct the matrix <m>Q</m> so that <m>Q^T\xvec =
+		Bentuklah matriks <m>Q</m> sedemikian sehingga <m>Q^T\xvec =
 		\twovec{\uvec_1\cdot\xvec}{\uvec_2\cdot\xvec}</m>.
               </p>
 	      <sage>
@@ -557,10 +545,10 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 
 	    <li>
 	      <p>
-		Since each column of <m>A</m> represents a data point,
-		the matrix <m>Q^TA</m> represents the coordinates of
-		the projected data points.  Evaluating the following
-		cell will plot those projected data points.
+		Karena setiap kolom <m>A</m> menyatakan satu titik data,
+		matriks <m>Q^TA</m> menyatakan koordinat titik-titik data
+		hasil proyeksi. Menjalankan sel berikut akan memplot
+		titik-titik hasil proyeksi tersebut.
               </p>
 	      <sage>
 		<input>
@@ -568,9 +556,9 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 		</input>
 	      </sage>
               <p>
-		Notice how this plot enables us to view the data as if
-		it were two-dimensional.
-		Why is this plot wider than it is tall?
+		Perhatikan bahwa plot ini memungkinkan kita memandang data
+		seolah-olah data itu berdimensi dua. Mengapa plot ini lebih
+		lebar daripada tinggi?
 	      </p>
 	    </li>
 	  </ol>
@@ -593,15 +581,14 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	    </li>
 	    <li>
 	      <p>
-		If <m>P</m> is the matrix of eigenvectors, evaluate
+		Jika <m>P</m> adalah matriks vektor eigen, hitung
 		<m>P^TP</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>W_1</m> retains
-		<m>83\%</m> of the total variance, and
-		<m>W_2</m> retains <m>98\%</m>.
+		<m>W_1</m> mempertahankan <m>83\%</m> dari varians total,
+		dan <m>W_2</m> mempertahankan <m>98\%</m>.
 	      </p>
 	    </li>
 	    <li>
@@ -611,9 +598,8 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	    </li>
 	    <li>
 	      <p>
-		Because the variance in the <m>\uvec_1</m> direction
-		is greater than the variance in the <m>\uvec_2</m>
-		direction.
+		Karena varians pada arah <m>\uvec_1</m> lebih besar daripada
+		varians pada arah <m>\uvec_2</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -624,35 +610,35 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		After constructing the covariance matrix <m>C =
-		\frac{1}{100}AA^T</m>, we find that <m>V_{\uvec} =
+		Setelah membentuk matriks kovarians <m>C =
+		\frac{1}{100}AA^T</m>, kita memperoleh <m>V_{\uvec} =
 		\uvec\cdot(C\uvec) = 7885</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The total variance <m>V</m> is the sum of the
-		eigenvalues of <m>C</m> so we obtain
+		Varians total <m>V</m> adalah jumlah nilai-nilai eigen
+		<m>C</m>, sehingga kita memperoleh
 		<m>V=12195</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		If we obtain <m>P</m>, the matrix of eigenvectors,
-		from Sage, computing <m>P^TP</m> evaluates the dot
-		products between the columns.  Since <m>P^TP=I</m>,
-		the basis provided by Sage is orthonormal.
+		Jika dari Sage kita memperoleh <m>P</m>, yaitu matriks vektor
+		eigen, maka menghitung <m>P^TP</m> menentukan hasil kali titik
+		antar kolomnya. Karena <m>P^TP=I</m>, basis yang diberikan
+		oleh Sage bersifat ortonormal.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Projecting onto <m>W_1</m>, we see that
-		<m>\lambda_1/V = 0.83</m> so <m>W_1</m> retains about
-		<m>83\%</m> of the total variance.  The subspace
-		<m>W_2</m> retains <m>(\lambda_1+\lambda_2)/V=0.98</m>
-		or <m>98\%</m> of the total variance.  If we project
-		onto <m>W_2</m> we lose less than <m>2\%</m> of the
-		variance. 
+		Untuk proyeksi ke <m>W_1</m>, kita memperoleh
+		<m>\lambda_1/V = 0.83</m>, sehingga <m>W_1</m>
+		mempertahankan sekitar <m>83\%</m> dari varians total.
+		Subruang <m>W_2</m> mempertahankan
+		<m>(\lambda_1+\lambda_2)/V=0.98</m>, atau <m>98\%</m>
+		dari varians total. Jika data diproyeksikan ke <m>W_2</m>,
+		varians yang hilang kurang dari <m>2\%</m>.
 	      </p>
 	    </li>
 	    <li>
@@ -662,10 +648,9 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	    </li>
 	    <li>
 	      <p>
-		The plot is wider because the variance in the
-		<m>\uvec_1</m> direction, which corresponds to the
-		horizontal coordinate, is greater than the variance in
-		the <m>\uvec_2</m> direction.
+		Plot tersebut lebih lebar karena varians pada arah
+		<m>\uvec_1</m>, yang bersesuaian dengan koordinat horizontal,
+		lebih besar daripada varians pada arah <m>\uvec_2</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -674,57 +659,56 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
     </activity>
 
     <p>
-      This example is a more realistic illustration of principal
-      component analysis.  The plot of the 3-dimensional data
-      appears to show that the data lies close to a plane, and the
-      principal components will identify this plane.  Starting with
-      the <m>3\times100</m> matrix of demeaned data <m>A</m>, we
-      construct the covariance matrix <m>C=\frac{1}{100} ~AA^T</m> and
-      study its eigenvalues.  Notice that the first two principal
-      components account for more than 98% of the variance, which
-      means we can expect the points to lie close to <m>W_2</m>, the
-      two-dimensional subspace spanned by <m>\uvec_1</m> and
-      <m>\uvec_2</m>.
+      Contoh ini memberikan gambaran analisis komponen utama yang lebih
+      realistis. Plot data berdimensi 3 tampaknya menunjukkan bahwa data
+      tersebut berada dekat suatu bidang, dan komponen utama akan
+      mengidentifikasi bidang ini. Dimulai dari matriks data terpusat
+      berukuran <m>3\times100</m>, yaitu <m>A</m>, kita membentuk matriks
+      kovarians <m>C=\frac{1}{100} ~AA^T</m> dan mempelajari nilai-nilai
+      eigennya. Perhatikan bahwa dua komponen utama pertama mencakup lebih
+      dari 98% varians. Karena itu, kita dapat mengharapkan titik-titik
+      data berada dekat <m>W_2</m>, yaitu subruang berdimensi dua yang
+      direntang oleh <m>\uvec_1</m> dan <m>\uvec_2</m>.
     </p>
 
     <p>
-      Since <m>W_2</m> is a subspace of <m>\real^3</m>, 
-      projecting the data points onto <m>W_2</m> gives a list of 100
-      points in <m>\real^3</m>.  In order to visualize them more
-      easily, we instead consider the coordinates of the projections
-      in the basis defined by <m>\uvec_1</m> and <m>\uvec_2</m>.  For
-      instance, we know that the projection of a data point
-      <m>\xvec</m> is
+      Karena <m>W_2</m> merupakan subruang dari <m>\real^3</m>,
+      memproyeksikan titik-titik data ke <m>W_2</m> menghasilkan daftar
+      100 titik di <m>\real^3</m>. Agar lebih mudah divisualisasikan,
+      kita meninjau koordinat hasil proyeksi dalam basis yang didefinisikan
+      oleh <m>\uvec_1</m> dan <m>\uvec_2</m>. Misalnya, kita mengetahui
+      bahwa proyeksi suatu titik data <m>\xvec</m> adalah
       <md>
 	\xhat = (\uvec_1\cdot\xvec)\uvec_1 +
 	(\uvec_2\cdot\xvec)\uvec_2,
       </md>
-      which is a three-dimensional vector.  Instead, we can record the
-      coordinates <m>\twovec{\uvec_1\cdot\xvec}{\uvec_2\cdot\xvec}</m>
-      and plot them in the two-dimensional coordinate plane, as
-      illustrated in <xref ref="fig-pca-coords" />.
+      yang merupakan vektor berdimensi tiga. Sebagai gantinya, kita dapat
+      mencatat koordinat
+      <m>\twovec{\uvec_1\cdot\xvec}{\uvec_2\cdot\xvec}</m> dan
+      memplotnya pada bidang koordinat berdimensi dua, seperti
+      diperlihatkan dalam <xref ref="fig-pca-coords" />.
     </p>
 
     <figure xml:id="fig-pca-coords">
       <caption>
-	The projection <m>\xhat</m> of a data point <m>\xvec</m> onto
-	<m>W_2</m> is a three-dimensional vector, which may be
-	represented by the two coordinates describing this vector as a
-	linear combination of <m>\uvec_1</m> and <m>\uvec_2</m>.
+	Proyeksi <m>\xhat</m> dari titik data <m>\xvec</m> ke
+	<m>W_2</m> merupakan vektor berdimensi tiga yang dapat dinyatakan
+	dengan dua koordinat yang menggambarkan vektor tersebut sebagai
+	kombinasi linear <m>\uvec_1</m> dan <m>\uvec_2</m>.
       </caption>
       <sidebyside widths="50% 40%">
 	<image>
           <shortdescription>
-            A three dimensional vector orthogonally projected onto a
-            plane defined by an orthonormal basis.
+            Vektor berdimensi tiga yang diproyeksikan secara ortogonal ke
+            suatu bidang yang didefinisikan oleh basis ortonormal.
           </shortdescription>
           <description>
-            <p>A three dimensional diagram with two orthonormal
-            vectors <m>\uvec_1</m> and <m>\uvec_2</m> that define a
-            plane.  In the plane is a grid that describes the linear
-            combinations formed by <m>\uvec_1</m> and <m>\uvec_2</m>.
-            A third vector <m>\xvec</m> that is not on the
-            plane is shown along with its orthogonal projection
+            <p>Diagram berdimensi tiga dengan dua vektor ortonormal
+            <m>\uvec_1</m> dan <m>\uvec_2</m> yang mendefinisikan suatu
+            bidang. Pada bidang itu terdapat kisi yang menggambarkan
+            kombinasi linear yang dibentuk oleh <m>\uvec_1</m> dan
+            <m>\uvec_2</m>. Vektor ketiga <m>\xvec</m>, yang tidak
+            berada pada bidang, ditampilkan bersama proyeksi ortogonalnya
             <m>\xhat</m>.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
@@ -734,19 +718,19 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
         </image>
 	<image>
           <shortdescription>
-            A two dimensional view of the plane defined by the
-            orthonormal basis.
+            Tampilan berdimensi dua dari bidang yang didefinisikan oleh
+            basis ortonormal.
           </shortdescription>
           <description>
-            <p>This two dimensional diagram shows the plane defined by
-            the orthonormal basis <m>\uvec_1</m> and <m>\uvec_2</m>.
-            The vector <m>\uvec_1</m> points horizontally to the right
-            while <m>\uvec_2</m> points vertically upward.  There is a
-            standard <m>1\times1</m> coordinate grid, which
-            illustrates the linear combinations of <m>\uvec_1</m> and
-            <m>\uvec_2</m>.  The vector
+            <p>Diagram berdimensi dua ini menunjukkan bidang yang
+            didefinisikan oleh basis ortonormal <m>\uvec_1</m> dan
+            <m>\uvec_2</m>. Vektor <m>\uvec_1</m> mengarah mendatar
+            ke kanan, sedangkan <m>\uvec_2</m> mengarah tegak ke atas.
+            Terdapat kisi koordinat baku <m>1\times1</m> yang
+            menggambarkan kombinasi linear <m>\uvec_1</m> dan
+            <m>\uvec_2</m>. Vektor
             <m>\xhat=\twovec{\uvec_1\cdot\xvec}{\uvec_2\cdot\xvec}</m>
-            is also shown.</p>
+            juga ditampilkan.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-pca-coords">
@@ -757,45 +741,43 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
     </figure>
 
     <p>
-      If we form the matrix <m>Q=\begin{bmatrix}\uvec_1 \amp \uvec_2
-      \end{bmatrix}</m>, then we have
+      Jika kita membentuk matriks <m>Q=\begin{bmatrix}\uvec_1 \amp \uvec_2
+      \end{bmatrix}</m>, maka
       <md>
 	Q^T\xvec = \twovec{\uvec_1\cdot\xvec}{\uvec_2\cdot\xvec}.
       </md>
-      This means that the columns of <m>Q^TA</m> represent the
-      coordinates of the projected points, which may now be plotted in
-      the plane.
+      Artinya, kolom-kolom <m>Q^TA</m> menyatakan koordinat titik-titik
+      hasil proyeksi, yang kini dapat diplot pada bidang.
     </p>
 
     <p>
-      In this plot, the first coordinate, represented by the
-      horizontal coordinate, represents the projection of a data point
-      onto the line defined by <m>\uvec_1</m> while the second
-      coordinate represents the projection onto the line defined by
-      <m>\uvec_2</m>.  Since <m>\uvec_1</m> is the first principal
-      component, the variance in the <m>\uvec_1</m> direction is
-      greater than the variance in the <m>\uvec_2</m> direction.  For
-      this reason, the plot will be more spread out in the horizontal
-      direction than in the vertical.
+      Dalam plot ini, koordinat pertama, yang digambarkan sebagai
+      koordinat horizontal, menyatakan proyeksi titik data ke garis yang
+      didefinisikan oleh <m>\uvec_1</m>, sedangkan koordinat kedua
+      menyatakan proyeksi ke garis yang didefinisikan oleh <m>\uvec_2</m>.
+      Karena <m>\uvec_1</m> adalah komponen utama pertama, varians pada
+      arah <m>\uvec_1</m> lebih besar daripada varians pada arah
+      <m>\uvec_2</m>. Oleh sebab itu, plot lebih menyebar pada arah
+      horizontal daripada pada arah vertikal.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> Using Principal Component Analysis </title>
+    <title> Menggunakan Analisis Komponen Utama </title>
 
     <p>
-      Now that we've explored the ideas behind principal component
-      analysis, we will look at a few examples that illustrate its use.
+      Setelah menelaah gagasan di balik analisis komponen utama, sekarang
+      kita akan melihat beberapa contoh penggunaannya.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  The next cell will load a dataset describing the average
-	  consumption of various food groups for citizens in each of
-	  the four nations of the United Kingdom.  The units for each
-	  entry are grams per person per week.
+	  Sel berikut akan memuat himpunan data yang menggambarkan konsumsi
+	  rata-rata berbagai kelompok makanan oleh penduduk masing-masing
+	  dari empat negara konstituen Britania Raya. Satuan setiap entri
+	  adalah gram per orang per minggu.
         </p>
 	<sage>
 	  <input>
@@ -808,22 +790,21 @@ df
 	  </input>
 	</sage>
         <p>
-	  We will view this as a dataset consisting of four points in
-	  <m>\real^{17}</m>.  As such, it is impossible to visualize
-	  and studying the numbers themselves doesn't lead to much
-	  insight.
+	  Kita memandangnya sebagai himpunan data yang terdiri atas empat
+	  titik dalam <m>\real^{17}</m>. Karena itu, himpunan data tersebut
+	  tidak mungkin divisualisasikan secara langsung, dan mempelajari
+	  angka-angkanya saja tidak banyak memberi wawasan.
 	</p>
 
 	<p>
-	  In addition to loading the data, evaluating the cell above
-	  created a vector <c>data_mean</c>, which is the mean of the
-	  four data points, and <c>A</c>, the <m>17\times4</m> matrix
-	  of demeaned data.
+	  Selain memuat data, menjalankan sel di atas menghasilkan vektor
+	  <c>data_mean</c>, yaitu rata-rata keempat titik data, serta
+	  <c>A</c>, matriks data terpusat berukuran <m>17\times4</m>.
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		What is the average consumption of Beverages across
-		the four nations?
+		Berapakah konsumsi rata-rata kategori Minuman di keempat
+		negara tersebut?
                 </p>
 		<sage>
 		  <input>
@@ -833,42 +814,42 @@ df
 
 	    <li>
 	      <p>
-		Find the covariance matrix <m>C</m> and its
-		eigenvalues.  Because there are four points in
-		<m>\real^{17}</m> whose mean is zero, there are only
-		three nonzero eigenvalues.  
+		Tentukan matriks kovarians <m>C</m> beserta nilai-nilai
+		eigennya. Karena terdapat empat titik dalam
+		<m>\real^{17}</m> yang rata-ratanya nol, hanya ada tiga
+		nilai eigen tak nol.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		For what percentage of the total variance does the
-		first principal component account?
+		Berapa persen dari varians total yang dicakup oleh komponen
+		utama pertama?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Find the first principal component <m>\uvec_1</m> and
-		project the four demeaned data points onto the line
-		defined by <m>\uvec_1</m>.  Plot those points on <xref
-		ref="fig-pca-1d" />
+		Tentukan komponen utama pertama <m>\uvec_1</m>, lalu
+		proyeksikan keempat titik data terpusat ke garis yang
+		didefinisikan oleh <m>\uvec_1</m>. Plot titik-titik tersebut
+		pada <xref ref="fig-pca-1d" />
 	      </p>
 
 	      <figure xml:id="fig-pca-1d">
 		<caption>
-		  A plot of the demeaned data projected onto the
-		  first principal component.
+		  Plot data terpusat yang diproyeksikan ke komponen utama
+		  pertama.
 		</caption>
 		<image width="90%">
                   <shortdescription>
-                    A number line suitable for
-                    plotting the projected data.
+                    Garis bilangan yang sesuai untuk memplot data hasil
+                    proyeksi.
                   </shortdescription>
                   <description>
-                    <p>A horizontal number line running from
-                    <m>-500</m> on the left to <m>500</m> on the
-                    right.</p>
+                    <p>Garis bilangan horizontal yang membentang dari
+                    <m>-500</m> di sebelah kiri hingga <m>500</m> di
+                    sebelah kanan.</p>
                   </description>
                   <prefigure xmlns="https://prefigure.org"
                              label="pf-pca-plot-1">
@@ -880,17 +861,17 @@ df
 
 	    <li>
 	      <p>
-		For what percentage of the total variance do the first
-		two principal components account?
+		Berapa persen dari varians total yang dicakup oleh dua
+		komponen utama pertama?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Find the coordinates of the demeaned data points
-		projected onto <m>W_2</m>, the two-dimensional
-		subspace of <m>\real^{17}</m> spanned by
-		the first two principal components.
+		Tentukan koordinat titik-titik data terpusat yang
+		diproyeksikan ke <m>W_2</m>, yaitu subruang berdimensi dua
+		dari <m>\real^{17}</m> yang direntang oleh dua komponen
+		utama pertama.
               </p>
 	      <sage>
 		<input>
@@ -898,24 +879,24 @@ df
 	      </sage>
 
 	      <p>
-		Plot these coordinates in <xref ref="fig-pca-2d" />.
+		Plot koordinat-koordinat ini pada <xref ref="fig-pca-2d" />.
 	      </p>
 
 	      <figure xml:id="fig-pca-2d">
 		<caption>
-		  The coordinates of the demeaned data points
-		  projected onto the first two principal components.
+		  Koordinat titik-titik data terpusat yang diproyeksikan
+		  ke dua komponen utama pertama.
 		</caption>
 		<image width="90%">
                   <shortdescription>
-                    A coordinate grid and set of axes suitable for
-                    plotting the projected data.
+                    Kisi koordinat dan sepasang sumbu yang sesuai untuk
+                    memplot data hasil proyeksi.
                   </shortdescription>
                   <description>
-                    <p>A coordinate grid and set of axes suitable
-                    for plotting the projected data.  The horizontal
-                    range runs from <m>-500</m> to <m>500</m>, and
-                    the vertical range runs from <m>-300</m> to
+                    <p>Kisi koordinat dan sepasang sumbu yang sesuai
+                    untuk memplot data hasil proyeksi. Rentang horizontal
+                    membentang dari <m>-500</m> hingga <m>500</m>, dan
+                    rentang vertikal dari <m>-300</m> hingga
                     <m>300</m>.</p>
                   </description>
                   <prefigure xmlns="https://prefigure.org"
@@ -928,21 +909,20 @@ df
 
 	    <li>
 	      <p>
-		What information do these plots reveal that is not
-		clear from consideration of the original data points?
+		Informasi apa yang diungkapkan oleh plot-plot ini, tetapi tidak
+		tampak jelas dari peninjauan titik-titik data semula?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Study the first principal component <m>\uvec_1</m>
-		and find the first component of <m>\uvec_1</m>, which
-		corresponds to the dietary category Alcoholic Drinks.
-		(To do this, you may wish to use
-		<c>N(u1, digits=2)</c> for a result that's easier to read.)
-		If a data point lies on the far right side of the plot
-		in <xref ref="fig-pca-2d" />, what does it mean about
-		that nation's consumption of Alcoholic Drinks?
+		Pelajari komponen utama pertama <m>\uvec_1</m> dan tentukan
+		komponen pertama <m>\uvec_1</m>, yang bersesuaian dengan
+		kategori pangan Minuman Beralkohol. (Untuk melakukannya, Anda
+		dapat menggunakan <c>N(u1, digits=2)</c> agar hasilnya lebih
+		mudah dibaca.) Jika suatu titik data terletak jauh di sebelah
+		kanan plot dalam <xref ref="fig-pca-2d" />, apa artinya bagi
+		konsumsi Minuman Beralkohol di negara tersebut?
 	      </p>
 	    </li>
 	  </ol>
@@ -960,7 +940,7 @@ df
 	    <li>
 	      <p>
 		<m>78805</m>,
-		<m>33946</m>, and <m>4093</m>
+		<m>33946</m>, dan <m>4093</m>
 	      </p>
 	    </li>
 	    <li>
@@ -970,25 +950,25 @@ df
 	    </li>
 	    <li>
 	      <p>
-		The coordinates are
+		Koordinatnya adalah
               </p>
 	      <table>
-                <title>The first PCA coordinates</title>
+                <title>Koordinat pada komponen utama pertama</title>
 		  <tabular halign="right">
 		    <row bottom="minor">
-		      <cell> Nation </cell>
-		      <cell> Coordinate </cell>
+		      <cell> Negara </cell>
+		      <cell> Koordinat </cell>
 		    </row>
 		    <row>
-		      <cell> England </cell>
+		      <cell> Inggris </cell>
 		      <cell> <m>-145</m> </cell>
 		    </row>
 		    <row>
-		      <cell> Northern Ireland </cell>
+		      <cell> Irlandia Utara </cell>
 		      <cell> <m>477</m> </cell>
 		    </row>
 		    <row>
-		      <cell> Scotland </cell>
+		      <cell> Skotlandia </cell>
 		      <cell> <m>-92</m> </cell>
 		    </row>
 		    <row>
@@ -1006,29 +986,29 @@ df
 	    </li>
 	    <li>
 	      <p>
-		The coordinates are
+		Koordinatnya adalah
               </p>
 	      <table>
-                <title>The first two PCA coordinates</title>
+                <title>Koordinat pada dua komponen utama pertama</title>
 		  <tabular halign="right">
 		    <row bottom="minor">
-		      <cell> Nation </cell>
-		      <cell> Coordinates </cell>
+		      <cell> Negara </cell>
+		      <cell> Koordinat </cell>
 		    </row>
 		    <row>
-		      <cell> England </cell>
+		      <cell> Inggris </cell>
 		      <cell> <m>(-145, 3)</m> </cell>
 		    </row>
 		    <row>
-		      <cell> Northern Ireland </cell>
+		      <cell> Irlandia Utara </cell>
 		      <cell> <m>(477, 59)</m> </cell>
 		    </row>
 		    <row>
-		      <cell> Scotland </cell>
+		      <cell> Skotlandia </cell>
 		      <cell> <m>(-92, -286)</m> </cell>
 		    </row>
 		    <row>
-		      <cell> England </cell>
+		      <cell> Wales </cell>
 		      <cell> <m>(-241, 225)</m> </cell>
 		    </row>
 		  </tabular>
@@ -1037,14 +1017,14 @@ df
 
 	    <li>
 	      <p>
-		Northern Ireland appears to be significantly different
-		from the other three nations.
+		Irlandia Utara tampak sangat berbeda dari ketiga negara
+		lainnya.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The average consumption of Alcoholic Drinks will
-		be less than the mean.
+		Konsumsi rata-rata Minuman Beralkohol akan lebih rendah
+		daripada nilai rata-ratanya.
 	      </p>
 	    </li>
 	  </ol>
@@ -1055,45 +1035,45 @@ df
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Beverages is the second category so this would be the
-		second component of the <c>data_mean</c> vector,
-		which is <m>57.5</m>.
+		Minuman adalah kategori kedua, sehingga nilainya merupakan
+		komponen kedua dari vektor <c>data_mean</c>, yaitu
+		<m>57.5</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The three nonzero eigenvalues are <m>78805</m>,
-		<m>33946</m>, and <m>4093</m>.
+		Ketiga nilai eigen tak nolnya adalah <m>78805</m>,
+		<m>33946</m>, dan <m>4093</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The total variance <m>V=116844</m> is the sum of the
-		eigenvalues so the first principal component accounts
-		for <m>\lambda_1/V = 67\%</m> of the total variance.
+		Varians total <m>V=116844</m> adalah jumlah nilai-nilai
+		eigennya, sehingga komponen utama pertama mencakup
+		<m>\lambda_1/V = 67\%</m> dari varians total.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The coordinates are
+		Koordinatnya adalah
               </p>
 	      <table>
-                  <title>The first PCA coordinates</title>
+                  <title>Koordinat pada komponen utama pertama</title>
 		  <tabular halign="right">
 		    <row bottom="minor">
-		      <cell> Nation </cell>
-		      <cell> Coordinate </cell>
+		      <cell> Negara </cell>
+		      <cell> Koordinat </cell>
 		    </row>
 		    <row>
-		      <cell> England </cell>
+		      <cell> Inggris </cell>
 		      <cell> <m>-145</m> </cell>
 		    </row>
 		    <row>
-		      <cell> Northern Ireland </cell>
+		      <cell> Irlandia Utara </cell>
 		      <cell> <m>477</m> </cell>
 		    </row>
 		    <row>
-		      <cell> Scotland </cell>
+		      <cell> Skotlandia </cell>
 		      <cell> <m>-92</m> </cell>
 		    </row>
 		    <row>
@@ -1106,35 +1086,35 @@ df
 
 	    <li>
 	      <p>
-		The first two principal components account for
-		<m>96\%</m> of the total variance.
+		Dua komponen utama pertama mencakup <m>96\%</m> dari
+		varians total.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The coordinates are
+		Koordinatnya adalah
               </p>
 		<table>
-                  <title>The first two PCA coordinates</title>
+                  <title>Koordinat pada dua komponen utama pertama</title>
 		  <tabular halign="right">
 		    <row bottom="minor">
-		      <cell> Nation </cell>
-		      <cell> Coordinates </cell>
+		      <cell> Negara </cell>
+		      <cell> Koordinat </cell>
 		    </row>
 		    <row>
-		      <cell> England </cell>
+		      <cell> Inggris </cell>
 		      <cell> <m>(-145, 3)</m> </cell>
 		    </row>
 		    <row>
-		      <cell> Northern Ireland </cell>
+		      <cell> Irlandia Utara </cell>
 		      <cell> <m>(477, 59)</m> </cell>
 		    </row>
 		    <row>
-		      <cell> Scotland </cell>
+		      <cell> Skotlandia </cell>
 		      <cell> <m>(-92, -286)</m> </cell>
 		    </row>
 		    <row>
-		      <cell> England </cell>
+		      <cell> Wales </cell>
 		      <cell> <m>(-241, 225)</m> </cell>
 		    </row>
 		  </tabular>
@@ -1143,19 +1123,18 @@ df
 
 	    <li>
 	      <p>
-		Northern Ireland appears to be significantly different
-		from the other three nations.  There are several possible
-		reasons for this, both historical and geographical,
-		that we might explore.
+		Irlandia Utara tampak sangat berbeda dari ketiga negara
+		lainnya. Ada beberapa kemungkinan penyebabnya, baik secara
+		historis maupun geografis, yang dapat kita telusuri.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The first component of <m>\uvec_1</m> is negative.
-		Therefore, if a nation is on the right side of this
-		plot, the average consumption of Alcoholic Drinks will
-		be less than the mean.  This can be confirmed by
-		looking at the original data.
+		Komponen pertama <m>\uvec_1</m> bernilai negatif. Oleh karena
+		itu, jika suatu negara berada di sisi kanan plot ini, konsumsi
+		rata-rata Minuman Beralkohol di negara tersebut lebih rendah
+		daripada nilai rata-ratanya. Hal ini dapat dikonfirmasi dengan
+		meninjau data semula.
 	      </p>
 	    </li>
 	  </ol>
@@ -1165,94 +1144,93 @@ df
     </activity>
 
     <p>
-      This activity demonstrates how principal component analysis
-      enables us to extract information from a dataset that may not be
-      easily obtained otherwise.  As in our previous example, we see
-      that the data points lie quite close to a
-      two-dimensional subspace of <m>\real^{17}</m>.  In fact,
-      <m>W_2</m>, the subspace spanned by the first two principal
-      components, accounts for more than 96% of the variance.
-      More importantly, when we project the data onto <m>W_2</m>, it
-      becomes apparent that Northern Ireland is fundamentally
-      different from the other three nations.
+      Aktivitas ini menunjukkan bagaimana analisis komponen utama
+      memungkinkan kita mengekstrak informasi dari suatu himpunan data
+      yang mungkin sulit diperoleh dengan cara lain. Seperti pada contoh
+      sebelumnya, kita melihat bahwa titik-titik data berada cukup dekat
+      dengan suatu subruang berdimensi dua dari <m>\real^{17}</m>.
+      Bahkan, <m>W_2</m>, yaitu subruang yang direntang oleh dua
+      komponen utama pertama, mencakup lebih dari 96% varians. Yang lebih
+      penting, ketika data diproyeksikan ke <m>W_2</m>, tampak jelas
+      bahwa Irlandia Utara berbeda secara mendasar dari ketiga negara
+      lainnya.
     </p>
 
     <p>
-      With some additional thought, we can determine more specific
-      ways in which Northern Ireland is different.  On the
-      <m>2</m>-dimensional plot, Northern Ireland lies far to the right
-      compared to the other three nations.  Since the data has been
-      demeaned, the origin <m>(0,0)</m> in this plot corresponds to
-      the average of the four nations.  The coordinates of the point
-      representing Northern Ireland are about <m>(477, 59)</m>,
-      meaning that the projected data point differs from the mean by
-      about <m>477\uvec_1+59\uvec_2</m>.
+      Dengan sedikit pemikiran tambahan, kita dapat menentukan secara
+      lebih khusus cara Irlandia Utara berbeda. Pada plot berdimensi
+      <m>2</m>, Irlandia Utara terletak jauh di sebelah kanan dibandingkan
+      ketiga negara lainnya. Karena data telah dipusatkan, titik asal
+      <m>(0,0)</m> pada plot ini bersesuaian dengan rata-rata keempat
+      negara. Koordinat titik yang menyatakan Irlandia Utara kira-kira
+      <m>(477, 59)</m>, yang berarti bahwa titik data hasil proyeksi
+      berbeda dari rata-rata sebesar kira-kira
+      <m>477\uvec_1+59\uvec_2</m>.
     </p>
 
     <p>
-      Let's just focus on the contribution from <m>\uvec_1</m>.  We
-      see that the ninth component of <m>\uvec_1</m>, the one that
-      describes Fresh Fruit, is about <m>-0.63</m>.  This means that
-      the ninth component of <m>477\uvec_1</m> differs from the mean
-      by about <m>477(-0.63) = -300</m> grams per person per week.  So
-      roughly speaking, people in Northern Ireland are eating about
-      300 fewer grams of Fresh Fruit than the average across the four
-      nations.  This is borne out by looking at the original data,
-      which show that the consumption of Fresh Fruit in Northern
-      Ireland is significantly less than the other nations.  Examing
-      the other components of <m>\uvec_1</m> shows other ways in
-      which Northern Ireland differs from the other three nations.
+      Sekarang mari kita berfokus pada kontribusi <m>\uvec_1</m>. Kita
+      melihat bahwa komponen kesembilan <m>\uvec_1</m>, yaitu komponen
+      yang menggambarkan Buah Segar, kira-kira <m>-0.63</m>. Artinya,
+      komponen kesembilan <m>477\uvec_1</m> berbeda dari rata-rata
+      sebesar kira-kira <m>477(-0.63) = -300</m> gram per orang per
+      minggu. Jadi, secara kasar, penduduk Irlandia Utara memakan sekitar
+      300 gram Buah Segar lebih sedikit daripada rata-rata keempat negara.
+      Hal ini didukung oleh data semula, yang menunjukkan bahwa konsumsi
+      Buah Segar di Irlandia Utara jauh lebih rendah daripada di negara
+      lainnya. Menelaah komponen-komponen lain dari <m>\uvec_1</m>
+      memperlihatkan cara-cara lain Irlandia Utara berbeda dari ketiga
+      negara lainnya.
     </p>
 
     <activity xml:id="activity-pca-iris">
       <statement>
 	<p>
-	  In this activity, we'll look at a
+	  Dalam aktivitas ini, kita akan menelaah
 	  <url href="https://archive.ics.uci.edu/ml/datasets/Iris"
 	       visual="archive.ics.uci.edu">
-	  well-known dataset 
+	  himpunan data terkenal
 	  </url>
-	  that describes 150 irises representing three species of
-	  iris: Iris setosa, Iris versicolor, and Iris virginica.
-	  For each flower, the length and width of
-	  its sepal and the length and width of its petal, all in
-	  centimeters, are recorded. 
+	  yang menggambarkan 150 bunga iris dari tiga spesies:
+	  Iris setosa, Iris versicolor, dan Iris virginica.
+	  Untuk setiap bunga, dicatat panjang dan lebar sepal serta panjang
+	  dan lebar petalnya, semuanya dalam sentimeter.
 	</p>
 
 	<figure xml:id="fig-iris">
 	  <caption>
-	    One of the three species, iris versicolor, represented
-	    in the dataset showing three shorter petals and three
-	    longer sepals.  
-	    (Source:
+	    Salah satu dari ketiga spesies, iris versicolor, yang tercakup
+	    dalam himpunan data, dengan tiga petal yang lebih pendek dan
+	    tiga sepal yang lebih panjang.
+	    (Sumber:
 	    <url
 		href="https://commons.wikimedia.org/wiki/File:Iris_versicolor_3.jpg"
 		visual="gvsu.edu/s/21D">
 	      Wikipedia
 	      </url>,
-	      License:
+	      Lisensi:
 	      <url
 		  href="https://commons.wikimedia.org/wiki/Commons:GNU_Free_Documentation_License,_version_1.2"
 		  visual="gvsu.edu/s/21E">
-		GNU Free Documetation License</url>)	      
+		Lisensi Dokumentasi Bebas GNU</url>)
 	  </caption>
 	  <image source="images/Iris_versicolor.jpg" width="70%">
             <shortdescription>
-              A photograph of an iris versicolor.
+              Foto bunga iris versicolor.
             </shortdescription>
             <description>
-              <p>A photograph of an iris versicolor showing three
-              shorter petals and three longer sepals.</p>
+              <p>Foto bunga iris versicolor yang memperlihatkan tiga
+              petal yang lebih pendek dan tiga sepal yang lebih panjang.</p>
             </description>
           </image>
 	</figure>
 
 	<p>
-	  Evaluating the following cell will load the dataset, which
-	  consists of 150 points in <m>\real^4</m>.  In addition,
-	  we have a vector <c>data_mean</c>, a four-dimensional
-	  vector holding the mean of the data points, and <c>A</c>,
-	  the <m>4\times150</m> demeaned data matrix.
+	  Menjalankan sel berikut akan memuat himpunan data yang terdiri atas
+	  150 titik dalam <m>\real^4</m>. Selain itu, kita mempunyai
+	  vektor <c>data_mean</c>, yaitu vektor berdimensi empat yang memuat
+	  rata-rata titik-titik data, serta <c>A</c>, matriks data terpusat
+	  berukuran <m>4\times150</m>.
         </p>
 	<sage>
 	  <input>
@@ -1263,11 +1241,10 @@ df.T
 	  </input>
 	</sage>
         <p>
-	  Since the data is four-dimensional, we are not able to
-	  visualize it.  Of course, we could forget about two of the
-	  measurements and plot the 150 points represented by their,
-	  say,  
-	  sepal length and sepal width.
+	  Karena data berdimensi empat, kita tidak dapat memvisualisasikannya.
+	  Tentu saja, kita dapat mengabaikan dua dari pengukuran tersebut
+	  dan memplot 150 titik berdasarkan, misalnya, panjang dan lebar
+	  sepal masing-masing bunga.
           </p>
 	  <sage>
 	    <input>
@@ -1278,14 +1255,14 @@ sepal_plot()
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		What is the mean sepal width?
+		Berapakah lebar sepal rata-ratanya?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Find the covariance matrix <m>C</m> and its
-		eigenvalues.
+		Tentukan matriks kovarians <m>C</m> beserta nilai-nilai
+		eigennya.
               </p>
 	      <sage>
 		<input>
@@ -1295,17 +1272,16 @@ sepal_plot()
 
 	    <li>
 	      <p>
-		Find the fraction of variance for which the first two
-		principal components account.
+		Tentukan bagian varians yang dicakup oleh dua komponen utama
+		pertama.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Construct the first two principal components
-		<m>\uvec_1</m> and <m>\uvec_2</m> along with the
-		matrix <m>Q</m> whose columns are <m>\uvec_1</m> and
-		<m>\uvec_2</m>.
+		Bentuklah dua komponen utama pertama <m>\uvec_1</m> dan
+		<m>\uvec_2</m>, beserta matriks <m>Q</m> yang kolom-kolomnya
+		adalah <m>\uvec_1</m> dan <m>\uvec_2</m>.
               </p>
 	      <sage>
 		<input>
@@ -1315,11 +1291,11 @@ sepal_plot()
 
 	    <li>
 	      <p>
-		As we have seen, the columns of the matrix <m>Q^TA</m>
-		hold the coordinates of the demeaned data points after
-		projecting onto <m>W_2</m>, the subspace spanned by
-		the first two principal components.  Evaluating the
-		following cell shows a plot of these coordinates.
+		Seperti yang telah kita lihat, kolom-kolom matriks
+		<m>Q^TA</m> memuat koordinat titik-titik data terpusat
+		setelah diproyeksikan ke <m>W_2</m>, yaitu subruang yang
+		direntang oleh dua komponen utama pertama. Menjalankan sel
+		berikut menampilkan plot koordinat-koordinat tersebut.
               </p>
 	      <sage>
 		<input>
@@ -1327,23 +1303,21 @@ pca_plot(Q.T*A)
 		</input>
 	      </sage>
               <p>
-		Suppose we have a flower whose coordinates in this
-		plane are <m>(-2.5, -0.75)</m>.  To what species does
-		this iris most likely belong?  Find an estimate of the
-		sepal length, sepal width, petal length, and petal
-		width for this flower.
+		Misalkan kita mempunyai bunga yang koordinatnya pada bidang
+		ini adalah <m>(-2.5, -0.75)</m>. Bunga iris ini kemungkinan
+		besar termasuk spesies apa? Tentukan taksiran panjang sepal,
+		lebar sepal, panjang petal, dan lebar petal bunga tersebut.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Suppose you have an iris, but you only know that its
-		sepal length is 5.65 cm and its sepal width is 2.75
-		cm.  Knowing only these two measurements, determine
-		the coordinates <m>(c_1, c_2)</m> in the plane where
-		this iris lies.  To what species does this iris most
-		likely belong?  Now estimate the petal length and petal
-		width of this iris.
+		Misalkan Anda mempunyai bunga iris, tetapi hanya mengetahui
+		bahwa panjang sepalnya 5.65 cm dan lebar sepalnya 2.75 cm.
+		Dengan hanya mengetahui kedua pengukuran ini, tentukan
+		koordinat <m>(c_1, c_2)</m> pada bidang tempat iris tersebut
+		berada. Iris ini kemungkinan besar termasuk spesies apa?
+		Kemudian taksir panjang dan lebar petalnya.
               </p>
 	      <sage>
 		<input>
@@ -1353,12 +1327,10 @@ pca_plot(Q.T*A)
 
 	    <li>
 	      <p>
-		Suppose you find another iris whose sepal width is 3.2
-		cm and whose petal width is 2.2 cm.  Find the
-		coordinates <m>(c_1, c_2)</m> of this iris and
-		determine the species to which it most likely
-		belongs.  Also, estimate the sepal length and the
-		petal length.
+		Misalkan Anda menemukan bunga iris lain yang lebar sepalnya
+		3.2 cm dan lebar petalnya 2.2 cm. Tentukan koordinat
+		<m>(c_1, c_2)</m> bunga iris ini dan tentukan spesies yang
+		paling mungkin. Taksir pula panjang sepal dan panjang petalnya.
               </p>
 	      <sage>
 		<input>
@@ -1393,26 +1365,25 @@ pca_plot(Q.T*A)
 	    </li>
 	    <li>
 	      <p>
-		The columns of <m>Q</m> are for the first two
-		principal components.
+		Kolom-kolom <m>Q</m> adalah dua komponen utama pertama.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Iris setosa and the vector of measurements is
+		Iris setosa, dan vektor pengukurannya adalah
 		<m>\fourvec{5.43}{3.81}{1.49}{0.25}</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The petal length is
-		<m>3.99</m> and the petal width is <m>1.29</m>.
+		Panjang petalnya <m>3.99</m> dan lebar petalnya
+		<m>1.29</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The sepal length is <m>7.23</m> and the petal length
-		is <m>6.15</m>.
+		Panjang sepalnya <m>7.23</m> dan panjang petalnya
+		<m>6.15</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -1423,59 +1394,59 @@ pca_plot(Q.T*A)
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The second component of <c>data_mean</c>, which is the
-		one corresponding to sepal width, is <m>3.05</m>.
+		Komponen kedua <c>data_mean</c>, yaitu komponen yang
+		bersesuaian dengan lebar sepal, adalah <m>3.05</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The eigenvalues are <m>4.20</m>, <m>0.24</m>,
-		<m>0.08</m>, and <m>0.02</m>.
+		Nilai-nilai eigennya adalah <m>4.20</m>, <m>0.24</m>,
+		<m>0.08</m>, dan <m>0.02</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The first two principal components account for
-		<m>97.8\%</m> of the variance.
+		Dua komponen utama pertama mencakup <m>97.8\%</m> dari
+		varians.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		If <m>P</m> is the matrix whose columns are an
-		orthonormal basis of eigenvectors, then <m>Q</m> is
-		formed from the first two columns of <m>P</m>.
+		Jika <m>P</m> adalah matriks yang kolom-kolomnya membentuk
+		basis ortonormal vektor eigen, maka <m>Q</m> dibentuk dari
+		dua kolom pertama <m>P</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		This would most likely belong to Iris setosa.  To find
-		its measurements, we evaluate <m>-2.5\uvec_1 -
-		0.75\uvec_2 + \mvec</m> where <m>\mvec</m> is the
-		vector of means.  This is the same as
-		<m>Q\twovec{-2.5}{-0.75} + \mvec</m>, which
-		gives the vector of
-		measurements <m>\fourvec{5.43}{3.81}{1.49}{0.25}</m>.
+		Bunga ini kemungkinan besar termasuk Iris setosa. Untuk
+		menentukan pengukurannya, kita menghitung <m>-2.5\uvec_1 -
+		0.75\uvec_2 + \mvec</m>, dengan <m>\mvec</m> sebagai
+		vektor rata-rata. Ini sama dengan
+		<m>Q\twovec{-2.5}{-0.75} + \mvec</m>, yang menghasilkan
+		vektor pengukuran
+		<m>\fourvec{5.43}{3.81}{1.49}{0.25}</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Subtracting the mean sepal length and sepal width, we
-		have <m>(-0.19, -0.30)</m>.  Then the first two
-		components of <m>c_1\uvec_1+c_2\uvec_2 =
-		Q\twovec{c_1}{c_2} = \twovec{-0.19}{-0.30}</m>.  This
-		gives <m>(c_1, c_2) = (0.18, 0.40)</m>.  This looks
-		like an Iris versicolor.  As in the
-		previous part, we can now find the petal length to be
-		<m>3.99</m> and the petal width to be <m>1.29</m>.
+		Setelah mengurangkan panjang sepal rata-rata dan lebar sepal
+		rata-rata, kita memperoleh <m>(-0.19, -0.30)</m>. Jadi, dua
+		komponen pertama dari <m>c_1\uvec_1+c_2\uvec_2 =
+		Q\twovec{c_1}{c_2} = \twovec{-0.19}{-0.30}</m>. Hasilnya
+		adalah <m>(c_1, c_2) = (0.18, 0.40)</m>. Bunga ini tampak
+		seperti Iris versicolor. Seperti pada bagian sebelumnya,
+		kita kini dapat menentukan panjang petalnya <m>3.99</m> dan
+		lebar petalnya <m>1.29</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Using the same approach as the last part, we find
-		<m>(c_1,c_2)=(2.90, -0.53)</m>, which gives a sepal
-		length of <m>7.23</m> and a petal length of
-		<m>6.15</m>.  Most likely, this flower belongs to Iris
-		virginica. 
+		Dengan pendekatan yang sama seperti pada bagian sebelumnya,
+		kita memperoleh <m>(c_1,c_2)=(2.90, -0.53)</m>, yang
+		memberikan panjang sepal <m>7.23</m> dan panjang petal
+		<m>6.15</m>. Bunga ini kemungkinan besar termasuk Iris
+		virginica.
 	      </p>
 	    </li>
 	  </ol>
@@ -1488,50 +1459,49 @@ pca_plot(Q.T*A)
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
     <p>
-      This section has explored principal component analysis as a
-      technique to reduce the dimension of a dataset.  From the
-      demeaned data matrix <m>A</m>, we form the covariance matrix
-      <m>C= \frac1N ~AA^T</m>, where <m>N</m> is the number of data
-      points. 
+      Bagian ini telah menelaah analisis komponen utama sebagai teknik
+      untuk mengurangi dimensi suatu himpunan data. Dari matriks data
+      terpusat <m>A</m>, kita membentuk matriks kovarians
+      <m>C= \frac1N ~AA^T</m>, dengan <m>N</m> sebagai banyaknya titik
+      data.
       <ul>
 	<li>
 	  <p>
-	    The eigenvectors <m>\uvec_1, \uvec_2, \ldots \uvec_m</m>,
-	    of <m>C</m> are called the principal components.  We arrange
-	    them so that their corresponding eigenvalues are in
-	    decreasing order.
+	    Vektor-vektor eigen <m>\uvec_1, \uvec_2, \ldots \uvec_m</m>
+	    dari <m>C</m> disebut komponen utama. Kita mengurutkannya agar
+	    nilai-nilai eigen yang bersesuaian tersusun menurun.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    If <m>W_n</m> is the subspace spanned by the first
-	    <m>n</m> principal components, then the variance of the
-	    demeaned data projected onto <m>W_n</m> is the sum of the
-	    first <m>n</m> eigenvalues of <m>C</m>.  No other
-	    <m>n</m>-dimensional subspace retains more variance when
-	    the data is projected onto it.
+	    Jika <m>W_n</m> adalah subruang yang direntang oleh
+	    <m>n</m> komponen utama pertama, maka varians data terpusat
+	    yang diproyeksikan ke <m>W_n</m> adalah jumlah <m>n</m>
+	    nilai eigen pertama dari <m>C</m>. Tidak ada subruang
+	    berdimensi <m>n</m> lain yang mempertahankan lebih banyak
+	    varians ketika data diproyeksikan kepadanya.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    If <m>Q</m> is the matrix whose columns are the first
-	    <m>n</m> principal components, then the columns of
-	    <m>Q^TA</m> hold the coordinates, expressed in the basis
-	    <m>\uvec_1,\ldots,\uvec_n</m>, of the data once
-	    projected onto <m>W_n</m>.
+	    Jika <m>Q</m> adalah matriks yang kolom-kolomnya merupakan
+	    <m>n</m> komponen utama pertama, maka kolom-kolom
+	    <m>Q^TA</m> memuat koordinat data, yang dinyatakan dalam basis
+	    <m>\uvec_1,\ldots,\uvec_n</m>, setelah data diproyeksikan ke
+	    <m>W_n</m>.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    Our goal is to use a number of principal components that
-	    is large enough to retain most of the variance in the
-	    dataset but small enough to be manageable.
+	    Tujuan kita adalah menggunakan cukup banyak komponen utama
+	    untuk mempertahankan sebagian besar varians dalam himpunan
+	    data, tetapi cukup sedikit agar tetap mudah diolah.
 	  </p>
 	</li>
       </ul>
@@ -1539,15 +1509,14 @@ pca_plot(Q.T*A)
 
   <exercise component="proteus"
     label="ula-proteus-7-3-order-scatter-plots-variance-v1">
-    <title>Visually determining variance</title>
+    <title>Menentukan varians secara visual</title>
     <statement>
       <p>
-        Each of the following scatter plots shows a demeaned dataset
-        together with its two
-        principal components <m>\uvec_1</m> and <m>\uvec_2</m>. Drag
-        each value of <m>\displaystyle\frac{V_{\uvec_1}}{V}</m> to the
-        appropriate scatter plot, where <m>V</m> is the total
-        variance in the dataset.
+        Setiap plot pencar berikut menunjukkan suatu himpunan data
+        terpusat beserta dua komponen utamanya, <m>\uvec_1</m> dan
+        <m>\uvec_2</m>. Seret setiap nilai
+        <m>\displaystyle\frac{V_{\uvec_1}}{V}</m> ke plot pencar yang
+        sesuai, dengan <m>V</m> sebagai varians total himpunan data.
       </p>
     </statement>
     <cardsort>
@@ -1617,16 +1586,16 @@ pca_plot(Q.T*A)
 
   <exercise component="proteus"
             label="ula-proteus-7-3-fraction-of-variance-on-subspaces-v1">
-    <title>Fraction of the variance represented when projecting onto subspaces</title>
+    <title>Bagian varians yang dinyatakan oleh proyeksi ke subruang</title>
     <statement>
       <p>
-        Suppose that we work with a dataset in <m>\real^4</m> having
-        40 data points.  The demeaned data matrix <m>A </m> is
-        <m>4\times 40</m>.  The covariance matrix is <m>\displaystyle
-        C=\frac{1}{40}AA^T</m>, which is a <m>4\times 4</m> matrix.
-        The matrix <m>C</m> is symmetric, and the Spectral Theorem
-        tells us that <m>C</m> is orthogonally diagonalizable. Suppose
-        that <m>C=QDQ^T</m> where
+        Misalkan kita bekerja dengan himpunan data di <m>\real^4</m>
+        yang memiliki 40 titik data. Matriks data terpusat <m>A </m>
+        berukuran <m>4\times 40</m>. Matriks kovariansnya adalah <m>\displaystyle
+        C=\frac{1}{40}AA^T</m>, yaitu matriks
+        <m>4\times 4</m>. Matriks <m>C</m> simetris, dan Teorema
+        Spektral menyatakan bahwa <m>C</m> dapat didiagonalisasi secara
+        ortogonal. Misalkan <m>C=QDQ^T</m>, dengan
         <md>
           Q = \begin{bmatrix}
           \uvec_1 \amp \uvec_2 \amp \uvec_3 \amp \uvec_4 \hspace{4pt}
@@ -1635,45 +1604,45 @@ pca_plot(Q.T*A)
           0 \amp 0 \\ 0 \amp 10 \amp 0 \amp 0 \\ 0 \amp 0 \amp 6 \amp 0
           \\ 0 \amp 0 \amp 0 \amp 2 \\ \end{bmatrix},
         </md>
-        where <m>\uvec_1</m>, <m> \uvec_2</m>, <m> \uvec_3</m>, and <m>
-        \uvec_4 </m> is an orthonormal basis of <m>\real^4</m>.
+        dengan <m>\uvec_1</m>, <m> \uvec_2</m>, <m> \uvec_3</m>, dan <m>
+        \uvec_4 </m> sebagai basis ortonormal untuk <m>\real^4</m>.
         <ul>
           <li>
-            Enter <m>V</m>, total variance of the dataset.
+            Masukkan <m>V</m>, yaitu varians total himpunan data.
             <fillin answer="50" width="2" mode="math"/>
           </li>
           <li>
-            Enter <m>V_{\uvec_1}</m>, the variance of the data when
-            projected onto <m>\laspan{\uvec_1}</m>.
+            Masukkan <m>V_{\uvec_1}</m>, yaitu varians data ketika
+            diproyeksikan ke <m>\laspan{\uvec_1}</m>.
             <fillin answer="32" width="2" mode="math"/>
           </li>
           <li>
-            Enter the fraction of the total variance that is
-            represented when the data is projected onto
+            Masukkan bagian dari varians total yang dinyatakan ketika
+            data diproyeksikan ke
             <m>\laspan{\uvec_1}</m>.
-            <fillin answer="0.64" width="3" mode="math"/> (Answer as a decimal.)
+            <fillin answer="0.64" width="3" mode="math"/> (Jawab dalam bentuk desimal.)
           </li>
           <li>
-            Enter the variance of the data when projected onto
+            Masukkan varians data ketika diproyeksikan ke
             <m>\laspan{\uvec_1,\uvec_2}</m>.
             <fillin answer="42" width="2" mode="math"/>
           </li>
           <li>
-            Enter the fraction of the total variance that is
-            represented when the data is projected onto
+            Masukkan bagian dari varians total yang dinyatakan ketika
+            data diproyeksikan ke
             <m>\laspan{\uvec_1,\uvec_2}</m>.
-            <fillin answer="0.84" width="3" mode="math"/> (Answer as a decimal.)
+            <fillin answer="0.84" width="3" mode="math"/> (Jawab dalam bentuk desimal.)
           </li>
           <li>
-            Enter the variance of the data when projected onto
+            Masukkan varians data ketika diproyeksikan ke
             <m>\laspan{\uvec_1,\uvec_2,\uvec_3}</m>.
             <fillin answer="48" width="2" mode="math"/>
           </li>
           <li>
-            Enter the fraction of the total variance that is
-            represented when the data is projected onto
+            Masukkan bagian dari varians total yang dinyatakan ketika
+            data diproyeksikan ke
             <m>\laspan{\uvec_1,\uvec_2,\uvec_3}</m>.
-            <fillin answer="0.96" width="3" mode="math"/> (Answer as a decimal.)
+            <fillin answer="0.96" width="3" mode="math"/> (Jawab dalam bentuk desimal.)
           </li>
         </ul>
       </p>

@@ -3,7 +3,7 @@
   <coordinates bbox="(-500,-2,500,1)">
     <axes at="axes" axes="horizontal" hlabels="(-500,100,500)"/>
   </coordinates>
-  <annotations text="A horizontal number line ranging from negative 500 to 500">
+  <annotations text="Garis bilangan horizontal dari negatif lima ratus hingga lima ratus">
     <annotation ref="axes"/>
   </annotations>
 </diagram>

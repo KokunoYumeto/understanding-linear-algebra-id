@@ -13,15 +13,15 @@
       <m>(2,-3)</m>
     </vector>
   </coordinates>
-  <annotations text="Two vector e one and e two and the linear combination 2 times e one plus negative three times e two">
+  <annotations text="Dua vektor e satu dan e dua beserta kombinasi linear berupa dua kali e satu dikurangi tiga kali e dua">
     <annotation ref="grid"
-                text="The standard coordinate grid"/>
+                text="Kisi koordinat standar"/>
     <annotation ref="e1"
-                text="The vector e one"/>
+                text="Vektor e satu"/>
     <annotation ref="e2"
-                text="The vector e two"/>
+                text="Vektor e dua"/>
     <annotation ref="comb"
-                text="The linear combination of e one and e two"/>
+                text="Kombinasi linear dari e satu dan e dua"/>
   </annotations>
                 
 </diagram>

@@ -17,11 +17,11 @@
     </vector>
   </coordinates>
 
-  <annotations text="A line, a point on the line, and a vector perpendicular to the line">
-    <annotation ref="axes" text="A set of axes"/>
-    <annotation ref="line" text="A line in the plane"/>
-    <annotation ref="p" text="A point p on the line"/>
-    <annotation ref="n" text="A vector n perdicular to the line"/>
-    <annotation ref="x" text="Another point x on the line"/>
+  <annotations text="Sebuah garis, sebuah titik pada garis tersebut, dan sebuah vektor yang tegak lurus terhadap garis tersebut">
+    <annotation ref="axes" text="Sepasang sumbu koordinat"/>
+    <annotation ref="line" text="Sebuah garis pada bidang"/>
+    <annotation ref="p" text="Titik p pada garis tersebut"/>
+    <annotation ref="n" text="Vektor n yang tegak lurus terhadap garis tersebut"/>
+    <annotation ref="x" text="Titik x lainnya pada garis tersebut"/>
   </annotations>
 </diagram>

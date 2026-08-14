@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="546" height="422"
+     viewBox="0 0 546 422" role="img"
+     aria-labelledby="title description">
+  <title id="title">Pratinjau interaktif transformasi karakter</title>
+  <desc id="description">Enam penggeser berlabel a hingga f menentukan
+  transformasi matriks homogen. Diagram kiri menampilkan figur tongkat
+  asal dan diagram kanan menampilkan hasil transformasinya. Tombol bawah
+  berlabel Komposisikan dan Atur ulang.</desc>
+  <rect width="546" height="422" fill="white"/>
+
+  <g font-family="Arial, sans-serif" font-size="14" fill="black"
+     stroke="black" stroke-width="1">
+    <!-- Six coefficient sliders. -->
+    <g>
+      <text x="41" y="15" stroke="none">a</text>
+      <line x1="43" y1="24" x2="180" y2="24"/>
+      <line x1="43" y1="19" x2="43" y2="29"/>
+      <line x1="77" y1="19" x2="77" y2="29"/>
+      <line x1="111" y1="18" x2="111" y2="30" stroke-width="2"/>
+      <line x1="146" y1="19" x2="146" y2="29"/>
+      <line x1="180" y1="19" x2="180" y2="29"/>
+      <text x="35" y="42" stroke="none">-2</text><text x="70" y="42" stroke="none">-1</text>
+      <text x="107" y="42" stroke="none">0</text><text x="142" y="42" stroke="none">1</text>
+      <text x="176" y="42" stroke="none">2</text>
+      <rect x="142" y="20" width="8" height="8" fill="#ef2b2d"/>
+    </g>
+    <g transform="translate(-100 0)">
+      <text x="311" y="15" stroke="none">b</text>
+      <line x1="313" y1="24" x2="450" y2="24"/>
+      <line x1="313" y1="19" x2="313" y2="29"/><line x1="347" y1="19" x2="347" y2="29"/>
+      <line x1="381" y1="18" x2="381" y2="30" stroke-width="2"/><line x1="416" y1="19" x2="416" y2="29"/>
+      <line x1="450" y1="19" x2="450" y2="29"/>
+      <text x="305" y="42" stroke="none">-2</text><text x="340" y="42" stroke="none">-1</text>
+      <text x="377" y="42" stroke="none">0</text><text x="412" y="42" stroke="none">1</text><text x="446" y="42" stroke="none">2</text>
+      <rect x="377" y="20" width="8" height="8" fill="#ef2b2d"/>
+    </g>
+    <g transform="translate(340 -52)">
+      <text x="41" y="67" stroke="none">c</text>
+      <line x1="43" y1="76" x2="180" y2="76"/>
+      <line x1="43" y1="71" x2="43" y2="81"/><line x1="77" y1="71" x2="77" y2="81"/>
+      <line x1="111" y1="70" x2="111" y2="82" stroke-width="2"/><line x1="146" y1="71" x2="146" y2="81"/>
+      <line x1="180" y1="71" x2="180" y2="81"/>
+      <text x="35" y="94" stroke="none">-2</text><text x="70" y="94" stroke="none">-1</text>
+      <text x="107" y="94" stroke="none">0</text><text x="142" y="94" stroke="none">1</text><text x="176" y="94" stroke="none">2</text>
+      <rect x="107" y="72" width="8" height="8" fill="#ef2b2d"/>
+    </g>
+    <g transform="translate(-270 0)">
+      <text x="311" y="67" stroke="none">d</text>
+      <line x1="313" y1="76" x2="450" y2="76"/>
+      <line x1="313" y1="71" x2="313" y2="81"/><line x1="347" y1="71" x2="347" y2="81"/>
+      <line x1="381" y1="70" x2="381" y2="82" stroke-width="2"/><line x1="416" y1="71" x2="416" y2="81"/>
+      <line x1="450" y1="71" x2="450" y2="81"/>
+      <text x="305" y="94" stroke="none">-2</text><text x="340" y="94" stroke="none">-1</text>
+      <text x="377" y="94" stroke="none">0</text><text x="412" y="94" stroke="none">1</text><text x="446" y="94" stroke="none">2</text>
+      <rect x="377" y="72" width="8" height="8" fill="#ef2b2d"/>
+    </g>
+    <g transform="translate(170 -52)">
+      <text x="41" y="119" stroke="none">e</text>
+      <line x1="43" y1="128" x2="180" y2="128"/>
+      <line x1="43" y1="123" x2="43" y2="133"/><line x1="77" y1="123" x2="77" y2="133"/>
+      <line x1="111" y1="122" x2="111" y2="134" stroke-width="2"/><line x1="146" y1="123" x2="146" y2="133"/>
+      <line x1="180" y1="123" x2="180" y2="133"/>
+      <text x="35" y="146" stroke="none">-2</text><text x="70" y="146" stroke="none">-1</text>
+      <text x="107" y="146" stroke="none">0</text><text x="142" y="146" stroke="none">1</text><text x="176" y="146" stroke="none">2</text>
+      <rect x="142" y="124" width="8" height="8" fill="#ef2b2d"/>
+    </g>
+    <g transform="translate(70 -52)">
+      <text x="311" y="119" stroke="none">f</text>
+      <line x1="313" y1="128" x2="450" y2="128"/>
+      <line x1="313" y1="123" x2="313" y2="133"/><line x1="347" y1="123" x2="347" y2="133"/>
+      <line x1="381" y1="122" x2="381" y2="134" stroke-width="2"/><line x1="416" y1="123" x2="416" y2="133"/>
+      <line x1="450" y1="123" x2="450" y2="133"/>
+      <text x="305" y="146" stroke="none">-2</text><text x="340" y="146" stroke="none">-1</text>
+      <text x="377" y="146" stroke="none">0</text><text x="412" y="146" stroke="none">1</text><text x="446" y="146" stroke="none">2</text>
+      <rect x="377" y="124" width="8" height="8" fill="#ef2b2d"/>
+    </g>
+  </g>
+
+  <!-- Coordinate grids and axes. -->
+  <g fill="none" stroke="#d6d6d6" stroke-width="1">
+    <path d="M12 163H262 M12 194H262 M12 225H262 M12 256H262 M12 287H262 M12 318H262 M12 349H262
+             M43 132V381 M74 132V381 M105 132V381 M136 132V381 M168 132V381 M199 132V381 M230 132V381"/>
+    <path d="M284 163H534 M284 194H534 M284 225H534 M284 256H534 M284 287H534 M284 318H534 M284 349H534
+             M315 132V381 M346 132V381 M377 132V381 M408 132V381 M440 132V381 M471 132V381 M502 132V381"/>
+  </g>
+  <g fill="none" stroke="black" stroke-width="1.2">
+    <rect x="12" y="132" width="250" height="249"/><line x1="12" y1="256" x2="262" y2="256"/><line x1="136" y1="132" x2="136" y2="381"/>
+    <rect x="284" y="132" width="250" height="249"/><line x1="284" y1="256" x2="534" y2="256"/><line x1="408" y1="132" x2="408" y2="381"/>
+  </g>
+
+  <!-- Original and identity-transformed stick figures. -->
+  <g fill="none" stroke="#102cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(136 256) scale(31 -31)" stroke-width="0.07">
+      <path d="M.5 0L0 .5L-.5 0 M.5 1.5L-.5 .5 M0 .5V1.5"/>
+      <ellipse cx="0" cy="2" rx=".25" ry=".5"/>
+    </g>
+    <g transform="translate(408 256) scale(31 -31)" stroke-width="0.07">
+      <path d="M.5 0L0 .5L-.5 0 M.5 1.5L-.5 .5 M0 .5V1.5"/>
+      <ellipse cx="0" cy="2" rx=".25" ry=".5"/>
+    </g>
+  </g>
+
+  <!-- Localized controls shown by the live interactive. -->
+  <g font-family="Arial, sans-serif" font-size="13" text-anchor="middle">
+    <rect x="180" y="397" width="102" height="21" rx="3" fill="#f4f4f4" stroke="#777"/>
+    <text x="231" y="412" fill="black">Komposisikan</text>
+    <rect x="288" y="397" width="78" height="21" rx="3" fill="#f4f4f4" stroke="#777"/>
+    <text x="327" y="412" fill="black">Atur ulang</text>
+  </g>
+</svg>

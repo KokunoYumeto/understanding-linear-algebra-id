@@ -31,12 +31,12 @@
     </group>
   </coordinates>
 
-  <annotations text="The rotated vector T of e one forms an isoceles right triangle whose hypotenus has length one">
+  <annotations text="Vektor T dari e satu yang telah dirotasi membentuk segitiga siku-siku sama kaki dengan sisi miring sepanjang satu">
     <annotation ref="vector"
-                text="The vector T of e one has length one and makes a 45 degree angle with the horizontal axis"/>
+                text="Vektor T dari e satu memiliki panjang satu dan membentuk sudut 45 derajat terhadap sumbu horizontal"/>
     <annotation ref="horizontal"
-                text="The horizontal leg of the right triangle has length one over the square root of two"/>
+                text="Sisi mendatar segitiga siku-siku tersebut memiliki panjang satu dibagi akar kuadrat dari dua"/>
     <annotation ref="vertical"
-                text="The vertical leg of the right triangle has length one over the square root of two"/>
+                text="Sisi tegak segitiga siku-siku tersebut memiliki panjang satu dibagi akar kuadrat dari dua"/>
   </annotations>
 </diagram>

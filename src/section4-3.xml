@@ -3,78 +3,78 @@
 <section xml:id="sec-eigen-diag"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title> Diagonalization, similarity, and powers of a matrix </title>
+  <title> Diagonalisasi, keserupaan, dan pangkat matriks </title>
 
   <introduction>
     <p>
-      In <xref ref="activity-eigen-intro"/>, we explored a car rental
-      company with two locations and known probabilities that a car
-      rented at one location was returned to the same location.  If
-      the distribution of cars on a given day is recorded by the
-      vector <m>\xvec_k</m>, we found a matrix equation
-      <m>\xvec_{k+1}=A\xvec_k</m> that determined how the distribution
-      of cars changed from day to day.
+      Dalam <xref ref="activity-eigen-intro"/>, kita menelaah sebuah
+      perusahaan penyewaan mobil dengan dua lokasi dan peluang yang
+      diketahui bahwa mobil yang disewa di suatu lokasi dikembalikan ke
+      lokasi yang sama. Jika distribusi mobil pada suatu hari dicatat
+      oleh vektor <m>\xvec_k</m>, kita memperoleh persamaan matriks
+      <m>\xvec_{k+1}=A\xvec_k</m> yang menentukan perubahan distribusi
+      mobil dari hari ke hari.
     </p>
 
     <p>
-      To understand what happens over a number of days, we could
-      rewrite this expression in terms of the initial distribution
-      <m>\xvec_0</m> as
+      Untuk memahami apa yang terjadi selama beberapa hari, kita dapat
+      menulis ulang pernyataan ini berdasarkan distribusi awal
+      <m>\xvec_0</m> sebagai
       <md>
         \xvec_k=A^k\xvec_0
       </md>.
-      Making long-term predictions then requires us to understand how
-      large powers of the matrix <m>A</m> behave.  This section will
-      introduce some ideas for determining this behavior.
+      Untuk membuat prediksi jangka panjang, kita perlu memahami perilaku
+      pangkat-pangkat besar matriks <m>A</m>. Bagian ini akan
+      memperkenalkan beberapa gagasan untuk menentukan perilaku tersebut.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
-    <p> The first example we considered in this chapter was the matrix
+    <p> Contoh pertama yang kita perhatikan dalam bab ini adalah matriks
     <m>A=\left[\begin{array}{rr}
     1 \amp 2 \\
     2 \amp 1 \\
     \end{array}\right]
-    </m>, which has eigenvectors <m>\vvec_1=\twovec{1}{1}</m> and
-    <m>\vvec_2 = \twovec{-1}{1}</m> and associated eigenvalues
-    <m>\lambda_1=3</m> and <m>\lambda_2=-1</m>.  In <xref
-    ref="subsec-eigen-use" />, we described how <m>A</m> is, in some
-    sense, equivalent to the diagonal matrix
+    </m>, yang memiliki vektor eigen <m>\vvec_1=\twovec{1}{1}</m> dan
+    <m>\vvec_2 = \twovec{-1}{1}</m> dengan nilai eigen terkait
+    <m>\lambda_1=3</m> dan <m>\lambda_2=-1</m>. Dalam <xref
+    ref="subsec-eigen-use" />, kita menjelaskan bagaimana <m>A</m>,
+    dalam arti tertentu, ekuivalen dengan matriks diagonal
     <m>D = \left[\begin{array}{rr}
     3 \amp 0 \\
     0 \amp -1\\
     \end{array}\right]
     </m>. </p>
 
-    <p> This equivalence is summarized by <xref ref="fig-eigen-diag-A"
-    />.  The diagonal matrix <m>D</m> has the geometric effect of
-    stretching vectors horizontally by a factor of <m>3</m> and
-    flipping vectors vertically.  The matrix <m>A</m> has the
-    geometric effect of stretching vectors by a factor of <m>3</m> in
-    the <m>\vvec_1</m> direction and flipping them in the
-    <m>\vvec_2</m> direction.  That is, the geometric effect of
-    <m>A</m> is the same as that of <m>D</m> when viewed in a basis of
-    eigenvectors of <m>A</m>.
+    <p> Ekuivalensi ini dirangkum dalam <xref ref="fig-eigen-diag-A"
+    />. Matriks diagonal <m>D</m> memiliki pengaruh geometris berupa
+    peregangan vektor secara horizontal dengan faktor <m>3</m> dan
+    pembalikan arah vektor secara vertikal. Matriks <m>A</m> memiliki
+    pengaruh geometris berupa peregangan vektor dengan faktor <m>3</m>
+    pada arah <m>\vvec_1</m> dan pembalikan arah vektor pada arah
+    <m>\vvec_2</m>. Artinya, pengaruh geometris <m>A</m> sama dengan
+    pengaruh geometris <m>D</m> jika dilihat dalam suatu basis yang
+    terdiri atas vektor-vektor eigen <m>A</m>.
     </p>
-    
+
     <figure xml:id="fig-eigen-diag-A">
-      <caption> The matrix <m>A</m> has the same geometric effect as
-      the diagonal matrix <m>D</m> when viewed in
-      the basis of eigenvectors.  
+      <caption> Matriks <m>A</m> memiliki pengaruh geometris yang sama
+      dengan matriks diagonal <m>D</m> jika dilihat dalam basis
+      vektor-vektor eigen.
       </caption>
       <sidebyside widths="40% 40%">
 	<image>
           <shortdescription>
-            The unit square in the coordinate system defined by the eigenvectors
+            Persegi satuan dalam sistem koordinat yang ditentukan oleh
+            vektor-vektor eigen
           </shortdescription>
           <description>
-            <p>The eigenvectors <m>\vvec_1</m>
-            and <m>\vvec_2</m> and the skewed coordinate grid of their
-            linear combinations.  The square whose vertices are the
-            origin, <m>\vvec_1</m>, <m>\vvec_1+\vvec_2</m>, and
-            <m>\vvec_2</m> is also shaded.</p>
+            <p>Vektor eigen <m>\vvec_1</m> dan <m>\vvec_2</m> beserta
+            kisi koordinat miring dari kombinasi linearnya. Persegi yang
+            titik-titik sudutnya adalah titik asal, <m>\vvec_1</m>,
+            <m>\vvec_1+\vvec_2</m>, dan <m>\vvec_2</m> juga diarsir.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-eigen-intro-A-a-4-3">
@@ -83,20 +83,21 @@
         </image>
 	<image>
           <shortdescription>
-            In the new coordinate system, multiplying by A transforms
-            the unit square into a rotated rectangle.
+            Dalam sistem koordinat baru, perkalian dengan A
+            mentransformasikan persegi satuan menjadi persegi panjang
+            yang berotasi.
           </shortdescription>
           <description>
-            <p>The vectors <m>3\vvec_1</m> and
-            <m>-\vvec_2</m> are shown along with the rectangle whose
-            vertices are at the origin, <m>3\vvec_1</m>,
-            <m>3\vvec_1-\vvec_2</m>, and <m>-\vvec_2</m>.  This
-            rectangle shows how the unit square is transformed
-            under multiplication by <m>A</m>.</p>
-            <p>This diagram is similar to <xref
-            ref="fig-eigen-intro-diagonal"/> except that the square on
-            the left and the rectangle on the right are rotated by
-            <m>45</m> degrees.</p>
+            <p>Vektor <m>3\vvec_1</m> dan <m>-\vvec_2</m> ditampilkan
+            bersama persegi panjang yang titik-titik sudutnya berada di
+            titik asal, <m>3\vvec_1</m>, <m>3\vvec_1-\vvec_2</m>, dan
+            <m>-\vvec_2</m>. Persegi panjang ini menunjukkan bagaimana
+            persegi satuan ditransformasikan oleh perkalian dengan
+            <m>A</m>.</p>
+            <p>Diagram ini serupa dengan <xref
+            ref="fig-eigen-intro-diagonal"/>, kecuali bahwa persegi di
+            sebelah kiri dan persegi panjang di sebelah kanan dirotasi
+            sebesar <m>45</m> derajat.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-eigen-intro-A-b-4-3">
@@ -107,28 +108,27 @@
     </figure>
 
     <p>
-      Our goal in this section is to express this geometric
-      observation in algebraic terms.  In doing so, we will make
-      precise the sense in which <m>A</m> and <m>D</m> are equivalent.
+      Tujuan kita dalam bagian ini adalah menyatakan pengamatan geometris
+      tersebut dalam bentuk aljabar. Dengan demikian, kita akan
+      memperjelas pengertian bahwa <m>A</m> dan <m>D</m> ekuivalen.
     </p>
 
     <exploration label="ula-preview-4-3">
       <introduction>
-	<p> In this preview activity, we will review some familiar
-	properties about matrix multiplication that appear in this
-	section.</p>
+	<p> Dalam aktivitas pratinjau ini, kita akan meninjau kembali
+	beberapa sifat perkalian matriks yang telah dikenal dan muncul dalam
+	bagian ini.</p>
       </introduction>
 
       <task label="ula-preview-4-3-a">
         <statement>
 	  <p>
-	    Remember that matrix-vector multiplication constructs
-	    linear combinations of the columns of the matrix.  For
-	    instance, if
+	    Ingat bahwa perkalian matriks-vektor membentuk kombinasi
+	    linear dari kolom-kolom matriks. Sebagai contoh, jika
 	    <m>A = \begin{bmatrix}
-	    \avec_1 \amp \avec_2 \end{bmatrix}</m>, express the
-	    product <m>A\twovec2{-3}</m> in terms of <m>\avec_1</m>
-	    and <m>\avec_2</m>.
+	    \avec_1 \amp \avec_2 \end{bmatrix}</m>,
+	    nyatakan hasil kali <m>A\twovec2{-3}</m> dalam
+	    <m>\avec_1</m> dan <m>\avec_2</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -142,8 +142,8 @@
       <task label="ula-preview-4-3-b">
         <statement>
 	  <p>
-	    What is the product <m>A\twovec40</m> in terms of
-	    <m>\avec_1</m> and <m>\avec_2</m>?
+	    Berapakah hasil kali <m>A\twovec40</m> dalam
+	    <m>\avec_1</m> dan <m>\avec_2</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -157,12 +157,12 @@
       <task label="ula-preview-4-3-c">
         <statement>
 	  <p>
-	    Next, remember how matrix-matrix multiplication is
-	    defined.  Suppose that we have matrices <m>A</m> and
-	    <m>B</m> and that <m>B = \begin{bmatrix}
-	    \bvec_1 \amp \bvec_2 \end{bmatrix}</m>.  How can we
-	    express the matrix product <m>AB</m> in terms of the
-	    columns of <m>B</m>?
+	    Selanjutnya, ingat kembali bagaimana perkalian
+	    matriks-matriks didefinisikan. Misalkan kita memiliki matriks
+	    <m>A</m> dan <m>B</m>, dengan <m>B = \begin{bmatrix}
+	    \bvec_1 \amp \bvec_2 \end{bmatrix}</m>. Bagaimana kita dapat
+	    menyatakan hasil kali matriks <m>AB</m> dalam kolom-kolom
+	    <m>B</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -178,11 +178,11 @@
       <task label="ula-preview-4-3-d">
         <statement>
 	  <p>
-	    Suppose that <m>A</m> is a matrix having eigenvectors
-	    <m>\vvec_1</m> and <m>\vvec_2</m> with associated
-	    eigenvalues <m>\lambda_1 = 4</m> and <m>\lambda_2 =
-	    -1</m>.  Express the product <m>A(2\vvec_1+3\vvec_2)</m>
-	    in terms of <m>\vvec_1</m> and <m>\vvec_2</m>.
+	    Misalkan <m>A</m> adalah matriks yang memiliki vektor eigen
+	    <m>\vvec_1</m> dan <m>\vvec_2</m> dengan nilai eigen terkait
+	    <m>\lambda_1 = 4</m> dan <m>\lambda_2 = -1</m>. Nyatakan
+	    hasil kali <m>A(2\vvec_1+3\vvec_2)</m> dalam
+	    <m>\vvec_1</m> dan <m>\vvec_2</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -196,9 +196,9 @@
       <task label="ula-preview-4-3-e">
         <statement>
 	  <p>
-	    Suppose that <m>A</m> is the matrix from the previous
-	    part and that <m>P=\begin{bmatrix} \vvec_1 \amp \vvec_2
-	    \end{bmatrix}</m>.  What is the matrix product
+	    Misalkan <m>A</m> adalah matriks dari bagian sebelumnya dan
+	    <m>P=\begin{bmatrix} \vvec_1 \amp \vvec_2
+	    \end{bmatrix}</m>. Berapakah hasil kali matriks
 	    <md>
 	      AP = A\begin{bmatrix}
 	      \vvec_1 \amp \vvec_2
@@ -225,14 +225,14 @@
       <task component="rs-preview">
         <query label="ula-preview-4-3-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -240,8 +240,8 @@
       <task component="rs-preview"
             label="ula-preview-4-3-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -250,93 +250,92 @@
   </subsection>
 
   <subsection>
-    <title> Diagonalization of matrices </title>
+    <title> Diagonalisasi matriks </title>
 
     <p>
-      When working with an <m>n\times n</m> matrix <m>A</m>, <xref
-      ref="subsec-eigen-use"/> demonstrated the value of having a
-      basis of <m>\real^n</m> consisting of eigenvectors of <m>A</m>.
-      In fact, <xref ref="prop-eigen-basis" /> tells us that if the
-      eigenvalues of <m>A</m> are real and distinct, then there is a
-      such a basis.  As we'll see later, there are other conditions on
-      <m>A</m> that guarantee a basis of eigenvectors.  For now,
-      suffice it to say that we can find a basis of eigenvectors for
-      many matrices.  With this assumption, we
-      will see how the matrix <m>A</m> is equivalent to a diagonal
-      matrix <m>D</m>.
+      Ketika bekerja dengan matriks <m>n\times n</m> <m>A</m>, <xref
+      ref="subsec-eigen-use"/> menunjukkan manfaat memiliki basis
+      <m>\real^n</m> yang terdiri atas vektor-vektor eigen <m>A</m>.
+      Bahkan, <xref ref="prop-eigen-basis" /> menyatakan bahwa jika
+      nilai-nilai eigen <m>A</m> real dan berbeda, maka basis semacam itu
+      ada. Seperti yang akan kita lihat nanti, terdapat syarat lain pada
+      <m>A</m> yang menjamin adanya basis vektor-vektor eigen. Untuk saat
+      ini, cukup kita katakan bahwa basis vektor-vektor eigen dapat
+      ditemukan untuk banyak matriks. Dengan asumsi ini, kita akan
+      melihat bagaimana matriks <m>A</m> ekuivalen dengan matriks
+      diagonal <m>D</m>.
     </p>
-    
+
     <activity>
       <statement>
-      <p> Suppose that <m>A</m> is a <m>2\times2</m> matrix having
-      eigenvectors <m>\vvec_1</m> and <m>\vvec_2</m> with associated
-      eigenvalues <m>\lambda_1=3</m> and <m>\lambda_2 = -6</m>.
-      Because the eigenvalues are real and distinct, we know by
-      <xref ref="prop-eigen-basis"/> that these eigenvectors form a
-      basis of <m>\real^2</m>. 
+      <p> Misalkan <m>A</m> adalah matriks <m>2\times2</m> yang memiliki
+      vektor eigen <m>\vvec_1</m> dan <m>\vvec_2</m> dengan nilai eigen
+      terkait <m>\lambda_1=3</m> dan <m>\lambda_2 = -6</m>. Karena
+      nilai-nilai eigen tersebut real dan berbeda, menurut
+      <xref ref="prop-eigen-basis"/> vektor-vektor eigen ini membentuk
+      basis untuk <m>\real^2</m>.
       <ol marker="a.">
 	<li>
 	  <p>
-	    What are the products <m>A\vvec_1</m> and <m>A\vvec_2</m>
-	    in terms of <m>\vvec_1</m> and <m>\vvec_2</m>?
+	    Berapakah hasil kali <m>A\vvec_1</m> dan <m>A\vvec_2</m>
+	    dalam <m>\vvec_1</m> dan <m>\vvec_2</m>?
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    If we form the matrix <m>P = \begin{bmatrix}
+	    Jika kita membentuk matriks <m>P = \begin{bmatrix}
 	    \vvec_1 \amp \vvec_2
 	    \end{bmatrix}
-	    </m>, what is the product <m>AP</m> in
-	    terms of <m>\vvec_1</m> and <m>\vvec_2</m>?
+	    </m>, berapakah hasil kali <m>AP</m> dalam
+	    <m>\vvec_1</m> dan <m>\vvec_2</m>?
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    Use the eigenvalues to form the diagonal matrix <m>D
+	    Gunakan nilai-nilai eigen untuk membentuk matriks diagonal <m>D
 	    = \begin{bmatrix}
 	    3 \amp 0 \\
-	    0 \amp -6 
-	    \end{bmatrix}</m> and
-	    determine the product <m>PD</m> in terms of
-	    <m>\vvec_1</m> and <m>\vvec_2</m>.  
+	    0 \amp -6
+	    \end{bmatrix}</m>, lalu tentukan hasil kali <m>PD</m> dalam
+	    <m>\vvec_1</m> dan <m>\vvec_2</m>.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    The results from the previous two parts of this activity
-	    demonstrate that <m>AP=PD</m>.  
-	    Using the fact that the eigenvectors <m>\vvec_1</m> and
-	    <m>\vvec_2</m> form a basis of 
-	    <m>\real^2</m>, explain why <m>P</m> is
-	    invertible and that we must have <m>A=PDP^{-1}</m>.
+	    Hasil dari dua bagian sebelumnya dalam aktivitas ini
+	    menunjukkan bahwa <m>AP=PD</m>. Dengan menggunakan fakta bahwa
+	    vektor eigen <m>\vvec_1</m> dan <m>\vvec_2</m> membentuk basis
+	    untuk <m>\real^2</m>, jelaskan mengapa <m>P</m> invertibel dan
+	    mengapa harus berlaku <m>A=PDP^{-1}</m>.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    Suppose that <m>A=\begin{bmatrix}
+	    Misalkan <m>A=\begin{bmatrix}
 	    -3 \amp 6 \\
 	    3 \amp 0 \\
-	    \end{bmatrix}</m>.  Verify that <m>\vvec_1=\twovec11</m>
-	    and <m>\vvec_2=\twovec2{-1}</m> are eigenvectors of
-	    <m>A</m> with eigenvalues <m>\lambda_1 = 3</m> and
-	    <m>\lambda_2=-6</m>.
+	    \end{bmatrix}</m>. Verifikasikan bahwa
+	    <m>\vvec_1=\twovec11</m> dan <m>\vvec_2=\twovec2{-1}</m>
+	    merupakan vektor eigen dari <m>A</m> dengan nilai eigen
+	    <m>\lambda_1 = 3</m> dan <m>\lambda_2=-6</m>.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    Use the Sage cell below to define the matrices <m>P</m>
-	    and <m>D</m> and then verify that <m>A=PDP^{-1}</m>.
-	  </p> 
+	    Gunakan sel Sage di bawah ini untuk mendefinisikan matriks
+	    <m>P</m> dan <m>D</m>, lalu verifikasikan bahwa
+	    <m>A=PDP^{-1}</m>.
+	  </p>
 	<sage>
 	  <input>
-# enter the matrices P and D below	    
+# masukkan matriks P dan D di bawah ini
 P =
-D =	    
+D =
 P*D*P.inverse()
 	  </input>
 	</sage>
@@ -346,8 +345,8 @@ P*D*P.inverse()
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> We have
-	  <m>A\vvec_1=3\vvec_1</m> and <m>A\vvec_2 = -6\vvec_2</m>.
+	  <li><p> Kita memperoleh
+	  <m>A\vvec_1=3\vvec_1</m> dan <m>A\vvec_2 = -6\vvec_2</m>.
 	  </p></li>
 
 	  <li>
@@ -372,41 +371,40 @@ P*D*P.inverse()
 	      = \begin{bmatrix}
 	      3\vvec_1 \amp -6\vvec_2
 	      \end{bmatrix}
-	      </m>.  Comparing the result of this part of the activity
-	      to the previous, we see that <m>AP = PD</m>.
+	      </m>. Dengan membandingkan hasil bagian aktivitas ini
+	      dengan bagian sebelumnya, kita melihat bahwa <m>AP = PD</m>.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      Since the eigenvectors form a basis, the columns of
-	      <m>P</m> are linearly independent and their span is
-	      <m>\real^2</m>.  This guarantees that <m>P</m> is invertible.
-	      Multiplying the equation <m>AP=PD</m> on the right by
-	      <m>P^{-1}</m> gives
-	      <m>APP^{-1} = A = PDP^{-1}</m>. 
+	      Karena vektor-vektor eigen tersebut membentuk basis,
+	      kolom-kolom <m>P</m> bebas linear dan rentangnya adalah
+	      <m>\real^2</m>. Hal ini menjamin bahwa <m>P</m> invertibel.
+	      Mengalikan persamaan <m>AP=PD</m> dari kanan dengan
+	      <m>P^{-1}</m> menghasilkan
+	      <m>APP^{-1} = A = PDP^{-1}</m>.
 	    </p>
 	  </li>
 	</ol></p>
 	<p>
-	  The rest of the activity can be verified using Sage.
+	  Bagian aktivitas yang tersisa dapat diverifikasi menggunakan Sage.
 	</p>
       </solution>
     </activity>
 
     <p>
-      More generally, suppose that we have an <m>n\times n</m> matrix
-      <m>A</m> and that there is a basis of <m>\real^n</m> consisting
-      of eigenvectors <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> of
-      <m>A</m> with associated eigenvalues
-      <m>\lambda_1,\lambda_2,\ldots,\lambda_n</m>.  If we use the
-      eigenvectors to form the
-      matrix
+      Secara lebih umum, misalkan kita memiliki matriks
+      <m>n\times n</m> <m>A</m> dan terdapat basis untuk
+      <m>\real^n</m> yang terdiri atas vektor eigen
+      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> dari <m>A</m> dengan nilai
+      eigen terkait <m>\lambda_1,\lambda_2,\ldots,\lambda_n</m>. Jika
+      vektor-vektor eigen tersebut digunakan untuk membentuk matriks
       <md>P = \begin{bmatrix}
       \vvec_1 \amp \vvec_2 \amp \cdots \amp \vvec_n
       \end{bmatrix}
       </md>
-      and the eigenvalues to form the diagonal matrix
+      dan nilai-nilai eigen digunakan untuk membentuk matriks diagonal
       <md>
 	D = \left[\begin{array}{cccc}
 	\lambda_1 \amp 0 \amp \ldots \amp 0 \\
@@ -415,22 +413,22 @@ P*D*P.inverse()
 	0 \amp 0 \amp \ldots \amp \lambda_n \\
 	\end{array}\right]
       </md>
-      and apply the same reasoning demonstrated in the activity, we
-      find that <m>AP = PD</m> and hence <md>A=PDP^{-1}.</md>
+      serta menerapkan penalaran yang sama seperti dalam aktivitas,
+      kita memperoleh <m>AP = PD</m> dan dengan demikian
+      <md>A=PDP^{-1}.</md>
     </p>
 
-    <p> We have now seen the following proposition. </p>
+    <p> Sekarang kita telah melihat proposisi berikut. </p>
 
     <proposition xml:id="prop-diagonalizable">
       <statement>
-	<p> If <m>A</m> is an <m>n\times n</m> matrix and there is a
-	basis <m>\{\vvec_1,\vvec_2,\ldots,\vvec_n\}</m> of
-	<m>\real^n</m> consisting of
-	eigenvectors of <m>A</m> having associated eigenvalues
-	<m>\lambda_1, \lambda_2, \ldots, \lambda_n</m>, then we can
-	write <m>A=PDP^{-1}</m>
-	where <m>D</m> is the diagonal matrix
-	whose diagonal entries are the eigenvalues of <m>A</m>
+	<p> Jika <m>A</m> adalah matriks <m>n\times n</m> dan terdapat
+	basis <m>\{\vvec_1,\vvec_2,\ldots,\vvec_n\}</m> untuk
+	<m>\real^n</m> yang terdiri atas vektor-vektor eigen <m>A</m>
+	dengan nilai eigen terkait
+	<m>\lambda_1, \lambda_2, \ldots, \lambda_n</m>, maka kita dapat
+	menulis <m>A=PDP^{-1}</m>, dengan <m>D</m> matriks diagonal yang
+	entri-entri diagonalnya merupakan nilai-nilai eigen <m>A</m>
 	<md>
 	  D = \left[\begin{array}{cccc}
 	  \lambda_1 \amp 0 \amp \ldots \amp 0 \\
@@ -439,7 +437,7 @@ P*D*P.inverse()
 	  0 \amp 0 \amp \ldots \amp \lambda_n \\
 	  \end{array}\right]
 	</md>
-	and the matrix <m>P = \left[\begin{array}{cccc}
+	dan matriks <m>P = \left[\begin{array}{cccc}
 	\vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n
 	\end{array}\right]
 	</m>.
@@ -449,13 +447,13 @@ P*D*P.inverse()
 
     <example>
       <p>
-	We have seen that <m>A = \begin{bmatrix}
+	Kita telah melihat bahwa <m>A = \begin{bmatrix}
 	1 \amp 2 \\
 	2 \amp 1 \\
-	\end{bmatrix}</m> has eigenvectors <m>\vvec_1 = \twovec11</m>
-	and <m>\vvec_2=\twovec{-1}1</m> with associated eigenvalues
-	<m>\lambda_1 = 3</m> and <m>\lambda_2 = -1</m>.
-	Forming the matrices
+	\end{bmatrix}</m> memiliki vektor eigen
+	<m>\vvec_1 = \twovec11</m> dan <m>\vvec_2=\twovec{-1}1</m>
+	dengan nilai eigen terkait <m>\lambda_1 = 3</m> dan
+	<m>\lambda_2 = -1</m>. Dengan membentuk matriks
 	<md>
 	  P = \begin{bmatrix}
 	  \vvec_1 \amp \vvec_2
@@ -469,25 +467,26 @@ P*D*P.inverse()
 	  0 \amp -1 \\
 	  \end{bmatrix},
 	</md>
-	we see that <m>A=PDP^{-1}</m>.
+	kita melihat bahwa <m>A=PDP^{-1}</m>.
       </p>
 
       <p>
-	This is the sense in which we mean that <m>A</m> is equivalent
-	to a diagonal matrix <m>D</m>.  The expression <m>A=PDP^{-1}</m>
-	says that <m>A</m>, expressed in the basis defined by the columns
-	of <m>P</m>, has the same geometric effect as <m>D</m>, expressed
-	in the standard basis <m>\evec_1, \evec_2,\ldots,\evec_n</m>.
+	Inilah pengertian yang dimaksud ketika kita mengatakan bahwa
+	<m>A</m> ekuivalen dengan matriks diagonal <m>D</m>. Pernyataan
+	<m>A=PDP^{-1}</m> mengatakan bahwa <m>A</m>, jika dinyatakan
+	dalam basis yang ditentukan oleh kolom-kolom <m>P</m>, memiliki
+	pengaruh geometris yang sama dengan <m>D</m> yang dinyatakan
+	dalam basis standar <m>\evec_1, \evec_2,\ldots,\evec_n</m>.
       </p>
     </example>
-    
+
     <definition>
       <statement>
         <p>
-	  <idx> diagonalizable </idx>
-	  We say that the matrix <m>A</m> is
-	  <em>diagonalizable</em> if there is a diagonal matrix <m>D</m>
-	  and invertible matrix <m>P</m> such that
+	  <idx> dapat didiagonalisasi </idx>
+	  Kita mengatakan bahwa matriks <m>A</m>
+	  <em>dapat didiagonalisasi</em> jika terdapat matriks diagonal
+	  <m>D</m> dan matriks invertibel <m>P</m> sedemikian sehingga
 	  <md>
 	    A = PDP^{-1}
 	  </md>.
@@ -497,44 +496,44 @@ P*D*P.inverse()
 
     <example>
       <statement>
-	<p> We will try to find a diagonalization of 
+	<p> Kita akan mencoba mencari suatu diagonalisasi dari
 	<m>A =
 	\left[\begin{array}{rr}
 	-5 \amp 6 \\
 	-3 \amp 4 \\
 	\end{array}\right]
-	</m> whose
-	characteristic equation is
+	</m> yang persamaan karakteristiknya adalah
 	<md>
 	  \det(A-\lambda I) = (-5-\lambda)(4-\lambda)+18 =
 	  (-2-\lambda)(1-\lambda) = 0
 	</md>.
-	This shows that the eigenvalues of <m>A</m> are <m>\lambda_1 =
-	-2</m> and <m>\lambda_2 = 1</m>.
+	Hal ini menunjukkan bahwa nilai-nilai eigen <m>A</m> adalah
+	<m>\lambda_1 = -2</m> dan <m>\lambda_2 = 1</m>.
 	</p>
 
-	<p> By constructing <m>\nul(A-(-2)I)</m>, we find a basis for
-	<m>E_{-2}</m> consisting of the vector <m>\vvec_1 =
-	\twovec{2}{1}</m>.  Similarly, a basis for <m>E_1</m> consists
-	of the vector <m>\vvec_2 = \twovec{1}{1}</m>.  This shows
-	that we can construct a basis <m>\{\vvec_1,\vvec_2\}</m>
-	of <m>\real^2</m> consisting of eigenvectors of <m>A</m>.
+	<p> Dengan membentuk <m>\nul(A-(-2)I)</m>, kita memperoleh basis
+	untuk <m>E_{-2}</m> yang terdiri atas vektor
+	<m>\vvec_1 = \twovec{2}{1}</m>. Demikian pula, basis untuk
+	<m>E_1</m> terdiri atas vektor <m>\vvec_2 = \twovec{1}{1}</m>.
+	Hal ini menunjukkan bahwa kita dapat membentuk basis
+	<m>\{\vvec_1,\vvec_2\}</m> untuk <m>\real^2</m> yang terdiri atas
+	vektor-vektor eigen <m>A</m>.
 	</p>
 
-	<p> We now form the matrices
+	<p> Sekarang kita membentuk matriks
 	<md>
 	  D = \left[\begin{array}{rr}
 	  -2 \amp 0 \\
 	  0 \amp 1 \\
 	  \end{array}\right],\qquad
 	  P = \left[\begin{array}{cc} \vvec_1 \amp \vvec_2
-	  \end{array}\right] = 
+	  \end{array}\right] =
 	  \left[\begin{array}{rr}
 	  2 \amp 1 \\
 	  1 \amp 1 \\
 	  \end{array}\right]
 	</md>
-	and verify that
+	dan memverifikasikan bahwa
 	<md>
 	  PDP^{-1} =
 	  \left[\begin{array}{rr}
@@ -557,16 +556,16 @@ P*D*P.inverse()
 	</md>.
 	</p>
 
-	<p> There are, in fact, many ways to diagonalize <m>A</m>.
-	For instance, we could change the order of the eigenvalues and
-	eigenvectors and write
+	<p> Sebenarnya, terdapat banyak cara untuk mendiagonalisasi
+	<m>A</m>. Sebagai contoh, kita dapat mengubah urutan nilai eigen
+	dan vektor eigen, lalu menulis
 	<md>
 	  D = \left[\begin{array}{rr}
 	  1 \amp 0 \\
 	  0 \amp -2 \\
 	  \end{array}\right],\qquad
 	  P = \left[\begin{array}{cc} \vvec_2 \amp \vvec_1
-	  \end{array}\right] = 
+	  \end{array}\right] =
 	  \left[\begin{array}{rr}
 	  1 \amp 2 \\
 	  1 \amp 1 \\
@@ -574,16 +573,16 @@ P*D*P.inverse()
 	</md>.
 	</p>
 
-	<p> If we choose a different basis for the eigenspaces, we
-	will also find a different matrix <m>P</m> that diagonalizes
-	<m>A</m>.  The point is that there are many ways in which
-	<m>A</m> can be written in the form <m>A=PDP^{-1}</m>. </p>
+	<p> Jika kita memilih basis yang berbeda untuk ruang-ruang eigen,
+	kita juga akan memperoleh matriks <m>P</m> berbeda yang
+	mendiagonalisasi <m>A</m>. Intinya, terdapat banyak cara untuk
+	menuliskan <m>A</m> dalam bentuk <m>A=PDP^{-1}</m>. </p>
       </statement>
     </example>
 
     <example>
       <statement>
-	<p> We will try to find a diagonalization of 
+	<p> Kita akan mencoba mencari suatu diagonalisasi dari
 	<m>A =
 	\left[\begin{array}{rr}
 	0 \amp 4 \\
@@ -591,17 +590,17 @@ P*D*P.inverse()
 	\end{array}\right]
 	</m>. </p>
 
-	<p> Once again, we find the eigenvalues by solving the
-	characteristic equation:
+	<p> Sekali lagi, kita mencari nilai-nilai eigen dengan
+	menyelesaikan persamaan karakteristik:
 	<md>
 	  \det(A-\lambda I) = -\lambda(4-\lambda) + 4 = (2-\lambda)^2
 	  = 0
 	</md>.
-	In this case, there is a single eigenvalue <m>\lambda=2</m>.
+	Dalam kasus ini, hanya terdapat satu nilai eigen <m>\lambda=2</m>.
 	</p>
 
-	<p> We find a basis for the eigenspace <m>E_2</m> by
-	describing <m>\nul(A-2I)</m>:
+	<p> Kita mencari basis untuk ruang eigen <m>E_2</m> dengan
+	mendeskripsikan <m>\nul(A-2I)</m>:
 	<md>
 	  A-2I = \left[\begin{array}{rr}
 	  -2 \amp 4 \\
@@ -613,56 +612,55 @@ P*D*P.inverse()
 	  0 \amp 0 \\
 	  \end{array}\right]
 	</md>.
-	This shows that the eigenspace <m>E_2</m> is one-dimensional
-	with <m>\vvec_1=\twovec{2}{1}</m> forming a basis. </p>
+	Hal ini menunjukkan bahwa ruang eigen <m>E_2</m> berdimensi satu
+	dengan <m>\vvec_1=\twovec{2}{1}</m> sebagai basisnya. </p>
 
-	<p> In this case, there is not a basis of <m>\real^2</m>
-	consisting of eigenvectors of <m>A</m>, which tells us that
-	<m>A</m> is not diagonalizable. </p>
+	<p> Dalam kasus ini, tidak terdapat basis untuk <m>\real^2</m>
+	yang terdiri atas vektor-vektor eigen <m>A</m>. Hal ini memberi
+	tahu kita bahwa <m>A</m> tidak dapat didiagonalisasi. </p>
 
       </statement>
     </example>
 
     <p>
-      In fact, if we only know that <m>A = PDP^{-1}</m>,
-      we can say that the columns of <m>P</m>
-      are eigenvectors of <m>A</m> and that the diagonal entries of
-      <m>D</m> are the associated eigenvalues.
+      Bahkan, jika kita hanya mengetahui bahwa <m>A = PDP^{-1}</m>,
+      kita dapat mengatakan bahwa kolom-kolom <m>P</m> merupakan
+      vektor-vektor eigen <m>A</m> dan entri-entri diagonal <m>D</m>
+      merupakan nilai-nilai eigen terkait.
     </p>
 
     <proposition xml:id="prop-diagonalizability">
       <statement>
 	<p>
-	  An <m>n\times n</m> matrix <m>A</m> is diagonalizable if and
-	  only if there is a basis of <m>\real^n</m> consisting of
-	  eigenvectors of <m>A</m>.
+	  Matriks <m>n\times n</m> <m>A</m> dapat didiagonalisasi jika
+	  dan hanya jika terdapat basis untuk <m>\real^n</m> yang
+	  terdiri atas vektor-vektor eigen <m>A</m>.
 	</p>
       </statement>
     </proposition>
 
     <example>
       <statement>
-	<p> Suppose we know that <m>A=PDP^{-1}</m> where
+	<p> Misalkan kita mengetahui bahwa <m>A=PDP^{-1}</m>, dengan
 	<md>
 	  D = \left[\begin{array}{rr}
 	  2 \amp 0 \\
 	  0 \amp -2 \\
 	  \end{array}\right],\qquad
-	  P = \left[\begin{array}{cc} \vvec_2 \amp \vvec_1
-	  \end{array}\right] = 
+	  P = \left[\begin{array}{cc} \vvec_1 \amp \vvec_2
+	  \end{array}\right] =
 	  \left[\begin{array}{rr}
 	  1 \amp 1 \\
 	  1 \amp 2 \\
 	  \end{array}\right].
 	</md>
-	The columns of <m>P</m> form
-	eigenvectors of <m>A</m> so that <m>\vvec_1 =
-	\twovec{1}{1}</m> is an eigenvector of <m>A</m> with
-	eigenvalue <m>\lambda_1 = 2</m> and <m>\vvec_2 =
-	\twovec{1}{2}</m> is an eigenvector with eigenvalue
-	<m>\lambda_2=-2</m>. </p>
+	Kolom-kolom <m>P</m> merupakan vektor-vektor eigen <m>A</m>,
+	sehingga <m>\vvec_1 = \twovec{1}{1}</m> merupakan vektor eigen
+	<m>A</m> dengan nilai eigen <m>\lambda_1 = 2</m> dan
+	<m>\vvec_2 = \twovec{1}{2}</m> merupakan vektor eigen dengan
+	nilai eigen <m>\lambda_2=-2</m>. </p>
 
-	<p> We can verify this by computing
+	<p> Kita dapat memverifikasikan hal ini dengan menghitung
 	<md>
 	  A = PDP^{-1} =
 	  \left[\begin{array}{rr}
@@ -670,8 +668,8 @@ P*D*P.inverse()
 	  8 \amp -6 \\
 	  \end{array}\right]
 	</md>
-	and checking that <m>A\vvec_1 =
-	\twovec{1}{1}=2\vvec_1</m> and <m>A\vvec_2 = \twovec{1}{2} =
+	dan memeriksa bahwa <m>A\vvec_1 =
+	\twovec{2}{2}=2\vvec_1</m> dan <m>A\vvec_2 = \twovec{-2}{-4} =
 	-2\vvec_2</m>. </p>
       </statement>
     </example>
@@ -680,8 +678,8 @@ P*D*P.inverse()
       <statement>
       <p>
 	<ol marker="a.">
-	  <li><p> Find a diagonalization of <m>A</m>, if one exists,
-	  when
+	  <li><p> Carilah suatu diagonalisasi <m>A</m>, jika ada,
+	  ketika
 	  <md>
 	    A = \left[\begin{array}{rr}
 	    3 \amp -2 \\
@@ -690,19 +688,19 @@ P*D*P.inverse()
 	  </md>.
 	  </p></li>
 
-	  <li><p> Can the diagonal matrix
+	  <li><p> Apakah matriks diagonal
 	  <md>
 	    A = \left[\begin{array}{rr}
 	    2 \amp 0 \\
 	    0 \amp -5 \\
 	    \end{array}\right]
 	  </md>
-	  be diagonalized?  If so, explain how to find the matrices
-	  <m>P</m> and <m>D</m>.
+	  dapat didiagonalisasi? Jika ya, jelaskan cara mencari matriks
+	  <m>P</m> dan <m>D</m>.
 	  </p></li>
 
-	  <li><p> Find a diagonalization of <m>A</m>, if one exists,
-	  when
+	  <li><p> Carilah suatu diagonalisasi <m>A</m>, jika ada,
+	  ketika
 	  <md>
 	    A = \left[\begin{array}{rrr}
 	    -2 \amp 0 \amp 0 \\
@@ -717,8 +715,8 @@ P*D*P.inverse()
 	</sage>
 	  </li>
 
-	  <li><p> Find a diagonalization of <m>A</m>, if one exists,
-	  when
+	  <li><p> Carilah suatu diagonalisasi <m>A</m>, jika ada,
+	  ketika
 	  <md>
 	    A = \left[\begin{array}{rrr}
 	    -2 \amp 0 \amp 0 \\
@@ -733,23 +731,23 @@ P*D*P.inverse()
 	</sage>
 	  </li>
 
-	  <li><p> Suppose that <m>A=PDP^{-1}</m> where
+	  <li><p> Misalkan <m>A=PDP^{-1}</m>, dengan
 	  <md>
 	    D = \left[\begin{array}{rr}
 	    3 \amp 0 \\
 	    0 \amp -1 \\
 	    \end{array}\right],\qquad
-	    P = \left[\begin{array}{cc} \vvec_2 \amp \vvec_1
-	    \end{array}\right] = 
+	    P = \left[\begin{array}{cc} \vvec_1 \amp \vvec_2
+	    \end{array}\right] =
 	    \left[\begin{array}{rr}
 	    2 \amp 2 \\
 	    1 \amp -1 \\
 	    \end{array}\right]
 	  </md>.
 	  <ol marker="1.">
-	    <li><p> Explain why <m>A</m> is invertible. </p></li>
-	    <li><p> Find a diagonalization of <m>A^{-1}</m>. </p></li>
-	    <li><p> Find a diagonalization of <m>A^3</m>. </p></li>
+	    <li><p> Jelaskan mengapa <m>A</m> invertibel. </p></li>
+	    <li><p> Carilah suatu diagonalisasi <m>A^{-1}</m>. </p></li>
+	    <li><p> Carilah suatu diagonalisasi <m>A^3</m>. </p></li>
 	  </ol></p></li>
 	</ol>
       </p>
@@ -757,34 +755,35 @@ P*D*P.inverse()
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> We find that <m>A</m> has eigenvectors
-	  <m>\vvec_1=\twovec11</m> with associated eigenvalue
-	  <m>\lambda_1=1</m> and <m>\vvec_2=\twovec{1}{3}</m> with
-	  associated eigenvalue <m>\lambda_2=-3</m>.  We then have
-	  <m>P=\mattwo1113</m> and <m>D=\mattwo100{-3}</m>. </p></li>
+	  <li><p> Kita memperoleh bahwa <m>A</m> memiliki vektor eigen
+	  <m>\vvec_1=\twovec11</m> dengan nilai eigen terkait
+	  <m>\lambda_1=1</m> dan <m>\vvec_2=\twovec{1}{3}</m> dengan
+	  nilai eigen terkait <m>\lambda_2=-3</m>. Dengan demikian,
+	  <m>P=\mattwo1113</m> dan <m>D=\mattwo100{-3}</m>. </p></li>
 
-	  <li><p> Yes.  We know that the eigenvectors are
-	  <m>\vvec_1=\twovec10</m> with associated eigenvalue
-	  <m>\lambda_1=2</m> and <m>\vvec_2=\twovec01</m> with
-	  associated eigenvalue <m>\lambda_2=-5</m>.  Therefore, <m>P
+	  <li><p> Ya. Kita mengetahui bahwa vektor eigennya adalah
+	  <m>\vvec_1=\twovec10</m> dengan nilai eigen terkait
+	  <m>\lambda_1=2</m> dan <m>\vvec_2=\twovec01</m> dengan
+	  nilai eigen terkait <m>\lambda_2=-5</m>. Oleh karena itu, <m>P
 	  = \left[\begin{array}{rr}\vvec_1 \amp \vvec_2
-	  \end{array}\right] = \mattwo1001=I</m> and
-	  <m>D=\mattwo200{-5}=A</m>.  This shows that the
-	  diagonalization is <m>A=IAI^{-1}</m>; that is, since
-	  <m>A</m> is already diagonal, it is diagonalized by the
-	  identity matrix. </p></li>
+	  \end{array}\right] = \mattwo1001=I</m> dan
+	  <m>D=\mattwo200{-5}=A</m>. Hal ini menunjukkan bahwa
+	  diagonalisasinya adalah <m>A=IAI^{-1}</m>; artinya, karena
+	  <m>A</m> sudah berbentuk diagonal, matriks tersebut
+	  didiagonalisasi oleh matriks identitas. </p></li>
 
-	  <li><p> We find eigenvectors <m>\vvec_1=\threevec112</m>,
-	  <m>\vvec_2=\threevec010</m>, and <m>\vvec_3=\threevec001</m> 
-	  with associated eigenvalues <m>\lambda_1=-2</m>,
-	  <m>\lambda_2=-3</m>, and <m>\lambda_3=-3</m>.  Therefore,
-	  <m>A = PDP^{-1}</m> where
+	  <li><p> Kita memperoleh vektor eigen
+	  <m>\vvec_1=\threevec112</m>, <m>\vvec_2=\threevec010</m>,
+	  dan <m>\vvec_3=\threevec001</m> dengan nilai eigen terkait
+	  <m>\lambda_1=-2</m>, <m>\lambda_2=-3</m>, dan
+	  <m>\lambda_3=-3</m>. Oleh karena itu,
+	  <m>A = PDP^{-1}</m>, dengan
 	  <md>
 	    P = \left[\begin{array}{rrr}
 	    1 \amp 0 \amp 0 \\
 	    1 \amp 1 \amp 0 \\
 	    2 \amp 0 \amp 1 \\
-	    \end{array}\right], 
+	    \end{array}\right],
 	    D = \left[\begin{array}{rrr}
 	    -2 \amp 0 \amp 0 \\
 	    0 \amp -3 \amp 0 \\
@@ -793,29 +792,30 @@ P*D*P.inverse()
 	  </md>
 	  </p></li>
 
-	  <li><p> Once again, we see that <m>\lambda=-2</m> is an
-	  eigenvalue with multiplicity one and <m>\lambda=-3</m> is an
-	  eigenvalue with multiplicity two.  However, <m>\dim E_{-3} =
-	  1</m> so we are not able to find a basis for <m>\real^3</m>
-	  consisting of eigenvalues of <m>A</m>.  Therefore, <m>A</m>
-	  is not diagonalizable. </p></li>
+	  <li><p> Sekali lagi, kita melihat bahwa <m>\lambda=-2</m>
+	  merupakan nilai eigen dengan multiplisitas satu dan
+	  <m>\lambda=-3</m> merupakan nilai eigen dengan multiplisitas
+	  dua. Namun, <m>\dim E_{-3} = 1</m>, sehingga kita tidak dapat
+	  menemukan basis untuk <m>\real^3</m> yang terdiri atas
+	  vektor-vektor eigen <m>A</m>. Oleh karena itu, <m>A</m> tidak
+	  dapat didiagonalisasi. </p></li>
 
-	  <li><p> If <m>A=PDP^{-1}</m>,
+	  <li><p> Jika <m>A=PDP^{-1}</m>,
 	  <ol marker="1..">
-	    <li><p> <m>A</m> is invertible since <m>\det A = \det D =
+	    <li><p> <m>A</m> invertibel karena <m>\det A = \det D =
 	    -3</m>. </p></li>
 
-	    <li><p> We know that <m>\vvec_1</m> and <m>\vvec_2</m> are
-	    eigenvectors of <m>A</m> with associated eigenvalues
-	    <m>\lambda_1=3</m> and <m>\lambda_2=-1</m>.  If
-	    <m>\vvec</m> is an eigenvector of <m>A</m> with associated
-	    eigenvalue <m>\lambda</m>, then <m>\vvec</m> is an
-	    eigenvector of <m>A^{-1}</m> with associated eigenvalue
-	    <m>\frac1{\lambda}</m>.  Therefore, <m>A^{-1} =
-	    PEP^{-1}</m> where <m>E =
+	    <li><p> Kita mengetahui bahwa <m>\vvec_1</m> dan
+	    <m>\vvec_2</m> merupakan vektor eigen <m>A</m> dengan nilai
+	    eigen terkait <m>\lambda_1=3</m> dan <m>\lambda_2=-1</m>.
+	    Jika <m>\vvec</m> merupakan vektor eigen <m>A</m> dengan
+	    nilai eigen terkait <m>\lambda</m>, maka <m>\vvec</m>
+	    merupakan vektor eigen <m>A^{-1}</m> dengan nilai eigen
+	    terkait <m>\frac1{\lambda}</m>. Oleh karena itu,
+	    <m>A^{-1} = PEP^{-1}</m>, dengan <m>E =
 	    \mattwo{\frac13}00{-1}</m>. </p></li>
 
-	    <li><p> We have <m>A^3=PFP^{-1}</m> where
+	    <li><p> Kita memiliki <m>A^3=PFP^{-1}</m>, dengan
 	    <m>F=\mattwo{27}00{-1}</m>. </p></li>
 	  </ol>
 	  </p></li>
@@ -826,18 +826,18 @@ P*D*P.inverse()
   </subsection>
 
   <subsection xml:id="subsec-powers">
-    <title> Powers of a diagonalizable matrix </title>
+    <title> Pangkat matriks yang dapat didiagonalisasi </title>
 
-    <p> In several earlier examples, we have been
-    interested in computing powers of a given matrix.  For instance,
-    in <xref ref="activity-eigen-intro" />, we had the matrix
+    <p> Dalam beberapa contoh sebelumnya, kita tertarik untuk menghitung
+    pangkat dari suatu matriks. Sebagai contoh, dalam
+    <xref ref="activity-eigen-intro" />, kita memiliki matriks
     <m>
       A = \left[\begin{array}{rr}
       0.8 \amp 0.6 \\
       0.2 \amp 0.4 \\
       \end{array}\right]
-    </m> and an initial vector <m>\xvec_0=\ctwovec{1000}{0}</m>, and we 
-    wanted to compute
+    </m> dan vektor awal <m>\xvec_0=\ctwovec{1000}{0}</m>, dan kita
+    ingin menghitung
     <md>
       \begin{aligned}
       \xvec_1 \amp {}={} A\xvec_0 \\
@@ -845,56 +845,57 @@ P*D*P.inverse()
       \xvec_3 \amp {}={} A\xvec_2 = A^3\xvec_0\text{.} \\
       \end{aligned}
     </md>
-    In particular, we wanted to find <m>\xvec_k=A^k\xvec_0</m>
-    and determine what happens as <m>k</m> becomes very large.  If a
-    matrix <m>A</m> is diagonalizable, writing <m>A=PDP^{-1}</m> can
-    help us understand powers of <m>A</m> more easily. </p>
+    Secara khusus, kita ingin mencari <m>\xvec_k=A^k\xvec_0</m> dan
+    menentukan apa yang terjadi ketika <m>k</m> menjadi sangat besar.
+    Jika matriks <m>A</m> dapat didiagonalisasi, penulisan
+    <m>A=PDP^{-1}</m> dapat membantu kita memahami pangkat-pangkat
+    <m>A</m> dengan lebih mudah. </p>
 
     <activity>
       <statement>
       <p>
 	<ol marker="a.">
-	  <li><p> Let's begin with the diagonal matrix
+	  <li><p> Mari kita mulai dengan matriks diagonal
 	  <md>
 	    D = \left[\begin{array}{rr}
 	    2 \amp 0 \\
 	    0 \amp -1 \\
 	    \end{array}\right]
-	  </md>.  Find the powers <m>D^2</m>, <m>D^3</m>, and
-	  <m>D^4</m>.  What is <m>D^k</m> for a general value of
+	  </md>. Carilah pangkat <m>D^2</m>, <m>D^3</m>, dan
+	  <m>D^4</m>. Bagaimanakah bentuk <m>D^k</m> untuk nilai umum
 	  <m>k</m>? </p></li>
 
-	  <li><p> Suppose that <m>A</m> is a matrix with eigenvector
-	  <m>\vvec</m> and associated eigenvalue <m>\lambda</m>;  that
-	  is, <m>A\vvec = \lambda\vvec</m>.  By considering
-	  <m>A^2\vvec</m>, explain why <m>\vvec</m> is also an
-	  eigenvector of <m>A^2</m> with eigenvalue
+	  <li><p> Misalkan <m>A</m> adalah matriks dengan vektor eigen
+	  <m>\vvec</m> dan nilai eigen terkait <m>\lambda</m>; artinya,
+	  <m>A\vvec = \lambda\vvec</m>. Dengan memperhatikan
+	  <m>A^2\vvec</m>, jelaskan mengapa <m>\vvec</m> juga merupakan
+	  vektor eigen <m>A^2</m> dengan nilai eigen
 	  <m>\lambda^2</m>. </p></li>
 
-	  <li><p> Suppose that <m>A= PDP^{-1}</m> where
+	  <li><p> Misalkan <m>A= PDP^{-1}</m>, dengan
 	  <md>
 	    D = \left[\begin{array}{rr}
 	    2 \amp 0 \\
 	    0 \amp -1 \\
 	    \end{array}\right]
-	  </md>.  Remembering that the columns of <m>P</m> are
-	  eigenvectors of <m>A</m>,
-	  explain why <m>A^2</m> is diagonalizable and find a
-	  diagonalization in terms of <m>P</m> and <m>D</m>.</p></li>
+	  </md>. Dengan mengingat bahwa kolom-kolom <m>P</m> merupakan
+	  vektor-vektor eigen <m>A</m>, jelaskan mengapa <m>A^2</m>
+	  dapat didiagonalisasi dan carilah suatu diagonalisasi dalam
+	  <m>P</m> dan <m>D</m>.</p></li>
 
-	  <li><p> Give another explanation of the diagonalizability of
-	  <m>A^2</m> by writing
+	  <li><p> Berikan penjelasan lain bahwa <m>A^2</m> dapat
+	  didiagonalisasi dengan menulis
 	  <md>
 	    A^2 = (PDP^{-1})(PDP^{-1}) = PD(P^{-1}P)DP^{-1}
 	  </md>. </p></li>
 
-	  <li><p> In the same way, find a diagonalization of
-	  <m>A^3</m>, <m>A^4</m>, and <m>A^k</m>. </p></li>
+	  <li><p> Dengan cara yang sama, carilah suatu diagonalisasi dari
+	  <m>A^3</m>, <m>A^4</m>, dan <m>A^k</m>. </p></li>
 
-	  <li><p> Suppose that <m>A</m> is a diagonalizable
-	  <m>2\times2</m> matrix with eigenvalues <m>\lambda_1 =
-	  0.5</m> and <m>\lambda_2=0.1</m>.  What happens to
-	  <m>A^k</m> as <m>k</m> becomes very large? </p></li>
+	  <li><p> Misalkan <m>A</m> adalah matriks <m>2\times2</m> yang
+	  dapat didiagonalisasi dengan nilai eigen <m>\lambda_1 =
+	  0.5</m> dan <m>\lambda_2=0.1</m>. Apa yang terjadi pada
+	  <m>A^k</m> ketika <m>k</m> menjadi sangat besar? </p></li>
 
 	</ol>
       </p>
@@ -902,25 +903,26 @@ P*D*P.inverse()
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> We have
+	  <li><p> Kita memperoleh
 	  <md>
 	    D^2=\mattwo4001, D^3=\mattwo800{-1}, \ldots,
 	    D^k=\mattwo{2^k}00{(-1)^k}\text{.}
 	  </md>
 	  </p></li>
 
-	  <li><p> We know that <m>A^2\vvec = \lambda A\vvec =
-	  \lambda^2\vvec</m> so that <m>\vvec</m> is also an
-	  eigenvector of <m>A^2</m> with associated eigenvalue
+	  <li><p> Kita mengetahui bahwa <m>A^2\vvec = \lambda A\vvec =
+	  \lambda^2\vvec</m>, sehingga <m>\vvec</m> juga merupakan
+	  vektor eigen <m>A^2</m> dengan nilai eigen terkait
 	  <m>\lambda^2</m>. </p></li>
 
-	  <li><p> Since eigenvectors of <m>A</m> are also eigenvectors
-	  of <m>A^2</m>, we can use the matrix <m>P</m> to diagonalize
-	  <m>A^2</m>.  The eigenvalues are squared, however, so we
-	  have <m>A^2=PEP^{-1}</m> where
+	  <li><p> Karena vektor-vektor eigen <m>A</m> juga merupakan
+	  vektor-vektor eigen <m>A^2</m>, kita dapat menggunakan matriks
+	  <m>P</m> untuk mendiagonalisasi <m>A^2</m>. Namun, nilai-nilai
+	  eigennya dikuadratkan, sehingga kita memiliki
+	  <m>A^2=PEP^{-1}</m>, dengan
 	  <m>E=D^2=\mattwo4001</m>. </p></li>
 
-	  <li><p> We can also see this by noting that
+	  <li><p> Kita juga dapat melihat hal ini dengan memperhatikan bahwa
 	  <md>
 	    \begin{aligned}
 	    A^2 \amp = (PDP^{-1})(PDP^{-1})
@@ -931,54 +933,55 @@ P*D*P.inverse()
 	  </md>
 	  </p></li>
 
-	  <li><p> <m>A^3=PD^3P^{-1}</m>, <m>A^4=PD^4P^{-1}</m>, and
+	  <li><p> <m>A^3=PD^3P^{-1}</m>, <m>A^4=PD^4P^{-1}</m>, dan
 	  <m>A^k=PD^kP^{-1}</m>. </p></li>
 
-	  <li><p> We can write <m>A=PDP^{-1}</m> where
-	  <m>D=\mattwo{0.5}00{0.1}</m>.  Therefore,
-	  <m>A^k=PD^kP^{-1}</m> where
-	  <m>D^k=\mattwo{0.5^k}00{0.1^k}</m>.  As <m>k</m> becomes
-	  very large, <m>0.5^k</m> and <m>0.1^k</m> become very close
-	  to zero.  Hence <m>D^k</m> and <m>A^k</m> become very close
-	  to the zero matrix. </p></li>
+	  <li><p> Kita dapat menulis <m>A=PDP^{-1}</m>, dengan
+	  <m>D=\mattwo{0.5}00{0.1}</m>. Oleh karena itu,
+	  <m>A^k=PD^kP^{-1}</m>, dengan
+	  <m>D^k=\mattwo{0.5^k}00{0.1^k}</m>. Ketika <m>k</m> menjadi
+	  sangat besar, <m>0.5^k</m> dan <m>0.1^k</m> menjadi sangat
+	  dekat dengan nol. Dengan demikian, <m>D^k</m> dan <m>A^k</m>
+	  menjadi sangat dekat dengan matriks nol. </p></li>
 	</ol></p>
       </solution>
     </activity>
 
     <p>
-      If <m>A</m> is diagonalizable, the activity demonstrates that
-      any power of <m>A</m> is as well.
+      Jika <m>A</m> dapat didiagonalisasi, aktivitas tersebut
+      menunjukkan bahwa setiap pangkat <m>A</m> juga dapat
+      didiagonalisasi.
     </p>
 
     <proposition xml:id="prop-powers-diag">
       <statement>
 	<p>
-	  If <m>A=PDP^{-1}</m>, then <m>A^k = PD^kP^{-1}</m>.  When
-	  <m>A</m> is invertible, we also have <m>A^{-1} =
-	  PD^{-1}P^{-1}</m>. 
+	  Jika <m>A=PDP^{-1}</m>, maka <m>A^k = PD^kP^{-1}</m>. Ketika
+	  <m>A</m> invertibel, kita juga memiliki <m>A^{-1} =
+	  PD^{-1}P^{-1}</m>.
 	</p>
       </statement>
     </proposition>
 
     <example>
       <p>
-	Let's revisit <xref ref="activity-eigen-intro"/> where we had
-	the matrix 
+	Mari kita tinjau kembali <xref ref="activity-eigen-intro"/>, yang
+	di dalamnya kita memiliki matriks
 	<m>A = \begin{bmatrix}
 	0.8 \amp 0.6 \\
 	0.2 \amp 0.4 \\
 	\end{bmatrix}
-	</m> and the initial vector <m>\xvec_0 = \ctwovec{1000}0</m>.
-	We were interested in understanding the sequence of vectors
-	<m>\xvec_{k+1} = A\xvec_k</m>, which means that <m>\xvec_k =
-	A^k\xvec_0</m>. 
+	</m> dan vektor awal <m>\xvec_0 = \ctwovec{1000}0</m>. Kita
+	tertarik untuk memahami barisan vektor
+	<m>\xvec_{k+1} = A\xvec_k</m>, yang berarti bahwa
+	<m>\xvec_k = A^k\xvec_0</m>.
       </p>
 
       <p>
-	We can verify that <m>\vvec_1 = \twovec31</m> and <m>\vvec_2 =
-	\twovec{-1}1</m> are eigenvectors of <m>A</m> having
-	associated eigenvalues <m>\lambda_1=1</m> and <m>\lambda_2 =
-	0.2</m>.  This means that <m>A = PDP^{-1}</m> where
+	Kita dapat memverifikasikan bahwa <m>\vvec_1 = \twovec31</m> dan
+	<m>\vvec_2 = \twovec{-1}1</m> merupakan vektor eigen <m>A</m>
+	dengan nilai eigen terkait <m>\lambda_1=1</m> dan
+	<m>\lambda_2 = 0.2</m>. Artinya, <m>A = PDP^{-1}</m>, dengan
 	<md>
 	  P = \begin{bmatrix}
 	  3 \amp -1 \\
@@ -989,12 +992,12 @@ P*D*P.inverse()
 	  0 \amp 0.2 \\
 	  \end{bmatrix}.
 	</md>
-	Therefore, the powers of <m>A</m> have the form <m>A^k =
-	PD^kP^{-1}</m>. 
+	Oleh karena itu, pangkat-pangkat <m>A</m> berbentuk <m>A^k =
+	PD^kP^{-1}</m>.
       </p>
 
       <p>
-	Notice that <m>D^k = \begin{bmatrix}
+	Perhatikan bahwa <m>D^k = \begin{bmatrix}
 	1^k \amp 0 \\
 	0 \amp 0.2^k \\
 	\end{bmatrix}
@@ -1002,16 +1005,16 @@ P*D*P.inverse()
 	1 \amp 0 \\
 	0 \amp 0.2^k
 	\end{bmatrix}
-	</m>.  As <m>k</m> increases, <m>0.2^k</m> becomes
-	closer and closer to zero.  This means that for very large
-	powers <m>k</m>, we have
+	</m>. Ketika <m>k</m> meningkat, <m>0.2^k</m> semakin mendekati
+	nol. Artinya, untuk pangkat <m>k</m> yang sangat besar, kita
+	memiliki
 	<md>
 	  D^k \approx \begin{bmatrix}
 	  1 \amp 0 \\
 	  0 \amp 0 \\
 	  \end{bmatrix}
 	</md>
-	and therefore
+	dan oleh karena itu
 	<md>
 	  A^k = PD^kP^{-1} \approx P\begin{bmatrix}
 	  1 \amp 0 \\
@@ -1024,101 +1027,103 @@ P*D*P.inverse()
 	</md>
       </p>
       <p>
-	Beginning with the vector <m>\xvec_0 = \ctwovec{1000}{0}</m>, 
-	we find that <m>\xvec_k = A^k\xvec_0\approx
-	\twovec{750}{250}</m> when <m>k</m> is very large.
+	Dimulai dengan vektor <m>\xvec_0 = \ctwovec{1000}{0}</m>, kita
+	memperoleh <m>\xvec_k = A^k\xvec_0\approx
+	\twovec{750}{250}</m> ketika <m>k</m> sangat besar.
       </p>
     </example>
-	
+
   </subsection>
 
-  <subsection> 
-    <title> Similarity and complex eigenvalues </title>
+  <subsection>
+    <title> Keserupaan dan nilai eigen kompleks </title>
 
     <p>
-      We have been interested in diagonalizing a matrix <m>A</m>
-      because doing so relates a matrix <m>A</m> to a simpler
-      diagonal matrix <m>D</m>.  In particular, the effect of
-      multiplying a vector by <m>A=PDP^{-1}</m>, viewed in the basis
-      defined by the columns of <m>P</m>, is the same as the effect of
-      multiplying by <m>D</m> in the standard basis.
+      Kita tertarik untuk mendiagonalisasi matriks <m>A</m> karena hal
+      itu menghubungkan matriks <m>A</m> dengan matriks diagonal
+      <m>D</m> yang lebih sederhana. Secara khusus, pengaruh perkalian
+      suatu vektor dengan <m>A=PDP^{-1}</m>, jika dilihat dalam basis
+      yang ditentukan oleh kolom-kolom <m>P</m>, sama dengan pengaruh
+      perkalian dengan <m>D</m> dalam basis standar.
     </p>
 
     <p>
-      While many matrices are diagonalizable, there are some that are
-      not.  For example, if a matrix has complex eigenvalues, it is
-      not possible to find a basis of <m>\real^n</m> consisting of
-      eigenvectors, which means that the matrix is not
-      diagonalizable.  In this case, however, we can still relate the
-      matrix to a simpler form that explains the geometric effect this
-      matrix has on vectors.
+      Walaupun banyak matriks dapat didiagonalisasi, ada pula yang tidak
+      dapat didiagonalisasi. Sebagai contoh, jika suatu matriks memiliki
+      nilai eigen kompleks, tidak mungkin ditemukan basis untuk
+      <m>\real^n</m> yang terdiri atas vektor-vektor eigen. Artinya,
+      matriks tersebut tidak dapat didiagonalisasi. Namun, dalam kasus
+      ini kita masih dapat menghubungkan matriks tersebut dengan bentuk
+      yang lebih sederhana untuk menjelaskan pengaruh geometrisnya
+      terhadap vektor.
     </p>
 
     <definition>
       <statement>
         <p>
-	  <idx> similarity </idx>
-	  We say that <m>A</m> is <em>similar</em> to <m>B</m>
-	  if there is an invertible matrix <m>P</m>
-	  such that <m>A = PBP^{-1}</m>.
+	  <idx> keserupaan </idx>
+	  Kita mengatakan bahwa <m>A</m> <em>serupa</em> dengan
+	  <m>B</m> jika terdapat matriks invertibel <m>P</m>
+	  sedemikian sehingga <m>A = PBP^{-1}</m>.
 	</p>
       </statement>
     </definition>
 
     <p>
-      Notice that a matrix is diagonalizable if and only if
-      it is similar to a diagonal matrix.
-      In case a matrix <m>A</m> has complex eigenvalues, 
-      we will find a simpler
-      matrix <m>C</m> that is similar to <m>A</m> and note that
-      <m>A=PCP^{-1}</m> has the same effect, when viewed in the basis defined
-      by the columns of <m>P</m>, as <m>C</m>, when viewed in the
-      standard basis.
+      Perhatikan bahwa suatu matriks dapat didiagonalisasi jika dan hanya
+      jika matriks tersebut serupa dengan suatu matriks diagonal. Jika
+      matriks <m>A</m> memiliki nilai eigen kompleks, kita akan mencari
+      matriks <m>C</m> yang lebih sederhana dan serupa dengan <m>A</m>.
+      Kita juga akan memperhatikan bahwa <m>A=PCP^{-1}</m>, jika dilihat
+      dalam basis yang ditentukan oleh kolom-kolom <m>P</m>, memiliki
+      pengaruh yang sama dengan <m>C</m> jika dilihat dalam basis
+      standar.
     </p>
 
     <p>
-      To begin, suppose that <m>A</m> is a <m>2\times2</m> matrix
-      having a complex eigenvalue 
-      <m>\lambda = a+bi</m>.  It turns out that <m>A</m> is similar to
+      Sebagai awal, misalkan <m>A</m> adalah matriks <m>2\times2</m>
+      yang memiliki nilai eigen kompleks <m>\lambda = a+bi</m>.
+      Ternyata <m>A</m> serupa dengan
       <m>C=\begin{bmatrix}
       a \amp -b \\
       b \amp a \\
       \end{bmatrix}
       </m>.
     </p>
-    
+
     <sidebyside widths="60% 40%">
-      <p> The next activity shows that <m>C</m> has a simple geometric
-      effect on <m>\real^2</m>.  First, however, we will use polar
-      coordinates to rewrite <m>C</m>.  As shown in the figure, 
-      the point <m>(a,b)</m> defines <m>r</m>, the distance from
-      the origin, and <m>\theta</m>, the angle formed with the positive
-      horizontal axis.  We then have
+      <p> Aktivitas berikut menunjukkan bahwa <m>C</m> memiliki pengaruh
+      geometris sederhana pada <m>\real^2</m>. Namun, terlebih dahulu
+      kita akan menggunakan koordinat polar untuk menulis ulang
+      <m>C</m>. Seperti yang diperlihatkan pada gambar, titik
+      <m>(a,b)</m> menentukan <m>r</m>, yaitu jarak dari titik asal,
+      dan <m>\theta</m>, yaitu sudut yang dibentuk dengan sumbu
+      horizontal positif. Dengan demikian, kita memiliki
       <md>
 	\begin{aligned}
 	a \amp {}={} r\cos\theta \\
 	b \amp {}={} r\sin\theta\text{.} \\
 	\end{aligned}
       </md>
-      Notice that the Pythagorean theorem says that
-      <m>r=\sqrt{a^2+b^2}</m>. 
+      Perhatikan bahwa teorema Pythagoras menyatakan bahwa
+      <m>r=\sqrt{a^2+b^2}</m>.
       </p>
-      
+
       <image>
         <shortdescription>
-          The conversion from standard coordinates to polar coordinates.
+          Konversi dari koordinat standar ke koordinat polar.
         </shortdescription>
         <description>
-          <p>A set of coordinate axes in the plane along with a point
-          whose coordinates are given as <m>(a,b)</m>.  A line segment
-          whose length is denoted <m>r</m>
-          extends from the origin to the point.  The angle between
-          this line segment and the positive horizontal axis is
-          denoted <m>\theta</m>.  There is also a vertical line
-          segment from the point to the horizontal axis with its
-          length <m>b</m> indicated.  The distance from the origin to
-          the point that the vertical line segment intersects the
-          horizontal axis is denoted <m>a</m>.</p>
+          <p>Sepasang sumbu koordinat pada bidang beserta suatu titik
+          yang koordinatnya diberikan sebagai <m>(a,b)</m>. Sebuah ruas
+          garis yang panjangnya dinyatakan dengan <m>r</m> membentang
+          dari titik asal ke titik tersebut. Sudut antara ruas garis ini
+          dan sumbu horizontal positif dinyatakan dengan
+          <m>\theta</m>. Terdapat pula ruas garis vertikal dari titik
+          tersebut ke sumbu horizontal dengan panjang <m>b</m> yang
+          ditunjukkan. Jarak dari titik asal ke titik potong ruas garis
+          vertikal dengan sumbu horizontal dinyatakan dengan
+          <m>a</m>.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-eigen-polar">
@@ -1129,16 +1134,15 @@ P*D*P.inverse()
 
     <activity>
       <statement>
-	<p> We begin by rewriting
-	<m>C</m> in terms of <m>r</m> and
-	  <m>\theta</m> and noting that
+	<p> Kita mulai dengan menulis ulang <m>C</m> dalam <m>r</m> dan
+	  <m>\theta</m>, serta memperhatikan bahwa
 	  <md>
-	    C = 
+	    C =
 	    \left[\begin{array}{rr}
 	    a \amp -b \\
 	    b \amp a \\
 	    \end{array}\right]
-	    = 
+	    =
 	    \left[\begin{array}{rr}
 	    r\cos\theta \amp -r\sin\theta \\
 	    r\sin\theta \amp r\cos\theta \\
@@ -1154,203 +1158,208 @@ P*D*P.inverse()
 	    \end{array}\right].
 	  </md>
 	  <ol marker="a.">
-	    <li><p> Explain why <m>C</m> has the geometric effect of
-	    rotating vectors by <m>\theta</m> and scaling them by a
-	    factor of <m>r</m>. </p></li>
-	    
-	    <li><p> Let's now consider the matrix
+	    <li><p> Jelaskan mengapa <m>C</m> memiliki pengaruh geometris
+	    berupa rotasi vektor sebesar <m>\theta</m> dan penskalaan
+	    vektor dengan faktor <m>r</m>. </p></li>
+
+	    <li><p> Sekarang mari kita perhatikan matriks
 	    <md>
 	      A = \left[\begin{array}{rr}
 	      -2 \amp 2  \\
 	      -5 \amp 4 \\
 	      \end{array}\right]
 	    </md>
-	    whose eigenvalues are <m>\lambda_1 = 1+i</m> and <m>\lambda_2 =
-	    1-i</m>.  We will choose to focus on one of the eigenvalues
+	    yang nilai-nilai eigennya adalah <m>\lambda_1 = 1+i</m> dan
+	    <m>\lambda_2 = 1-i</m>. Kita akan memilih untuk berfokus pada
+	    salah satu nilai eigen, yaitu
 	    <m>\lambda_1 = a+bi= 1+i. </m> </p>
-	    
-	    <p> Form the matrix <m>C</m> using these values of <m>a</m>
-	    and <m>b</m>.  Then rewrite the point <m>(a,b)</m> in polar
-	    coordinates by identifying the values of <m>r</m> and
-	    <m>\theta</m>.  Explain the geometric effect of multiplying
-	    vectors by <m>C</m>. </p>
+
+	    <p> Bentuklah matriks <m>C</m> menggunakan nilai <m>a</m> dan
+	    <m>b</m> tersebut. Kemudian, tulis ulang titik <m>(a,b)</m>
+	    dalam koordinat polar dengan menentukan nilai <m>r</m> dan
+	    <m>\theta</m>. Jelaskan pengaruh geometris perkalian vektor
+	    dengan <m>C</m>. </p>
 	    </li>
-	    
-	    <li><p> Suppose that
+
+	    <li><p> Misalkan
 	    <m>P=\left[\begin{array}{rr}
 	    1 \amp 1 \\
 	    2 \amp 1 \\
 	    \end{array}\right]
-	    </m>.  Verify that <m>A = PCP^{-1}</m>. </p>
-	    
+	    </m>. Verifikasikan bahwa <m>A = PCP^{-1}</m>. </p>
+
 	    <sage>
 	      <input>
-C = 
-P = 
+C =
+P =
 P*C*P.inverse()
 	      </input>
 	    </sage>
 	    </li>
-	    
-	    <li><p> Explain why <m>A^k = PC^kP^{-1}</m>. </p></li>
-	    
-	    <li><p> We formed the matrix <m>C</m> by choosing the
-	    eigenvalue <m>\lambda_1=1+i</m>.  Suppose we had instead
-	    chosen <m>\lambda_2 = 1-i</m>.  Form the matrix <m>C'</m> and
-	    use polar coordinates to describe the geometric effect of
-	    <m>C'</m>.  </p></li>
-	    
-	    <li><p> Using the matrix
+
+	    <li><p> Jelaskan mengapa <m>A^k = PC^kP^{-1}</m>. </p></li>
+
+	    <li><p> Kita membentuk matriks <m>C</m> dengan memilih nilai
+	    eigen <m>\lambda_1=1+i</m>. Misalkan kita memilih
+	    <m>\lambda_2 = 1-i</m> sebagai gantinya. Bentuklah matriks
+	    <m>C'</m> dan gunakan koordinat polar untuk mendeskripsikan
+	    pengaruh geometris <m>C'</m>. </p></li>
+
+	    <li><p> Dengan menggunakan matriks
 	    <m>
 	      P' = \left[\begin{array}{rr}
 	      1 \amp -1 \\
 	      2 \amp -1 \\
 	      \end{array}\right]
-	      </m>, show that <m>A = P'C'P'^{-1}</m>.
+	    </m>, tunjukkan bahwa <m>A = P'C'P'^{-1}</m>.
 	    </p></li>
 	</ol></p>
       </statement>
-      
+
       <solution>
 	<p><ol marker="a.">
-	  <li><p> The matrix <m>S=\mattwo r00r</m> has the geometric
-	  effect of scaling vectors uniformly by a factor of
-	  <m>r</m> while the matrix
+	  <li><p> Matriks <m>S=\mattwo r00r</m> memiliki pengaruh
+	  geometris berupa penskalaan vektor secara seragam dengan
+	  faktor <m>r</m>, sedangkan matriks
 	  <m>R=\mattwo{\cos\theta}{-\sin\theta}{\sin\theta}{\cos\theta}</m>
-	  rotates vectors by <m>\theta</m>. </p></li>
+	  merotasikan vektor sebesar <m>\theta</m>. </p></li>
 
-	  <li><p> We have <m>a=b=1</m> so we form the matrix
+	  <li><p> Kita memiliki <m>a=b=1</m>, sehingga kita membentuk matriks
 	  <m>C=\mattwo1{-1}11 =
 	  \mattwo{\sqrt{2}}00{\sqrt{2}}
 	  \mattwo{\cos(45^\circ)}{-\sin(45^\circ)}
-	  {\sin(45^\circ)}{\cos(45^\circ)}</m>.  This shows that
-	  <m>C</m> will scale vectors by a factor of <m>\sqrt2</m>
-	  while rotating them by <m>45^\circ</m>. </p></li>
+	  {\sin(45^\circ)}{\cos(45^\circ)}</m>. Hal ini menunjukkan bahwa
+	  <m>C</m> akan menskalakan vektor dengan faktor <m>\sqrt2</m>
+	  sekaligus merotasikannya sebesar <m>45^\circ</m>. </p></li>
 
-	  <li><p> Sage will verify this relationship.
+	  <li><p> Sage akan memverifikasikan hubungan ini.
 	  </p></li>
 
-	  <li><p> As we saw earlier, we have <m>A^2 =
-	  (PCP^{-1})(PCP^{-1}) = PC^2P^{-1}</m> and hence <m>A^k =
-	  PC^kP^{-1}</m>. </p></li>
+	  <li><p> Seperti yang telah kita lihat sebelumnya, kita memiliki
+	  <m>A^2 = (PCP^{-1})(PCP^{-1}) = PC^2P^{-1}</m> dan dengan
+	  demikian <m>A^k = PC^kP^{-1}</m>. </p></li>
 
-	  <li><p> We have <m>a=1</m> and <m>b=-1</m> so we form the
-	  matrix 
+	  <li><p> Kita memiliki <m>a=1</m> dan <m>b=-1</m>, sehingga
+	  kita membentuk matriks
 	  <m>C'=\mattwo1{1}{-1}1 =
 	  \mattwo{\sqrt{2}}00{\sqrt{2}}
 	  \mattwo{\cos(-45^\circ)}{-\sin(-45^\circ)}
-	  {\sin(-45^\circ)}{\cos(-45^\circ)}</m>.  This shows that
-	  <m>C</m> will scale vectors by a factor of <m>\sqrt2</m>
-	  while rotating them by <m>-45^\circ</m>. </p></li>
+	  {\sin(-45^\circ)}{\cos(-45^\circ)}</m>. Hal ini menunjukkan
+	  bahwa <m>C'</m> akan menskalakan vektor dengan faktor
+	  <m>\sqrt2</m> sekaligus merotasikannya sebesar
+	  <m>-45^\circ</m>. </p></li>
 	</ol></p>
       </solution>
 
     </activity>
 
     <p>
-      If the <m>2\times2</m> matrix <m>A</m> has a complex
-      eigenvalue <m>\lambda = a + bi</m>, it turns out that <m>A</m> is
-      always similar to the matrix
+      Jika matriks <m>2\times2</m> <m>A</m> memiliki nilai eigen
+      kompleks <m>\lambda = a + bi</m>, ternyata <m>A</m> selalu serupa
+      dengan matriks
       <m>
 	C = \left[\begin{array}{rr}
 	a \amp -b \\
 	b \amp a \\
 	\end{array}\right],
       </m>
-      whose geometric effect on vectors can be described in terms of a
-      rotation and a scaling. There is, in fact, a method for finding
-      the matrix <m>P</m> so that <m>A=PCP^{-1}</m> that we'll see
-      in <xref ref="exercise-complex-eigenvector"/>.
-      For now, we note that <m>A</m> has the same 
-      geometric effect as <m>C</m>, when viewed in the basis provided by
-      the columns of <m>P</m>.  We will put this fact to use in the next
-      section to understand certain dynamical systems.
+      yang pengaruh geometrisnya terhadap vektor dapat dideskripsikan
+      sebagai rotasi dan penskalaan. Sebenarnya, terdapat metode untuk
+      mencari matriks <m>P</m> sedemikian sehingga <m>A=PCP^{-1}</m>,
+      yang akan kita lihat dalam
+      <xref ref="exercise-complex-eigenvector"/>. Untuk saat ini, kita
+      memperhatikan bahwa <m>A</m> memiliki pengaruh geometris yang
+      sama dengan <m>C</m> jika dilihat dalam basis yang diberikan oleh
+      kolom-kolom <m>P</m>. Fakta ini akan kita gunakan dalam
+      bagian berikutnya untuk memahami sistem dinamis tertentu.
     </p>
 
     <proposition>
       <statement>
 	<p>
-	  If <m>A</m> is a <m>2\times2</m> matrix with a complex
-	  eigenvalue <m>\lambda = a + bi</m>, then <m>A</m> is similar
-	  to <m>C = \begin{bmatrix}
+	  Jika <m>A</m> adalah matriks <m>2\times2</m> dengan nilai eigen
+	  kompleks <m>\lambda = a + bi</m>, maka <m>A</m> serupa dengan
+	  <m>C = \begin{bmatrix}
 	  a \amp -b \\
 	  b \amp a \\
-	  \end{bmatrix}</m>;  that is, there is a matrix <m>P</m> such
-	  that <m>A= PCP^{-1}</m>.
+	  \end{bmatrix}</m>; artinya, terdapat matriks <m>P</m>
+	  sedemikian sehingga <m>A= PCP^{-1}</m>.
 	</p>
       </statement>
     </proposition>
-     
+
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
     <p>
-      Our goal in this section has been to use the eigenvalues and
-      eigenvectors of a matrix <m>A</m> to relate <m>A</m> to a
-      simpler matrix.
+      Tujuan kita dalam bagian ini adalah menggunakan nilai-nilai eigen
+      dan vektor-vektor eigen suatu matriks <m>A</m> untuk
+      menghubungkan <m>A</m> dengan matriks yang lebih sederhana.
     <ul>
-      <li><p> We said that <m>A</m> is diagonalizable if we can write
-      <m>A = PDP^{-1}</m> where <m>D</m> is a diagonal matrix.  The
-      columns of <m>P</m> consist of eigenvectors of <m>A</m> and the
-      diagonal entries of <m>D</m> are the associated eigenvalues.
+      <li><p> Kita mengatakan bahwa <m>A</m> dapat didiagonalisasi jika
+      kita dapat menulis <m>A = PDP^{-1}</m>, dengan <m>D</m> matriks
+      diagonal. Kolom-kolom <m>P</m> terdiri atas vektor-vektor eigen
+      <m>A</m>, sedangkan entri-entri diagonal <m>D</m> merupakan
+      nilai-nilai eigen terkait.
       </p></li>
 
-      <li><p> An <m>n\times n</m> matrix <m>A</m> is diagonalizable if
-      and only if there is a basis of <m>\real^n</m> consisting of
-      eigenvectors of <m>A</m>. </p></li>
+      <li><p> Matriks <m>n\times n</m> <m>A</m> dapat didiagonalisasi
+      jika dan hanya jika terdapat basis untuk <m>\real^n</m> yang
+      terdiri atas vektor-vektor eigen <m>A</m>. </p></li>
 
-      <li><p> We said that <m>A</m> and <m>B</m> are similar if there
-      is an invertible matrix <m>P</m> such that <m>A=PBP^{-1}</m>.
-      In this case, <m>A^k = PB^kP^{-1}</m>. </p></li>
+      <li><p> Kita mengatakan bahwa <m>A</m> dan <m>B</m> serupa jika
+      terdapat matriks invertibel <m>P</m> sedemikian sehingga
+      <m>A=PBP^{-1}</m>. Dalam kasus ini,
+      <m>A^k = PB^kP^{-1}</m>. </p></li>
 
-      <li><p> If <m>A</m> is a <m>2\times2</m> matrix with complex
-      eigenvalue <m>\lambda = a+bi</m>, then <m>A</m> is similar to
+      <li><p> Jika <m>A</m> adalah matriks <m>2\times2</m> dengan nilai
+      eigen kompleks <m>\lambda = a+bi</m>, maka <m>A</m> serupa dengan
       <m>
 	C = \left[\begin{array}{rr}
 	a \amp -b \\
 	b \amp a \\
 	\end{array} \right]
-      </m>.  Writing the point <m>(a,b)</m> in polar coordinates
-      <m>r</m> and <m>\theta</m>, we see that <m>C</m> rotates vectors
-      through an angle <m>\theta</m> and scales them by a factor of
-      <m>r=\sqrt{a^2+b^2}</m>.
+      </m>. Dengan menulis titik <m>(a,b)</m> dalam koordinat polar
+      <m>r</m> dan <m>\theta</m>, kita melihat bahwa <m>C</m>
+      merotasikan vektor sebesar sudut <m>\theta</m> dan menskalakannya
+      dengan faktor <m>r=\sqrt{a^2+b^2}</m>.
       </p></li>
     </ul>
     </p>
 
     <exercise component="proteus"
               label="ula-proteus-4-3-constructing-matrix-from-eigenpairs">
-      <title>Constructing a matrix from its eigenvalues and eigenvectors</title>
+      <title>Membentuk matriks dari nilai eigen dan vektor eigennya</title>
       <statement>
         <p>
-          Suppose that <m>A</m> is a <m>3\times 3</m> matrix with all
-          of the following properties:
+          Misalkan <m>A</m> adalah matriks <m>3\times 3</m> dengan
+          semua sifat berikut:
           <ul>
             <li>
               <p>
-                <m>\threevec{-6}{3}{1}</m> is an
-                eigenvector with
-                eigenvalue <m>-2</m>,
+                <m>\threevec{-6}{3}{1}</m> merupakan
+                vektor eigen dengan
+                nilai eigen <m>-2</m>,
               </p>
             </li>
             <li>
               <p>
-                <m>\threevec{1}{0}{-1}</m> is an
-                eigenvector with
-                eigenvalue <m>-1</m>,
+                <m>\threevec{1}{0}{-1}</m> merupakan
+                vektor eigen dengan
+                nilai eigen <m>-1</m>,
               </p>
             </li>
             <li>
               <p>
-                <m>\threevec{1}{1}{-3}</m> is an
-                eigenvector with
-                eigenvalue <m>1</m>.
+                <m>\threevec{1}{1}{-3}</m> merupakan
+                vektor eigen dengan
+                nilai eigen <m>1</m>.
               </p>
             </li>
           </ul>
-          Determine the matrix <m>A</m> and explain your thinking.
+          Tentukan matriks <m>A</m> dan jelaskan pemikiran Anda.
         </p>
       </statement>
       <response/>
@@ -1358,10 +1367,10 @@ P*C*P.inverse()
 
     <exercise component="proteus"
               label="ula-proteus-4-3-diagonalizating-matrix">
-      <title>Diagonalizing a matrix</title>
+      <title>Mendiagonalisasi matriks</title>
 
       <introduction>
-        <p>Suppose that
+        <p>Misalkan
         <m>A=\begin{bmatrix}
         -8 \amp 5 \\
         -10 \amp 7
@@ -1371,30 +1380,30 @@ P*C*P.inverse()
 
       <task label="ula-proteus-4-3-diagonalizating-matrix-a">
         <statement>
-          <p>Find the characteristic polynomial of <m>A</m>.</p>
+          <p>Carilah polinomial karakteristik <m>A</m>.</p>
         </statement>
         <response/>
       </task>
 
       <task label="ula-proteus-4-3-diagonalizating-matrix-b">
         <statement>
-          <p>Use the characteristic polynomial to find the
-          eigenvalues of <m>A</m>.</p>
+          <p>Gunakan polinomial karakteristik untuk mencari
+          nilai-nilai eigen <m>A</m>.</p>
         </statement>
         <response/>
       </task>
 
       <task label="ula-proteus-4-3-diagonalizating-matrix-c">
         <statement>
-          <p>Find bases for each of the eigenspaces of <m>A</m>.</p>
+          <p>Carilah basis untuk setiap ruang eigen <m>A</m>.</p>
         </statement>
         <response/>
       </task>
 
       <task label="ula-proteus-4-3-diagonalizating-matrix-d">
         <statement>
-          <p>Find a diagonal matrix <m>D</m> and a matrix <m>P</m>
-          such that
+          <p>Carilah matriks diagonal <m>D</m> dan matriks <m>P</m>
+          sedemikian sehingga
           <m>A=PDP^{-1}</m>.</p>
         </statement>
         <response/>
@@ -1403,120 +1412,117 @@ P*C*P.inverse()
 
     <exercise component="proteus"
               label="ula-proteus-4-3-diagonalizabel-t-f">
-      <title>Reasoning about diagonalizable matrices</title>
+      <title>Menalar tentang matriks yang dapat didiagonalisasi</title>
 
       <statement>
-        <p>Determine whether each statement on the left is Always
-        True, Never
-        True, or Sometimes True.</p>
+        <p>Tentukan apakah setiap pernyataan di sebelah kiri Selalu
+        Benar, Tidak Pernah Benar, atau Kadang-kadang Benar.</p>
       </statement>
 
       <cardsort>
         <match>
           <premise>
-            <p>If <m>2</m> is an eigenvalue of <m>A</m>, then <m>8</m>
-            is an eigenvalue of <m>A^3</m>.</p>
+            <p>Jika <m>2</m> merupakan nilai eigen <m>A</m>, maka
+            <m>8</m> merupakan nilai eigen <m>A^3</m>.</p>
           </premise>
           <premise>
-            <p>If <m>A</m> is diagonalizable, then <m>A^2</m> is
-            diagonalizable.</p>
+            <p>Jika <m>A</m> dapat didiagonalisasi, maka <m>A^2</m>
+            dapat didiagonalisasi.</p>
           </premise>
           <premise>
-            <p>If <m>A</m> is diagonalizable, then <m>3A</m> is
-            diagonalizable.</p>
+            <p>Jika <m>A</m> dapat didiagonalisasi, maka <m>3A</m>
+            dapat didiagonalisasi.</p>
           </premise>
           <premise>
-            <p>If <m>A</m> is diagonalizable, any vector in
-            <m>\real^n</m> can be
-            written as a linear combination of eigenvectors.</p>
+            <p>Jika <m>A</m> dapat didiagonalisasi, setiap vektor dalam
+            <m>\real^n</m> dapat ditulis sebagai kombinasi linear
+            vektor-vektor eigen.</p>
           </premise>
           <premise>
-            <p>If <m>A = PDP^{-1}</m> with <m>D</m> a diagonal matrix,
-            then the columns of <m>P</m>
-            are eigenvectors of <m>A</m>.</p>
+            <p>Jika <m>A = PDP^{-1}</m> dengan <m>D</m> matriks
+            diagonal, maka kolom-kolom <m>P</m> merupakan vektor-vektor
+            eigen <m>A</m>.</p>
           </premise>
           <response>
-            <p>Always True</p>
+            <p>Selalu Benar</p>
           </response>
         </match>
 
         <match>
-          <response><p>Never True</p></response>
+          <response><p>Tidak Pernah Benar</p></response>
         </match>
 
         <match>
           <premise>
-            <p>If <m>A</m> is diagonalizable, then <m>A</m> is
-            invertible.</p>
+            <p>Jika <m>A</m> dapat didiagonalisasi, maka <m>A</m>
+            invertibel.</p>
           </premise>
           <premise>
-            <p>If <m>-7</m> is an eigenvalue of <m>A</m> having
-            multiplicity <m>3</m>, then <m>A</m> is not
-            diagonalizable.</p>
+            <p>Jika <m>-7</m> merupakan nilai eigen <m>A</m> dengan
+            multiplisitas <m>3</m>, maka <m>A</m> tidak dapat
+            didiagonalisasi.</p>
           </premise>
-          <response><p>Sometimes True</p></response>
+          <response><p>Kadang-kadang Benar</p></response>
         </match>
       </cardsort>
     </exercise>
 
     <exercise component="proteus"
               label="ula-proteus-4-3-matching-diagonalizable-or-not">
-      <title>Conditions affecting diagonalizability</title>
+      <title>Syarat-syarat yang memengaruhi dapat tidaknya matriks didiagonalisasi</title>
 
       <statement>
         <p>
-          Suppose that <m>A</m> is a <m>4\times 4</m> matrix. For each
-          condition
-          on the left, choose the appropriate conclusion on the right.
+          Misalkan <m>A</m> adalah matriks <m>4\times 4</m>. Untuk
+          setiap syarat di sebelah kiri, pilih kesimpulan yang sesuai
+          di sebelah kanan.
         </p>
       </statement>
 
       <cardsort>
         <match>
           <premise>
-            <m>A</m> has exactly 4 different real eigenvalues.
+            <m>A</m> memiliki tepat 4 nilai eigen real yang berbeda.
           </premise>
           <premise>
-            <m>A</m> has exactly 2 real eigenvalues, each of
-            multiplicity 2.
-            Both eigenspaces of <m>A</m> have dimension 2.
+            <m>A</m> memiliki tepat 2 nilai eigen real, masing-masing
+            dengan multiplisitas 2. Kedua ruang eigen <m>A</m>
+            berdimensi 2.
           </premise>
           <response>
-            <m>A</m> is diagonalizable.
+            <m>A</m> dapat didiagonalisasi.
           </response>
         </match>
         <match>
           <premise>
-            <m>A</m> has exactly 3 real eigenvalues, one of which,
-            <m>\lambda</m>, has multiplicity 2.
-            The dimension of the eigenspace corresponding
-            to <m>\lambda</m> is 1.
+            <m>A</m> memiliki tepat 3 nilai eigen real, salah satunya,
+            <m>\lambda</m>, memiliki multiplisitas 2. Dimensi ruang
+            eigen yang bersesuaian dengan <m>\lambda</m> adalah 1.
           </premise>
           <premise>
-            The eigenvalues of <m>A</m> include a pair <m>a\pm i b</m> of
-            complex eigenvalues with <m>b\neq 0</m>.
+            Nilai-nilai eigen <m>A</m> mencakup sepasang nilai eigen
+            kompleks <m>a\pm i b</m> dengan <m>b\neq 0</m>.
           </premise>
           <premise>
-            <m>A</m> has an eigenspace whose dimension is less than
-            the multiplicity of the
-            corresponding eigenvalue.
+            <m>A</m> memiliki ruang eigen yang dimensinya lebih kecil
+            daripada multiplisitas nilai eigen yang bersesuaian.
           </premise>
           <response>
-            <m>A</m> is not diagonalizable.
+            <m>A</m> tidak dapat didiagonalisasi.
           </response>
         </match>
         <match>
           <premise>
-            <m>A</m> has exactly 3 real eigenvalues, one of which has
-            multiplicity 2.
+            <m>A</m> memiliki tepat 3 nilai eigen real, salah satunya
+            memiliki multiplisitas 2.
           </premise>
           <premise>
-            <m>A</m> has only 1 real eigenvalue and no other
-            eigenvalues.
+            <m>A</m> hanya memiliki 1 nilai eigen real dan tidak
+            memiliki nilai eigen lain.
           </premise>
           <response>
-            More information is needed to determine whether or not
-            <m>A</m> is diagonalizable.
+            Diperlukan informasi lebih lanjut untuk menentukan apakah
+            <m>A</m> dapat didiagonalisasi.
           </response>
         </match>
       </cardsort>
@@ -1524,11 +1530,11 @@ P*C*P.inverse()
 
     <exercise component="proteus"
               label="ula-proteus-4-3-conditions-for-diagonalizability">
-      <title>Determining when a matrix is diagonalizable</title>
+      <title>Menentukan kapan suatu matriks dapat didiagonalisasi</title>
 
       <statement>
-        <p>Determine whether each condition on an <m>n\times n</m>
-        matrix <m>A</m> implies that <m>A</m> is diagonalizable.</p>
+        <p>Tentukan apakah setiap syarat pada matriks <m>n\times n</m>
+        <m>A</m> mengakibatkan <m>A</m> dapat didiagonalisasi.</p>
       </statement>
 
       <cardsort>
@@ -1543,13 +1549,13 @@ P*C*P.inverse()
             <m>A = 5I</m>.
           </premise>
           <premise>
-            <m>A</m> is <m>2\times2</m> and there are vectors
-            <m>\vvec_1</m> and <m>\vvec_2</m> with
-            with <m>A\vvec_1 = -4\vvec_1</m> and <m>A\vvec_2 = 0</m>.
+            <m>A</m> berukuran <m>2\times2</m> dan terdapat vektor
+            <m>\vvec_1</m> dan <m>\vvec_2</m> dengan
+            <m>A\vvec_1 = -4\vvec_1</m> dan <m>A\vvec_2 = 0</m>.
           </premise>
 
           <response>
-            <m>A</m> is diagonalizable.
+            <m>A</m> dapat didiagonalisasi.
           </response>
         </match>
 
@@ -1559,7 +1565,7 @@ P*C*P.inverse()
           </premise>
 
           <response>
-            <m>A</m> is not diagonalizable.
+            <m>A</m> tidak dapat didiagonalisasi.
           </response>
         </match>
 
@@ -1570,16 +1576,16 @@ P*C*P.inverse()
             </m>.
           </premise>
           <premise>
-            <m>A</m> is <m>3\times3</m> and there are vectors
-            <m>\vvec_1</m> and <m>\vvec_2</m> with
-            <m>A\vvec_1 = -4\vvec_1</m> and <m>A\vvec_2 = 0</m>.
+            <m>A</m> berukuran <m>3\times3</m> dan terdapat vektor
+            <m>\vvec_1</m> dan <m>\vvec_2</m> dengan
+            <m>A\vvec_1 = -4\vvec_1</m> dan <m>A\vvec_2 = 0</m>.
           </premise>
           <premise>
-            <m>A</m> is invertible.
+            <m>A</m> invertibel.
           </premise>
 
           <response>
-            There is not enough information to determine.
+            Informasi yang tersedia tidak cukup untuk menentukannya.
           </response>
         </match>
       </cardsort>
@@ -1587,13 +1593,13 @@ P*C*P.inverse()
 
     <exercise component="proteus"
         label="ula-proteus-4-3-proofA2simD2-v1">
-      <title>Proving if <m>A</m> is diagonalizable, then <m>A^2</m> is
-      diagonlizable</title>
+      <title>Membuktikan bahwa jika <m>A</m> dapat didiagonalisasi, maka
+      <m>A^2</m> dapat didiagonalisasi</title>
 
       <statement>
-        <p>Suppose <m>A=PDP^{-1}</m> for some invertible matrix
-        <m>P</m> and diagonal matrix <m>D</m>. Put the appropriate
-        algebraic steps in order to find <m>A^2</m>.</p>
+        <p>Misalkan <m>A=PDP^{-1}</m> untuk suatu matriks invertibel
+        <m>P</m> dan matriks diagonal <m>D</m>. Susun langkah-langkah
+        aljabar yang sesuai untuk mencari <m>A^2</m>.</p>
       </statement>
 
       <blocks>
@@ -1627,17 +1633,18 @@ P*C*P.inverse()
 
     <exercise component="proteus"
               label="ula-proteus-4-3-proofsimmatricesdet-v1">
-      <title>Proving similar matrices have the same determinant</title>
+      <title>Membuktikan bahwa matriks-matriks serupa memiliki determinan yang sama</title>
 
       <statement>
-        <p>Suppose <m>A</m> is similar to <m>B</m>. Put the
-        appropriate statements in order to give a proof that
+        <p>Misalkan <m>A</m> serupa dengan <m>B</m>. Susun
+        pernyataan-pernyataan yang sesuai untuk memberikan bukti bahwa
         <m>\det(A)=\det(B)</m>.</p>
       </statement>
 
       <blocks>
         <block>
-          <p>Assume <m>A=PBP^{-1}</m> for some invertible matrix <m>P</m>.</p>
+          <p>Asumsikan <m>A=PBP^{-1}</m> untuk suatu matriks invertibel
+          <m>P</m>.</p>
         </block>
         <block>
           <m>\det(A)=\det(PBP^{-1})</m>
@@ -1669,9 +1676,6 @@ P*C*P.inverse()
 
   </subsection>
 
-  <xi:include href="exercises/exercises4-3.xml" />  
+  <xi:include href="exercises/exercises4-3.xml" />
 
 </section>
-
-
-    

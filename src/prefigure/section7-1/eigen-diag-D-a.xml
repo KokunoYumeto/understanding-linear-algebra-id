@@ -8,9 +8,9 @@
     <grid-axes/>
   </coordinates>
 
-  <annotations text="The unit square in the plane">
+  <annotations text="Persegi satuan pada bidang koordinat">
     <annotation ref="square"
-                  text="The unit square"/>
+                  text="Persegi satuan"/>
   </annotations>
     
 </diagram>

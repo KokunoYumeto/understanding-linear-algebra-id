@@ -7,10 +7,10 @@
     <line at="line-2" endpoints="((0,0),(-1,1))" stroke="gray"
           infinite="yes"/>
   </coordinates>
-  <annotations text="Two perpendicular lines defined by the vectors v one and v two">
+  <annotations text="Dua garis tegak lurus yang ditentukan oleh vektor v satu dan v dua">
     <annotation ref="line-1"
-                text="The line defined by v one"/>
+                text="Garis yang ditentukan oleh v satu"/>
     <annotation ref="line-2"
-                text="The line defined by v two"/>
+                text="Garis yang ditentukan oleh v dua"/>
   </annotations>
 </diagram>

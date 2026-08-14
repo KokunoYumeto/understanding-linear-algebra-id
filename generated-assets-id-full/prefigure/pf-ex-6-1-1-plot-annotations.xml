@@ -1,0 +1,57 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-6-1-1-plot-figure" speech2="Tiga vektor pada bidang koordinat: v dengan komponen tiga dan dua, w dengan komponen negatif satu dan tiga, serta x dengan komponen negatif dua dan tiga">
+      <grouped>pf-ex-6-1-1-plot-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-6-1-1-plot-grid</active>
+        <active>pf-ex-6-1-1-plot-axes</active>
+        <active>pf-ex-6-1-1-plot-v</active>
+        <active>pf-ex-6-1-1-plot-w</active>
+        <active>pf-ex-6-1-1-plot-x</active>
+      </children>
+      <components>
+        <active>pf-ex-6-1-1-plot-grid</active>
+        <active>pf-ex-6-1-1-plot-axes</active>
+        <active>pf-ex-6-1-1-plot-v</active>
+        <active>pf-ex-6-1-1-plot-w</active>
+        <active>pf-ex-6-1-1-plot-x</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-6-1-1-plot-grid" speech2="Kisi koordinat">
+      <active>pf-ex-6-1-1-plot-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-6-1-1-plot-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-6-1-1-plot-axes" speech2="Sumbu x dan sumbu y">
+      <active>pf-ex-6-1-1-plot-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-6-1-1-plot-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-6-1-1-plot-v" speech2="Vektor v dengan komponen tiga dan dua">
+      <active>pf-ex-6-1-1-plot-v</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-6-1-1-plot-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-6-1-1-plot-w" speech2="Vektor w dengan komponen negatif satu dan tiga">
+      <active>pf-ex-6-1-1-plot-w</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex-6-1-1-plot-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-6-1-1-plot-x" speech2="Vektor x dengan komponen negatif dua dan tiga">
+      <active>pf-ex-6-1-1-plot-x</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-ex-6-1-1-plot-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

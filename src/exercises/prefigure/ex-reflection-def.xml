@@ -16,21 +16,21 @@
       <m>\xvec</m>
     </vector>
     <vector at="Rv" v="Rv" stroke="blue" alignment="sw">
-      <m>T(\xvec)</m>
+      <m>P_\theta(\xvec)</m>
     </vector>
   </coordinates>
 
-  <annotations text="A vector x, a line L, and the vector obtained by reflecting x in L">
+  <annotations text="Garis L subskrip theta melalui titik asal, vektor x, dan vektor P subskrip theta dari x hasil pencerminan x terhadap garis tersebut">
     <annotation ref="axes"
-                text="The horizontal and vertical axes"/>
+                text="Sumbu horizontal dan vertikal yang berpotongan di titik asal"/>
     <annotation ref="line"
-                text="The line L"/>
+                text="Garis L subskrip theta melalui titik asal dengan arah satu koma satu koma dua lima"/>
     <annotation ref="angle"
-                text="The line makes an angle theta with the positive horizontal axis"/>
+                text="Garis membentuk sudut theta berlawanan arah jarum jam terhadap sumbu horizontal positif"/>
     <annotation ref="v"
-                text="The vector x"/>
+                text="Vektor x dari titik asal ke titik negatif nol koma tujuh lima, satu koma lima"/>
     <annotation ref="Rv"
-                text="The vector T of x obtained by reflecting x in the line"/>
+                text="Vektor P subskrip theta dari x hasil pencerminan x terhadap garis, dari titik asal ke kira-kira satu koma enam dua delapan, negatif nol koma empat nol tiga"/>
   </annotations>
                 
         

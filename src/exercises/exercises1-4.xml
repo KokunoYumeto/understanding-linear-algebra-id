@@ -3,12 +3,12 @@
 <exercises xmlns:xi="http://www.w3.org/2001/XInclude">
   <exercise>
     <statement>
-      <p> For each of the augmented matrices in reduced row echelon
-      form given below, determine whether the corresponding linear
-      system is consistent and, if so, determine whether the
-      solution is unique.  If the system is consistent, identify the
-      free variables and the basic variables and give a description of
-      the solution space in parametric form. 
+      <p> Untuk setiap matriks diperbesar dalam bentuk eselon baris
+      tereduksi yang diberikan di bawah ini, tentukan apakah sistem linear
+      yang bersesuaian konsisten dan, jika demikian, tentukan apakah
+      solusinya tunggal. Jika sistem tersebut konsisten, identifikasi
+      variabel bebas dan variabel dasarnya serta berikan deskripsi ruang
+      solusi dalam bentuk parametrik.
       <ol marker="a.">
 	<li> <p>
 	  <md>
@@ -68,27 +68,22 @@
       <p>
 	<ol marker="a.">
 	  <li><p>
-	    The linear system is consistent because there is not
-	    a pivot position in the rightmost column, and
-	    there are infinitely many
-	    solutions.
+	    Sistem linear tersebut konsisten karena tidak terdapat posisi pivot
+	    pada kolom paling kanan, dan terdapat tak berhingga banyak solusi.
 	  </p></li>
 
 	  <li><p>
-	    The linear system is consistent because there is not
-	    a pivot position in the rightmost column, and
-	    there are infinitely many
-	    solutions.
+	    Sistem linear tersebut konsisten karena tidak terdapat posisi pivot
+	    pada kolom paling kanan, dan terdapat tak berhingga banyak solusi.
 	  </p></li>
 
 	  <li><p>
-	    The linear system is inconsistent because there is a pivot
-	    position in the rightmost column.
+	    Sistem linear tersebut tidak konsisten karena terdapat posisi pivot
+	    pada kolom paling kanan.
 	  </p></li>
 
 	  <li><p>
-	    The linear system is consistent, and there is a unique
-	    solution.
+	    Sistem linear tersebut konsisten, dan terdapat solusi tunggal.
 	  </p></li>
 	</ol>
       </p>
@@ -97,30 +92,28 @@
       <p>
 	<ol marker="a.">
 	  <li><p>
-	    The linear system is consistent because there is not
-	    a pivot position in the rightmost column.  The variable
-	    <m>x_1</m> is free while <m>x_2=2</m>, <m>x_3=3</m>, and
-	    <m>x_4=-2</m> are basic.  There are infinitely many
-	    solutions. 
+	    Sistem linear tersebut konsisten karena tidak terdapat posisi pivot
+	    pada kolom paling kanan. Variabel <m>x_1</m> bebas, sedangkan
+	    <m>x_2=2</m>, <m>x_3=3</m>, dan <m>x_4=-2</m> merupakan variabel
+	    dasar. Terdapat tak berhingga banyak solusi.
 	  </p></li>
 
 	  <li><p>
-	    The linear system is consistent because there is not
-	    a pivot position in the rightmost column.  The variable
-	    <m>x_4</m> is free while <m>x_1=0</m>, <m>x_2=0</m>, and
-	    <m>x_3=-x_4</m> are basic.  There are infinitely many
-	    solutions. 
+	    Sistem linear tersebut konsisten karena tidak terdapat posisi pivot
+	    pada kolom paling kanan. Variabel <m>x_4</m> bebas, sedangkan
+	    <m>x_1=0</m>, <m>x_2=0</m>, dan <m>x_3=-x_4</m> merupakan variabel
+	    dasar. Terdapat tak berhingga banyak solusi.
 	  </p></li>
 
 	  <li><p>
-	    The linear system is inconsistent because there is a pivot
-	    position in the rightmost column.
+	    Sistem linear tersebut tidak konsisten karena terdapat posisi pivot
+	    pada kolom paling kanan.
 	  </p></li>
 
 	  <li><p>
-	    The linear system is consistent with <m>x_1=-3</m>,
-	    <m>x_2=-1</m>, and <m>x_3=-2</m> all being basic
-	    variables.  There is a unique solution.
+	    Sistem linear tersebut konsisten dengan <m>x_1=-3</m>,
+	    <m>x_2=-1</m>, dan <m>x_3=-2</m> semuanya merupakan variabel dasar.
+	    Terdapat solusi tunggal.
 	  </p></li>
 	</ol>
       </p>
@@ -132,9 +125,9 @@
   <exercise>
     <statement>
       <p>
-	For each of the following linear systems, determine whether
-	the system is consistent, and, if so, determine whether there
-	are infinitely many solutions.
+	Untuk setiap sistem linear berikut, tentukan apakah sistem tersebut
+	konsisten dan, jika demikian, tentukan apakah terdapat tak berhingga
+	banyak solusi.
       </p>
       <sage>
 	<input>
@@ -198,18 +191,18 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The linear system is consistent with a unique solution.
+	      Sistem linear tersebut konsisten dengan solusi tunggal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The linear system is consistent with infinitely many
-	      solutions.
+	      Sistem linear tersebut konsisten dengan tak berhingga banyak
+	      solusi.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The linear system is inconsistent.
+	      Sistem linear tersebut tidak konsisten.
 	    </p>
 	  </li>
 	</ol>
@@ -220,7 +213,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The corresponding augmented matrix is
+	      Matriks diperbesar yang bersesuaian adalah
 	      <md>
 		\left[
 		\begin{array}{rrrr|r}
@@ -240,12 +233,12 @@
 		\end{array}
 		\right]
 	      </md>
-	      so this linear system is consistent with a unique solution.
+	      sehingga sistem linear ini konsisten dengan solusi tunggal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The corresponding augmented matrix is
+	      Matriks diperbesar yang bersesuaian adalah
 	      <md>
 		\left[
 		\begin{array}{rrrr|r}
@@ -265,13 +258,13 @@
 		\end{array}
 		\right]
 	      </md>
-	      so this linear system is consistent with infinitely many
-	      solutions.
+	      sehingga sistem linear ini konsisten dengan tak berhingga banyak
+	      solusi.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The corresponding augmented matrix is
+	      Matriks diperbesar yang bersesuaian adalah
 	      <md>
 		\left[
 		\begin{array}{rrrr|r}
@@ -291,7 +284,7 @@
 		\end{array}
 		\right]
 	      </md>
-	      so this linear system is inconsistent.
+	      sehingga sistem linear ini tidak konsisten.
 	    </p>
 	  </li>	  
 	</ol>
@@ -302,20 +295,20 @@
 
   <exercise>
     <statement>
-      <p> Include an example of an appropriate matrix as you
-      justify your responses to the following questions.
+      <p> Sertakan contoh matriks yang sesuai ketika Anda memberikan
+      alasan bagi jawaban atas pertanyaan-pertanyaan berikut.
       <ol marker="a.">
-	<li><p> Suppose a linear system having six equations and
-	three variables is consistent.  Can you guarantee that 
-	the solution is unique? Can you guarantee that there are
-	infinitely many solutions?  </p></li>
-	<li><p> Suppose that a linear system having three equations
-	and six variables is consistent.  Can you guarantee that
-	the solution is unique? Can you guarantee that there are
-	infinitely many solutions?  </p></li>
-	<li><p> Suppose that a linear system is consistent and has a
-	unique solution.  What can you guarantee about the pivot
-	positions in the augmented matrix?
+	<li><p> Misalkan suatu sistem linear dengan enam persamaan dan tiga
+	variabel konsisten. Dapatkah Anda menjamin bahwa solusinya tunggal?
+	Dapatkah Anda menjamin bahwa terdapat tak berhingga banyak solusi?
+	</p></li>
+	<li><p> Misalkan suatu sistem linear dengan tiga persamaan dan enam
+	variabel konsisten. Dapatkah Anda menjamin bahwa solusinya tunggal?
+	Dapatkah Anda menjamin bahwa terdapat tak berhingga banyak solusi?
+	</p></li>
+	<li><p> Misalkan suatu sistem linear konsisten dan memiliki solusi
+	tunggal. Apa yang dapat Anda jamin tentang posisi-posisi pivot dalam
+	matriks diperbesar?
 	</p></li>
       </ol>
       </p>
@@ -325,16 +318,15 @@
       <p>
 	<ol marker="a.">
 	  <li><p>
-	    We cannot guarantee either possibility.
+	    Kita tidak dapat menjamin salah satu kemungkinan tersebut.
 	  </p></li>
 
 	  <li><p>
-	    We can guarantee there are infinitely many solutions.
+	    Kita dapat menjamin bahwa terdapat tak berhingga banyak solusi.
 	  </p></li>
 
 	  <li><p>
-	    There is a pivot position in each column of the
-	    coefficient matrix.
+	    Terdapat posisi pivot pada setiap kolom matriks koefisien.
 	  </p></li>
 	</ol>
       </p>
@@ -343,18 +335,9 @@
       <p>
 	<ol marker="a.">
 	  <li><p>
-	    Consider the augmented matrices
+	    Perhatikan matriks-matriks diperbesar
 	    <md>
-	      \begin{array}{ccc}
-	      \left[\begin{array}{rrr|r}
-	      1 \amp 0 \amp 0 \amp 0 \\
-	      0 \amp 1 \amp 0 \amp 0 \\
-	      0 \amp 0 \amp 1 \amp 0 \\
-	      0 \amp 0 \amp 0 \amp 1 \\
-	      0 \amp 0 \amp 0 \amp 0 \\
-	      0 \amp 0 \amp 0 \amp 0 \\
-	      \end{array}\right]
-	      \amp
+	      \begin{array}{cc}
 	      \left[\begin{array}{rrr|r}
 	      1 \amp -2 \amp 0 \amp 2 \\
 	      0 \amp 0 \amp 1 \amp -3 \\
@@ -374,13 +357,14 @@
 	      \end{array}\right]\text{.}
 	      \end{array}
 	    </md>
-	    These examples show that anything is possible:  the system
-	    may or may not be consistent, and, if it is consistent,
-	    there may or may not be a unique solution.
+	    Kedua contoh ini konsisten. Contoh pertama memiliki tak berhingga
+	    banyak solusi, sedangkan contoh kedua memiliki solusi tunggal.
+	    Dengan demikian, dari asumsi konsistensi saja kita tidak dapat
+	    menjamin salah satu di antara kedua kemungkinan tersebut.
 	  </p></li>
 
 	  <li><p>
-	    Consider the augmented matrix
+	    Perhatikan matriks diperbesar
 	    <md>
 	      \left[\begin{array}{rrrrrr|r}
 	      1 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 1 \\
@@ -388,12 +372,12 @@
 	      0 \amp 0 \amp 1 \amp 0 \amp 0 \amp 0 \amp 4 \\
 	      \end{array}\right]
 	    </md>
-	    There must be a column without a pivot position so we can
-	    guarantee that there are infinitely many solutions.
+	    Harus terdapat kolom tanpa posisi pivot sehingga kita dapat menjamin
+	    bahwa terdapat tak berhingga banyak solusi.
 	  </p></li>
 
 	  <li><p>
-	    Consider the augmented matrix
+	    Perhatikan matriks diperbesar
 	    <md>
 	      \left[\begin{array}{rrr|r}
 	      1 \amp 0 \amp 0 \amp 3 \\
@@ -402,9 +386,9 @@
 	      0 \amp 0 \amp 0 \amp 0 \\
 	      \end{array}\right]\text{.}
 	    </md>
-	    We know that every column of the coefficient matrix has a
-	    pivot position and that the rightmost column does not.
-	    There must be at least as many equations as variables.
+	    Kita mengetahui bahwa setiap kolom matriks koefisien memiliki posisi
+	    pivot dan kolom paling kanan tidak memilikinya. Jumlah persamaan harus
+	    sekurang-kurangnya sebanyak jumlah variabel.
 	  </p></li>
 	</ol>
       </p>
@@ -414,38 +398,34 @@
   
   <exercise>
     <statement>
-      <p> Determine whether the following statements are 
-      true or false and provide a justification for your response.
+      <p> Tentukan apakah pernyataan-pernyataan berikut benar atau salah
+      dan berikan alasan bagi jawaban Anda.
       <ol marker="a.">
 	<li><p>
-	  If the coefficient matrix of a linear system
-	  has a pivot in the rightmost column, then the system is
-	  inconsistent. 
+	  Jika matriks koefisien suatu sistem linear memiliki pivot pada
+	  kolom paling kanan, maka sistem tersebut tidak konsisten.
 	</p></li>
 
 	<li><p>
-	  If a linear system has two equations and four
-	  variables, then it must be consistent.
+	  Jika suatu sistem linear memiliki dua persamaan dan empat variabel,
+	  maka sistem tersebut pasti konsisten.
 	</p></li>
 
 	<li><p>
-	  If a linear system having four equations and three
-	  variables is consistent, then the solution is unique.
+	  Jika suatu sistem linear dengan empat persamaan dan tiga variabel
+	  konsisten, maka solusinya tunggal.
 	</p></li>
 
 	<li><p>
-	  Suppose that a linear system has four equations and four
-	  variables and that the coefficient matrix has four pivots.
-	  Then the linear system is consistent and has a unique
-	  solution. 
+	  Misalkan suatu sistem linear memiliki empat persamaan dan empat
+	  variabel, dan matriks koefisiennya memiliki empat pivot. Maka sistem
+	  linear tersebut konsisten dan memiliki solusi tunggal.
 	</p></li>
 
 	<li><p>
-	  Suppose that a linear system has five equations and three
-	  variables and that the coefficient matrix has a pivot
-	  position in
-	  every column.  Then the linear system is consistent and has a
-	  unique solution.
+	  Misalkan suatu sistem linear memiliki lima persamaan dan tiga variabel,
+	  dan matriks koefisiennya memiliki posisi pivot pada setiap kolom. Maka
+	  sistem linear tersebut konsisten dan memiliki solusi tunggal.
 	</p></li>
       </ol>
       </p>
@@ -454,11 +434,11 @@
     <answer>
       <p>
 	<ol marker="a.">
-	  <li><p> False. </p></li>
-	  <li><p> False. </p></li>
-	  <li><p> False. </p></li>
-	  <li><p> True. </p></li>
-	  <li><p> False. </p></li>
+	  <li><p> Salah. </p></li>
+	  <li><p> Salah. </p></li>
+	  <li><p> Salah. </p></li>
+	  <li><p> Benar. </p></li>
+	  <li><p> Salah. </p></li>
 	</ol>
       </p>
     </answer>
@@ -466,13 +446,12 @@
       <p>
 	<ol marker="a.">
 	  <li><p>
-	    This statement is false.  If the <em>augmented</em> 
-	    matrix has a pivot in the rightmost column, then the
-	    system is inconsistent.
+	    Pernyataan ini salah. Jika matriks <em>diperbesar</em> memiliki pivot
+	    pada kolom paling kanan, maka sistem tersebut tidak konsisten.
 	  </p></li>
 
 	  <li><p>
-	    This statement is false as illustrated by the matrix
+	    Pernyataan ini salah, sebagaimana diperlihatkan oleh matriks
 	    <md>
 	      \left[\begin{array}{rrrr|r}
 	      1 \amp 0 \amp 2 \amp 3 \amp -1 \\
@@ -482,7 +461,7 @@
 	  </p></li>
 
 	  <li><p>
-	    This statement is false as illustrated by the matrix
+	    Pernyataan ini salah, sebagaimana diperlihatkan oleh matriks
 	    <md>
 	      \left[\begin{array}{rrr|r}
 	      1 \amp 0 \amp 2 \amp 1 \\
@@ -494,7 +473,7 @@
 	  </p></li>
 
 	  <li><p>
-	    This statement is true as illustrated by the matrix
+	    Pernyataan ini benar, sebagaimana diperlihatkan oleh matriks
 	    <md>
 	      \left[\begin{array}{rrrr|r}
 	      1 \amp 0 \amp 0 \amp 0 \amp 1 \\
@@ -506,13 +485,13 @@
 	  </p></li>
 
 	  <li><p>
-	    This statement is false as illustrated by the matrix
+	    Pernyataan ini salah, sebagaimana diperlihatkan oleh matriks
 	    <md>
 	      \left[\begin{array}{rrr|r}
 	      1 \amp 0 \amp 0 \amp 0 \\
 	      0 \amp 1 \amp 0 \amp 0 \\
 	      0 \amp 0 \amp 1 \amp 0 \\
-	      0 \amp 0 \amp 0 \amp 0 \\
+	      0 \amp 0 \amp 0 \amp 1 \\
 	      0 \amp 0 \amp 0 \amp 0 \\
 	      \end{array}\right]\text{.}
 	    </md>
@@ -527,35 +506,33 @@
   <exercise>
     <statement>
       <p>
-	We began our explorations in <xref ref="sec-expect" /> by
-	noticing that the solution spaces of linear systems with more
-	equations seem to be smaller.  Let's reexamine this idea
-	using what we know about pivot positions.
+	Kita memulai penelusuran dalam <xref ref="sec-expect" /> dengan
+	mengamati bahwa ruang solusi sistem linear yang memiliki lebih banyak
+	persamaan tampaknya lebih kecil. Mari kita periksa kembali gagasan ini
+	dengan menggunakan pengetahuan kita tentang posisi pivot.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Remember that the solution space of a single linear
-	      equation in three variables is a plane.  Can two planes
-	      ever intersect in a single point?  What are the possible
-	      ways in which two planes can intersect?  How can our
-	      understanding of pivot positions help answer these
-	      questions? 
+	      Ingat bahwa ruang solusi satu persamaan linear dalam tiga variabel
+	      adalah sebuah bidang. Dapatkah dua bidang berpotongan tepat pada
+	      satu titik? Apa saja kemungkinan cara dua bidang berpotongan?
+	      Bagaimana pemahaman kita tentang posisi pivot dapat membantu
+	      menjawab pertanyaan-pertanyaan ini?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Suppose that a consistent linear system has more
-	      variables than equations.  By considering the possible
-	      pivot positions, what can you say with
-	      certainty about the
-	      solution space?
+	      Misalkan suatu sistem linear konsisten memiliki lebih banyak
+	      variabel daripada persamaan. Dengan memperhatikan posisi-posisi
+	      pivot yang mungkin, apa yang dapat Anda katakan dengan pasti
+	      tentang ruang solusinya?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If a linear system has many more equations than
-	      variables, why is it reasonable to expect the system to
-	      be inconsistent?
+	      Jika suatu sistem linear memiliki jauh lebih banyak persamaan
+	      daripada variabel, mengapa wajar untuk menduga bahwa sistem tersebut
+	      tidak konsisten?
 	    </p>
 	  </li>
 	</ol>
@@ -567,19 +544,20 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The planes will most likely intersect either in a line
-	      or not at all.
+	      Dua bidang dapat berpotongan pada sebuah garis, berhimpit sehingga
+	      perpotongannya berupa seluruh bidang, atau tidak berpotongan sama
+	      sekali. Dua bidang tidak mungkin berpotongan tepat pada satu titik.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      There must be infinitely many solutions.
+	      Harus terdapat tak berhingga banyak solusi.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      There will most likely be a pivot position in the
-	      rightmost column of the augmented matrix.
+	      Kemungkinan besar akan terdapat posisi pivot pada kolom paling kanan
+	      matriks diperbesar.
 	    </p>
 	  </li>
 	</ol>
@@ -590,9 +568,9 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The intersection of two planes is described by a linear
-	      system having two equations and three variables.  Two
-	      possible reduced row echelon forms are
+	      Perpotongan dua bidang dinyatakan oleh suatu sistem linear
+	      dengan dua persamaan dan tiga variabel. Untuk dua bidang yang
+	      berbeda, dua bentuk eselon baris tereduksi yang mungkin adalah
 	      <md>
 		\begin{array}{cc}
 		\left[
@@ -610,16 +588,17 @@
 		\right]
 		\end{array}
 	      </md>
-	      indicating that the planes either intersect in a line or
-	      do not intersect at all.  In particular, it is not
-	      possible for there to be a single point of intersection.
+	      yang menunjukkan bahwa kedua bidang tersebut berpotongan pada sebuah
+	      garis atau tidak berpotongan sama sekali. Jika kedua persamaannya
+	      ekuivalen, kedua bidang berhimpit sehingga perpotongannya berupa
+	      seluruh bidang. Jadi, dua bidang tidak mungkin hanya memiliki satu
+	      titik potong.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If there are more variables than equations, there must
-	      be a column in the coefficient matrix that does not
-	      contain a pivot position:
+	      Jika terdapat lebih banyak variabel daripada persamaan, harus ada
+	      kolom dalam matriks koefisien yang tidak memuat posisi pivot:
 	      <md>
 		\left[
 		\begin{array}{rrr|r}
@@ -628,18 +607,18 @@
 		\end{array}
 		\right]
 	      </md>
-	      so we can guarantee that there are infinitely many
-	      solutions. 
+	      sehingga kita dapat menjamin bahwa terdapat tak berhingga banyak
+	      solusi.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If there are many more equations than variables, the
-	      coefficient matrix will have many rows without a pivot
-	      position:
+	      Jika terdapat jauh lebih banyak persamaan daripada variabel,
+	      matriks diperbesar akan memiliki banyak baris yang bagian
+	      koefisiennya tidak memuat posisi pivot:
 	      <md>
 		\left[
-		\begin{array}{rrr|r}
+		\begin{array}{rr|r}
 		1 \amp 0 \amp * \\
 		0 \amp 1 \amp * \\
 		0 \amp 0 \amp * \\
@@ -650,9 +629,9 @@
 		\end{array}
 		\right]
 	      </md>	      
-	      This makes it likely that there will be a pivot position
-	      in the rightmost column of the augmented matrix, which
-	      means that the linear system is inconsistent.
+	      Hal ini membuat posisi pivot kemungkinan besar terdapat pada kolom
+	      paling kanan matriks diperbesar, yang berarti bahwa sistem linear
+	      tersebut tidak konsisten.
 	    </p>
 	  </li>
 	</ol>
@@ -664,12 +643,10 @@
 
   <exercise>
     <statement>
-      <p> The following linear systems contain either one or two
-      parameters.  
+      <p> Sistem-sistem linear berikut memuat satu atau dua parameter.
       <ol marker="a.">
-	<li><p> For what values of the parameter <m>k</m> is the
-	following system
-	consistent?  For which of those values is the solution unique?
+	<li><p> Untuk nilai parameter <m>k</m> berapakah sistem berikut
+	konsisten? Untuk nilai mana di antaranya solusi tersebut tunggal?
 	<md>
 	  \begin{alignedat}{3}
 	  -x_1 \amp {}+{} \amp 2x_2 \amp {}={} \amp 3 \\
@@ -678,9 +655,9 @@
 	  </md>.
 	</p></li>
 
-	<li><p> For what values of the parameters <m>k</m> and
-	<em>l</em> is the following system consistent?  For which of
-	those values is the solution unique?
+	<li><p> Untuk nilai parameter <m>k</m> dan <em>l</em> berapakah sistem
+	berikut konsisten? Untuk nilai mana di antaranya solusi tersebut
+	tunggal?
 	<md>
 	  \begin{alignedat}{3}
 	  2x_1 \amp {}+{} \amp 4x_2 \amp {}={} \amp 3 \\
@@ -695,16 +672,16 @@
       <p>
 	<ol marker="a.">
 	  <li><p>
-	    The system is consistent when <m>k=
-	    -6</m>, and the solution can never be unique.  If <m>k\neq
-	    -6</m>, the system is inconsistent.
+	    Sistem tersebut konsisten ketika <m>k=
+	    -6</m>, dan solusinya tidak pernah tunggal. Jika <m>k\neq
+	    -6</m>, sistem tersebut tidak konsisten.
 	  </p></li>
 
 	  <li><p>
-	    The system is inconsistent if <m>k=-2</m> and <m>l\neq
-	    -\frac32</m>.  There are infinitely many solutions if
-	    <m>k=-2</m> and <m>l=-\frac32</m>.  There is a unique
-	    solution if <m>k\neq -2</m>.
+	    Sistem tersebut tidak konsisten jika <m>k=-2</m> dan <m>l\neq
+	    -\frac32</m>. Terdapat tak berhingga banyak solusi jika
+	    <m>k=-2</m> dan <m>l=-\frac32</m>. Terdapat solusi tunggal jika
+	    <m>k\neq -2</m>.
 	  </p></li>
 	</ol>
       </p>
@@ -713,7 +690,7 @@
       <p>
 	<ol marker="a.">
 	  <li><p>
-	    We have
+	    Kita memiliki
 	    <md>
 	      \left[\begin{array}{rr|r}
 	      -1 \amp 2 \amp 3 \\
@@ -725,13 +702,13 @@
 	      0 \amp 0 \amp k+6 \\
 	      \end{array}\right]\text{.}
 	    </md>
-	    This shows that the system is consistent when <m>k=
-	    -6</m>, and the solution can never be unique.  If <m>k\neq
-	    -6</m>, the system is inconsistent.
+	    Hal ini menunjukkan bahwa sistem tersebut konsisten ketika <m>k=
+	    -6</m>, dan solusinya tidak pernah tunggal. Jika <m>k\neq
+	    -6</m>, sistem tersebut tidak konsisten.
 	  </p></li>
 
 	  <li><p>
-	    We have
+	    Kita memiliki
 	    <md>
 	      \left[\begin{array}{rr|r}
 	      2 \amp 4 \amp 3 \\
@@ -743,10 +720,10 @@
 	      0 \amp 2+k \amp l + \frac32 \\
 	      \end{array}\right]\text{.}
 	    </md>
-	    The system is inconsistent if <m>k=-2</m> and <m>l\neq
-	    -\frac32</m>.  There are infinitely many solutions if
-	    <m>k=-2</m> and <m>l=-\frac32</m>.  There is a unique
-	    solution if <m>k\neq -2</m>.
+	    Sistem tersebut tidak konsisten jika <m>k=-2</m> dan <m>l\neq
+	    -\frac32</m>. Terdapat tak berhingga banyak solusi jika
+	    <m>k=-2</m> dan <m>l=-\frac32</m>. Terdapat solusi tunggal jika
+	    <m>k\neq -2</m>.
 	  </p></li>
 	</ol>
       </p>
@@ -757,8 +734,8 @@
 
   <exercise>
     <statement>
-      <p> Consider the linear system described by the following
-      augmented matrix.
+      <p> Perhatikan sistem linear yang dideskripsikan oleh matriks
+      diperbesar berikut.
       <md>
 	\left[
 	\begin{array}{ccc|c}
@@ -769,44 +746,42 @@
 	\right]
 	</md>.
 	<ol marker="a.">
-	  <li><p> Find a choice for the parameters <m>a</m>, <m>b</m>,
-	  and <m>c</m> that causes the linear system to be
-	  inconsistent.  Explain why your choice has this
-	  property. </p></li> 
+	  <li><p> Temukan pilihan parameter <m>a</m>, <m>b</m>, dan <m>c</m>
+	  yang menyebabkan sistem linear tersebut tidak konsisten. Jelaskan
+	  mengapa pilihan Anda memiliki sifat ini. </p></li>
 
-	  <li><p> Find a choice for the parameters <m>a</m>, <m>b</m>,
-	  and <m>c</m> that causes the linear system to have a unique
-	  solution. Explain why your choice has this
-	  property. </p></li> 
+	  <li><p> Temukan pilihan parameter <m>a</m>, <m>b</m>, dan <m>c</m>
+	  yang menyebabkan sistem linear tersebut memiliki solusi tunggal.
+	  Jelaskan mengapa pilihan Anda memiliki sifat ini. </p></li>
 
-	  <li><p> Find a choice for the parameters <m>a</m>, <m>b</m>,
-	  and <m>c</m> that causes the linear system to have
-	  infinitely many solutions.  Explain why your choice has this
-	  property. </p></li>
+	  <li><p> Temukan pilihan parameter <m>a</m>, <m>b</m>, dan <m>c</m>
+	  yang menyebabkan sistem linear tersebut memiliki tak berhingga banyak
+	  solusi. Jelaskan mengapa pilihan Anda memiliki sifat ini. </p></li>
 	</ol>
       </p>
     </statement>
 
     <answer>
-      <p> Some example choices are given here, but there are many more.
+      <p> Beberapa contoh pilihan diberikan di sini, tetapi masih banyak
+      pilihan lainnya.
 	<ol marker="a.">
 	  <li><p>
 	    <m>a=b=c=0</m>.
 	  </p></li>
 
 	  <li><p>
-	    <m>a=1</m> and <m>b=c=0</m>.
+	    <m>a=1</m> dan <m>b=c=0</m>.
 	  </p></li>
 
 	  <li><p>
-	    <m>a=9</m>, <m>b=0</m>, and <m>c=-9</m>.
+	    <m>a=9</m>, <m>b=0</m>, dan <m>c=-9</m>.
 	  </p></li>
 	</ol>
       </p>
     </answer>
     <solution>
       <p>
-	We have
+	Kita memiliki
 	<md>
 	  \left[\begin{array}{rrr|r}
 	  1 \amp 2 \amp 3 \amp 1 \\
@@ -822,23 +797,20 @@
 	</md>
 	<ol marker="a.">
 	  <li><p>
-	    If <m> a - 2b + c = 0</m> and <m>9-a\neq 0</m>, then the
-	    system will be inconsistent.  We can choose
-	    <m>a=b=c=0</m>.
+	    Jika <m> a - 2b + c = 0</m> dan <m>9-a\neq 0</m>, maka sistem
+	    tersebut tidak konsisten. Kita dapat memilih <m>a=b=c=0</m>.
 	  </p></li>
 
 	  <li><p>
-	    We want there to be a pivot position in every column so we
-	    choose
-	    <m>a-2b+c\neq 0</m>.  For instance <m>a=1</m>, <m>b=0</m>,
-	    and <m>c=0</m> works.
+	    Kita menginginkan adanya posisi pivot pada setiap kolom sehingga
+	    kita memilih <m>a-2b+c\neq 0</m>. Sebagai contoh, <m>a=1</m>,
+	    <m>b=0</m>, dan <m>c=0</m> memenuhi.
 	  </p></li>
 
 	  <li><p>
-	    We need for the third and fourth columns to lack pivot
-	    positions so 
-	    we choose <m>a+c-2b=0</m> and <m>a = 9</m>.  For instance,
-	    <m>a=9</m>, <m>b=0</m>, and <m>c=-9</m> works.
+	    Kita memerlukan kolom ketiga dan keempat tidak memiliki posisi
+	    pivot sehingga kita memilih <m>a+c-2b=0</m> dan <m>a = 9</m>.
+	    Sebagai contoh, <m>a=9</m>, <m>b=0</m>, dan <m>c=-9</m> memenuhi.
 	  </p></li>
 	</ol>
       </p>
@@ -848,10 +820,9 @@
   
   <exercise>
     <statement>
-      <p> A linear system where the right hand side of every
-      equation is 0 is called <em>homogeneous</em>.  The augmented
-      matrix of a homogeneous system, for instance, has the following
-      form:
+      <p> Sistem linear yang ruas kanan setiap persamaannya 0 disebut
+      <em>homogen</em>. Sebagai contoh, matriks diperbesar suatu sistem
+      homogen memiliki bentuk berikut:
       <md>
 	\left[
 	\begin{array}{cccc|c}
@@ -862,32 +833,29 @@
 	\right]
 	</md>.
 	<ol marker="a.">
-	  <li> <p> Using the concepts we've seen in this section,
-	  explain why a homogeneous linear system must be
-	  consistent.
+	  <li> <p> Dengan menggunakan konsep-konsep yang telah kita lihat dalam
+	  bagian ini, jelaskan mengapa suatu sistem linear homogen pasti
+	  konsisten.
 	  </p> </li>
 
 	  <li> <p>
-	  What values for the variables are guaranteed to give a
-	  solution?  Use this to offer another explanation for why a
-	  homogeneous linear
-	  system is consistent.
+	  Nilai-nilai apa untuk variabel-variabelnya yang dijamin menghasilkan
+	  solusi? Gunakan hal ini untuk memberikan penjelasan lain tentang
+	  mengapa suatu sistem linear homogen konsisten.
 	  </p></li>
 
-	  <li> <p> Suppose that a homogeneous linear system has
-	  a unique solution.
+	  <li> <p> Misalkan suatu sistem linear homogen memiliki solusi tunggal.
 	  <ol marker="1.">
-	    <li> <p> Give an example of such a system by
-	    writing its augmented matrix in reduced row echelon
-	    form. </p></li>
-	    <li> <p> Write just the coefficient matrix for the example
-	    you gave in the previous part.  What can you say about the
-	    pivot positions in the coefficient matrix?  Explain why
-	    your observation must hold for any homogeneous system
-	    having a unique solution.  </p></li>
-	    <li> <p> If a homogeneous system of equations has a unique
-	    solution, what can you say about the number of equations
-	    compared to the number of variables?  
+	    <li> <p> Berikan contoh sistem semacam itu dengan menuliskan matriks
+	    diperbesarnya dalam bentuk eselon baris tereduksi. </p></li>
+	    <li> <p> Tuliskan hanya matriks koefisien untuk contoh yang Anda
+	    berikan pada bagian sebelumnya. Apa yang dapat Anda katakan tentang
+	    posisi-posisi pivot dalam matriks koefisien? Jelaskan mengapa
+	    pengamatan Anda pasti berlaku untuk setiap sistem homogen yang
+	    memiliki solusi tunggal. </p></li>
+	    <li> <p> Jika suatu sistem persamaan homogen memiliki solusi tunggal,
+	    apa yang dapat Anda katakan tentang jumlah persamaan dibandingkan
+	    dengan jumlah variabel?
 	    </p></li>
 	  </ol>
 	  </p></li>
@@ -898,14 +866,13 @@
     <answer>
       <p>
 	<ol marker="a.">
-	  <li><p> There cannot be a pivot in the rightmost
-	  column.</p></li>
+	  <li><p> Tidak mungkin terdapat pivot pada kolom paling kanan.</p></li>
 
-	  <li><p> There is a solution when all the variables are set
-	  to zero.
+	  <li><p> Terdapat solusi ketika semua variabel ditetapkan sama dengan
+	  nol.
 	  </p></li>
 
-	  <li><p> There are at least as many equations as variables.
+	  <li><p> Jumlah persamaan sekurang-kurangnya sebanyak jumlah variabel.
 	  </p></li>
 	</ol>
       </p>
@@ -914,30 +881,29 @@
       <p>
 	<ol marker="a.">
 	  <li><p>
-	    Since all the entries in the rightmost column are
-	    zero, there cannot be a pivot in the rightmost column.
+	    Karena semua entri pada kolom paling kanan adalah nol, tidak mungkin
+	    terdapat pivot pada kolom paling kanan.
 	  </p></li>
 
 	  <li><p>
-	    We have a solution when all the variables are zero.
-	    Therefore, the system must be consistent.
+	    Kita memperoleh solusi ketika semua variabel bernilai nol. Oleh
+	    karena itu, sistem tersebut pasti konsisten.
 	  </p></li>
 
 	  <li><p>
-	    We must have a pivot position in every column of the
-	    coefficient matrix so the augmented matrix could look like
+	    Kita harus memiliki posisi pivot pada setiap kolom matriks koefisien
+	    sehingga matriks diperbesar dapat berbentuk
 	    <md>
 	      \left[\begin{array}{rrr|r}
-	      1 \amp 0 \amp 0 \amp * \\
-	      0 \amp 1 \amp 0 \amp * \\
-	      0 \amp 0 \amp 1 \amp * \\
+	      1 \amp 0 \amp 0 \amp 0 \\
+	      0 \amp 1 \amp 0 \amp 0 \\
+	      0 \amp 0 \amp 1 \amp 0 \\
 	      0 \amp 0 \amp 0 \amp 0 \\
 	      \end{array}\right]\text{.}
 	    </md>
-	    Since every column of the coefficient matrix has a pivot
-	    position, there must be at least as many rows as columns.
-	    This means that there must be at least as many equations
-	    as variables.
+	    Karena setiap kolom matriks koefisien memiliki posisi pivot, jumlah
+	    baris harus sekurang-kurangnya sebanyak jumlah kolom. Ini berarti
+	    jumlah persamaan harus sekurang-kurangnya sebanyak jumlah variabel.
 	  </p></li>
 	</ol>
       </p>
@@ -947,21 +913,21 @@
 
   <exercise xml:id="exercise-poly-fit">
     <statement>
-      <p> In a previous math class, you have probably seen the fact
-      that, if we are given two points in the plane, then there is a
-      unique line passing through both of them.  In this problem, we
-      will begin with the four points on the left below and ask to
-      find a polynomial that passes through these four points as shown
-      on the right.</p>
+      <p> Dalam mata pelajaran matematika yang pernah Anda ikuti, Anda mungkin
+      telah mengetahui bahwa jika diberikan dua titik yang berbeda pada
+      bidang, terdapat tepat satu garis yang melalui keduanya. Dalam soal ini, kita akan
+      memulai dengan empat titik di sebelah kiri bawah dan mencari polinom
+      yang melalui keempat titik tersebut, seperti ditampilkan di sebelah
+      kanan.</p>
       <sidebyside widths="45% 45%">
 	<image>
           <shortdescription>
-            A coordinate grid and axes with four points.
+            Kisi koordinat dan sumbu dengan empat titik.
           </shortdescription>
           <description>
-            <p>Four points in the plane are shown along with a set of
-            axes and a coordinate grid.  The points are <m>(0,2)</m>,
-            <m>(1,3)</m>, <m>(2,0)</m>, and <m>(3,1)</m>.</p>
+            <p>Empat titik pada bidang ditampilkan bersama sepasang sumbu dan
+            sebuah kisi koordinat. Titik-titik tersebut adalah <m>(0,2)</m>,
+            <m>(1,3)</m>, <m>(2,0)</m>, dan <m>(3,1)</m>.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-interpolation-0">
@@ -970,15 +936,14 @@
         </image>
 	<image>
           <shortdescription>
-            A coordinate grid and axes along with four points and the
-            graph of a cubic function passing through the points.
+            Kisi koordinat dan sumbu beserta empat titik dan grafik
+            fungsi kubik yang melalui titik-titik tersebut.
           </shortdescription>
           <description>
-            <p>Four points in the plane are shown along with a set of
-            axes and a coordinate grid.  The points are <m>(0,2)</m>,
-            <m>(1,3)</m>, <m>(2,0)</m>, and <m>(3,1)</m>.  Also shown
-            is the graph of a degree three polynomial that passes
-            through all four points.</p>
+            <p>Empat titik pada bidang ditampilkan bersama sepasang sumbu dan
+            sebuah kisi koordinat. Titik-titik tersebut adalah <m>(0,2)</m>,
+            <m>(1,3)</m>, <m>(2,0)</m>, dan <m>(3,1)</m>. Ditampilkan pula
+            grafik polinom derajat tiga yang melalui keempat titik.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-interpolation-1">
@@ -987,38 +952,37 @@
         </image>
       </sidebyside>
 
-      <p> A degree three polynomial can be written as
+      <p> Polinom derajat tiga dapat dituliskan sebagai
       <md>
 	p(x) = a + bx + cx^2 + dx^3
       </md>
-      where <m>a</m>, <m>b</m>, <m>c</m>, and <m>d</m> are
-      coefficients that we would like to determine.
-      Since we want the polynomial to pass through the point
-      <m>(3,1)</m>, we should require that
+      dengan <m>a</m>, <m>b</m>, <m>c</m>, dan <m>d</m> merupakan
+      koefisien-koefisien yang hendak kita tentukan. Karena kita ingin
+      polinom tersebut melalui titik <m>(3,1)</m>, kita harus mensyaratkan
+      bahwa
       <md>
 	p(3) = a + 3b + 9c + 27d = 1
 	</md>.
-	In this way, we obtain a linear equation for the coefficients
-	<m>a</m>, <m>b</m>, <m>c</m>, and <m>d</m>.
+	Dengan cara ini, kita memperoleh persamaan linear untuk koefisien
+	<m>a</m>, <m>b</m>, <m>c</m>, dan <m>d</m>.
 	<ol>
-	  <li> <p> Write the four linear equations for the
-	  coefficients obtained by requiring that the graph of the
-	  polynomial <m>p(x)</m> passes through the four
-	  points above. </p></li>
+	  <li> <p> Tuliskan empat persamaan linear bagi koefisien-koefisien yang
+	  diperoleh dengan mensyaratkan bahwa grafik polinom <m>p(x)</m> melalui
+	  keempat titik di atas. </p></li>
 
-	  <li> <p> Write the augmented matrix corresponding to this
-	  system of equations and use the Sage cell below to solve for
-	  the coefficients.</p>
+	  <li> <p> Tuliskan matriks diperbesar yang bersesuaian dengan sistem
+	  persamaan ini dan gunakan sel Sage di bawah untuk menentukan
+	  koefisien-koefisiennya.</p>
 	  <sage>
 	    <input>
 	    </input>
 	  </sage>
 	  </li>
 
-	  <li> <p> Write the polynomial <m>p(x)</m> that you found and
-	  check your work by graphing it in the Sage cell below and
-	  verifying that it passes through the four points.  To plot a
-	  function over a range, you may use a command like
+	  <li> <p> Tuliskan polinom <m>p(x)</m> yang Anda temukan dan periksa
+	  pekerjaan Anda dengan menggambarnya dalam sel Sage di bawah serta
+	  memverifikasi bahwa grafiknya melalui keempat titik. Untuk menggambar
+	  suatu fungsi pada sebuah rentang, Anda dapat menggunakan perintah seperti
 	  <c> plot(1 + x- 2*x^2, xmin = -1, xmax = 4)</c>.</p>
 	  <sage>
 	    <input>
@@ -1027,16 +991,15 @@
 	  </li>
 
 	  <li> <p>
-	    Rather than looking for a degree three polynomial, suppose
-	    we wanted to find a polynomial 
-	    that passes through the four points and that has degree
-	    two, such as
+	    Alih-alih mencari polinom derajat tiga, misalkan kita ingin
+	    menemukan polinom yang melalui keempat titik tersebut dan berderajat
+	    dua, seperti
 	    <md>
 	      p(x) = a + bx + cx^2
 	    </md>.
-	    Solve the linear system for the coefficients.
-	    What can you say about the existence and uniqueness of
-	    a degree two polynomial passing through these four points?
+	    Selesaikan sistem linear untuk koefisien-koefisiennya. Apa yang dapat
+	    Anda katakan tentang keberadaan dan ketunggalan polinom derajat dua
+	    yang melalui keempat titik tersebut?
           </p>
 	  <sage>
 	    <input>
@@ -1045,16 +1008,15 @@
 	  </li> 
 
 	  <li> <p>
-	    Rather than looking for a degree three polynomial, suppose
-	    we wanted to find a polynomial 
-	    that passes through the four points and that has degree
-	    four, such as
+	    Alih-alih mencari polinom derajat tiga, misalkan kita ingin
+	    menemukan polinom yang melalui keempat titik tersebut dan berderajat
+	    empat, seperti
 	    <md>
 	      p(x) = a + bx + cx^2 + dx^3 + ex^4
 	    </md>.
-	    Solve the linear system for the coefficients.
-	    What can you say about the existence and uniqueness of
-	    a degree four polynomial passing through these four points?
+	    Selesaikan sistem linear untuk koefisien-koefisiennya. Apa yang dapat
+	    Anda katakan tentang keberadaan dan ketunggalan polinom derajat empat
+	    yang melalui keempat titik tersebut?
           </p>
 	  <sage>
 	    <input>
@@ -1062,10 +1024,10 @@
 	  </sage>
 	  </li>
 
-	  <li> <p> Suppose you had 10 points and you wanted to find a
-	  polynomial passing through each of them.  What should the
-	  degree of the polynomial be to guarantee that there is
-	  exactly one such polynomial?  Explain your response.
+	  <li> <p> Misalkan Anda memiliki 10 titik dengan koordinat-x yang semuanya
+	  berbeda dan ingin mencari polinom yang melalui setiap titik tersebut.
+	  Berapakah derajat maksimum polinom itu agar dijamin terdapat tepat satu
+	  polinom semacam itu? Jelaskan jawaban Anda.
 	  </p></li>
 	</ol>
       </p>
@@ -1075,7 +1037,7 @@
       <p>
 	<ol marker="a.">
 	  <li><p>
-	    The four equations we find are
+	    Empat persamaan yang kita peroleh adalah
 	    <md>
 	      \begin{alignedat}{5}
 	      a \amp \amp \amp \amp \amp \amp
@@ -1091,28 +1053,27 @@
 	  </p></li>
 
 	  <li><p>
-	    The coefficients are <m>a=2</m>,
-	    <m>b=\frac{17}{3}</m>, <m>c=-6</m>, and <m>d=\frac43</m>.
+	    Koefisien-koefisiennya adalah <m>a=2</m>,
+	    <m>b=\frac{17}{3}</m>, <m>c=-6</m>, dan <m>d=\frac43</m>.
 	  </p></li>
 
 	  <li><p>
-	    The polynomial is
+	    Polinom tersebut adalah
 	    <md>
 	      p(x) = 2 + \frac{17}{3}x -6x^2 + \frac43 x^3\text{.}
 	    </md>
 	  </p></li>
 
 	  <li><p>
-	    The linear system is inconsistent.
+	    Sistem linear tersebut tidak konsisten.
 	  </p></li>
 
 	  <li><p>
-	    The linear system is consistent with infinitely many
-	    solutions.
+	    Sistem linear tersebut konsisten dengan tak berhingga banyak solusi.
 	  </p></li>
 
 	  <li><p>
-	    Nine.
+	    Paling tinggi sembilan.
 	  </p></li>
 	</ol>
       </p>
@@ -1121,7 +1082,7 @@
       <p>
 	<ol marker="a.">
 	  <li><p>
-	    The four equations we find are
+	    Empat persamaan yang kita peroleh adalah
 	    <md>
 	      \begin{alignedat}{5}
 	      a \amp \amp \amp \amp \amp \amp 
@@ -1137,7 +1098,7 @@
 	  </p></li>
 
 	  <li><p>
-	    This leads to the augmented matrix
+	    Hal ini menghasilkan matriks diperbesar
 	    <md>
 	      \left[\begin{array}{rrrr|r}
 	      1 \amp 0 \amp 0 \amp 0 \amp 2 \\
@@ -1153,20 +1114,20 @@
 	      0 \amp 0 \amp 0 \amp 1 \amp \frac43 \\
 	      \end{array}\right]\text{.}
 	    </md>
-	    This gives the coefficients <m>a=2</m>,
-	    <m>b=\frac{17}{3}</m>, <m>c=-6</m>, and <m>d=\frac43</m>.
+	    Hal ini memberikan koefisien <m>a=2</m>,
+	    <m>b=\frac{17}{3}</m>, <m>c=-6</m>, dan <m>d=\frac43</m>.
 	  </p></li>
 
 	  <li><p>
-	    The polynomial
+	    Polinom
 	    <md>
 	      p(x) = 2 + \frac{17}{3}x -6x^2 + \frac43 x^3
 	    </md>
-	    passes through the four given points.
+	    melalui keempat titik yang diberikan.
 	  </p></li>
 
 	  <li><p>
-	    We have the augmented matrix
+	    Kita memiliki matriks diperbesar
 	    <md>
 	      \left[\begin{array}{rrr|r}
 	      1 \amp 0 \amp 0 \amp 2 \\
@@ -1182,12 +1143,12 @@
 	      0 \amp 0 \amp 0 \amp 1 \\
 	      \end{array}\right]\text{.}
 	    </md>
-	    This system is therefore inconsistent, which means there
-	    is no degree 2 polynomial passing through the four points.
+	    Oleh karena itu, sistem ini tidak konsisten, yang berarti tidak ada
+	    polinom derajat 2 yang melalui keempat titik tersebut.
 	  </p></li>
 
 	  <li><p>
-	    The augmented matrix we find is
+	    Matriks diperbesar yang kita peroleh adalah
 	    <md>
 	      \left[\begin{array}{rrrrr|r}
 	      1 \amp 0 \amp 0 \amp 0 \amp 0 \amp 2 \\
@@ -1203,15 +1164,14 @@
 	      0 \amp 0 \amp 0 \amp 1 \amp 6 \amp \frac43 \\
 	      \end{array}\right]\text{.}
 	    </md>
-	    This shows that there are infinitely many polynomials
-	    whose degree is four and that pass through the four
-	    points.
+	    Hal ini menunjukkan bahwa terdapat tak berhingga banyak polinom
+	    berderajat empat yang melalui keempat titik tersebut.
 	  </p></li>
 
 	  <li><p>
-	    If there are 10 points, we should find a polynomial having
-	    10 coefficients.  This means that the degree of the
-	    polynomial should be 9.
+	    Jika 10 titik tersebut memiliki koordinat-x yang semuanya berbeda,
+	    kita mencari polinom dengan 10 koefisien. Terdapat tepat satu polinom
+	    berderajat paling tinggi 9 yang melalui seluruh titik tersebut.
 	  </p></li>
 	</ol>
       </p>

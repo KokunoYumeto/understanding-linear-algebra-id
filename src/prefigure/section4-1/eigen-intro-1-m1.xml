@@ -6,8 +6,8 @@
     <vector at="v" v="(1,-1)" stroke="red" thickness="3"/>
   </coordinates>
 
-  <annotations text="The vector one negative one and its product with the matrix A">
-    <annotation ref="v" text="The vector one negative one"/>
-    <annotation ref="Av" text="The vector obtained by multiplying by A lies on the same line."/>
+  <annotations text="Vektor dengan komponen satu dan negatif satu beserta hasil kalinya dengan matriks A">
+    <annotation ref="v" text="Vektor dengan komponen satu dan negatif satu"/>
+    <annotation ref="Av" text="Vektor hasil perkalian dengan A terletak pada garis yang sama"/>
   </annotations>
 </diagram>

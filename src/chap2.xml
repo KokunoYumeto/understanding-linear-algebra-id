@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="chap2" xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title>Vectors, matrices, and linear combinations</title>
+  <title>Vektor, matriks, dan kombinasi linear</title>
 
   <introduction>
-  <p> We began our study of linear systems in <xref ref="chap1" /> where
-  we described linear systems in terms of augmented matrices, such as
+  <p> Kita memulai kajian tentang sistem linear dalam <xref ref="chap1" />
+  dengan menyatakan sistem linear melalui matriks diperbesar, seperti
   <md>
     \left[
     \begin{array}{rrr|r}
@@ -15,9 +15,9 @@
     \end{array}
     \right]
   </md>
-  In this chapter, we will uncover geometric information in a matrix
-  like this, which will lead to an intuitive understanding of the
-  insights we previously gained into the solutions of linear systems.
+  Pada bab ini, kita akan menyingkap informasi geometris di dalam matriks
+  seperti ini. Informasi tersebut akan membawa kita pada pemahaman intuitif
+  atas wawasan yang sebelumnya kita peroleh mengenai solusi sistem linear.
   </p>
   </introduction>
 

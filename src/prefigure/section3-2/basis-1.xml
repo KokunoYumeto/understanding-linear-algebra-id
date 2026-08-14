@@ -12,13 +12,13 @@
       <m>\vvec_2</m>
     </vector>
   </coordinates>
-  <annotations text="Two vectors and the linear combinations they create">
+  <annotations text="Dua vektor dan kombinasi linear yang dibentuknya">
     <annotation ref="v1"
-                text="The vector v one"/>
+                text="Vektor v satu"/>
     <annotation ref="v2"
-                text="The vector v two"/>
+                text="Vektor v dua"/>
     <annotation ref="skew-grid"
-                text="The linear combinations they create are represented by a skewed grid of lines parallel to v one and v two"/>
+                text="Kombinasi linear yang dibentuk kedua vektor direpresentasikan oleh kisi miring dari garis-garis yang sejajar dengan v satu dan v dua"/>
   </annotations>
 
 </diagram>

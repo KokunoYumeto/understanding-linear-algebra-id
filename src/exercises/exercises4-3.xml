@@ -3,9 +3,9 @@
 <exercises xmlns:xi="http://www.w3.org/2001/XInclude">
   <exercise>
     <statement>
-      <p>  Determine whether the following matrices are
-      diagonalizable.  If so, find matrices <m>D</m> and <m>P</m> such
-      that <m>A=PDP^{-1}</m>.
+      <p> Tentukan apakah matriks-matriks berikut dapat
+      didiagonalisasi. Jika ya, carilah matriks <m>D</m> dan <m>P</m>
+      sedemikian sehingga <m>A=PDP^{-1}</m>.
       <ol marker="a.">
 	<li><p>
 	  <m> A = \left[\begin{array}{rr}
@@ -56,14 +56,14 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  <m>P = \mattwo12{-1}1</m> and <m>D=\mattwo200{-3}</m>
+	  <m>P = \mattwo12{-2}1</m> dan <m>D=\mattwo200{-3}</m>
 	</p></li>
 
-	<li><p> <m>A</m> is not
-	diagonalizable. </p></li>
+	<li><p> <m>A</m> tidak dapat
+	didiagonalisasi. </p></li>
 
-	<li><p> <m>A</m> is not
-	diagonalizable. </p></li>
+	<li><p> <m>A</m> tidak dapat
+	didiagonalisasi. </p></li>
 
 	<li><p>
 	  <m>
@@ -72,7 +72,7 @@
 	  6 \amp 6 \amp 0 \\
 	  -2 \amp -1 \amp 1 \\
 	  \end{array}\right]
-	  </m> and
+	  </m> dan
 	  <m>D = \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
 	  0 \amp -2 \amp 0 \\
@@ -88,7 +88,7 @@
 	  1 \amp 0 \amp -1 \\
 	  1 \amp 1 \amp 1 \\
 	  \end{array}\right]
-	</m> and
+	</m> dan
 	<m>D = \left[\begin{array}{rrr}
 	  5 \amp 0 \amp 0 \\
 	  0 \amp -1 \amp 0 \\
@@ -100,33 +100,35 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We find that <m>\vvec_1=\twovec{1}{-2}</m> is an
-	eigenvector with associated eigenvalue <m>\lambda_1=2</m> as
-	is <m>\vvec_2=\twovec{2}{1}</m> with associated eigenvalue
-	<m>\lambda_2=-3</m>.  Therefore, we have <m>A=PDP^{-1}</m>
-	where
+	<li><p> Kita memperoleh bahwa <m>\vvec_1=\twovec{1}{-2}</m>
+	merupakan vektor eigen dengan nilai eigen terkait
+	<m>\lambda_1=2</m>, demikian pula
+	<m>\vvec_2=\twovec{2}{1}</m> dengan nilai eigen terkait
+	<m>\lambda_2=-3</m>. Oleh karena itu, kita memiliki
+	<m>A=PDP^{-1}</m>, dengan
 	<md>
-	  P = \mattwo12{-1}1, D=\mattwo200{-3}\text{.}
+	  P = \mattwo12{-2}1, D=\mattwo200{-3}\text{.}
 	</md>
 	</p></li>
 
-	<li><p> We see that <m>\lambda=-2</m> is an eigenvalue having
-	multiplicity two.  However, <m>\dim E_{-2} = 1</m> so we
-	cannot find a basis for <m>\real^2</m> consisting of
-	eigenvectors of <m>A</m>.  Therefore, <m>A</m> is not
-	diagonalizable. </p></li>
+	<li><p> Kita melihat bahwa <m>\lambda=-2</m> merupakan nilai
+	eigen dengan multiplisitas dua. Namun, <m>\dim E_{-2} = 1</m>,
+	sehingga kita tidak dapat mencari basis untuk <m>\real^2</m>
+	yang terdiri atas vektor-vektor eigen <m>A</m>. Oleh karena itu,
+	<m>A</m> tidak dapat didiagonalisasi. </p></li>
 
-	<li><p> We see that <m>A</m> has complex eigenvalues
-	<m>\lambda=1\pm 2i</m> so it is not diagonalizable in the form
-	<m>A=PDP^{-1}</m> for a diagonal matrix <m>D</m>. </p></li>
+	<li><p> Kita melihat bahwa <m>A</m> memiliki nilai eigen kompleks
+	<m>\lambda=1\pm 2i</m>, sehingga matriks tersebut tidak dapat
+	didiagonalisasi dalam bentuk <m>A=PDP^{-1}</m> untuk matriks
+	diagonal <m>D</m>. </p></li>
 
-	<li><p> The matrix <m>A</m> has three distinct eigenvalues
-	<m>\lambda_1=1</m>, <m>\lambda_2=-2</m>, and
-	<m>\lambda_3=4</m> with associated eigenvectors
+	<li><p> Matriks <m>A</m> memiliki tiga nilai eigen berbeda,
+	<m>\lambda_1=1</m>, <m>\lambda_2=-2</m>, dan
+	<m>\lambda_3=4</m>, dengan vektor eigen terkait
 	<m>\vvec_1=\threevec96{-2}</m>,
-	<m>\vvec_2=\threevec06{-1}</m>, and
-	<m>\vvec_3=\threevec001</m>.  This shows us that
-	<m>A=PDP^{-1}</m> where
+	<m>\vvec_2=\threevec06{-1}</m>, dan
+	<m>\vvec_3=\threevec001</m>. Hal ini menunjukkan bahwa
+	<m>A=PDP^{-1}</m>, dengan
 	<md>
 	  P = \left[\begin{array}{rrr}
 	  9 \amp 0 \amp 0 \\
@@ -141,9 +143,9 @@
 	</md>
 	</p></li>
 
-	<li><p> We have an eigenvalue <m>\lambda=-1</m> having
-	multiplicity two, but its eigenspace has dimension two so
-	<m>A</m> is diagonalizable.  In particular, we choose
+	<li><p> Kita memiliki nilai eigen <m>\lambda=-1</m> dengan
+	multiplisitas dua, tetapi ruang eigennya berdimensi dua sehingga
+	<m>A</m> dapat didiagonalisasi. Secara khusus, kita memilih
 	<md>
 	  P = \left[\begin{array}{rrr}
 	  1 \amp -1 \amp 0 \\
@@ -156,7 +158,7 @@
 	  0 \amp 0 \amp -1 \\
 	  \end{array}\right]
 	</md>
-	and have <m>A=PDP^{-1}</m>. 
+	dan memperoleh <m>A=PDP^{-1}</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -166,9 +168,9 @@
 
   <exercise>
     <statement>
-      <p> Determine whether the following matrices have complex
-      eigenvalues.  If so, find the matrix <m>C</m> such that <m>A =
-      PCP^{-1}</m>.
+      <p> Tentukan apakah matriks-matriks berikut memiliki nilai eigen
+      kompleks. Jika ya, carilah matriks <m>C</m> sedemikian sehingga
+      <m>A = PCP^{-1}</m>.
       <ol marker="a.">
 	<li><p>
 	  <m> A = \left[\begin{array}{rr}
@@ -199,22 +201,23 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> There are two real eigenvalues. </p></li>
-	<li><p> There is a single real eigenvalue. </p></li>
-	<li><p> <m>C=\mattwo1{-2}21</m> or
+	<li><p> Terdapat dua nilai eigen real. </p></li>
+	<li><p> Terdapat satu nilai eigen real. </p></li>
+	<li><p> <m>C=\mattwo1{-2}21</m> atau
 	<m>C=\mattwo12{-2}1</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We have two real eigenvalues <m>\lambda=2,
+	<li><p> Kita memiliki dua nilai eigen real <m>\lambda=2,
 	-3</m>. </p></li>
 
-	<li><p> We have a single real eigenvalue
+	<li><p> Kita memiliki satu nilai eigen real
 	<m>\lambda=-2</m>. </p></li>
 
-	<li><p> We have complex eigenvalues <m>\lambda=1\pm2i</m> so
-	we can choose <m>C=\mattwo1{-2}21</m> or
+	<li><p> Kita memiliki nilai eigen kompleks
+	<m>\lambda=1\pm2i</m>, sehingga kita dapat memilih
+	<m>C=\mattwo1{-2}21</m> atau
 	<m>C=\mattwo12{-2}1</m>. </p></li>
       </ol></p>
     </solution>
@@ -224,59 +227,60 @@
 
   <exercise>
     <statement>
-      <p> Determine whether the following statements are true or false
-      and provide a justification for your response.
+      <p> Tentukan apakah pernyataan-pernyataan berikut benar atau salah
+      dan berikan alasan untuk jawaban Anda.
       <ol marker="a.">
-	<li><p> If <m>A</m> is invertible, then <m>A</m> is
-	diagonalizable. </p></li>
+	<li><p> Jika <m>A</m> invertibel, maka <m>A</m> dapat
+	didiagonalisasi. </p></li>
 
-	<li><p> If <m>A</m> and <m>B</m> are similar and <m>A</m> is
-	invertible, then <m>B</m> is also invertible. </p></li>
+	<li><p> Jika <m>A</m> dan <m>B</m> serupa serta <m>A</m>
+	invertibel, maka <m>B</m> juga invertibel. </p></li>
 
-	<li><p> If <m>A</m> is a diagonalizable <m>n\times n</m>
-	matrix, then there is a basis of <m>\real^n</m> consisting of
-	eigenvectors of <m>A</m>. </p></li>
+	<li><p> Jika <m>A</m> adalah matriks <m>n\times n</m> yang dapat
+	didiagonalisasi, maka terdapat basis untuk <m>\real^n</m> yang
+	terdiri atas vektor-vektor eigen <m>A</m>. </p></li>
 
-	<li><p> If <m>A</m> is diagonalizable, then <m>A^{10}</m> is
-	also diagonalizable. </p></li>
+	<li><p> Jika <m>A</m> dapat didiagonalisasi, maka
+	<m>A^{10}</m> juga dapat didiagonalisasi. </p></li>
 
-	<li><p> If <m>A</m> is diagonalizable, then <m>A</m> is
-	invertible. </p></li>
+	<li><p> Jika <m>A</m> dapat didiagonalisasi, maka <m>A</m>
+	invertibel. </p></li>
       </ol>
       </p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> False </p></li>
-	<li><p> True </p></li>
-	<li><p> True </p></li>
-	<li><p> True </p></li>
-	<li><p> False </p></li>
+	<li><p> Salah </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Salah </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> False.  A matrix can be invertible without us being
-	able to form a basis consisting of eigenvectors.  An example
-	is <m>\mattwo2102</m>. </p></li>
+	<li><p> Salah. Suatu matriks dapat invertibel tanpa memungkinkan
+	kita membentuk basis yang terdiri atas vektor-vektor eigen.
+	Contohnya adalah <m>\mattwo2102</m>. </p></li>
 
-	<li><p> True.  If <m>A</m> and <m>B</m> are similar, then
-	<m>A=PBP^{-1}</m> so that <m>\det A = \det B</m>.  If <m>A</m>
-	is invertible, we know that <m>\det A \neq 0</m>, which also
-	tells us that <m>\det B\neq 0</m> and hence that <m>B</m> is
-	invertible. </p></li>
+	<li><p> Benar. Jika <m>A</m> dan <m>B</m> serupa, maka
+	<m>A=PBP^{-1}</m> sehingga <m>\det A = \det B</m>. Jika
+	<m>A</m> invertibel, kita mengetahui bahwa
+	<m>\det A \neq 0</m>. Hal ini juga menyatakan bahwa
+	<m>\det B\neq 0</m> dan dengan demikian <m>B</m>
+	invertibel. </p></li>
 
-	<li><p> True.  If <m>A=PDP^{-1}</m>, then the columns of
-	<m>P</m> are eigenvectors of <m>A</m> that form a basis for
-	<m>\real^n</m>. </p></li>
+	<li><p> Benar. Jika <m>A=PDP^{-1}</m>, maka kolom-kolom
+	<m>P</m> merupakan vektor-vektor eigen <m>A</m> yang membentuk
+	basis untuk <m>\real^n</m>. </p></li>
 
-	<li><p> True.  If <m>A=PDP^{-1}</m>, then
+	<li><p> Benar. Jika <m>A=PDP^{-1}</m>, maka
 	<m>A^{10}=PD^{10}P^{-1}</m>. </p></li>
 
-	<li><p> False.  It is possible that <m>A</m> has eigenvalue
-	<m>\lambda=0</m>, which would imply that <m>A</m> is not
-	invertible. </p></li>
+	<li><p> Salah. Ada kemungkinan bahwa <m>A</m> memiliki nilai
+	eigen <m>\lambda=0</m>, yang mengakibatkan <m>A</m> tidak
+	invertibel. </p></li>
       </ol></p>
     </solution>
 
@@ -284,32 +288,33 @@
 
   <exercise>
     <statement>
-      <p> Provide a justification for your response to the following
-      questions.
+      <p> Berikan alasan untuk jawaban Anda atas pertanyaan-pertanyaan
+      berikut.
       <ol marker="a.">
-	<li><p> If <m>A</m> is a <m>3\times3</m> matrix having
-	eigenvalues <m>\lambda = 2, 3, -4</m>, can you guarantee that
-	<m>A</m> is diagonalizable? </p></li>
+	<li><p> Jika <m>A</m> adalah matriks <m>3\times3</m> yang
+	memiliki nilai eigen <m>\lambda = 2, 3, -4</m>, dapatkah Anda
+	menjamin bahwa <m>A</m> dapat didiagonalisasi? </p></li>
 
-	<li><p> If <m>A</m> is a <m>2\times 2</m> matrix with a
-	complex eigenvalue, can you guarantee that <m>A</m> is
-	diagonalizable? </p></li>
+	<li><p> Jika <m>A</m> adalah matriks <m>2\times 2</m> dengan
+	nilai eigen kompleks, dapatkah Anda menjamin bahwa <m>A</m>
+	dapat didiagonalisasi? </p></li>
 
-	<li><p> If <m>A</m> is similar to the matrix
+	<li><p> Jika <m>A</m> serupa dengan matriks
 	<m>
 	  B = \left[\begin{array}{rrr}
 	  -5 \amp 0 \amp 0 \\
 	  0 \amp -5 \amp 0 \\
 	  0 \amp 0 \amp 3 \\
 	  \end{array}\right]
-	</m>, is <m>A</m> diagonalizable? </p></li>
+	</m>, apakah <m>A</m> dapat didiagonalisasi? </p></li>
 
-	<li><p> What can you say about a matrix that is similar to the
-	identity matrix?  
+	<li><p> Apa yang dapat Anda katakan mengenai suatu matriks yang
+	serupa dengan matriks identitas?
 	</p></li>
 
-	<li><p> If <m>A</m> is a diagonalizable <m>2\times2</m> matrix
-	with a single eigenvalue <m>\lambda = 4</m>, what is <m>A</m>?
+	<li><p> Jika <m>A</m> adalah matriks <m>2\times2</m> yang dapat
+	didiagonalisasi dengan satu nilai eigen <m>\lambda = 4</m>,
+	maka apakah bentuk <m>A</m>?
 	</p></li>
       </ol>
       </p>
@@ -317,31 +322,32 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> Yes </p></li>
-	<li><p> No </p></li>
-	<li><p> Yes </p></li>
-	<li><p> Only the identity </p></li>
+	<li><p> Ya </p></li>
+	<li><p> Tidak </p></li>
+	<li><p> Ya </p></li>
+	<li><p> Hanya matriks identitas </p></li>
 	<li><p> <m>A=\mattwo4004</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Yes.  If <m>A</m> has <m>3</m> real and distinct
-	eigenvalues, then there is a basis of <m>\real^3</m>
-	consisting of eigenvectors of <m>A</m>.  Therefore, <m>A</m>
-	is diagonalizable. </p></li>
+	<li><p> Ya. Jika <m>A</m> memiliki <m>3</m> nilai eigen real
+	dan berbeda, maka terdapat basis untuk <m>\real^3</m> yang
+	terdiri atas vektor-vektor eigen <m>A</m>. Oleh karena itu,
+	<m>A</m> dapat didiagonalisasi. </p></li>
 
-	<li><p> No.  We can write <m>A=PCP^{-1}</m> where <m>C=\mattwo
-	a{-b}ba</m>, but <m>A</m> is not diagonalizable. </p></li>
+	<li><p> Tidak. Kita dapat menulis <m>A=PCP^{-1}</m>, dengan
+	<m>C=\mattwo a{-b}ba</m>, tetapi <m>A</m> tidak dapat
+	didiagonalisasi. </p></li>
 
-	<li><p> Yes.  Since <m>B</m> is diagonal and
-	<m>A=PBP^{-1}</m>, then <m>A</m> is diagonalizable. </p></li>
+	<li><p> Ya. Karena <m>B</m> diagonal dan
+	<m>A=PBP^{-1}</m>, maka <m>A</m> dapat didiagonalisasi. </p></li>
 
-	<li><p> Only the identity because <m>A=PIP^{-1} = PP^{-1} =
-	I</m>. </p></li>
+	<li><p> Hanya matriks identitas karena
+	<m>A=PIP^{-1} = PP^{-1} = I</m>. </p></li>
 
-	<li><p> <m>A=\mattwo4004</m>.  If we denote
-	<m>D=\mattwo4004=4I</m>, then <m>A=PDP^{-1}=P4IP^{-1} = 4I =
+	<li><p> <m>A=\mattwo4004</m>. Jika kita menyatakan
+	<m>D=\mattwo4004=4I</m>, maka <m>A=PDP^{-1}=P4IP^{-1} = 4I =
 	D</m>. </p></li>
 
       </ol></p>
@@ -352,8 +358,8 @@
 
   <exercise>
     <statement>
-      <p> Describe geometric effect that the following matrices have
-      on <m>\real^2</m>:
+      <p> Deskripsikan pengaruh geometris matriks-matriks berikut pada
+      <m>\real^2</m>:
       <ol marker="a.">
 	<li><p>
 	  <m>
@@ -404,107 +410,108 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> Multiplying by <m>A</m> uniformly stretches vectors by
-	a factor of <m>2</m>. </p></li>
+	<li><p> Perkalian dengan <m>A</m> meregangkan vektor secara
+	seragam dengan faktor <m>2</m>. </p></li>
 
-	<li><p> This is a shear so that vectors are stretched and then
-	pushed horizontally. </p></li>
+	<li><p> Ini merupakan geseran, sehingga vektor diregangkan lalu
+	didorong secara horizontal. </p></li>
 
-	<li><p> We write <m>(a,b) = (3,6) = (r\cos\theta,
-	r\sin\theta)</m> where <m>r=3\sqrt{5}</m> and <m>\theta =
-	\arctan(2)</m>.  Therefore, <m>A</m> will stretch vectors by a
-	factor of <m>3\sqrt{5}</m> and rotate them by <m>\theta\approx
-	63.4^\circ</m>. </p></li>
+	<li><p> Kita menulis <m>(a,b) = (3,6) = (r\cos\theta,
+	r\sin\theta)</m>, dengan <m>r=3\sqrt{5}</m> dan <m>\theta =
+	\arctan(2)</m>. Oleh karena itu, <m>A</m> akan meregangkan
+	vektor dengan faktor <m>3\sqrt{5}</m> dan merotasikannya sebesar
+	<m>\theta\approx 63.4^\circ</m>. </p></li>
 
-	<li><p> Vectors are stretched in the horizontal direction by a
-	factor of <m>4</m> and stretched vertically by a factor of
-	<m>2</m> before being reflected in the horizontal
-	axis. </p></li>
+	<li><p> Vektor diregangkan pada arah horizontal dengan faktor
+	<m>4</m> dan pada arah vertikal dengan faktor <m>2</m> sebelum
+	dicerminkan terhadap sumbu horizontal. </p></li>
 
-	<li><p> This matrix has eigenvectors <m>\vvec_1=\twovec11</m>
-	with associated eigenvalue <m>\lambda_1=4</m> and
-	<m>\vvec_2=\twovec{-1}{1}</m> with <m>\lambda_2=-2</m>.
-	Therefore, <m>A</m> stretches vectors by a factor of <m>4</m>
-	in the direction of <m>\vvec_1</m> and a factor of <m>2</m> in
-	the direction of <m>\vvec_1</m> before reflecting in the line
-	defined by <m>\vvec_1</m>. </p></li>
+	<li><p> Matriks ini memiliki vektor eigen
+	<m>\vvec_1=\twovec11</m> dengan nilai eigen terkait
+	<m>\lambda_1=4</m> dan <m>\vvec_2=\twovec{-1}{1}</m> dengan
+	<m>\lambda_2=-2</m>. Oleh karena itu, <m>A</m> meregangkan
+	vektor dengan faktor <m>4</m> pada arah <m>\vvec_1</m> dan
+	faktor <m>2</m> pada arah <m>\vvec_2</m> sebelum
+	mencerminkannya terhadap garis yang ditentukan oleh
+	<m>\vvec_1</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Multiplying by <m>A</m> uniformly stretches vectors by
-	a factor of <m>2</m>. </p></li>
+	<li><p> Perkalian dengan <m>A</m> meregangkan vektor secara
+	seragam dengan faktor <m>2</m>. </p></li>
 
-	<li><p> This is a shear so that vectors are stretched and then
-	pushed horizontally. </p></li>
+	<li><p> Ini merupakan geseran, sehingga vektor diregangkan lalu
+	didorong secara horizontal. </p></li>
 
-	<li><p> We write <m>(a,b) = (3,6) = (r\cos\theta,
-	r\sin\theta)</m> where <m>r=3\sqrt{5}</m> and <m>\theta =
-	\arctan(2)</m>.  Therefore, <m>A</m> will stretch vectors by a
-	factor of <m>3\sqrt{5}</m> and rotate them by <m>\theta\approx
-	63.4^\circ</m>. </p></li>
+	<li><p> Kita menulis <m>(a,b) = (3,6) = (r\cos\theta,
+	r\sin\theta)</m>, dengan <m>r=3\sqrt{5}</m> dan <m>\theta =
+	\arctan(2)</m>. Oleh karena itu, <m>A</m> akan meregangkan
+	vektor dengan faktor <m>3\sqrt{5}</m> dan merotasikannya sebesar
+	<m>\theta\approx 63.4^\circ</m>. </p></li>
 
-	<li><p> Vectors are stretched in the horizontal direction by a
-	factor of <m>4</m> and stretched vertically by a factor of
-	<m>2</m> before being reflected in the horizontal
-	axis. </p></li>
+	<li><p> Vektor diregangkan pada arah horizontal dengan faktor
+	<m>4</m> dan pada arah vertikal dengan faktor <m>2</m> sebelum
+	dicerminkan terhadap sumbu horizontal. </p></li>
 
-	<li><p> This matrix has eigenvectors <m>\vvec_1=\twovec11</m>
-	with associated eigenvalue <m>\lambda_1=4</m> and
-	<m>\vvec_2=\twovec{-1}{1}</m> with <m>\lambda_2=-2</m>.
-	Therefore, <m>A</m> stretches vectors by a factor of <m>4</m>
-	in the direction of <m>\vvec_1</m> and a factor of <m>2</m> in
-	the direction of <m>\vvec_1</m> before reflecting in the line
-	defined by <m>\vvec_1</m>. </p></li>
+	<li><p> Matriks ini memiliki vektor eigen
+	<m>\vvec_1=\twovec11</m> dengan nilai eigen terkait
+	<m>\lambda_1=4</m> dan <m>\vvec_2=\twovec{-1}{1}</m> dengan
+	<m>\lambda_2=-2</m>. Oleh karena itu, <m>A</m> meregangkan
+	vektor dengan faktor <m>4</m> pada arah <m>\vvec_1</m> dan
+	faktor <m>2</m> pada arah <m>\vvec_2</m> sebelum
+	mencerminkannya terhadap garis yang ditentukan oleh
+	<m>\vvec_1</m>. </p></li>
       </ol></p>
     </solution>
 
   </exercise>
-  
+
   <exercise>
     <statement>
-      <p> We say that <m>A</m> is similar to <m>B</m> if there is a
-      matrix <m>P</m> such that <m>A = PBP^{-1}</m>.
+      <p> Kita mengatakan bahwa <m>A</m> serupa dengan <m>B</m> jika
+      terdapat matriks <m>P</m> sedemikian sehingga
+      <m>A = PBP^{-1}</m>.
       <ol marker="a.">
-	<li><p> If <m>A</m> is similar to <m>B</m>, explain why
-	<m>B</m> is similar to <m>A</m>. </p></li>
+	<li><p> Jika <m>A</m> serupa dengan <m>B</m>, jelaskan mengapa
+	<m>B</m> serupa dengan <m>A</m>. </p></li>
 
-	<li><p> If <m>A</m> is similar to <m>B</m> and <m>B</m> is
-	similar to <m>C</m>, explain why <m>A</m> is similar to
+	<li><p> Jika <m>A</m> serupa dengan <m>B</m> dan <m>B</m>
+	serupa dengan <m>C</m>, jelaskan mengapa <m>A</m> serupa dengan
 	<m>C</m>. </p></li>
 
-	<li><p> If <m>A</m> is similar to <m>B</m> and <m>B</m> is
-	diagonalizable, explain why <m>A</m> is
-	diagonalizable. </p></li>
+	<li><p> Jika <m>A</m> serupa dengan <m>B</m> dan <m>B</m>
+	dapat didiagonalisasi, jelaskan mengapa <m>A</m> dapat
+	didiagonalisasi. </p></li>
 
-	<li><p> If <m>A</m> and <m>B</m> are similar, explain why
-	<m>A</m> and <m>B</m> have the same characteristic
-	polynomial;  that is, explain why <m>\det(A-\lambda I) =
+	<li><p> Jika <m>A</m> dan <m>B</m> serupa, jelaskan mengapa
+	<m>A</m> dan <m>B</m> memiliki polinomial karakteristik yang
+	sama; artinya, jelaskan mengapa <m>\det(A-\lambda I) =
 	\det(B-\lambda I)</m>. </p></li>
 
-	<li><p> If <m>A</m> and <m>B</m> are similar, explain why
-	<m>A</m> and <m>B</m> have the same eigenvalues. </p></li>
+	<li><p> Jika <m>A</m> dan <m>B</m> serupa, jelaskan mengapa
+	<m>A</m> dan <m>B</m> memiliki nilai-nilai eigen yang sama. </p></li>
       </ol>
       </p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> If <m>A=PBP^{-1}</m>, then <m>B=P^{-1}AP</m>.  If we
-	call <m>Q=P^{-1}</m>, then <m>B=QAQ^{-1}</m>, which shows that
-	<m>B</m> is similar to <m>A</m>. </p></li>
+	<li><p> Jika <m>A=PBP^{-1}</m>, maka <m>B=P^{-1}AP</m>. Jika
+	kita menyatakan <m>Q=P^{-1}</m>, maka <m>B=QAQ^{-1}</m>, yang
+	menunjukkan bahwa <m>B</m> serupa dengan <m>A</m>. </p></li>
 
-	<li><p> If <m>A=PBP^{-1}</m> and <m>B=QCQ^{-1}</m>, then
-	<m>A=PQCP^{-1}Q^{-1} = (PQ)C(PQ)^{-1}</m>, which shows that
-	<m>A</m> is similar to <m>C</m>. </p></li>
+	<li><p> Jika <m>A=PBP^{-1}</m> dan <m>B=QCQ^{-1}</m>, maka
+	<m>A=PQCQ^{-1}P^{-1} = (PQ)C(PQ)^{-1}</m>, yang menunjukkan
+	bahwa <m>A</m> serupa dengan <m>C</m>. </p></li>
 
-	<li><p> If <m>B</m> is diagonalizable, then it is similar to a
-	diagonal matrix <m>D</m>.  Since <m>A</m> is similar to
-	<m>B</m> and <m>B</m> is similar to <m>D</m>, we know that
-	<m>A</m> is also similar to <m>D</m> so that <m>A</m> is
-	diagonalizable. </p></li>
+	<li><p> Jika <m>B</m> dapat didiagonalisasi, maka matriks tersebut
+	serupa dengan suatu matriks diagonal <m>D</m>. Karena <m>A</m>
+	serupa dengan <m>B</m> dan <m>B</m> serupa dengan <m>D</m>,
+	kita mengetahui bahwa <m>A</m> juga serupa dengan <m>D</m>,
+	sehingga <m>A</m> dapat didiagonalisasi. </p></li>
 
-	<li><p> If <m>A=PBP^{-1}</m>, then
+	<li><p> Jika <m>A=PBP^{-1}</m>, maka
 	<md>
 	  \begin{aligned}
 	  \det(A-\lambda I) \amp = \det(PBP^{-1}-\lambda PP^{-1}) \\
@@ -514,29 +521,29 @@
 	</md>
 	</p></li>
 
-	<li><p> The eigenvalues of a matrix are the roots of its
-	characteristic polynomial.  If <m>A</m> and <m>B</m> are
-	similar, then they have the same characteristic polynomial and
-	hence the same eigenvalues. </p></li>
+	<li><p> Nilai-nilai eigen suatu matriks merupakan akar-akar
+	polinomial karakteristiknya. Jika <m>A</m> dan <m>B</m> serupa,
+	maka keduanya memiliki polinomial karakteristik yang sama dan
+	dengan demikian nilai-nilai eigen yang sama. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> If <m>A=PBP^{-1}</m>, then <m>B=P^{-1}AP</m>.  If we
-	call <m>Q=P^{-1}</m>, then <m>B=QAQ^{-1}</m>, which shows that
-	<m>B</m> is similar to <m>A</m>. </p></li>
+	<li><p> Jika <m>A=PBP^{-1}</m>, maka <m>B=P^{-1}AP</m>. Jika
+	kita menyatakan <m>Q=P^{-1}</m>, maka <m>B=QAQ^{-1}</m>, yang
+	menunjukkan bahwa <m>B</m> serupa dengan <m>A</m>. </p></li>
 
-	<li><p> If <m>A=PBP^{-1}</m> and <m>B=QCQ^{-1}</m>, then
-	<m>A=PQCP^{-1}Q^{-1} = (PQ)C(PQ)^{-1}</m>, which shows that
-	<m>A</m> is similar to <m>C</m>. </p></li>
+	<li><p> Jika <m>A=PBP^{-1}</m> dan <m>B=QCQ^{-1}</m>, maka
+	<m>A=PQCQ^{-1}P^{-1} = (PQ)C(PQ)^{-1}</m>, yang menunjukkan
+	bahwa <m>A</m> serupa dengan <m>C</m>. </p></li>
 
-	<li><p> If <m>B</m> is diagonalizable, then it is similar to a
-	diagonal matrix <m>D</m>.  Since <m>A</m> is similar to
-	<m>B</m> and <m>B</m> is similar to <m>D</m>, we know that
-	<m>A</m> is also similar to <m>D</m> so that <m>A</m> is
-	diagonalizable. </p></li>
+	<li><p> Jika <m>B</m> dapat didiagonalisasi, maka matriks tersebut
+	serupa dengan suatu matriks diagonal <m>D</m>. Karena <m>A</m>
+	serupa dengan <m>B</m> dan <m>B</m> serupa dengan <m>D</m>,
+	kita mengetahui bahwa <m>A</m> juga serupa dengan <m>D</m>,
+	sehingga <m>A</m> dapat didiagonalisasi. </p></li>
 
-	<li><p> If <m>A=PBP^{-1}</m>, then
+	<li><p> Jika <m>A=PBP^{-1}</m>, maka
 	<md>
 	  \begin{aligned}
 	  \det(A-\lambda I) \amp = \det(PBP^{-1}-\lambda PP^{-1}) \\
@@ -546,10 +553,10 @@
 	</md>
 	</p></li>
 
-	<li><p> The eigenvalues of a matrix are the roots of its
-	characteristic polynomial.  If <m>A</m> and <m>B</m> are
-	similar, then they have the same characteristic polynomial and
-	hence the same eigenvalues. </p></li>
+	<li><p> Nilai-nilai eigen suatu matriks merupakan akar-akar
+	polinomial karakteristiknya. Jika <m>A</m> dan <m>B</m> serupa,
+	maka keduanya memiliki polinomial karakteristik yang sama dan
+	dengan demikian nilai-nilai eigen yang sama. </p></li>
       </ol></p>
     </solution>
 
@@ -557,7 +564,7 @@
 
   <exercise>
     <statement>
-      <p>Suppose that <m>A = PDP^{-1}</m> where
+      <p>Misalkan <m>A = PDP^{-1}</m>, dengan
 	  <md>
 	    D = \left[\begin{array}{rr}
 	    1 \amp 0 \\
@@ -569,51 +576,51 @@
 	    \end{array}\right]
 	  </md>.
 	<ol marker="a.">
-	  <li><p> Explain the geometric effect that <m>D</m> has on
-	  vectors in <m>\real^2</m>.  </p></li>
+	  <li><p> Jelaskan pengaruh geometris <m>D</m> terhadap
+	  vektor-vektor dalam <m>\real^2</m>. </p></li>
 
-	  <li><p> Explain the geometric effect that <m>A</m> has on
-	  vectors in <m>\real^2</m>.  </p></li>
+	  <li><p> Jelaskan pengaruh geometris <m>A</m> terhadap
+	  vektor-vektor dalam <m>\real^2</m>. </p></li>
 
-	  <li><p> What can you say about <m>A^2</m> and other powers
-	  of <m>A</m>? </p></li>
+	  <li><p> Apa yang dapat Anda katakan mengenai <m>A^2</m> dan
+	  pangkat-pangkat lain dari <m>A</m>? </p></li>
 
-	  <li><p> Is <m>A</m> invertible?</p></li>
+	  <li><p> Apakah <m>A</m> invertibel?</p></li>
 	</ol>
       </p>
-    </statement> 
+    </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> The matrix <m>D</m> projects vectors onto the
-	horizontal axis.</p></li>
+	<li><p> Matriks <m>D</m> memproyeksikan vektor ke sumbu
+	horizontal.</p></li>
 
-	<li><p> <m>A</m> projects vectors onto the line defined by the
-	eigenvector
+	<li><p> <m>A</m> memproyeksikan vektor ke garis yang ditentukan
+	oleh vektor eigen
 	<m>\twovec12</m>. </p></li>
 
 	<li><p> <m>A^k=A</m>. </p></li>
 
-	<li><p> No </p></li>
+	<li><p> Tidak </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The matrix <m>D</m> projects vectors onto the
-	horizontal axis;  that is, it produces the shadow of a vector
-	on the horizontal axis from a flashlight shining down the
-	vertical axis. </p></li>
+	<li><p> Matriks <m>D</m> memproyeksikan vektor ke sumbu
+	horizontal; artinya, matriks tersebut menghasilkan bayangan
+	vektor pada sumbu horizontal dari cahaya senter yang menyorot
+	sepanjang sumbu vertikal. </p></li>
 
-	<li><p> <m>A</m> projects vectors onto the line defined by the
-	eigenvector
+	<li><p> <m>A</m> memproyeksikan vektor ke garis yang ditentukan
+	oleh vektor eigen
 	<m>\twovec12</m>. </p></li>
 
-	<li><p> Since <m>A=PDP^{-1}</m> and <m>D^2 = D</m>, we have
-	<m>A^2 = PD^2P^{-1} = PDP^{-1} = A</m>.  That is, <m>A^2 =
-	A</m> and <m>A^k=A</m>. </p></li>
+	<li><p> Karena <m>A=PDP^{-1}</m> dan <m>D^2 = D</m>, kita
+	memiliki <m>A^2 = PD^2P^{-1} = PDP^{-1} = A</m>. Artinya,
+	<m>A^2 = A</m> dan <m>A^k=A</m>. </p></li>
 
-	<li><p> <m>A</m> is not invertible because <m>\lambda=0</m> is
-	an eigenvalue.</p></li>
+	<li><p> <m>A</m> tidak invertibel karena <m>\lambda=0</m>
+	merupakan nilai eigen.</p></li>
       </ol></p>
     </solution>
 
@@ -622,16 +629,17 @@
 
   <exercise xml:id="exercise-complex-eigenvector">
     <statement>
-      <p> When <m>A</m> is a <m>2\times2</m> matrix with a complex
-      eigenvalue <m>\lambda = a+bi</m>, we have said that there is a
-      matrix <m>P</m> such that <m>A=PCP^{-1}</m> where
+      <p> Ketika <m>A</m> adalah matriks <m>2\times2</m> dengan nilai
+      eigen kompleks <m>\lambda = a+bi</m>, kita telah mengatakan
+      bahwa terdapat matriks <m>P</m> sedemikian sehingga
+      <m>A=PCP^{-1}</m>, dengan
       <m>
 	C=\left[\begin{array}{rr}
 	a \amp -b \\
 	b \amp a \\
 	\end{array}\right]
-      </m>.  In this exercise, we will learn how to find the matrix
-      <m>P</m>.  As an example, we will consider the matrix
+      </m>. Dalam latihan ini, kita akan mempelajari cara mencari
+      matriks <m>P</m>. Sebagai contoh, kita akan memperhatikan matriks
       <m>
 	A = \left[\begin{array}{rr}
 	2 \amp 2 \\
@@ -639,30 +647,32 @@
 	\end{array}\right]
       </m>.
       <ol marker="a.">
-	<li><p> Show that the eigenvalues of <m>A</m> are
-	complex. </p></li>
+	<li><p> Tunjukkan bahwa nilai-nilai eigen <m>A</m>
+	kompleks. </p></li>
 
-	<li><p> Choose one of the complex eigenvalues
-	<m>\lambda=a+bi</m> and construct the usual matrix
-	<m>C</m>. </p></li> 
+	<li><p> Pilih salah satu nilai eigen kompleks
+	<m>\lambda=a+bi</m> dan bentuklah matriks yang biasa digunakan,
+	<m>C</m>. </p></li>
 
-	<li><p> Using the same eigenvalue, we will find an eigenvector
-	<m>\vvec</m> 
-	where the entries of <m>\vvec</m> are complex numbers.  As
-	always, we will describe <m>\nul(A-\lambda I)</m> by
-	constructing the matrix <m>A-\lambda I</m> and finding its
-	reduced row echelon form.  In doing so, we will necessarily
-	need to use complex arithmetic. </p></li>
+	<li><p> Dengan menggunakan nilai eigen yang sama, kita akan
+	mencari vektor eigen <m>\vvec</m> yang entri-entri
+	<m>\vvec</m>-nya merupakan bilangan kompleks. Seperti biasa,
+	kita akan mendeskripsikan
+	<m>\nul(A-\lambda I)</m> dengan membentuk matriks
+	<m>A-\lambda I</m> dan mencari bentuk eselon baris tereduksinya.
+	Dalam proses ini, kita perlu menggunakan aritmetika
+	kompleks. </p></li>
 
-	<li><p> We have now found a complex eigenvector <m>\vvec</m>.
-	Write <m>\vvec = \vvec_1 - i \vvec_2</m> to identify vectors
-	<m>\vvec_1</m> and <m>\vvec_2</m> having real entries. </p></li>
+	<li><p> Sekarang kita telah memperoleh vektor eigen kompleks
+	<m>\vvec</m>. Tulislah <m>\vvec = \vvec_1 - i \vvec_2</m>
+	untuk menentukan vektor <m>\vvec_1</m> dan <m>\vvec_2</m> yang
+	memiliki entri real. </p></li>
 
-	<li><p> Construct the matrix
+	<li><p> Bentuklah matriks
 	<m>P = \left[\begin{array}{rr}
 	\vvec_1 \amp \vvec_2
 	\end{array}\right]
-	</m> and verify that <m>A=PCP^{-1}</m>. </p></li>
+	</m> dan verifikasikan bahwa <m>A=PCP^{-1}</m>. </p></li>
       </ol>
       </p>
     </statement>
@@ -671,13 +681,13 @@
       <p><ol marker="a.">
 	<li><p> <m>\lambda = 3\pm i</m>. </p></li>
 
-	<li><p> If <m>\lambda=3+i</m>, then
+	<li><p> Jika <m>\lambda=3+i</m>, maka
 	<m>C=\mattwo3{-1}13</m>. </p></li>
 
 	<li><p>
 	  <m>\vvec = \twovec{1-i}{1}</m> </p></li>
 
-	<li><p> <m>\vvec_1=\twovec11</m> and
+	<li><p> <m>\vvec_1=\twovec11</m> dan
 	<m>\vvec_2=\twovec{1}{0}</m>. </p></li>
 
 	<li><p> <m>P = \mattwo1110</m></p></li>
@@ -685,25 +695,28 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The eigenvalues are <m>\lambda = 3\pm i</m>. </p></li>
+	<li><p> Nilai-nilai eigennya adalah
+	<m>\lambda = 3\pm i</m>. </p></li>
 
-	<li><p> We will choose <m>\lambda=3+i</m> so that
+	<li><p> Kita akan memilih <m>\lambda=3+i</m> sehingga
 	<m>C=\mattwo3{-1}13</m>. </p></li>
 
-	<li><p> Construct the matrix
+	<li><p> Bentuklah matriks
 	<md>
 	  A-(3+i)I = \mattwo{-1-i}{2}{-1}{1-i}
 	  \sim
 	  \mattwo{1}{-1+i}00
 	</md>
-	so that a basis vector for the null space is <m>\vvec =
+	sehingga vektor basis untuk ruang nolnya adalah <m>\vvec =
 	\twovec{1-i}{1}</m>. </p></li>
 
-	<li><p> We have <m>\vvec=\twovec{1-i}{1} =
-	\twovec11-i\twovec{1}{0}</m> giving <m>\vvec_1=\twovec11</m>
-	and <m>\vvec_2=\twovec{1}{0}</m>. </p></li>
+	<li><p> Kita memiliki <m>\vvec=\twovec{1-i}{1} =
+	\twovec11-i\twovec{1}{0}</m>, yang memberikan
+	<m>\vvec_1=\twovec11</m> dan
+	<m>\vvec_2=\twovec{1}{0}</m>. </p></li>
 
-	<li><p> We let <m>P = \mattwo1110</m> and verify that
+	<li><p> Kita menetapkan <m>P = \mattwo1110</m> dan
+	memverifikasikan bahwa
 	<m>A=PCP^{-1}</m>. </p></li>
 
       </ol></p>
@@ -712,8 +725,8 @@
 
   <exercise>
     <statement>
-      <p> For each of the following matrices, sketch the vector
-      <m>\xvec = \twovec{1}{0}</m> and powers <m>A^k\xvec</m> for
+      <p> Untuk setiap matriks berikut, buatlah sketsa vektor
+      <m>\xvec = \twovec{1}{0}</m> dan <m>A^k\xvec</m> untuk
       <m>k=1,2,3,4</m>.
       <ol marker="a.">
 	<li>
@@ -727,12 +740,12 @@
 	    </p>
 	    <image>
               <shortdescription>
-                A two dimensional coordinate grid and axes
+                Kisi dan sumbu koordinat dua dimensi
               </shortdescription>
               <description>
-                <p>A <m>1\times1</m> standard coordinate grid and set
-                of coordinate axes.  The horizontal and vertical
-                ranges are both from <m>-4</m> to <m>4</m>.</p>
+                <p>Kisi koordinat standar <m>1\times1</m> beserta
+                sumbu-sumbu koordinat. Rentang horizontal dan vertikal
+                keduanya dari <m>-4</m> hingga <m>4</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-empty-4-3-1">
@@ -753,12 +766,12 @@
 	    </p>
 	    <image>
               <shortdescription>
-                A two dimensional coordinate grid and axes
+                Kisi dan sumbu koordinat dua dimensi
               </shortdescription>
               <description>
-                <p>A <m>1\times1</m> standard coordinate grid and set
-                of coordinate axes.  The horizontal and vertical
-                ranges are both from <m>-4</m> to <m>4</m>.</p>
+                <p>Kisi koordinat standar <m>1\times1</m> beserta
+                sumbu-sumbu koordinat. Rentang horizontal dan vertikal
+                keduanya dari <m>-4</m> hingga <m>4</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-empty-4-3-2">
@@ -779,12 +792,12 @@
 	    </p>
 	    <image>
               <shortdescription>
-                A two dimensional coordinate grid and axes
+                Kisi dan sumbu koordinat dua dimensi
               </shortdescription>
               <description>
-                <p>A <m>1\times1</m> standard coordinate grid and set
-                of coordinate axes.  The horizontal and vertical
-                ranges are both from <m>-4</m> to <m>4</m>.</p>
+                <p>Kisi koordinat standar <m>1\times1</m> beserta
+                sumbu-sumbu koordinat. Rentang horizontal dan vertikal
+                keduanya dari <m>-4</m> hingga <m>4</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-empty-4-3-3">
@@ -794,13 +807,13 @@
 	  </sidebyside>
 	</li>
 
-	<li><p> Consider a matrix of the form
+	<li><p> Perhatikan matriks berbentuk
 	<m>C=\left[\begin{array}{rr}
 	a \amp -b \\
 	b \amp a \\
 	\end{array}\right]
-	</m> with <m>r=\sqrt{a^2+b^2}</m>.  What happens when <m>k</m>
-	becomes very large when
+	</m> dengan <m>r=\sqrt{a^2+b^2}</m>. Apa yang terjadi ketika
+	<m>k</m> menjadi sangat besar jika
 	<ol marker="1.">
 	  <li><p> <m>r \lt 1</m>. </p></li>
 
@@ -814,11 +827,12 @@
     </statement>
 
     <answer>
-      <p> In each case, the vectors are rotated by <m>90^\circ</m>.
-      Note that the figures below are draw at different scales.
+      <p> Dalam setiap kasus, vektor dirotasi sebesar <m>90^\circ</m>.
+      Perhatikan bahwa gambar-gambar di bawah dibuat dengan skala yang
+      berbeda.
 	<ol marker="a.">
 	<li> <sidebyside widths="40% 40%">
-	  <p> The vectors are stretched by a factor of 1.4. </p>
+	  <p> Vektor diregangkan dengan faktor 1.4. </p>
 	  <image>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-comp-power-a-ans">
@@ -828,7 +842,7 @@
 	</sidebyside>
 	</li>
 	<li> <sidebyside widths="40% 40%">
-	  <p> The vectors are stretched by a factor of 0.8. </p>
+	  <p> Vektor diregangkan dengan faktor 0.8. </p>
 	  <image>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-comp-power-b-ans">
@@ -838,7 +852,7 @@
 	</sidebyside>
 	</li>
 	<li> <sidebyside widths="40% 40%">
-	  <p> The length of the vectors is unchanged. </p>
+	  <p> Panjang vektor tidak berubah. </p>
 	  <image>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-comp-power-c-ans">
@@ -847,23 +861,24 @@
           </image>
 	</sidebyside>
 	</li>
-	<li><p> For different values of <m>r</m>,
+	<li><p> Untuk nilai <m>r</m> yang berbeda,
 	<ol marker="i.">
-	  <li><p> The vectors are pulled into the origin as their
-	  lengths become increasingly small. </p></li>
-	  <li><p> The length of the vectors is unchanged. </p></li>
-	  <li><p> The vectors are pushed away from the origin as their
-	  lengths become increasingly large. </p></li>
+	  <li><p> Vektor tertarik menuju titik asal karena panjangnya
+	  semakin kecil. </p></li>
+	  <li><p> Panjang vektor tidak berubah. </p></li>
+	  <li><p> Vektor terdorong menjauhi titik asal karena panjangnya
+	  semakin besar. </p></li>
 	</ol>
 	</p></li>
       </ol></p>
     </answer>
     <solution>
-      <p> In each case, the vectors are rotated by <m>90^\circ</m>.
-      Note that the figures below are draw at different scales.
+      <p> Dalam setiap kasus, vektor dirotasi sebesar <m>90^\circ</m>.
+      Perhatikan bahwa gambar-gambar di bawah dibuat dengan skala yang
+      berbeda.
 	<ol marker="a.">
 	<li> <sidebyside widths="40% 40%">
-	  <p> The vectors are stretched by a factor of 1.4. </p>
+	  <p> Vektor diregangkan dengan faktor 1.4. </p>
 	  <image>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-comp-power-a-sol">
@@ -873,7 +888,7 @@
 	</sidebyside>
 	</li>
 	<li> <sidebyside widths="40% 40%">
-	  <p> The vectors are stretched by a factor of 0.8. </p>
+	  <p> Vektor diregangkan dengan faktor 0.8. </p>
 	  <image>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-comp-power-b-sol">
@@ -883,7 +898,7 @@
 	</sidebyside>
 	</li>
 	<li> <sidebyside widths="40% 40%">
-	  <p> The length of the vectors is unchanged. </p>
+	  <p> Panjang vektor tidak berubah. </p>
 	  <image>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-comp-power-c-sol">
@@ -892,13 +907,13 @@
           </image>
 	</sidebyside>
 	</li>
-	<li><p> For different values of <m>r</m>,
+	<li><p> Untuk nilai <m>r</m> yang berbeda,
 	<ol marker="1.">
-	  <li><p> The vectors are pulled into the origin as their
-	  lengths become increasingly small. </p></li>
-	  <li><p> The length of the vectors is unchanged. </p></li>
-	  <li><p> The vectors are pushed away from the origin as their
-	  lengths become increasingly large. </p></li>
+	  <li><p> Vektor tertarik menuju titik asal karena panjangnya
+	  semakin kecil. </p></li>
+	  <li><p> Panjang vektor tidak berubah. </p></li>
+	  <li><p> Vektor terdorong menjauhi titik asal karena panjangnya
+	  semakin besar. </p></li>
 	</ol>
 	</p></li>
       </ol></p>
@@ -909,8 +924,8 @@
 
   <exercise>
     <statement>
-      <p> For each of the following matrices and vectors, sketch the
-      vector <m>\xvec</m> along with <m>A^k\xvec</m> for
+      <p> Untuk setiap matriks dan vektor berikut, buatlah sketsa vektor
+      <m>\xvec</m> beserta <m>A^k\xvec</m> untuk
       <m>k=1,2,3,4</m>.
       <ol marker="a.">
 	<li>
@@ -929,12 +944,12 @@
 	    </p>
 	    <image>
               <shortdescription>
-                A two dimensional coordinate grid and axes
+                Kisi dan sumbu koordinat dua dimensi
               </shortdescription>
               <description>
-                <p>A <m>1\times1</m> standard coordinate grid and set
-                of coordinate axes.  The horizontal and vertical
-                ranges are both from <m>-4</m> to <m>4</m>.</p>
+                <p>Kisi koordinat standar <m>1\times1</m> beserta
+                sumbu-sumbu koordinat. Rentang horizontal dan vertikal
+                keduanya dari <m>-4</m> hingga <m>4</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-empty-4-3-4">
@@ -959,12 +974,12 @@
 	    </p>
 	    <image>
               <shortdescription>
-                A two dimensional coordinate grid and axes
+                Kisi dan sumbu koordinat dua dimensi
               </shortdescription>
               <description>
-                <p>A <m>1\times1</m> standard coordinate grid and set
-                of coordinate axes.  The horizontal and vertical
-                ranges are both from <m>-4</m> to <m>4</m>.</p>
+                <p>Kisi koordinat standar <m>1\times1</m> beserta
+                sumbu-sumbu koordinat. Rentang horizontal dan vertikal
+                keduanya dari <m>-4</m> hingga <m>4</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-empty-4-3-5">
@@ -989,12 +1004,12 @@
 	    </p>
 	    <image>
               <shortdescription>
-                A two dimensional coordinate grid and axes
+                Kisi dan sumbu koordinat dua dimensi
               </shortdescription>
               <description>
-                <p>A <m>1\times1</m> standard coordinate grid and set
-                of coordinate axes.  The horizontal and vertical
-                ranges are both from <m>-4</m> to <m>4</m>.</p>
+                <p>Kisi koordinat standar <m>1\times1</m> beserta
+                sumbu-sumbu koordinat. Rentang horizontal dan vertikal
+                keduanya dari <m>-4</m> hingga <m>4</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-empty-4-3-6">
@@ -1016,17 +1031,17 @@
 		\xvec\amp{}={}\twovec{3}{0}\text{.}
 		\end{aligned}
 	      </md>
-	      Find the eigenvalues and eigenvectors of <m>A</m> to
-	      create your sketch.
+	      Carilah nilai-nilai eigen dan vektor-vektor eigen <m>A</m>
+	      untuk membuat sketsa Anda.
 	    </p>
 	    <image>
               <shortdescription>
-                A two dimensional coordinate grid and axes
+                Kisi dan sumbu koordinat dua dimensi
               </shortdescription>
               <description>
-                <p>A <m>1\times1</m> standard coordinate grid and set
-                of coordinate axes.  The horizontal and vertical
-                ranges are both from <m>-4</m> to <m>4</m>.</p>
+                <p>Kisi koordinat standar <m>1\times1</m> beserta
+                sumbu-sumbu koordinat. Rentang horizontal dan vertikal
+                keduanya dari <m>-4</m> hingga <m>4</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-empty-4-3-7">
@@ -1036,10 +1051,10 @@
 	  </sidebyside>
 	</li>
 
-	<li><p> If <m>A</m> is a <m>2\times2</m> matrix with
-	eigenvalues <m>\lambda_1=0.7</m> and <m>\lambda_2=0.5</m> and
-	<m>\xvec</m> is any vector, what happens to <m>A^k\xvec</m>
-	when <m>k</m> becomes very large?</p></li>
+	<li><p> Jika <m>A</m> adalah matriks <m>2\times2</m> dengan
+	nilai eigen <m>\lambda_1=0.7</m> dan <m>\lambda_2=0.5</m>,
+	serta <m>\xvec</m> adalah sebarang vektor, apa yang terjadi pada
+	<m>A^k\xvec</m> ketika <m>k</m> menjadi sangat besar?</p></li>
       </ol>
       </p>
     </statement>
@@ -1082,16 +1097,15 @@
           </image>
 	</li>
 
-	<li><p> Vectors will be pulled into the
-	origin. </p></li>
+	<li><p> Vektor akan tertarik menuju titik asal. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
 	<li>
 	  <sidebyside widths="40% 40%">
-	    <p> Vectors are expanded horizontally and compressed
-	    vertically. </p>
+	    <p> Vektor diperbesar secara horizontal dan dimampatkan
+	    secara vertikal. </p>
 	    <image>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-power-a-sol">
@@ -1103,8 +1117,7 @@
 
 	<li>
 	  <sidebyside widths="40% 40%">
-	    <p> Vectors are compressed both horizontally and
-	    vertically. </p>
+	    <p> Vektor dimampatkan secara horizontal maupun vertikal. </p>
 	    <image>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-power-b-sol">
@@ -1116,8 +1129,7 @@
 
 	<li>
 	  <sidebyside widths="40% 40%">
-	    <p> Vectors are expanded both horizontally and
-	    vertically. </p>
+	    <p> Vektor diperbesar secara horizontal maupun vertikal. </p>
 	    <image>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-power-c-sol">
@@ -1129,11 +1141,11 @@
 
 	<li>
 	  <sidebyside widths="40% 40%">
-	    <p> There are eigenvectors <m>\vvec_1=\twovec11</m> with
-	    <m>\lambda_1 = 1.2</m> and <m>\vvec_2=\twovec{-1}1</m>
-	    with <m>\lambda_2=0.7</m>.  Vectors are expanded in the
-	    direction of <m>\vvec_1</m> and compressed in the
-	    direction of <m>\vvec_2</m>.</p>
+	    <p> Terdapat vektor eigen <m>\vvec_1=\twovec11</m> dengan
+	    <m>\lambda_1 = 1.2</m> dan <m>\vvec_2=\twovec{-1}1</m>
+	    dengan <m>\lambda_2=0.7</m>. Vektor diperbesar pada arah
+	    <m>\vvec_1</m> dan dimampatkan pada arah
+	    <m>\vvec_2</m>.</p>
 	    <image>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-power-d-sol">
@@ -1143,14 +1155,14 @@
 	  </sidebyside>
 	</li>
 
-	<li><p> Because both eigenvalues have an absolute value
-	smaller than <m>1</m>, vectors will be compressed in the
-	direction of both eigenvectors and hence be pulled into the
-	origin. </p></li>
+	<li><p> Karena kedua nilai eigen memiliki nilai mutlak yang lebih
+	kecil daripada <m>1</m>, vektor akan dimampatkan pada arah kedua
+	vektor eigen dan dengan demikian tertarik menuju titik
+	asal. </p></li>
       </ol></p>
     </solution>
 
 
   </exercise>
-  
+
 </exercises>

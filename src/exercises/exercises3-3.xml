@@ -4,15 +4,15 @@
 
   <exercise>
     <statement>
-      <p> Consider the vector
+      <p> Perhatikan vektor
       <m>\xvec=\left[\begin{array}{r}
       103 \\ 94 \\ 91 \\ 92 \\ 103 \\ 105 \\ 105 \\ 108
       \end{array}\right]
       </m>.
       <ol marker="a.">
-	<li><p> In the Sage cell below is a copy of the change of
-	basis matrices that define the Fourier transform.  Find the
-	Fourier coefficients of <m>\xvec</m>.</p>
+	<li><p> Sel Sage di bawah memuat salinan matriks perubahan basis
+	yang mendefinisikan transformasi Fourier. Tentukan koefisien
+	Fourier dari <m>\xvec</m>.</p>
 	<sage>
 	  <input>
 mat = [[cos((2*i+1)*j*pi/16) for j in range(8)] for i in range(8)]
@@ -23,24 +23,22 @@ print (Pinv.numerical_approx(digits=3))
 	</sage>
         </li>
 
-	<li><p> We will now form the vector <m>\yvec</m>, which is an
-	approximation of <m>\xvec</m> by rounding all the
-	Fourier coefficients of <m>\xvec</m> to the nearest integer to
-	obtain <m>\coords{\yvec}{\ccal}</m>.  Now find
-	the vector <m>\yvec</m> and compare this approximation to
-	<m>\xvec</m>.  What is the error in this approximation?
+	<li><p> Sekarang kita akan membentuk vektor <m>\yvec</m>, yang
+	merupakan hampiran bagi <m>\xvec</m>, dengan membulatkan semua
+	koefisien Fourier <m>\xvec</m> ke bilangan bulat terdekat untuk
+	memperoleh <m>\coords{\yvec}{\ccal}</m>. Tentukan vektor
+	<m>\yvec</m> dan bandingkan hampiran ini dengan <m>\xvec</m>.
+	Berapakah galat hampiran ini?
 	</p></li>
 
-	<li><p> Repeat the last part of this problem, but set the
-	rounded Fourier coefficients to zero if they have an absolute
-	value less than five.  Use it to create a second approximation
-	of <m>\xvec</m>.  What is the error in this
-	approximation?</p></li>
+	<li><p> Ulangi bagian terakhir soal ini, tetapi tetapkan koefisien
+	Fourier yang telah dibulatkan sama dengan nol jika nilai mutlaknya
+	kurang dari lima. Gunakan hasilnya untuk membuat hampiran kedua
+	bagi <m>\xvec</m>. Berapakah galat hampiran ini?</p></li>
 
-	<li><p> Compare the number of nonzero Fourier coefficients
-	that you have in the two approximations and compare the
-	accuracy of the approximations.  Using a few sentences,
-	discuss the comparisons that you find.  </p></li>
+	<li><p> Bandingkan banyaknya koefisien Fourier tak nol dalam kedua
+	hampiran, lalu bandingkan ketepatan kedua hampiran tersebut. Dalam
+	beberapa kalimat, bahaslah perbandingan yang Anda peroleh. </p></li>
       </ol>
       </p>
     </statement>
@@ -71,16 +69,14 @@ print (Pinv.numerical_approx(digits=3))
 	  </m>
 	</p></li>
 
-	<li><p> In the first approximation, the reconstructed vector
-	<m>\yvec</m> agrees with the original vector <m>\xvec</m>.  In
-	the second approximation, there are only two nonzero Fourier
-	coefficients, and we see that the approximating vector differs
-	from the original vector.  In the second case, however, we are
-	using only one quarter of the Fourier coefficients.  Though
-	the entries in the vector <m>\yvec</m> differ from those in the
-	original vector <m>\xvec</m>, the difference is probably not
-	visually noticeable since the possible values range from 0 to
-	255.
+	<li><p> Pada hampiran pertama, vektor hasil rekonstruksi
+	<m>\yvec</m> sama dengan vektor asli <m>\xvec</m>. Pada hampiran
+	kedua, hanya terdapat dua koefisien Fourier tak nol, dan kita
+	melihat bahwa vektor hampirannya berbeda dari vektor asli. Namun,
+	dalam kasus kedua kita hanya menggunakan seperempat dari seluruh
+	koefisien Fourier. Meskipun entri-entri vektor <m>\yvec</m> berbeda
+	dari entri-entri vektor asli <m>\xvec</m>, perbedaannya mungkin tidak
+	terlihat karena nilai yang mungkin berkisar dari 0 hingga 255.
 	</p></li>
       </ol></p>
     </answer>
@@ -95,13 +91,13 @@ print (Pinv.numerical_approx(digits=3))
 	  </m>.
 	</p></li>
 
-	<li><p> We round the Fourier coefficients to the vector
+	<li><p> Kita membulatkan koefisien Fourier menjadi vektor
 	<m> 
 	  \left[\begin{array}{c}
 	  100 \\ -6 \\ 4 \\ 4 \\ 2 \\ -1 \\ 1 \\ 1
 	  \end{array}\right]
-	</m> and find the approximation <m>\yvec</m>, which compares
-	to the original vector <m>\xvec</m>.  
+	</m> dan memperoleh hampiran <m>\yvec</m>, yang dibandingkan
+	dengan vektor asli <m>\xvec</m>.
 	<md>
 	  \yvec=\left[\begin{array}{c}
 	  103 \\ 94 \\ 91 \\ 92 \\ 103 \\ 105 \\ 105 \\ 108
@@ -110,17 +106,17 @@ print (Pinv.numerical_approx(digits=3))
 	  103 \\ 94 \\ 91 \\ 92 \\ 103 \\ 105 \\ 105 \\ 108
 	  \end{array}\right]\text{.}
 	</md>
-	In this case, the approximation <m>\yvec</m> is the same as
-	the original vector <m>\xvec</m>.
+	Dalam kasus ini, hampiran <m>\yvec</m> sama dengan vektor asli
+	<m>\xvec</m>.
 	</p></li>
 
-	<li><p> Now we found the Fourier coefficients to
+	<li><p> Sekarang kita menetapkan koefisien Fourier menjadi
 	<m> 
 	  \left[\begin{array}{c}
 	  100 \\ -6 \\ 0 \\ 0 \\ 0 \\ 0 \\ 0 \\ 0
 	  \end{array}\right]
-	</m> and find the approximation <m>\yvec</m>, which compares
-	to the original vector <m>\xvec</m>.  
+	</m> dan memperoleh hampiran <m>\yvec</m>, yang dibandingkan
+	dengan vektor asli <m>\xvec</m>.
 	<md>
 	  \yvec=\left[\begin{array}{c}
 	  94 \\ 95 \\ 97 \\ 99 \\ 101 \\ 103 \\ 105 \\ 106
@@ -129,20 +125,18 @@ print (Pinv.numerical_approx(digits=3))
 	  103 \\ 94 \\ 91 \\ 92 \\ 103 \\ 105 \\ 105 \\ 108
 	  \end{array}\right]\text{.}
 	</md>
-	Now we see that the approximating vector <m>\yvec</m> differs
-	from the original vector <m>\xvec</m>, though not significantly. 
+	Sekarang kita melihat bahwa vektor hampiran <m>\yvec</m> berbeda
+	dari vektor asli <m>\xvec</m>, meskipun perbedaannya tidak terlalu besar.
 	</p></li>
 
-	<li><p> In the first approximation, the reconstructed vector
-	<m>\yvec</m> agrees with the original vector <m>\xvec</m>.  In
-	the second approximation, there are only two nonzero Fourier
-	coefficients, and we see that the approximating vector differs
-	from the original vector.  In the second case, however, we are
-	using only one quarter of the Fourier coefficients.  Though
-	the entries in the vector <m>\yvec</m> differ from those in the
-	original vector <m>\xvec</m>, the difference is probably not
-	visually noticeable since the possible values range from 0 to
-	255.
+	<li><p> Pada hampiran pertama, vektor hasil rekonstruksi
+	<m>\yvec</m> sama dengan vektor asli <m>\xvec</m>. Pada hampiran
+	kedua, hanya terdapat dua koefisien Fourier tak nol, dan kita
+	melihat bahwa vektor hampirannya berbeda dari vektor asli. Namun,
+	dalam kasus kedua kita hanya menggunakan seperempat dari seluruh
+	koefisien Fourier. Meskipun entri-entri vektor <m>\yvec</m> berbeda
+	dari entri-entri vektor asli <m>\xvec</m>, perbedaannya mungkin tidak
+	terlihat karena nilai yang mungkin berkisar dari 0 hingga 255.
 	</p></li>
       </ol></p>
     </solution>
@@ -152,101 +146,98 @@ print (Pinv.numerical_approx(digits=3))
 
   <exercise>
     <statement>
-      <p> There are several steps to the JPEG compression algorithm.
-      The following questions examine the motivation behind some of
-      them. 
+      <p> Algoritma kompresi JPEG terdiri atas beberapa langkah.
+      Pertanyaan-pertanyaan berikut mengkaji alasan di balik beberapa
+      langkah tersebut.
       <ol marker="a.">
-	<li><p> What is the overall goal of the JPEG compression
-	algorithm? 
+	<li><p> Apakah tujuan keseluruhan algoritma kompresi JPEG?
 	</p></li>
 	
-	<li><p> Why do we convert colors from the the <m>RGB</m> color
-	model to the <m>YC_bC_r</m> model? </p></li>
+	<li><p> Mengapa kita mengonversi warna dari model warna <m>RGB</m>
+	ke model <m>YC_bC_r</m>? </p></li>
 
-	<li><p> Why do we decompose the image into a collection of
-	<m>8\times8</m> arrays of pixels? </p></li>
+	<li><p> Mengapa kita menguraikan citra menjadi kumpulan larik piksel
+	<m>8\times8</m>? </p></li>
 
-	<li><p> What role does the Discrete Fourier Transform play in
-	the JPEG compression algorithm? </p></li>
+	<li><p> Apa peran Transformasi Fourier Diskret dalam algoritma
+	kompresi JPEG? </p></li>
 
-	<li><p> Why is the information conveyed by the rapid-variation
-	Fourier coefficients, generally speaking, less important than
-	the slow-variation coefficients?
+	<li><p> Secara umum, mengapa informasi yang disampaikan oleh
+	koefisien Fourier untuk variasi cepat kurang penting daripada
+	koefisien untuk variasi lambat?
 	</p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> The goal is to represent the image in a format that
-	requires less storage but still allows us to reconstruct the
-	image with most of the visual information preserved.
+	<li><p> Tujuannya adalah merepresentasikan citra dalam format yang
+	memerlukan lebih sedikit ruang penyimpanan, tetapi tetap memungkinkan
+	kita merekonstruksi citra dengan mempertahankan sebagian besar
+	informasi visualnya.
 	</p></li>
 
-	<li><p> In the <m>YC_bC_r</m> color model, the most significant
-	visual information is stored in the <m>Y</m> channel.
-	Therefore, we should store most of this information.  The
-	information in the <m>C_b</m> and <m>C_r</m> channels is not
-	as visually significant so we can store a smaller amount of
-	that data without noticing the effect.
+	<li><p> Dalam model warna <m>YC_bC_r</m>, informasi visual yang
+	paling penting disimpan dalam kanal <m>Y</m>. Karena itu, kita
+	perlu menyimpan sebagian besar informasi tersebut. Informasi dalam
+	kanal <m>C_b</m> dan <m>C_r</m> tidak sepenting itu secara visual,
+	sehingga kita dapat menyimpan lebih sedikit data tersebut tanpa
+	menyadari pengaruhnya.
 	</p></li>
 
-	<li><p> As seen in an image, these blocks are relatively
-	small, which means that the approximations we reconstruct are
-	probably not noticeably different from the original.  Also,
-	the blocks are small enough so that the image does not
-	typically change a lot over the block.  At the same time, the
-	blocks are large enough to allow us to save storage by
-	throwing away some of the Fourier coefficients.
+	<li><p> Jika dilihat dalam citra, blok-blok ini relatif kecil,
+	yang berarti hampiran hasil rekonstruksi mungkin tidak tampak berbeda
+	dari citra asli. Selain itu, blok-blok tersebut cukup kecil sehingga
+	citra biasanya tidak banyak berubah di seluruh blok. Pada saat yang
+	sama, blok-blok tersebut cukup besar untuk memungkinkan kita menghemat
+	ruang penyimpanan dengan membuang beberapa koefisien Fourier.
 	</p></li>
 
-	<li><p> The Discrete Fourier Transform represents the data in
-	a block as its average and variations from the average.
-	Since the blocks are relatively small, there will typically be
-	small variations away from the average.  Therefore, we can
-	often ignore those variations without visually
-	detecting the approximation.  </p></li>
+	<li><p> Transformasi Fourier Diskret merepresentasikan data dalam
+	suatu blok sebagai nilai rata-ratanya dan penyimpangan dari rata-rata.
+	Karena blok-blok tersebut relatif kecil, biasanya penyimpangannya dari
+	rata-rata juga kecil. Oleh karena itu, kita sering dapat mengabaikan
+	variasi tersebut tanpa melihat adanya penghampiran. </p></li>
 
-	<li><p> Our eyes do not detect individual pixels so we do not
-	detect differences from one pixel to the next.  This means that
-	we do not typically notice rapid variations.
+	<li><p> Mata kita tidak mendeteksi piksel satu per satu sehingga
+	kita tidak mendeteksi perbedaan dari satu piksel ke piksel berikutnya.
+	Artinya, kita biasanya tidak menyadari variasi cepat.
 	</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The goal is to represent the image in a format that
-	requires less storage but still allows us to reconstruct the
-	image with most of the visual information preserved.
+	<li><p> Tujuannya adalah merepresentasikan citra dalam format yang
+	memerlukan lebih sedikit ruang penyimpanan, tetapi tetap memungkinkan
+	kita merekonstruksi citra dengan mempertahankan sebagian besar
+	informasi visualnya.
 	</p></li>
 
-	<li><p> In the <m>YC_bC_r</m> color model, the most significant
-	visual information is stored in the <m>Y</m> channel.
-	Therefore, we should store most of this information.  The
-	information in the <m>C_b</m> and <m>C_r</m> channels is not
-	as visually significant so we can store a smaller amount of
-	that data without noticing the effect.
+	<li><p> Dalam model warna <m>YC_bC_r</m>, informasi visual yang
+	paling penting disimpan dalam kanal <m>Y</m>. Karena itu, kita
+	perlu menyimpan sebagian besar informasi tersebut. Informasi dalam
+	kanal <m>C_b</m> dan <m>C_r</m> tidak sepenting itu secara visual,
+	sehingga kita dapat menyimpan lebih sedikit data tersebut tanpa
+	menyadari pengaruhnya.
 	</p></li>
 
-	<li><p> As seen in an image, these blocks are relatively
-	small, which means that the approximations we reconstruct are
-	probably not noticeably different from the original.  Also,
-	the blocks are small enough so that the image does not
-	typically change a lot over the block.  At the same time, the
-	blocks are large enough to allow us to save storage by
-	throwing away some of the Fourier coefficients.
+	<li><p> Jika dilihat dalam citra, blok-blok ini relatif kecil,
+	yang berarti hampiran hasil rekonstruksi mungkin tidak tampak berbeda
+	dari citra asli. Selain itu, blok-blok tersebut cukup kecil sehingga
+	citra biasanya tidak banyak berubah di seluruh blok. Pada saat yang
+	sama, blok-blok tersebut cukup besar untuk memungkinkan kita menghemat
+	ruang penyimpanan dengan membuang beberapa koefisien Fourier.
 	</p></li>
 
-	<li><p> The Discrete Fourier Transform represents the data in
-	a block as its average and variations from the average.
-	Since the blocks are relatively small, there will typically be
-	small variations away from the average.  Therefore, we can
-	often ignore those variations without visually
-	detecting the approximation.  </p></li>
+	<li><p> Transformasi Fourier Diskret merepresentasikan data dalam
+	suatu blok sebagai nilai rata-ratanya dan penyimpangan dari rata-rata.
+	Karena blok-blok tersebut relatif kecil, biasanya penyimpangannya dari
+	rata-rata juga kecil. Oleh karena itu, kita sering dapat mengabaikan
+	variasi tersebut tanpa melihat adanya penghampiran. </p></li>
 
-	<li><p> Our eyes do not detect individual pixels so we do not
-	detect differences from one pixel to the next.  This means that
-	we do not typically notice rapid variations.
+	<li><p> Mata kita tidak mendeteksi piksel satu per satu sehingga
+	kita tidak mendeteksi perbedaan dari satu piksel ke piksel berikutnya.
+	Artinya, kita biasanya tidak menyadari variasi cepat.
 	</p></li>
       </ol></p>
     </solution>
@@ -256,12 +247,13 @@ print (Pinv.numerical_approx(digits=3))
 
   <exercise>
     <statement>
-      <p> The Fourier transform that we used in this section is often
-      called the Discrete Fourier Cosine Transform because it is
-      defined using a basis <m>\ccal</m> consisting of cosine
-      functions.  There is also a Fourier Sine Transform defined using
-      a basis <m>\scal</m> consisting of sine functions.  For
-      instance, in <m>\real^4</m>, the basis vectors of <m>\scal</m> are
+      <p> Transformasi Fourier yang kita gunakan dalam bagian ini sering
+      disebut Transformasi Kosinus Fourier Diskret karena didefinisikan
+      menggunakan basis <m>\ccal</m> yang terdiri atas fungsi-fungsi
+      kosinus. Terdapat pula Transformasi Sinus Fourier yang didefinisikan
+      menggunakan basis <m>\scal</m> yang terdiri atas fungsi-fungsi
+      sinus. Sebagai contoh, dalam <m>\real^4</m>, vektor-vektor basis
+      <m>\scal</m> adalah
     <md>
       \begin{aligned}
       \vvec_1 = \left[\begin{array}{c}
@@ -291,25 +283,25 @@ print (Pinv.numerical_approx(digits=3))
       \end{array}\right]\text{.} \\
       \end{aligned}
     </md>
-    We can think of these vectors graphically, as shown in <xref
-    ref="fig-fourier-sine-basis" />.
+    Kita dapat memahami vektor-vektor ini secara grafis, seperti
+    ditampilkan pada <xref ref="fig-fourier-sine-basis" />.
       </p>
 
       <figure xml:id="fig-fourier-sine-basis">
 	<caption>
-	  The vectors <m>\vvec_1,\vvec_2,\vvec_3,\vvec_4</m>
-	  that form the basis <m>\scal</m>.
+	  Vektor-vektor <m>\vvec_1,\vvec_2,\vvec_3,\vvec_4</m> yang
+	  membentuk basis <m>\scal</m>.
 	</caption>
         <sbsgroup widths="45% 45%">
 	  <sidebyside>
 	    <image>
               <shortdescription>
-                A visual representation of the first basis vector.
+                Representasi visual vektor basis pertama.
               </shortdescription>
               <description>
-                <p>A visual representation of the first basis vector
-                whose components are formed from a slowly varying sine
-                function.</p>
+                <p>Representasi visual vektor basis pertama, yang
+                komponennya dibentuk oleh fungsi sinus yang berubah
+                lambat.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-fourier-sine-basis-a">
@@ -318,12 +310,12 @@ print (Pinv.numerical_approx(digits=3))
             </image>
 	    <image>
               <shortdescription>
-                A visual representation of the second basis vector.
+                Representasi visual vektor basis kedua.
               </shortdescription>
               <description>
-                <p>A visual representation of the second basis vector
-                whose components are formed from a somewhat more
-                rapidly varying sine function.</p>
+                <p>Representasi visual vektor basis kedua, yang
+                komponennya dibentuk oleh fungsi sinus yang berubah
+                agak lebih cepat.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-fourier-sine-basis-b">
@@ -334,11 +326,11 @@ print (Pinv.numerical_approx(digits=3))
 	  <sidebyside>
 	    <image>
               <shortdescription>
-                A visual representation of the third basis vector.
+                Representasi visual vektor basis ketiga.
               </shortdescription>
               <description>
-                <p>A visual representation of the third basis vector
-                whose components vary more rapidly.</p>
+                <p>Representasi visual vektor basis ketiga, yang
+                komponen-komponennya berubah lebih cepat.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-fourier-sine-basis-c">
@@ -347,12 +339,12 @@ print (Pinv.numerical_approx(digits=3))
             </image>
 	    <image>
               <shortdescription>
-                A visual representation of the fourth basis vector.
+                Representasi visual vektor basis keempat.
               </shortdescription>
               <description>
-                <p>A visual representation of the fourth basis vector
-                whose components are formed from a
-                rapidly varying sine function.</p>
+                <p>Representasi visual vektor basis keempat, yang
+                komponennya dibentuk oleh fungsi sinus yang berubah
+                cepat.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-fourier-sine-basis-d">
@@ -364,10 +356,10 @@ print (Pinv.numerical_approx(digits=3))
       </figure>
 
       <p><ol marker="a.">
-	<li><p> The Sage cell below defines the matrix <c>S</c> whose
-	columns are the vectors in the basis <m>\scal</m> as well as
-	the matrix <c>C</c> whose columns form the basis <m>\ccal</m>
-	used in the Fourier Cosine Transform.
+	<li><p> Sel Sage di bawah mendefinisikan matriks <c>S</c> yang
+	kolom-kolomnya merupakan vektor dalam basis <m>\scal</m>, serta
+	matriks <c>C</c> yang kolom-kolomnya membentuk basis <m>\ccal</m>
+	yang digunakan dalam Transformasi Kosinus Fourier.
       </p>
 
       <sage>
@@ -379,29 +371,28 @@ C = matrix(cosmat).numerical_approx()
 	</input>
       </sage>
 
-      <p> In the <m>8\times8</m> block of luminance values we
-      considered in this section, the first column begins with the
-      four entries
-      176, 181, 165, and 139, as seen in <xref
-      ref="fig-jpeg-block-luminance" />.  These form the vector
-      <m>\xvec=\fourvec{176}{181}{165}{139}</m>.  Find both
-      <m>\coords{\xvec}{\scal}</m> and <m>\coords{\xvec}{\ccal}</m>.
+      <p> Dalam blok nilai luminans <m>8\times8</m> yang kita tinjau
+      dalam bagian ini, kolom pertama diawali oleh empat entri 176,
+      181, 165, dan 139, seperti terlihat pada <xref
+      ref="fig-jpeg-block-luminance" />. Entri-entri ini membentuk
+      vektor <m>\xvec=\fourvec{176}{181}{165}{139}</m>. Tentukan
+      <m>\coords{\xvec}{\scal}</m> dan <m>\coords{\xvec}{\ccal}</m>.
 	</p></li>
 
-	<li><p> Write a sentence or two comparing the values for the
-	Fourier Sine coefficients <m>\coords{\xvec}{\scal}</m>
-	and the Fourier Cosine coefficients
+	<li><p> Tuliskan satu atau dua kalimat yang membandingkan nilai
+	koefisien Sinus Fourier <m>\coords{\xvec}{\scal}</m> dengan
+	koefisien Kosinus Fourier
 	<m>\coords{\xvec}{\ccal}</m>.
 	</p></li>
 
-	<li><p> Suppose now that <m>\xvec=\fourvec{100}{100}{100}{100}</m>.
-	Find the Fourier Sine coefficients
-	<m>\coords{\xvec}{\scal}</m> and the Fourier Cosine
-	coefficients <m>\coords{\xvec}{\ccal}</m>.  </p></li>
+	<li><p> Sekarang misalkan
+	<m>\xvec=\fourvec{100}{100}{100}{100}</m>. Tentukan koefisien
+	Sinus Fourier <m>\coords{\xvec}{\scal}</m> dan koefisien Kosinus
+	Fourier <m>\coords{\xvec}{\ccal}</m>. </p></li>
 
-	<li><p> Write a few sentences explaining why we use the
-	Fourier Cosine Transform in the JPEG compression algorithm
-	rather than the Fourier Sine Transform.
+	<li><p> Tuliskan beberapa kalimat yang menjelaskan mengapa kita
+	menggunakan Transformasi Kosinus Fourier, bukan Transformasi Sinus
+	Fourier, dalam algoritma kompresi JPEG.
       </p></li>
 
       </ol></p>
@@ -415,7 +406,7 @@ C = matrix(cosmat).numerical_approx()
 	  \left[\begin{array}{c}
 	  220 \\ 18.7 \\ 79.3 \\ 5.3 \\
 	  \end{array}\right]
-	  </m> and
+	  </m> dan
 	  <m>
 	  \coords{\xvec}{\ccal} =
 	  \left[\begin{array}{c}
@@ -424,10 +415,10 @@ C = matrix(cosmat).numerical_approx()
 	  </m>.
 	</p></li>
 
-	<li><p> The higher Fourier Cosine coefficients are smaller
-	than their counterparts in the Fourier Sine transform.  This
-	means that we can ignore these coefficients in the Fourier
-	Cosine transform without losing too much information.
+	<li><p> Koefisien Kosinus Fourier berorde lebih tinggi lebih kecil
+	daripada padanannya dalam transformasi Sinus Fourier. Artinya, kita
+	dapat mengabaikan koefisien-koefisien tersebut dalam transformasi
+	Kosinus Fourier tanpa kehilangan terlalu banyak informasi.
 	</p></li>
 
 	<li><p>
@@ -436,7 +427,7 @@ C = matrix(cosmat).numerical_approx()
 	  \left[\begin{array}{c}
 	  131 \\ 0 \\ 54.1 \\ 0 \\
 	  \end{array}\right]
-	  </m> and
+	  </m> dan
 	  <m>
 	  \coords{\xvec}{\ccal} =
 	  \left[\begin{array}{c}
@@ -445,16 +436,15 @@ C = matrix(cosmat).numerical_approx()
 	</m>.
 	</p></li>
 
-	<li><p> Generally speaking, we can safely ignore more of the
-	coefficients in the Fourier Cosine transform.  Most of the
-	important information is channeled into the first coefficient,
-	which records the average of the components of the vector
-	<m>\xvec</m>.  </p></li>
+	<li><p> Secara umum, kita dapat dengan aman mengabaikan lebih banyak
+	koefisien dalam transformasi Kosinus Fourier. Sebagian besar
+	informasi penting dipusatkan ke dalam koefisien pertama, yang
+	mencatat rata-rata komponen vektor <m>\xvec</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We find that
+	<li><p> Kita memperoleh
 	<md>
 	  \coords{\xvec}{\scal} =
 	  \left[\begin{array}{c}
@@ -467,13 +457,13 @@ C = matrix(cosmat).numerical_approx()
 	</md>
 	</p></li>
 
-	<li><p> The higher Fourier Cosine coefficients are smaller
-	than their counterparts in the Fourier Sine transform.  This
-	means that we can ignore these coefficients in the Fourier
-	Cosine transform without losing too much information.
+	<li><p> Koefisien Kosinus Fourier berorde lebih tinggi lebih kecil
+	daripada padanannya dalam transformasi Sinus Fourier. Artinya, kita
+	dapat mengabaikan koefisien-koefisien tersebut dalam transformasi
+	Kosinus Fourier tanpa kehilangan terlalu banyak informasi.
 	</p></li>
 
-	<li><p> We find that
+	<li><p> Kita memperoleh
 	<md>
 	  \coords{\xvec}{\scal} =
 	  \left[\begin{array}{c}
@@ -486,11 +476,10 @@ C = matrix(cosmat).numerical_approx()
 	</md>
 	</p></li>
 
-	<li><p> Generally speaking, we can safely ignore more of the
-	coefficients in the Fourier Cosine transform.  Most of the
-	important information is channeled into the first coefficient,
-	which records the average of the components of the vector
-	<m>\xvec</m>.  </p></li>
+	<li><p> Secara umum, kita dapat dengan aman mengabaikan lebih banyak
+	koefisien dalam transformasi Kosinus Fourier. Sebagian besar
+	informasi penting dipusatkan ke dalam koefisien pertama, yang
+	mencatat rata-rata komponen vektor <m>\xvec</m>. </p></li>
       </ol></p>
     </solution>
 
@@ -499,32 +488,32 @@ C = matrix(cosmat).numerical_approx()
 
   <exercise>
     <statement>
-      <p> In <xref ref="example-wavelet-basis" />, we looked at a
-      basis for <m>\real^4</m> that we called the Haar wavelet basis.
-      The basis vectors are
+      <p> Dalam <xref ref="example-wavelet-basis" />, kita meninjau
+      suatu basis untuk <m>\real^4</m> yang disebut basis wavelet Haar.
+      Vektor-vektor basisnya adalah
       <md>
 	\vvec_1=\fourvec{1}{1}{1}{1},
 	\vvec_2=\fourvec{1}{1}{-1}{-1},
 	\vvec_3=\fourvec{1}{-1}{0}{0},
 	\vvec_4=\fourvec{0}{0}{1}{-1}
       </md>,
-      which may be understood graphically as in <xref
-      ref="fig-haar-wavelet-basis" />. We will denote this basis by
-      <m>\wcal</m>. 
+      yang dapat dipahami secara grafis seperti pada <xref
+      ref="fig-haar-wavelet-basis" />. Kita akan menyatakan basis ini
+      sebagai <m>\wcal</m>.
       </p>
 
       <figure xml:id="fig-haar-wavelet-basis">
-	<caption> The Haar wavelet basis represented graphically.
+	<caption> Basis wavelet Haar yang direpresentasikan secara grafis.
 	</caption>
-	  <sbsgroup widths="40% 40%%">
+	  <sbsgroup widths="40% 40%">
             <sidebyside>
 	      <image>
                 <shortdescription>
-                  A visual representation of the first basis vector
+                  Representasi visual vektor basis pertama.
                 </shortdescription>
                 <description>
-                  <p>A visual representation of the first basis vector
-                  in which each component is one.</p>
+                  <p>Representasi visual vektor basis pertama, dengan
+                  setiap komponen bernilai satu.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-ex-basis-revenue-elements-a">
@@ -533,12 +522,12 @@ C = matrix(cosmat).numerical_approx()
               </image>
 	      <image>
                 <shortdescription>
-                  A visual representation of the second basis vector
+                  Representasi visual vektor basis kedua.
                 </shortdescription>
                 <description>
-                  <p>A visual representation of the second basis vector
-                  in which the first two components are one and the
-                  last two are negative one.</p>
+                  <p>Representasi visual vektor basis kedua, dengan dua
+                  komponen pertama bernilai satu dan dua komponen
+                  terakhir bernilai negatif satu.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-ex-basis-revenue-elements-b">
@@ -549,12 +538,13 @@ C = matrix(cosmat).numerical_approx()
             <sidebyside>
 	      <image>
                 <shortdescription>
-                  A visual representation of the third basis vector
+                  Representasi visual vektor basis ketiga.
                 </shortdescription>
                 <description>
-                  <p>A visual representation of the third basis vector
-                  in which the first two components are one and
-                  negative one and the last two are zero.</p>
+                  <p>Representasi visual vektor basis ketiga, dengan dua
+                  komponen pertama masing-masing bernilai satu dan
+                  negatif satu, serta dua komponen terakhir bernilai
+                  nol.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-ex-basis-revenue-elements-c">
@@ -563,12 +553,12 @@ C = matrix(cosmat).numerical_approx()
               </image>
 	      <image>
                 <shortdescription>
-                  A visual representation of the fourth basis vector
+                  Representasi visual vektor basis keempat.
                 </shortdescription>
                 <description>
-                  <p>A visual representation of the fourth basis vector
-                  in which the first two components are zero and the
-                  last two are one and negative one.</p>
+                  <p>Representasi visual vektor basis keempat, dengan
+                  dua komponen pertama bernilai nol dan dua komponen
+                  terakhir masing-masing bernilai satu dan negatif satu.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-ex-basis-revenue-elements-d">
@@ -579,18 +569,17 @@ C = matrix(cosmat).numerical_approx()
           </sbsgroup>
       </figure>
 
-      <p> The change of coordinates from a vector <m>\xvec</m> in
-      <m>\real^4</m> to <m>\coords{\xvec}{\wcal}</m> is called the
-      Haar <em>wavelet transform</em> and we write
+      <p> Perubahan koordinat dari vektor <m>\xvec</m> dalam
+      <m>\real^4</m> menjadi <m>\coords{\xvec}{\wcal}</m> disebut
+      <em>transformasi wavelet</em> Haar dan kita tuliskan
       <md>
 	\coords{\xvec}{\wcal} = \fourvec{H_1}{H_2}{H_3}{H_4}
-      </md>.  The coefficients <m>H_1,H_2,H_3,H_4</m> are called
-      wavelet coefficients.
+      </md>. Koefisien <m>H_1,H_2,H_3,H_4</m> disebut koefisien
+      wavelet.
       </p>
 
-      <p> Let's work with the <m>4\times4</m> block of luminance
-      values in the upper left corner of our larger <m>8\times8</m>
-      block:
+      <p> Mari kita bekerja dengan blok nilai luminans <m>4\times4</m>
+      di sudut kiri atas blok <m>8\times8</m> yang lebih besar:
       <md>
 	\left[\begin{array}{rrrr}
 	176 \amp 170 \amp 170 \amp 169 \\
@@ -602,10 +591,10 @@ C = matrix(cosmat).numerical_approx()
       </p>
 	
       <p> <ol marker="a.">
-	<li><p> The following Sage cell defines the matrix <c>W</c>
-	whose columns are the basis vectors in <m>\wcal</m>.  If
-	<m>\xvec</m> is the first column of luminance values in the
-	<m>4\times4</m> block above, find the wavelet coefficients
+	<li><p> Sel Sage berikut mendefinisikan matriks <c>W</c> yang
+	kolom-kolomnya merupakan vektor basis dalam <m>\wcal</m>. Jika
+	<m>\xvec</m> adalah kolom pertama nilai luminans dalam blok
+	<m>4\times4</m> di atas, tentukan koefisien wavelet
 	<m>\coords{\xvec}{\wcal}</m>.
       </p>
 	<sage>
@@ -615,34 +604,33 @@ W = matrix(4,4,[1,1,1,0,1,1,-1,0,1,-1,0,1,1,-1,0,-1])
 	</sage>
 	</li>
 
-	<li><p> Notice that <m>H_1</m> gives the average value of the
-	components of <m>\xvec</m> and <m>H_2</m> describes how the
-	averages of the first two and last two components differ from
-	the overall average.  The coefficients <m>H_3</m> and
-	<m>H_4</m> describe small-scale variations between the first
-	two components and last two components, respectively.
+	<li><p> Perhatikan bahwa <m>H_1</m> memberikan nilai rata-rata
+	komponen <m>\xvec</m>, sedangkan <m>H_2</m> menjelaskan bagaimana
+	rata-rata dua komponen pertama dan dua komponen terakhir berbeda
+	dari rata-rata keseluruhan. Koefisien <m>H_3</m> dan <m>H_4</m>
+	masing-masing menjelaskan variasi berskala kecil antara dua
+	komponen pertama dan antara dua komponen terakhir.
 	</p>
 
-	<p> If we set the last wavelet coefficients <m>H_3=0</m>
-	and <m>H_4=0</m>, we obtain the wavelet coefficients
-	<m>\coords{\yvec}{\wcal}</m> for a vector <m>\yvec</m> that
-	approximates <m>\xvec</m>.  Find the vector <m>\yvec</m> and
-	compare it to the original vector <m>\xvec</m>. </p></li>
+	<p> Jika kita menetapkan dua koefisien wavelet terakhir
+	<m>H_3=0</m> dan <m>H_4=0</m>, kita memperoleh koefisien wavelet
+	<m>\coords{\yvec}{\wcal}</m> untuk vektor <m>\yvec</m> yang
+	menghampiri <m>\xvec</m>. Tentukan vektor <m>\yvec</m> dan
+	bandingkan dengan vektor asli <m>\xvec</m>. </p></li>
 
-	<li><p> What impact does the fact that <m>H_3=0</m> and
-	<m>H_4=0</m> have on the form of the vector
-	<m>\yvec</m>?  Explain how setting these coefficients to zero
-	ignores the behavior of <m>\xvec</m> on a small scale.
+	<li><p> Apa pengaruh penetapan <m>H_3=0</m> dan <m>H_4=0</m>
+	terhadap bentuk vektor <m>\yvec</m>? Jelaskan bagaimana menetapkan
+	koefisien-koefisien tersebut sama dengan nol mengabaikan perilaku
+	<m>\xvec</m> pada skala kecil.
 	</p></li>
 
-	<li><p> In the JPEG compression algorithm, we looked at the
-	Fourier coefficients of all the columns of luminance values
-	and then performed a Fourier transform on the rows.  The
-	Sage cell below will perform the same operation using the
-	wavelet transform;  that is, it will first find the wavelet
-	coefficients of each of the columns and then perform the
-	wavelet transform on the rows.  You only need to evaluate the
-	cell to find the wavelet coefficients obtained in this way.</p>
+	<li><p> Dalam algoritma kompresi JPEG, kita meninjau koefisien
+	Fourier dari semua kolom nilai luminans, lalu melakukan transformasi
+	Fourier pada baris-barisnya. Sel Sage di bawah akan melakukan operasi
+	yang sama menggunakan transformasi wavelet; yaitu, sel ini mula-mula
+	menentukan koefisien wavelet setiap kolom, lalu melakukan transformasi
+	wavelet pada baris-barisnya. Anda hanya perlu mengevaluasi sel tersebut
+	untuk memperoleh koefisien wavelet yang dihasilkan dengan cara ini.</p>
 	<sage>
 	  <input>
 luminance = matrix(4,4,[176, 170, 170, 169, 181, 179, 175, 167, 165,
@@ -654,31 +642,31 @@ print (wavelet_transform.numerical_approx(digits=3))
 	</sage>
 	</li>
 
-	<li><p> Now set all the wavelet coefficients equal to zero
-	except those in the upper left <m>2\times2</m> block and use
-	them to define the matrix <c>coeffs</c> in the Sage cell
-	below.  This has the effect of ignoring all of the small-scale
-	differences.  Evaluating this cell will recover the
-	approximate luminance values.</p>
+	<li><p> Sekarang tetapkan semua koefisien wavelet sama dengan nol,
+	kecuali koefisien dalam blok <m>2\times2</m> di kiri atas, lalu
+	gunakan koefisien tersebut untuk mendefinisikan matriks
+	<c>coeffs</c> dalam sel Sage di bawah. Langkah ini mengabaikan
+	semua perbedaan berskala kecil. Mengevaluasi sel ini akan
+	memperoleh kembali nilai luminans hampirannya.</p>
 	<sage>
 	  <input>
-# define the matrix of coefficients below
+# definisikan matriks koefisien di bawah
 coeffs = 
-# this code will undo the wavelet transform
+# kode ini akan membalik transformasi wavelet
 approx_luminance = W*((W*(coeffs.transpose())).transpose())
 print (approx_luminance.numerical_approx(digits=3))
 	  </input>
 	</sage>
 	</li>
 
-	<li><p> Explain how the wavelet transform and this approximation
-	can be used to create a lower resolution version of the
-	image. </p></li>
+	<li><p> Jelaskan bagaimana transformasi wavelet dan hampiran ini
+	dapat digunakan untuk membuat versi citra beresolusi lebih rendah.
+	</p></li>
       </ol></p>
 
-      <p> This kind of wavelet transform is the basis of the JPEG 2000
-      compression algorithm, which is an alternative to the usual JPEG
-      algorithm.  </p>
+      <p> Transformasi wavelet semacam ini merupakan dasar algoritma
+      kompresi JPEG 2000, yang menjadi alternatif bagi algoritma JPEG
+      biasa. </p>
     </statement>
 
     <answer>
@@ -697,11 +685,11 @@ print (approx_luminance.numerical_approx(digits=3))
 	  </m>.
 	</p></li>
 
-	<li><p> The first two components are equal as are the last two
-	components.
+	<li><p> Dua komponen pertama sama, demikian pula dua komponen
+	terakhir.
 	</p></li>
 
-	<li><p> We find the wavelet coefficients
+	<li><p> Kita memperoleh koefisien wavelet
 	<md>
 	  \left[\begin{array}{rrrr}
 	  167 \amp -0.7 \amp -1.0 \amp 1.9 \\
@@ -712,7 +700,7 @@ print (approx_luminance.numerical_approx(digits=3))
 	</md>
 	</p></li>
 
-	<li><p> We find the approximate luminance values to be
+	<li><p> Kita memperoleh nilai luminans hampiran
 	<md>
 	  \left[\begin{array}{rrrr}
 	  177 \amp 177 \amp 170 \amp 170 \\
@@ -723,37 +711,37 @@ print (approx_luminance.numerical_approx(digits=3))
 	</md>
 	</p></li>
 
-	<li><p> The luminance values are constant on <m>2\times2</m>
-	blocks.  It is as if the image is represented with pixels that
-	are twice as wide and twice as tall.
+	<li><p> Nilai luminans konstan pada blok-blok <m>2\times2</m>.
+	Hal ini seolah-olah citra direpresentasikan dengan piksel yang
+	lebarnya dua kali lipat dan tingginya dua kali lipat.
 	</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We find that <m>\coords{\xvec}{\wcal} =
+	<li><p> Kita memperoleh <m>\coords{\xvec}{\wcal} =
 	\left[\begin{array}{c}
 	165 \\ 13.2 \\ -2.5 \\ 13.0 \\
 	\end{array}\right]
 	</m>.
 	</p></li>
 
-	<li><p> We have the approximation <m>\coords{\yvec}{\wcal} =
+	<li><p> Kita memiliki hampiran <m>\coords{\yvec}{\wcal} =
 	\left[\begin{array}{c} 165 \\ 13.2 \\ 0 \\ 0
 	\end{array}\right]
-	</m> and <m>\yvec=\left[\begin{array}{c}
+	</m> dan <m>\yvec=\left[\begin{array}{c}
 	178.2 \\ 178.2 \\ 151.8 \\ 151.8 \\
 	\end{array}\right]
 	</m>.
 	</p></li>
 
-	<li><p> The first two components are equal as are the last two
-	components.  Since we see no difference in these components,
-	we have lost the information that differentiates the
-	components on a small scale.
+	<li><p> Dua komponen pertama sama, demikian pula dua komponen
+	terakhir. Karena tidak terlihat perbedaan di antara komponen-komponen
+	tersebut, kita telah kehilangan informasi yang membedakan komponen
+	pada skala kecil.
 	</p></li>
 
-	<li><p> We find the wavelet coefficients
+	<li><p> Kita memperoleh koefisien wavelet
 	<md>
 	  \left[\begin{array}{rrrr}
 	  167 \amp -0.7 \amp -1.0 \amp 1.9 \\
@@ -764,7 +752,7 @@ print (approx_luminance.numerical_approx(digits=3))
 	</md>
 	</p></li>
 
-	<li><p> We find the approximate luminance values to be
+	<li><p> Kita memperoleh nilai luminans hampiran
 	<md>
 	  \left[\begin{array}{rrrr}
 	  177 \amp 177 \amp 170 \amp 170 \\
@@ -775,9 +763,9 @@ print (approx_luminance.numerical_approx(digits=3))
 	</md>
 	</p></li>
 
-	<li><p> The luminance values are constant on <m>2\times2</m>
-	blocks.  It is as if the image is represented with pixels that
-	are twice as wide and twice as tall.
+	<li><p> Nilai luminans konstan pada blok-blok <m>2\times2</m>.
+	Hal ini seolah-olah citra direpresentasikan dengan piksel yang
+	lebarnya dua kali lipat dan tingginya dua kali lipat.
 	</p></li>
       </ol></p>
     </solution>
@@ -786,16 +774,16 @@ print (approx_luminance.numerical_approx(digits=3))
   
   <exercise>
     <statement>
-      <p> In this section, we looked at the <m>RGB</m> and
-      <m>YC_bC_r</m> color models.  In this exercise, we will look at
-      the <m>HSV</m> color model where <m>H</m> is the hue, <m>S</m>
-      is the saturation, and <m>V</m> is the value of the color.  All
-      three quantities vary between 0 and 255.
+      <p> Dalam bagian ini, kita meninjau model warna <m>RGB</m> dan
+      <m>YC_bC_r</m>. Dalam latihan ini, kita akan meninjau model warna
+      <m>HSV</m>, dengan <m>H</m> sebagai rona, <m>S</m> sebagai
+      saturasi, dan <m>V</m> sebagai nilai warna. Ketiga besaran tersebut
+      bervariasi antara 0 dan 255.
       </p>
 
       <figure xml:id="js-hsv">
 	<caption>
-	  The <m>HSV</m> color model.
+	  Model warna <m>HSV</m>.
 	</caption>
 	
 	<interactive xml:id="interactive-hsv"
@@ -805,14 +793,14 @@ print (approx_luminance.numerical_approx(digits=3))
 			     jslibrary/hsv.js"
 		     preview="preview/hsv-preview.png">
           <shortdescription>
-            An interactive diagram to create colors by varying the
-            amount of hue, saturation, and value.
+            Diagram interaktif untuk membuat warna dengan mengubah
+            nilai rona, saturasi, dan nilai warna.
           </shortdescription>
           <description>
-            <p>An interactive diagram to explore the <m>HSV</m>
-            color model.  There are three sliders that allow the
-            reader to vary the quantities <m>H</m>, <m>S</m>, and
-            <m>V</m>.  The resulting color is then displayed.</p>
+            <p>Diagram interaktif untuk menjelajahi model warna
+            <m>HSV</m>. Terdapat tiga penggeser yang memungkinkan pembaca
+            mengubah besaran <m>H</m>, <m>S</m>, dan <m>V</m>. Warna
+            yang dihasilkan kemudian ditampilkan.</p>
           </description>
 	  <sbsgroup>
 	    <sidebyside width="58%">
@@ -823,19 +811,17 @@ print (approx_luminance.numerical_approx(digits=3))
 	  </sbsgroup>
 	  <instructions>
 	    <p>
-	      The diagram below enables you to vary the three
-	      parameters <m>H</m>, <m>S</m>, and <m>V</m> in the
-	      <m>HSV</m> color model.
+	      Diagram di bawah memungkinkan Anda mengubah ketiga parameter
+	      <m>H</m>, <m>S</m>, dan <m>V</m> dalam model warna
+	      <m>HSV</m>.
 	    </p>
 	  </instructions>
 	  <static>
 	    <sidebyside width="100%">
 	      <p>
-		There is an interactive diagram,
-		available at the bottom of the page <url
+		Terdapat diagram interaktif di bagian bawah halaman <url
 		href="http://gvsu.edu/s/0Jc"
-		visual="gvsu.edu/s/0Jc"/>, that
-		accompanies this exercise.
+		visual="gvsu.edu/s/0Jc"/> yang menyertai latihan ini.
 	      </p>
 	    </sidebyside>
 	    <sidebyside width="40%">
@@ -847,77 +833,72 @@ print (approx_luminance.numerical_approx(digits=3))
       
       <p><ol marker="a.">
 	<li><p>
-	  If you leave <m>S</m> and <m>V</m> at some fixed values,
-	  what happens when you change the value of <m>H</m>?
+	  Jika <m>S</m> dan <m>V</m> dipertahankan pada nilai tertentu,
+	  apa yang terjadi ketika Anda mengubah nilai <m>H</m>?
 	</p></li>
 
-	<li><p> Increase the value <m>V</m> to 255, which is on the
-	far right.  Describe what happens when you
-	vary the saturation <m>S</m> using a fixed hue <m>H</m> and
-	value <m>V</m>. </p></li>
+	<li><p> Naikkan nilai <m>V</m> hingga 255, yaitu posisi paling
+	kanan. Jelaskan apa yang terjadi ketika Anda mengubah saturasi
+	<m>S</m> dengan rona <m>H</m> dan nilai <m>V</m> tetap. </p></li>
 
-	<li><p> Describe what happens when <m>H</m> and <m>S</m> are
-	fixed and <m>V</m> varies.
+	<li><p> Jelaskan apa yang terjadi ketika <m>H</m> dan <m>S</m>
+	tetap, sedangkan <m>V</m> berubah.
 	</p></li>
 
-	<li><p> How can you create white in this color model?
+	<li><p> Bagaimana cara menghasilkan warna putih dalam model warna ini?
 	</p></li>
 
-	<li><p> How can you create black in this color model?
+	<li><p> Bagaimana cara menghasilkan warna hitam dalam model warna ini?
 	</p></li>
 
-	<li><p> Find an approximate range of hues that
-	correspond to blue. </p></li>
+	<li><p> Tentukan kisaran hampiran rona yang bersesuaian dengan
+	warna biru. </p></li>
 
-	<li><p> Find an approximate range of hues that
-	correspond to green. </p></li>
+	<li><p> Tentukan kisaran hampiran rona yang bersesuaian dengan
+	warna hijau. </p></li>
       </ol></p>
 
-      <p> The <m>YC_bC_r</m> color model concentrates the most
-      important visual information in the luminance coordinate, which
-      roughly measures the brightness of the color.  The other two
-      coordinates describe the hue of the color.  By contrast, the
-      <m>HSV</m> color model concentrates all the information about
-      the hue in the <m>H</m> coordinate.
+      <p> Model warna <m>YC_bC_r</m> memusatkan informasi visual yang
+      paling penting dalam koordinat luminans, yang secara kasar
+      mengukur kecerahan warna. Dua koordinat lainnya menjelaskan rona
+      warna. Sebaliknya, model warna <m>HSV</m> memusatkan seluruh
+      informasi tentang rona dalam koordinat <m>H</m>.
       </p>
 
-      <p> This is useful in computer vision applications.  For
-      instance, if we want a robot to detect a blue ball in its field
-      of vision, we can specify a range of hue values to search for.
-      If the lighting changes in the room, the saturation and value
-      may change, but the hue will not.  This increases the likelihood
-      that the robot will still detect the blue ball across a wide
-      range of lighting conditions.
+      <p> Hal ini berguna dalam aplikasi visi komputer. Sebagai contoh,
+      jika kita ingin robot mendeteksi bola biru dalam medan pandangnya,
+      kita dapat menentukan kisaran nilai rona yang perlu dicari. Jika
+      pencahayaan di ruangan berubah, saturasi dan nilai warna mungkin
+      berubah, tetapi ronanya tidak. Hal ini memperbesar kemungkinan
+      robot tetap mendeteksi bola biru dalam berbagai kondisi pencahayaan.
       </p>
 
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> The color changes but not the brightness. </p></li>
-	<li><p> The color appears more <q>washed out</q> with a low
-	saturation and appears more vibrant with a high
-	saturation. </p></li>
-	<li><p> The brightness changes. </p></li>
-	<li><p> Set the saturation <m>S=0</m> and the value
+	<li><p> Warnanya berubah, tetapi kecerahannya tidak. </p></li>
+	<li><p> Warna tampak lebih <q>pudar</q> ketika saturasinya rendah
+	dan tampak lebih hidup ketika saturasinya tinggi. </p></li>
+	<li><p> Kecerahannya berubah. </p></li>
+	<li><p> Tetapkan saturasi <m>S=0</m> dan nilai warna
 	<m>V=255</m>. </p></li>
 
-	<li><p> Set <m>S=V=0</m>. </p></li>
+	<li><p> Tetapkan <m>S=V=0</m>. </p></li>
 	<li><p> <m>128\leq H \leq 192</m>. </p></li>
 	<li><p> <m>64\leq H \leq 128</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The color changes but not the brightness. </p></li>
-	<li><p> The color appears more <q>washed out</q> with a low
-	saturation and appears more vibrant with a high
-	saturation. </p></li>
-	<li><p> The brightness changes. </p></li>
-	<li><p> Set the saturation <m>S=0</m> and the value
+	<li><p> Warnanya berubah, tetapi kecerahannya tidak. </p></li>
+	<li><p> Warna tampak lebih <q>pudar</q> ketika saturasinya rendah
+	dan tampak lebih hidup ketika saturasinya tinggi. </p></li>
+	<li><p> Kecerahannya berubah. </p></li>
+	<li><p> Tetapkan saturasi <m>S=0</m> dan nilai warna
 	<m>V=255</m>. </p></li>
 
-	<li><p> Set <m>S=V=0</m>. </p></li>
+	<li><p> Tetapkan <m>S=V=0</m>. </p></li>
 	<li><p> <m>128\leq H \leq 192</m>. </p></li>
 	<li><p> <m>64\leq H \leq 128</m>. </p></li>
       </ol></p>

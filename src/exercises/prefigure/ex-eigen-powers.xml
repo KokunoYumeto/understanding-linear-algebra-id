@@ -20,15 +20,15 @@
     </vector>
   </coordinates>
 
-  <annotations text="A basis of eigenvectors v one and v two, the coordinate system they define, and a vector x">
+  <annotations text="Basis vektor eigen v satu dan v dua, sistem koordinat yang didefinisikannya, serta sebuah vektor x">
     <annotation ref="group"
-                text="The coordinate system defined by the eigenvectors">
-      <annotation ref="v1" text="The eigenvector v one"/>
-      <annotation ref="v2" text="The eigenvector v two"/>
-      <annotation ref="grid" text="The coordinate system they define">
+                text="Sistem koordinat yang didefinisikan oleh vektor-vektor eigen">
+      <annotation ref="v1" text="Vektor eigen v satu"/>
+      <annotation ref="v2" text="Vektor eigen v dua"/>
+      <annotation ref="grid" text="Sistem koordinat yang didefinisikan oleh keduanya">
         <annotation ref="axes"/>
       </annotation>
     </annotation>
-    <annotation ref="x" text="The vector x"/>
+    <annotation ref="x" text="Vektor x"/>
   </annotations>
 </diagram>

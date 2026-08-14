@@ -16,10 +16,10 @@
     </transform>
   </coordinates>
 
-  <annotations text="The matrix transformation T rotates the standard vectors e one and e two by 45 degrees">
+  <annotations text="Transformasi matriks T merotasi vektor standar e satu dan e dua sebesar 45 derajat">
     <annotation ref="e1"
-                text="The vector T of e one is obtained by rotating e one by 45 degrees"/>
+                text="Vektor T dari e satu diperoleh dengan merotasi e satu sebesar 45 derajat"/>
     <annotation ref="e2"
-                text="The vector T of e two is obtained by rotating e two by 45 degrees"/>
+                text="Vektor T dari e dua diperoleh dengan merotasi e dua sebesar 45 derajat"/>
   </annotations>
 </diagram>

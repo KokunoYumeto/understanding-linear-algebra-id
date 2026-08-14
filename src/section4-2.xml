@@ -3,58 +3,58 @@
 <section xml:id="sec-eigen-find"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title> Finding eigenvalues and eigenvectors </title>
+  <title> Menentukan nilai eigen dan vektor eigen </title>
 
   <introduction>
-    <p> The last section introduced eigenvalues and eigenvectors,
-    presented the underlying geometric intuition behind their
-    definition, and demonstrated their use in understanding the
-    long-term behavior of certain systems.  We will now develop a
-    more algebraic understanding of eigenvalues and eigenvectors.  In
-    particular, we will find an algebraic method for determining the
-    eigenvalues and eigenvectors of a square matrix.  </p>
+    <p> Bagian sebelumnya memperkenalkan nilai eigen dan vektor eigen,
+    menyajikan intuisi geometris yang mendasari definisinya, serta
+    memperlihatkan penggunaannya untuk memahami perilaku jangka panjang
+    sistem-sistem tertentu. Sekarang kita akan mengembangkan pemahaman
+    yang lebih aljabaris mengenai nilai eigen dan vektor eigen. Secara
+    khusus, kita akan menemukan metode aljabaris untuk menentukan nilai
+    eigen dan vektor eigen suatu matriks persegi. </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration label="ula-preview-4-2">
       <introduction>
-        <p> Let's begin by reviewing some important ideas that we have
-        seen previously.</p>
+        <p> Mari kita mulai dengan meninjau kembali beberapa gagasan
+        penting yang telah kita jumpai sebelumnya.</p>
       </introduction>
 
       <task label="ula-preview-4-2-a">
         <statement>
-	  <p> Suppose that <m>A</m> is a square matrix and that
-	  the nonzero vector <m>\xvec</m> is a solution to
-	  the homogeneous equation <m>A\xvec = \zerovec</m>.  What can
-	  we conclude about the invertibility of <m>A</m>?  </p>
+	  <p> Misalkan <m>A</m> adalah matriks persegi dan vektor tak nol
+	  <m>\xvec</m> merupakan solusi persamaan homogen
+	  <m>A\xvec = \zerovec</m>. Apa yang dapat kita simpulkan tentang
+	  invertibilitas <m>A</m>? </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> The matrix cannot have a pivot position in every
-	  column so it is not invertible. </p>
+	  <p> Matriks tersebut tidak mungkin memiliki posisi pivot pada setiap
+	  kolom, sehingga tidak invertibel. </p>
         </solution>
       </task>
 
       <task label="ula-preview-4-2-b">
         <statement>
-	  <p> How does the determinant <m>\det(A)</m> tell us if
-	  there is a nonzero solution to the homogeneous equation
+	  <p> Bagaimana determinan <m>\det(A)</m> memberi tahu kita apakah
+	  terdapat solusi tak nol untuk persamaan homogen
 	  <m>A\xvec = \zerovec</m>? </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> If there is a nonzero solution to the homogeneous
-	  equation <m>A\xvec=\zerovec</m>, then <m>A</m> is not
-	  invertible so <m>\det(A) = 0</m>. </p>
+	  <p> Jika terdapat solusi tak nol untuk persamaan homogen
+	  <m>A\xvec=\zerovec</m>, maka <m>A</m> tidak invertibel, sehingga
+	  <m>\det(A) = 0</m>. </p>
         </solution>
       </task>
 
       <task label="ula-preview-4-2-c">
         <statement>
-	  <p> Suppose that
+	  <p> Misalkan
 	  <md>
 	    A = \left[\begin{array}{rrr}
 	    3 \amp -1 \amp 1 \\
@@ -62,24 +62,24 @@
 	    1 \amp 1 \amp 3 \\
 	    \end{array}\right]
 	    </md>.
-	    Find the determinant <m>\det(A)</m>.  What does this tell us
-	    about the solution space to the homogeneous equation <m>A\xvec
+	    Tentukan determinan <m>\det(A)</m>. Apa yang disampaikan hasil ini
+	    mengenai ruang solusi persamaan homogen <m>A\xvec
 	  = \zerovec</m>? </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We find that <m>\det(A) = 0</m> so there is a nonzero
-	  solution to the homogeneous equation. </p>
+	  <p> Kita memperoleh <m>\det(A) = 0</m>, sehingga terdapat solusi tak
+	  nol untuk persamaan homogen tersebut. </p>
         </solution>
       </task>
 
       <task label="ula-preview-4-2-d">
         <statement>
-	  <p> Find a basis for <m>\nul(A)</m>.</p>
+	  <p> Tentukan basis untuk <m>\nul(A)</m>.</p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> The reduced row echelon form of <m>A</m> is
+	  <p> Bentuk eselon baris tereduksi dari <m>A</m> adalah
 	  <md>
 	    \left[\begin{array}{rrr}
 	    1 \amp 0 \amp 1 \\
@@ -87,37 +87,37 @@
 	    0 \amp 0 \amp 0 \\
 	    \end{array}\right]
 	  </md>
-	  so the solution space to the homogeneous equation may be
-	  described parametrically as
-	  <m>x=x_3\threevec{-1}{-2}{1}</m>.  A basis for
-	  <m>\nul(A)</m> is therefore
+	  sehingga ruang solusi persamaan homogen tersebut dapat
+	  dideskripsikan secara parametrik sebagai
+	  <m>x=x_3\threevec{-1}{-2}{1}</m>. Oleh karena itu, basis untuk
+	  <m>\nul(A)</m> adalah
 	  <m>\threevec{-1}{-2}{1}</m>. </p>
         </solution>
       </task>
 
       <task label="ula-preview-4-2-e">
         <statement>
-	  <p> What is the relationship between the rank of a matrix
-	  and the dimension of its null space? </p>
+	  <p> Apa hubungan antara rank suatu matriks dan dimensi ruang
+	  nolnya? </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> If <m>A</m> is an <m>n\times n</m>
-	  matrix, then <m>\dim~\nul(A) = n-\rank(A)</m>. </p>
+	  <p> Jika <m>A</m> adalah matriks <m>n\times n</m>, maka
+	  <m>\dim~\nul(A) = n-\rank(A)</m>. </p>
         </solution>
       </task>
 
       <task component="rs-preview">
         <query label="ula-preview-4-2-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -125,8 +125,8 @@
       <task component="rs-preview"
             label="ula-preview-4-2-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -135,13 +135,14 @@
   </subsection>
 
   <subsection>
-    <title> The characteristic polynomial </title>
+    <title> Polinomial karakteristik </title>
 
-    <p> We will first see that the eigenvalues of a square matrix
-    appear as the roots of a particular polynomial.  To begin, notice
-    that we originally defined an eigenvector as a nonzero vector
-    <m>\vvec</m> that satisfies the equation <m>A\vvec =
-    \lambda\vvec</m>.  We will rewrite this as
+    <p> Pertama-tama, kita akan melihat bahwa nilai-nilai eigen suatu
+    matriks persegi muncul sebagai akar-akar polinomial tertentu.
+    Sebagai langkah awal, perhatikan bahwa mula-mula kita mendefinisikan
+    vektor eigen sebagai vektor tak nol <m>\vvec</m> yang memenuhi
+    persamaan <m>A\vvec = \lambda\vvec</m>. Kita tulis ulang persamaan
+    ini sebagai
     <md>
       \begin{aligned}
       A\vvec \amp {}={} \lambda\vvec \\
@@ -150,36 +151,35 @@
       (A-\lambda I)\vvec \amp {}={} \zerovec\text{.} \\
       \end{aligned}
     </md>
-    In other words, an eigenvector <m>\vvec</m> is a solution of the
-    homogeneous equation <m>(A-\lambda I)\vvec=\zerovec</m>.  This
-    puts us in the familiar territory explored in the next
-    activity.
+    Dengan kata lain, vektor eigen <m>\vvec</m> merupakan solusi
+    persamaan homogen <m>(A-\lambda I)\vvec=\zerovec</m>. Hal ini
+    membawa kita ke pokok bahasan yang telah dikenal dan akan ditelaah
+    dalam aktivitas berikut.
     </p>
 
     <activity>
       <statement>
-      <p> The eigenvalues of a square matrix are defined by the
-      condition that there be a nonzero solution to the homogeneous
-      equation <m>(A-\lambda I)\vvec=\zerovec</m>.
+      <p> Nilai-nilai eigen suatu matriks persegi ditentukan oleh syarat
+      bahwa terdapat solusi tak nol untuk persamaan homogen
+      <m>(A-\lambda I)\vvec=\zerovec</m>.
       <ol marker="a.">
-	<li><p> If there is a nonzero solution to the homogeneous
-	equation <m>(A-\lambda I)\vvec = \zerovec</m>, what can we
-	conclude about the invertibility of the matrix <m>A-\lambda
-	I</m>? </p></li>
+	<li><p> Jika terdapat solusi tak nol untuk persamaan homogen
+	<m>(A-\lambda I)\vvec = \zerovec</m>, apa yang dapat kita simpulkan
+	tentang invertibilitas matriks <m>A-\lambda I</m>? </p></li>
 
-	<li><p> If there is a nonzero solution to the homogeneous
-	equation <m>(A-\lambda I)\vvec = \zerovec</m>, what can we
-	conclude about the determinant <m>\det(A-\lambda I)</m>?
+	<li><p> Jika terdapat solusi tak nol untuk persamaan homogen
+	<m>(A-\lambda I)\vvec = \zerovec</m>, apa yang dapat kita simpulkan
+	tentang determinan <m>\det(A-\lambda I)</m>?
 	</p></li>
 
-	<li><p> Let's consider the matrix 
+	<li><p> Mari kita tinjau matriks
 	<md>
 	  A = \left[\begin{array}{rr}
 	  1 \amp 2 \\
 	  2 \amp 1 \\
 	  \end{array}\right]
 	</md>
-	from which we construct
+	yang darinya kita membentuk
 	<md>
 	  A-\lambda I =
 	  \left[\begin{array}{rr}
@@ -197,42 +197,42 @@
 	  2 \amp 1-\lambda \\
 	  \end{array}\right]
 	</md>.
-	Find the determinant <m>\det(A-\lambda I)</m>.  What kind of
-	equation do you obtain when we set this determinant to zero to
-	obtain <m>\det(A-\lambda I) = 0</m>? </p></li>
+	Tentukan determinan <m>\det(A-\lambda I)</m>. Jenis persamaan apa
+	yang Anda peroleh ketika determinan ini disamakan dengan nol sehingga
+	diperoleh <m>\det(A-\lambda I) = 0</m>? </p></li>
 
-	<li><p> Use the determinant you found in the previous part to
-	find the eigenvalues <m>\lambda</m> by solving the equation
-	<m>\det(A-\lambda I) = 0</m>.  We considered this matrix in
-	<xref ref="activity-eigen-geom"/> so we should find the same
-	eigenvalues for <m>A</m> that we found by reasoning
-	geometrically there. </p></li>
+	<li><p> Gunakan determinan yang Anda peroleh pada bagian sebelumnya
+	untuk menentukan nilai-nilai eigen <m>\lambda</m> dengan menyelesaikan
+	persamaan <m>\det(A-\lambda I) = 0</m>. Kita telah meninjau matriks
+	ini dalam <xref ref="activity-eigen-geom"/>, sehingga seharusnya kita
+	memperoleh nilai-nilai eigen <m>A</m> yang sama dengan yang diperoleh
+	melalui penalaran geometris di sana. </p></li>
 
-	<li><p> Consider the matrix
+	<li><p> Tinjau matriks
 	<m>A = \left[\begin{array}{rr}
 	2 \amp 1 \\
 	0 \amp 2 \\
 	\end{array}\right]
-	</m> and find its eigenvalues by solving the equation
+	</m> dan tentukan nilai-nilai eigennya dengan menyelesaikan persamaan
 	<m>\det(A-\lambda I) = 0</m>. </p></li>
 
-	<li><p> Consider the matrix
+	<li><p> Tinjau matriks
 	<m>A = \left[\begin{array}{rr}
 	0 \amp -1 \\
 	1 \amp 0 \\
 	\end{array}\right]
-	</m> and find its eigenvalues by solving the equation
+	</m> dan tentukan nilai-nilai eigennya dengan menyelesaikan persamaan
 	<m>\det(A-\lambda I) = 0</m>. </p></li>
 
-	<li><p> Find the eigenvalues of the triangular matrix
+	<li><p> Tentukan nilai-nilai eigen matriks segitiga
 	<m>
 	  \left[\begin{array}{rrr}
 	  3 \amp -1 \amp 4 \\
 	  0 \amp -2 \amp 3 \\
 	  0 \amp 0 \amp 1 \\
 	  \end{array}\right]
-	</m>.  What is generally true about the eigenvalues of a
-	triangular matrix? </p></li>
+	</m>. Secara umum, apa yang berlaku bagi nilai-nilai eigen suatu
+	matriks segitiga? </p></li>
       </ol>
       </p>
       </statement>
@@ -242,47 +242,46 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The matrix <m>A-\lambda I</m> cannot be invertible.
+		Matriks <m>A-\lambda I</m> tidak mungkin invertibel.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		It must be the case that <m>\det(A-\lambda I) = 0</m>.
+		Harus berlaku <m>\det(A-\lambda I) = 0</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We find that <m>\det(A-\lambda I) = \lambda^2 -
+		Kita memperoleh <m>\det(A-\lambda I) = \lambda^2 -
 		2\lambda - 3 = 0</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
 		<m>\lambda^2 - 2\lambda - 3= (\lambda-3)(\lambda+1) =
-		0</m> so we find eigenvalues <m>\lambda = 3</m> and
+		0</m>, sehingga kita memperoleh nilai eigen <m>\lambda = 3</m> dan
 		<m>\lambda = -1</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		For this matrix, we have <m>\det(A-\lambda I) =
-		(\lambda-2)^2=0</m> so there is one eigenvalue,
+		Untuk matriks ini, kita memiliki <m>\det(A-\lambda I) =
+		(\lambda-2)^2=0</m>, sehingga terdapat satu nilai eigen,
 		<m>\lambda = 2</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\det(A-\lambda I) = \lambda^2 + 1 = 0</m> so there
-		are complex eigenvalues, <m>\lambda = i</m> and
+		<m>\det(A-\lambda I) = \lambda^2 + 1 = 0</m>, sehingga
+		terdapat nilai-nilai eigen kompleks, <m>\lambda = i</m> dan
 		<m>\lambda = -i</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Because the determinant of a triangular matrix equals
-		the product of its diagonal entries, 
-		The eigenvalues are equal to the entries on the
-		diagonal.
+		Karena determinan matriks segitiga sama dengan hasil kali
+		entri-entri diagonalnya, nilai-nilai eigennya sama dengan
+		entri-entri pada diagonal.
 	      </p>
 	    </li>
 	  </ol>
@@ -290,27 +289,27 @@
       </solution>
     </activity>
 
-    <p> This activity demonstrates a technique that enables us to find
-    the eigenvalues of a square matrix <m>A</m>.  Since an eigenvalue
-    <m>\lambda</m> is a scalar for which the equation <m>(A-\lambda
-    I)\vvec = \zerovec</m> has a nonzero solution, it must be the case
-    that <m>A-\lambda I</m> is not invertible.  Therefore, its
-    determinant is zero.  This gives us the equation
+    <p> Aktivitas ini memperlihatkan teknik yang memungkinkan kita
+    menentukan nilai-nilai eigen matriks persegi <m>A</m>. Karena nilai
+    eigen <m>\lambda</m> adalah skalar yang membuat persamaan
+    <m>(A-\lambda I)\vvec = \zerovec</m> memiliki solusi tak nol, maka
+    <m>A-\lambda I</m> tidak invertibel. Oleh karena itu, determinannya
+    sama dengan nol. Dengan demikian, kita memperoleh persamaan
     <md>
       \det(A-\lambda I) = 0
     </md>
-    whose solutions are the eigenvalues of <m>A</m>.  This equation is
-    called the <em>characteristic equation</em> of <m>A</m>.
-    <idx> characteristic equation </idx>
+    yang solusi-solusinya merupakan nilai-nilai eigen <m>A</m>.
+    Persamaan ini disebut <em>persamaan karakteristik</em> dari <m>A</m>.
+    <idx> persamaan karakteristik </idx>
     </p>
 
     <example xml:id="example-eigenvalues-poly">
-      <p> If we write the characteristic equation for the matrix
+      <p> Jika kita menuliskan persamaan karakteristik untuk matriks
       <m> A = \left[\begin{array}{rr}
       -4 \amp 4 \\
       -12 \amp 10 \\
       \end{array}\right]
-      </m>, we see that
+      </m>, kita memperoleh
       <md>
 	\begin{aligned}
 	\det(A-\lambda I) \amp {}={} 0 \\
@@ -325,51 +324,50 @@
 	(\lambda-4)(\lambda-2) {}={} 0\text{.} \\
 	\end{aligned}
       </md>
-      This shows us that the eigenvalues are <m>\lambda = 4</m> and
+      Hal ini menunjukkan bahwa nilai-nilai eigennya adalah <m>\lambda = 4</m> dan
       <m>\lambda=2</m>.
       </p>
     </example>
   
-    <p> <idx> characteristic polynomial </idx>
-    In general, the expression <m>\det(A-\lambda I)</m> is a
-    polynomial in <m>\lambda</m>, which is called the
-    <em>characteristic polynomial</em> of <m>A</m>.  If <m>A</m> is an
-    <m>n\times n</m> matrix, the degree of the characteristic
-    polynomial is <m>n</m>.  For instance, if <m>A</m> is a
-    <m>2\times2</m> matrix, then <m>\det(A-\lambda I)</m> is a
-    quadratic polynomial; if <m>A</m> is a <m>3\times3</m> matrix,
-    then <m>\det(A-\lambda I)</m> is a cubic polynomial. </p>
+    <p> <idx> polinomial karakteristik </idx>
+    Secara umum, ekspresi <m>\det(A-\lambda I)</m> merupakan polinomial
+    dalam <m>\lambda</m> yang disebut <em>polinomial karakteristik</em>
+    dari <m>A</m>. Jika <m>A</m> adalah matriks <m>n\times n</m>, derajat
+    polinomial karakteristiknya adalah <m>n</m>. Sebagai contoh, jika
+    <m>A</m> adalah matriks <m>2\times2</m>, maka
+    <m>\det(A-\lambda I)</m> merupakan polinomial kuadrat; jika <m>A</m>
+    adalah matriks <m>3\times3</m>, maka <m>\det(A-\lambda I)</m>
+    merupakan polinomial kubik. </p>
 
     <p>
-      The matrix in <xref ref="example-eigenvalues-poly"/> has a
-      characteristic polynomial with two real and distinct roots.
-      This will not always be the case, as demonstrated in the next
-      two examples.
+      Matriks dalam <xref ref="example-eigenvalues-poly"/> memiliki
+      polinomial karakteristik dengan dua akar real yang berbeda. Hal
+      ini tidak selalu terjadi, sebagaimana diperlihatkan oleh dua
+      contoh berikut.
     </p>
 
     <example>
       <p>
-	Consider the matrix
+	Tinjau matriks
 	<m>A=\begin{bmatrix}
 	5 \amp -1\\
 	4 \amp 1 \\
 	\end{bmatrix}
-	</m>, whose characteristic equation is
+	</m>, yang persamaan karakteristiknya adalah
 	<md>
 	  \lambda^2 - 6\lambda + 9 = (\lambda-3)^2 = 0.
 	</md>
-	In this case, the characteristic polynomial has one real root,
-	which means that this matrix has a single real eigenvalue,
+	Dalam hal ini, polinomial karakteristik memiliki satu akar real,
+	yang berarti bahwa matriks ini memiliki satu nilai eigen real,
 	<m>\lambda = 3</m>. 
       </p>
     </example>
 
     <example>
-      <p> To find the eigenvalues of a triangular matrix, we remember
-      that the
-      determinant of a triangular matrix is the product of the entries
-      on the diagonal.  For instance, the following triangular matrix
-      has the characteristic equation
+      <p> Untuk menentukan nilai-nilai eigen suatu matriks segitiga,
+      ingatlah bahwa determinan matriks segitiga merupakan hasil kali
+      entri-entri pada diagonalnya. Sebagai contoh, matriks segitiga
+      berikut memiliki persamaan karakteristik
       <md>
 	\begin{aligned}
 	\det\left(
@@ -389,7 +387,7 @@
 	\amp {}={}(4-\lambda)(-2-\lambda)(3-\lambda) = 0\text{,}
 	\end{aligned}
       </md>
-      showing that the eigenvalues are the diagonal entries <m>\lambda =
+      yang menunjukkan bahwa nilai-nilai eigennya adalah entri-entri diagonal <m>\lambda =
       4,-2,3</m>. 
       </p>
     </example>
@@ -397,169 +395,169 @@
   </subsection>
 
   <subsection>
-    <title> Finding eigenvectors </title>
+    <title> Menentukan vektor eigen </title>
 
-    <p> Now that we can find the eigenvalues of a square matrix
-    <m>A</m> by solving the characteristic equation <m>\det(A-\lambda
-    I) = 0</m>, we will turn to the question of finding the
-    eigenvectors associated to an eigenvalue <m>\lambda</m>. 
-    The key, as before, is to note that an eigenvector is a nonzero
-    solution to the homogeneous equation <m>(A-\lambda I)\vvec =
-    \zerovec</m>.  In other words, the eigenvectors associated to an
-    eigenvalue <m>\lambda</m> form the null space <m>\nul(A-\lambda
-    I)</m>. </p>
+    <p> Setelah dapat menentukan nilai-nilai eigen matriks persegi
+    <m>A</m> dengan menyelesaikan persamaan karakteristik
+    <m>\det(A-\lambda I) = 0</m>, sekarang kita beralih ke persoalan
+    menentukan vektor-vektor eigen yang terkait dengan nilai eigen
+    <m>\lambda</m>. Kuncinya, seperti sebelumnya, adalah memperhatikan
+    bahwa vektor eigen merupakan solusi tak nol dari persamaan homogen
+    <m>(A-\lambda I)\vvec = \zerovec</m>. Dengan kata lain,
+    vektor-vektor eigen yang terkait dengan nilai eigen <m>\lambda</m>,
+    bersama dengan vektor nol, membentuk ruang nol
+    <m>\nul(A-\lambda I)</m>. </p>
 
-    <p> This shows that the eigenvectors associated to an eigenvalue
-    form a subspace of <m>\real^n</m>.  We will 
-    denote the subspace of eigenvectors of a matrix <m>A</m>
-    associated to the eigenvalue <m>\lambda</m> by
-    <m>E_\lambda</m> and note that
+    <p> Hal ini menunjukkan bahwa vektor-vektor eigen yang terkait
+    dengan suatu nilai eigen, bersama dengan vektor nol, membentuk
+    subruang dari <m>\real^n</m>. Kita akan menotasikan subruang yang
+    terdiri atas vektor-vektor eigen matriks <m>A</m> yang terkait dengan
+    nilai eigen <m>\lambda</m> beserta vektor nol sebagai
+    <m>E_\lambda</m>, dan memperhatikan bahwa
     <md>
       E_\lambda = \nul(A-\lambda I)
     </md>.
-    We say that <m>E_\lambda</m> is the <em>eigenspace</em> of
-    <m>A</m> associated 
-    to the eigenvalue <m>\lambda</m>.
-    <idx> eigenspace </idx>
+    Kita menyebut <m>E_\lambda</m> sebagai <em>ruang eigen</em> dari
+    <m>A</m> yang terkait dengan nilai eigen <m>\lambda</m>.
+    <idx> ruang eigen </idx>
     </p>
     
     <activity>
       <statement>
-      <p> In this activity, we will find the eigenvectors of a matrix
-      as the null space of the matrix <m>A-\lambda I</m>.
+      <p> Dalam aktivitas ini, kita akan menentukan vektor-vektor eigen
+      suatu matriks melalui ruang nol matriks <m>A-\lambda I</m>.
       <ol marker="a.">
-	<li><p> Let's begin with the matrix
+	<li><p> Mari kita mulai dengan matriks
 	<m>
 	  A = \left[\begin{array}{rr}
 	  1 \amp 2 \\
 	  2 \amp 1 \\
 	  \end{array}\right]
-	</m>.  We have seen that <m>\lambda = 3</m> is an eigenvalue.
-	Form the matrix <m>A-3I</m> and find a basis for the
-	eigenspace <m>E_3 = \nul(A-3I)</m>.
-	What is the dimension of this eigenspace?
-	For each of the basis vectors <m>\vvec</m>, verify
-	that <m>A\vvec = 3\vvec</m>. </p></li>
+	</m>. Kita telah melihat bahwa <m>\lambda = 3</m> merupakan nilai
+	eigen. Bentuklah matriks <m>A-3I</m> dan tentukan basis untuk ruang
+	eigen <m>E_3 = \nul(A-3I)</m>. Berapakah dimensi ruang eigen ini?
+	Untuk setiap vektor basis <m>\vvec</m>, verifikasikan bahwa
+	<m>A\vvec = 3\vvec</m>. </p></li>
 
-	<li><p> We also saw that <m>\lambda = -1</m> is an
-	eigenvalue.  Form the matrix <m>A-(-1)I</m> and find a basis
-	for the eigenspace <m>E_{-1}</m>.  What is the dimension of
-	this eigenspace? 
-	For each of the basis vectors
-	<m>\vvec</m>, verify that <m>A\vvec = -\vvec</m>. </p></li>
+	<li><p> Kita juga telah melihat bahwa <m>\lambda = -1</m> merupakan
+	nilai eigen. Bentuklah matriks <m>A-(-1)I</m> dan tentukan basis
+	untuk ruang eigen <m>E_{-1}</m>. Berapakah dimensi ruang eigen ini?
+	Untuk setiap vektor basis <m>\vvec</m>, verifikasikan bahwa
+	<m>A\vvec = -\vvec</m>. </p></li>
 
-	<li><p> Is it possible to form a basis of <m>\real^2</m>
-	consisting of eigenvectors of <m>A</m>? </p></li>
+	<li><p> Apakah mungkin membentuk basis untuk <m>\real^2</m> yang
+	terdiri atas vektor-vektor eigen <m>A</m>? </p></li>
 
-	<li><p> Now consider the matrix
+	<li><p> Sekarang tinjau matriks
 	<m>A = \left[\begin{array}{rr}
 	3 \amp 0 \\
 	0 \amp 3 \\
 	\end{array}\right]
-	</m>.  Write the characteristic equation for <m>A</m> and use
-	it to find the eigenvalues of <m>A</m>.  For each eigenvalue,
-	find a basis for its eigenspace <m>E_\lambda</m>.  Is it
-	possible to form a basis of <m>\real^2</m> consisting of
-	eigenvectors of <m>A</m>? </p></li>
+	</m>. Tuliskan persamaan karakteristik untuk <m>A</m> dan gunakan
+	persamaan itu untuk menentukan nilai-nilai eigen <m>A</m>. Untuk
+	setiap nilai eigen, tentukan basis untuk ruang eigennya
+	<m>E_\lambda</m>. Apakah mungkin membentuk basis untuk
+	<m>\real^2</m> yang terdiri atas vektor-vektor eigen <m>A</m>?
+	</p></li>
 
-	<li><p> Next, consider the matrix
+	<li><p> Selanjutnya, tinjau matriks
 	<m>A = \left[\begin{array}{rr}
 	2 \amp 1 \\
 	0 \amp 2 \\
 	\end{array}\right]
-	</m>.  Write the characteristic equation for <m>A</m> and use
-	it to find the eigenvalues of <m>A</m>.  For each eigenvalue,
-	find a basis for its eigenspace <m>E_\lambda</m>.  Is it
-	possible to form a basis of <m>\real^2</m> consisting of
-	eigenvectors of <m>A</m>? </p></li>
+	</m>. Tuliskan persamaan karakteristik untuk <m>A</m> dan gunakan
+	persamaan itu untuk menentukan nilai-nilai eigen <m>A</m>. Untuk
+	setiap nilai eigen, tentukan basis untuk ruang eigennya
+	<m>E_\lambda</m>. Apakah mungkin membentuk basis untuk
+	<m>\real^2</m> yang terdiri atas vektor-vektor eigen <m>A</m>?
+	</p></li>
 
-	<li><p> Finally, find the eigenvalues and eigenvectors of the
-	diagonal matrix  
+	<li><p> Terakhir, tentukan nilai-nilai eigen dan vektor-vektor eigen
+	dari matriks diagonal
 	<m>
 	  A = \left[\begin{array}{rr}
 	  4 \amp 0 \\
 	  0 \amp -1 \\
 	  \end{array}\right]
-	</m>.  Explain your result by considering the geometric effect
-	of the matrix transformation defined by <m>A</m>. </p></li>
+	</m>. Jelaskan hasil Anda dengan meninjau efek geometris transformasi
+	matriks yang didefinisikan oleh <m>A</m>. </p></li>
       </ol>
       </p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> We have
+	  <li><p> Kita memiliki
 	  <md>
 	    A - 3I =
 	    \mattwo{-2}{2}{2}{-2}
 	    \sim
 	    \mattwo{1}{-1}{0}{0}\text{.}
 	  </md>
-	  The null space <m>\nul(A-3I)</m> is one-dimensional with
-	  basis <m>\twovec{1}{1}</m>.
+	  Ruang nol <m>\nul(A-3I)</m> berdimensi satu dengan basis
+	  <m>\twovec{1}{1}</m>.
 	  </p></li>
 
-	  <li><p> We have
+	  <li><p> Kita memiliki
 	  <md>
 	    A - (-1)I =
 	    \mattwo{2}{2}{2}{2}
 	    \sim
 	    \mattwo{1}{1}{0}{0}\text{.}
 	  </md>
-	  The null space <m>\nul(A+I)</m> is one-dimensional with
-	  basis <m>\twovec{-1}{1}</m>.
+	  Ruang nol <m>\nul(A+I)</m> berdimensi satu dengan basis
+	  <m>\twovec{-1}{1}</m>.
 	  </p></li>
 
-	  <li><p> We can form a basis for <m>\real^2</m> consisting of
-	  eigenvectors of <m>A</m> by taking <m>\left\{\twovec{1}{1},
+	  <li><p> Kita dapat membentuk basis untuk <m>\real^2</m> yang
+	  terdiri atas vektor-vektor eigen <m>A</m> dengan mengambil <m>\left\{\twovec{1}{1},
 	  \twovec{-1}{1}\right\}</m>.
 	  </p></li>
 
-	  <li><p> The characteristic equation is <m>(3-\lambda)^2 =
-	  0</m>, which means that there is a single eigenvalue
-	  <m>\lambda=3</m>.  This eigenspace is two-dimensional with
-	  basis <m>\left\{\twovec{1}{0},\twovec{0}{1}\right\}</m>.  In
-	  this case, 
-	  we can form a basis for <m>\real^2</m> consisting of
-	  eigenvectors of <m>A</m>.
+	  <li><p> Persamaan karakteristiknya adalah <m>(3-\lambda)^2 =
+	  0</m>, yang berarti terdapat satu nilai eigen <m>\lambda=3</m>.
+	  Ruang eigen ini berdimensi dua dengan basis
+	  <m>\left\{\twovec{1}{0},\twovec{0}{1}\right\}</m>. Dalam hal ini,
+	  kita dapat membentuk basis untuk <m>\real^2</m> yang terdiri atas
+	  vektor-vektor eigen <m>A</m>.
 	  </p></li>
 
-	  <li><p> The characteristic equation is <m>(2-\lambda)^2 =
-	  0</m> so there is again a single eigenvalue
-	  <m>\lambda=2</m>.  In this case, the eigenspace is
-	  one-dimensional with basis vector <m>\twovec{1}{0}</m>.  It
-	  is not possible to form a basis for <m>\real^2</m>
-	  consisting of eigenvectors.
+	  <li><p> Persamaan karakteristiknya adalah <m>(2-\lambda)^2 =
+	  0</m>, sehingga kembali terdapat satu nilai eigen
+	  <m>\lambda=2</m>. Dalam hal ini, ruang eigennya berdimensi satu
+	  dengan vektor basis <m>\twovec{1}{0}</m>. Tidak mungkin membentuk
+	  basis untuk <m>\real^2</m> yang terdiri atas vektor-vektor eigen.
 	  </p></li>
 
-	  <li><p> We have eigenvectors <m>\twovec10</m> with
-	  associated eigenvector <m>\lambda=4</m> and <m>\twovec01</m>
-	  with associated eigenvector <m>\lambda=-1</m>.
+	  <li><p> Kita memiliki vektor eigen <m>\twovec10</m> dengan
+	  nilai eigen terkait <m>\lambda=4</m> dan <m>\twovec01</m>
+	  dengan nilai eigen terkait <m>\lambda=-1</m>.
 	  </p></li>
 	</ol></p>
       </solution>
 	    
     </activity>
 
-    <p> Once we find an eigenvalue of a matrix <m>A</m>, describing
-    the associated eigenspace <m>E_\lambda</m> amounts to the familiar
-    task of describing the null space <m>\nul(A-\lambda I)</m>.
+    <p> Setelah menemukan nilai eigen suatu matriks <m>A</m>,
+    mendeskripsikan ruang eigen terkait <m>E_\lambda</m> sama dengan
+    menjalankan tugas yang telah dikenal, yaitu mendeskripsikan ruang
+    nol <m>\nul(A-\lambda I)</m>.
     </p>
 
     <example>
       <p>
-	Revisiting the matrix
+	Dengan meninjau kembali matriks
 	<m> A = \left[\begin{array}{rr}
 	-4 \amp 4 \\
 	-12 \amp 10 \\
 	\end{array}\right]
-	</m> from <xref ref="example-eigenvalues-poly"/>, we recall
-	that we found eigenvalues <m>\lambda = 4</m> and <m>\lambda =
+	</m> dari <xref ref="example-eigenvalues-poly"/>, kita mengingat
+	bahwa kita memperoleh nilai eigen <m>\lambda = 4</m> dan <m>\lambda =
 	2</m>.
       </p>
 
       <p>
-	Considering the eigenvalue <m>\lambda = 4</m>, we have
+	Dengan meninjau nilai eigen <m>\lambda = 4</m>, kita memiliki
 	<md>
 	  A -4I =
 	  \begin{bmatrix}
@@ -572,27 +570,24 @@
 	  0 \amp 0 \\
 	  \end{bmatrix}.
 	</md>
-	Since the eigenvectors
-	<m>\vvec = \twovec{v_1}{v_2}</m> are the solutions of the
-	equation <m>(A-4I)\vvec=\zerovec</m>, we see that they
-	are determined by the single
-	equation <m>v_1-\frac12 v_2 = 0</m> or <m>v_1 =
-	\frac12v_2</m>.  Therefore the 
-	eigenvectors in <m>E_4</m> have the form
+	Karena vektor-vektor eigen <m>\vvec = \twovec{v_1}{v_2}</m>
+	merupakan solusi persamaan <m>(A-4I)\vvec=\zerovec</m>, kita melihat
+	bahwa vektor-vektor tersebut ditentukan oleh satu persamaan
+	<m>v_1-\frac12 v_2 = 0</m>, atau <m>v_1 = \frac12v_2</m>. Oleh karena
+	itu, vektor-vektor eigen dalam <m>E_4</m> berbentuk
 	<md>
 	  \vvec=\twovec{v_1}{v_2} = \ctwovec{\frac12 v_2}{v_2} =
 	  v_2\ctwovec{1/2}{1}.
 	</md>
-	In other words, <m>E_4</m> is a one-dimensional subspace of
-	<m>\real^2</m> with basis vector <m>\ctwovec{1/2}{1}</m> or 
-	basis vector <m>\twovec12</m>. 
-	In the same way, we find that a basis for the eigenspace
-	<m>E_2</m> is <m>\twovec23</m>.
+	Dengan kata lain, <m>E_4</m> merupakan subruang berdimensi satu dari
+	<m>\real^2</m> dengan vektor basis <m>\ctwovec{1/2}{1}</m>, atau
+	vektor basis <m>\twovec12</m>. Dengan cara yang sama, kita memperoleh
+	bahwa basis untuk ruang eigen <m>E_2</m> adalah <m>\twovec23</m>.
       </p>
 
       <p>
-	We note that, for this matrix, it is possible to construct a
-	basis of <m>\real^2</m> consisting of eigenvectors, namely,
+	Kita perhatikan bahwa untuk matriks ini, kita dapat membentuk basis
+	untuk <m>\real^2</m> yang terdiri atas vektor-vektor eigen, yaitu
 	<md>
 	  \bcal = \left\{\twovec12, \twovec23\right\}.
 	</md>
@@ -601,11 +596,11 @@
 
     <example>
       <p>
-	Consider the matrix <m>A=\begin{bmatrix}
+	Tinjau matriks <m>A=\begin{bmatrix}
 	1 \amp 1 \\
 	-1 \amp 3 \\
 	\end{bmatrix}
-	</m> whose characteristic equation is
+	</m> yang persamaan karakteristiknya adalah
 	<md>
 	  \det(A-\lambda I) = \lambda^2 - 4\lambda + 4 = (\lambda-2)^2
 	  =0.
@@ -613,10 +608,9 @@
       </p>
 
       <p>
-	There is a single eigenvalue <m>\lambda= 2</m>, and we find
-	that
+	Terdapat satu nilai eigen <m>\lambda= 2</m>, dan kita memperoleh
 	<md>
-	  A - 2\lambda = \begin{bmatrix}
+	  A - 2I = \begin{bmatrix}
 	  -1 \amp 1 \\
 	  -1 \amp 1 \\
 	  \end{bmatrix}
@@ -626,125 +620,124 @@
 	  0 \amp 0 \\
 	  \end{bmatrix}.
 	</md>
-	Therefore, the eigenspace <m>E_2 = \nul(A-2I)</m> is
-	one-dimensional with a basis vector <m>\twovec11</m>.
+	Oleh karena itu, ruang eigen <m>E_2 = \nul(A-2I)</m> berdimensi
+	satu dengan vektor basis <m>\twovec11</m>.
       </p>
     </example>
 
     <example>
       <p>
-	If <m>A=\begin{bmatrix}
+	Jika <m>A=\begin{bmatrix}
 	-1 \amp 0 \\
 	0 \amp -1 \\
 	\end{bmatrix}
-	</m>, then
+	</m>, maka
 	<md>
 	  \det(A - \lambda I) = (\lambda+1)^2 = 0,
 	</md>
-	which implies that there is a single eigenvalue
-	<m>\lambda=-1</m>.  We find that
+	yang menyiratkan bahwa terdapat satu nilai eigen
+	<m>\lambda=-1</m>. Kita memperoleh
 	<md>
 	  A-(-1)I = \begin{bmatrix}
 	  0 \amp 0 \\
 	  0 \amp 0 \\
 	  \end{bmatrix},
 	</md>
-	which says that every two-dimensional vector <m>\vvec</m>
-	satisfies <m>(A-(-1)I)\vvec = \zerovec</m>.  Therefore, every
-	vector is an eigenvector and so <m>E_{-1} =
-	\real^2</m>.  This eigenspace is two-dimensional.
+	yang menunjukkan bahwa setiap vektor berdimensi dua <m>\vvec</m>
+	memenuhi <m>(A-(-1)I)\vvec = \zerovec</m>. Oleh karena itu, setiap
+	vektor tak nol merupakan vektor eigen, sehingga <m>E_{-1} =
+	\real^2</m>. Ruang eigen ini berdimensi dua.
       </p>
 
       <p>
-	We can see this in another way.  The matrix transformation
-	defined by <m>A</m> rotates vectors by <m>180^\circ</m>, which
-	says that <m>A\xvec = -\xvec</m> for every vector
-	<m>\xvec</m>.  In other words, every two-dimensional vector is
-	an eigenvector with associated eigenvalue <m>\lambda=-1</m>.
+	Kita dapat melihat hal ini dengan cara lain. Transformasi matriks yang
+	didefinisikan oleh <m>A</m> merotasi vektor sebesar <m>180^\circ</m>,
+	yang berarti bahwa <m>A\xvec = -\xvec</m> untuk setiap vektor
+	<m>\xvec</m>. Dengan kata lain, setiap vektor tak nol berdimensi dua
+	merupakan vektor eigen dengan nilai eigen terkait
+	<m>\lambda=-1</m>.
       </p>
     </example>
 	
     <p>
-      These last two examples illustrate two types of behavior when
-      there is a single eigenvalue.  In one case, we are able to
-      construct a basis of <m>\real^2</m> using eigenvectors;  in the
-      other, we are not.  We will explore this behavior more in the
-      next subsection.
+      Dua contoh terakhir ini memperlihatkan dua jenis perilaku ketika
+      hanya terdapat satu nilai eigen. Dalam satu kasus, kita dapat
+      membentuk basis untuk <m>\real^2</m> menggunakan vektor-vektor
+      eigen; dalam kasus lainnya, kita tidak dapat melakukannya. Kita
+      akan menelaah perilaku ini lebih lanjut dalam subbagian berikut.
     </p>
     
     <assemblage>
-      <title> A check on our work </title>
+      <title> Pemeriksaan hasil kerja kita </title>
 
-      <p> When finding eigenvalues and their associated
-      eigenvectors in this way, we first find eigenvalues
-      <m>\lambda</m> by solving the characteristic equation.  If
-      <m>\lambda</m> is a solution to the characteristic equation,
-      then <m>A-\lambda I</m> is not invertible and, consequently, 
-      <m>A-\lambda I</m> must contain a row
-      without a pivot position.</p>
+      <p> Ketika menentukan nilai-nilai eigen dan vektor-vektor eigen
+      terkait dengan cara ini, pertama-tama kita menentukan nilai eigen
+      <m>\lambda</m> dengan menyelesaikan persamaan karakteristik. Jika
+      <m>\lambda</m> merupakan solusi persamaan karakteristik, maka
+      <m>A-\lambda I</m> tidak invertibel. Akibatnya, <m>A-\lambda I</m>
+      harus memuat baris tanpa posisi pivot.</p>
 
-      <p> This serves as a check on our work.  If we row reduce
-      <m>A-\lambda I</m> and find the identity matrix, then we have
-      made an error either in solving the characteristic equation or
-      in finding <m>\nul(A-\lambda I)</m>.
+      <p> Hal ini berfungsi sebagai pemeriksaan hasil kerja kita. Jika
+      kita mereduksi baris <m>A-\lambda I</m> dan memperoleh matriks
+      identitas, berarti kita telah membuat kesalahan, baik ketika
+      menyelesaikan persamaan karakteristik maupun ketika menentukan
+      <m>\nul(A-\lambda I)</m>.
       </p>
     </assemblage>
     
   </subsection>
 
   <subsection>
-    <title> The characteristic polynomial and the dimension of
-    eigenspaces </title> 
+    <title> Polinomial karakteristik dan dimensi ruang eigen </title>
 
-    <p> Given a square
-    <m>n\times n</m> matrix <m>A</m>, we saw in the previous section
-    the value of being able to express any vector in <m>\real^n</m> as
-    a linear 
-    combination of eigenvectors of <m>A</m>.  For this reason, 
-    <xref ref="question-eigen-basis" /> asks 
-    when we can construct a basis of <m>\real^n</m> consisting of
-    eigenvectors.  We will explore this question more fully now. </p>
+    <p> Untuk suatu matriks persegi <m>n\times n</m> <m>A</m>, pada
+    bagian sebelumnya kita telah melihat manfaat dari kemampuan
+    menyatakan sembarang vektor dalam <m>\real^n</m> sebagai kombinasi
+    linear vektor-vektor eigen <m>A</m>. Oleh karena itu, <xref
+    ref="question-eigen-basis" /> menanyakan kapan kita dapat membentuk
+    basis untuk <m>\real^n</m> yang terdiri atas vektor-vektor eigen.
+    Sekarang kita akan menelaah pertanyaan ini secara lebih lengkap. </p>
 
-    <p> As we saw above, the eigenvalues of <m>A</m> are the solutions
-    of the characteristic equation <m>\det(A-\lambda I) = 0</m>.  The
-    examples we have considered demonstrate some different types of
-    behavior. For instance, we have seen the characteristic equations 
+    <p> Seperti yang telah kita lihat, nilai-nilai eigen <m>A</m>
+    merupakan solusi persamaan karakteristik
+    <m>\det(A-\lambda I) = 0</m>. Contoh-contoh yang telah kita tinjau
+    memperlihatkan beberapa jenis perilaku yang berbeda. Sebagai contoh,
+    kita telah melihat persamaan-persamaan karakteristik
     <ul>
       <li>
 	<p>
-	  <m>(4-\lambda)(-2-\lambda)(3-\lambda) = 0</m>, which has
-	  real and distinct roots,
+	  <m>(4-\lambda)(-2-\lambda)(3-\lambda) = 0</m>, yang memiliki
+	  akar-akar real yang berbeda,
 	</p>
       </li>
       <li>
 	<p>
-	  <m>(2-\lambda)^2 = 0</m>, which has repeated roots, and
+	  <m>(2-\lambda)^2 = 0</m>, yang memiliki akar berulang, dan
 	</p>
       </li>
       <li>
 	<p>
-	  <m>\lambda^2 +1 = (i-\lambda)(-i-\lambda) = 0</m>, which has
-	  complex roots.
+	  <m>\lambda^2 +1 = (i-\lambda)(-i-\lambda) = 0</m>, yang memiliki
+	  akar-akar kompleks.
 	</p>
       </li>
     </ul>
     </p>
 
     <p>
-      If <m>A</m> is an <m>n\times n</m> matrix, then the
-      characteristic polynomial is a degree <m>n</m> polynomial, and
-      this means that it has <m>n</m> roots.  Therefore, the
-      characteristic equation can be written as
+      Jika <m>A</m> adalah matriks <m>n\times n</m>, maka polinomial
+      karakteristiknya berderajat <m>n</m>, yang berarti bahwa polinomial
+      itu memiliki <m>n</m> akar. Oleh karena itu, persamaan
+      karakteristik dapat dituliskan sebagai
       <md>
 	\det(A-\lambda I) = (\lambda_1 -
 	\lambda)(\lambda_2-\lambda)\ldots(\lambda_n-\lambda) = 0
       </md>
-      giving eigenvalues <m>\lambda_1,
-      \lambda_2,\ldots,\lambda_n</m>.  As we have seen, some of the
-      eigenvalues may be complex.  Moreover, some of the eigenvalues
-      may appear in this list more than once.
-      However, we can always write the
-      characteristic equation in the form
+      yang memberikan nilai-nilai eigen <m>\lambda_1,
+      \lambda_2,\ldots,\lambda_n</m>. Seperti yang telah kita lihat,
+      beberapa nilai eigen mungkin kompleks. Selain itu, beberapa nilai
+      eigen mungkin muncul lebih dari sekali dalam daftar ini. Namun,
+      kita selalu dapat menuliskan persamaan karakteristik dalam bentuk
       <md>
 	(\lambda_1-\lambda)^{m_1}
 	(\lambda_2-\lambda)^{m_2}
@@ -752,52 +745,50 @@
 	(\lambda_p-\lambda)^{m_p}
 	= 0.
       </md>
-      The number of times that
-      <m>\lambda_j - \lambda</m> appears as a factor in the
-      characteristic polynomial, is called the <em>multiplicity</em>
-      of the eigenvalue <m>\lambda_j</m>.
-      <idx> multiplicity </idx>
+      Banyaknya kemunculan <m>\lambda_j - \lambda</m> sebagai faktor
+      dalam polinomial karakteristik disebut <em>multiplisitas</em>
+      nilai eigen <m>\lambda_j</m>.
+      <idx> multiplisitas </idx>
     </p>
 
     <example>
       <statement>
-	<p> We have seen that the matrix
+	<p> Kita telah melihat bahwa matriks
 	<m>A = \left[\begin{array}{rr}
 	1 \amp 1 \\
 	-1 \amp 3 \\
 	\end{array}\right]
-	</m> has the characteristic equation <m>(2-\lambda)^2 =
-	0</m>.  This matrix has a single eigenvalue
-	<m>\lambda = 2</m>, which has multiplicity <m>2</m>. </p>
+	</m> memiliki persamaan karakteristik <m>(2-\lambda)^2 =
+	0</m>. Matriks ini memiliki satu nilai eigen <m>\lambda = 2</m>
+	dengan multiplisitas <m>2</m>. </p>
       </statement>
     </example>
 
     <example>
       <statement>
-	<p> If a matrix has the characteristic equation
+	<p> Jika suatu matriks memiliki persamaan karakteristik
 	<md>
 	  (4-\lambda)^2(-5-\lambda)(1-\lambda)^7(3-\lambda)^2 = 0
 	</md>,
-	then that matrix has four eigenvalues:  <m>\lambda=4</m>
-	having multiplicity 2; <m>\lambda=-5</m> having multiplicity
-	1; <m>\lambda=1</m> having multiplicity 7; and <m>\lambda=3</m>
-	having multiplicity 2.  The degree of the characteristic
-	polynomial is the sum of the multiplicities <m>2+1+7+2 =
-	12</m> so this matrix must be a <m>12\times12</m>
-	matrix. </p>
+	maka matriks tersebut memiliki empat nilai eigen: <m>\lambda=4</m>
+	dengan multiplisitas 2; <m>\lambda=-5</m> dengan multiplisitas 1;
+	<m>\lambda=1</m> dengan multiplisitas 7; dan <m>\lambda=3</m> dengan
+	multiplisitas 2. Derajat polinomial karakteristik adalah jumlah
+	multiplisitasnya, yaitu <m>2+1+7+2 = 12</m>, sehingga matriks ini
+	harus berukuran <m>12\times12</m>. </p>
       </statement>
     </example>
 
-    <p> The multiplicities of the eigenvalues are important because
-    they influence the dimension of the eigenspaces.  We know that the
-    dimension of an eigenspace must be at least one; the following
-    proposition also tells us the dimension of an eigenspace can be no
-    larger than the multiplicity of its associated eigenvalue. </p>
+    <p> Multiplisitas nilai-nilai eigen penting karena memengaruhi
+    dimensi ruang-ruang eigen. Kita mengetahui bahwa dimensi ruang eigen
+    sekurang-kurangnya satu; proposisi berikut juga menyatakan bahwa
+    dimensi ruang eigen tidak dapat melebihi multiplisitas nilai eigen
+    yang terkait dengannya. </p>
 
     <proposition xml:id="prop-eigen-basis" >
       <statement>
-	<p> If <m>\lambda</m> is a real eigenvalue of the matrix
-	<m>A</m> with multiplicity <m>m</m>, then
+	<p> Jika <m>\lambda</m> merupakan nilai eigen real matriks <m>A</m>
+	dengan multiplisitas <m>m</m>, maka
 	<md>
 	  1 \leq \dim~E_\lambda \leq m
 	  </md>.
@@ -807,14 +798,14 @@
 
     <example>
       <statement>
-	<p> The diagonal matrix
+	<p> Matriks diagonal
 	<m>\left[\begin{array}{rr}
 	-1 \amp 0 \\
 	0 \amp -1 \\
 	\end{array}\right]
-	</m> has the characteristic equation <m>(-1-\lambda)^2 =
-	0</m>.  There is a single eigenvalue <m>\lambda = -1</m> having
-	multiplicity <m>m = 2</m>, and we saw earlier that
+	</m> memiliki persamaan karakteristik <m>(-1-\lambda)^2 =
+	0</m>. Terdapat satu nilai eigen <m>\lambda = -1</m> dengan
+	multiplisitas <m>m = 2</m>, dan sebelumnya kita telah melihat bahwa
 	<m>\dim E_{-1} = 2 \leq m = 2</m>.
 	</p>
       </statement>
@@ -822,16 +813,15 @@
 
     <example>
       <statement>
-	<p>The matrix
+	<p>Matriks
 	<m>\left[\begin{array}{rr}
 	1 \amp 1 \\
 	-1 \amp 3 \\
 	\end{array}\right]
-	</m> has the characteristic equation <m>(2-\lambda)^2 =
-	0</m>.  This tells us that there is a single eigenvalue <m>\lambda =
-	2</m> having 
-	multiplicity <m>m = 2</m>.  In contrast with the previous
-	example, we have
+	</m> memiliki persamaan karakteristik <m>(2-\lambda)^2 =
+	0</m>. Hal ini menunjukkan bahwa terdapat satu nilai eigen
+	<m>\lambda = 2</m> dengan multiplisitas <m>m = 2</m>. Berbeda dengan
+	contoh sebelumnya, kita memiliki
 	<m>\dim~ E_2 = 1 \leq m = 2</m>.
 	</p>
       </statement>
@@ -839,36 +829,36 @@
 
     <example>
       <statement>
-	<p> We saw earlier that the matrix
+	<p> Sebelumnya kita telah melihat bahwa matriks
 	<m>
 	  \left[\begin{array}{rrr}
 	  4 \amp 2 \amp 3 \\
 	  0 \amp -2 \amp -1 \\
 	  0 \amp 0 \amp 3 \\
 	  \end{array}\right]
-	</m> has the characteristic equation
+	</m> memiliki persamaan karakteristik
 	<md>(4-\lambda)(-2-\lambda)(3-\lambda)=0</md>.
-	There are three eigenvalues <m>\lambda=3,-2,1</m> each having
-	multiplicity <m>1</m>.  By the proposition, we are guaranteed
-	that the dimension of each eigenspace is <m>1</m>;  that is,
+	Terdapat tiga nilai eigen <m>\lambda=4,-2,3</m>, masing-masing dengan
+	multiplisitas <m>1</m>. Berdasarkan proposisi tersebut, dimensi setiap
+	ruang eigen dijamin sama dengan <m>1</m>; yaitu,
 	<md>
-	  \dim E_3 = \dim E_{-2} = \dim E_1 = 1
+	  \dim E_4 = \dim E_{-2} = \dim E_3 = 1
 	</md>.
-	It turns out that this is enough to guarantee that there is a
-	basis of <m>\real^3</m> consisting of eigenvectors. </p>
+	Ternyata hal ini cukup untuk menjamin adanya basis untuk
+	<m>\real^3</m> yang terdiri atas vektor-vektor eigen. </p>
       </statement>
     </example>
 
     <example>
       <statement>
-	<p> If a <m>12\times12</m> matrix has the characteristic
-	equation 
+	<p> Jika suatu matriks <m>12\times12</m> memiliki persamaan
+	karakteristik
 	<md>
 	  (4-\lambda)^2(-5-\lambda)(1-\lambda)^7(3-\lambda)^2 = 0
 	</md>,
-	we know there are four eigenvalues <m>\lambda=4,-5,1,3</m>.
-	Without more information, all we can say about the dimensions
-	of the eigenspaces is 
+	kita mengetahui bahwa terdapat empat nilai eigen
+	<m>\lambda=4,-5,1,3</m>. Tanpa informasi tambahan, yang dapat kita
+	nyatakan mengenai dimensi ruang-ruang eigennya hanyalah
 	<md>
 	  \begin{aligned}
 	  1 \leq \dim E_4 \amp {}\leq{} 2 \\
@@ -877,129 +867,128 @@
 	  1 \leq \dim E_3 \amp {}\leq{} 2\text{.} \\
 	  \end{aligned}
 	</md>
-	We can guarantee that <m>\dim E_{-5} = 1</m>, but we cannot be
-	more specific about the dimensions of the other eigenspaces.
+	Kita dapat menjamin bahwa <m>\dim E_{-5} = 1</m>, tetapi tidak dapat
+	menentukan dimensi ruang-ruang eigen lainnya secara lebih spesifik.
 	</p>
       </statement>
     </example>
 
-    <p> Fortunately, if we have an <m>n\times n</m> matrix, it frequently
-    happens that the characteristic equation has the form
+    <p> Untungnya, jika kita memiliki matriks <m>n\times n</m>, sering
+    kali persamaan karakteristiknya berbentuk
     <md>
       (\lambda_1-\lambda)
       (\lambda_2-\lambda)
       \ldots
       (\lambda_n-\lambda) = 0
     </md>
-    where there are <m>n</m> distinct real eigenvalues, each of which
-    has multiplicity <m>1</m>.  In this case, the dimension of each of
-    the eigenspaces <m>\dim E_{\lambda_j} = 1</m>.  With a little
-    work, it can be seen that choosing a basis vector <m>\vvec_j</m> for
-    each of the eigenspaces produces a basis for <m>\real^n</m>.  We
-    therefore have the following proposition. </p>
+    dengan <m>n</m> nilai eigen real yang berbeda, masing-masing
+    bermultiplisitas <m>1</m>. Dalam hal ini, dimensi setiap ruang eigen
+    adalah <m>\dim E_{\lambda_j} = 1</m>. Dengan sedikit usaha, dapat
+    dilihat bahwa memilih satu vektor basis <m>\vvec_j</m> dari setiap
+    ruang eigen menghasilkan basis untuk <m>\real^n</m>. Oleh karena itu,
+    kita memiliki proposisi berikut. </p>
 
     <proposition>
       <statement>
-	<p> If <m>A</m> is an <m>n\times n</m> matrix having <m>n</m>
-	distinct real eigenvalues, then there is a basis of <m>\real^n</m>
-	consisting of eigenvectors of <m>A</m>.</p>
+	<p> Jika <m>A</m> adalah matriks <m>n\times n</m> yang memiliki
+	<m>n</m> nilai eigen real yang berbeda, maka terdapat basis untuk
+	<m>\real^n</m> yang terdiri atas vektor-vektor eigen <m>A</m>.</p>
       </statement>
     </proposition>
 
-    <p> This proposition provides one answer to our <xref
-    ref="question-eigen-basis" />.  The next activity explores this
-    question further. </p>
+    <p> Proposisi ini memberikan salah satu jawaban atas <xref
+    ref="question-eigen-basis" />. Aktivitas berikut menelaah pertanyaan
+    ini lebih lanjut. </p>
 	
     <activity>
       <statement>
       <p>
 	<ol marker="a.">
-	  <li><p> Identify the eigenvalues, and their multiplicities,
-	  of an <m>n\times n</m>
-	  matrix whose characteristic polynomial is
-	  <m>(2-\lambda)^3(-3-\lambda)^{10}(5-\lambda)</m>.  What can you
-	  conclude about the dimensions of the eigenspaces?  What is the
-	  shape of the matrix?  Do you have enough information to
-	  guarantee that there is a basis of <m>\real^n</m> consisting
-	  of eigenvectors? </p></li>
+	  <li><p> Identifikasikan nilai-nilai eigen beserta multiplisitasnya
+	  dari matriks <m>n\times n</m> yang polinomial karakteristiknya
+	  adalah <m>(2-\lambda)^3(-3-\lambda)^{10}(5-\lambda)</m>. Apa yang
+	  dapat Anda simpulkan tentang dimensi ruang-ruang eigennya? Berapa
+	  ukuran matriks tersebut? Apakah Anda memiliki cukup informasi untuk
+	  menjamin adanya basis untuk <m>\real^n</m> yang terdiri atas
+	  vektor-vektor eigen? </p></li>
 
-	  <li><p> Find the eigenvalues of 
+	  <li><p> Tentukan nilai-nilai eigen dari
 	  <m>
 	    \left[\begin{array}{rr}
 	    0 \amp -1 \\
 	    4 \amp -4 \\
 	    \end{array}\right]
-	  </m> and state their multiplicities.  Can you find a basis
-	  of <m>\real^2</m> consisting of eigenvectors of this matrix?
+	  </m> dan nyatakan multiplisitasnya. Dapatkah Anda menentukan basis
+	  untuk <m>\real^2</m> yang terdiri atas vektor-vektor eigen matriks ini?
 	  </p></li>
 	  
-	  <li><p> Consider the matrix
+	  <li><p> Tinjau matriks
 	  <m>A =
 	  \left[\begin{array}{rrr}
 	  -1 \amp 0 \amp 2 \\
 	  -2 \amp -2 \amp -4 \\
 	  0 \amp 0 \amp -2 \\
 	  \end{array}\right]
-	  </m> whose characteristic equation is
+	  </m> yang persamaan karakteristiknya adalah
 	  <md>
 	    (-2-\lambda)^2(-1-\lambda) = 0
 	  </md>.
 	  <ol marker="1.">
-	    <li><p> Identify the eigenvalues and their
-	    multiplicities. </p></li>
+	    <li><p> Identifikasikan nilai-nilai eigen beserta
+	    multiplisitasnya. </p></li>
 
-	    <li><p> For each eigenvalue <m>\lambda</m>, find a basis
-	    of the eigenspace <m>E_\lambda</m> and state its
-	    dimension. </p></li>
+	    <li><p> Untuk setiap nilai eigen <m>\lambda</m>, tentukan basis
+	    untuk ruang eigen <m>E_\lambda</m> dan nyatakan dimensinya.
+	    </p></li>
 
-	    <li><p> Is there a basis of <m>\real^3</m> consisting of
-	    eigenvectors of <m>A</m>?</p></li>
+	    <li><p> Apakah terdapat basis untuk <m>\real^3</m> yang terdiri
+	    atas vektor-vektor eigen <m>A</m>?</p></li>
 	  </ol></p></li>
 
-	  <li><p> Now consider the matrix
+	  <li><p> Sekarang tinjau matriks
 	  <m> A =
 	  \left[\begin{array}{rrr}
 	  -5 \amp -2 \amp -6 \\
 	  -2 \amp -2 \amp -4 \\
 	  2 \amp 1 \amp 2 \\
 	  \end{array}\right]
-	  </m> whose characteristic equation is also
+	  </m> yang persamaan karakteristiknya juga
 	  <md>
 	    (-2-\lambda)^2(-1-\lambda) = 0
 	  </md>.
 	  <ol marker="1.">
-	    <li><p> Identify the eigenvalues and their
-	    multiplicities. </p></li>
+	    <li><p> Identifikasikan nilai-nilai eigen beserta
+	    multiplisitasnya. </p></li>
 
-	    <li><p> For each eigenvalue <m>\lambda</m>, find a basis
-	    of the eigenspace <m>E_\lambda</m> and state its
-	    dimension. </p></li>
+	    <li><p> Untuk setiap nilai eigen <m>\lambda</m>, tentukan basis
+	    untuk ruang eigen <m>E_\lambda</m> dan nyatakan dimensinya.
+	    </p></li>
 
-	    <li><p> Is there a basis of <m>\real^3</m> consisting of
-	    eigenvectors of <m>A</m>?</p></li>
+	    <li><p> Apakah terdapat basis untuk <m>\real^3</m> yang terdiri
+	    atas vektor-vektor eigen <m>A</m>?</p></li>
 	  </ol></p></li>
 
-	  <li><p> Consider the matrix
+	  <li><p> Tinjau matriks
 	  <m>A = 
 	  \left[\begin{array}{rrr}
 	  -5 \amp -2 \amp -6 \\
 	  4 \amp 1 \amp 8 \\
 	  2 \amp 1 \amp 2 \\
 	  \end{array}\right]
-	  </m> whose characteristic equation is 
+	  </m> yang persamaan karakteristiknya adalah
 	  <md>
 	    (-2-\lambda)(1-\lambda)(-1-\lambda) = 0
 	  </md>.
 	  <ol marker="1.">
-	    <li><p> Identify the eigenvalues and their
-	    multiplicities. </p></li>
+	    <li><p> Identifikasikan nilai-nilai eigen beserta
+	    multiplisitasnya. </p></li>
 
-	    <li><p> For each eigenvalue <m>\lambda</m>, find a basis
-	    of the eigenspace <m>E_\lambda</m> and state its
-	    dimension. </p></li>
+	    <li><p> Untuk setiap nilai eigen <m>\lambda</m>, tentukan basis
+	    untuk ruang eigen <m>E_\lambda</m> dan nyatakan dimensinya.
+	    </p></li>
 
-	    <li><p> Is there a basis of <m>\real^3</m> consisting of
-	    eigenvectors of <m>A</m>?</p></li>
+	    <li><p> Apakah terdapat basis untuk <m>\real^3</m> yang terdiri
+	    atas vektor-vektor eigen <m>A</m>?</p></li>
 	  </ol></p></li>
 	  
 	</ol>
@@ -1008,10 +997,10 @@
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> There are three eigenvalues, <m>\lambda=2</m> has
-	  multiplicity <m>3</m>, <m>\lambda=-3</m> has multiplicity
-	  <m>10</m>, and <m>\lambda=5</m> has multiplicity <m>1</m>.
-	  We know that
+	  <li><p> Terdapat tiga nilai eigen: <m>\lambda=2</m> memiliki
+	  multiplisitas <m>3</m>, <m>\lambda=-3</m> memiliki multiplisitas
+	  <m>10</m>, dan <m>\lambda=5</m> memiliki multiplisitas <m>1</m>.
+	  Kita mengetahui bahwa
 	  <md>
 	  \begin{aligned}
 	  1 \leq \dim E_2 \amp {}\leq{} 3 \\
@@ -1019,79 +1008,77 @@
 	  1 \leq \dim E_5 \amp {}\leq{} 1\text{.} \\
 	  \end{aligned}
 	  </md>
-	  We can guarantee that <m>\dim E_{5} = 1</m>, but we can say
-	  nothing further about the other two eigenspaces.
+	  Kita dapat menjamin bahwa <m>\dim E_{5} = 1</m>, tetapi tidak dapat
+	  menyatakan apa pun lebih lanjut mengenai dua ruang eigen lainnya.
 	</p>
 
-	<p> The dimension of the matrix is <m>14\times14</m> since the
-	degree of the characteristic polynomial is <m>14</m>.  We
-	cannot guarantee that we can form a basis for
-	<m>\real^{14}</m> consisting of eigenvectors, however.
+	<p> Ukuran matriks tersebut adalah <m>14\times14</m> karena derajat
+	polinomial karakteristiknya adalah <m>14</m>. Namun, kita tidak dapat
+	menjamin bahwa kita dapat membentuk basis untuk <m>\real^{14}</m>
+	yang terdiri atas vektor-vektor eigen.
 	  </p></li>
 
-	  <li><p> There is one eigenvalue <m>\lambda=-2</m> having
-	  multiplicity two.  Because the eigenspace <m>E_{-2}</m> is
-	  one-dimensional, however, we cannot find a basis for
-	  <m>\real^2</m> consisting of eigenvectors of <m>A</m>.
+	  <li><p> Terdapat satu nilai eigen <m>\lambda=-2</m> dengan
+	  multiplisitas dua. Namun, karena ruang eigen <m>E_{-2}</m>
+	  berdimensi satu, kita tidak dapat menentukan basis untuk
+	  <m>\real^2</m> yang terdiri atas vektor-vektor eigen <m>A</m>.
 	  </p></li>
 
-	  <li><p> For the <m>3\times3</m> matrix <m>A</m>,
+	  <li><p> Untuk matriks <m>3\times3</m> <m>A</m>,
 	  <ol marker="1.">
-	    <li><p> We have eigenvalues <m>\lambda=-2</m> with
-	    multiplicity <m>2</m> and <m>\lambda=-1</m> with multiplicity
+	    <li><p> Kita memiliki nilai eigen <m>\lambda=-2</m> dengan
+	    multiplisitas <m>2</m> dan <m>\lambda=-1</m> dengan multiplisitas
 	    <m>1</m>.
 	    </p></li>
 
-	    <li><p> The eigenspace <m>E_{-2}</m> is two-dimensional
-	    with basis
+	    <li><p> Ruang eigen <m>E_{-2}</m> berdimensi dua dengan basis
 	    <m>\left\{\threevec{-2}{0}{1},\threevec010\right\}</m>.
-	    The eigenspace <m>E_{-1}</m> is one-dimensional with basis
-	    vector <m>\threevec{-1}20</m>.
+	    Ruang eigen <m>E_{-1}</m> berdimensi satu dengan vektor basis
+	    <m>\threevec{-1}20</m>.
 	    </p></li>
 
-	    <li><p> We are able to form a
-	    basis for <m>\real^3</m> consisting of eigenvectors of
-	    <m>A</m>.
+	    <li><p> Kita dapat membentuk basis untuk <m>\real^3</m> yang
+	    terdiri atas vektor-vektor eigen <m>A</m>.
 	    </p></li>
 	  </ol>
 	  </p></li>
 
-	  <li><p> For the <m>3\times3</m> matrix <m>A</m>,
+	  <li><p> Untuk matriks <m>3\times3</m> <m>A</m>,
 	  <ol marker="1.">
-	    <li><p> We have eigenvalues <m>\lambda=-2</m> with
-	    multiplicity <m>2</m> and <m>\lambda=-1</m> with multiplicity
+	    <li><p> Kita memiliki nilai eigen <m>\lambda=-2</m> dengan
+	    multiplisitas <m>2</m> dan <m>\lambda=-1</m> dengan multiplisitas
 	    <m>1</m>.
 	    </p></li>
 
-	    <li><p> The eigenspace <m>E_{-2}</m> is one-dimensional
-	    with basis vector <m>\threevec{-2}01</m>.  The eigenspace
-	    <m>E_{-1}</m> is also one-dimensional with basis vector
+	    <li><p> Ruang eigen <m>E_{-2}</m> berdimensi satu dengan vektor
+	    basis <m>\threevec{-2}01</m>. Ruang eigen <m>E_{-1}</m> juga
+	    berdimensi satu dengan vektor basis
 	    <m>\threevec{-1}{2}{0}</m>.
 	    </p></li>
 
-	    <li><p> It is not possible to form a basis for
-	    <m>\real^3</m> consisting of eigenvectors of <m>A</m>.
+	    <li><p> Tidak mungkin membentuk basis untuk <m>\real^3</m> yang
+	    terdiri atas vektor-vektor eigen <m>A</m>.
 	    </p></li>
 	  </ol>
 	  </p></li>
 
-	  <li><p> For this matrix,
+	  <li><p> Untuk matriks ini,
 	  <ol marker="1.">
-	    <li><p> There are three eigenvalues <m>\lambda=-2</m>,
-	    <m>-1</m>, and <m>1</m>, each having multiplicity
+	    <li><p> Terdapat tiga nilai eigen <m>\lambda=-2</m>, <m>-1</m>,
+	    dan <m>1</m>, masing-masing dengan multiplisitas
 	    <m>1</m>.
 	    </p></li>
 
-	    <li><p> A basis vector for the eigenspace <m>E_{-2}</m> is
+	    <li><p> Vektor basis untuk ruang eigen <m>E_{-2}</m> adalah
 	    <m>\threevec{-2}01</m>. 
-	    A basis vector for the eigenspace <m>E_{-1}</m> is
+	    Vektor basis untuk ruang eigen <m>E_{-1}</m> adalah
 	    <m>\threevec{1}{-2}0</m>. 
-	    A basis vector for the eigenspace <m>E_{1}</m> is
+	    Vektor basis untuk ruang eigen <m>E_{1}</m> adalah
 	    <m>\threevec{-2}{3}{1}</m>.
 	    </p></li>
 
-	    <li><p> We can form a basis for <m>\real^3</m> consisting
-	    of eigenvectors of <m>A</m>.
+	    <li><p> Kita dapat membentuk basis untuk <m>\real^3</m> yang
+	    terdiri atas vektor-vektor eigen <m>A</m>.
 	    </p></li>
 	  </ol>
 	  </p></li>
@@ -1103,19 +1090,19 @@
   </subsection>
 
   <subsection>
-    <title> Using Sage to find eigenvalues and
-    eigenvectors </title>
+    <title> Menggunakan Sage untuk menentukan nilai eigen dan
+    vektor eigen </title>
 
-    <p> We can use Sage to find the characteristic polynomial,
-    eigenvalues, and eigenvectors of a matrix.  As we will see,
-    however, some care is required when dealing with matrices whose
-    entries include decimals.  
+    <p> Kita dapat menggunakan Sage untuk menentukan polinomial
+    karakteristik, nilai-nilai eigen, dan vektor-vektor eigen suatu
+    matriks. Namun, seperti yang akan kita lihat, diperlukan kehati-hatian
+    ketika menangani matriks yang entri-entrinya berupa bilangan desimal.
     </p>
 
     <activity>
       <statement>
-      <p> We will use Sage to find the eigenvalues and eigenvectors of
-      a matrix.  Let's begin with the matrix
+      <p> Kita akan menggunakan Sage untuk menentukan nilai-nilai eigen
+      dan vektor-vektor eigen suatu matriks. Mari kita mulai dengan matriks
       <m>A = \left[\begin{array}{rr}
       -3 \amp 1 \\
       0 \amp -3 \\
@@ -1123,11 +1110,11 @@
       </m>.
       <ol marker="a.">
 	<li><p>
-	  We can find the characteristic polynomial of 
-	  <m>A</m> by writing 
-	  <c>A.charpoly('lambda')</c>.  Notice that we have to give Sage a
-	  variable in which to write the polynomial;  here, we use
-	  <c>lambda</c> though <c>x</c> works just as well. </p>
+	  Kita dapat menentukan polinomial karakteristik <m>A</m> dengan
+	  menuliskan <c>A.charpoly('lambda')</c>. Perhatikan bahwa kita harus
+	  memberikan kepada Sage sebuah variabel yang akan digunakan untuk
+	  menuliskan polinomial; di sini kita menggunakan <c>lambda</c>,
+	  meskipun <c>x</c> juga dapat digunakan. </p>
 
 	  <sage>
 	    <input>
@@ -1136,10 +1123,10 @@ A.charpoly('lambda')
 	    </input>
 	  </sage>
 
-	  <p> The factored form of the characteristic polynomial may
-	  be more useful since it will tell us the eigenvalues and
-	  their multiplicities.  The factored characteristic polynomial is
-	  found with <c>A.fcp('lambda')</c>. </p>
+	  <p> Bentuk terfaktorkan dari polinomial karakteristik mungkin lebih
+	  berguna karena memberikan nilai-nilai eigen beserta multiplisitasnya.
+	  Polinomial karakteristik terfaktorkan diperoleh dengan
+	  <c>A.fcp('lambda')</c>. </p>
 	  
 	  <sage>
 	    <input>
@@ -1149,7 +1136,7 @@ A.fcp('lambda')
 	  </sage>
 	</li>
 
-	<li><p> If we only want the eigenvalues, we can use
+	<li><p> Jika kita hanya menginginkan nilai-nilai eigen, kita dapat menggunakan
 	<c>A.eigenvalues()</c>.  </p>
 
 	  <sage>
@@ -1159,16 +1146,14 @@ A.eigenvalues()
 	    </input>
 	  </sage>
 
-	  <p> Notice that the multiplicity of an eigenvalue is the
-	  number of times it is repeated in the list of
-	  eigenvalues. </p>
+	  <p> Perhatikan bahwa multiplisitas suatu nilai eigen adalah banyaknya
+	  pengulangan nilai tersebut dalam daftar nilai eigen. </p>
 	</li>
 
-	<li><p> Finally, we can find eigenvectors by
-	<c>A.eigenvectors_right()</c>.  (We are looking for
-	<em>right</em> eigenvalues since the vector <m>\vvec</m>
-	appears to the right of <m>A</m> in the definition
-	<m>A\vvec=\lambda \vvec</m>.) </p>
+	<li><p> Terakhir, kita dapat menentukan vektor-vektor eigen dengan
+	<c>A.eigenvectors_right()</c>. (Kita mencari vektor eigen
+	<em>kanan</em> karena vektor <m>\vvec</m> berada di sebelah kanan
+	<m>A</m> dalam definisi <m>A\vvec=\lambda \vvec</m>.) </p>
 	  
 	  <sage>
 	    <input>
@@ -1177,33 +1162,32 @@ A.eigenvectors_right()
 	    </input>
 	  </sage>
 
-	  <p> At first glance, the result of this command can be a
-	  little confusing to interpret.  What we see is a list with
-	  one entry for each eigenvalue.  For each eigenvalue, there
-	  is a triple consisting of (i) the eigenvalue <m>\lambda</m>,
-	  (ii) a basis for <m>E_\lambda</m>, and (iii) the
-	  multiplicity of <m>\lambda</m>. </p> </li>
+	  <p> Sekilas, hasil perintah ini mungkin agak membingungkan untuk
+	  ditafsirkan. Yang kita lihat adalah daftar dengan satu entri untuk
+	  setiap nilai eigen. Untuk setiap nilai eigen terdapat rangkap tiga
+	  yang terdiri atas (i) nilai eigen <m>\lambda</m>, (ii) basis untuk
+	  <m>E_\lambda</m>, dan (iii) multiplisitas <m>\lambda</m>. </p> </li>
 
-	  <li><p> When working with decimal entries, which are called
-	  <em>floating point numbers</em> in computer science, we must
-	  remember that computers perform only approximate arithmetic.
-	  This is a problem when we wish to find the eigenvectors of such a
-	  matrix.  To illustrate, consider the matrix
+	  <li><p> Ketika bekerja dengan entri desimal, yang dalam ilmu
+	  komputer disebut <em>bilangan titik mengambang</em>, kita harus
+	  mengingat bahwa komputer hanya melakukan aritmetika hampiran. Hal
+	  ini menjadi masalah ketika kita ingin menentukan vektor-vektor
+	  eigen matriks semacam itu. Sebagai ilustrasi, tinjau matriks
 	  <m>A=\left[\begin{array}{rr}
 	  0.4 \amp 0.3 \\
 	  0.6 \amp 0.7 \\
 	  \end{array}\right]
 	  </m>.
 	  <ol marker="1.">
-	    <li><p> Without using Sage, find the eigenvalues of this
-	    matrix.
+	    <li><p> Tanpa menggunakan Sage, tentukan nilai-nilai eigen matriks
+	    ini.
 	    </p></li>
 
-	    <li><p> What do you find for the reduced row echelon form
-	    of <m>A-I</m>? </p></li>
+	    <li><p> Apa yang Anda peroleh untuk bentuk eselon baris tereduksi
+	    dari <m>A-I</m>? </p></li>
 
-	    <li><p> Let's now use Sage to determine the reduced row
-	    echelon form of <m>A-I</m>: </p>
+	    <li><p> Sekarang mari gunakan Sage untuk menentukan bentuk eselon
+	    baris tereduksi dari <m>A-I</m>: </p>
 	      
 	    <sage>
 	      <input>
@@ -1212,16 +1196,16 @@ A = matrix(2,2,[0.4,0.3,0.6,0.7])
 	      </input>
 	    </sage>
 
-	    <p> What result does Sage report for the reduced row echelon
-	    form?  Why is this result not correct? </p>
+	    <p> Hasil apa yang dilaporkan Sage untuk bentuk eselon baris
+	    tereduksi tersebut? Mengapa hasil ini tidak benar? </p>
 	    </li>
 	    
-	    <li><p> Because the arithmetic Sage performs with floating
-	    point entries is only approximate, we are not able to find
-	    the eigenspace <m>E_1</m>.  In this next chapter, we will
-	    learn how to address this issue.  In the meantime,
-	    we can get around this problem by writing the entries in
-	    the matrix as rational numbers: </p>
+	    <li><p> Karena aritmetika yang dilakukan Sage terhadap entri titik
+	    mengambang hanya bersifat hampiran, kita tidak dapat menentukan
+	    ruang eigen <m>E_1</m>. Dalam bab berikutnya, kita akan mempelajari
+	    cara menangani persoalan ini. Untuk sementara, kita dapat mengatasi
+	    masalah tersebut dengan menuliskan entri-entri matriks sebagai
+	    bilangan rasional: </p>
 
 	    <sage>
 	      <input>
@@ -1237,38 +1221,38 @@ A.eigenvectors_right()
       
       <solution>
 	<p><ol marker="a.">
-	  <li><p> The <c>fcp</c> command will return the factored
-	  characteristic polynomial <c>lambda^2 - 2*lambda - 3</c>.
+	  <li><p> Perintah <c>fcp</c> akan menghasilkan polinomial
+	  karakteristik terfaktorkan <c>(lambda + 3)^2</c>.
 	  </p></li>
 
-	  <li><p> The <c>eigenvalues</c> command returns a list of
-	  eigenvalues <c>[-3, -3]</c>.
+	  <li><p> Perintah <c>eigenvalues</c> menghasilkan daftar nilai eigen
+	  <c>[-3, -3]</c>.
 	  </p></li>
 
-	  <li><p> The <c>eigenvectors_right</c> command returns
+	  <li><p> Perintah <c>eigenvectors_right</c> menghasilkan
 	  <c>[(-3, [(1, 0)], 2)]</c>.
 	  </p></li>
 
-	  <li><p> If we begin with the matrix <m>A</m>, we find
+	  <li><p> Jika kita mulai dengan matriks <m>A</m>, kita memperoleh
 	  <ol marker="1.">
-	    <li><p> The eigenvalues are <m>\lambda=1</m> and
+	    <li><p> Nilai-nilai eigennya adalah <m>\lambda=1</m> dan
 	    <m>\lambda=0.1</m>.
 	    </p></li>
 
-	    <li><p> The reduced row echelon form is
-	    <m>\mattwo{-2}{1}{0}{0}</m>, which shows that <m>A-I</m>
-	    is not invertible, as expected.
+	    <li><p> Bentuk eselon baris tereduksinya adalah
+	    <m>\mattwo{-2}{1}{0}{0}</m>, yang menunjukkan bahwa <m>A-I</m>
+	    tidak invertibel, sebagaimana diharapkan.
 	    </p></li>
 
-	    <li><p> Sage returns <m>\mattwo{1}{0}{0}{1}</m>, which is
-	    not correct because <m>A-I</m> cannot be invertible if
-	    <m>\lambda=1</m> is an eigenvalue of <m>A</m>.
+	    <li><p> Sage menghasilkan <m>\mattwo{1}{0}{0}{1}</m>, yang tidak
+	    benar karena <m>A-I</m> tidak mungkin invertibel jika
+	    <m>\lambda=1</m> merupakan nilai eigen <m>A</m>.
 	    </p></li>
 
-	    <li><p> Here we find the correct eigenvalues,
-	    <m>\lambda=1</m> with basis vector <m>\twovec{1}{2}</m>
-	    for <m>E_1</m> and <m>\lambda=0.1</m> with basis vector
-	    <m>\twovec{1}{-1}</m> for <m>E_{0.1}</m>.
+	    <li><p> Di sini kita memperoleh nilai-nilai eigen yang benar,
+	    yaitu <m>\lambda=1</m> dengan vektor basis <m>\twovec{1}{2}</m>
+	    untuk <m>E_1</m> dan <m>\lambda=0.1</m> dengan vektor basis
+	    <m>\twovec{1}{-1}</m> untuk <m>E_{0.1}</m>.
 	    </p></li>
 	  </ol>
 	  </p></li>
@@ -1281,99 +1265,100 @@ A.eigenvectors_right()
 
   
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
-    <p> In this section, we developed a technique for finding the
-    eigenvalues and eigenvectors of an <m>n\times n</m> matrix
-    <m>A</m>. 
+    <p> Dalam bagian ini, kita mengembangkan teknik untuk menentukan
+    nilai-nilai eigen dan vektor-vektor eigen suatu matriks
+    <m>n\times n</m> <m>A</m>.
     <ul>
-      <li><p> The expression <m>\det(A-\lambda I)</m> is a degree
-      <m>n</m> polynomial, known as the characteristic polynomial of
-      <m>A</m>.  The eigenvalues of <m>A</m> are the roots of the
-      characteristic polynomial found by solving the characteristic
-      equation <m>\det(A-\lambda I) = 0</m>. </p></li>
+      <li><p> Ekspresi <m>\det(A-\lambda I)</m> merupakan polinomial
+      berderajat <m>n</m> yang dikenal sebagai polinomial karakteristik
+      dari <m>A</m>. Nilai-nilai eigen <m>A</m> adalah akar-akar
+      polinomial karakteristik yang diperoleh dengan menyelesaikan
+      persamaan karakteristik <m>\det(A-\lambda I) = 0</m>. </p></li>
 
-      <li><p> The set of eigenvectors associated to the eigenvalue
-      <m>\lambda</m> forms a subspace of <m>\real^n</m>, the
-      eigenspace <m>E_\lambda = 
+      <li><p> Himpunan vektor-vektor eigen yang terkait dengan nilai
+      eigen <m>\lambda</m>, bersama dengan vektor nol, membentuk subruang
+      dari <m>\real^n</m>, yaitu ruang eigen <m>E_\lambda =
       \nul(A-\lambda I)</m>. </p></li>
 
-      <li><p> If the factor <m>(\lambda_j - \lambda)</m> appears
-      <m>m_j</m> times in the characteristic polynomial, we say that
-      the eigenvalue <m>\lambda_j</m> has multiplicity <m>m_j</m> and
-      note that
+      <li><p> Jika faktor <m>(\lambda_j - \lambda)</m> muncul sebanyak
+      <m>m_j</m> kali dalam polinomial karakteristik, kita mengatakan
+      bahwa nilai eigen <m>\lambda_j</m> memiliki multiplisitas
+      <m>m_j</m> dan memperhatikan bahwa
       <md>
 	1 \leq \dim E_{\lambda_j} \leq m_j
       </md>.
       </p></li>
 
-      <li><p> If each of the eigenvalues is real and has multiplicity
-      <m>1</m>, then we can form a basis of <m>\real^n</m> consisting
-      of eigenvectors of <m>A</m>. </p></li>
+      <li><p> Jika setiap nilai eigen bersifat real dan memiliki
+      multiplisitas <m>1</m>, maka kita dapat membentuk basis untuk
+      <m>\real^n</m> yang terdiri atas vektor-vektor eigen <m>A</m>.
+      </p></li>
 
-      <li><p> We can use Sage to find the eigenvalues and eigenvalues
-      of matrices.  However, we need to be careful working with
-      floating point numbers since floating point arithmetic is only
-      an approximation. </p></li>
+      <li><p> Kita dapat menggunakan Sage untuk menentukan nilai-nilai
+      eigen dan vektor-vektor eigen suatu matriks. Namun, kita harus
+      berhati-hati ketika bekerja dengan bilangan titik mengambang karena
+      aritmetika titik mengambang hanya merupakan hampiran. </p></li>
     </ul></p>
 
     <exercise component="proteus"
               label="ula-proteus-4-2-reasoning-about-eigenthings">
-      <title>Reasoning about eigenvectors and eigenvalues</title>
+      <title>Menalar tentang vektor eigen dan nilai eigen</title>
 
       <statement>
-        <p>Determine whether each of the statements about the
-        eigenvectors and eigenvalues of a square matrix <m>A</m> is
-        Always True, Never True, or Sometimes True.</p>
+        <p>Tentukan apakah setiap pernyataan mengenai vektor eigen dan
+        nilai eigen matriks persegi <m>A</m> Selalu Benar, Tidak Pernah
+        Benar, atau Kadang-kadang Benar.</p>
       </statement>
 
       <cardsort>
         <match>
           <premise>
-            If <m>\det(A+4I)=0</m>, then <m>\lambda=-4</m> is an
-            eigenvalue of <m>A</m>.
+            Jika <m>\det(A+4I)=0</m>, maka <m>\lambda=-4</m> merupakan
+            nilai eigen <m>A</m>.
           </premise>
           <premise>
-            If <m>\lambda=3</m> is an eigenvalue of <m>A</m>, then
+            Jika <m>\lambda=3</m> merupakan nilai eigen <m>A</m>, maka
             <m>E_3=\nul(A-3I)</m>.
           </premise>
           <premise>
-            If <m>\lambda = 0</m> is an eigenvalue of <m>A</m>, then
+            Jika <m>\lambda = 0</m> merupakan nilai eigen <m>A</m>, maka
             <m>\det(A) = 0</m>.
           </premise>
           <premise>
-            If <m>\nul(A-5I)=\{0\}</m>, then <m>\lambda=5</m> is not
-            an eigenvalue of <m>A</m>.
+            Jika <m>\nul(A-5I)=\{0\}</m>, maka <m>\lambda=5</m> bukan
+            nilai eigen <m>A</m>.
           </premise>
           <response>
-            Always True
+            Selalu Benar
           </response>
         </match>
 
         <match>
           <premise>
-            If <m>\lambda</m> is an eigenvalue of a matrix <m>A</m>,
-            then <m>A-\lambda I</m> is row equivalent to <m>I</m>.
+            Jika <m>\lambda</m> merupakan nilai eigen matriks <m>A</m>,
+            maka <m>A-\lambda I</m> ekuivalen baris dengan <m>I</m>.
           </premise>
           <premise>
-            If the columns of <m>A+I</m> are linearly independent,
-            then <m>\lambda=-1</m> is an eigenvalue of <m>A</m>.
+            Jika kolom-kolom <m>A+I</m> bebas linear, maka
+            <m>\lambda=-1</m> merupakan nilai eigen <m>A</m>.
           </premise>
           <response>
-            Never True
+            Tidak Pernah Benar
           </response>
         </match>
 
         <match>
           <premise>
-            The eigenvalues of a matrix are its diagonal entries.
+            Nilai-nilai eigen suatu matriks adalah entri-entri diagonalnya.
           </premise>
           <premise>
-            If <m>(\lambda-3)^2</m> is a factor of the characteristic
-            polynomial of <m>A</m>, then <m>\dim E_3 = 2</m>.
+            Jika <m>(\lambda-3)^2</m> merupakan faktor polinomial
+            karakteristik <m>A</m>, maka <m>\dim E_3 = 2</m>.
           </premise>
           <response>
-            Sometimes True
+            Kadang-kadang Benar
           </response>
         </match>
       </cardsort>
@@ -1381,10 +1366,10 @@ A.eigenvectors_right()
 
     <exercise component="proteus"
               label="ula-proteus-4-2-finding-and-using-eigenvectors">
-      <title>Finding and using eigenvectors</title>
+      <title>Menentukan dan menggunakan vektor eigen</title>
       <introduction>
         <p>
-          Let <m>A = \begin{bmatrix}
+          Misalkan <m>A = \begin{bmatrix}
           7 \amp -36 \\
           3 \amp -14
           \end{bmatrix}</m>.
@@ -1392,35 +1377,36 @@ A.eigenvectors_right()
       </introduction>
       <task label="ula-proteus-4-2-finding-and-using-eigenvectors-taskA">
         <statement>
-          <p> Find the characteristic polynomial of <m>A</m>.</p>
+          <p> Tentukan polinomial karakteristik <m>A</m>.</p>
         </statement>
         <response/>
       </task>
       <task  label="ula-proteus-4-2-finding-and-using-eigenvectors-taskB">
         <statement>
-          <p> Use the characteristic polynomial to find the
-          eigenvalues of <m>A</m>.</p>
+          <p> Gunakan polinomial karakteristik untuk menentukan
+          nilai-nilai eigen <m>A</m>.</p>
         </statement>
         <response/>
       </task>
       <task  label="ula-proteus-4-2-finding-and-using-eigenvectors-taskC">
         <statement>
-          <p> Find a basis for each eigenspace of <m>A</m>.</p>
+          <p> Tentukan basis untuk setiap ruang eigen <m>A</m>.</p>
         </statement>
         <response/>
       </task>
       <task  label="ula-proteus-4-2-finding-and-using-eigenvectors-taskD">
         <statement>
-          <p> Suppose <m>\xvec = \twovec{-5}{-3}</m>. Write <m>\xvec</m>
-          as a linear combination of the eigenvectors of <m>A</m>.</p>
+          <p> Misalkan <m>\xvec = \twovec{-5}{-3}</m>. Tuliskan
+          <m>\xvec</m> sebagai kombinasi linear vektor-vektor eigen
+          <m>A</m>.</p>
         </statement>
         <response/>
       </task>
       <task  label="ula-proteus-4-2-finding-and-using-eigenvectors-taskE">
         <statement>
-          <p> Suppose <m>\xvec = \twovec{-5}{-3}</m>. Use your answer to the
-          preceding part to write <m>A\xvec</m>
-          as a linear combination of the eigenvectors of <m>A</m>.</p>
+          <p> Misalkan <m>\xvec = \twovec{-5}{-3}</m>. Gunakan jawaban
+          Anda pada bagian sebelumnya untuk menuliskan <m>A\xvec</m>
+          sebagai kombinasi linear vektor-vektor eigen <m>A</m>.</p>
         </statement>
         <response/>
       </task>
@@ -1428,12 +1414,12 @@ A.eigenvectors_right()
 
     <exercise component="proteus"
               label="ula-proteus-4-2-reasoning-char-poly">
-      <title>Reasoning with the characteristic polynomial</title>
+      <title>Menalar dengan polinomial karakteristik</title>
 
       <introduction>
         <p>
-          Suppose the matrix <m>A</m> has the characteristic
-          polynomial <m> \det(A - \lambda I) =
+          Misalkan matriks <m>A</m> memiliki polinomial karakteristik
+          <m> \det(A - \lambda I) =
           (2-\lambda)(5-\lambda)(-1-\lambda)</m>.
         </p>
       </introduction>
@@ -1441,7 +1427,7 @@ A.eigenvectors_right()
       <task label="ula-proteus-4-2-reasoning-char-poly-a">
         <statement>
           <p>
-            What is the shape of <m>A</m>? Explain your thinking.
+            Berapa ukuran <m>A</m>? Jelaskan penalaran Anda.
           </p>
         </statement>
         <response/>
@@ -1450,7 +1436,7 @@ A.eigenvectors_right()
       <task label="ula-proteus-4-2-reasoning-char-poly-b">
         <statement>
           <p>
-            What are the eigenvalues of <m>A</m>?
+            Apa saja nilai eigen <m>A</m>?
           </p>
         </statement>
         <response/>
@@ -1459,7 +1445,7 @@ A.eigenvectors_right()
       <task label="ula-proteus-4-2-reasoning-char-poly-c">
         <statement>
           <p>
-            What can we conclude about the dimensions of the eigenspaces?
+            Apa yang dapat kita simpulkan tentang dimensi ruang-ruang eigen?
           </p>
         </statement>
         <response/>
@@ -1468,9 +1454,9 @@ A.eigenvectors_right()
       <task label="ula-proteus-4-2-reasoning-char-poly-d">
         <statement>
           <p>
-            Can any vector in <m>\real^3</m> be expressed as a linear
-            combination of
-            eigenvectors?  Explain your thinking.
+            Dapatkah setiap vektor dalam <m>\real^3</m> dinyatakan
+            sebagai kombinasi linear vektor-vektor eigen? Jelaskan
+            penalaran Anda.
           </p>
         </statement>
         <response/>
@@ -1479,12 +1465,12 @@ A.eigenvectors_right()
 
     <exercise component="proteus"
               label="ula-proteus-4-2-conditions-for-evector-basis">
-      <title>Determining when there is a basis of eigenvectors</title>
+      <title>Menentukan kapan terdapat basis vektor eigen</title>
 
       <statement>
-        <p>Determine whether each condition on an <m>n\times n</m>
-        matrix <m>A</m> implies that there is a basis of <m>\real^n</m>
-        consisting of eigenvectors of <m>A</m>.
+        <p>Tentukan apakah setiap syarat pada matriks <m>n\times n</m>
+        <m>A</m> menyiratkan adanya basis untuk <m>\real^n</m> yang
+        terdiri atas vektor-vektor eigen <m>A</m>.
         </p>
       </statement>
 
@@ -1500,13 +1486,13 @@ A.eigenvectors_right()
             <m>A = 5I</m>.
           </premise>
           <premise>
-            <m>A</m> is <m>2\times2</m> and there are vectors
-            <m>\vvec_1</m> and <m>\vvec_2</m> with
-            with <m>A\vvec_1 = -4\vvec_1</m> and <m>A\vvec_2 = 0</m>.
+            <m>A</m> berukuran <m>2\times2</m> dan terdapat vektor
+            <m>\vvec_1</m> serta <m>\vvec_2</m> dengan
+            <m>A\vvec_1 = -4\vvec_1</m> dan <m>A\vvec_2 = 0</m>.
           </premise>
 
           <response>
-            There is a basis of eigenvectors.
+            Terdapat basis vektor eigen.
           </response>
         </match>
 
@@ -1516,7 +1502,7 @@ A.eigenvectors_right()
           </premise>
 
           <response>
-            There is not a basis of eigenvectors.
+            Tidak terdapat basis vektor eigen.
           </response>
         </match>
 
@@ -1527,16 +1513,16 @@ A.eigenvectors_right()
             </m>.
           </premise>
           <premise>
-            <m>A</m> is <m>3\times3</m> and there are vectors
-            <m>\vvec_1</m> and <m>\vvec_2</m> with
-            <m>A\vvec_1 = -4\vvec_1</m> and <m>A\vvec_2 = 0</m>.
+            <m>A</m> berukuran <m>3\times3</m> dan terdapat vektor
+            <m>\vvec_1</m> serta <m>\vvec_2</m> dengan
+            <m>A\vvec_1 = -4\vvec_1</m> dan <m>A\vvec_2 = 0</m>.
           </premise>
           <premise>
-            <m>A</m> is invertible.
+            <m>A</m> invertibel.
           </premise>
 
           <response>
-            There is not enough information to determine.
+            Informasi yang tersedia tidak cukup untuk menentukannya.
           </response>
         </match>
       </cardsort>
@@ -1544,19 +1530,19 @@ A.eigenvectors_right()
 
     <exercise component="proteus"
               label="ula-proteus-4-2-proofcharpoly-v1">
-      <title>Proving the characteristic polynomial condition</title>
+      <title>Membuktikan syarat polinomial karakteristik</title>
       <statement>
-        <p>Suppose <m>A</m> is an <m>n\times n</m> matrix and
-        <m>\lambda</m> is a scalar. Put the appropriate statements in
-        order to give a proof that if <m>A\xvec = \lambda \xvec</m>
-        for some nonzero vector <m>\xvec</m>, then <m>\det(A-\lambda
-        I_n)=0</m>.</p>
+        <p>Misalkan <m>A</m> adalah matriks <m>n\times n</m> dan
+        <m>\lambda</m> adalah skalar. Susunlah pernyataan-pernyataan yang
+        sesuai untuk memberikan bukti bahwa jika <m>A\xvec = \lambda
+        \xvec</m> untuk suatu vektor tak nol <m>\xvec</m>, maka
+        <m>\det(A-\lambda I_n)=0</m>.</p>
       </statement>
 
       <blocks>
         <block>
-          <p>Assume <m>A\xvec = \lambda \xvec</m> for some nonzero
-          vector <m>\xvec</m>.</p>
+          <p>Asumsikan <m>A\xvec = \lambda \xvec</m> untuk suatu vektor
+          tak nol <m>\xvec</m>.</p>
         </block>
         <block>
           <p><m>A\xvec-\lambda \xvec=0</m>.</p>
@@ -1568,14 +1554,14 @@ A.eigenvectors_right()
           <p><m>(A-\lambda I_n)\xvec=0</m>.</p>
         </block>
         <block>
-          <p>Since <m>\xvec</m> is not zero, <m>(A-\lambda I_n)</m> is
-          not invertible.</p>
+          <p>Karena <m>\xvec</m> tidak nol, <m>(A-\lambda I_n)</m> tidak
+          invertibel.</p>
         </block>
         <block>
-          <p>Therefore, <m>\det(A-\lambda I_n)=0</m>.</p>
+          <p>Oleh karena itu, <m>\det(A-\lambda I_n)=0</m>.</p>
         </block>
         <block correct="no">
-          <p>Assume <m>\det(A-\lambda I_n)=0</m>.</p>
+          <p>Asumsikan <m>\det(A-\lambda I_n)=0</m>.</p>
         </block>
         <block correct="no">
           <p><m>(A-\lambda)\xvec=0</m>.</p>
@@ -1589,26 +1575,25 @@ A.eigenvectors_right()
 
     <exercise component="proteus"
               label="ula-proteus-4-2-examplemultandbasis-v1">
-      <title>Finding examples of matrices with multiplicity 2</title>
+      <title>Menentukan contoh matriks dengan multiplisitas 2</title>
       <introduction>
-        <p>Give an example of a matrix that meets the given
-        criteria.</p>
+        <p>Berikan contoh matriks yang memenuhi kriteria yang diberikan.</p>
       </introduction>
       <task label="ula-protues-4-2-examplemultandbasis-a">
         <statement>
-          <p>Give an example of a <m>2\times 2</m> matrix <m>A</m>
-          with one real eigenvalue of multiplicity 2 for which there
-          is a basis of <m>\real^2</m> consisting of eigenvectors of
-          <m>A</m>.  Explain your thinking.</p>
+          <p>Berikan contoh matriks <m>2\times 2</m> <m>A</m> yang
+          memiliki satu nilai eigen real dengan multiplisitas 2 dan
+          memiliki basis untuk <m>\real^2</m> yang terdiri atas
+          vektor-vektor eigen <m>A</m>. Jelaskan penalaran Anda.</p>
         </statement>
         <response/>
       </task>
       <task label="ula-protues-4-2-examplemultandbasis-b">
         <statement>
-          <p>Give an example of a <m>2\times 2</m> matrix <m>A</m>
-          with one real eigenvalue of multiplicity 2 for which there
-          is <em>not</em> a basis of <m>\real^2</m> consisting of
-          eigenvectors of <m>A</m>.  Explain your thinking.</p>
+          <p>Berikan contoh matriks <m>2\times 2</m> <m>A</m> yang
+          memiliki satu nilai eigen real dengan multiplisitas 2 tetapi
+          <em>tidak</em> memiliki basis untuk <m>\real^2</m> yang terdiri
+          atas vektor-vektor eigen <m>A</m>. Jelaskan penalaran Anda.</p>
         </statement>
         <response/>
       </task>

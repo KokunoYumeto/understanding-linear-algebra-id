@@ -1,0 +1,71 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-eigen-powers-figure" speech2="Basis vektor eigen v satu dan v dua, sistem koordinat yang didefinisikannya, serta sebuah vektor x">
+      <grouped>pf-ex-eigen-powers-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-eigen-powers-group</active>
+        <active>pf-ex-eigen-powers-x</active>
+      </children>
+      <components>
+        <active>pf-ex-eigen-powers-group</active>
+        <active>pf-ex-eigen-powers-x</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-group" speech2="Sistem koordinat yang didefinisikan oleh vektor-vektor eigen">
+      <grouped>pf-ex-eigen-powers-group</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-eigen-powers-v1</active>
+        <active>pf-ex-eigen-powers-v2</active>
+        <active>pf-ex-eigen-powers-grid</active>
+      </children>
+      <components>
+        <active>pf-ex-eigen-powers-v1</active>
+        <active>pf-ex-eigen-powers-v2</active>
+        <active>pf-ex-eigen-powers-grid</active>
+      </components>
+      <parents>
+        <grouped>pf-ex-eigen-powers-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-v1" speech2="Vektor eigen v satu">
+      <active>pf-ex-eigen-powers-v1</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-eigen-powers-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-v2" speech2="Vektor eigen v dua">
+      <active>pf-ex-eigen-powers-v2</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-eigen-powers-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-grid" speech2="Sistem koordinat yang didefinisikan oleh keduanya">
+      <grouped>pf-ex-eigen-powers-grid</grouped>
+      <position>3</position>
+      <components>
+        <passive>pf-ex-eigen-powers-axes</passive>
+      </components>
+      <parents>
+        <grouped>pf-ex-eigen-powers-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-axes">
+      <passive>pf-ex-eigen-powers-axes</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-ex-eigen-powers-grid</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-x" speech2="Vektor x">
+      <active>pf-ex-eigen-powers-x</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-eigen-powers-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

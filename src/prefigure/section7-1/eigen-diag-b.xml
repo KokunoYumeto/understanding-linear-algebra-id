@@ -12,10 +12,10 @@
     <axes at="axes"/>
   </coordinates>
 
-  <annotations text="Rotating clockwise by 45 degrees gives the unit square in the standard coordinate system">
-    <annotation ref="axes" text="The standard set of axes"/>
-    <annotation ref="grid" text="The standard coordinate grid"/>
+  <annotations text="Rotasi searah jarum jam sebesar 45 derajat menghasilkan persegi satuan dalam sistem koordinat baku">
+    <annotation ref="axes" text="Sepasang sumbu koordinat baku"/>
+    <annotation ref="grid" text="Kisi koordinat baku"/>
     <annotation ref="square"
-                text="The unit square in the standard coordinate system"/>
+                text="Persegi satuan dalam sistem koordinat baku"/>
   </annotations>
 </diagram>

@@ -1,0 +1,66 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-eigen-powers-sol-ans-figure" speech2="Vektor x serta hasil perkaliannya dengan A invers, A, dan A kuadrat dalam sistem koordinat yang didefinisikan oleh vektor eigen v satu dan v dua">
+      <grouped>pf-ex-eigen-powers-sol-ans-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-eigen-powers-sol-ans-v1</active>
+        <active>pf-ex-eigen-powers-sol-ans-v2</active>
+        <active>pf-ex-eigen-powers-sol-ans-x</active>
+        <active>pf-ex-eigen-powers-sol-ans-Anegx</active>
+        <active>pf-ex-eigen-powers-sol-ans-Ax</active>
+        <active>pf-ex-eigen-powers-sol-ans-A2x</active>
+      </children>
+      <components>
+        <active>pf-ex-eigen-powers-sol-ans-v1</active>
+        <active>pf-ex-eigen-powers-sol-ans-v2</active>
+        <active>pf-ex-eigen-powers-sol-ans-x</active>
+        <active>pf-ex-eigen-powers-sol-ans-Anegx</active>
+        <active>pf-ex-eigen-powers-sol-ans-Ax</active>
+        <active>pf-ex-eigen-powers-sol-ans-A2x</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-sol-ans-v1" speech2="Vektor eigen v satu">
+      <active>pf-ex-eigen-powers-sol-ans-v1</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-eigen-powers-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-sol-ans-v2" speech2="Vektor eigen v dua">
+      <active>pf-ex-eigen-powers-sol-ans-v2</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-eigen-powers-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-sol-ans-x" speech2="Vektor x">
+      <active>pf-ex-eigen-powers-sol-ans-x</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-eigen-powers-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-sol-ans-Anegx" speech2="Vektor A invers kali x sama dengan v satu dikurangi v dua">
+      <active>pf-ex-eigen-powers-sol-ans-Anegx</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex-eigen-powers-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-sol-ans-Ax" speech2="Vektor A kali x sama dengan v satu dikurangi empat kali v dua">
+      <active>pf-ex-eigen-powers-sol-ans-Ax</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-ex-eigen-powers-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-powers-sol-ans-A2x" speech2="Vektor A kuadrat kali x sama dengan negatif v satu dikurangi delapan kali v dua">
+      <active>pf-ex-eigen-powers-sol-ans-A2x</active>
+      <position>6</position>
+      <parents>
+        <grouped>pf-ex-eigen-powers-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

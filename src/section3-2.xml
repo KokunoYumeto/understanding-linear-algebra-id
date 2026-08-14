@@ -4,56 +4,56 @@
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    Bases and coordinate systems
+    Basis dan sistem koordinat
   </title>
 
   <introduction>
-    <p> In this section, we will develop the concept of a
-    <em>basis</em> through which we will create new coordinate systems
-    in <m>\real^m</m>.  We will see that the right choice of a
-    coordinate system provides a more natural way to approach some
-    problems.
+    <p> Pada bagian ini, kita akan mengembangkan konsep
+    <em>basis</em> yang akan kita gunakan untuk membentuk sistem-sistem
+    koordinat baru di <m>\real^m</m>. Kita akan melihat bahwa pemilihan
+    sistem koordinat yang tepat memberikan cara yang lebih alami untuk
+    menangani beberapa masalah.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
-    <p> Standard Cartesian coordinates are commonly used to describe
-    points in the plane.  If we mention the point
-    <m>(4,3)</m>, we know that we arrive at this point from the origin
-    by moving four units to the right and three units up.
+    <p> Koordinat Kartesius standar lazim digunakan untuk mendeskripsikan
+    titik-titik pada bidang. Jika kita menyebut titik
+    <m>(4,3)</m>, kita tahu bahwa titik ini dicapai dari titik asal
+    dengan bergerak empat satuan ke kanan dan tiga satuan ke atas.
     </p>
 
-    <p> Sometimes, however, it is more natural to work in a different
-    coordinate system.  Suppose that you live in the
-    city whose map is shown in <xref ref = "fig-city-map" /> and that
-    you would like to give a guest directions for getting from your
-    house to the store.  You would probably say something like, "Go
-    four blocks up Maple.  Then turn left on Main for three blocks."
-    The grid of streets in the city gives a more
-    natural coordinate system than standard north-south, east-west
-    coordinates.  We will see how a basis provides the right
-    framework for this type of thinking.
+    <p> Namun, kadang-kadang lebih alami jika kita bekerja dalam sistem
+    koordinat yang berbeda. Misalkan Anda tinggal di kota yang petanya
+    ditunjukkan pada <xref ref = "fig-city-map" /> dan ingin memberi
+    petunjuk kepada seorang tamu untuk pergi dari rumah Anda ke toko.
+    Anda mungkin akan berkata, "Susuri Jalan Maple sejauh empat blok.
+    Lalu belok kiri ke Jalan Main dan lanjutkan sejauh tiga blok."
+    Kisi jalan-jalan di kota itu memberikan sistem koordinat yang lebih
+    alami daripada koordinat utara-selatan dan timur-barat standar.
+    Kita akan melihat bagaimana sebuah basis menyediakan kerangka yang
+    tepat untuk cara berpikir semacam ini.
     </p>
 
     <figure xml:id="fig-city-map">
       <caption>
-	A city map.
+	Peta sebuah kota.
       </caption>
       <image width="45%">
         <shortdescription>
-          Street map of a city
+          Peta jalan sebuah kota
         </shortdescription>
         <description>
-          <p>A street map of a fictitious city with two sets
-          of parallel streets and an arrow indicating that north is
-          to the top of the map.  One set of streets runs roughly
-          southwest to northeast, and one of these streets is
-          labelled <q>Maple</q> and has a marked location labelled
-          <q>House</q>.  A second set of streets runs roughly
-          northwest to southeast and has a street labelled
-          <q>Main</q> with a location labelled <q>Store</q>.</p>
+          <p>Peta jalan sebuah kota fiktif dengan dua kelompok jalan
+          sejajar dan sebuah panah yang menunjukkan bahwa arah utara
+          berada di bagian atas peta. Satu kelompok jalan membentang
+          kira-kira dari barat daya ke timur laut; salah satu jalan
+          diberi label <q>Maple</q> dan memiliki lokasi bertanda
+          <q>Rumah</q>. Kelompok jalan kedua membentang kira-kira dari
+          barat laut ke tenggara; salah satu jalannya diberi label
+          <q>Main</q> dan memiliki lokasi bertanda <q>Toko</q>.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-city-map">
@@ -64,35 +64,34 @@
 
     <exploration label="ula-preview-3-2">
       <introduction>
-        <p> Consider the vectors
+        <p> Perhatikan vektor-vektor
         <md>
 	  \vvec_1 = \twovec{2}{1},
 	  \vvec_2 = \twovec{1}{2}
         </md>
-        in <m>\real^2</m>, which are shown in
+        di <m>\real^2</m>, yang ditunjukkan pada
         <xref ref="fig-basis-1" />.
         </p>
 
         <figure xml:id="fig-basis-1">
 	  <caption>
-	    Linear combinations of <m>\vvec_1</m> and <m>\vvec_2</m>.
+	    Kombinasi linear dari <m>\vvec_1</m> dan <m>\vvec_2</m>.
 	  </caption>
 	  <image width="50%">
             <shortdescription>
-              Two vectors and a set of skewed grid lines
-              representing their linear combinations.
+              Dua vektor dan sekumpulan garis kisi miring yang
+              merepresentasikan kombinasi linearnya.
             </shortdescription>
             <description>
-              <p>There is a set of coordinate axes and a standard
-              <m>1\times1</m> coordinate grid in the background.
-              There are also two vectors <m>\vvec_1=\twovec21</m>
-              and <m>\vvec_2=\twovec12</m> and two sets of parallel
-              lines representing the linear combinations of
-              <m>\vvec_1</m> and <m>\vvec_2</m>.  One set of
-              parallel lines is parallel to <m>\vvec_1</m> and
-              passes through the integer multiples of <m>\vvec_2</m>
-              while the other set is parallel to <m>\vvec_2</m> and
-              passes through integer multiples of
+              <p>Terdapat sepasang sumbu koordinat dan kisi koordinat
+              standar <m>1\times1</m> di latar belakang. Terdapat pula
+              dua vektor <m>\vvec_1=\twovec21</m> dan
+              <m>\vvec_2=\twovec12</m>, serta dua kelompok garis sejajar
+              yang merepresentasikan kombinasi linear <m>\vvec_1</m>
+              dan <m>\vvec_2</m>. Satu kelompok garis sejajar dengan
+              <m>\vvec_1</m> dan melalui kelipatan bulat
+              <m>\vvec_2</m>, sedangkan kelompok lainnya sejajar dengan
+              <m>\vvec_2</m> dan melalui kelipatan bulat
               <m>\vvec_1</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
@@ -105,13 +104,13 @@
 
       <task label="ula-preview-3-2-a">
         <statement>
-          <p>Indicate the linear combination <m>\vvec_1 -
-	  2\vvec_2</m> on the figure.
+          <p>Tunjukkan kombinasi linear <m>\vvec_1 -
+	  2\vvec_2</m> pada gambar.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We can see graphically, or we can compute, that
+	  <p> Kita dapat melihat secara grafis, atau menghitung, bahwa
 	  <m>\vvec_1-2\vvec_2 = \twovec{0}{-3}</m>.
 	  </p>
         </solution>
@@ -119,12 +118,12 @@
 
       <task label="ula-preview-3-2-b">
         <statement>
-	  <p> Express the vector <m>\twovec{-3}{0}</m> as a linear
-	  combination of <m>\vvec_1</m> and <m>\vvec_2</m>. </p>
+	  <p> Nyatakan vektor <m>\twovec{-3}{0}</m> sebagai kombinasi
+	  linear dari <m>\vvec_1</m> dan <m>\vvec_2</m>. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> Again, we graphically see that <m>\twovec{-3}{0} =
+	  <p> Sekali lagi, secara grafis kita melihat bahwa <m>\twovec{-3}{0} =
 	  -2\vvec_1+\vvec_2</m>.
 	  </p>
         </solution>
@@ -132,13 +131,13 @@
 
       <task label="ula-preview-3-2-c">
         <statement>
-	  <p> Find the linear combination <m>10\vvec_1 -
+	  <p> Tentukan kombinasi linear <m>10\vvec_1 -
 	  13\vvec_2</m>.  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> Since the linear combination extends beyond the
-	  figure, we compute that <m>10\vvec_1-13\vvec_2 =
+	  <p> Karena kombinasi linear tersebut melampaui batas
+	  gambar, kita menghitung bahwa <m>10\vvec_1-13\vvec_2 =
 	  \twovec{7}{-16}</m>.
 	  </p>
         </solution>
@@ -146,13 +145,13 @@
 
       <task label="ula-preview-3-2-d">
         <statement>
-	  <p> Express the vector <m>\twovec{16}{-4}</m> as a linear
-	  combination of <m>\vvec_1</m> and <m>\vvec_2</m>. </p>
+	  <p> Nyatakan vektor <m>\twovec{16}{-4}</m> sebagai kombinasi
+	  linear dari <m>\vvec_1</m> dan <m>\vvec_2</m>. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We need to find the solution to the linear system
-	  <m>c_1\vvec_1 + c_2\vvec_2 = \twovec{16}{-4}</m>, which is
+	  <p> Kita perlu menentukan solusi sistem linear
+	  <m>c_1\vvec_1 + c_2\vvec_2 = \twovec{16}{-4}</m>, yaitu
 	  <m>\twovec{c_1}{c_2} = \twovec{12}{-8}</m>.
 	  </p>
         </solution>
@@ -160,15 +159,15 @@
 
       <task label="ula-preview-3-2-e">
         <statement>
-	  <p> Explain why every vector in <m>\real^2</m> can be
-	  written as a linear combination of <m>\vvec_1</m> and
-	  <m>\vvec_2</m> in exactly one way. </p>
+	  <p> Jelaskan mengapa setiap vektor di <m>\real^2</m> dapat
+	  ditulis sebagai kombinasi linear dari <m>\vvec_1</m> dan
+	  <m>\vvec_2</m> dengan tepat satu cara. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> The matrix <m>\left[\begin{array}{rr} \vvec_1 \amp
-	  \vvec_2 \end{array}\right]</m> has a pivot position in every
-	  row and every column.
+	  <p> Matriks <m>\left[\begin{array}{rr} \vvec_1 \amp
+	  \vvec_2 \end{array}\right]</m> memiliki posisi pivot pada setiap
+	  baris dan setiap kolom.
 	  </p>
         </solution>
       </task>
@@ -176,14 +175,14 @@
       <task component="rs-preview">
         <query label="ula-preview-3-2-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin dengan materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -191,40 +190,40 @@
       <task component="rs-preview"
             label="ula-preview-3-2-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa
+          lebih yakin dengan materi ini?</p>
         </statement>
         <response/>
       </task>
     </exploration>
 
-    <p> In the preview activity, we worked with a set of two vectors
-    in <m>\real^2</m> and found that we could express any vector in
-    <m>\real^2</m> in two different ways:  in the usual way where the
-    components of the
-    vector describe horizontal and vertical changes, and in a new
-    way as a linear combination of <m>\vvec_1</m> and <m>\vvec_2</m>.
-    We could also translate between these two 
-    descriptions.  This example illustrates the central idea of this
-    section.  </p> 
+    <p> Dalam aktivitas pratinjau, kita bekerja dengan suatu himpunan
+    dua vektor di <m>\real^2</m> dan mendapati bahwa kita dapat
+    menyatakan sembarang vektor di <m>\real^2</m> dengan dua cara
+    berbeda: cara biasa, ketika komponen-komponen vektor
+    mendeskripsikan perubahan horizontal dan vertikal, serta cara baru
+    sebagai kombinasi linear dari <m>\vvec_1</m> dan <m>\vvec_2</m>.
+    Kita juga dapat mengonversi kedua deskripsi tersebut satu sama lain.
+    Contoh ini menggambarkan gagasan utama bagian ini. </p>
   </subsection>
 
   <subsection>
-    <title> Bases </title>
+    <title> Basis </title>
 
-    <p> In the preview activity, we created a new coordinate system
-    for <m>\real^2</m> using linear combinations of a set of two
-    vectors.  More generally, the following definition will guide us.
+    <p> Dalam aktivitas pratinjau, kita membentuk sistem koordinat baru
+    untuk <m>\real^2</m> menggunakan kombinasi linear dari suatu
+    himpunan dua vektor. Secara lebih umum, definisi berikut akan
+    menjadi panduan kita.
     </p>
 
     <definition>
       <statement>
         <p>
 	  <idx> basis </idx>
-	  A set of vectors <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> in
-	  <m>\real^m</m> is called a <em>basis</em> for <m>\real^m</m>
-	  if the set of vectors spans <m>\real^m</m> and is linearly
-	  independent.
+	  Suatu himpunan vektor <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> di
+	  <m>\real^m</m> disebut <em>basis</em> untuk <m>\real^m</m>
+	  jika himpunan vektor tersebut merentang <m>\real^m</m> dan
+	  bebas linear.
         </p>
       </statement>
     </definition>
@@ -232,24 +231,24 @@
     <activity>
       <statement>
 	<p>
-	  We will look at some examples of bases in this activity.
+	  Dalam aktivitas ini, kita akan melihat beberapa contoh basis.
 	  <ol marker="a.">
-	    <li><p> In the preview activity, we worked with the set of
-	    vectors in <m>\real^2</m>:
+	    <li><p> Dalam aktivitas pratinjau, kita bekerja dengan himpunan
+	    vektor di <m>\real^2</m>:
 	    <md>
 	      \vvec_1 = \twovec{2}{1},
 	      \vvec_2 = \twovec{1}{2}
 	      </md>.
-	      Explain why these vectors form a basis for <m>\real^2</m>.
+	      Jelaskan mengapa vektor-vektor ini membentuk basis untuk <m>\real^2</m>.
 	    </p></li>
 
-	    <li><p> Consider the set of vectors in <m>\real^3</m>
+	    <li><p> Perhatikan himpunan vektor di <m>\real^3</m>
 	    <md>
 	      \vvec_1 = \threevec{1}{1}{1},
 	      \vvec_2 = \threevec{0}{1}{-1},
 	      \vvec_3 = \threevec{1}{0}{-1}
 	    </md>
-	    and determine whether they form a basis for
+	    dan tentukan apakah vektor-vektor tersebut membentuk basis untuk
 	    <m>\real^3</m>.</p>
 	    <sage>
 	      <input>
@@ -257,23 +256,23 @@
 	    </sage>
 	    </li>
 
-	    <li><p> Do the vectors
+	    <li><p> Apakah vektor-vektor
 	    <md>
 	      \vvec_1 = \threevec{-2}{1}{3},
 	      \vvec_2 = \threevec{3}{0}{-1},
 	      \vvec_3 = \threevec{1}{1}{0},
 	      \vvec_4 = \threevec{0}{3}{-2}
 	    </md>
-	    form a basis for <m>\real^3</m>?  </p></li>
+	    membentuk basis untuk <m>\real^3</m>? </p></li>
 
-	    <li><p> Explain why the vectors
-	    <m>\evec_1,\evec_2,\evec_3</m> form a basis for
+	    <li><p> Jelaskan mengapa vektor-vektor
+	    <m>\evec_1,\evec_2,\evec_3</m> membentuk basis untuk
 	    <m>\real^3</m>.  </p></li>
 
-	    <li><p> If a set of vectors
-	    <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> forms a basis for
-	    <m>\real^m</m>, what can you guarantee about the pivot
-	    positions of the matrix
+	    <li><p> Jika suatu himpunan vektor
+	    <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> membentuk basis untuk
+	    <m>\real^m</m>, apa yang dapat Anda pastikan mengenai posisi
+	    pivot matriks
 	    <md>
 	      \left[\begin{array}{rrrr}
 	      \vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n
@@ -281,9 +280,10 @@
 	      </md>?
 	    </p></li>
 
-	    <li><p> If the set of vectors
-	    <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> is a basis 
-	    for <m>\real^{10}</m>, how many vectors must be in the set?
+	    <li><p> Jika himpunan vektor
+	    <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> merupakan basis
+	    untuk <m>\real^{10}</m>, berapa banyak vektor yang harus ada
+	    dalam himpunan tersebut?
 	    </p></li>
 	  </ol>
 	</p>
@@ -291,14 +291,14 @@
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> The matrix <m>\left[\begin{array}{rr} \vvec_1 \amp
-	  \vvec_2 \end{array}\right]</m> is row equivalent to the
-	  identity matrix so it has a pivot position in every row.
-	  The span of the columns is therefore <m>\real^2</m>.  There
-	  is also a pivot position in every column, which means that
-	  the columns are linearly independent.  </p></li>
+	  <li><p> Matriks <m>\left[\begin{array}{rr} \vvec_1 \amp
+	  \vvec_2 \end{array}\right]</m> ekuivalen baris dengan matriks
+	  identitas sehingga memiliki posisi pivot pada setiap baris.
+	  Karena itu, rentang linear kolom-kolomnya adalah <m>\real^2</m>.
+	  Terdapat pula posisi pivot pada setiap kolom, yang berarti
+	  kolom-kolom tersebut bebas linear. </p></li>
 
-	  <li><p> We note that
+	  <li><p> Kita perhatikan bahwa
 	  <md>
 	    \left[\begin{array}{rrr}
 	    1 \amp 0 \amp 1 \\
@@ -312,62 +312,63 @@
 	    0 \amp 0 \amp 1
 	    \end{array}\right]\text{.}
 	  </md>
-	  Since there is a pivot position in every row, the span of
-	  the vectors is <m>\real^3</m>.  Since there is a pivot
-	  position in every column, the vectors are linearly
-	  independent.  Consequently, this set of vectors forms a
-	  basis for <m>\real^3</m>.  </p></li>
+	  Karena terdapat posisi pivot pada setiap baris, rentang linear
+	  vektor-vektor tersebut adalah <m>\real^3</m>. Karena terdapat
+	  posisi pivot pada setiap kolom, vektor-vektor itu bebas linear.
+	  Akibatnya, himpunan vektor tersebut membentuk basis untuk
+	  <m>\real^3</m>. </p></li>
 
-	  <li><p> The matrix whose columns are the
-	  vectors <m>\vvec_1</m>, <m>\vvec_2</m>, <m>\vvec_3</m>, and
-	  <m>\vvec_4</m> has dimensions <m>3\times4</m>.
-	  Therefore, there cannot be a pivot position in every column,
-	  which tells us that the columns cannot be linearly
-	  independent.  Therefore, the set of vectors do not form a
-	  basis for <m>\real^3</m>.
+	  <li><p> Matriks yang kolom-kolomnya adalah vektor
+	  <m>\vvec_1</m>, <m>\vvec_2</m>, <m>\vvec_3</m>, dan
+	  <m>\vvec_4</m> berukuran <m>3\times4</m>. Oleh karena itu,
+	  tidak mungkin terdapat posisi pivot pada setiap kolom, yang
+	  menunjukkan bahwa kolom-kolom tersebut tidak mungkin bebas
+	  linear. Jadi, himpunan vektor itu tidak membentuk basis untuk
+	  <m>\real^3</m>.
 	  </p></li>
 
-	  <li><p> Putting these vectors into a matrix produces the
-	  identity matrix, which has a pivot position in every row and
-	  every column.  Therefore, the span of the vectors is
-	  <m>\real^3</m>, and they are linearly independent.
+	  <li><p> Menempatkan vektor-vektor ini ke dalam sebuah matriks
+	  menghasilkan matriks identitas, yang memiliki posisi pivot pada
+	  setiap baris dan setiap kolom. Karena itu, rentang linear
+	  vektor-vektor tersebut adalah <m>\real^3</m> dan vektor-vektor
+	  tersebut bebas linear.
 	  </p></li>
 
-	  <li><p> There must be a pivot position in every row and
-	  every column.
+	  <li><p> Harus terdapat posisi pivot pada setiap baris dan
+	  setiap kolom.
 	  </p></li>
 
-	  <li><p> A basis for <m>\real^{10}</m> must have <m>10</m>
-	  vectors.  Because the associated matrix must have a pivot
-	  position in every row and every column, there must be the
-	  same number of columns as there are rows.  Since the vectors
-	  are <m>10</m>-dimensional, there must be 10 vectors.
+	  <li><p> Basis untuk <m>\real^{10}</m> harus memiliki <m>10</m>
+	  vektor. Karena matriks terkait harus memiliki posisi pivot pada
+	  setiap baris dan setiap kolom, jumlah kolomnya harus sama dengan
+	  jumlah barisnya. Karena vektor-vektor tersebut berdimensi
+	  <m>10</m>, harus ada 10 vektor.
 	  </p></li>
 	</ol></p>
       </solution>
 	    
     </activity>
 	
-    <p> We can develop a test to determine if a set of vectors
-    <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> forms a
-    basis for <m>\real^m</m> by considering the matrix
+    <p> Kita dapat menyusun suatu uji untuk menentukan apakah himpunan
+    vektor <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> membentuk basis untuk
+    <m>\real^m</m> dengan memperhatikan matriks
     <md>
       A = \left[\begin{array}{rrrr}
       \vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n
       \end{array}\right]
     </md>.
-    To be a basis, this set of vectors must span <m>\real^m</m> and be
-    linearly independent.
+    Agar menjadi basis, himpunan vektor ini harus merentang
+    <m>\real^m</m> dan bebas linear.
     </p>
 
-    <p> We know that the span of the set of vectors is
-    <m>\real^m</m> if and only if <m>A</m> has a pivot position in every
-    row.  We also know that the set of vectors is linearly
-    independent if and only if <m>A</m> has a pivot position in every
-    column.  This means that a set of vectors forms a basis if and
-    only if <m>A</m> has a pivot in every row and every column.
-    Therefore, <m>A</m> must be row equivalent to the identity matrix
-    <m>I</m>: 
+    <p> Kita tahu bahwa rentang linear himpunan vektor tersebut adalah
+    <m>\real^m</m> jika dan hanya jika <m>A</m> memiliki posisi pivot
+    pada setiap baris. Kita juga tahu bahwa himpunan vektor itu bebas
+    linear jika dan hanya jika <m>A</m> memiliki posisi pivot pada setiap
+    kolom. Artinya, suatu himpunan vektor membentuk basis jika dan hanya
+    jika <m>A</m> memiliki pivot pada setiap baris dan setiap kolom.
+    Oleh karena itu, <m>A</m> harus ekuivalen baris dengan matriks
+    identitas <m>I</m>:
     <md>
       A \sim \left[\begin{array}{cccc}
       1 \amp 0 \amp \cdots \amp 0 \\
@@ -378,46 +379,45 @@
     </md>.
     </p>
 
-    <p> In addition to helping identify bases, this fact tells us
-    something important about the number of vectors in a basis.  Since
-    the matrix <m>A</m> has a pivot position in every row and every
-    column, it must have the same number of rows as columns.
-    Therefore, the number of vectors in a basis for <m>\real^m</m>
-    must be <m>m</m>.  For example, a basis for <m>\real^{23}</m> must
-    have exactly 23 vectors.
+    <p> Selain membantu mengenali basis, fakta ini memberi tahu kita
+    sesuatu yang penting mengenai banyaknya vektor dalam suatu basis.
+    Karena matriks <m>A</m> memiliki posisi pivot pada setiap baris dan
+    setiap kolom, jumlah barisnya harus sama dengan jumlah kolomnya.
+    Oleh karena itu, banyaknya vektor dalam basis untuk <m>\real^m</m>
+    haruslah <m>m</m>. Sebagai contoh, basis untuk <m>\real^{23}</m>
+    harus memiliki tepat 23 vektor.
     </p>
 
     <proposition>
       <statement>
-	<p> A set of vectors forms a basis for <m>\real^m</m> if and
-	only if the matrix 
+	<p> Suatu himpunan vektor membentuk basis untuk <m>\real^m</m>
+	jika dan hanya jika matriks
 	<md>
 	  A = \left[\begin{array}{rrrr}
 	  \vvec_1 \amp \vvec_2 \amp \cdots \amp \vvec_n
 	  \end{array}\right]
 	  \sim I.
 	</md>
-	This means there must be <m>m</m> vectors in a basis for
+	Artinya, harus ada <m>m</m> vektor dalam basis untuk
 	<m>\real^m</m>. </p>
       </statement>
     </proposition>
 
     <example>
       <statement>
-	<p> Notice that the vectors 
+	<p> Perhatikan bahwa vektor-vektor
 	<md>
 	  \evec_1 = \threevec{1}{0}{0},
 	  \evec_2 = \threevec{0}{1}{0},
 	  \evec_3 = \threevec{0}{0}{1}
 	</md>
-	form the columns of the
-	<m>3\times3</m> identity matrix, which implies that this set
-	forms a basis for <m>\real^3</m>.
-	More generally, the set of vectors
-	<m>\evec_1,\evec_2,\ldots,\evec_m</m> forms a basis for
-	<m>\real^m</m>, which we call the <em>standard</em>
-	basis for <m>\real^m</m>.
-	<idx> basis, standard </idx>
+	merupakan kolom-kolom matriks identitas <m>3\times3</m>, yang
+	menyiratkan bahwa himpunan ini membentuk basis untuk
+	<m>\real^3</m>. Secara lebih umum, himpunan vektor
+	<m>\evec_1,\evec_2,\ldots,\evec_m</m> membentuk basis untuk
+	<m>\real^m</m>, yang kita sebut basis <em>standar</em> untuk
+	<m>\real^m</m>.
+	<idx> basis, standar </idx>
 	</p>
       </statement>
     </example>
@@ -425,12 +425,12 @@
   </subsection>
 
   <subsection>
-    <title> Coordinate systems </title>
+    <title> Sistem koordinat </title>
 
-    <p> A basis for <m>\real^m</m> forms a coordinate system for
-    <m>\real^m</m>, as we will describe.  Rather than continuing to
-    write a list of vectors, we will find it convenient to denote a
-    basis using a single symbol, such as
+    <p> Sebuah basis untuk <m>\real^m</m> membentuk sistem koordinat
+    untuk <m>\real^m</m>, seperti yang akan kita uraikan. Daripada
+    terus menuliskan daftar vektor, akan lebih mudah jika kita
+    menyatakan sebuah basis dengan satu simbol, misalnya
     <md>
       \bcal = \{\vvec_1,\vvec_2,\ldots,\vvec_m\}
     </md>
@@ -439,41 +439,40 @@
     <example>
       <statement>
 	<p>
-	  In this section's preview activity, we considered the
-	  vectors
+	  Dalam aktivitas pratinjau bagian ini, kita memperhatikan
+	  vektor-vektor
 	  <md>
 	    \vvec_1 = \twovec{2}{1},
 	    \vvec_2 = \twovec{1}{2}
 	  </md>,
-	  which form a basis <m>\bcal=\{\vvec_1,\vvec_2\}</m> for
+	  yang membentuk basis <m>\bcal=\{\vvec_1,\vvec_2\}</m> untuk
 	  <m>\real^2</m>.  
 	</p>
 
 	<sidebyside widths="45% 45%">
-	  <p> In the standard coordinate system, the point <m>(2,-3)</m>
-	  is found by moving 2 units to the right and 3 units down.  We
-	  would like to define a new coordinate system where we interpret
-	  <m>(2,-3)</m> to mean we move two times along <m>\vvec_1</m> and
-	  3 times along <m>-\vvec_2</m>.  As we see in the figure,
-	  doing so leaves us at the point <m>(1,-4)</m>, expressed in
-	  the usual coordinate system.
+	  <p> Dalam sistem koordinat standar, titik <m>(2,-3)</m>
+	  dicapai dengan bergerak 2 satuan ke kanan dan 3 satuan ke bawah.
+	  Kita ingin mendefinisikan sistem koordinat baru tempat kita
+	  menafsirkan <m>(2,-3)</m> sebagai gerak dua kali sepanjang
+	  <m>\vvec_1</m> dan 3 kali sepanjang <m>-\vvec_2</m>. Seperti yang
+	  terlihat pada gambar, gerak tersebut membawa kita ke titik
+	  <m>(1,-4)</m> bila dinyatakan dalam sistem koordinat biasa.
 	  </p>
 	  <image>
             <shortdescription>
-              Two vectors and a set of skewed grid lines
-              representing their linear combinations.
+              Dua vektor dan sekumpulan garis kisi miring yang
+              merepresentasikan kombinasi linearnya.
             </shortdescription>
             <description>
-              <p>There is a set of coordinate axes and a standard
-              <m>1\times1</m> coordinate grid in the background.
-              There are also two vectors <m>\vvec_1=\twovec21</m>
-              and <m>\vvec_2=\twovec12</m> and two sets of parallel
-              lines representing the linear combinations of
-              <m>\vvec_1</m> and <m>\vvec_2</m>.  One set of
-              parallel lines is parallel to <m>\vvec_1</m> and
-              passes through the integer multiples of <m>\vvec_2</m>
-              while the other set is parallel to <m>\vvec_2</m> and
-              passes through integer multiples of
+              <p>Terdapat sepasang sumbu koordinat dan kisi koordinat
+              standar <m>1\times1</m> di latar belakang. Terdapat pula
+              dua vektor <m>\vvec_1=\twovec21</m> dan
+              <m>\vvec_2=\twovec12</m>, serta dua kelompok garis sejajar
+              yang merepresentasikan kombinasi linear <m>\vvec_1</m>
+              dan <m>\vvec_2</m>. Satu kelompok garis sejajar dengan
+              <m>\vvec_1</m> dan melalui kelipatan bulat
+              <m>\vvec_2</m>, sedangkan kelompok lainnya sejajar dengan
+              <m>\vvec_2</m> dan melalui kelipatan bulat
               <m>\vvec_1</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
@@ -483,67 +482,66 @@
           </image>
         </sidebyside>
 
-	<p> We have seen that
+	<p> Kita telah melihat bahwa
 	<md>
-	  \xvec = \twovec{1}{-4} = 2\vvec_1 - 3\vvec_2 </md>.  The
-	  coordinates of the vector <m>\xvec</m> in the new coordinate
-	  system are the weights that we use to create <m>\xvec</m> as
-	  a linear combination of <m>\vvec_1</m> and <m>\vvec_2</m>.
+	  \xvec = \twovec{1}{-4} = 2\vvec_1 - 3\vvec_2 </md>. Koordinat
+	  vektor <m>\xvec</m> dalam sistem koordinat baru
+	  adalah bobot yang kita gunakan untuk membentuk <m>\xvec</m>
+	  sebagai kombinasi linear dari <m>\vvec_1</m> dan <m>\vvec_2</m>.
 	</p>
 
-	<p> Since we now have two descriptions of the vector <m>\xvec</m>,
-	we need some notation to keep track of
-	which coordinate system we are 
-	using.  Because <m>\twovec{1}{-4} = 2\vvec_1 - 3\vvec_2</m>, we
-	will write 
+	<p> Karena kini kita memiliki dua deskripsi vektor <m>\xvec</m>,
+	kita memerlukan notasi untuk menunjukkan sistem koordinat yang
+	sedang digunakan. Karena <m>\twovec{1}{-4} = 2\vvec_1 - 3\vvec_2</m>,
+	kita akan menulis
 	<md>
 	  \coords{\twovec{1}{-4}}{\bcal} =
 	  \twovec{2}{-3} 
 	</md>.
-	More generally, <m>\coords{\xvec}{\bcal}</m> will denote the
-	coordinates of <m>\xvec</m> in the basis <m>\bcal</m>;  that
-	is, <m>\coords{\xvec}{\bcal}</m> is the vector
-	<m>\twovec{c_1}{c_2}</m> of weights such that
+	Secara lebih umum, <m>\coords{\xvec}{\bcal}</m> menyatakan
+	koordinat <m>\xvec</m> dalam basis <m>\bcal</m>; yaitu,
+	<m>\coords{\xvec}{\bcal}</m> adalah vektor bobot
+	<m>\twovec{c_1}{c_2}</m> sedemikian sehingga
 	<md>
 	  \xvec = c_1\vvec_1 + c_2 \vvec_2
 	</md>.
 	</p>
 
-	<p> For example, if the coordinates of <m>\xvec</m> in the
-	basis <m>\bcal</m> are
+	<p> Sebagai contoh, jika koordinat <m>\xvec</m> dalam basis
+	<m>\bcal</m> adalah
 	<md>
 	  \coords{\xvec}{\bcal} = \twovec{5}{-2}
 	</md>,
-	then
+	maka
 	<md>
 	  \xvec = 5\vvec_1 - 2\vvec_2 = 5\twovec{2}{1}-2\twovec{1}{2}
 	  = \twovec{8}{1},
 	</md>
-	and we conclude that
+	dan kita menyimpulkan bahwa
 	<md>
 	  \coords{\twovec{8}{1}}{\bcal} = \twovec{5}{-2}
 	</md>.
-	This demonstrates how we can translate coordinates in the
-	basis <m>\bcal</m> into standard coordinates.
+	Hal ini menunjukkan bagaimana kita dapat mengonversi koordinat
+	dalam basis <m>\bcal</m> menjadi koordinat standar.
 	</p>
 
-	<p> Suppose we know the expression of a vector <m>\xvec</m> in
-	standard coordinates.  How can we find its coordinates in the
-	basis <m>\bcal</m>?  For instance, suppose
-	<m>\xvec=\twovec{-8}{2}</m> and that we would like to find
-	<m>\coords{\xvec}{\bcal}</m>.  We can write
+	<p> Misalkan kita mengetahui bentuk vektor <m>\xvec</m> dalam
+	koordinat standar. Bagaimana kita menentukan koordinatnya dalam
+	basis <m>\bcal</m>? Sebagai contoh, misalkan
+	<m>\xvec=\twovec{-8}{2}</m> dan kita ingin menentukan
+	<m>\coords{\xvec}{\bcal}</m>. Kita dapat menulis
 	<md>
 	  \coords{\twovec{-8}{2}}{\bcal}=\twovec{c_1}{c_2},
 	</md>
-	which means that
+	yang berarti bahwa
 	<md>
 	  \twovec{-8}{2} = c_1\vvec_1 + c_2\vvec_2
 	</md>
-	or
+	atau
 	<md>
 	  c_1 \twovec{2}{1} + c_2 \twovec{1}{2} = \twovec{-8}{2}.
 	</md>
-	This linear system for the weights defines an augmented matrix
+	Sistem linear untuk bobot-bobot ini menghasilkan matriks diperbesar
 	<md>
 	  \left[\begin{array}{rr|r}
 	  2 \amp 1 \amp -8 \\
@@ -554,8 +552,8 @@
 	  1 \amp 0 \amp -6 \\
 	  0 \amp 1 \amp 4 \\
 	  \end{array}\right],
-	</md>.
-	which means that
+	</md>,
+	yang berarti bahwa
 	<md>
 	  \coords{\twovec{-8}{2}}{\bcal} = \twovec{-6}{4}
 	</md>.
@@ -563,26 +561,26 @@
       </statement>
     </example>
 
-    <p> This example illustrates how a basis in <m>\real^2</m>
-    provides a new coordinate system for <m>\real^2</m> and shows how
-    we may translate between this coordinate system and the standard
-    one. </p>
+    <p> Contoh ini menggambarkan bagaimana sebuah basis di
+    <m>\real^2</m> menyediakan sistem koordinat baru untuk
+    <m>\real^2</m> dan menunjukkan bagaimana kita dapat mengonversi
+    sistem koordinat ini dan sistem standar satu sama lain. </p>
 
-    <p> More generally, suppose that
-    <m>\bcal=\{\vvec_1,\vvec_2,\ldots,\vvec_m\}</m> is a basis for
-    <m>\real^m</m>.  We know that the span of the vectors is
-    <m>\real^m</m>, which implies that any vector <m>\xvec</m> in
-    <m>\real^m</m> can be written as a linear combination of the
-    vectors.  In addition, we know that the vectors are linearly
-    independent, which means that we can write <m>\xvec</m> as a
-    linear combination of the vectors in exactly one way.  Therefore,
-    we have
+    <p> Secara lebih umum, misalkan
+    <m>\bcal=\{\vvec_1,\vvec_2,\ldots,\vvec_m\}</m> merupakan basis
+    untuk <m>\real^m</m>. Kita tahu bahwa rentang linear vektor-vektor
+    tersebut adalah <m>\real^m</m>, yang menyiratkan bahwa sembarang
+    vektor <m>\xvec</m> di <m>\real^m</m> dapat ditulis sebagai
+    kombinasi linear vektor-vektor itu. Selain itu, kita tahu bahwa
+    vektor-vektor tersebut bebas linear, yang berarti kita dapat
+    menulis <m>\xvec</m> sebagai kombinasi linear vektor-vektor itu
+    dengan tepat satu cara. Oleh karena itu, kita mempunyai
     <md>
       \xvec = c_1\vvec_1 + c_2\vvec_2 + \ldots + c_m\vvec_m
     </md>
-    where the weights <m>c_1, c_2,\ldots, c_m</m> are unique.  In this
-    case, we write the coordinate description of <m>\xvec</m> in the
-    basis <m>\bcal</m> as
+    dengan bobot <m>c_1, c_2,\ldots, c_m</m> yang unik. Dalam hal ini,
+    kita menuliskan deskripsi koordinat <m>\xvec</m> dalam basis
+    <m>\bcal</m> sebagai
     <md>
       \coords{\xvec}{\bcal} = \cfourvec{c_1}{c_2}{\vdots}{c_m}
     </md>.
@@ -590,65 +588,66 @@
 
     <activity>
       <statement>
-      <p> Let's begin with the basis <m>\bcal =
-      \{\vvec_1,\vvec_2\}</m> of <m>\real^2</m> where
+      <p> Mari kita mulai dengan basis <m>\bcal =
+      \{\vvec_1,\vvec_2\}</m> dari <m>\real^2</m>, dengan
       <md>
 	\vvec_1 = \twovec{3}{-2},
 	\vvec_2 = \twovec{2}{1}
       </md>.
       <ol marker="a.">
-	<li><p> If the coordinates of <m>\xvec</m> in the basis
-	<m>\bcal</m> are  <m>\coords{\xvec}{\bcal} = \twovec{-2}{4}</m>, what
-	is the vector <m>\xvec</m>? </p></li>
+	<li><p> Jika koordinat <m>\xvec</m> dalam basis <m>\bcal</m>
+	adalah <m>\coords{\xvec}{\bcal} = \twovec{-2}{4}</m>, tentukan
+	vektor <m>\xvec</m>. </p></li>
 
-	<li><p> If <m>\xvec = \twovec{3}{5}</m>, find the coordinates
-	of <m>\xvec</m> in the basis <m>\bcal</m>;  that is, find
+	<li><p> Jika <m>\xvec = \twovec{3}{5}</m>, tentukan koordinat
+	<m>\xvec</m> dalam basis <m>\bcal</m>; yaitu, tentukan
 	<m>\coords{\xvec}{\bcal}</m>. </p></li>
 
-	<li><p> Find a matrix <m>A</m> such that, for any vector
-	<m>\xvec</m>, we have <m>\xvec = A\coords{\xvec}{\bcal}</m>.
-	Explain why this matrix is invertible. </p></li>
+	<li><p> Tentukan matriks <m>A</m> sedemikian sehingga, untuk
+	sembarang vektor <m>\xvec</m>, berlaku
+	<m>\xvec = A\coords{\xvec}{\bcal}</m>. Jelaskan mengapa matriks
+	ini invertibel. </p></li>
 
-	<li><p> Using what you found in the previous part, find a
-	matrix <m>B</m> such that, for any vector <m>\xvec</m>, we
-	have <m>\coords{\xvec}{\bcal} = B\xvec</m>.  What is the
-	relationship between the two matrices <m>A</m> and <m>B</m>?
-	Explain why this relationship holds. </p></li>
+	<li><p> Dengan menggunakan hasil pada bagian sebelumnya,
+	tentukan matriks <m>B</m> sedemikian sehingga, untuk sembarang
+	vektor <m>\xvec</m>, berlaku
+	<m>\coords{\xvec}{\bcal} = B\xvec</m>. Apa hubungan antara kedua
+	matriks <m>A</m> dan <m>B</m>? Jelaskan mengapa hubungan ini berlaku.
+	</p></li>
 
-	<li><p> Suppose we consider the standard basis
+	<li><p> Misalkan kita memperhatikan basis standar
 	<md>\ecal = \{\evec_1,\evec_2\}</md>.
-	What is the relationship between <m>\xvec</m> and
+	Apa hubungan antara <m>\xvec</m> dan
 	<m>\coords{\xvec}{\ecal}</m>? </p></li>
 
-	<li><p> Suppose we also consider the basis
+	<li><p> Misalkan kita juga memperhatikan basis
 	<md>
 	  \ccal = \left\{\twovec{1}{2}, \twovec{-2}{1}\right\}
 	</md>.
-	Find a matrix <m>C</m> that converts coordinates in the basis
-	<m>\ccal</m> into coordinates in the basis <m>\bcal</m>;  that
-	is, 
+	Tentukan matriks <m>C</m> yang mengonversi koordinat dalam basis
+	<m>\ccal</m> menjadi koordinat dalam basis <m>\bcal</m>; yaitu,
 	<md>
 	  \coords{\xvec}{\bcal} = C \coords{\xvec}{\ccal}
 	</md>.
-	You may wish to think about converting coordinates from the basis
-	<m>\ccal</m> into the standard coordinate system and then into
-	the basis <m>\bcal</m>.
+	Anda dapat memikirkan cara mengonversi koordinat dari basis
+	<m>\ccal</m> ke sistem koordinat standar, lalu ke basis
+	<m>\bcal</m>.
 	</p></li>
       </ol></p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> We know that
+	  <li><p> Kita tahu bahwa
 	  <m>\xvec=-2\vvec_1+4\vvec_2=\twovec{2}{8}</m>.
 	  </p></li>
 
-	  <li><p> We solve the linear system
-	  <m>c_1\vvec_1+c_2\vvec_2=\twovec{3}{5}</m> to find
+	  <li><p> Kita menyelesaikan sistem linear
+	  <m>c_1\vvec_1+c_2\vvec_2=\twovec{3}{5}</m> untuk memperoleh
 	  <m>\coords{\xvec}{\bcal}=\twovec{-1}{3}</m>.
 	  </p></li>
 
-	  <li><p> If <m>\xvec=\twovec{c_1}{c_2}</m>, we have
+	  <li><p> Jika <m>\coords{\xvec}{\bcal}=\twovec{c_1}{c_2}</m>, kita memperoleh
 	  <md>
 	    \xvec=c_1\vvec_1+c_2\vvec_2 =
 	    \left[\begin{array}{rr}
@@ -657,18 +656,18 @@
 	    \end{array}\right]\twovec{c_1}{c_2}
 	    = A \coords{\xvec}{\bcal}\text{.}
 	  </md>
-	  This matrix <m>A</m>, whose columns are the vectors
-	  <m>\vvec_1</m> and <m>\vvec_2</m>, has a pivot position in
-	  every row and every column because the vectors form a basis.
-	  It is, therefore, row equivalent to the identity matrix and
-	  hence invertible.
+	  Matriks <m>A</m> ini, yang kolom-kolomnya adalah vektor
+	  <m>\vvec_1</m> dan <m>\vvec_2</m>, memiliki posisi pivot pada
+	  setiap baris dan setiap kolom karena vektor-vektor tersebut
+	  membentuk basis. Oleh karena itu, matriks ini ekuivalen baris
+	  dengan matriks identitas sehingga invertibel.
 	  </p></li>
 
-	  <li><p> Since we have <m>\xvec = A\coords{\xvec}{\bcal}</m>,
-	  we also have <m>A^{-1}\xvec = \coords{\xvec}{\bcal}</m>.
+	  <li><p> Karena berlaku <m>\xvec = A\coords{\xvec}{\bcal}</m>,
+	  berlaku pula <m>A^{-1}\xvec = \coords{\xvec}{\bcal}</m>.
 	  </p></li>
 
-	  <li><p> We have
+	  <li><p> Kita memperoleh
 	  <md>
 	    \xvec=\left[\begin{array}{rr}
 	    1\amp0 \\
@@ -679,13 +678,14 @@
 	  </md>
 	  </p></li>
 
-	  <li><p> If we define <m>B</m> to be the matrix whose columns
-	  are <m>\twovec{1}{2}</m> and <m>\twovec{-2}{1}</m>, then
+	  <li><p> Jika kita mendefinisikan <m>B</m> sebagai matriks yang
+	  kolom-kolomnya adalah <m>\twovec{1}{2}</m> dan
+	  <m>\twovec{-2}{1}</m>, maka
 	  <md>
 	    \coords{\xvec}{\bcal} = A^{-1}\xvec =
 	    A^{-1}B\coords{\xvec}{\ccal}\text{.} 
 	  </md>
-	  Therefore,
+	  Oleh karena itu,
 	  <m>C=A^{-1}B = \left[\begin{array}{rr}
 	  -\frac{3}{7} \amp -\frac{4}{7} \\
 	  \frac{8}{7} \amp -\frac{1}{7}
@@ -698,10 +698,11 @@
 	    
     </activity>
 
-    <p> This activity demonstrates how we can efficiently convert
-    between coordinate systems defined by different bases.  Let's
-    consider a basis <m>\bcal = \{\vvec_1,\vvec_2,\ldots,\vvec_m\}</m>
-    and a vector <m>\xvec</m>.  We know that
+    <p> Aktivitas ini menunjukkan bagaimana kita dapat mengonversi
+    sistem-sistem koordinat yang didefinisikan oleh basis berbeda
+    secara efisien. Perhatikan basis
+    <m>\bcal = \{\vvec_1,\vvec_2,\ldots,\vvec_m\}</m> dan vektor
+    <m>\xvec</m>. Kita tahu bahwa
     <md>
       \begin{aligned}
       \xvec \amp {}={} c_1\vvec_1 +c_2\vvec_2+\ldots+c_m\vvec_m \\
@@ -719,25 +720,26 @@
       \coords{\xvec}{\bcal}\text{.}
       \end{aligned}
     </md>
-    If we use <m>P_{\bcal}</m> to denote the matrix whose columns are
-    the basis vectors, then we find that
+    Jika <m>P_{\bcal}</m> menyatakan matriks yang kolom-kolomnya adalah
+    vektor basis, kita memperoleh
     <md>
       \xvec = P_{\bcal}\coords{\xvec}{\bcal}
     </md>
-    where <m>P_{\bcal} = \left[\begin{array}{rrrr}
+    dengan <m>P_{\bcal} = \left[\begin{array}{rrrr}
     \vvec_1 \amp \vvec_2 \amp \cdots \amp \vvec_m
-    \end{array}\right]</m>.  This means that the matrix
-    <m>P_{\bcal}</m> converts coordinates in the basis <m>\bcal</m>
-    into standard coordinates.</p>
+    \end{array}\right]</m>. Artinya, matriks <m>P_{\bcal}</m>
+    mengonversi koordinat dalam basis <m>\bcal</m> menjadi koordinat
+    standar.</p>
 
-    <p> Since the columns of <m>P_{\bcal}</m> are the basis vectors
-    <m>\vvec_1,\vvec_2,\ldots,\vvec_m</m>, we know that <m>P_{\bcal}
-    \sim I_m</m>, and <m>P_{\bcal}</m> is therefore invertible.
-    Since we have
+    <p> Karena kolom-kolom <m>P_{\bcal}</m> adalah vektor basis
+    <m>\vvec_1,\vvec_2,\ldots,\vvec_m</m>, kita tahu bahwa
+    <m>P_{\bcal}
+    \sim I_m</m>, sehingga <m>P_{\bcal}</m> invertibel.
+    Karena berlaku
     <md>
       \xvec = P_{\bcal}\coords{\xvec}{\bcal}
     </md>,
-    we must also have
+    harus berlaku pula
     <md>
       P_{\bcal}^{-1}\xvec = \coords{\xvec}{\bcal}
     </md>.
@@ -746,8 +748,8 @@
     <proposition xml:id="proposition-coordinate-transform">
       <statement>
 	<p>
-	  If <m>\bcal</m> is a basis and <m>P_{\bcal}</m> the matrix
-	  whose columns are the basis vectors, then
+	  Jika <m>\bcal</m> adalah suatu basis dan <m>P_{\bcal}</m>
+	  merupakan matriks yang kolom-kolomnya adalah vektor basis, maka
 	  <md>
 	    \begin{aligned}
 	    \xvec \amp = P_{\bcal}\coords{\xvec}{\bcal}, \\ \\
@@ -758,31 +760,32 @@
       </statement>
     </proposition>
 
-    <p> If we have another basis <m>\ccal</m>, we find, in the same
-    way, that <m>\xvec = P_{\ccal}\coords{\xvec}{\ccal}</m> for the
-    conversion between coordinates in the basis <m>\ccal</m> into
-    standard coordinates.  We then have
+    <p> Jika kita memiliki basis lain <m>\ccal</m>, dengan cara yang
+    sama kita memperoleh <m>\xvec = P_{\ccal}\coords{\xvec}{\ccal}</m>
+    untuk konversi dari koordinat dalam basis <m>\ccal</m> ke koordinat
+    standar. Selanjutnya kita mempunyai
     <md>\coords{\xvec}{\bcal} = P^{-1}_{\bcal} \xvec
     = P_{\bcal}^{-1}(P_{\ccal} \coords{\xvec}{\ccal})
     = (P_{\bcal}^{-1}P_{\ccal}) \coords{\xvec}{\ccal}
     </md>.
-    Therefore, <m>P_{\bcal}^{-1}P_{\ccal}</m> is the matrix that
-    converts <m>\ccal</m>-coordinates into <m>\bcal</m>-coordinates.
+    Oleh karena itu, <m>P_{\bcal}^{-1}P_{\ccal}</m> adalah matriks yang
+    mengonversi koordinat dalam basis <m>\ccal</m> menjadi koordinat
+    dalam basis <m>\bcal</m>.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> Examples of bases </title>
+    <title> Contoh-contoh basis </title>
 
-    <p> We will now look at some examples of bases that illustrate how
-    it can be useful to study a problem using a different coordinate
-    system. 
+    <p> Sekarang kita akan melihat beberapa contoh basis yang
+    menggambarkan manfaat mengkaji suatu masalah dengan menggunakan
+    sistem koordinat yang berbeda.
     </p>
 
     <example>
       <statement>
-	<p> Let's consider the basis of <m>\real^3</m>:
+	<p> Perhatikan basis untuk <m>\real^3</m>:
 	<md>
 	  \bcal = \left\{
 	  \threevec{1}{0}{-2},
@@ -790,9 +793,9 @@
 	  \threevec{1}{1}{2}
 	  \right\}.
 	</md>
-	It is relatively straightforward to convert a vector's
-	representation in this basis into to the standard basis using
-	the matrix whose columns are the basis vectors:
+	Mengonversi representasi suatu vektor dalam basis ini menjadi
+	representasinya dalam basis standar cukup langsung dengan
+	menggunakan matriks yang kolom-kolomnya adalah vektor basis:
 	<md>
 	  P_{\bcal} =
 	  \left[\begin{array}{rrr}
@@ -801,10 +804,10 @@
 	  -2 \amp 0 \amp 2 \\
 	  \end{array}\right].
 	</md>
-	For example, suppose that the vector <m>\xvec</m> is described
-	in the coordinate system defined by the basis as
-	<m>\coords{\xvec}{\bcal} = \threevec{2}{-2}{1}</m>.  We then
-	have
+	Sebagai contoh, misalkan vektor <m>\xvec</m> dideskripsikan dalam
+	sistem koordinat yang didefinisikan oleh basis tersebut sebagai
+	<m>\coords{\xvec}{\bcal} = \threevec{2}{-2}{1}</m>. Kita lalu
+	memperoleh
 	<md>
 	  \xvec = P_{\bcal}\coords{\xvec}{\bcal} =
 	  \left[\begin{array}{rrr}
@@ -818,9 +821,9 @@
 	</md>.
 	</p>
 
-	<p> Consider now the vector <m>\xvec=\threevec{3}{1}{-2}</m>.
-	If we would like to express <m>\xvec</m> in the coordinate
-	system defined by <m>\bcal</m>, then we compute
+	<p> Sekarang perhatikan vektor <m>\xvec=\threevec{3}{1}{-2}</m>.
+	Jika kita ingin menyatakan <m>\xvec</m> dalam sistem koordinat
+	yang didefinisikan oleh <m>\bcal</m>, kita menghitung
 	<md>
 	  \coords{\xvec}{\bcal} = P^{-1}_{\bcal}\xvec
 	  =
@@ -840,15 +843,15 @@
     <example xml:id="example-wavelet-basis">
       <statement>
 	<p>
-	  Suppose we work for a company that records its quarterly
-	  revenue, in millions of dollars, as:
+	  Misalkan kita bekerja untuk sebuah perusahaan yang mencatat
+	  pendapatan triwulanannya, dalam juta dolar, sebagai berikut:
 	</p>
 	<table>
-	  <title>A company's quarterly revenue</title>
+	  <title>Pendapatan triwulanan sebuah perusahaan</title>
 	  <tabular top="major" halign="center">
 	    <row bottom = "minor">
-	      <cell> Quarter </cell>
-	      <cell> Revenue </cell>
+	      <cell> Triwulan </cell>
+	      <cell> Pendapatan </cell>
 	    </row>
 	    <row> <cell> 1 </cell> <cell> 10.3 </cell></row>
 	    <row> <cell> 2 </cell> <cell> 13.1 </cell></row>
@@ -860,25 +863,26 @@
 	</table>
 
 	<sidebyside widths="45% 45%">
-	  <p> Rather than using a table to record the data, we could
-	  display it in a graph or write it as a vector in
+	  <p> Alih-alih menggunakan tabel untuk mencatat data, kita dapat
+	  menampilkannya dalam grafik atau menuliskannya sebagai vektor di
 	  <m>\real^4</m>: 
 	  <md>\xvec=\fourvec{10.3}{13.1}{7.5}{8.2}
 	  </md>.
 	  </p>
 	  <image>
             <shortdescription>
-              Plot of four data points representing a company's
-              revenue in the four quarters of a year.
+              Plot empat titik data yang merepresentasikan pendapatan
+              perusahaan dalam empat triwulan selama satu tahun.
             </shortdescription>
             <description>
-              <p>Four data points are plotted representing a company's
-              revenue in the four quarters of a year.  The horizontal
-              axis is labelled <q>Quarter</q> and indicates quarters
-              one, two, three, and four.  The vertical axis is
-              labelled <q>Revenue</q> and has labelled positions five,
-              ten, and fifteen.  The data points are plotted at
-              <m>(1,10.3)</m>, <m>(2,13.1)</m>, <m>(3,7.5)</m>, and
+              <p>Empat titik data diplot untuk merepresentasikan
+              pendapatan perusahaan dalam empat triwulan selama satu
+              tahun. Sumbu horizontal diberi label <q>Triwulan</q> dan
+              menunjukkan triwulan pertama, kedua, ketiga, dan keempat.
+              Sumbu vertikal diberi label <q>Pendapatan</q> serta
+              memiliki posisi berlabel lima, sepuluh, dan lima belas.
+              Titik-titik data diplot di
+              <m>(1,10.3)</m>, <m>(2,13.1)</m>, <m>(3,7.5)</m>, dan
               <m>(4,8.2)</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
@@ -888,31 +892,31 @@
           </image>
 	</sidebyside>
 
-	<p> Let's consider a new basis <m>\bcal</m> for
-	<m>\real^4</m> using vectors
+	<p> Mari kita perhatikan basis baru <m>\bcal</m> untuk
+	<m>\real^4</m> yang menggunakan vektor-vektor
 	<md>
 	  \vvec_1=\fourvec{1}{1}{1}{1},~~~
 	  \vvec_2=\fourvec{1}{1}{-1}{-1},~~~
 	  \vvec_3=\fourvec{1}{-1}{0}{0},~~~
 	  \vvec_4=\fourvec{0}{0}{1}{-1}
 	</md>.
-	We may view these basis elements graphically, as in <xref
+	Kita dapat melihat elemen-elemen basis ini secara grafis, seperti pada <xref
 	ref="fig-basis-revenue-elements" />
 	</p>
 
 	<figure xml:id="fig-basis-revenue-elements">
-	  <caption> A representation of the basis elements of
+	  <caption> Representasi elemen-elemen basis dari
 	  <m>\bcal</m>.
 	  </caption>
 	  <sbsgroup widths="40% 40%">
             <sidebyside>
 	      <image>
                 <shortdescription>
-                  A visual representation of the first basis vector
+                  Representasi visual vektor basis pertama
                 </shortdescription>
                 <description>
-                  <p>A visual representation of the first basis vector
-                  in which each component is one.</p>
+                  <p>Representasi visual vektor basis pertama, dengan
+                  setiap komponennya bernilai satu.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-basis-revenue-elements-a">
@@ -921,12 +925,12 @@
               </image>
 	      <image>
                 <shortdescription>
-                  A visual representation of the second basis vector
+                  Representasi visual vektor basis kedua
                 </shortdescription>
                 <description>
-                  <p>A visual representation of the second basis vector
-                  in which the first two components are one and the
-                  last two are negative one.</p>
+                  <p>Representasi visual vektor basis kedua, dengan dua
+                  komponen pertama bernilai satu dan dua komponen
+                  terakhir bernilai negatif satu.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-basis-revenue-elements-b">
@@ -937,12 +941,12 @@
             <sidebyside>
 	      <image>
                 <shortdescription>
-                  A visual representation of the third basis vector
+                  Representasi visual vektor basis ketiga
                 </shortdescription>
                 <description>
-                  <p>A visual representation of the third basis vector
-                  in which the first two components are one and
-                  negative one and the last two are zero.</p>
+                  <p>Representasi visual vektor basis ketiga, dengan dua
+                  komponen pertama bernilai satu dan negatif satu,
+                  sedangkan dua komponen terakhir bernilai nol.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-basis-revenue-elements-c">
@@ -951,12 +955,12 @@
               </image>
 	      <image>
                 <shortdescription>
-                  A visual representation of the fourth basis vector
+                  Representasi visual vektor basis keempat
                 </shortdescription>
                 <description>
-                  <p>A visual representation of the fourth basis vector
-                  in which the first two components are zero and the
-                  last two are one and negative one.</p>
+                  <p>Representasi visual vektor basis keempat, dengan dua
+                  komponen pertama bernilai nol, sedangkan dua komponen
+                  terakhir bernilai satu dan negatif satu.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-basis-revenue-elements-d">
@@ -968,8 +972,8 @@
 	</figure>
 
 	<p>
-	  To convert our revenue vectors into the
-	  coordinates given by <m>\bcal</m>, we form the matrices:
+	  Untuk mengonversi vektor pendapatan kita menjadi koordinat yang
+	  diberikan oleh <m>\bcal</m>, kita membentuk matriks-matriks:
 	  <md>
 	    P_{\bcal} =
 	    \left[\begin{array}{rrrr}
@@ -986,8 +990,8 @@
 	    0 \amp 0 \amp \frac12 \amp -\frac12 \\
 	    \end{array}\right].
 	  </md>
-	  In particular, if the revenue vector is <m>\xvec =
-	  \fourvec{x_1}{x_2}{x_3}{x_4}</m>, then
+	  Khususnya, jika vektor pendapatannya adalah <m>\xvec =
+	  \fourvec{x_1}{x_2}{x_3}{x_4}</m>, maka
 	  <md>
 	    \coords{\xvec}{\bcal} = \cfourvec
 	    {\frac14 x_1 + \frac14 x_2 + \frac14 x_3 + \frac14 x_4}
@@ -995,44 +999,44 @@
 	    {\frac12 x_1 - \frac12 x_2}
 	    {\frac12 x_3 - \frac12 x_4}.
 	  </md>
-	  Notice that the first component of
-	  <m>\coords{\xvec}{\bcal}</m> is the average of the
-	  components of <m>\xvec</m>.
+	  Perhatikan bahwa komponen pertama dari
+	  <m>\coords{\xvec}{\bcal}</m> adalah rata-rata komponen-komponen
+	  <m>\xvec</m>.
 	</p>
 
 	<p>
-	  For our particular revenue vector <m>\xvec = 
-	  \fourvec{10.3}{13.1}{7.5}{8.2}</m>, we have
+	  Untuk vektor pendapatan khusus kita, <m>\xvec =
+	  \fourvec{10.3}{13.1}{7.5}{8.2}</m>, kita memperoleh
 	  <md>
 	    \coords{\xvec}{\bcal} = P_{\bcal}^{-1} \xvec =
 	    P_{\bcal}^{-1} \fourvec{10.3}{13.1}{7.5}{8.2} =
 	    \fourvec{9.775}{1.925}{-1.400}{-0.350}.
 	  </md>
-	  This means that our revenue vector is
+	  Artinya, vektor pendapatan kita adalah
 	  <md>
 	    \xvec = 9.775 \vvec_1 + 1.925 \vvec_2 - 1.400\vvec_3 -
 	    0.350 \vvec_4
 	  </md>.
-	  We will think about what these terms mean by adding
-	  them together one at a time.
+	  Kita akan menelaah arti suku-suku ini dengan menjumlahkannya
+	  satu per satu.
 	</p>
 
 	<sbsgroup>
 	  <sidebyside widths="45% 45%">
-	    <p> The first term,
+	    <p> Suku pertama,
 	    <md>9.775\vvec_1 = \fourvec{9.775}{9.775}{9.775}{9.775},</md>
-	    gives us the average revenue over the year.
+	    memberikan pendapatan rata-rata selama setahun.
 	    </p>
 	    <image>
               <shortdescription>
-                Plot of the revenue data points and a horizontal drawn
-                at their average.
+                Plot titik-titik data pendapatan dan sebuah garis
+                horizontal yang digambar pada nilai rata-ratanya.
               </shortdescription>
               <description>
-                <p>This diagram plots the four revenue data points as
-                before and adds a horiztonal line drawn at the average
-                of the four revenue values and extending across the
-                width of the diagram.</p>
+                <p>Diagram ini memplot empat titik data pendapatan
+                seperti sebelumnya dan menambahkan garis horizontal
+                pada rata-rata keempat nilai pendapatan yang membentang
+                sepanjang lebar diagram.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-basis-revenue-approx-1">
@@ -1043,30 +1047,29 @@
 	  </sidebyside>
 
 	  <sidebyside widths="45% 45%">
-	    <p> The average revenue for the first two quarters is
-	    11.7, which is 1.925 million dollars above the yearly
-	    average.  Similarly, the average revenue for the last two
-	    quarters is 1.925 million dollars below the yearly
-	    average.  This is recorded by the second term
+	    <p> Pendapatan rata-rata untuk dua triwulan pertama adalah
+	    11,7, yaitu 1,925 juta dolar di atas rata-rata tahunan.
+	    Demikian pula, pendapatan rata-rata untuk dua triwulan terakhir
+	    adalah 1,925 juta dolar di bawah rata-rata tahunan. Hal ini
+	    dicatat oleh suku kedua
 	    <md>1.925\vvec_2 =
 	    \cfourvec{1.925}{1.925}{-1.925}{-1.925}.
 	    </md>
 	    </p>
 	    <image>
               <shortdescription>
-                Plot of the data points with horiztonal lines
-                indicating averages over two halves of a year.
+                Plot titik-titik data dengan garis-garis horizontal
+                yang menunjukkan rata-rata untuk dua paruh tahun.
               </shortdescription>
               <description>
-                <p>The four revenue data points are again plotted with
-                a horizontal line indicating the average drawn in the
-                background.  There are two horizontal line segments
-                added, the first of which represents the average of
-                the first two quarters with the second representing
-                the average of the last two quarters.  The two new
-                horizontal lines show the difference in the averages
-                over the two halves of the year compared to the
-                average over the entire year.</p>
+                <p>Keempat titik data pendapatan kembali diplot dengan
+                garis horizontal di latar belakang yang menunjukkan
+                nilai rata-rata. Dua ruas garis horizontal ditambahkan:
+                ruas pertama merepresentasikan rata-rata dua triwulan
+                pertama, sedangkan ruas kedua merepresentasikan
+                rata-rata dua triwulan terakhir. Kedua garis horizontal
+                baru tersebut menunjukkan perbedaan antara rata-rata
+                pada kedua paruh tahun dan rata-rata sepanjang tahun.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-basis-revenue-approx-2">
@@ -1078,11 +1081,11 @@
 
 
 	  <sidebyside widths="45% 45%">
-	    <p> Finally, the first quarter's revenue is 1.400 million
-	    dollars below the average over the first two quarters and
-	    the second quarter's revenue is 1.400 million dollars
-	    above that average.  This, and the corresponding data for
-	    the last two quarters, is captured by the last two terms:
+	    <p> Terakhir, pendapatan triwulan pertama berada 1,400 juta
+	    dolar di bawah rata-rata dua triwulan pertama, sedangkan
+	    pendapatan triwulan kedua berada 1,400 juta dolar di atas
+	    rata-rata tersebut. Hal ini, beserta data terkait untuk dua
+	    triwulan terakhir, ditangkap oleh dua suku terakhir:
 	    <md>
 	      -1.400\vvec_3 - 0.350\vvec_4 = \cfourvec
 	      {-1.400}{1.400}{-0.350}{0.350}
@@ -1090,19 +1093,18 @@
 	    </p>
 	    <image>
               <shortdescription>
-                Four revenue data points and short horizontal lines
-                through each of the points
+                Empat titik data pendapatan dan garis horizontal pendek
+                yang melalui setiap titik
               </shortdescription>
               <description>
-                <p>The four revenue data points are plotted with two
-                horizontal lines indicating the averages over the
-                first and second halves of the year drawn in the
-                background.</p>
-                <p>There are also four new horizontal lines passing
-                through each of the data points that indicate
-                the revenue in each quarter.  This demonstrates how
-                the revenue in each quarter differs from the average
-                revenue over its half of the year.</p>
+                <p>Keempat titik data pendapatan diplot dengan dua garis
+                horizontal di latar belakang yang menunjukkan rata-rata
+                pada paruh pertama dan paruh kedua tahun.</p>
+                <p>Terdapat pula empat garis horizontal baru yang
+                melalui setiap titik data dan menunjukkan pendapatan
+                tiap triwulan. Hal ini memperlihatkan perbedaan antara
+                pendapatan tiap triwulan dan pendapatan rata-rata pada
+                paruh tahun yang bersangkutan.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-basis-revenue-approx-3">
@@ -1113,89 +1115,88 @@
 	  </sidebyside>
 	</sbsgroup>
 
-	<p> If we write <m>\coords{\xvec}{\bcal} =
-	\fourvec{c_1}{c_2}{c_3}{c_4}</m>, we see that the coefficient
-	<m>c_1</m> measures the average revenue over the year,
-	<m>c_2</m> measures the deviation from the annual average in
-	the first and second halves of the year, and <m>c_3</m> 
-	measures how the revenue in the first and second quarter
-	differs from the average in the first half of the year.  In
-	this way, the coefficients provide a view of the revenue over
-	different time scales, from an annual summary to a finer view
-	of quarterly behavior.
+	<p> Jika kita menulis <m>\coords{\xvec}{\bcal} =
+	\fourvec{c_1}{c_2}{c_3}{c_4}</m>, kita melihat bahwa koefisien
+	<m>c_1</m> mengukur pendapatan rata-rata selama setahun,
+	<m>c_2</m> mengukur simpangan dari rata-rata tahunan pada paruh
+	pertama dan kedua tahun, dan <m>c_3</m> mengukur perbedaan
+	pendapatan triwulan pertama dan kedua dari rata-rata pada paruh
+	pertama tahun. Dengan cara ini, koefisien-koefisien tersebut
+	memberikan gambaran pendapatan pada berbagai skala waktu, dari
+	ringkasan tahunan hingga gambaran perilaku triwulanan yang lebih rinci.
 	</p>
 
-	<p> This basis is sometimes called a <em>Haar</em> wavelet
-	basis, and the change of basis is known as a <em>Haar</em>
-	wavelet transform.  In the next section, we will see how this
-	basis provides a useful way to store digital images.
+	<p> Basis ini kadang-kadang disebut basis wavelet <em>Haar</em>,
+	dan perubahan basis tersebut dikenal sebagai transformasi wavelet
+	<em>Haar</em>. Pada bagian berikutnya, kita akan melihat bagaimana
+	basis ini menyediakan cara yang bermanfaat untuk menyimpan citra
+	digital.
 	</p>
 
       </statement>
     </example>
 
     <activity>
-      <title> Edge detection </title>
+      <title> Deteksi tepi </title>
 
       <statement>
-      <p> An important problem in the field of computer vision is to
-      detect edges in a digital photograph, as is shown in <xref
-      ref="fig-edge-detection" />.  Edge detection algorithms are
-      useful when, say, we want a robot to locate an object in its
-      field of view.  Graphic designers also use these algorithms to
-      create artistic effects.
+      <p> Salah satu masalah penting dalam bidang penglihatan komputer
+      adalah mendeteksi tepi pada foto digital, seperti yang ditunjukkan
+      pada <xref ref="fig-edge-detection" />. Algoritma deteksi tepi
+      bermanfaat, misalnya, ketika kita ingin sebuah robot menemukan
+      suatu objek dalam medan pandangnya. Desainer grafis juga
+      menggunakan algoritma ini untuk menciptakan efek artistik.
       </p>
 
       <figure xml:id = "fig-edge-detection">
-	<caption> A canyon wall in Capitol Reef National Park and the
-	result of an edge detection algorithm.
+	<caption> Dinding ngarai di Taman Nasional Capitol Reef dan hasil
+	algoritma deteksi tepi.
 	</caption>
 	<sidebyside widths="45% 45%">
 	  <image source="images/spring-canyon-cropped.jpg">
             <shortdescription>
-              A color photograph of a red rock canyon wall against a
-              blue sky.
+              Foto berwarna dinding ngarai berbatu merah dengan latar
+              langit biru.
             </shortdescription>
             <description>
-              <p>A color photograph showing a red rock canyon wall
-              against a blue sky.  There are a few shadows in the
-              canyon wall, but the region of the photograph occupied
-              by the wall is fairly homogeneous.  The blue sky is also
-              fairly homogeneous so that there is a sharp division
-              between the area occupied by the canyon wall and the
-              area occupied by the sky.  There is also some vegetation
-              at the bottom and branches of a tree on the left.</p>
+              <p>Foto berwarna yang menampilkan dinding ngarai berbatu
+              merah dengan latar langit biru. Terdapat beberapa bayangan
+              pada dinding ngarai, tetapi bagian foto yang ditempati
+              dinding itu cukup homogen. Langit biru juga cukup homogen
+              sehingga terdapat batas yang tajam antara area dinding
+              ngarai dan area langit. Terdapat pula beberapa tumbuhan di
+              bagian bawah dan cabang-cabang pohon di sebelah kiri.</p>
             </description>
           </image>
 	  <image source="images/spring-canyon-edges.jpg">
             <shortdescription>
-              Black and white image showing the edges detected in the
-              photograph by an edge detection algorithm.
+              Citra hitam putih yang menunjukkan tepi-tepi yang
+              terdeteksi pada foto oleh algoritma deteksi tepi.
             </shortdescription>
             <description>
-              <p>This image has a pure white background and curves
-              drawn in black indicating edges detected in the
-              photograph.  There is a prominent vertical curve
-              representing the edge between the canyon wall and the
-              sky.  Additional curves highlight some of the shadows in
-              the canyon wall as well as the vegetation and branches
-              of the tree.</p>
+              <p>Citra ini memiliki latar putih bersih dan kurva-kurva
+              hitam yang menunjukkan tepi-tepi yang terdeteksi dalam
+              foto. Sebuah kurva vertikal yang mencolok merepresentasikan
+              tepi antara dinding ngarai dan langit. Kurva-kurva lain
+              menonjolkan beberapa bayangan pada dinding ngarai serta
+              tumbuhan dan cabang-cabang pohon.</p>
             </description>
           </image>
 	</sidebyside>
       </figure>
 
-      <p> We will consider a very simple version of an edge detection
-      algorithm to give a sense of how this works.  Rather than
-      considering a two-dimensional photograph, we will think about a
-      one-dimensional row of pixels in a photograph.  The grayscale
-      values of a pixel measure the brightness of a pixel;  a
-      grayscale value of 0 corresponds to black, and a value of 255
-      corresponds to white.
+      <p> Kita akan memperhatikan versi yang sangat sederhana dari
+      algoritma deteksi tepi untuk memahami cara kerjanya. Alih-alih
+      memperhatikan foto dua dimensi, kita akan memikirkan satu baris
+      piksel satu dimensi dalam sebuah foto. Nilai skala abu-abu sebuah
+      piksel mengukur kecerahan piksel tersebut; nilai skala abu-abu 0
+      bersesuaian dengan hitam, sedangkan nilai 255 bersesuaian dengan
+      putih.
       </p>
 
-      <p> Suppose, for simplicity, that the grayscale values for a row
-      of six pixels are represented by a vector <m>\xvec</m> in
+      <p> Untuk menyederhanakan, misalkan nilai skala abu-abu untuk satu
+      baris yang terdiri atas enam piksel direpresentasikan oleh vektor
+      <m>\xvec</m> di
       <m>\real^6</m>: 
       </p>
 
@@ -1210,16 +1211,16 @@
 
 	<image>
           <shortdescription>
-            Plot of grayscale values for the six pixels.
+            Plot nilai skala abu-abu untuk enam piksel.
           </shortdescription>
           <description>
-            <p>A horizontal axis with labelled locations one through
-            six representing the six pixels and a vertical axis with a
-            scale from zero to 250.  There are six points plotted
-            representing the grayscale values of the six pixels.  The
-            first four grayscale values are relatively small, but the
-            fifth and sixth are relatively large so that we see a jump
-            in the values between the fourth and fifth pixel.</p>
+            <p>Sumbu horizontal dengan lokasi berlabel satu sampai enam
+            yang merepresentasikan keenam piksel, serta sumbu vertikal
+            dengan skala dari nol hingga 250. Enam titik diplot untuk
+            merepresentasikan nilai skala abu-abu keenam piksel. Empat
+            nilai skala abu-abu pertama relatif kecil, tetapi nilai
+            kelima dan keenam relatif besar sehingga terlihat lonjakan
+            nilai antara piksel keempat dan kelima.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-edges-grayscale">
@@ -1229,10 +1230,10 @@
         </image>
       </sidebyside>
 
-      <p> We can easily see that there is a jump in brightness between
-      pixels 4 and 5, but how can we detect it computationally?  We
-      will introduce a new basis <m>\bcal</m> for <m>\real^6</m> with
-      vectors:
+      <p> Kita dapat dengan mudah melihat adanya lonjakan kecerahan
+      antara piksel 4 dan 5, tetapi bagaimana kita dapat mendeteksinya
+      secara komputasional? Kita akan memperkenalkan basis baru
+      <m>\bcal</m> untuk <m>\real^6</m> dengan vektor-vektor:
       <md>
 	\vvec_1=\left[\begin{array}{r} 1 \\ 0 \\ 0 \\ 0 \\ 0
 	\\ 0 \end{array}\right],
@@ -1249,71 +1250,70 @@
       </md>.
 
       <ol marker="a.">
-	<li><p> Construct the matrix <m>P_\bcal</m> that relates the
-	standard coordinate system with the coordinates in the basis
+	<li><p> Bentuklah matriks <m>P_\bcal</m> yang menghubungkan sistem
+	koordinat standar dengan koordinat dalam basis
 	<m>\bcal</m>.
 	</p></li>
 
-	<li><p> Determine the matrix 
-	<m>P_\bcal^{-1}</m> that converts the representation of
-	<m>\xvec</m> in standard coordinates into the coordinate
-	system defined by <m>\bcal</m>.</p>
+	<li><p> Tentukan matriks <m>P_\bcal^{-1}</m> yang mengonversi
+	representasi <m>\xvec</m> dalam koordinat standar menjadi
+	representasinya dalam sistem koordinat yang didefinisikan oleh
+	<m>\bcal</m>.</p>
 	<sage>
 	  <input>
 	  </input>
 	</sage>
 	</li>
 
-	<li><p> Suppose the
-	vectors are expressed in general terms as
+	<li><p> Misalkan vektor-vektor tersebut dinyatakan secara umum sebagai
 	<md>
 	  \xvec = \left[\begin{array}{r}
 	  x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5 \\ x_6 \end{array}\right],~~~
 	  \coords{\xvec}{\bcal} = \left[\begin{array}{r}
 	  c_1 \\ c_2 \\ c_3 \\ c_4 \\ c_5 \\ c_6 \end{array}\right]
 	</md>.
-	Using the relationship <m>\coords{\xvec}{\bcal} =
-	P_{\bcal}^{-1}\xvec</m>, determine an expression for the
-	coefficient <m>c_2</m> in terms of <m>x_1,x_2,\ldots,x_6</m>.
-	What does <m>c_2</m> measure in terms of the grayscale values
-	of the pixels?  What does <m>c_4</m> measure in terms of the
-	grayscale values of the pixels?
+	Dengan menggunakan hubungan <m>\coords{\xvec}{\bcal} =
+	P_{\bcal}^{-1}\xvec</m>, tentukan bentuk koefisien <m>c_2</m>
+	dalam <m>x_1,x_2,\ldots,x_6</m>. Apa yang diukur <m>c_2</m>
+	dalam kaitannya dengan nilai skala abu-abu piksel? Apa yang diukur
+	<m>c_4</m> dalam kaitannya dengan nilai skala abu-abu piksel?
 	</p></li>
 
-	<li><p> Now for the specific vector
+	<li><p> Sekarang, untuk vektor khusus
 	  <md>
 	  \xvec = \left[\begin{array}{r}
 	  25 \\ 34 \\ 30 \\ 45 \\ 190 \\ 200
 	  \end{array}\right]
 	  </md>,
-	  determine the representation of <m>\xvec</m> in the
-	  <m>\bcal</m>-coordinate system.
+	  tentukan representasi <m>\xvec</m> dalam sistem
+	  koordinat dalam basis <m>\bcal</m>.
 	</p></li>
 
 	<li><p>
-	  Explain how the coefficients in <m>\coords{\xvec}{\bcal}</m>
-	  determine the location of the jump in brightness in the
-	  grayscale values represented by the vector <m>\xvec</m>.
+	  Jelaskan bagaimana koefisien-koefisien dalam
+	  <m>\coords{\xvec}{\bcal}</m> menentukan lokasi lonjakan kecerahan
+	  pada nilai skala abu-abu yang direpresentasikan oleh vektor
+	  <m>\xvec</m>.
 	</p></li>
       </ol>
       </p>
 
-      <p> Readers who are familiar with calculus may recognize that
-      this change of basis converts a vector <m>\xvec</m> into
-      <m>\coords{\xvec}{\bcal}</m>, the set of changes in
-      <m>\xvec</m>.  This process is similar to differentiation in
-      calculus.  Similarly, the process of converting
-      <m>\coords{\xvec}{\bcal}</m> into the vector <m>\xvec</m> adds
-      together the changes in a process similar to integration.  As a
-      result, this
-      change of basis represents a linear algebraic
-      version of the Fundamental Theorem of Calculus.
+      <p> Pembaca yang mengenal kalkulus mungkin menyadari bahwa
+      perubahan basis ini mengonversi vektor <m>\xvec</m> menjadi
+      <m>\coords{\xvec}{\bcal}</m>, yakni himpunan perubahan dalam
+      <m>\xvec</m>. Proses ini serupa dengan diferensiasi dalam
+      kalkulus. Demikian pula, proses mengonversi
+      <m>\coords{\xvec}{\bcal}</m> menjadi vektor <m>\xvec</m>
+      menjumlahkan perubahan-perubahan melalui proses yang serupa
+      dengan integrasi. Dengan demikian, perubahan basis ini
+      merepresentasikan versi aljabar linear dari Teorema Dasar
+      Kalkulus.
       </p>
     </statement>
 
     <solution>
       <p><ol marker="a.">
-	<li><p> We form the matrix
+	<li><p> Kita membentuk matriks
 	<md>
 	  P_{\bcal} =
 	  \left[\begin{array}{rrrrrr}
@@ -1328,7 +1328,7 @@
 	</p></li>
 
 	<li><p>
-	  We find that
+	  Kita memperoleh
 	  <md>
 	    P_{\bcal}^{-1} = 
 	    \left[\begin{array}{rrrrrr}
@@ -1342,13 +1342,13 @@
 	  </md>
 	</p></li>
 
-	<li><p> We see that <m>c_2=x_3-x_2</m> so <m>c_2</m> measures
-	the change in brightness between one pixel and its neighbor.
-	Similarly, <m>c_4=x_5-x_4</m>, which measures another change
-	in brightness.
+	<li><p> Kita melihat bahwa <m>c_2=x_2-x_3</m>, sehingga <m>c_2</m>
+	mengukur perubahan kecerahan antara sebuah piksel dan piksel di
+	sebelahnya. Demikian pula, <m>c_4=x_4-x_5</m>, yang mengukur
+	perubahan kecerahan lainnya.
 	</p></li>
 
-	<li><p> We compute that
+	<li><p> Kita menghitung bahwa
 	<md>\coords{\xvec}{\bcal}=P_{\bcal}^{-1}\xvec =
 	\left[\begin{array}{c}
 	-9 \\ 4 \\ -15 \\ -145 \\ -10 \\ 200
@@ -1357,13 +1357,12 @@
 	</p></li>
 
 	<li><p>
-	  Most of the coefficients that measure changes are relatively
-	  small in absolute value.  The coefficient <m>c_4</m>,
-	  however, which measures the change in brightness between the
-	  fourth and fifth pixel, has a large absolute value.  This
-	  tells us that there is a large change in brightness between
-	  the fourth and fifth pixel, which points to an edge in the
-	  image.
+	  Sebagian besar koefisien yang mengukur perubahan memiliki nilai
+	  mutlak yang relatif kecil. Namun, koefisien <m>c_4</m>, yang
+	  mengukur perubahan kecerahan antara piksel keempat dan kelima,
+	  memiliki nilai mutlak yang besar. Hal ini menunjukkan adanya
+	  perubahan kecerahan yang besar antara piksel keempat dan kelima,
+	  yang menandai suatu tepi dalam citra.
 	</p></li>
       </ol></p>
     </solution>
@@ -1373,42 +1372,43 @@
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
-    <p> We defined a basis to be a set of vectors <m>\bcal =
-    \{\vvec_1,\vvec_2,\ldots,\vvec_n\}</m> that 
-    is linearly independent and whose span is <m>\real^m</m>.
+    <p> Kita mendefinisikan basis sebagai himpunan vektor <m>\bcal =
+    \{\vvec_1,\vvec_2,\ldots,\vvec_n\}</m> yang bebas linear dan
+    rentang linearnya adalah <m>\real^m</m>.
     <ul>
-      <li><p> A set of vectors forms a basis for <m>\real^m</m> if and
-      only if the matrix 
+      <li><p> Suatu himpunan vektor membentuk basis untuk
+      <m>\real^m</m> jika dan hanya jika matriks
       <md>
       A = \left[\begin{array}{rrrr}
       \vvec_1 \amp \vvec_2 \amp \cdots \amp \vvec_n
       \end{array}\right]
       \sim I
       </md>.
-      This means there must be <m>m</m> vectors in a basis for
+      Artinya, harus ada <m>m</m> vektor dalam basis untuk
       <m>\real^m</m>. </p></li>
 
-      <li><p> If <m>\vvec_1,\vvec_2,\ldots,\vvec_m</m> forms a basis
-      for <m>\real^m</m>, then any vector in <m>\real^m</m> can be
-      written as a linear combination of the vectors in exactly one
-      way. </p></li>
+      <li><p> Jika <m>\vvec_1,\vvec_2,\ldots,\vvec_m</m> membentuk
+      basis untuk <m>\real^m</m>, maka sembarang vektor di
+      <m>\real^m</m> dapat ditulis sebagai kombinasi linear
+      vektor-vektor tersebut dengan tepat satu cara. </p></li>
 
-      <li><p> We used the basis <m>\bcal</m> to define a coordinate
-      system in which
-      <m> \coords{\xvec}{\bcal} = \cfourvec{c_1}{c_2}{\vdots}{c_n}
-      </m>, the coordinates of <m>\xvec</m> in the basis <m>\bcal</m>,
-      are defined by
-      <md>\xvec = c_1\vvec_1+c_2\vvec_2 + \cdots + c_n\vvec_m</md>.
+      <li><p> Kita menggunakan basis <m>\bcal</m> untuk mendefinisikan
+      sistem koordinat dengan
+      <m> \coords{\xvec}{\bcal} = \cfourvec{c_1}{c_2}{\vdots}{c_m}
+      </m>, yaitu koordinat <m>\xvec</m> dalam basis <m>\bcal</m>,
+      yang didefinisikan oleh
+      <md>\xvec = c_1\vvec_1+c_2\vvec_2 + \cdots + c_m\vvec_m</md>.
       </p> </li>
 
-      <li><p> Forming the matrix <m>P_{\bcal}</m> whose columns are
-      the basis vectors, we can convert between coordinate systems:
+      <li><p> Dengan membentuk matriks <m>P_{\bcal}</m> yang
+      kolom-kolomnya adalah vektor basis, kita dapat mengonversi
+      antarsistem koordinat:
       <md>
 	\begin{aligned}
-	x \amp {}={} P_{\bcal}\coords{\xvec}{\bcal}, \\
-	P_{\bcal}^{-1} x \amp {}={} \coords{\xvec}{\bcal}. \\
+	\xvec \amp {}={} P_{\bcal}\coords{\xvec}{\bcal}, \\
+	P_{\bcal}^{-1} \xvec \amp {}={} \coords{\xvec}{\bcal}. \\
 	\end{aligned}
       </md>.
       </p></li>
@@ -1417,113 +1417,112 @@
 
     <exercise component="proteus"
               label="ula-proteus-3-2-def-basis">
-      <title>Defining the concept of basis</title>
+      <title>Mendefinisikan konsep basis</title>
 
       <statement>
         <p>
-          Select the best definition of a basis for <m>\real^n</m>.
+          Pilih definisi terbaik untuk basis dari <m>\real^n</m>.
         </p>
       </statement>
 
       <choices>
         <choice>
           <statement>
-            <p>A set of <m>n</m> vectors that span <m>\real^n</m>.</p> 
+            <p>Himpunan <m>n</m> vektor yang merentang <m>\real^n</m>.</p>
           </statement>
-          <feedback>This is a consequence of the definition but does
-          not make clear both of the main properties of being a
-          basis.</feedback>
+          <feedback>Ini merupakan konsekuensi dari definisi, tetapi
+          tidak menjelaskan kedua sifat utama sebuah basis.</feedback>
         </choice>
 
         <choice correct="yes">
           <statement>
-            <p>A set of vectors in <m>\real^n</m> that are linearly
-            independent and that span <m>\real^n</m>.</p>
+            <p>Himpunan vektor di <m>\real^n</m> yang bebas linear dan
+            merentang <m>\real^n</m>.</p>
           </statement>
-          <feedback>This is correct!  You may wish to also select the
-          other choices and consider why they are not the best
-          definition. </feedback>
+          <feedback>Ini benar! Anda juga dapat memilih jawaban lain dan
+          mempertimbangkan mengapa jawaban-jawaban tersebut bukan
+          definisi terbaik. </feedback>
         </choice>
 
         <choice>
           <statement>
-            <p>A matrix that is row equivalent to the identity
-            matrix</p>.
+            <p>Matriks yang ekuivalen baris dengan matriks
+            identitas</p>.
           </statement>
-          <feedback>This is a test to determine if the vectors form a
-          basis but is not what we mean by a basis.</feedback>
+          <feedback>Ini merupakan uji untuk menentukan apakah
+          vektor-vektor membentuk basis, tetapi bukan arti basis yang
+          kita maksud.</feedback>
         </choice>
 
         <choice>
           <statement>
-            <p>The columns of an <m>n\times n</m> invertible
-            matrix.</p>
+            <p>Kolom-kolom dari matriks invertibel <m>n\times n</m>.</p>
           </statement>
-          <feedback>This a consequence of being a basis but does not
-          make clear the significance of a basis.</feedback>
+          <feedback>Ini merupakan konsekuensi dari sifat sebagai basis,
+          tetapi tidak menjelaskan makna penting sebuah basis.</feedback>
         </choice>
       </choices>
     </exercise>
 
     <exercise component="proteus"
               label="ula-proteus-3-2-recognizing-basis-props">
-      <title>Recognizing the properties of a basis</title>
+      <title>Mengenali sifat-sifat basis</title>
 
       <statement>
-        <p>Suppose that <m>\basis{\vvec}{9}</m> is a set of <m>9</m>
-        vectors in <m>\real^9</m> and that <m>A</m> is the matrix
-        whose columns are <m>\basis{\vvec}{9}</m>.  Determine whether
-        each of the conditions on the left implies that the set of
-        vectors is a basis.</p>
+        <p>Misalkan <m>\basis{\vvec}{9}</m> adalah himpunan <m>9</m>
+        vektor di <m>\real^9</m> dan <m>A</m> adalah matriks yang
+        kolom-kolomnya berupa <m>\basis{\vvec}{9}</m>. Tentukan apakah
+        setiap syarat di sebelah kiri menyiratkan bahwa himpunan
+        vektor tersebut merupakan basis.</p>
       </statement>
 
       <cardsort>
         <match>
           <premise>
-            <p>If <m>A\xvec=\zerovec</m>, then <m>\xvec=\zerovec</m>.
+            <p>Jika <m>A\xvec=\zerovec</m>, maka <m>\xvec=\zerovec</m>.
             </p>
           </premise>
           <premise>
-            <p>Every row of <m>A</m> has a pivot position.</p>
+            <p>Setiap baris <m>A</m> memiliki posisi pivot.</p>
           </premise>
           <premise>
-            <p><m>A</m> is invertible.</p>
+            <p><m>A</m> invertibel.</p>
           </premise>
           <premise>
-            <p>Any vector in <m>\real^9</m> can be written as a linear
-            combination of <m>\basis{\vvec}{9}</m>.</p>
+            <p>Sembarang vektor di <m>\real^9</m> dapat ditulis sebagai
+            kombinasi linear dari <m>\basis{\vvec}{9}</m>.</p>
           </premise>
           <response>
-            <p><m>\basis{\vvec}9</m> is a basis for <m>\real^9</m>.
+            <p><m>\basis{\vvec}9</m> merupakan basis untuk <m>\real^9</m>.
             </p>
           </response>
         </match>
 
         <match>
           <premise>
-            <p>Some column of <m>A</m> has no pivot position.</p>
+            <p>Ada kolom <m>A</m> yang tidak memiliki posisi pivot.</p>
           </premise>
           <premise>
             <p><m>\vvec_8 = 3\vvec_1 -4\vvec_5</m>.</p>
           </premise>
           <response>
-            <p><m>\basis{\vvec}9</m> is not a basis for
+            <p><m>\basis{\vvec}9</m> bukan basis untuk
             <m>\real^9</m>.</p>
           </response>
         </match>
 
         <match>
           <premise>
-            <p>For some vector <m>\bvec</m>, the equation <m>A\xvec =
-            \bvec</m> has a solution.
+            <p>Untuk suatu vektor <m>\bvec</m>, persamaan <m>A\xvec =
+            \bvec</m> memiliki solusi.
             </p>
           </premise>
           <premise>
-            <p>If <m>\xvec=\zerovec</m>, then <m>A\xvec=\zerovec</m>.
+            <p>Jika <m>\xvec=\zerovec</m>, maka <m>A\xvec=\zerovec</m>.
             </p>
           </premise>
           <response>
-            <p>Not enough information to determine</p>
+            <p>Informasi tidak cukup untuk menentukan</p>
           </response>
         </match>
 
@@ -1532,19 +1531,19 @@
 
     <exercise component="proteus"
               label="ula_proteus_3-2_Change_of_Basis_v1">
-      <title>Explaining change of basis</title>
+      <title>Menjelaskan perubahan basis</title>
       <introduction>
         <p>
-          Suppose <m>B=\{\vvec_1,\vvec_2,\vvec_3\}</m> is a basis of
+          Misalkan <m>B=\{\vvec_1,\vvec_2,\vvec_3\}</m> merupakan basis untuk
           <m>\real^3</m>.
         </p>
       </introduction>
       <task label="ula_proteus_3-2_Change_of_Basis_taskA">
         <statement>
           <p>
-            Explain the process for converting a coordinate vector
-            <m>\{\xvec \}_B</m> in basis <m>B</m> to a standard
-            coordinate vector <m>\xvec</m>.
+            Jelaskan proses mengonversi vektor koordinat
+            <m>\{\xvec \}_B</m> dalam basis <m>B</m> menjadi vektor
+            koordinat standar <m>\xvec</m>.
           </p>
         </statement>
         <response />
@@ -1552,9 +1551,9 @@
       <task label="ula_proteus_3-2_Change_of_Basis_taskB">
         <statement>
           <p>
-            Explain the process for converting a standard coordinate
-            vector <m>\xvec</m> to a coordinate vector <m>\{\xvec
-            \}_B</m> in basis <m>B</m>.
+            Jelaskan proses mengonversi vektor koordinat standar
+            <m>\xvec</m> menjadi vektor koordinat <m>\{\xvec
+            \}_B</m> dalam basis <m>B</m>.
           </p>
         </statement>
         <response />
@@ -1584,15 +1583,15 @@
 
     <exercise component="proteus"
               label="ula-proteus-3-2-basismatch-v1">
-      <title>Changing coordinate representations algebraically</title>
-      <statement><p> Consider the basis
+      <title>Mengubah representasi koordinat secara aljabar</title>
+      <statement><p> Perhatikan basis
       <md>
         \bcal = \left\{\fourvec{1}{0}{1}{0}, \fourvec{-1}{0}{1}{0},
         \fourvec{0}{1}{0}{1}, \fourvec{0}{-1}{0}{1}\right\}
         </md>.
-        If possible, match each vector <m>\xvec</m> on the left with
-        its coordinates, <m>\coords{\xvec}{\bcal}</m>, in the
-        basis <m>\bcal</m>.</p>
+        Jika memungkinkan, pasangkan setiap vektor <m>\xvec</m> di
+        sebelah kiri dengan koordinatnya,
+        <m>\coords{\xvec}{\bcal}</m>, dalam basis <m>\bcal</m>.</p>
       </statement>
       <cardsort>
         <match>
@@ -1621,15 +1620,16 @@
 
     <exercise component="proteus"
               label="ula_proteus_3-2_Coordinate_Representations_v1">
-      <title>Changing coordinate representations graphically</title>
+      <title>Mengubah representasi koordinat secara grafis</title>
       <statement>
-        <p>The vectors <m>\bvec_1=\twovec{2}{-1}</m> and
-        <m>\bvec_2=\twovec{1}{2}</m> shown below form a basis <m>\bcal</m>
-        of <m>\real^2</m>. Match each column vector on the left with
-        its description on the right. Some vectors do not match with a
-        description.</p>
+        <p>Vektor <m>\bvec_1=\twovec{2}{-1}</m> dan
+        <m>\bvec_2=\twovec{1}{2}</m> yang ditunjukkan di bawah
+        membentuk basis <m>\bcal</m> untuk <m>\real^2</m>. Pasangkan
+        setiap vektor kolom di sebelah kiri dengan deskripsinya di
+        sebelah kanan. Beberapa vektor tidak memiliki deskripsi yang
+        sesuai.</p>
         <figure xml:id="diagram-coord-reps">
-          <caption>Coordinate representations</caption>
+          <caption>Representasi koordinat</caption>
           <image width="50%">
             <prefigure xmlns="https://prefigure.org"
                        label="ula_proteus_Section_3_2_Coordinate_Representations_diagram">
@@ -1656,25 +1656,25 @@
               </diagram>
             </prefigure>
             <shortdescription>
-              Two vectors and the skewed grid of linear combinations
-              along with three other vectors.
+              Dua vektor dan kisi miring kombinasi linear, beserta tiga
+              vektor lainnya.
             </shortdescription>
             <description>
-              <p>Vectors <m>\bvec_1=\twovec{2}{-1}</m> and
-              <m>\bvec_2=\twovec12</m> along with the skewed grid of
-              linear combinations of these two vectors.  There is a
-              vector <m>\xvec</m> that begins at the origin and ends on
-              the grid lines found by starting at the origin and
-              moving twice in the <m>\bvec_1</m> direction and twice
-              in the <m>\bvec_2</m> direction.</p>
-              <p>The vector <m>\yvec</m> begins at the origin and ends
-              on the grid lines found by moving <m>-1</m> times in the
-              <m>\bvec_1</m> direction and <m>-2</m> times in the
-              <m>\bvec_2</m> direction.</p>
-              <p>The vector <m>\zvec</m> begins at the origin and ends
-              on the grid lines found by moving <m>-3</m> times in the
-              <m>\bvec_1</m> direction and <m>1</m> time in the
-              <m>\bvec_2</m> direction.</p>
+              <p>Vektor <m>\bvec_1=\twovec{2}{-1}</m> dan
+              <m>\bvec_2=\twovec12</m> beserta kisi miring kombinasi
+              linear kedua vektor tersebut. Terdapat vektor
+              <m>\xvec</m> yang berawal di titik asal dan berakhir pada
+              garis kisi yang dicapai dengan bergerak dua kali ke arah
+              <m>\bvec_1</m> dan dua kali ke arah <m>\bvec_2</m> dari
+              titik asal.</p>
+              <p>Vektor <m>\yvec</m> berawal di titik asal dan berakhir
+              pada garis kisi yang dicapai dengan bergerak <m>-1</m>
+              kali ke arah <m>\bvec_1</m> dan <m>-2</m> kali ke arah
+              <m>\bvec_2</m>.</p>
+              <p>Vektor <m>\zvec</m> berawal di titik asal dan berakhir
+              pada garis kisi yang dicapai dengan bergerak <m>-3</m>
+              kali ke arah <m>\bvec_1</m> dan <m>1</m> kali ke arah
+              <m>\bvec_2</m>.</p>
             </description>
           </image>
         </figure>
@@ -1685,7 +1685,7 @@
             <md>\twovec62</md>
           </premise>
           <response>
-            The coordinates of <m>\xvec</m> in the standard basis
+            Koordinat <m>\xvec</m> dalam basis standar
           </response>
         </match>
         <match>
@@ -1693,7 +1693,7 @@
             <md>\twovec{-5}{5}</md>
           </premise>
           <response>
-            The coordinates of <m>\yvec</m> in the standard basis
+            Koordinat <m>\yvec</m> dalam basis standar
           </response>
         </match>
         <match>
@@ -1701,7 +1701,7 @@
             <md>\twovec{-4}{-3}</md>
           </premise>
           <response>
-            The coordinates of <m>\zvec</m> in the standard basis
+            Koordinat <m>\zvec</m> dalam basis standar
           </response>
         </match>
         <match>
@@ -1709,7 +1709,7 @@
             <md>\twovec22</md>
           </premise>
           <response>
-            The coordinates of <m>\xvec</m> in the basis <m>\bcal</m>
+            Koordinat <m>\xvec</m> dalam basis <m>\bcal</m>
           </response>
         </match>
         <match>
@@ -1717,7 +1717,7 @@
             <md>\twovec{-3}{1}</md>
           </premise>
           <response>
-            The coordinates of <m>\yvec</m> in the basis <m>\bcal</m>
+            Koordinat <m>\yvec</m> dalam basis <m>\bcal</m>
           </response>
         </match>
         <match>
@@ -1725,7 +1725,7 @@
             <md>\twovec{-1}{-2}</md>
           </premise>
           <response>
-            The coordinates of <m>\zvec</m> in the basis <m>\bcal</m>
+            Koordinat <m>\zvec</m> dalam basis <m>\bcal</m>
           </response>
         </match>
         <match>
@@ -1748,16 +1748,16 @@
 
     <exercise component="proteus"
               label="ula-proteus-3-2-changebasismatrix-v1">
-      <title>Changing coordinates between several bases</title>
+      <title>Mengubah koordinat di antara beberapa basis</title>
       <statement>
-        <p>Consider the three bases
+        <p>Perhatikan tiga basis
         <md>
           \bcal_1=\left\{\twovec{1}{-1}, \twovec{2}{1}\right\},
           \bcal_2=\left\{\twovec{1}{1}, \twovec{1}{0}\right\},
           \bcal_3=\left\{\twovec{1}{2}, \twovec{1}{1}\right\}
           </md>.
-          Match each matrix on the left with the appropriate change of
-          basis description.
+          Pasangkan setiap matriks di sebelah kiri dengan deskripsi
+          perubahan basis yang sesuai.
         </p>
       </statement>
       <cardsort>
@@ -1766,7 +1766,7 @@
           1 \amp 2 \\
           -1 \amp 1 \\
           \end{array}\right]</m></premise>
-          <response><p>The matrix <m>M</m> for which
+          <response><p>Matriks <m>M</m> sedemikian sehingga
           <m>\xvec = M\coords{\xvec}{\bcal_1}</m>.</p></response>
         </match>
         <match>
@@ -1774,7 +1774,7 @@
           1/3 \amp -2/3 \\
           1/3 \amp 1/3 \\
           \end{array}\right]</m></premise>
-          <response><p>The matrix <m>M</m> for which
+          <response><p>Matriks <m>M</m> sedemikian sehingga
           <m>\coords{\xvec}{\bcal_1} = M\xvec</m>.</p></response>
         </match>
         <match>
@@ -1782,7 +1782,7 @@
           2 \amp 1 \\
           -1 \amp 0 \\
           \end{array}\right]</m></premise>
-          <response><p>The matrix <m>M</m> for which
+          <response><p>Matriks <m>M</m> sedemikian sehingga
           <m>\coords{\xvec}{\bcal_2} =
           M\coords{\xvec}{\bcal_3}</m>.</p></response>
         </match>
@@ -1791,7 +1791,7 @@
           0 \amp -1 \\
           1 \amp 2 \\
           \end{array}\right]</m></premise>
-          <response><p>The matrix <m>M</m> for which
+          <response><p>Matriks <m>M</m> sedemikian sehingga
           <m>\coords{\xvec}{\bcal_3} =
           M\coords{\xvec}{\bcal_2}</m>.</p></response>
         </match>
@@ -1827,4 +1827,3 @@
   
 </section>
   
-

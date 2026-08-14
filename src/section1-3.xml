@@ -4,51 +4,51 @@
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    Computation with Sage
+    Komputasi dengan Sage
   </title>
 
   <introduction>
     <p>
-      Linear algebra owes its prominence as a powerful scientific tool
-      to the ever-growing power of computers.  Carl Cowen, a former
-      president of the Mathematical Association of America, has said,
-      <q> No serious application of linear algebra happens without a
-      computer.</q> Indeed, Cowen notes that, in the 1950s, working
-      with a system of 100 equations in 100 variables was difficult.
-      Today, scientists and mathematicians routinely work on problems
-      that are vastly larger.  This is only possible because of today's
-      computing power.
+      Kedudukan aljabar linear sebagai alat ilmiah yang ampuh ditopang
+      oleh kemampuan komputer yang terus meningkat. Carl Cowen, mantan
+      presiden Mathematical Association of America, pernah mengatakan,
+      <q>Tidak ada penerapan aljabar linear yang sungguh-sungguh tanpa
+      komputer.</q> Cowen mencatat bahwa pada tahun 1950-an, mengolah
+      sistem yang terdiri atas 100 persamaan dalam 100 variabel
+      merupakan hal yang sulit. Kini, ilmuwan dan matematikawan secara
+      rutin menangani masalah yang jauh lebih besar. Hal ini hanya
+      dimungkinkan oleh daya komputasi masa kini.
     </p>
 
     <p>
-      It is therefore important for any student of linear algebra to
-      become comfortable solving linear algebraic problems on a
-      computer.  This section will introduce you to a program called
-      Sage that can help.  While you may be able to do much of this
-      work on a graphing calculator, you are encouraged to become
-      comfortable with Sage as we will use increasingly powerful
-      features as we encounter their need.
+      Oleh karena itu, setiap pelajar aljabar linear perlu terbiasa
+      menyelesaikan masalah aljabar linear dengan komputer. Bagian ini
+      akan memperkenalkan program bernama Sage yang dapat membantu.
+      Meskipun banyak pekerjaan ini mungkin dapat dilakukan dengan
+      kalkulator grafik, Anda dianjurkan untuk membiasakan diri dengan
+      Sage karena kita akan menggunakan fitur-fitur yang semakin
+      canggih ketika diperlukan.
     </p>
   </introduction>
     
   <subsection>
-    <title> Introduction to Sage </title>
+    <title> Pengantar Sage </title>
     
     <p>
-      There are several ways to access Sage.
+      Terdapat beberapa cara untuk mengakses Sage.
 	<ul>
 	  <li>
-	    <p> If you are reading this book online, there will be
-	    embedded <q>Sage cells</q> at appropriate places in the
-	    text.  You have the opportunity to type Sage commands into
-	    these cells and execute them, provided you are connected to
-	    the Internet.  Please be aware that your
-	    work will be lost if you reload the page.  
+	    <p> Jika Anda membaca buku ini secara daring, terdapat
+	    <q>sel Sage</q> yang disematkan pada bagian-bagian teks yang
+	    sesuai. Anda dapat mengetik perintah Sage ke dalam sel-sel
+	    tersebut dan menjalankannya selama terhubung ke Internet.
+	    Perhatikan bahwa pekerjaan Anda akan hilang jika halaman dimuat
+	    ulang.
 	    </p>
 
-	    <p> Here is a Sage cell containing a command
-	    that asks Sage to multiply 5 and 3.  You may execute the
-	    command by pressing the <em>Evaluate</em> button.</p>
+	    <p> Berikut adalah sel Sage berisi perintah yang meminta Sage
+	    mengalikan 5 dan 3. Anda dapat menjalankan perintah tersebut
+	    dengan menekan tombol <em>Jalankan</em>.</p>
 	    
 	    <sage>
 	      <input>
@@ -59,46 +59,45 @@
 
 	  <li>
 	    <p>
-	      You may also go to 
+	      Anda juga dapat membuka
 	      <url href="https://cocalc.com" visual="cocalc.com"/>,
-	      sign up for an account, 
-	      open a new project, and create a <q>Sage worksheet.</q>
-	      Once inside the worksheet, you may enter commands as
-	      shown here, and
-	      evaluate them by pressing <em>Enter</em> on your keyboard
-	      while holding down the <em>Shift</em> key.
+	      mendaftarkan akun, membuka proyek baru, dan membuat <q>lembar
+	      kerja Sage.</q> Setelah berada di dalam lembar kerja, Anda dapat
+	      memasukkan perintah seperti yang ditampilkan di sini dan
+	      menjalankannya dengan menekan <em>Enter</em> pada papan ketik
+	      sambil menahan tombol <em>Shift</em>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      There is a page of Sage cells at
+	      Terdapat halaman yang berisi sel-sel Sage di
 	      <url href="http://gvsu.edu/s/0Ng"
-		   visual="gsvu.edu/s/0Ng"/>.  Any results obtained by
-	      evaluating one cell are available in other cells.
-	      However, your work will be lost when the page is
-	      reloaded.
+		   visual="gvsu.edu/s/0Ng"/>. Setiap hasil yang diperoleh
+	      dengan menjalankan satu sel tersedia bagi sel-sel lainnya.
+	      Namun, pekerjaan Anda akan hilang ketika halaman dimuat ulang.
 	    </p>
 	  </li>
 	</ul>
     </p>
 
     <p>
-      Throughout the text, we will introduce new Sage commands that
-      allow us to explore linear algebraic concepts.  These commands
-      are collected and summarized in the reference found in <xref
-      ref="app-sage-reference" text="custom"> Appendix A</xref>.
+      Di sepanjang buku ini, kita akan memperkenalkan perintah-perintah
+      Sage baru yang memungkinkan kita menelusuri konsep-konsep aljabar
+      linear. Perintah-perintah ini dikumpulkan dan diringkas dalam
+      acuan pada <xref ref="app-sage-reference" text="custom">
+      Lampiran A</xref>.
     </p>
 
     <activity>
-      <title> Basic Sage commands </title>
+      <title> Perintah dasar Sage </title>
 
       <statement>
 	<p>
 	  <ol marker="a.">
 	    <li>
-	      <p> Sage uses the standard operators +, -, *, /, and ^
-	      for the usual arithmetic operations.  By entering text in
-	      the cell below, ask Sage to evaluate
+	      <p> Sage menggunakan operator standar +, -, *, /, dan ^ untuk
+	      operasi aritmetika biasa. Dengan memasukkan teks ke dalam sel
+	      di bawah ini, mintalah Sage mengevaluasi
 	      <md>
 		3 + 4(2^4 - 1)
 	      </md>.
@@ -110,9 +109,9 @@
 	    </li>
 	    <li>
 	      <p>
-		Notice that we can create new lines by pressing
-		<em>Enter</em> and entering additional commands on
-		them. 	What happens when you evaluate this Sage cell?
+		Perhatikan bahwa kita dapat membuat baris baru dengan menekan
+		<em>Enter</em> dan memasukkan perintah tambahan pada baris
+		tersebut. Apa yang terjadi ketika Anda menjalankan sel Sage ini?
               </p>
 	      <sage>
 		<input>
@@ -122,9 +121,9 @@
 	      </sage>
 	      
 	      <p>
-		Notice that we only see the result from the last command.
-		With the <c>print</c> command, we may see earlier results,
-		if we wish.
+		Perhatikan bahwa kita hanya melihat hasil dari perintah
+		terakhir. Dengan perintah <c>print</c>, kita dapat melihat
+		hasil-hasil sebelumnya jika dikehendaki.
               </p>
 	      <sage>
 		<input>
@@ -135,8 +134,8 @@
 	    </li>
 	    
 	    <li>
-	      <p> We may give a name to the result of one command and
-	      refer to it in a later command.</p>
+	      <p> Kita dapat memberi nama pada hasil suatu perintah dan
+	      merujuknya dalam perintah berikutnya.</p>
 	      <sage>
 		<input>
 		  income = 1500 * 12
@@ -145,11 +144,11 @@
 		</input>
 	      </sage>
 	      
-	      <p> Suppose you have three tests in your linear algebra
-	      class and your scores are 90, 100, and 98.  In the Sage cell
-	      below, add your scores together and call the result
-	      <c>total</c>.  On the next line, find the average of your
-	      test scores and print it.</p>
+	      <p> Misalkan Anda mengikuti tiga ujian dalam mata kuliah
+	      aljabar linear dan memperoleh nilai 90, 100, dan 98. Dalam
+	      sel Sage di bawah ini, jumlahkan nilai-nilai tersebut dan
+	      beri nama hasilnya <c>total</c>. Pada baris berikutnya,
+	      hitung rata-rata nilai ujian Anda dan tampilkan hasilnya.</p>
 	      <sage>
 		<input>
 		</input>
@@ -157,11 +156,10 @@
 	    </li>
 	    
 	    <li>
-	      <p> If you are not a programmer, you may ignore this part.
-	      If you are an experienced programmer, however, you should
-	      know that Sage is written in the Python programming
-	      language and that you may enter Python code into a Sage
-	      cell.</p>
+	      <p> Jika Anda bukan pemrogram, bagian ini dapat diabaikan.
+	      Namun, jika Anda pemrogram berpengalaman, perlu diketahui
+	      bahwa Sage ditulis dalam bahasa pemrograman Python dan Anda
+	      dapat memasukkan kode Python ke dalam sel Sage.</p>
 	      <sage>
 		<input>
 for i in range(10):
@@ -184,7 +182,7 @@ for i in range(10):
 	  </li>
 	  <li>
 	    <p>
-	      Only the results of the last line are displayed.
+	      Hanya hasil dari baris terakhir yang ditampilkan.
 	    </p>
 	  </li>
 
@@ -199,7 +197,7 @@ print(average)
 	  </li>
 	  <li>
 	    <p>
-	      This cells print the integers from 0 to 9.
+	      Sel ini menampilkan bilangan bulat dari 0 hingga 9.
 	    </p>
 	  </li>
 	</ol>
@@ -217,7 +215,7 @@ print(average)
 	  </li>
 	  <li>
 	    <p>
-	      Only the results of the last line are displayed.
+	      Hanya hasil dari baris terakhir yang ditampilkan.
 	    </p>
 	  </li>
 
@@ -232,7 +230,7 @@ print(average)
 	  </li>
 	  <li>
 	    <p>
-	      This cells print the integers from 0 to 9.
+	      Sel ini menampilkan bilangan bulat dari 0 hingga 9.
 	    </p>
 	  </li>
 	</ol>
@@ -243,36 +241,34 @@ print(average)
   </subsection>
 
   <subsection>
-    <title> Sage and matrices </title>
+    <title> Sage dan matriks </title>
 
     <p>
-      When we encounter a matrix, <xref
-      ref="thm-rref-is-unique" /> tells us that there 
-      is exactly one reduced row echelon matrix that is row equivalent
-      to it.
+      Ketika menjumpai suatu matriks, <xref
+      ref="thm-rref-is-unique" /> menyatakan bahwa terdapat tepat satu
+      matriks eselon baris tereduksi yang ekuivalen baris dengannya.
     </p>
     
     <p>
-      In fact, the uniqueness of this reduced row echelon matrix is
-      what motivates us to define this particular form.  When solving
-      a system of linear equations using Gaussian elimination, there
-      are other row equivalent matrices that reveal the structure of
-      the solution space.  The reduced row echelon matrix is simply a
-      convenience as it is an agreement we make with one another to
-      seek the same matrix.
+      Sebenarnya, ketunggalan matriks eselon baris tereduksi inilah
+      yang memotivasi kita mendefinisikan bentuk khusus tersebut.
+      Ketika menyelesaikan sistem persamaan linear dengan eliminasi
+      Gauss, terdapat matriks-matriks ekuivalen baris lain yang
+      memperlihatkan struktur ruang solusi. Matriks eselon baris
+      tereduksi merupakan suatu kemudahan karena kita sepakat untuk
+      mencari matriks yang sama.
     </p>
 
     <p>
-      An added benefit is that we can ask a computer program, like
-      Sage, to find reduced row echelon matrices for us.  We will
-      learn how to do this now that we have a little familiarity with
-      Sage.
+      Manfaat lainnya adalah kita dapat meminta program komputer seperti
+      Sage untuk menemukan matriks eselon baris tereduksi. Setelah
+      sedikit mengenal Sage, kini kita akan mempelajari cara
+      melakukannya.
     </p>
 
     <p> 
-      First, notice
-      that a matrix has a certain number of rows and columns.  For
-      instance, the matrix
+      Pertama, perhatikan bahwa suatu matriks memiliki jumlah baris dan
+      kolom tertentu. Sebagai contoh, matriks
       <md>
       \left[
       \begin{array}{rrrrr}
@@ -282,11 +278,11 @@ print(average)
       \end{array}
       \right]
     </md>
-    has three rows and five columns.  We consequently refer to this as a 
-    <m>3\times 5</m> matrix.
+    memiliki tiga baris dan lima kolom. Oleh karena itu, kita menyebutnya
+    matriks <m>3\times 5</m>.
     </p>
 
-    <p> We may ask Sage to create the <m>2\times4</m> matrix
+    <p> Kita dapat meminta Sage membuat matriks berukuran <m>2\times4</m> berikut
     <md>
       \left[
       \begin{array}{rrrr}
@@ -295,7 +291,7 @@ print(average)
       \end{array}
       \right]
     </md>
-    by entering
+    dengan memasukkan
     </p>
     <sage>
       <input>
@@ -303,48 +299,47 @@ print(average)
       </input>
     </sage>
     <p>
-      When evaluated, Sage will confirm the matrix by writing out the
-      rows of the matrix, each inside square brackets.
+      Ketika dijalankan, Sage akan mengonfirmasi matriks tersebut dengan
+      menuliskan baris-barisnya, masing-masing di dalam tanda kurung siku.
     </p>
 
     <p>
-    Notice that there are three separate things (we call them
-    <em>arguments</em>) inside the
-    parentheses: the number of rows, the number of columns, and the
-    entries of the matrix listed by row inside square brackets.  These three
-    arguments are separated by commas.  Notice that there is no way of
-    specifying whether this is an augmented or coefficient matrix so
-    it will be up to us to interpret our results appropriately.
+    Perhatikan bahwa terdapat tiga unsur terpisah (yang kita sebut
+    <em>argumen</em>) di dalam tanda kurung: jumlah baris, jumlah kolom,
+    dan entri matriks yang didaftarkan menurut baris di dalam tanda
+    kurung siku. Ketiga argumen ini dipisahkan oleh koma. Perhatikan
+    bahwa tidak ada cara untuk menentukan apakah matriks ini merupakan
+    matriks diperbesar atau matriks koefisien, sehingga kita sendiri
+    harus menafsirkan hasilnya dengan tepat.
     </p>
 
     <assemblage>
-      <title> Sage syntax </title>
-      <p> Some common mistakes are
+      <title> Sintaks Sage </title>
+      <p> Beberapa kesalahan yang umum terjadi adalah
       <ul>
 	<li> <p>
-          to forget the square brackets around the
-	  list of entries,
+          melupakan tanda kurung siku yang mengapit daftar entri,
 	</p></li>
 	<li> <p>
-	  to omit an entry from the list or to add an extra one,
+	  menghilangkan suatu entri dari daftar atau menambahkan entri
+	  berlebih,
 	</p></li>
 	<li> <p>
-	  to forget to separate the rows, columns, and
-	  entries by commas, and
+	  lupa memisahkan baris, kolom, dan entri dengan koma, serta
 	</p></li>
 	<li> <p>
-	  to omit the parentheses around
-	  the arguments after <c>matrix</c>.
+	  menghilangkan tanda kurung yang mengapit argumen setelah
+	  <c>matrix</c>.
 	</p></li>
       </ul>
-      If you see an error message, carefully proofread your input and
-      try again.
+      Jika Anda melihat pesan galat, periksa kembali masukan Anda dengan
+      cermat, lalu coba lagi.
       </p>
     </assemblage>
 
     <p>
-      Alternatively, you can create a matrix by simply listing its
-      rows, like this
+      Sebagai alternatif, Anda dapat membuat matriks hanya dengan
+      mendaftarkan baris-barisnya, seperti berikut
       <cd>
 matrix([ [-1, 0, 2, 7],	
 	 [ 2, 1,-3,-1] ])
@@ -352,14 +347,14 @@ matrix([ [-1, 0, 2, 7],
     </p>
     
     <activity>
-      <title> Using Sage to find row reduced echelon matrices </title>
+      <title> Menggunakan Sage untuk menemukan matriks eselon baris tereduksi </title>
 
       <statement>
 	<p>
 	  <ol marker="a.">
 	    <li xml:id = "li-example-rref">
 	      <p>
-		Enter the following matrix into Sage.
+		Masukkan matriks berikut ke dalam Sage.
 		<md>
 		  \left[
 		  \begin{array}{rrrr}
@@ -377,22 +372,22 @@ matrix([ [-1, 0, 2, 7],
 	    </li>
 	    
 	    <li>
-	      <p> Give the matrix the name <m>A</m> by entering
+	      <p> Beri matriks tersebut nama <m>A</m> dengan memasukkan
 	      <cd>
 A = matrix( ..., ..., [ ... ])
 	      </cd>
-	      We may then find its reduced row echelon form by
-	      entering 
+	      Selanjutnya, kita dapat menemukan bentuk eselon baris
+	      tereduksinya dengan memasukkan
 	      <cd>
 A = matrix( ..., ..., [ ... ])
 A.rref()
 	      </cd>
-	      A common mistake is to forget the parentheses after
-	      <c>rref</c>.
+	      Kesalahan yang umum terjadi adalah melupakan tanda kurung
+	      setelah <c>rref</c>.
 	      </p>
 	      
-	      <p> Use Sage to find the reduced row echelon form of the
-	      matrix from <xref ref="li-example-rref" /> of this activity.</p>
+	      <p> Gunakan Sage untuk menemukan bentuk eselon baris tereduksi
+	      matriks dari <xref ref="li-example-rref" /> dalam kegiatan ini.</p>
 	      <sage>
 		<input>
 		</input>
@@ -400,9 +395,8 @@ A.rref()
 	    </li>
 	    
 	    <li xml:id = "li-rref-solve">
-	      <p> Use Sage to describe the
-	      solution space of the system 
-	      of linear equations
+	      <p> Gunakan Sage untuk mendeskripsikan ruang solusi sistem
+	      persamaan linear
 	      <md>
 		\begin{alignedat}{5}
 		-x_1 \amp  \amp  \amp  \amp  \amp  {}+{}  \amp 2x_4 \amp
@@ -422,7 +416,7 @@ A.rref()
 	      </sage>
 	    </li>
 	    <li xml:id = "li-augmentation-principle">
-	      <p> Consider the two matrices:
+	      <p> Perhatikan kedua matriks berikut:
 	      <md>
 		\begin{array}{rcl}
 		A \amp = \amp \left[
@@ -439,13 +433,13 @@ A.rref()
 		\end{array}\right] \\
 		\end{array}
 	      </md>
-	      We say that <m>B</m> is an <em>augmentation</em> of <m>A</m>
-	      because it is obtained from <m>A</m> by adding some more
-	      columns.  
+	      Kita mengatakan bahwa <m>B</m> merupakan <em>perluasan</em>
+	      dari <m>A</m> karena diperoleh dari <m>A</m> dengan menambahkan
+	      beberapa kolom.
 	      </p>
-	      <p> Using Sage, define the matrices and compare their reduced
-	      row echelon forms.  What do you notice about the relationship
-	      between the two reduced row echelon forms?
+	      <p> Dengan Sage, definisikan kedua matriks dan bandingkan bentuk
+	      eselon baris tereduksinya. Apa yang Anda perhatikan mengenai
+	      hubungan antara kedua bentuk eselon baris tereduksi tersebut?
 	      </p>
 	      <sage>
 		<input>
@@ -454,16 +448,16 @@ A.rref()
 	    </li>
 	    
 	    <li>
-	      <p> Using the system of equations in <xref
-	      ref="li-rref-solve" />, write the
-	      augmented matrix corresponding to the system of equations.
-	      What did you find for the
-	      reduced row echelon form of the augmented matrix?
+	      <p> Dengan menggunakan sistem persamaan pada <xref
+	      ref="li-rref-solve" />, tuliskan matriks diperbesar yang
+	      bersesuaian dengan sistem persamaan tersebut. Bentuk eselon
+	      baris tereduksi apakah yang Anda peroleh untuk matriks
+	      diperbesar itu?
 	      </p>
 	      
-	      <p> Now write the coefficient matrix of this system of
-	      equations.  What does <xref ref="li-augmentation-principle" />
-	      of this activity tell you about its reduced row echelon form?
+	      <p> Sekarang tuliskan matriks koefisien sistem persamaan ini.
+	      Apa yang dinyatakan <xref ref="li-augmentation-principle" />
+	      dalam kegiatan ini mengenai bentuk eselon baris tereduksinya?
 	    </p> </li>
 	  </ol>
 	</p>
@@ -482,7 +476,7 @@ matrix(3, 4, [-1,-2, 2,-1,
 	    </li>
 	    <li>
 	      <p>
-		The reduced row echelon form of the matrix is
+		Bentuk eselon baris tereduksi matriks tersebut adalah
 		<md>
 		  \begin{bmatrix}
 		  1 \amp 2 \amp 0 \amp 3 \\
@@ -495,21 +489,19 @@ matrix(3, 4, [-1,-2, 2,-1,
 
 	    <li>
 	      <p>
-		There is a unique solution <m>(x_1,x_2,x_3,x_4) =
-		(-2,-1,0,3)</m>.
+		Terdapat solusi tunggal <m>(x_1,x_2,x_3,x_4) =
+		(2,-1,0,3)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The first four columns of the reduced row echelon form
-		of <m>B</m> form the reduced row echelon form of
-		<m>A</m>.
+		Empat kolom pertama bentuk eselon baris tereduksi <m>B</m>
+		membentuk bentuk eselon baris tereduksi <m>A</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The reduced row echelon form of the coefficient matrix
-		is
+		Bentuk eselon baris tereduksi matriks koefisien adalah
 		<md>
 		  \begin{bmatrix}
 		  1 \amp 0 \amp 0 \amp 0 \\
@@ -537,7 +529,7 @@ matrix(3, 4, [-1,-2, 2,-1,
 	    </li>
 	    <li>
 	      <p>
-		The reduced row echelon form of the matrix is
+		Bentuk eselon baris tereduksi matriks tersebut adalah
 		<md>
 		  \begin{bmatrix}
 		  1 \amp 2 \amp 0 \amp 3 \\
@@ -550,31 +542,29 @@ matrix(3, 4, [-1,-2, 2,-1,
 
 	    <li>
 	      <p>
-		Sage tells us that the reduced row echelon form of the
-		corresponding augmented matrix is
+		Sage menunjukkan bahwa bentuk eselon baris tereduksi matriks
+		diperbesar yang bersesuaian adalah
 		<md>
 		  \begin{bmatrix}
-		  1 \amp 0 \amp 0 \amp 0 \amp -2 \\
+		  1 \amp 0 \amp 0 \amp 0 \amp 2 \\
 		  0 \amp 1 \amp 0 \amp 0 \amp -1 \\
 		  0 \amp 0 \amp 1 \amp 0 \amp 0 \\
 		  0 \amp 0 \amp 0 \amp 1 \amp 3 \\
 		  \end{bmatrix}
 		</md>
-		so there is a unique solution <m>(x_1,x_2,x_3,x_4) =
-		(-2,-1,0,3)</m>.
+		sehingga terdapat solusi tunggal <m>(x_1,x_2,x_3,x_4) =
+		(2,-1,0,3)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The first four columns of the reduced row echelon form
-		of <m>B</m> form the reduced row echelon form of
-		<m>A</m>.
+		Empat kolom pertama bentuk eselon baris tereduksi <m>B</m>
+		membentuk bentuk eselon baris tereduksi <m>A</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The reduced row echelon form of the coefficient matrix
-		is 
+		Bentuk eselon baris tereduksi matriks koefisien adalah
 		<md>
 		  \begin{bmatrix}
 		  1 \amp 0 \amp 0 \amp 0 \\
@@ -591,20 +581,21 @@ matrix(3, 4, [-1,-2, 2,-1,
     </activity>
 
     <assemblage>
-      <title> Sage practices </title>
-      <p> Here are some practices that you may find helpful when
-      working with matrices in Sage.
+      <title> Praktik penggunaan Sage </title>
+      <p> Berikut beberapa praktik yang mungkin berguna ketika bekerja
+      dengan matriks dalam Sage.
       <ul>
-	<li> <p> Break the matrix entries across lines, one for each row,
-	for better readability by pressing <em>Enter</em> between rows.
+	<li> <p> Agar lebih mudah dibaca, pisahkan entri matriks ke beberapa
+	baris, satu baris untuk setiap baris matriks, dengan menekan
+	<em>Enter</em> di antara baris-baris tersebut.
 	<cd>
 A = matrix(2, 4, [ 1, 2, -1, 0,
                   -3, 0,  4, 3 ])
 	</cd>
 	</p></li>
-	<li> <p> Print your original matrix to check that you have
-	entered it correctly.  You may want to also print a dividing
-	line to separate matrices.
+	<li> <p> Tampilkan matriks semula untuk memeriksa apakah Anda telah
+	memasukkannya dengan benar. Anda mungkin juga ingin menampilkan
+	garis pemisah untuk memisahkan matriks-matriks.
 	<cd>
 A = matrix(2, 2, [ 1, 2,
                    2, 2])
@@ -618,18 +609,18 @@ A.rref()
       </p>
     </assemblage>
 
-    <p> The last part of the previous activity, <xref
-    ref="li-augmentation-principle" />, demonstrates something that
-    will be helpful for us in the future.  In that activity, we
-    started with a matrix <m>A</m>, which we augmented by adding some
-    columns to obtain a matrix <m>B</m>.  We then noticed that the
-    reduced row echelon form of <m>B</m> is itself an augmentation of
-    the reduced row echelon form of <m>A</m>.
+    <p> Bagian terakhir kegiatan sebelumnya, <xref
+    ref="li-augmentation-principle" />, memperlihatkan sesuatu yang
+    akan berguna bagi kita kelak. Dalam kegiatan tersebut, kita memulai
+    dengan matriks <m>A</m>, yang kita perluas dengan menambahkan
+    beberapa kolom untuk memperoleh matriks <m>B</m>. Kemudian, kita
+    memperhatikan bahwa bentuk eselon baris tereduksi <m>B</m> juga
+    merupakan perluasan dari bentuk eselon baris tereduksi <m>A</m>.
     </p>
 
     <p>
-      To illustrate, we can consider the reduced row echelon form of
-      the augmented matrix:
+      Sebagai ilustrasi, kita dapat memperhatikan bentuk eselon baris
+      tereduksi matriks diperbesar berikut:
       <md>
 	\left[
 	\begin{array}{ccc|c}
@@ -652,8 +643,8 @@ A.rref()
     </p>
 
     <p>
-      We can then determine the reduced row echelon form of the
-      coefficient matrix by looking inside the augmented matrix.
+      Selanjutnya, kita dapat menentukan bentuk eselon baris tereduksi
+      matriks koefisien dengan melihat bagian dalam matriks diperbesar.
       <md>
 	\left[
 	\begin{array}{ccc}
@@ -675,62 +666,62 @@ A.rref()
       </md>
     </p>
 
-    <p> If we trace through the steps in the Gaussian elimination
-    algorithm carefully, we see that this is a general principle, which
-    we now state.
+    <p> Jika kita menelusuri langkah-langkah algoritma eliminasi Gauss
+    dengan cermat, kita melihat bahwa hal ini merupakan prinsip umum,
+    yang sekarang kita nyatakan.
     </p>
 
     <proposition xml:id="principle-augmentation-principle">
-      <title> Augmentation Principle </title>
+      <title> Prinsip Perluasan </title>
 
-      <p> If matrix <m>B</m> is an augmentation of matrix <m>A</m>,
-      then the reduced row echelon form of <m>B</m> is an augmentation
-      of the reduced row echelon form of <m>A</m>.
+      <p> Jika matriks <m>B</m> merupakan perluasan dari matriks
+      <m>A</m>, maka bentuk eselon baris tereduksi <m>B</m> merupakan
+      perluasan dari bentuk eselon baris tereduksi <m>A</m>.
       </p>
     </proposition>
 
   </subsection>
 
   <subsection xml:id="subsec-compute-effort">
-    <title> Computational effort </title>
+    <title> Beban komputasi </title>
     <p>
-      At the beginning of this section, we indicated that linear
-      algebra has become more prominent as computers have grown
-      more powerful.  Computers, however, still have limits.  Let's
-      consider how much effort is expended when we ask to find the
-      reduced row echelon form of a matrix.  We will measure, very
-      roughly, the effort by the number of times the algorithm
-      requires us to multiply or add two numbers.
+      Pada awal bagian ini, kita menyatakan bahwa aljabar linear menjadi
+      semakin penting seiring meningkatnya kemampuan komputer. Namun,
+      komputer tetap memiliki keterbatasan. Mari kita perhatikan
+      seberapa besar beban yang diperlukan ketika kita meminta komputer
+      menemukan bentuk eselon baris tereduksi suatu matriks. Secara
+      sangat kasar, kita akan mengukur beban tersebut berdasarkan berapa
+      kali algoritma mengharuskan kita mengalikan atau menjumlahkan dua
+      bilangan.
     </p>
 
     <p>
-      We will assume that our matrix has the same number of rows
-      as columns, which we call <m>n</m>.  We are mainly interested in
-      the case when <m>n</m> is very large, which is when we need to
-      worry about how
-      much effort is required.
+      Kita akan mengasumsikan bahwa matriks memiliki jumlah baris dan
+      kolom yang sama, yang kita nyatakan dengan <m>n</m>. Kita terutama
+      tertarik pada kasus ketika <m>n</m> sangat besar, yaitu saat kita
+      perlu mempertimbangkan besarnya beban yang diperlukan.
     </p>
 
-    <p> Let's first consider the effort required for each of our row 
-    operations. 
+    <p> Pertama, mari kita perhatikan beban yang diperlukan untuk
+    setiap operasi baris.
       <ul>
-	<li> <p> Scaling a row multiplies each of the <m>n</m> entries
-	in a row by some number, which requires <m>n</m>
-	operations. </p></li>
-	<li> <p> Interchanging two rows requires no multiplications or
-	additions so we won't worry about the effort required by an
-	interchange.  </p></li>
-	<li> <p> A replacement requires us to multiply
-	each entry in a row by some number, which takes <m>n</m>
-	operations, and then add the resulting entries to another row,
-	which requires another <m>n</m> operations.  The total number
-	of operations is <m>2n</m>.</p></li>
+	<li> <p> Penskalaan suatu baris mengalikan masing-masing dari <m>n</m>
+	entri pada baris tersebut dengan suatu bilangan, sehingga memerlukan
+	<m>n</m> operasi. </p></li>
+	<li> <p> Pertukaran dua baris tidak memerlukan perkalian atau
+	penjumlahan, sehingga kita tidak akan memperhitungkan beban
+	pertukaran. </p></li>
+	<li> <p> Penggantian mengharuskan kita mengalikan setiap entri pada
+	suatu baris dengan suatu bilangan, yang memerlukan <m>n</m> operasi,
+	lalu menambahkan entri-entri hasilnya ke baris lain, yang memerlukan
+	<m>n</m> operasi lagi. Jumlah keseluruhannya adalah <m>2n</m>
+	operasi.</p></li>
       </ul>
     </p>
 
     <p>
-      Our goal is to transform a matrix to its reduced row echelon
-      form, which looks something like this:
+      Tujuan kita adalah mengubah suatu matriks ke bentuk eselon baris
+      tereduksinya, yang tampak kurang lebih seperti berikut:
       <md>
 	\left[
 	\begin{array}{cccc}
@@ -741,113 +732,115 @@ A.rref()
 	\end{array}
 	\right]
 	</md>.
-	We roughly perform one replacement operation for every 0 entry
-	in the reduced row echelon matrix.  When <m>n</m> is very
-	large, most of the <m>n^2</m> entries in the reduced row
-	echelon form are 0 so we need roughly <m>n^2</m>
-	replacements.  Since each replacement operation
-	requires <m>2n</m> operations, the number of operations
-	resulting from the needed replacements is roughly <m>n^2(2n) =
+	Secara kasar, kita melakukan satu operasi penggantian untuk setiap
+	entri 0 dalam matriks eselon baris tereduksi. Ketika <m>n</m> sangat
+	besar, sebagian besar dari <m>n^2</m> entri dalam bentuk eselon baris
+	tereduksi bernilai 0, sehingga kita memerlukan sekitar <m>n^2</m>
+	operasi penggantian. Karena setiap operasi penggantian memerlukan
+	<m>2n</m> operasi, jumlah operasi yang dihasilkan oleh penggantian
+	yang diperlukan kira-kira <m>n^2(2n) =
 	2n^3</m>.
     </p>
     
-    <p> Each row is scaled roughly one time so there are roughly
-    <m>n</m> scaling operations, each of which requires <m>n</m>
-    operations.  The number of operations due to scaling is roughly
+    <p> Setiap baris diskalakan kira-kira satu kali sehingga terdapat
+    sekitar <m>n</m> operasi penskalaan, yang masing-masing memerlukan
+    <m>n</m> operasi. Jumlah operasi akibat penskalaan kira-kira
     <m>n^2</m>.
     </p>
 
     <p>
-      Therefore, the total number of operations is roughly
-      <md> 2n^3 + n^2</md>.  When <m>n</m> is very large, the
-      <m>n^2</m> term is much smaller than the <m>n^3</m> term.  We
-      therefore state that
+      Oleh karena itu, jumlah keseluruhan operasi kira-kira
+      <md> 2n^3 + n^2</md>. Ketika <m>n</m> sangat besar, suku
+      <m>n^2</m> jauh lebih kecil daripada suku <m>n^3</m>. Karena itu,
+      kita menyatakan bahwa
     </p>
 
     <observation>
       <p>
-	The number of operations required to find the reduced row
-	echelon form of an <m>n\times n</m> matrix is roughly
-	proportional to <m>n^3</m>.
+	Jumlah operasi yang diperlukan untuk menemukan bentuk eselon baris
+	tereduksi suatu matriks <m>n\times n</m> kira-kira sebanding dengan
+	<m>n^3</m>.
       </p>
     </observation>
 
     <p>
-      This is a very rough measure of the effort required to find the
-      reduced row echelon form;  a more careful accounting shows that
-      the number of arithmetic operations is roughly <m>\frac23
-      n^3</m>.  As we have seen, some matrices 
-      require more effort than others, but the upshot of this
-      observation is that the effort is proportional to <m>n^3</m>.
-      We can think of this in the following way: If the size of the
-      matrix grows by a factor of 10, then the effort required
-      grows by a factor of <m>10^3 = 1000</m>.
+      Ini merupakan ukuran yang sangat kasar bagi beban yang diperlukan
+      untuk menemukan bentuk eselon baris tereduksi. Perhitungan yang lebih
+      teliti untuk eliminasi Gauss yang berhenti pada bentuk eselon baris
+      menghasilkan kira-kira <m>\frac23
+      n^3</m> operasi aritmetika.
+      Untuk memperoleh bentuk eselon baris tereduksi diperlukan pula
+      eliminasi ke atas; jumlah operasinya tetap berorde <m>n^3</m>,
+      dengan konstanta utama yang bergantung pada algoritma. Seperti yang
+      telah kita lihat, beberapa matriks memerlukan beban lebih besar daripada
+      yang lain. Kita dapat memahaminya sebagai berikut: jika ukuran matriks
+      bertambah dengan faktor 10, beban yang diperlukan bertambah dengan
+      faktor <m>10^3 = 1000</m>.
     </p>
 
     <p>
-      While today's computers are powerful, they cannot handle every
-      problem we might ask of them.  Eventually, we would like to be
-      able to consider matrices that have <m>n=10^{12}</m> (a
-      trillion) rows and columns.  In very broad terms, the effort
-      required to find the reduced row echelon matrix will require
-      roughly <m>(10^{12})^3 = 10^{36}</m> operations.
+      Meskipun komputer masa kini sangat kuat, komputer tidak dapat
+      menangani setiap masalah yang kita berikan. Pada akhirnya, kita
+      ingin dapat mempelajari matriks yang memiliki <m>n=10^{12}</m>
+      (satu triliun) baris dan kolom. Secara garis besar, menemukan
+      matriks eselon baris tereduksi tersebut akan memerlukan sekitar
+      <m>(10^{12})^3 = 10^{36}</m> operasi.
     </p>
 
     <p>
-      To put this into context, imagine we need to solve a linear
-      system with a trillion equations and a trillion variables and
-      that we have a computer that can perform a trillion,
-      <m>10^{12}</m>, operations every second.  Finding the reduced
-      row echelon form would take about <m>10^{16}</m> years.  At this
-      time, the universe is estimated to be approximately
-      <m>10^{10}</m> years old.  If we started the calculation when
-      the universe was born, we'd be about one-millionth of
-      the way through.  
+      Sebagai perbandingan, bayangkan kita perlu menyelesaikan sistem
+      linear dengan satu triliun persamaan dan satu triliun variabel,
+      serta memiliki komputer yang mampu melakukan satu triliun,
+      <m>10^{12}</m>, operasi setiap detik. Menemukan bentuk eselon
+      baris tereduksi akan memerlukan sekitar <m>10^{16}</m> tahun.
+      Saat ini, usia alam semesta diperkirakan sekitar <m>10^{10}</m>
+      tahun. Jika perhitungan dimulai ketika alam semesta lahir, kita
+      baru akan menyelesaikan sekitar sepersejuta bagian.
     </p>
 
-    <p> This may seem like an absurd situation, but
-      we'll see in <xref ref="subsec-google" /> how we use the results
-      of such a computation every day.
-      Clearly, we will need some better tools to deal with
-      <em>really</em> big problems like this one.
+    <p> Situasi ini mungkin tampak tidak masuk akal, tetapi dalam
+      <xref ref="subsec-google" /> kita akan melihat bagaimana kita
+      menggunakan hasil komputasi semacam itu setiap hari. Jelas bahwa
+      kita memerlukan alat yang lebih baik untuk menangani masalah yang
+      <em>sangat</em> besar seperti ini.
     </p>
 	
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
-    <p> We learned some basic features of Sage with an emphasis on
-    finding the reduced row echelon form of a matrix.
+    <p> Kita telah mempelajari beberapa fitur dasar Sage dengan
+    penekanan pada cara menemukan bentuk eselon baris tereduksi suatu
+    matriks.
     <ul>
-      <li> <p> Sage can perform basic arithmetic using standard
-      operators.  Sage can also save results from one command to be
-      reused in a later command.
+      <li> <p> Sage dapat melakukan aritmetika dasar dengan operator
+      standar. Sage juga dapat menyimpan hasil suatu perintah untuk
+      digunakan kembali dalam perintah berikutnya.
       </p></li>
 
-      <li> <p> We may define matrices in Sage and find the reduced row
-      echelon form using the <c>rref</c> command.
+      <li> <p> Kita dapat mendefinisikan matriks dalam Sage dan
+      menemukan bentuk eselon baris tereduksinya dengan perintah
+      <c>rref</c>.
       </p></li>
       
-      <li> <p> We saw an example of the
+      <li> <p> Kita telah melihat contoh
       <xref ref="principle-augmentation-principle" text="custom">
-	Augmentation Principle
-      </xref>, which
-      we then stated as a general principle. 
+	Prinsip Perluasan
+      </xref>, yang kemudian kita nyatakan sebagai prinsip umum.
       </p></li>
 
-      <li> <p> We saw that the computational effort required to find
-      the reduced row echelon form of an <m>n\times n</m> matrix is
-      proportional to <m>n^3</m>.
+      <li> <p> Kita melihat bahwa beban komputasi yang diperlukan untuk
+      menemukan bentuk eselon baris tereduksi matriks <m>n\times n</m>
+      sebanding dengan <m>n^3</m>.
       </p></li>
     </ul>
-    <xref ref="app-sage-reference" text="custom"> Appendix A</xref>
-    contains a reference outlining the Sage commands that we have
-    encountered. 
+    <xref ref="app-sage-reference" text="custom">Lampiran A</xref>
+    memuat acuan yang merangkum perintah-perintah Sage yang telah kita
+    jumpai.
     </p>
   </subsection>
 
   <xi:include href="exercises/exercises1-3.xml" />
   
 </section>
-

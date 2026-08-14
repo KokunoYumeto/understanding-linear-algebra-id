@@ -16,13 +16,13 @@
     </vector>
   </coordinates>
 
-  <annotations text="After applying the matrix transformation R, we see three vectors:  R of e one, R of e two, and R of v">
+  <annotations text="Setelah transformasi matriks R diterapkan, tampak tiga vektor: R dari e satu, R dari e dua, dan R dari v">
     <annotation ref="Re1"
-                text="The vector R of e one has components negative one zero"/>
+                text="Vektor R dari e satu memiliki komponen negatif satu dan nol"/>
     <annotation ref="Re2"
-                text="The vector R of e two has components zero negative one"/>
+                text="Vektor R dari e dua memiliki komponen nol dan negatif satu"/>
     <annotation ref="Rv"
-                text="The vector R of v has components two one"/>
+                text="Vektor R dari v memiliki komponen dua dan satu"/>
   </annotations>
 </diagram>
     

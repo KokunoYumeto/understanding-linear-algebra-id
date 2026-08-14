@@ -16,9 +16,9 @@
     </vector>
   </coordinates>
 
-  <annotations text="The vectors v and w and some linear combinations they create.">
-    <annotation ref="v" text="The vector v"/>
-    <annotation ref="w" text="The vector w"/>
-    <annotation ref="grid" text="A grid representing the linear combinations formed by v and w"/>
+  <annotations text="Vektor v dan w beserta beberapa kombinasi linear yang dibentuk oleh keduanya.">
+    <annotation ref="v" text="Vektor v"/>
+    <annotation ref="w" text="Vektor w"/>
+    <annotation ref="grid" text="Kisi yang merepresentasikan kombinasi linear yang dibentuk dari v dan w"/>
   </annotations>
 </diagram>

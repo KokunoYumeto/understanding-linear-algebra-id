@@ -3,62 +3,59 @@
 <section xml:id="sec-jpeg"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title> Image compression </title>
+  <title> Kompresi citra </title>
 
   <introduction>
     <p>
-      The concepts we have seen in the past few sections arise in
-      image processing and are used on a daily basis without us
-      necessarily being aware.  This section introduces the JPEG
-      compression algorithm and discrete Fourier transform as
-      applications of these ideas.  In addition to demonstrating the
-      power of linear algebraic thinking, these applications help make
-      some of the abstract concepts we have developed more concrete
-      and natural.
+      Konsep-konsep yang telah kita lihat dalam beberapa bagian terakhir
+      muncul dalam pengolahan citra dan digunakan setiap hari tanpa
+      selalu kita sadari. Bagian ini memperkenalkan algoritma kompresi
+      JPEG dan transformasi Fourier diskret sebagai penerapan gagasan-gagasan
+      tersebut. Selain memperlihatkan kekuatan cara berpikir aljabar
+      linear, penerapan ini membantu menjadikan beberapa konsep abstrak
+      yang telah kita kembangkan lebih konkret dan wajar.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
-    <p> Digital images, such as the photographs taken on your phone,
-    are 
-    displayed as a rectangular array of pixels.  For example, the
-    photograph in <xref ref="fig-jpeg-orig" /> is 1440 pixels wide and
-    1468 pixels high.  If we were to zoom in on the photograph, we
-    would be able to see individual pixels, such as those shown on the
-    right.
+    <p> Citra digital, seperti foto yang diambil dengan ponsel Anda,
+    ditampilkan sebagai larik piksel berbentuk persegi panjang. Sebagai
+    contoh, foto pada <xref ref="fig-jpeg-orig" /> memiliki lebar 1440
+    piksel dan tinggi 1468 piksel. Jika foto tersebut kita perbesar,
+    kita dapat melihat piksel-pikselnya satu per satu, seperti yang
+    ditampilkan di sebelah kanan.
     </p>
 
     <figure xml:id="fig-jpeg-orig">
       <caption>
-	An image stored as a <m>1440\times1468</m> array of pixels
-	along with a close-up of a smaller <m>8\times8</m> array.
+	Citra yang disimpan sebagai larik piksel <m>1440\times1468</m>,
+	beserta tampilan dekat larik <m>8\times8</m> yang lebih kecil.
       </caption>
       <sidebyside widths="45% 45%">
 	<image source="images/spring-canyon-cropped.jpg">
           <shortdescription>
-            A photograph of a red rock canyon wall against a blue sky.
+            Foto dinding ngarai batu merah dengan latar langit biru.
           </shortdescription>
           <description>
-            <p>A photograph of a desert canyon wall against a blue
-            sky.  There is a deep shadow on the canyon wall, but it is
-            largely a fairly homogeneous orange color.  The sky is
-            similarly a fairly homogeneous blue color.</p>
+            <p>Foto dinding ngarai gurun dengan latar langit biru.
+            Terdapat bayangan pekat pada dinding ngarai, tetapi sebagian
+            besar dinding berwarna jingga yang cukup seragam. Langitnya
+            juga berwarna biru yang cukup seragam.</p>
           </description>
         </image>
 	<image>
           <shortdescription>
-            An eight by eight block of pixels from the photograph of
-            the desert scene.
+            Blok piksel berukuran delapan kali delapan dari foto
+            pemandangan gurun.
           </shortdescription>
           <description>
-            <p>One <m>8\times8</m> block of pixels taken from the
-            photograph of the desert scene.  This block is taken from
-            a region occupied by the canyon wall.  The colors of
-            the 64 pixels do not change much.  Each of them is a
-            fairly constant orange with small changes in the
-            brightness.</p>
+            <p>Satu blok piksel <m>8\times8</m> yang diambil dari foto
+            pemandangan gurun. Blok ini diambil dari daerah yang ditempati
+            dinding ngarai. Warna ke-64 piksel tersebut tidak banyak
+            berubah. Semuanya berwarna jingga yang cukup seragam dengan
+            sedikit perubahan kecerahan.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-jpeg-orig-block">
@@ -68,60 +65,58 @@
       </sidebyside>
     </figure>
     
-    <p> A lot of data is required to display this image.  A quantity
-    of digital data is frequently measured in bytes,
-    where one byte is the amount of storage needed to record an
-    integer between 0 and 255.  As we will see shortly, each pixel
-    requires three bytes to record that pixel's color.  This means the
-    amount of data required to display this image is
-    <m>3\times1440\times1468 = 6,341,760</m> bytes or about 6.3
-    megabytes.
+    <p> Diperlukan banyak data untuk menampilkan citra ini. Banyaknya
+    data digital sering diukur dalam bita; satu bita adalah kapasitas
+    penyimpanan yang diperlukan untuk mencatat sebuah bilangan bulat
+    antara 0 dan 255. Seperti yang akan segera kita lihat, setiap piksel
+    memerlukan tiga bita untuk mencatat warnanya. Artinya, banyaknya data
+    yang diperlukan untuk menampilkan citra ini adalah
+    <m>3\times1440\times1468 = 6,341,760</m> bita atau sekitar 6,3
+    megabita.
     </p>
 
-    <p> Of course, we would like to store this image on a phone or
-    computer and perhaps transmit it through our data plan to
-    share it with others.  If possible, we would like to find a
-    way to represent this image using a smaller amount of data
-    so that we don't run out of memory on our phone and quickly
-    exhaust our data plan.
+    <p> Tentu saja, kita ingin menyimpan citra ini di ponsel atau
+    komputer dan mungkin mengirimkannya melalui paket data untuk
+    dibagikan kepada orang lain. Jika mungkin, kita ingin menemukan
+    cara merepresentasikan citra ini dengan lebih sedikit data agar
+    memori ponsel tidak habis dan paket data tidak cepat terkuras.
     </p>
 
-    <p> As we will see in this section, the JPEG compression
-    algorithm provides a means for doing just that.  This image, when
-    stored in the JPEG format, requires only 467,359 bytes of data,
-    which is about 7% of the 6.3 megabytes required to display the
-    image.  That is, when we display this image, we are reconstructing
-    it from only 7% of the original data.  This isn't too surprising
-    since there is quite a bit of redundancy in the image; the left
-    half of the image is almost uniformly blue.  The JPEG algorithm
-    detects this redundancy by representing the data using 
-    bases that are well-suited to the task.
+    <p> Seperti yang akan kita lihat dalam bagian ini, algoritma
+    kompresi JPEG menyediakan cara untuk melakukan hal tersebut. Ketika
+    disimpan dalam format JPEG, citra ini hanya memerlukan 467.359 bita
+    data, yaitu sekitar 7% dari 6,3 megabita yang diperlukan untuk
+    menampilkan citra. Dengan kata lain, ketika menampilkan citra ini,
+    kita merekonstruksinya hanya dari 7% data aslinya. Hal ini tidak
+    terlalu mengejutkan karena citra tersebut memiliki cukup banyak
+    redundansi; bagian kiri citra hampir seluruhnya berwarna biru seragam.
+    Algoritma JPEG mendeteksi redundansi ini dengan merepresentasikan data
+    menggunakan basis-basis yang sesuai untuk tugas tersebut.
     </p>
 
     <exploration label="ula-preview-3-3">
       <introduction>
-      <p> Since we will be using various bases and the coordinate
-      systems they define, let's review how to translate between
-      coordinate systems.</p>
+      <p> Karena kita akan menggunakan berbagai basis dan sistem
+      koordinat yang ditentukannya, mari kita tinjau kembali cara
+      mengonversi antarsistem koordinat.</p>
       </introduction>
 
       <task label="ula-preview-3-3-a">
         <statement>
-	  <p> Suppose that we have a basis
-	  <m>\bcal=\{\vvec_1,\vvec_2,\ldots,\vvec_m\}</m> for
-	  <m>\real^m</m>.  Explain what we mean by the representation
-	  <m>\coords{\xvec}{\bcal}</m> of
-	  a vector <m>\xvec</m> in the coordinate system
-	  defined by <m>\bcal</m>. </p>
+	  <p> Misalkan kita memiliki basis
+	  <m>\bcal=\{\vvec_1,\vvec_2,\ldots,\vvec_m\}</m> untuk
+	  <m>\real^m</m>. Jelaskan apa yang dimaksud dengan representasi
+	  <m>\coords{\xvec}{\bcal}</m> dari vektor <m>\xvec</m> dalam
+	  sistem koordinat yang ditentukan oleh <m>\bcal</m>. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The components of the vector <m>\coords{\xvec}{\bcal}</m>
-	    are the weights that express <m>\xvec</m> as a linear
-	    combination of the basis vectors;  that is,
+	    Komponen-komponen vektor <m>\coords{\xvec}{\bcal}</m>
+	    adalah bobot yang menyatakan <m>\xvec</m> sebagai kombinasi
+	    linear vektor-vektor basis; yaitu,
 	    <m>\coords{\xvec}{\bcal} =
-	    \cfourvec{c_1}{c_2}{\vdots}{c_m}</m> if
+	    \cfourvec{c_1}{c_2}{\vdots}{c_m}</m> jika
 	    <m>\xvec=c_1\vvec_1+c_2\vvec_2+\ldots+c_m\vvec_m</m>.
 	  </p>
         </solution>
@@ -129,16 +124,16 @@
 
       <task label="ula-preview-3-3-b">
         <statement>
-	  <p> If we are given the representation
-	  <m>\coords{\xvec}{\bcal}</m>, how can we recover the vector
-	  <m>\xvec</m>?  </p>
+	  <p> Jika diberikan representasi
+	  <m>\coords{\xvec}{\bcal}</m>, bagaimana kita dapat memperoleh
+	  kembali vektor <m>\xvec</m>? </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> If we form the matrix <m>P_{\bcal} =
+	  <p> Jika kita membentuk matriks <m>P_{\bcal} =
 	  \left[\begin{array}{rrrr}
 	  \vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_m
-	  \end{array}\right]</m>, then
+	  \end{array}\right]</m>, maka
 	  <m>\xvec=P_{\bcal}\coords{\xvec}{\bcal}</m>.
 	  </p>
         </solution>
@@ -146,12 +141,12 @@
 
       <task label="ula-preview-3-3-c">
         <statement>
-	  <p> If we are given the vector <m>\xvec</m>, how can we
-	  find <m>\coords{\xvec}{\bcal}</m>? </p>
+	  <p> Jika diberikan vektor <m>\xvec</m>, bagaimana kita dapat
+	  menentukan <m>\coords{\xvec}{\bcal}</m>? </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> As before,
+	  <p> Seperti sebelumnya,
 	  <m>\coords{\xvec}{\bcal}=P_{\bcal}^{-1}\xvec</m>.
 	  </p>
         </solution>
@@ -159,11 +154,11 @@
 
       <task label="ula-preview-3-3-d">
         <statement>
-	  <p> Suppose that
+	  <p> Misalkan
 	  <md>
 	    \bcal=\left\{\twovec{1}{3},\twovec{1}{1}\right\}
-	    </md> is a basis for <m>\real^2</m>.  If
-	    <m>\coords{\xvec}{\bcal} = \twovec{1}{-2}</m>, find the vector
+	    </md> adalah basis untuk <m>\real^2</m>. Jika
+	    <m>\coords{\xvec}{\bcal} = \twovec{1}{-2}</m>, tentukan vektor
 	    <m>\xvec</m>.
           </p>
 	  <sage>
@@ -173,7 +168,7 @@
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We find <m>\xvec=P_{\bcal}\coords{\xvec}{\bcal} =
+	  <p> Kita memperoleh <m>\xvec=P_{\bcal}\coords{\xvec}{\bcal} =
 	  \twovec{-1}{1}</m>.
 	  </p>
         </solution>
@@ -181,12 +176,12 @@
 
       <task label="ula-preview-3-3-e">
         <statement>
-	  <p> If <m>\xvec=\twovec{2}{-4}</m>, find
+	  <p> Jika <m>\xvec=\twovec{2}{-4}</m>, tentukan
 	  <m>\coords{\xvec}{\bcal}</m>. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We find
+	  <p> Kita memperoleh
 	  <m>\coords{\xvec}{\bcal}=P_{\bcal}^{-1}\xvec =
 	  \twovec{-3}{5}</m>.
 	  </p>
@@ -196,14 +191,14 @@
       <task component="rs-preview">
         <query label="ula-preview-3-3-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin dengan materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -211,8 +206,8 @@
       <task component="rs-preview"
             label="ula-preview-3-3-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          dengan materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -220,28 +215,29 @@
   </subsection>
 
   <subsection>
-    <title> Color models </title>
+    <title> Model warna </title>
 
-    <p> A color is represented digitally by a vector in
-    <m>\real^3</m>.  There are different ways in which we can
-    represent colors, however, depending on whether a computer or a
-    human will be processing the color.  We will describe two of these
-    representations, called <em>color models</em>, and demonstrate how
-    they are used in the JPEG compression algorithm.
+    <p> Secara digital, warna direpresentasikan oleh vektor dalam
+    <m>\real^3</m>. Namun, ada berbagai cara untuk merepresentasikan
+    warna, bergantung pada apakah warna itu akan diproses oleh komputer
+    atau manusia. Kita akan menjelaskan dua representasi tersebut, yang
+    disebut <em>model warna</em>, dan memperlihatkan penggunaannya dalam
+    algoritma kompresi JPEG.
     </p>
 
-    <p> Digital displays typically create colors by blending together
-    various amounts of red, green, and blue.  We can therefore
-    describe a color by putting its constituent amounts of red, green,
-    and blue into a vector <m>\threevec{R}{G}{B}</m>.  The quantities
-    <m>R</m>, <m>G</m>, and <m>B</m> are each stored with one byte of
-    information so they are integers between 0 and 255.  This
-    is called the <m>RGB</m> color model.
-    <idx> <m>RGB</m> color model </idx>
+    <p> Layar digital biasanya menghasilkan warna dengan mencampurkan
+    merah, hijau, dan biru dalam kadar yang berbeda-beda. Karena itu,
+    kita dapat menjelaskan suatu warna dengan memasukkan kadar merah,
+    hijau, dan biru penyusunnya ke dalam vektor
+    <m>\threevec{R}{G}{B}</m>. Besaran <m>R</m>, <m>G</m>, dan <m>B</m>
+    masing-masing disimpan dalam satu bita informasi, sehingga berupa
+    bilangan bulat antara 0 dan 255. Representasi ini disebut model
+    warna <m>RGB</m>.
+    <idx> model warna <m>RGB</m> </idx>
     </p>
 
-    <p> We define a basis <m>\bcal=\{\vvec_1,\vvec_2,\vvec_3\}</m>
-    where
+    <p> Kita mendefinisikan basis
+    <m>\bcal=\{\vvec_1,\vvec_2,\vvec_3\}</m> dengan
     <md>
       \vvec_1 =\left[\begin{array}{c} 1 \\ 1 \\ 1 \end{array}\right],~~~
       \vvec_2 =\left[\begin{array}{c} 0 \\ -0.34413 \\ 1.77200
@@ -249,38 +245,37 @@
       \vvec_3 =\left[\begin{array}{c} 1.40200 \\ -0.71414 \\
       0 \end{array}\right]
     </md>
-    to define a new coordinate system with coordinates we denote
-    <m>Y</m>, <m>C_b</m>, and <m>C_r</m>:
+    untuk mendefinisikan sistem koordinat baru dengan koordinat yang
+    kita nyatakan sebagai <m>Y</m>, <m>C_b</m>, dan <m>C_r</m>:
     <md>
       \coords{\threevec{R}{G}{B}}{\bcal} = \threevec{Y}{C_b}{C_r}
     </md>.
-    <idx> luminance </idx>
-    <idx> chrominance </idx>
-    The coordinate <m>Y</m> is called <em>luminance</em> while
-    <m>C_b</m> and <m>C_r</m> are called blue and red
-    <em>chrominance</em>, respectively.  In this coordinate system,
-    luminance will vary from 0 to 255, while the chrominances vary
-    between -127.5 and 127.5.  This is known as the <m>YC_bC_r</m> color
-    model.  (To be completely accurate, we should add 127.5 to the
-    chrominance values so that they lie between 0 and 255, but we
-    won't worry about that here.)
-    <idx> <m>YC_bC_r</m> color model </idx>
+    <idx> luminans </idx>
+    <idx> krominans </idx>
+    Koordinat <m>Y</m> disebut <em>luminans</em>, sedangkan <m>C_b</m>
+    dan <m>C_r</m> masing-masing disebut <em>krominans</em> biru dan
+    merah. Dalam sistem koordinat ini, luminans bernilai antara 0 dan
+    255, sedangkan krominans bernilai antara -127,5 dan 127,5.
+    Representasi ini dikenal sebagai model warna <m>YC_bC_r</m>.
+    (Agar sepenuhnya tepat, seharusnya kita menambahkan 127,5 pada nilai
+    krominans supaya berada antara 0 dan 255, tetapi hal itu tidak perlu
+    kita perhatikan di sini.)
+    <idx> model warna <m>YC_bC_r</m> </idx>
     </p>
 
     <activity>
       <statement>
-      <p> This activity investigates these two color models, which we
-      view as coordinate systems for 
-      describing colors.
+      <p> Aktivitas ini menyelidiki kedua model warna tersebut, yang
+      kita pandang sebagai sistem koordinat untuk menjelaskan warna.
       </p>
       <p><ol marker="a.">
 	<li>
-	  <p> First, we will explore the <m>RGB</m> color model.
+	  <p> Pertama, kita akan menjelajahi model warna <m>RGB</m>.
 	  </p>
 
 	  <figure xml:id="js-rgb">
 	    <caption>
-	      The <m>RGB</m> color model.
+	      Model warna <m>RGB</m>.
 	    </caption>
 	    
 	    <interactive xml:id="interactive-rgb"
@@ -290,14 +285,14 @@
 				 jslibrary/rgb.js"
 			 preview="preview/rgb-preview.png">
               <shortdescription>
-                An interactive diagram to create colors by varying the
-                amount of red, green, and blue in the RGB model.
+                Diagram interaktif untuk membuat warna dengan mengubah
+                kadar merah, hijau, dan biru dalam model RGB.
               </shortdescription>
               <description>
-                <p>An interactive diagram to explore the <m>RGB</m>
-                color model.  There are three sliders that allow the
-                reader to vary the quantities <m>R</m>, <m>G</m>, and
-                <m>B</m>.  The resulting color is then displayed.</p>
+                <p>Diagram interaktif untuk menjelajahi model warna
+                <m>RGB</m>. Terdapat tiga penggeser yang memungkinkan
+                pembaca mengubah besaran <m>R</m>, <m>G</m>, dan
+                <m>B</m>. Warna yang dihasilkan kemudian ditampilkan.</p>
               </description>
 	      <sbsgroup>
 		<sidebyside width="58%">
@@ -308,20 +303,18 @@
 	      </sbsgroup>
 	      <instructions>
 		<p>
-		  The diagram below enables you to create colors using
-		  various amounts of red, green, and blue.  For each
-		  of these three quantities, the slider varies between
-		  0 and 255.
+		  Diagram di bawah memungkinkan Anda membuat warna dengan
+		  kadar merah, hijau, dan biru yang berbeda-beda. Untuk
+		  masing-masing dari ketiga besaran ini, penggeser bergerak
+		  antara 0 dan 255.
 		</p>
 	      </instructions>
 	    <static>
 	      <sidebyside width="100%">
 		<p>
-		  There is an interactive diagram,
-		  available at the top of the page <url
+		  Terdapat diagram interaktif di bagian atas halaman <url
 		  href="http://gvsu.edu/s/0Jc"
-		  visual="gvsu.edu/s/0Jc"/>, that
-		  accompanies this activity.
+		  visual="gvsu.edu/s/0Jc"/> yang menyertai aktivitas ini.
 		</p>
 	      </sidebyside>
 	      <sidebyside width="50%">
@@ -332,24 +325,24 @@
 	  </figure>
 	  
 	  <p><ol marker="1.">
-	    <li><p> What happens when <m>G=0</m>, <m>B=0</m>
-	    (pushed all the way to the left), and
-	    <m>R</m> is allowed to vary? </p></li>
-	    <li><p> What happens when <m>R=0</m>, <m>G=0</m>, and
-	    <m>B</m> is allowed to vary? </p></li>
-	    <li><p> How can you create black in this color model?
+	    <li><p> Apa yang terjadi ketika <m>G=0</m>, <m>B=0</m>
+	    (digeser sepenuhnya ke kiri), dan <m>R</m> dibiarkan berubah?
 	    </p></li>
-	    <li><p> How can you create white? </p></li>
+	    <li><p> Apa yang terjadi ketika <m>R=0</m>, <m>G=0</m>, dan
+	    <m>B</m> dibiarkan berubah? </p></li>
+	    <li><p> Bagaimana cara menghasilkan warna hitam dalam model warna ini?
+	    </p></li>
+	    <li><p> Bagaimana cara menghasilkan warna putih? </p></li>
 	  </ol>
 	  </p>
 	</li>
 
-	<li><p> Next, we will explore the <m>YC_bC_r</m> color
-	model. </p> 
+	<li><p> Selanjutnya, kita akan menjelajahi model warna
+	<m>YC_bC_r</m>. </p> 
 
 	<figure xml:id="js-ycbcr">
 	  <caption>
-	    The <m>YC_bC_r</m> color model.
+	    Model warna <m>YC_bC_r</m>.
 	  </caption>
 	  
 	  <interactive xml:id="interactive-ycbcr"
@@ -359,14 +352,14 @@
 			       jslibrary/ycbcr.js"
 		       preview="preview/ycbcr-preview.png">
             <shortdescription>
-              An interactive diagram to create colors by varying the
-              amount of luminance and chrominances.
+              Diagram interaktif untuk membuat warna dengan mengubah
+              nilai luminans dan krominans.
             </shortdescription>
             <description>
-              <p>An interactive diagram to explore the <m>YC_bC_r</m>
-              color model.  There are three sliders that allow the
-              reader to vary the quantities <m>Y</m>, <m>C_b</m>, and
-              <m>C_r</m>.  The resulting color is then displayed.</p>
+              <p>Diagram interaktif untuk menjelajahi model warna
+              <m>YC_bC_r</m>. Terdapat tiga penggeser yang memungkinkan
+              pembaca mengubah besaran <m>Y</m>, <m>C_b</m>, dan
+              <m>C_r</m>. Warna yang dihasilkan kemudian ditampilkan.</p>
             </description>
 	    <sbsgroup>
 	      <sidebyside width="58%">
@@ -377,22 +370,19 @@
 	    </sbsgroup>
 	    <instructions>
 	      <p>
-		The diagram below enables you to create colors using
-		various amounts of luminance <m>Y</m>, blue
-		chrominance <m>C_b</m>, and red chrominance
-		<m>C_r</m>.  The luminance slider moves between 0 and
-		255 while the chrominance sliders move between -127.5
-		and 127.5.
+		Diagram di bawah memungkinkan Anda membuat warna menggunakan
+		berbagai nilai luminans <m>Y</m>, krominans biru
+		<m>C_b</m>, dan krominans merah <m>C_r</m>. Penggeser
+		luminans bergerak antara 0 dan 255, sedangkan penggeser
+		krominans bergerak antara -127,5 dan 127,5.
 	      </p>
 	    </instructions>
 	    <static>
 	      <sidebyside width="100%">
 		<p>
-		  There is an interactive diagram,
-		  available in the middle of the page <url
+		  Terdapat diagram interaktif di bagian tengah halaman <url
 		  href="http://gvsu.edu/s/0Jc"
-		  visual="gvsu.edu/s/0Jc"/>, that
-		  accompanies this activity.
+		  visual="gvsu.edu/s/0Jc"/> yang menyertai aktivitas ini.
 		</p>
 	      </sidebyside>
 	      <sidebyside width="50%">
@@ -403,22 +393,21 @@
 	</figure>
 	  
 	<p><ol marker="1.">
-	  <li><p> What happens when <m>C_b=0</m> and <m>C_r=0</m>
-	  (kept in the center) and
-	  <m>Y</m> is allowed to vary? </p></li>
-	  <li><p> What happens when <m>Y=0</m> (pushed to the left),
-	  <m>C_r=0</m> (kept in the center), and <m>C_b</m> is
-	  allowed to increase between 0 and 127.5? </p></li>
-	  <li><p> What happens when <m>Y=0</m>,
-	  <m>C_b=0</m>, and <m>C_r</m> is
-	  allowed to increase between 0 and 127.5? </p></li>
-	  <li><p> How can you create black in this color model?
+	  <li><p> Apa yang terjadi ketika <m>C_b=0</m> dan <m>C_r=0</m>
+	  (dipertahankan di tengah), sedangkan <m>Y</m> dibiarkan berubah?
 	  </p></li>
-	  <li><p> How can you create white? </p></li>
+	  <li><p> Apa yang terjadi ketika <m>Y=0</m> (digeser ke kiri),
+	  <m>C_r=0</m> (dipertahankan di tengah), dan <m>C_b</m>
+	  dibiarkan meningkat dari 0 hingga 127,5? </p></li>
+	  <li><p> Apa yang terjadi ketika <m>Y=0</m>, <m>C_b=0</m>, dan
+	  <m>C_r</m> dibiarkan meningkat dari 0 hingga 127,5? </p></li>
+	  <li><p> Bagaimana cara menghasilkan warna hitam dalam model warna ini?
+	  </p></li>
+	  <li><p> Bagaimana cara menghasilkan warna putih? </p></li>
 	</ol>
 	</p></li>
 	
-	<li><p> Verify that <m>\bcal</m> is a basis for
+	<li><p> Verifikasikan bahwa <m>\bcal</m> merupakan basis untuk
 	<m>\real^3</m>.</p>
 	<sage>
 	  <input>
@@ -426,34 +415,34 @@
 	</sage>
 	</li>
 	
-	<li><p> Find the matrix <m>P_{\bcal}</m> that converts from
-	<m>\threevec{Y}{C_b}{C_r}</m> coordinates into
-	<m>\threevec{R}{G}{B}</m> coordinates.  Then find the matrix
-	<m>P_{\bcal}^{-1}</m> that converts from
-	<m>\threevec{R}{G}{B}</m> coordinates back into
-	<m>\threevec{Y}{C_b}{C_r}</m> coordinates.
+	<li><p> Tentukan matriks <m>P_{\bcal}</m> yang mengonversi
+	koordinat <m>\threevec{Y}{C_b}{C_r}</m> menjadi koordinat
+	<m>\threevec{R}{G}{B}</m>. Kemudian tentukan matriks
+	<m>P_{\bcal}^{-1}</m> yang mengonversi koordinat
+	<m>\threevec{R}{G}{B}</m> kembali menjadi koordinat
+	<m>\threevec{Y}{C_b}{C_r}</m>.
       </p>
 
 	</li>
 
-	<li><p> Find the <m>\threevec{Y}{C_b}{C_r}</m> coordinates for
-	the following colors and check, using the diagrams above, that
-	the two representations agree.
+	<li><p> Tentukan koordinat <m>\threevec{Y}{C_b}{C_r}</m> untuk
+	warna-warna berikut dan, dengan menggunakan diagram di atas,
+	periksalah bahwa kedua representasinya sesuai.
 	<ol marker="1.">
-	  <li><p> Pure red is <m>\threevec{R}{G}{B}=
+	  <li><p> Merah murni adalah <m>\threevec{R}{G}{B}=
 	  \threevec{255}{0}{0}</m>. </p></li>
-	  <li><p> Pure blue is <m>\threevec{R}{G}{B}=
+	  <li><p> Biru murni adalah <m>\threevec{R}{G}{B}=
 	  \threevec{0}{0}{255}</m>. </p></li>
-	  <li><p> Pure white is <m>\threevec{R}{G}{B}=
+	  <li><p> Putih murni adalah <m>\threevec{R}{G}{B}=
 	  \threevec{255}{255}{255}</m>. </p></li>
-	  <li><p> Pure black is <m>\threevec{R}{G}{B}=
+	  <li><p> Hitam murni adalah <m>\threevec{R}{G}{B}=
 	  \threevec{0}{0}{0}</m>. </p></li>
 	</ol></p>
 	</li>
 
-	<li><p> Find the <m>\threevec{R}{G}{B}</m> coordinates for the
-	following colors and check, using the diagrams above, that the
-	two representations agree.
+	<li><p> Tentukan koordinat <m>\threevec{R}{G}{B}</m> untuk
+	warna-warna berikut dan, dengan menggunakan diagram di atas,
+	periksalah bahwa kedua representasinya sesuai.
 	<ol marker="1.">
 	  <li><p>
 	  <m>\threevec{Y}{C_b}{C_r}=\threevec{128}{0}{0}</m>. </p></li> 
@@ -465,25 +454,22 @@
 
       </li>
 
-	<li><p> Write an expression for
+	<li><p> Tuliskan bentuk untuk
 	<ol marker="1.">
-	  <li><p> The luminance <m>Y</m> as it depends on <m>R</m>,
-	  <m>G</m>, and <m>B</m>. </p></li>
-	  <li><p> The blue chrominance <m>C_b</m> as it depends on <m>R</m>,
-	  <m>G</m>, and <m>B</m>. </p></li>
-	  <li><p> The red chrominance <m>C_r</m> as it depends on <m>R</m>,
-	  <m>G</m>, and <m>B</m>. </p></li>
+	  <li><p> luminans <m>Y</m> sebagai fungsi dari <m>R</m>,
+	  <m>G</m>, dan <m>B</m>. </p></li>
+	  <li><p> krominans biru <m>C_b</m> sebagai fungsi dari <m>R</m>,
+	  <m>G</m>, dan <m>B</m>. </p></li>
+	  <li><p> krominans merah <m>C_r</m> sebagai fungsi dari <m>R</m>,
+	  <m>G</m>, dan <m>B</m>. </p></li>
 	</ol></p>
 
-	<p> Explain how these quantities can be roughly interpreted by
-	stating that
+	<p> Jelaskan cara menafsirkan besaran-besaran ini secara kasar
+	dengan menyatakan bahwa
 	<ol marker="1.">
-	  <li><p> the luminance represents the brightness of the
-	  color. </p></li>
-	  <li><p> the blue chrominance measures the amount of blue in
-	  the color. </p></li>
-	  <li><p> the red chrominance measures the amount of red in
-	  the color. </p></li>
+	  <li><p> luminans merepresentasikan kecerahan warna. </p></li>
+	  <li><p> krominans biru mengukur kadar biru dalam warna. </p></li>
+	  <li><p> krominans merah mengukur kadar merah dalam warna. </p></li>
 	</ol></p>
 	</li>
       </ol>
@@ -492,40 +478,40 @@
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> Working with the <m>RGB</m> color model, we find
-	  that
+	  <li><p> Dengan menggunakan model warna <m>RGB</m>, kita
+	  memperoleh bahwa
 	  <ol marker="1.">
-	    <li><p> we produce red with varying degrees of
-	    brightness. </p></li> 
-	    <li><p> we produce blue with varying degrees of
-	    brightness. </p></li> 
+	    <li><p> kita menghasilkan warna merah dengan tingkat
+	    kecerahan yang berbeda-beda. </p></li> 
+	    <li><p> kita menghasilkan warna biru dengan tingkat
+	    kecerahan yang berbeda-beda. </p></li> 
 	    <li><p> <m>R=G=B=0</m>. </p></li>
 	    <li><p> <m>R=G=B=255</m>. </p></li>
 	  </ol>
 	  </p></li>
 
-	  <li><p> Working with the <m>YC_bC_r</m> color model, we find
-	  that
+	  <li><p> Dengan menggunakan model warna <m>YC_bC_r</m>, kita
+	  memperoleh bahwa
 	  <ol marker="1.">
-	    <li><p> we produce gray with varying degrees of
-	    brightness. </p></li>
-	    <li><p> we produce blue with varying degrees of
-	    brightness. </p></li>
-	    <li><p> we produce red with varying degrees of
-	    brightness. </p></li>
+	    <li><p> kita menghasilkan warna abu-abu dengan tingkat
+	    kecerahan yang berbeda-beda. </p></li>
+	    <li><p> kita menghasilkan warna biru dengan tingkat
+	    kecerahan yang berbeda-beda. </p></li>
+	    <li><p> kita menghasilkan warna merah dengan tingkat
+	    kecerahan yang berbeda-beda. </p></li>
 	    <li><p> <m>Y=C_b=C_r = 0</m>.</p></li>
-	    <li><p> <m>Y=255</m> with <m>C_b=C_r=0</m>. </p></li>
+	    <li><p> <m>Y=255</m> dengan <m>C_b=C_r=0</m>. </p></li>
 	  </ol>
 	  </p></li>
 
-	  <li><p> If we row reduce the matrix whose columns are the
-	  vectors in <m>\bcal</m>, we obtain the identity matrix,
-	  which means that the vectors are linearly independent and
-	  span <m>\real^3</m>.
+	  <li><p> Jika kita mereduksi baris matriks yang kolom-kolomnya
+	  adalah vektor dalam <m>\bcal</m>, kita memperoleh matriks
+	  identitas. Ini berarti vektor-vektor tersebut bebas linear dan
+	  merentang <m>\real^3</m>.
 	  </p></li>
 
 	  <li><p>
-	    The matrices are
+	    Matriks-matriksnya adalah
 	    <md>
 	      P_{\bcal} =
 	      \left[\begin{array}{rrr}
@@ -534,7 +520,7 @@
 	      1.0000 \amp 1.7720 \amp 0.00000
 	      \end{array}\right]
 	    </md>
-	    and
+	    dan
 	    <md>
 	      P_{\bcal}^{-1} =
 	      \left[\begin{array}{rrr}
@@ -545,8 +531,8 @@
 	    </md>
 	  </p></li>
 
-	  <li><p> To convert from <m>RGB</m> to <m>YC_bC_r</m>, we
-	  multiply by <m>P_{\bcal}^{-1}</m> so that
+	  <li><p> Untuk mengonversi dari <m>RGB</m> ke <m>YC_bC_r</m>, kita
+	  mengalikan dengan <m>P_{\bcal}^{-1}</m> sehingga
 	  <ol marker="1.">
 	    <li><p>
 	      <m>\threevec{Y}{C_b}{C_r} =
@@ -567,8 +553,8 @@
 	  </ol>
 	  </p></li>
 
-	  <li><p> To convert from <m>YC_bC_r</m> to <m>RGB</m>, we
-	  multiply by <m>P_{\bcal}</m> so that
+	  <li><p> Untuk mengonversi dari <m>YC_bC_r</m> ke <m>RGB</m>, kita
+	  mengalikan dengan <m>P_{\bcal}</m> sehingga
 	  <ol marker="i.">
 	    <li><p>
 	      <m>\threevec{R}{G}{B} = \threevec{128}{128}{128}</m>
@@ -582,7 +568,7 @@
 	  </ol>
 	  </p></li>
 
-	  <li><p> We have
+	  <li><p> Kita memiliki
 	  <md>
 	    \begin{alignedat}{4}
 	    Y \amp {}={} \amp 0.299R \amp {}+{} \amp 0.587G \amp {}+{}
@@ -593,194 +579,190 @@
 	    \amp 0.081B\text{.} \\
 	    \end{alignedat}
 	  </md>
-	  The expression for <m>Y</m> is a weighted average of the
-	  <m>R</m>, <m>G</m>, and <m>B</m> values.  The expression for
-	  <m>C_b</m> takes half the amount of <m>B</m> and subtracts
-	  the amounts of red and green.  Likewise, the expression for
-	  <m>C_r</m> takes half the amount of <m>R</m> and subtracts
-	  the amounts of green and blue.
+	  Bentuk untuk <m>Y</m> merupakan rata-rata tertimbang dari nilai
+	  <m>R</m>, <m>G</m>, dan <m>B</m>. Bentuk untuk <m>C_b</m>
+	  mengambil separuh kadar <m>B</m> lalu mengurangkan kadar merah
+	  dan hijau. Demikian pula, bentuk untuk <m>C_r</m> mengambil
+	  separuh kadar <m>R</m> lalu mengurangkan kadar hijau dan biru.
 	  </p></li>
 	</ol></p>
       </solution>
 
     </activity>
 
-    <p> These two color models provide us with two ways to represent
-    colors, each of which is useful in a certain context.  Digital
-    displays, such as those in phones and computer monitors, create
-    colors by combining various amounts of red, green, and blue.
-    The <m>RGB</m> model is therefore most relevant in digital
-    applications.
+    <p> Kedua model warna ini menyediakan dua cara untuk merepresentasikan
+    warna, dan masing-masing berguna dalam konteks tertentu. Layar
+    digital, seperti layar ponsel dan monitor komputer, menghasilkan
+    warna dengan menggabungkan kadar merah, hijau, dan biru yang
+    berbeda-beda. Oleh karena itu, model <m>RGB</m> paling sesuai untuk
+    penerapan digital.
     </p>
 
-    <p> By contrast, the <m>YC_bC_r</m> color model was created based on
-    research into human vision and aims to concentrate the most visually
-    important data into a single coordinate, the luminance, to which our
-    eyes are most sensitive.  Of course, any basis of <m>\real^3</m>
-    must have three vectors so we need two more coordinates, blue
-    and red chrominance, if we want to represent all colors.
+    <p> Sebaliknya, model warna <m>YC_bC_r</m> dibuat berdasarkan
+    penelitian mengenai penglihatan manusia dan bertujuan memusatkan
+    data yang paling penting secara visual ke dalam satu koordinat,
+    yaitu luminans, yang paling peka ditangkap mata kita. Tentu saja,
+    setiap basis <m>\real^3</m> harus memiliki tiga vektor, sehingga
+    kita memerlukan dua koordinat lagi, yaitu krominans biru dan merah,
+    jika ingin merepresentasikan semua warna.
     </p>
 
-    <p> To see this explicitly, shown in <xref
-    ref="fig-jpeg-luminance" /> is the original image and the image as
-    rendered with only the luminance.  That is, on the right, the
-    color of each pixel is represented by only one byte, which is the
-    luminance. This image essentially looks like a grayscale version
-    of the original image with all its visual detail.  In fact, before
-    digital television became the standard, television signals were
-    broadcast using the <m>YC_bC_r</m> color model.  When a signal was
-    displayed on a black-and-white television, the luminance was
-    displayed and the two chrominance values simply ignored.
+    <p> Untuk melihatnya secara jelas, <xref
+    ref="fig-jpeg-luminance" /> menampilkan citra asli dan citra yang
+    dirender hanya dengan luminans. Artinya, di sebelah kanan, warna
+    setiap piksel direpresentasikan hanya oleh satu bita, yaitu
+    luminans. Citra ini pada dasarnya tampak seperti versi skala abu-abu
+    dari citra asli dengan seluruh detail visualnya. Bahkan, sebelum
+    televisi digital menjadi standar, sinyal televisi disiarkan dengan
+    model warna <m>YC_bC_r</m>. Ketika sinyal ditampilkan pada televisi
+    hitam-putih, luminans ditampilkan sedangkan kedua nilai krominans
+    diabaikan begitu saja.
     </p>
 
     <figure xml:id="fig-jpeg-luminance">
       <caption>
-	The original image rendered with only the luminance values.
+	Citra asli yang dirender hanya dengan nilai luminans.
       </caption>
       <sidebyside widths="48% 48%">
 	<image source="images/spring-canyon-cropped.jpg">
           <shortdescription>
-            A photograph of a red rock canyon wall against a blue sky.
+            Foto dinding ngarai batu merah dengan latar langit biru.
           </shortdescription>
           <description>
-            <p>A photograph of a desert canyon wall against a blue
-            sky.  There is a deep shadow on the canyon wall, but it is
-            largely a fairly homogeneous orange color.  The sky is
-            similarly a fairly homogeneous blue color.</p>
+            <p>Foto dinding ngarai gurun dengan latar langit biru.
+            Terdapat bayangan pekat pada dinding ngarai, tetapi sebagian
+            besar dinding berwarna jingga yang cukup seragam. Langitnya
+            juga berwarna biru yang cukup seragam.</p>
           </description>
         </image>
 	<image source="images/spring-canyon-luminance.jpg">
           <shortdescription>
-            The same photograph with only the luminance values of each
-            pixel displayed.
+            Foto yang sama dengan hanya nilai luminans setiap piksel
+            yang ditampilkan.
           </shortdescription>
           <description>
-            <p>The same photograph with only the luminance values of each
-            pixel displayed.  This essentially looks like a black and
-            white version of the photograph, and most details in the
-            photograph can be discerned.  There is a great deal of
-            visual information.</p>
+            <p>Foto yang sama dengan hanya nilai luminans setiap piksel
+            yang ditampilkan. Citra ini pada dasarnya tampak seperti
+            versi hitam-putih dari foto tersebut, dan sebagian besar
+            detail dalam foto masih dapat dikenali. Citra ini memuat
+            banyak informasi visual.</p>
           </description>
         </image>
       </sidebyside>
     </figure>
 
-    <p> For comparison, shown in <xref ref="fig-jpeg-chrominance" />
-    are the corresponding images created using only the blue
-    chrominance and the red chrominance.  Notice that the amount of
-    visual detail is considerably less in these images.</p>
+    <p> Sebagai perbandingan, <xref ref="fig-jpeg-chrominance" />
+    menampilkan citra-citra yang bersesuaian dan dibuat hanya dengan
+    krominans biru dan krominans merah. Perhatikan bahwa detail visual
+    dalam citra-citra ini jauh lebih sedikit.</p>
     
     <figure xml:id="fig-jpeg-chrominance">
       <caption>
-	The original image rendered, on the left, with only blue
-	chrominance and, on the right, with only red chrominance.
+	Citra asli yang dirender hanya dengan krominans biru di sebelah
+	kiri dan hanya dengan krominans merah di sebelah kanan.
       </caption>
       <sidebyside widths="48% 48%">
 	<image source="images/spring-canyon-blue-chrominance.jpg">
           <shortdescription>
-            The same photograph with only the blue chrominance
-            displayed.
+            Foto yang sama dengan hanya krominans biru yang ditampilkan.
           </shortdescription>
           <description>
-            <p>The same photograph with only the blue chrominance
-            displayed.  There is not as much visual information, and
-            it is harder to make out features in the photograph.</p>
+            <p>Foto yang sama dengan hanya krominans biru yang
+            ditampilkan. Informasi visualnya tidak sebanyak sebelumnya,
+            dan ciri-ciri dalam foto lebih sulit dikenali.</p>
           </description>
         </image>
 	<image source="images/spring-canyon-red-chrominance.jpg">
           <shortdescription>
-            The same photograph with only the red chrominance
-            displayed.
+            Foto yang sama dengan hanya krominans merah yang ditampilkan.
           </shortdescription>
           <description>
-            <p>The same photograph with only the red chrominance
-            displayed.  There is not as much visual information, and
-            it is harder to make out features in the photograph.</p>
+            <p>Foto yang sama dengan hanya krominans merah yang
+            ditampilkan. Informasi visualnya tidak sebanyak sebelumnya,
+            dan ciri-ciri dalam foto lebih sulit dikenali.</p>
           </description>
         </image>
       </sidebyside>
     </figure>
 
-    <p> The aim of the JPEG compression algorithm is to represent an
-    image using the smallest amount of data possible.  By converting
-    from the <m>RGB</m> color model to the <m>YC_bC_r</m> color model,
-    we are concentrating the most visually important data into 
-    the luminance values.  This is helpful because we can
-    safely ignore some of the data in the chrominance values since
-    that data is not as visually important.
+    <p> Tujuan algoritma kompresi JPEG adalah merepresentasikan citra
+    dengan data sesedikit mungkin. Dengan mengonversi dari model warna
+    <m>RGB</m> ke model warna <m>YC_bC_r</m>, kita memusatkan data yang
+    paling penting secara visual ke dalam nilai-nilai luminans. Hal ini
+    berguna karena sebagian data dalam nilai krominans dapat diabaikan
+    dengan aman sebab data tersebut tidak sepenting luminans secara
+    visual.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> The JPEG compression algorithm </title>
+    <title> Algoritma kompresi JPEG </title>
 
-    <p> The key to representing the image using a smaller amount of
-    data is to detect redundancies in the data.  To begin, we
-    first break the image, which is composed of <m>1440\times 1468</m>
-    pixels, into small <m>8\times8</m> blocks of pixels.  For example,
-    we will consider the <m>8\times8</m> block of pixels outlined in
-    green in the original image, shown on the left of <xref
-    ref="fig-jpeg-block" />.  The image on the right zooms in on the
-    block.  
+    <p> Kunci untuk merepresentasikan citra dengan lebih sedikit data
+    adalah mendeteksi redundansi dalam data tersebut. Sebagai langkah
+    awal, kita membagi citra yang tersusun atas <m>1440\times 1468</m>
+    piksel menjadi blok-blok kecil berukuran <m>8\times8</m> piksel.
+    Sebagai contoh, kita akan meninjau blok <m>8\times8</m> piksel yang
+    diberi garis tepi hijau pada citra asli di sebelah kiri <xref
+    ref="fig-jpeg-block" />. Citra di sebelah kanan memperbesar blok itu.
     </p>
     
     <figure xml:id="fig-jpeg-block">
       <caption>
-	An <m>8\times8</m> block of pixels outlined in green in the
-	original image on the left.  We see the same block on a smaller
-	scale on the right.
+	Blok piksel <m>8\times8</m> yang diberi garis tepi hijau pada
+	citra asli di sebelah kiri. Blok yang sama tampak pada skala yang
+	lebih kecil di sebelah kanan.
       </caption>
       <sidebyside widths="48% 48%">
 	<image source="images/jpeg-block.jpg">
           <shortdescription>
-            The photograph of the desert canyon wall with an eight by
-            eight block of pixels highlighted.
+            Foto dinding ngarai gurun dengan blok piksel berukuran
+            delapan kali delapan yang disorot.
           </shortdescription>
           <description>
-            <p>The photograph of the desert canyon wall with an eight by
-            eight block of pixels highlighted.  The block of pixels,
-            which is taken from a portion of the canyon wall,
-            appears very small.</p>
+            <p>Foto dinding ngarai gurun dengan blok piksel berukuran
+            delapan kali delapan yang disorot. Blok piksel yang diambil
+            dari bagian dinding ngarai itu tampak sangat kecil.</p>
           </description>
         </image>
 	<image source="images/jpeg-block-zoom.jpg">
           <shortdescription>
-            A magnified version of the same photograph with the eight
-            by eight block of pixels.
+            Versi foto yang sama yang diperbesar beserta blok piksel
+            berukuran delapan kali delapan.
           </shortdescription>
           <description>
-            <p>The same photograph and eight by eight block of pixels
-            is shown at a different scale allowing the reader to see
-            some detail inside the block of pixels.</p>
+            <p>Foto dan blok piksel berukuran delapan kali delapan yang
+            sama ditampilkan pada skala berbeda agar pembaca dapat
+            melihat beberapa detail di dalam blok piksel.</p>
           </description>
         </image>
       </sidebyside>
     </figure>
 
-    <p> Notice that this block, as seen in the original image, is very
-    small.  If we were to change some of the colors in this block
-    slightly, our eyes would probably not notice.
+    <p> Perhatikan bahwa blok ini tampak sangat kecil pada citra asli.
+    Jika sebagian warna dalam blok ini kita ubah sedikit, mata kita
+    mungkin tidak akan menyadarinya.
     </p>
 
     <figure xml:id="fig-jpeg-block-zoom">
-      <caption> The <m>8\times8</m> block under consideration.
+      <caption> Blok <m>8\times8</m> yang sedang ditinjau.
       </caption>
       <sidebyside widths="45% 45%">
-	<p> Here we see a close-up of the block.  The important point
-	here is that the colors do not change too much over this
-	block.  In fact, we expect this to be true for most of the
-	blocks.  There will, of course, be some blocks that contain
-	dramatic changes, such as where the sky and rock intersect,
-	but they will be the exception.</p>
+	<p> Di sini kita melihat tampilan dekat blok tersebut. Hal yang
+	penting adalah bahwa warna dalam blok ini tidak banyak berubah.
+	Bahkan, kita memperkirakan hal ini berlaku untuk sebagian besar
+	blok. Tentu saja, beberapa blok akan memuat perubahan mencolok,
+	misalnya di tempat langit dan batu bertemu, tetapi blok semacam
+	itu merupakan pengecualian.</p>
 	<image>
           <shortdescription>
-            The eight by eight block of pixels.
+            Blok piksel berukuran delapan kali delapan.
           </shortdescription>
           <description>
-            <p>The eight by eight block of pixels.  The colors in this
-            block do not change much as they all orange with small
-            variations in brightness.</p>
+            <p>Blok piksel berukuran delapan kali delapan. Warna-warna
+            dalam blok ini tidak banyak berubah karena semuanya berwarna
+            jingga dengan sedikit variasi kecerahan.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-jpeg-orig-block-2">
@@ -790,29 +772,29 @@
       </sidebyside>
     </figure>
 
-    <p> Following our earlier work, we will change the representation
-    of colors from the <m>RGB</m> color model to the <m>YC_bC_r</m>
-    model.  This separates the colors into luminance and chrominance
-    values that we will consider separately.  
-    In <xref ref="fig-jpeg-block-luminance" />, we see the luminance
-    values of this block.  Again, notice how these values do not vary
-    significantly over the block.
+    <p> Mengikuti pembahasan sebelumnya, kita akan mengubah representasi
+    warna dari model warna <m>RGB</m> ke model <m>YC_bC_r</m>. Langkah
+    ini memisahkan warna menjadi nilai luminans dan krominans yang akan
+    kita tinjau secara terpisah. Pada <xref
+    ref="fig-jpeg-block-luminance" />, kita melihat nilai luminans blok
+    ini. Sekali lagi, perhatikan bahwa nilai-nilai tersebut tidak banyak
+    berubah di seluruh blok.
     </p>
     
     <figure xml:id="fig-jpeg-block-luminance">
       <caption>
-	The luminance values in this block.
+	Nilai luminans dalam blok ini.
       </caption>
       <sidebyside widths="48% 48%">
 	<image>
           <shortdescription>
-            The eight by eight block of pixels rendered with only the
-            luminance.
+            Blok piksel berukuran delapan kali delapan yang dirender
+            hanya dengan luminans.
           </shortdescription>
           <description>
-            <p>The eight by eight block of pixels rendered with only the
-            luminance.  The pixels are each a medium gray
-            with some small variation in brightness.</p>
+            <p>Blok piksel berukuran delapan kali delapan yang dirender
+            hanya dengan luminans. Setiap piksel berwarna abu-abu sedang
+            dengan sedikit variasi kecerahan.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-jpeg-block-luminance">
@@ -821,16 +803,15 @@
         </image>
 	<image>
           <shortdescription>
-            The numerical values for the luminance in the eight by
-            eight block of pixels.
+            Nilai numerik luminans dalam blok piksel berukuran delapan
+            kali delapan.
           </shortdescription>
           <description>
-            <p>The numerical values for the luminance in the eight by
-            eight block of pixels.  In general, luminance values lie
-            between 0 and 255.  The values in this block show
-            relatively little variation.  Most values are between 150
-            and 170 though there are a few values in one section close
-            to 130.</p>
+            <p>Nilai numerik luminans dalam blok piksel berukuran delapan
+            kali delapan. Secara umum, nilai luminans berada antara 0
+            dan 255. Nilai-nilai dalam blok ini hanya menunjukkan sedikit
+            variasi. Sebagian besar berada antara 150 dan 170, meskipun
+            pada satu bagian terdapat beberapa nilai yang mendekati 130.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-jpeg-block-luminance-values">
@@ -840,30 +821,30 @@
       </sidebyside>
     </figure>
 
-    <p> Our strategy in the compression algorithm is to perform a
-    change of basis to take advantage of the fact that the luminance
-    values do not change significantly over the block.  Rather than
-    recording the luminance of each of the pixels, this change of basis
-    will allow us to record the average luminance along with some
-    information about how the individual colors vary from the average.
+    <p> Strategi kita dalam algoritma kompresi adalah melakukan
+    perubahan basis untuk memanfaatkan fakta bahwa nilai luminans tidak
+    banyak berubah di seluruh blok. Alih-alih mencatat luminans setiap
+    piksel, perubahan basis ini memungkinkan kita mencatat luminans
+    rata-rata beserta sejumlah informasi tentang penyimpangan setiap
+    warna dari nilai rata-rata tersebut.
     </p>
 
-    <p> Let's look at the first column of luminance values, which is a
-    vector in <m>\real^8</m>:
+    <p> Mari kita lihat kolom pertama nilai luminans, yang merupakan
+    vektor dalam <m>\real^8</m>:
     <md>\xvec = \left[\begin{array}{c}
     176 \\ 181 \\ 165 \\ \vdots \\ 150 \\
     \end{array}\right]
     </md>.
-    We will perform a change of basis and describe this
-    vector by the average of the luminance values and
-    information about variations from the average.
+    Kita akan melakukan perubahan basis dan menjelaskan vektor ini
+    melalui rata-rata nilai luminans serta informasi tentang
+    penyimpangannya dari rata-rata.
     </p>
 
     <p>
-      <idx> Discrete Fourier Transform </idx>
-      The JPEG compression algorithm uses the <em>Discrete Fourier
-    Transform</em>, which is defined using the basis <m>\bcal</m>
-    whose basis vectors are
+      <idx> Transformasi Fourier Diskret </idx>
+      Algoritma kompresi JPEG menggunakan <em>Transformasi Fourier
+    Diskret</em>, yang didefinisikan menggunakan basis <m>\bcal</m>
+    dengan vektor-vektor basis
     <md>
       \begin{aligned}
       \vvec_0 = \left[\begin{array}{c}
@@ -899,35 +880,34 @@
     </md>
     </p>
 
-    <p> On first glance, this probably looks intimidating, but we can
-    make sense of it by looking at these vectors graphically.  Shown
-    in <xref ref="fig-jpeg-fourier-basis" /> are four of these basis
-    vectors.  Notice that <m>\vvec_0</m> is constantly 1,
-    <m>\vvec_1</m> varies relatively slowly, <m>\vvec_2</m> varies
-    a little more rapidly, and <m>\vvec_7</m> varies quite rapidly.
-    The main thing to notice is that:  the basis vectors vary at
-    different rates with the first vectors varying relatively slowly
-    and the later vectors varying more rapidly.
+    <p> Sekilas, hal ini mungkin tampak rumit, tetapi kita dapat
+    memahaminya dengan melihat vektor-vektor tersebut secara grafis.
+    <xref ref="fig-jpeg-fourier-basis" /> menampilkan empat di antara
+    vektor basis ini. Perhatikan bahwa <m>\vvec_0</m> bernilai 1 secara
+    konstan, <m>\vvec_1</m> berubah relatif lambat, <m>\vvec_2</m>
+    berubah sedikit lebih cepat, dan <m>\vvec_7</m> berubah cukup cepat.
+    Hal utama yang perlu diperhatikan adalah bahwa vektor-vektor basis
+    berubah dengan laju yang berbeda: vektor-vektor awal berubah relatif
+    lambat, sedangkan vektor-vektor berikutnya berubah lebih cepat.
     </p>
 
     <figure xml:id="fig-jpeg-fourier-basis">
       <caption>
-	Four of the basis vectors <m>\vvec_0</m>, <m>\vvec_1</m>,
-	<m>\vvec_2</m>, and <m>\vvec_7</m>.
+	Empat vektor basis <m>\vvec_0</m>, <m>\vvec_1</m>,
+	<m>\vvec_2</m>, dan <m>\vvec_7</m>.
       </caption>
       <sbsgroup widths="45% 45%">
         <sidebyside>
 	  <image>
             <shortdescription>
-              A graphical representation of the first Fourier basis
-              vector.
+              Representasi grafis vektor basis Fourier pertama.
             </shortdescription>
             <description>
-              <p>A graphical
-              representation of <m>\vvec_0</m>, whose components are
-              constantly one.  The diagram has a horizontal axis labeled
-              from zero to seven, and there is a point plotted above
-              each label at a height of one on the vertical axis.</p>
+              <p>Representasi grafis <m>\vvec_0</m>, yang semua
+              komponennya bernilai satu secara konstan. Diagram memiliki
+              sumbu horizontal berlabel nol hingga tujuh, dan di atas
+              setiap label terdapat titik pada ketinggian satu di sumbu
+              vertikal.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-jpeg-fourier-basis-a">
@@ -937,15 +917,14 @@
           </image>
 	  <image>
             <shortdescription>
-              A graphical representation of the second Fourier basis
-              vector.
+              Representasi grafis vektor basis Fourier kedua.
             </shortdescription>
             <description>
-              <p>A graphical representation of <m>\vvec_1</m>, whose
-              components are formed by a slowly varying cosine
-              fuunction.  The diagram has a horizontal axis labeled from
-              zero to seven, and there is a point plotted above each
-              label at a height of one on the vertical axis.</p>
+              <p>Representasi grafis <m>\vvec_1</m>, yang komponennya
+              dibentuk oleh fungsi kosinus yang berubah lambat. Diagram
+              memiliki sumbu horizontal berlabel nol hingga tujuh, dan
+              di atas setiap label terdapat titik pada ketinggian yang
+              sesuai dengan komponen vektornya di sumbu vertikal.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-jpeg-fourier-basis-b">
@@ -957,15 +936,14 @@
         <sidebyside>
 	  <image>
             <shortdescription>
-              A graphical representation of the third Fourier basis
-              vector.
+              Representasi grafis vektor basis Fourier ketiga.
             </shortdescription>
             <description>
-              <p>A graphical representation of <m>\vvec_2</m>, whose
-              components are formed by a varying cosine function.  The
-              diagram has a horizontal axis labeled from zero to
-              seven, and there is a point plotted above each label at
-              a height of one on the vertical axis.</p>
+              <p>Representasi grafis <m>\vvec_2</m>, yang komponennya
+              dibentuk oleh fungsi kosinus yang berubah. Diagram
+              memiliki sumbu horizontal berlabel nol hingga tujuh, dan
+              di atas setiap label terdapat titik pada ketinggian yang
+              sesuai dengan komponen vektornya di sumbu vertikal.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-jpeg-fourier-basis-c">
@@ -975,15 +953,14 @@
           </image>
 	  <image>
             <shortdescription>
-              A graphical representation of the last Fourier basis
-              vector.
+              Representasi grafis vektor basis Fourier terakhir.
             </shortdescription>
             <description>
-              <p>A graphical representation of <m>\vvec_7</m>, whose
-              components are formed by a rapidly varying cosine
-              fuunction.  The diagram has a horizontal axis labeled from
-              zero to seven, and there is a point plotted above each
-              label at a height of one on the vertical axis.</p>
+              <p>Representasi grafis <m>\vvec_7</m>, yang komponennya
+              dibentuk oleh fungsi kosinus yang berubah cepat. Diagram
+              memiliki sumbu horizontal berlabel nol hingga tujuh, dan
+              di atas setiap label terdapat titik pada ketinggian yang
+              sesuai dengan komponen vektornya di sumbu vertikal.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-jpeg-fourier-basis-d">
@@ -996,30 +973,30 @@
     </figure>
 
     <sidebyside widths="45% 50%">
-      <p> These vectors form the basis <m>\bcal</m> for <m>\real^8</m>.
-      Remember that <m>\xvec</m> is the vector of luminance values in
-      the first column as seen on the right.  We will write
-      <m>\xvec</m> in the new coordinates
+      <p> Vektor-vektor ini membentuk basis <m>\bcal</m> untuk
+      <m>\real^8</m>. Ingat bahwa <m>\xvec</m> adalah vektor nilai
+      luminans pada kolom pertama, seperti terlihat di sebelah kanan.
+      Kita akan menuliskan <m>\xvec</m> dalam koordinat baru
       <md>
 	\coords{\xvec}{\bcal} = \left[\begin{array}{c}
 	F_0 \\ F_1 \\ F_2 \\ \vdots \\ F_7
 	\end{array}\right]
       </md>.
-      The coordinates <m>F_j</m> are called the <em>Fourier
-      coefficients</em> of the vector <m>\xvec</m>.
+      Koordinat <m>F_j</m> disebut <em>koefisien Fourier</em> dari
+      vektor <m>\xvec</m>.
       </p>
       <image>
         <shortdescription>
-          A visual representation of the vector formed by the
-          luminance values in the first column.
+          Representasi visual vektor yang dibentuk oleh nilai luminans
+          pada kolom pertama.
         </shortdescription>
         <description>
-          <p>A visual representation of the vector formed by the
-          components in the vector <m>\xvec</m>, which gives the
-          luminance values in the first column of the eight by eight
-          block.  There is a slight increase from the first to second
-          value, then a gentle decrease to the fifth value, and then a
-          gentle increase until the eighth.</p>
+          <p>Representasi visual vektor yang dibentuk oleh komponen-komponen
+          vektor <m>\xvec</m>, yang memberikan nilai luminans pada kolom
+          pertama blok berukuran delapan kali delapan. Nilainya sedikit
+          meningkat dari nilai pertama ke nilai kedua, kemudian menurun
+          perlahan hingga nilai kelima, lalu meningkat perlahan hingga
+          nilai kedelapan.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-jpeg-luminance-col-graph">
@@ -1030,19 +1007,19 @@
 
     <activity>
       <statement>
-      <p> We will explore the influence that the Fourier coefficients
-      have on the vector <m>\xvec</m>.
+      <p> Kita akan menjelajahi pengaruh koefisien Fourier terhadap
+      vektor <m>\xvec</m>.
 
       <ol marker="a.">
 	<li>
 	  <p>
-	    To begin, we'll look at the Fourier
-	    coefficient <m>F_0</m>.
+	    Sebagai awal, kita akan melihat koefisien Fourier
+	    <m>F_0</m>.
 	  </p>
   	  <figure xml:id="js-fourier-0">
 	    <caption>
-	      The effect of the Fourier coefficient <m>F_0</m> on the
-	      vector <m>\xvec = F_0\vvec_0</m>.
+	      Pengaruh koefisien Fourier <m>F_0</m> terhadap vektor
+	      <m>\xvec = F_0\vvec_0</m>.
 	    </caption>
 	    
 	    <interactive xml:id="interactive-fourier-0"
@@ -1052,16 +1029,15 @@
 				 jslibrary/fourier0.js"
 			 preview="preview/fourier0-preview.png">
               <shortdescription>
-                An interactive diagram demonstrating the effect of the
-                first Fourier coefficient.
+                Diagram interaktif yang memperlihatkan pengaruh
+                koefisien Fourier pertama.
               </shortdescription>
               <description>
-                <p>An interactive diagram in which there is a slider
-                that allows the reader to vary the Fourier coefficient
-                <m>F_0</m>.  As the coefficient is changed, the each
-                of the eight plotted points is raised and lowered by
-                the same amount so that they are always at the same
-                height.</p>
+                <p>Diagram interaktif dengan penggeser yang memungkinkan
+                pembaca mengubah koefisien Fourier <m>F_0</m>. Ketika
+                koefisien diubah, kedelapan titik yang diplot dinaikkan
+                atau diturunkan dalam jumlah yang sama sehingga selalu
+                berada pada ketinggian yang sama.</p>
               </description>
 	      <sidebyside width="70%">
 		<slate xml:id="fourier0"
@@ -1070,18 +1046,17 @@
 	      </sidebyside>
 	      <instructions>
 		<p>
-		  Use the slider below to explore how the Fourier
-		  coefficient <m>F_0</m>
-		  influences the vector <m>\xvec</m>.
+		  Gunakan penggeser di bawah untuk menjelajahi bagaimana
+		  koefisien Fourier <m>F_0</m> memengaruhi vektor
+		  <m>\xvec</m>.
 		</p>
 	      </instructions>
 	      <static>
 		<sidebyside width="100%">
 		  <p>
-		    There is an interactive diagram that accompanies
-		    this part of the activity and that is available at
-		    the top of <url href="http://gvsu.edu/s/0Jd"
-		    visual="gvsu.edu/s/0Jd"/>.
+		    Terdapat diagram interaktif yang menyertai bagian
+		    aktivitas ini dan tersedia di bagian atas <url
+		    href="http://gvsu.edu/s/0Jd" visual="gvsu.edu/s/0Jd"/>.
 		  </p>
 		</sidebyside>
 		<sidebyside width="50%">
@@ -1092,22 +1067,21 @@
 	  </figure>
 
 	  <p>
-	    Describe the effect that <m>F_0</m> has on the
-	    vector <m>\xvec</m>.  Would you describe the
-	    components in <m>\xvec</m> as constant, slowly
-	    varying, or rapidly varying?
+	    Jelaskan pengaruh <m>F_0</m> terhadap vektor
+	    <m>\xvec</m>. Apakah Anda akan menyebut komponen-komponen
+	    <m>\xvec</m> konstan, berubah lambat, atau berubah cepat?
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    By comparison, let's see how the Fourier coefficient
-	    <m>F_3</m> influences <m>\xvec</m>.
+	    Sebagai perbandingan, mari kita lihat bagaimana koefisien
+	    Fourier <m>F_3</m> memengaruhi <m>\xvec</m>.
 	  </p>
   	  <figure xml:id="js-fourier-3">
 	    <caption>
-	      The effect of the Fourier coefficient <m>F_3</m> on the
-	      vector <m>\xvec = F_3\vvec_3</m>.
+	      Pengaruh koefisien Fourier <m>F_3</m> terhadap vektor
+	      <m>\xvec = F_3\vvec_3</m>.
 	    </caption>
 	    
 	    <interactive xml:id="interactive-fourier-3"
@@ -1117,19 +1091,19 @@
 				 jslibrary/fourier3.js"
 			 preview="preview/fourier3-preview.png">
               <shortdescription>
-                An interactive diagram demonstrating the effect of the
-                fourth Fourier coefficient.
+                Diagram interaktif yang memperlihatkan pengaruh
+                koefisien Fourier keempat.
               </shortdescription>
               <description>
-                <p>An interactive diagram with a slider that allows
-                the reader to modify the fourth Fourier coefficient
-                <m>F_3</m>.  This coefficient is initially set to
-                zero and the eight plotted points are at a constant
-                height.  As <m>F_3</m> is increased, however, the
-                points decrease from the first to the third, then
-                increase to the fifth, and then decrease to the
-                eighth.  The larger the coefficient becomes, the
-                greater the amplitude in the variation.</p>
+                <p>Diagram interaktif dengan penggeser yang memungkinkan
+                pembaca mengubah koefisien Fourier keempat, <m>F_3</m>.
+                Mula-mula koefisien ini ditetapkan nol dan kedelapan
+                titik yang diplot berada pada ketinggian konstan. Namun,
+                ketika <m>F_3</m> dinaikkan, titik-titik menurun dari
+                titik pertama hingga ketiga, kemudian meningkat hingga
+                titik kelima, lalu menurun hingga titik kedelapan.
+                Semakin besar koefisiennya, semakin besar amplitudo
+                variasinya.</p>
               </description>
 	      <sidebyside width="70%">
 		<slate xml:id="fourier3"
@@ -1138,18 +1112,17 @@
 	      </sidebyside>
 	      <instructions>
 		<p>
-		  Use the slider below to explore how the Fourier
-		  coefficient <m>F_3</m>
-		  influences the vector <m>\xvec</m>.
+		  Gunakan penggeser di bawah untuk menjelajahi bagaimana
+		  koefisien Fourier <m>F_3</m> memengaruhi vektor
+		  <m>\xvec</m>.
 		</p>
 	      </instructions>
 	      <static>
 		<sidebyside width="100%">
 		  <p>
-		    There is an interactive diagram that accompanies
-		    this part of the activity and that is available in
-		    the middle of <url href="http://gvsu.edu/s/0Jd"
-		    visual="gvsu.edu/s/0Jd"/>.
+		    Terdapat diagram interaktif yang menyertai bagian
+		    aktivitas ini dan tersedia di bagian tengah <url
+		    href="http://gvsu.edu/s/0Jd" visual="gvsu.edu/s/0Jd"/>.
 		  </p>
 		</sidebyside>
 		<sidebyside width="50%">
@@ -1160,22 +1133,21 @@
 	  </figure>
 
 	  <p>
-	    Describe the effect that <m>F_3</m> has on the
-	    vector <m>\xvec</m>.  Would you describe the
-	    components in <m>\xvec</m> as constant, slowly
-	    varying, or rapidly varying?
+	    Jelaskan pengaruh <m>F_3</m> terhadap vektor
+	    <m>\xvec</m>. Apakah Anda akan menyebut komponen-komponen
+	    <m>\xvec</m> konstan, berubah lambat, atau berubah cepat?
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    Let's now investigate how the Fourier coefficient
-	    <m>F_7</m> influences the vector <m>\xvec</m>.
+	    Sekarang mari kita selidiki bagaimana koefisien Fourier
+	    <m>F_7</m> memengaruhi vektor <m>\xvec</m>.
 	  </p>
   	  <figure xml:id="js-fourier-7">
 	    <caption>
-	      The effect of the Fourier coefficient <m>F_0</m> on the
-	      vector <m>\xvec = F_7\vvec_7</m>.
+	      Pengaruh koefisien Fourier <m>F_7</m> terhadap vektor
+	      <m>\xvec = F_7\vvec_7</m>.
 	    </caption>
 	    
 	    <interactive xml:id="interactive-fourier-7"
@@ -1185,17 +1157,17 @@
 				 jslibrary/fourier7.js"
 			 preview="preview/fourier7-preview.png">
               <shortdescription>
-                An interactive diagram demonstrating the effect of the
-                last Fourier coefficient.
+                Diagram interaktif yang memperlihatkan pengaruh
+                koefisien Fourier terakhir.
               </shortdescription>
               <description>
-                <p>An interactive diagram with a slider that allows
-                the reader to vary the last Fourier coefficient
-                <m>F_7</m>.  Initially the points are constant on the
-                vertical scale.  As <m>F_7</m> is increased, they
-                begin to rapidly vary in an up-down-up-down pattern.
-                As <m>F_7</m> is increased further, the amplitude of
-                the variation becomes larger.</p>
+                <p>Diagram interaktif dengan penggeser yang memungkinkan
+                pembaca mengubah koefisien Fourier terakhir, <m>F_7</m>.
+                Mula-mula titik-titik berada pada nilai konstan di skala
+                vertikal. Ketika <m>F_7</m> dinaikkan, titik-titik mulai
+                berubah cepat dengan pola naik-turun-naik-turun. Ketika
+                <m>F_7</m> terus dinaikkan, amplitudo variasinya menjadi
+                semakin besar.</p>
               </description>
 	      <sidebyside width="70%">
 		<slate xml:id="fourier7"
@@ -1204,18 +1176,17 @@
 	      </sidebyside>
 	      <instructions>
 		<p>
-		  Use the slider below to explore how the Fourier
-		  coefficient <m>F_7</m>
-		  influences the vector <m>\xvec</m>.
+		  Gunakan penggeser di bawah untuk menjelajahi bagaimana
+		  koefisien Fourier <m>F_7</m> memengaruhi vektor
+		  <m>\xvec</m>.
 		</p>
 	      </instructions>
 	      <static>
 		<sidebyside width="100%">
 		  <p>
-		    There is an interactive diagram that accompanies
-		    this part of the activity and that is available at
-		    the bottom of <url href="http://gvsu.edu/s/0Jd"
-		    visual="gvsu.edu/s/0Jd"/>.
+		    Terdapat diagram interaktif yang menyertai bagian
+		    aktivitas ini dan tersedia di bagian bawah <url
+		    href="http://gvsu.edu/s/0Jd" visual="gvsu.edu/s/0Jd"/>.
 		  </p>
 		</sidebyside>
 		<sidebyside width="50%">
@@ -1226,22 +1197,22 @@
 	  </figure>
 
 	  <p>
-	    Describe the effect that <m>F_7</m> has on the
-	    vector <m>\xvec</m>.  Would you describe the
-	    components in <m>\xvec</m> as constant, slowly
-	    varying, or rapidly varying?
+	    Jelaskan pengaruh <m>F_7</m> terhadap vektor
+	    <m>\xvec</m>. Apakah Anda akan menyebut komponen-komponen
+	    <m>\xvec</m> konstan, berubah lambat, atau berubah cepat?
 	  </p>
 	</li>
 
-	<li><p> If the components of <m>\xvec</m> vary relatively
-	slowly, what would you expect to be true of the Fourier
-	coefficients <m>F_j</m>? </p></li>
+	<li><p> Jika komponen-komponen <m>\xvec</m> berubah relatif
+	lambat, sifat apa yang Anda perkirakan dimiliki koefisien Fourier
+	<m>F_j</m>? </p></li>
 
-	<li><p> The Sage cell below will construct the matrix
-	<m>P_{\bcal}</m>, which is denoted <c>P</c>, and its inverse
-	<m>P_{\bcal}^{-1}</m>,
-	which is denoted <c>Pinv</c>.  Evaluate this Sage cell and
-	notice that it prints the matrix <m>P_{\bcal}^{-1}</m>.</p>
+
+	<li><p> Sel Sage di bawah akan menyusun matriks
+	<m>P_{\bcal}</m>, yang dinyatakan sebagai <c>P</c>, dan inversnya
+	<m>P_{\bcal}^{-1}</m>, yang dinyatakan sebagai <c>Pinv</c>.
+	Evaluasilah sel Sage ini dan perhatikan bahwa sel tersebut mencetak
+	matriks <m>P_{\bcal}^{-1}</m>.</p>
 	<sage>
 	  <input>
 mat = [[cos((2*i+1)*j*pi/16) for j in range(8)] for i in range(8)]
@@ -1251,45 +1222,41 @@ print (Pinv.numerical_approx(digits=3))
 	  </input>
 	</sage>
         <p>
-	Now look at the form of 
-	<m>P_{\bcal}^{-1}</m> and explain why <m>F_0</m> is the
-	average of the luminance values in the vector
-	<m>\xvec</m>.	
+	Sekarang perhatikan bentuk <m>P_{\bcal}^{-1}</m> dan jelaskan
+	mengapa <m>F_0</m> merupakan rata-rata nilai luminans dalam vektor
+	<m>\xvec</m>.
 	</p></li>
 
-	<li><p> The Sage cell below defines the vector <m>\xvec</m>,
-	which is the vector of luminance values in the first column,
-	as seen in <xref ref="fig-jpeg-block-luminance" />.
-	Use the cell below to find the vector
-	<m>\fvec</m> of Fourier 
-	coefficients  
-	<m>F_0,F_1,\ldots,F_7</m>.  If you have
-	evaluated the cell above, you will still be able to refer to
-	<c>P</c> and <c>Pinv</c> in this cell.  </p>
+	<li><p> Sel Sage di bawah mendefinisikan vektor <m>\xvec</m>,
+	yaitu vektor nilai luminans pada kolom pertama, seperti terlihat
+	pada <xref ref="fig-jpeg-block-luminance" />. Gunakan sel di bawah
+	untuk menentukan vektor <m>\fvec</m> yang memuat koefisien Fourier
+	<m>F_0,F_1,\ldots,F_7</m>. Jika Anda telah mengevaluasi sel di atas,
+	<c>P</c> dan <c>Pinv</c> masih dapat dirujuk dalam sel ini. </p>
 	<sage>
 	  <input>
 x = vector([176,181,165,139,131,131,140,150])
-#  find the vector of Fourier coefficients f below
+# tentukan vektor koefisien Fourier f di bawah
 f =
 print (f.numerical_approx(digits=4))
 	  </input>
 	</sage>
         <p>
-	Write the Fourier coefficients and discuss the relative
-	sizes of the coefficients.
+	Tuliskan koefisien Fourier tersebut dan bahas ukuran relatif
+	koefisien-koefisiennya.
 	</p></li>
 
 	<li><p>
-	  Let's see what happens when we simply ignore the
-	  coefficients <m>F_6</m> and <m>F_7</m>.  Form a new vector of
-	  Fourier coefficients by rounding the coefficients to the
-	  nearest integer and setting <m>F_6</m> and <m>F_7</m> to zero.
-	  This is an approximation to <m>\fvec</m>, the vector of
-	  Fourier coefficients.  Use the approximation to <m>\fvec</m>
-	  to form an approximation of the vector <m>\xvec</m>.</p>
+	  Mari kita lihat apa yang terjadi jika koefisien <m>F_6</m> dan
+	  <m>F_7</m> kita abaikan. Bentuklah vektor koefisien Fourier baru
+	  dengan membulatkan koefisien ke bilangan bulat terdekat serta
+	  menetapkan <m>F_6</m> dan <m>F_7</m> sama dengan nol. Vektor ini
+	  merupakan hampiran bagi <m>\fvec</m>, yaitu vektor koefisien
+	  Fourier. Gunakan hampiran bagi <m>\fvec</m> itu untuk membentuk
+	  hampiran bagi vektor <m>\xvec</m>.</p>
 	  <sage>
 	    <input>
-# define fapprox below and then find xapprox
+# definisikan fapprox di bawah, lalu tentukan xapprox
 fapprox =
 xapprox =
 print ("x      =", x)
@@ -1297,27 +1264,25 @@ print ("xapprox=", xapprox.numerical_approx(digits=3))
 	    </input>
 	  </sage>
           <p>
-	  How much does your approximation differ from the actual
-	  vector <m>\xvec</m>?
+	  Seberapa besar perbedaan antara hampiran Anda dan vektor
+	  <m>\xvec</m> yang sebenarnya?
           </p>
 	</li>
 
-	<li><p> When we ignore the Fourier coefficients corresponding
-	to rapidly varying basis elements, we see that the vector
-	<m>\xvec</m> that we reconstruct is very close to the original
-	one.  In fact, the luminance values in the approximation
-	differ by at most one or two from the actual luminance values.
-	Our eyes are not sensitive enough to detect this difference.
+	<li><p> Ketika koefisien Fourier yang bersesuaian dengan elemen
+	basis yang berubah cepat kita abaikan, vektor <m>\xvec</m> yang
+	kita rekonstruksi ternyata sangat dekat dengan vektor aslinya.
+	Bahkan, nilai luminans dalam hampiran berbeda paling banyak satu
+	atau dua dari nilai luminans sebenarnya. Mata kita tidak cukup
+	peka untuk mendeteksi perbedaan ini.
       </p>
 
-      <p> So far, we have concentrated on only one column in our
-      <m>8\times8</m> block of luminance values.  Let's now consider
-      all of the columns.
-      The following Sage cell defines a matrix called
-      <c>luminance</c>, which is the <m>8\times8</m> matrix of
-      luminance values.  Find the <m>8\times8</m> matrix <m>F</m>
-      whose columns are the Fourier coefficients of the columns of
-      luminance values.</p>
+      <p> Sejauh ini, kita hanya berfokus pada satu kolom dalam blok
+      nilai luminans <m>8\times8</m>. Sekarang mari kita tinjau semua
+      kolom. Sel Sage berikut mendefinisikan matriks bernama
+      <c>luminance</c>, yaitu matriks nilai luminans <m>8\times8</m>.
+      Tentukan matriks <m>8\times8</m> <m>F</m> yang kolom-kolomnya
+      merupakan koefisien Fourier dari setiap kolom nilai luminans.</p>
       <sage>
 	<input>
 luminance = matrix(8,8, [176, 170, 170, 169, 162, 160, 155, 150, 181,
@@ -1325,7 +1290,7 @@ luminance = matrix(8,8, [176, 170, 170, 169, 162, 160, 155, 150, 181,
 158, 139, 150, 164, 166, 159, 160, 162, 163, 131, 137, 157, 165, 163,
 163, 164, 164, 131, 132, 153, 161, 167, 167, 167, 169, 140, 142, 157,
 166, 166, 166, 167, 169, 150, 152, 160, 168, 172, 170, 168, 168])
-# define your matrix F below
+# definisikan matriks F di bawah
 F =
 print (F.numerical_approx(digits=3))
 
@@ -1333,16 +1298,15 @@ print (F.numerical_approx(digits=3))
       </sage>
 	</li>
 
-	<li><p> Notice that the first row of this matrix consists of
-	the 
-	Fourier coefficient <m>F_0</m> for each of the columns.  Just
-	as we saw before, the entries in this row do not change
-	significantly as we move across the row.  In the Sage cell
-	below, write these entries in the vector <m>\yvec</m> and find
-	the corresponding Fourier coefficients.</p>
+	<li><p> Perhatikan bahwa baris pertama matriks ini terdiri atas
+	koefisien Fourier <m>F_0</m> untuk setiap kolom. Seperti yang kita
+	lihat sebelumnya, entri-entri pada baris ini tidak banyak berubah
+	ketika kita bergerak sepanjang baris tersebut. Dalam sel Sage di
+	bawah, tuliskan entri-entri ini dalam vektor <m>\yvec</m> dan
+	tentukan koefisien Fourier yang bersesuaian.</p>
 	<sage>
 	  <input>
-# define the vector y as the entries in the first row of F	    
+# definisikan vektor y sebagai entri-entri pada baris pertama F	    
 y = 
 y_fourier =
 print (y_fourier.numerical_approx(digits=3))
@@ -1356,21 +1320,21 @@ print (y_fourier.numerical_approx(digits=3))
   <solution>
     <p><ol marker="a.">
       <li><p>
-	Changing <m>F_0</m> has the effect of adding a constant to the
-	components of <m>\xvec</m>.
+	Mengubah <m>F_0</m> menambahkan suatu konstanta pada
+	komponen-komponen <m>\xvec</m>.
       </p></li>
       <li><p>
-	The coefficient <m>F_3</m> introduces a slow variation into the
-	components of <m>\xvec</m>.
+	Koefisien <m>F_3</m> menimbulkan variasi lambat pada
+	komponen-komponen <m>\xvec</m>.
       </p></li>
       <li><p>
-	The coefficient <m>F_7</m> introduces a
-	rapid variation into the components of <m>\xvec</m>.
+	Koefisien <m>F_7</m> menimbulkan variasi cepat pada
+	komponen-komponen <m>\xvec</m>.
       </p></li>
-      <li><p> The coefficients <m>F_j</m> with larger values of
-      <m>j</m> will be small.
+      <li><p> Koefisien <m>F_j</m> dengan nilai <m>j</m> yang lebih
+      besar akan bernilai kecil.
       </p></li>
-      <li><p> We have
+      <li><p> Kita memiliki
       <md>
 	P_{\bcal}^{-1} =
 	\left[\begin{array}{rrrrrrrr}
@@ -1392,11 +1356,11 @@ print (y_fourier.numerical_approx(digits=3))
 	-0.208 \amp 0.139 \amp -0.0488 
 	\end{array}\right]\text{.}
       </md>
-      From the top row of this matrix, we see that
+      Dari baris teratas matriks ini, kita melihat bahwa
       <m>F_0=\frac18(x_0+x_1+\ldots+x_7)</m>.
       </p></li>
 
-      <li><p> We find that
+      <li><p> Kita memperoleh
       <md>
 	\cfourvec{F_0}{F_1}{\vdots}{F_7} =
 	\left[\begin{array}{c}
@@ -1409,14 +1373,14 @@ print (y_fourier.numerical_approx(digits=3))
 	-0.4167\\
 	0.6794\end{array}\right]\text{.}
       </md>
-      Notice that the largest Fourier coefficient is <m>F_0=151.6</m>
-      and that the coefficients <m>F_4</m>, <m>F_5</m>, <m>F_6</m>,
-      and <m>F_7</m> are relatively small.  This reflects the fact
-      that the luminance does not vary rapidly.
+      Perhatikan bahwa koefisien Fourier terbesar adalah
+      <m>F_0=151.6</m>, sedangkan koefisien <m>F_4</m>, <m>F_5</m>,
+      <m>F_6</m>, dan <m>F_7</m> relatif kecil. Hal ini mencerminkan
+      fakta bahwa luminans tidak berubah dengan cepat.
       </p></li>
 
       <li><p>
-	Notice that
+	Perhatikan bahwa
 	<md>\xvec=
 	\left[\begin{array}{c}
 	176 \\ 181 \\ 165 \\ 139 \\131 \\ 131 \\ 140 \\ 150
@@ -1426,10 +1390,10 @@ print (y_fourier.numerical_approx(digits=3))
 	176 \\ 181 \\ 166 \\ 140 \\131 \\ 133 \\ 140 \\ 150
 	\end{array}\right]
 	</md>
-	showing that the approximation is quite good.
+	yang menunjukkan bahwa hampirannya cukup baik.
       </p></li>
 
-      <li><p> We have
+      <li><p> Kita memiliki
       <md>
 	F =
 	\left[\begin{array}{rrrrrrrr}
@@ -1446,16 +1410,16 @@ print (y_fourier.numerical_approx(digits=3))
       </p></li>
 
       <li><p>
-	We see that the Fourier coefficients of these Fourier
-	coefficients is
+	Kita melihat bahwa koefisien Fourier dari deretan koefisien
+	Fourier ini adalah
 	<m>
 	  \left[\begin{array}{c}
 	  161 \\ -3.8 \\ -4.7 \\ -1.6 \\ 0 \\ 0.9 \\ 0.8 \\ 0.4
 	  \end{array}\right]
 	</m>.
-	Once again, we see that <m>F_0</m> is the largest Fourier
-	coefficient and the coefficients corresponding to rapid
-	variations are small.
+	Sekali lagi, kita melihat bahwa <m>F_0</m> merupakan koefisien
+	Fourier terbesar dan koefisien yang bersesuaian dengan variasi
+	cepat bernilai kecil.
       </p></li>
 	
     </ol></p>
@@ -1463,13 +1427,12 @@ print (y_fourier.numerical_approx(digits=3))
   </solution>
 </activity>
 
-    <p> Up to this point, we have been working with the luminance
-    values in one <m>8\times8</m> block of our image.  We formed the
-    Fourier coefficients for each of the columns of this block.  Once
-    we notice that the Fourier coefficients across a row are
-    relatively constant, it seems reasonable to find the Fourier coefficients
-    of the <em>rows</em> of the matrix of Fourier coefficients.  Doing
-    so leads to the matrix
+    <p> Sampai di sini, kita telah bekerja dengan nilai luminans dalam
+    satu blok <m>8\times8</m> dari citra kita. Kita membentuk koefisien
+    Fourier untuk setiap kolom blok tersebut. Setelah memperhatikan
+    bahwa koefisien Fourier sepanjang suatu baris relatif konstan,
+    masuk akal untuk menentukan koefisien Fourier dari <em>baris-baris</em>
+    matriks koefisien Fourier. Langkah ini menghasilkan matriks
       <md>
 	\left[\begin{array}{rrrrrrrr}
 160.6 \amp -4.0 \amp -4.8 \amp -1.7 \amp 0.0 \amp 0.9 \amp 0.8 \amp
@@ -1486,13 +1449,14 @@ print (y_fourier.numerical_approx(digits=3))
       </md>.
     </p>
 
-    <p> If we were to look inside a JPEG image file, we would see lots
-    of matrices like this.  For each <m>8\times 8</m> block, there
-    would be three matrices of Fourier coefficients of the rows of
-    Fourier coefficients, one matrix for each of the luminance, blue
-    chrominance, and red chrominance values.  However, we store these
-    Fourier coefficients as integers inside the JPEG file so we need
-    to round off the coefficients to the nearest integer, as shown here:
+    <p> Jika kita melihat isi sebuah berkas citra JPEG, kita akan
+    menemukan banyak matriks seperti ini. Untuk setiap blok
+    <m>8\times 8</m>, terdapat tiga matriks koefisien Fourier dari
+    baris-baris koefisien Fourier, masing-masing satu matriks untuk
+    nilai luminans, krominans biru, dan krominans merah. Namun, koefisien
+    Fourier ini disimpan sebagai bilangan bulat di dalam berkas JPEG,
+    sehingga kita perlu membulatkannya ke bilangan bulat terdekat,
+    seperti ditampilkan di sini:
     <md>\left[\begin{array}{rrrrrrrr}
     161 \amp -4 \amp -5 \amp -2 \amp 0 \amp 1 \amp 1 \amp 0  \\
 3 \amp 15 \amp 4 \amp 1 \amp -2 \amp 0 \amp 0 \amp 0  \\
@@ -1506,44 +1470,42 @@ print (y_fourier.numerical_approx(digits=3))
 </md>.
 </p>
 <p>
-  There are many zeroes in this matrix, and 
-  we can save space in a JPEG image file by only
-  recording the <em>nonzero</em> Fourier coefficients.
+  Matriks ini memiliki banyak entri nol, dan kita dapat menghemat ruang
+  dalam berkas citra JPEG dengan hanya mencatat koefisien Fourier yang
+  <em>tak nol</em>.
     </p>
 
-    <p> In fact, when a JPEG file is created, there is a <q>quality</q>
-    parameter that can be set, such as that shown in <xref
-    ref="fig-jpeg-quality" />.  When the quality parameter is high, we
-    will store many of the Fourier coefficients; when it is low, we
-    will ignore more of them.
+    <p> Bahkan, ketika berkas JPEG dibuat, terdapat parameter
+    <q>kualitas</q> yang dapat ditetapkan, seperti ditampilkan pada
+    <xref ref="fig-jpeg-quality" />. Ketika parameter kualitas tinggi,
+    kita menyimpan banyak koefisien Fourier; ketika parameter itu
+    rendah, kita mengabaikan lebih banyak koefisien.
     </p>
 
     <figure xml:id="fig-jpeg-quality">
       <caption>
-	When creating a JPEG file, we choose a value of the <q>quality</q>
-	parameter. 
+	Ketika membuat berkas JPEG, kita memilih nilai parameter
+	<q>kualitas</q>.
       </caption>
       <sidebyside width="40%">
 	<image source="images/quality.jpg">
           <shortdescription>
-            A window from a graphics software package allowing a user
-            to control the quality of an exported JPEG image.
+            Jendela dari paket perangkat lunak grafis yang memungkinkan
+            pengguna mengatur kualitas citra JPEG yang diekspor.
           </shortdescription>
           <description>
-            <p>A window from a graphics software package allowing a user
-            to control the quality of an exported JPEG image on a
-            numerical scale from
-            <m>0</m> to <m>100</m>.</p>
+            <p>Jendela dari paket perangkat lunak grafis yang memungkinkan
+            pengguna mengatur kualitas citra JPEG yang diekspor pada
+            skala numerik dari <m>0</m> hingga <m>100</m>.</p>
           </description>
         </image>
       </sidebyside>
     </figure>
 
-    <p> To see how this works, suppose the quality setting is
-    relatively high.  After 
-    rounding off the Fourier coefficients, we will set all of the
-    coefficients whose absolute value is less than 2 to zero, which
-    creates the matrix: <md>\left[\begin{array}{rrrrrrrr} 161 \amp -4
+    <p> Untuk melihat cara kerjanya, misalkan pengaturan kualitas
+    relatif tinggi. Setelah membulatkan koefisien Fourier, kita akan
+    menetapkan semua koefisien yang nilai mutlaknya kurang dari 2 sama
+    dengan nol, sehingga terbentuk matriks: <md>\left[\begin{array}{rrrrrrrr} 161 \amp -4
     \amp -5 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 3 \amp 15 \amp 4
     \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 4 \amp 7 \amp 2 \amp 3 \amp
     0 \amp 0 \amp 0 \amp 0 \\ -2 \amp -4 \amp 0 \amp 0 \amp 0 \amp 0
@@ -1551,14 +1513,15 @@ print (y_fourier.numerical_approx(digits=3))
     0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp
     0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0
     \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ \end{array}\right]. </md>
-    Notice that there are 12 nonzero Fourier coefficients, out of 64, that we
-    need to record.  Consequently, we only save <m>12/64 \approx
-    19\%</m> of the data.
+    Perhatikan bahwa dari 64 koefisien Fourier, hanya 12 koefisien tak
+    nol yang perlu kita catat. Akibatnya, kita hanya menyimpan
+    <m>12/64 \approx
+    19\%</m> dari data.
     </p>
 
-    <p> If instead, the quality setting is relatively low, we set all
-    of the Fourier coefficients whose absolute value is less than 4 to
-    zero, creating the matrix:
+    <p> Sebaliknya, jika pengaturan kualitas relatif rendah, kita
+    menetapkan semua koefisien Fourier yang nilai mutlaknya kurang dari
+    4 sama dengan nol, sehingga terbentuk matriks:
 <md>\left[\begin{array}{rrrrrrrr}
 161 \amp -4 \amp -5 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0  \\
 0 \amp 15 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0  \\
@@ -1569,22 +1532,21 @@ print (y_fourier.numerical_approx(digits=3))
 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0  \\
 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0  \\
 \end{array}\right]
-</md>. Notice that there are only 5 nonzero Fourier coefficients that
-we need to record now, meaning we save only <m>5/64\approx 8\%</m>
-of the data.  This will result in a smaller JPEG file describing the
-image.
+</md>. Perhatikan bahwa sekarang hanya ada 5 koefisien Fourier tak nol
+yang perlu kita catat, sehingga kita hanya menyimpan
+<m>5/64\approx 8\%</m> dari data. Hal ini menghasilkan berkas JPEG yang
+lebih kecil untuk merepresentasikan citra.
     </p>
     <p>
-      With a lower quality setting, we have thrown
-      away more information about the Fourier coefficients so the image will
-      not be reconstructed as accurately.
-      To see this, we can reconstruct the luminance values from the
-      Fourier coefficients by converting back into the standard
-      coordinate system.  Rather than showing the luminance values
-      themselves, we will show the difference in the original luminance
-      values and the reconstructed luminance values.  When the quality
-      setting was high and we stored 12 Fourier coefficients, we find
-      this difference to be
+      Dengan pengaturan kualitas yang lebih rendah, kita membuang lebih
+      banyak informasi tentang koefisien Fourier sehingga citra tidak
+      dapat direkonstruksi setepat sebelumnya. Untuk melihatnya, kita
+      dapat merekonstruksi nilai luminans dari koefisien Fourier dengan
+      mengonversinya kembali ke sistem koordinat standar. Alih-alih
+      menampilkan nilai luminans itu sendiri, kita akan menampilkan
+      selisih antara nilai luminans asli dan nilai luminans hasil
+      rekonstruksi. Ketika pengaturan kualitas tinggi dan kita menyimpan
+      12 koefisien Fourier, selisihnya adalah
       <md>\left[\begin{array}{rrrrrrrr}
       -7 \amp -7 \amp -1 \amp 3 \amp -2 \amp -1 \amp 0 \amp -1  \\
       4 \amp 4 \amp 4 \amp -1 \amp -3 \amp 0 \amp -1 \amp -3  \\
@@ -1596,8 +1558,8 @@ image.
       0 \amp -1 \amp 2 \amp 1 \amp -1 \amp -4 \amp -1 \amp 5  \\
       \end{array}\right]
       </md>.
-      When the quality setting is lower and we store only 5 Fourier
-      coefficients, the difference is
+      Ketika pengaturan kualitas lebih rendah dan kita hanya menyimpan
+      5 koefisien Fourier, selisihnya adalah
       <md>\left[\begin{array}{rrrrrrrr}
       3 \amp -3 \amp -2 \amp 0 \amp 0 \amp 7 \amp 10 \amp 10  \\
       14 \amp 11 \amp 6 \amp -1 \amp -1 \amp 3 \amp 4 \amp 4  \\
@@ -1611,103 +1573,99 @@ image.
       </md>.
     </p>
 
-    <p> This demonstrates the trade off.  With a high quality setting,
-    we require more storage to save more of the data, but the
-    reconstructed image is closer to the original.  With the lower
-    quality setting, we require less storage, but the reconstructed
-    image differs more from the original.
+    <p> Hal ini memperlihatkan adanya kompromi. Dengan pengaturan
+    kualitas tinggi, kita memerlukan lebih banyak ruang penyimpanan untuk
+    menyimpan lebih banyak data, tetapi citra hasil rekonstruksi lebih
+    dekat dengan citra asli. Dengan pengaturan kualitas lebih rendah,
+    kita memerlukan lebih sedikit ruang penyimpanan, tetapi citra hasil
+    rekonstruksi lebih berbeda dari citra asli.
     </p>
 
-    <p> If we remember that the visual information stored by the blue
-    and red chrominance values is not as important as that contained
-    in the luminance values, we feel safer in discarding more of the
-    Fourier coefficients for the chrominance values resulting in an even
-    greater savings.
+    <p> Jika kita ingat bahwa informasi visual yang disimpan oleh nilai
+    krominans biru dan merah tidak sepenting informasi dalam nilai
+    luminans, kita dapat lebih leluasa membuang lebih banyak koefisien
+    Fourier untuk nilai krominans sehingga penghematannya semakin besar.
     </p>
 
-    <p> Shown in <xref
-    ref="fig-jpeg-image-low" /> is the original image compared to a
-    version stored with a
-    very low quality setting.  If you look carefully, you can
-    individual <m>8\times8</m> blocks.
+    <p> <xref ref="fig-jpeg-image-low" /> membandingkan citra asli
+    dengan versi yang disimpan menggunakan pengaturan kualitas sangat
+    rendah. Jika diperhatikan dengan saksama, Anda dapat melihat
+    blok-blok <m>8\times8</m> satu per satu.
     </p>
 
     <figure xml:id="fig-jpeg-image-low">
       <caption>
-	The original image and the result of storing the image with a
-	low quality setting.
+	Citra asli dan hasil penyimpanan citra dengan pengaturan kualitas
+	rendah.
       </caption>
       <sidebyside widths="48% 48%">
 	<image source="images/spring-canyon-cropped.jpg">
           <shortdescription>
-            The original photograph of the desert scene.
+            Foto asli pemandangan gurun.
           </shortdescription>
           <description>
-            <p>The original photograph of the desert scene that we
-            have investigated in this section.</p>
+            <p>Foto asli pemandangan gurun yang telah kita selidiki
+            dalam bagian ini.</p>
           </description>
         </image>
 	<image source="images/spring-canyon-low.jpg">
           <shortdescription>
-            The original photograph saved with a lower quality setting
-            in the JPEG compression algorithm.
+            Foto asli yang disimpan dengan pengaturan kualitas lebih
+            rendah dalam algoritma kompresi JPEG.
           </shortdescription>
           <description>
-            <p>The original photograph saved with a lower quality setting
-            in the JPEG compression algorithm, which results in the
-            loss of some visual information.  For instance, individual
-            <m>8\times8</m> blocks can be seen, which disrupt the
-            illusion that we are looking at a desert scene.</p>
+            <p>Foto asli yang disimpan dengan pengaturan kualitas lebih
+            rendah dalam algoritma kompresi JPEG sehingga sebagian
+            informasi visual hilang. Sebagai contoh, blok-blok
+            <m>8\times8</m> dapat terlihat satu per satu sehingga
+            mengganggu kesan bahwa kita sedang melihat pemandangan
+            gurun.</p>
           </description>
         </image>
       </sidebyside>
     </figure>
 
-    <p> This discussion of the JPEG compression algorithm is meant to
-    explore the ideas that underlie its construction and demonstrate
-    the importance of a choice of basis and its
-    accompanying coordinate system.  There are a few
-    details, most notably about the rounding of the Fourier
-    coefficients, that are not strictly accurate.  The actual
-    implementation is a little more complicated, but the presentation
-    here conveys the spirit of the algorithm.
+    <p> Pembahasan algoritma kompresi JPEG ini dimaksudkan untuk
+    menjelajahi gagasan yang melandasi penyusunannya dan memperlihatkan
+    pentingnya pemilihan basis beserta sistem koordinat yang menyertainya.
+    Ada beberapa detail, terutama mengenai pembulatan koefisien Fourier,
+    yang tidak sepenuhnya akurat. Implementasi sebenarnya sedikit lebih
+    rumit, tetapi penyajian di sini menyampaikan inti algoritma tersebut.
     </p>
 
-    <p> The JPEG compression algorithm allows
-    us to store image files using only a fraction of the data.
-    Similar ideas are used to efficiently store digital music and
-    video files.
+    <p> Algoritma kompresi JPEG memungkinkan kita menyimpan berkas citra
+    hanya dengan sebagian kecil datanya. Gagasan serupa digunakan untuk
+    menyimpan berkas musik dan video digital secara efisien.
     </p>
     
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
-    <p> This section has explored how appropriate changes in bases
-    help us reconstruct an image using only a fraction of its data.
-    This is known as image compression.
+    <p> Bagian ini telah menjelajahi bagaimana perubahan basis yang tepat
+    membantu kita merekonstruksi citra hanya dengan sebagian kecil
+    datanya. Proses ini dikenal sebagai kompresi citra.
     <ul>
-      <li><p>  There are several ways of representing colors, all of
-      which use vectors in <m>\real^3</m>.  We explored the <m>RGB</m>
-      color model, which is appropriate in digital applications, and
-      the <m>YC_bC_r</m> model, in which the most important visual
-      information is conveyed by the <m>Y</m> component, known as
-      luminance. </p></li>
+      <li><p> Ada beberapa cara untuk merepresentasikan warna, dan
+      semuanya menggunakan vektor dalam <m>\real^3</m>. Kita menjelajahi
+      model warna <m>RGB</m>, yang sesuai untuk penerapan digital, serta
+      model <m>YC_bC_r</m>, yang menyampaikan informasi visual paling
+      penting melalui komponen <m>Y</m>, yang dikenal sebagai luminans.
+      </p></li>
 
-      <li><p> We also explored a change of basis called the Discrete
-      Fourier Transform.  In the coordinate system that results, the
-      first coefficient measures the average of the components of a
-      vector.  Other coefficients measure variations in the components
-      away from the average.  </p></li>
+      <li><p> Kita juga menjelajahi perubahan basis yang disebut
+      Transformasi Fourier Diskret. Dalam sistem koordinat yang
+      dihasilkan, koefisien pertama mengukur rata-rata komponen suatu
+      vektor. Koefisien-koefisien lain mengukur penyimpangan komponen
+      dari nilai rata-rata. </p></li>
 
-      <li><p> We put both of these ideas to use in demonstrating the
-      JPEG compression algorithm.  An image is broken into
-      <m>8\times8</m> blocks, and the colors into luminance, blue
-      chrominance, and red chrominance.  Applying the Discrete Fourier
-      Transform allows us to reconstruct a good
-      approximation of the image using only a fraction of the original
-      data. </p></li>
+      <li><p> Kita menggunakan kedua gagasan tersebut untuk
+      memperlihatkan algoritma kompresi JPEG. Citra dibagi menjadi
+      blok-blok <m>8\times8</m>, dan warna dipisahkan menjadi luminans,
+      krominans biru, serta krominans merah. Penerapan Transformasi
+      Fourier Diskret memungkinkan kita merekonstruksi hampiran citra
+      yang baik hanya dengan sebagian kecil data asli. </p></li>
     </ul>
     </p>
 

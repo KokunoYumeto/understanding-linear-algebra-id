@@ -10,8 +10,8 @@
     </transform>
   </coordinates>
 
-  <annotations text="The result of rotating the vector x by 45 degrees">
+  <annotations text="Hasil rotasi vektor x sebesar 45 derajat">
     <annotation ref="v"
-                text="The vector T of x, which is obtained by rotating x by 45 degrees"/>
+                text="Vektor T dari x, yang diperoleh dengan merotasi x sebesar 45 derajat"/>
   </annotations>
 </diagram>

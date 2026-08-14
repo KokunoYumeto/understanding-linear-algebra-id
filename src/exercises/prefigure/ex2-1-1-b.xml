@@ -7,15 +7,29 @@
       <xlabel alignment="nw"><m>x</m></xlabel>
       <ylabel alignment="se"><m>y</m></ylabel>
     </grid-axes>
-    <vector v="v" stroke="blue">
+    <vector at="v" v="v" stroke="blue">
       <m>\vvec</m>
     </vector>
-    <vector v="w" stroke="blue">
+    <vector at="w" v="w" stroke="blue">
       <m>\wvec</m>
     </vector>
-    <vector v="-3*v" stroke="black"/>
-    <vector v="2*w" stroke="black"/>
-    <vector v="v+2" stroke="black"/>
-    <vector v="v-2" stroke="black"/>
+    <vector at="neg3v" v="-3*v" stroke="black"/>
+    <vector at="twow" v="2*w" stroke="black"/>
+    <vector at="sum" v="v+w" stroke="black"/>
+    <vector at="difference" v="v-w" stroke="black"/>
   </coordinates>
+  <annotations text="Vektor v dan w beserta empat hasil operasinya pada kisi koordinat">
+    <annotation ref="v"
+                text="Vektor v, dengan komponen satu dan negatif satu"/>
+    <annotation ref="w"
+                text="Vektor w, dengan komponen tiga dan satu"/>
+    <annotation ref="neg3v"
+                text="Vektor negatif tiga kali v, dengan komponen negatif tiga dan tiga"/>
+    <annotation ref="twow"
+                text="Vektor dua kali w, dengan komponen enam dan dua"/>
+    <annotation ref="sum"
+                text="Vektor v ditambah w, dengan komponen empat dan nol"/>
+    <annotation ref="difference"
+                text="Vektor v dikurangi w, dengan komponen negatif dua dan negatif dua"/>
+  </annotations>
 </diagram>

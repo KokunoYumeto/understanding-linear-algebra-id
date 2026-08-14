@@ -3,5 +3,5 @@
   <coordinates bbox="(-6,-6,6,6)">
     <grid-axes decorations="no" spacings="((-6,1,6),(-6,1,6))"/>
   </coordinates>
-  <annotations text="The standard grid and axes that can be used for plotting."/>
+  <annotations text="Kisi dan sumbu standar yang dapat digunakan untuk membuat plot."/>
 </diagram>

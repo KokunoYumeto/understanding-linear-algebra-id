@@ -2,93 +2,93 @@
 
 <section xml:id="sec-power-method"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title> Finding eigenvectors numerically  </title>
+  <title> Mencari vektor eigen secara numerik  </title>
 
   <introduction>
-    <p> We have typically found eigenvalues of a square matrix
-    <m>A</m> as the roots of the characteristic polynomial
-    <m>\det(A-\lambda I) = 0</m> and the associated eigenvectors as
-    the null space <m>\nul(A-\lambda I)</m>.  Unfortunately, this
-    approach is not practical when we are working with large matrices.
-    First, finding the charactertic polynomial of a large matrix
-    requires considerable computation, as does finding the roots of
-    that polynomial.  Second, finding the null space of a singular
-    matrix is plagued by numerical problems, as we will see in the
-    preview activity.
+    <p> Biasanya kita mencari nilai-nilai eigen matriks persegi
+    <m>A</m> sebagai akar-akar polinom karakteristik
+    <m>\det(A-\lambda I) = 0</m> dan vektor-vektor eigen terkait sebagai
+    ruang nol <m>\nul(A-\lambda I)</m>. Sayangnya, pendekatan ini tidak
+    praktis ketika kita bekerja dengan matriks besar. Pertama, mencari
+    polinom karakteristik matriks besar memerlukan komputasi yang cukup
+    banyak, demikian pula mencari akar-akar polinom tersebut. Kedua,
+    pencarian ruang nol matriks singular menghadapi masalah numerik,
+    seperti yang akan kita lihat dalam aktivitas pendahuluan.
     </p>
 
-    <p> For this reason, we will explore a technique called the
-    <em>power method</em> that finds
-    numerical approximations to the eigenvalues and eigenvectors of a
-    square matrix.  
+    <p> Oleh karena itu, kita akan menelaah suatu teknik yang disebut
+    <em>metode pangkat</em> untuk mencari hampiran numerik bagi nilai-nilai
+    eigen dan vektor-vektor eigen suatu matriks persegi.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration label="ula-preview-5-2">
       <introduction>
-        <p> Let's recall some earlier observations about eigenvalues and
-        eigenvectors.
+        <p> Mari kita mengingat kembali beberapa pengamatan terdahulu
+        tentang nilai eigen dan vektor eigen.
         </p>
       </introduction>
 
       <task label="ula-preview-5-2-a">
         <statement>
-	  <p> How are the eigenvalues and associated eigenvectors of
-	  <m>A</m> related to those of <m>A^{-1}</m>? </p>
+	  <p> Bagaimana hubungan antara nilai-nilai eigen dan vektor-vektor
+	  eigen terkait dari <m>A</m> dengan yang dimiliki
+	  <m>A^{-1}</m>? </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> If <m>\lambda</m> is an eigenvalue of <m>A</m>, then
-	  <m>A\vvec=\lambda\vvec</m> for an associated eigenvector
-	  <m>\vvec</m>.  Multiplying by <m>A^{-1}</m> and
-	  <m>\lambda^{-1}</m>, we obtain <m>\lambda^{-1}\vvec =
-	  A^{-1}\vvec</m>, which shows that <m>\lambda^{-1}</m> is an
-	  eigenvalue of <m>A^{-1}</m>. </p>
+	  <p> Jika <m>\lambda</m> merupakan nilai eigen <m>A</m>, maka
+	  <m>A\vvec=\lambda\vvec</m> untuk suatu vektor eigen terkait
+	  <m>\vvec</m>. Dengan mengalikan persamaan tersebut dengan
+	  <m>A^{-1}</m> dan <m>\lambda^{-1}</m>, kita memperoleh
+	  <m>\lambda^{-1}\vvec = A^{-1}\vvec</m>, yang menunjukkan bahwa
+	  <m>\lambda^{-1}</m> merupakan nilai eigen <m>A^{-1}</m>. </p>
         </solution>
       </task>
 
       <task label="ula-preview-5-2-b">
         <statement>
-	  <p> How are the eigenvalues and associated eigenvectors of
-	  <m>A</m> related to those of <m>A-3I</m>? </p>
+	  <p> Bagaimana hubungan antara nilai-nilai eigen dan vektor-vektor
+	  eigen terkait dari <m>A</m> dengan yang dimiliki
+	  <m>A-3I</m>? </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> In the same way, if <m>\lambda</m> is an eigenvalue
-	  of <m>A</m>, then <m>A\vvec=\lambda\vvec</m> for an
-	  associated eigenvector <m>\vvec</m>.  This means that
-	  <m>(A-3I)\vvec = (\lambda-3)\vvec</m> so that
-	  <m>\lambda-3</m> is an eigenvalue of <m>A-3I</m>. </p>
+	  <p> Dengan cara serupa, jika <m>\lambda</m> merupakan nilai eigen
+	  <m>A</m>, maka <m>A\vvec=\lambda\vvec</m> untuk suatu vektor eigen
+	  terkait <m>\vvec</m>. Ini berarti bahwa
+	  <m>(A-3I)\vvec = (\lambda-3)\vvec</m>, sehingga
+	  <m>\lambda-3</m> merupakan nilai eigen <m>A-3I</m>. </p>
         </solution>
       </task>
 
       <task label="ula-preview-5-2-c">
         <statement>
-	  <p> If <m>\lambda</m> is an eigenvalue of <m>A</m>, what
-	  can we say about the pivot positions of <m>A-\lambda
-	  I</m>?</p>
+	  <p> Jika <m>\lambda</m> merupakan nilai eigen <m>A</m>, apa yang
+	  dapat kita katakan tentang posisi-posisi pivot pada
+	  <m>A-\lambda I</m>?</p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> If <m>\lambda</m> is an eigenvalue of <m>A</m>, then
-	  <m>A-\lambda I</m> is not invertible and so has a row
-	  without a pivot position. </p>
+	  <p> Jika <m>\lambda</m> merupakan nilai eigen <m>A</m>, maka
+	  <m>A-\lambda I</m> tidak invertibel sehingga memiliki satu baris
+	  tanpa posisi pivot. </p>
         </solution>
       </task>
 
       <task label="ula-preview-5-2-d">
         <statement>
-	  <p> Suppose that
+	  <p> Misalkan
 	  <m>A = \left[\begin{array}{rr}
 	  0.8 \amp 0.4 \\
 	  0.2 \amp 0.6 \\
 	  \end{array}\right]
-	  </m>.  Explain how we know that <m>1</m> is an eigenvalue of
-	  <m>A</m> and then explain why the following Sage computation
-	  is incorrect.</p>
+	  </m>. Jelaskan bagaimana kita mengetahui bahwa <m>1</m> merupakan
+	  nilai eigen <m>A</m>, kemudian jelaskan mengapa komputasi Sage
+	  berikut tidak benar.</p>
 	  <sage>
 	  <input>
 A = matrix(2,2,[0.8, 0.4, 0.2, 0.6])
@@ -99,59 +99,57 @@ I = matrix(2,2,[1, 0, 0, 1])
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> Since <m>A</m> is a positive stochastic matrix, we
-	  know that <m>\lambda=1</m> is an eigenvalue and hence that
-	  <m>A-I</m> is not invertible.  Sage, however, tells us that
-	  <m>A-I\sim I</m>, which cannot be true since <m>A-I</m> is
-	  not invertible. </p>
+	  <p> Karena <m>A</m> merupakan matriks stokastik positif, kita
+	  mengetahui bahwa <m>\lambda=1</m> adalah nilai eigen sehingga
+	  <m>A-I</m> tidak invertibel. Namun, Sage memberi tahu kita bahwa
+	  <m>A-I\sim I</m>, yang mustahil benar karena <m>A-I</m> tidak
+	  invertibel. </p>
         </solution>
       </task>
 
       <task label="ula-preview-5-2-e">
         <statement>
-	  <p> Suppose that <m>\xvec_0 = \twovec{1}{0}</m>, and we
-	  define a sequence <m>\xvec_{k+1} = A\xvec_k</m>;  in other
-	  words, <m>\xvec_{k} = A^k\xvec_0</m>.  What happens to
-	  <m>\xvec_k</m> as <m>k</m> grows increasingly large? </p>
+	  <p> Misalkan <m>\xvec_0 = \twovec{1}{0}</m> dan kita mendefinisikan
+	  barisan <m>\xvec_{k+1} = A\xvec_k</m>; dengan kata lain,
+	  <m>\xvec_{k} = A^k\xvec_0</m>. Apa yang terjadi pada
+	  <m>\xvec_k</m> ketika <m>k</m> makin besar? </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> The vectors <m>\xvec_k</m> form a Markov chain,
-	  which must converge to the steady-state vector
+	  <p> Vektor-vektor <m>\xvec_k</m> membentuk rantai Markov yang harus
+	  konvergen menuju vektor keadaan tunak
 	  <m>\qvec=\twovec{\frac23}{\frac13}</m>. </p>
         </solution>
       </task>
 
       <task label="ula-preview-5-2-f">
         <statement>
-	  <p> Explain how the eigenvalues of <m>A</m> are
-	  responsible for the behavior noted in the previous
-	  question. </p>
+	  <p> Jelaskan bagaimana nilai-nilai eigen <m>A</m> menyebabkan
+	  perilaku yang diamati pada pertanyaan sebelumnya. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We have eigenvalues <m>\lambda_1=1</m> and
-	  <m>\lambda_2=0.4</m>.  If we begin with
-	  <m>\xvec_0=c_1\vvec_1+c_2\vvec_2</m> and 
-	  successively multiply by <m>A</m>, we have
-	  <m>\xvec_k=c_1\vvec_1 + c_2(0.4)^k\vvec_2</m>.  When
-	  <m>k</m> becomes large, the coefficient of <m>\vvec_2</m>
-	  becomes insignificantly small so we are left with an
-	  eigenvector in <m>E_1</m>. </p>
+	  <p> Kita memiliki nilai-nilai eigen <m>\lambda_1=1</m> dan
+	  <m>\lambda_2=0.4</m>. Jika kita mulai dengan
+	  <m>\xvec_0=c_1\vvec_1+c_2\vvec_2</m> lalu mengalikannya berulang
+	  kali dengan <m>A</m>, kita memperoleh
+	  <m>\xvec_k=c_1\vvec_1 + c_2(0.4)^k\vvec_2</m>. Ketika <m>k</m>
+	  menjadi besar, koefisien <m>\vvec_2</m> menjadi sangat kecil
+	  sehingga yang tersisa adalah suatu vektor eigen dalam <m>E_1</m>. </p>
         </solution>
       </task>
 
       <task component="rs-preview">
         <query label="ula-preview-5-2-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin dengan materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -159,8 +157,8 @@ I = matrix(2,2,[1, 0, 0, 1])
       <task component="rs-preview"
             label="ula-preview-5-2-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          dengan materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -168,40 +166,40 @@ I = matrix(2,2,[1, 0, 0, 1])
   </subsection>
 
   <subsection>
-    <title> The power method </title>
+    <title> Metode pangkat </title>
 
-    <p> Our goal is to find a technique that produces numerical
-    approximations to the eigenvalues and associated eigenvectors of a
-    matrix <m>A</m>.  We begin by searching for the eigenvalue having
-    the largest absolute value, which is called the <em>dominant</em>
-    eigenvalue.  The next two examples demonstrate this technique.
-    <idx> eigenvalue, dominant </idx>
+    <p> Tujuan kita adalah mencari suatu teknik yang menghasilkan
+    hampiran numerik bagi nilai-nilai eigen dan vektor-vektor eigen
+    terkait suatu matriks <m>A</m>. Kita mulai dengan mencari nilai eigen
+    yang memiliki nilai absolut terbesar, yang disebut nilai eigen
+    <em>dominan</em>. Dua contoh berikut memperagakan teknik ini.
+    <idx> nilai eigen, dominan </idx>
     </p>
 
     <example>
-      <p> Let's begin with the positive stochastic matrix
+      <p> Mari kita mulai dengan matriks stokastik positif
       <m>A=\left[\begin{array}{rr}
       0.7 \amp 0.6 \\
       0.3 \amp 0.4 \\
       \end{array}\right]
       </m>.
-      We spent quite a bit of time studying this type of matrix in <xref
-      ref="sec-stochastic" />; in particular, we saw that any Markov
-      chain will converge to the unique steady-state vector.  Let's
-      rephrase this statement in terms of the eigenvectors of <m>A</m>.
+      Kita telah cukup banyak mempelajari jenis matriks ini dalam <xref
+      ref="sec-stochastic" />; secara khusus, kita melihat bahwa setiap
+      rantai Markov akan konvergen menuju vektor keadaan tunak yang unik.
+      Mari kita nyatakan kembali pernyataan ini menggunakan vektor-vektor
+      eigen <m>A</m>.
       </p>
 
       <p>
-	This matrix has eigenvalues <m>\lambda_1 = 1</m> and
-	<m>\lambda_2 =0.1</m> so the dominant eigenvalue is
-	<m>\lambda_1 = 1</m>.
-	The associated eigenvectors are <m>\vvec_1 =
-	\twovec{2}{1}</m> and <m>\vvec_2 = \twovec{-1}{1}</m>. 
-	Suppose we begin with the vector
+	Matriks ini memiliki nilai-nilai eigen <m>\lambda_1 = 1</m> dan
+	<m>\lambda_2 =0.1</m>, sehingga nilai eigen dominannya adalah
+	<m>\lambda_1 = 1</m>. Vektor-vektor eigen terkait adalah
+	<m>\vvec_1 = \twovec{2}{1}</m> dan
+	<m>\vvec_2 = \twovec{-1}{1}</m>. Misalkan kita mulai dengan vektor
 	<md>
 	  \xvec_0 = \twovec{1}{0} = \frac13 \vvec_1 - \frac13 \vvec_2
 	</md>
-	and find
+	dan memperoleh
 	<md>
 	  \begin{aligned}
 	  \xvec_1 \amp {}={} A\xvec_0 = \frac13 \vvec_1 - \frac13(0.1)
@@ -215,72 +213,70 @@ I = matrix(2,2,[1, 0, 0, 1])
 	  \vvec_2 \\
 	  \end{aligned}
 	</md>
-	and so forth.  Notice that the powers <m>0.1^k</m> become
-	increasingly small as <m>k</m> grows so that <m>\xvec_k\approx
-	\frac13\vvec_1</m> when <m>k</m> is large.  Therefore, the
-	vectors <m>\xvec_k</m> become increasingly close to a vector
-	in the eigenspace <m>E_1</m>, the eigenspace associated to the
-	dominant eigenvalue.  If we did not know the eigenvector
-	<m>\vvec_1</m>, we could use a Markov chain in this way to
-	find a basis vector for <m>E_1</m>, which, as seen in 
-	<xref ref="sec-stochastic"/>, is essentially how
-	the Google PageRank algorithm works.
+	dan seterusnya. Perhatikan bahwa pangkat <m>0.1^k</m> menjadi makin
+	kecil ketika <m>k</m> membesar, sehingga <m>\xvec_k\approx
+	\frac13\vvec_1</m> ketika <m>k</m> besar. Dengan demikian,
+	vektor-vektor <m>\xvec_k</m> makin mendekati suatu vektor dalam ruang
+	eigen <m>E_1</m>, yaitu ruang eigen yang terkait dengan nilai eigen
+	dominan. Jika kita tidak mengetahui vektor eigen <m>\vvec_1</m>, kita
+	dapat menggunakan rantai Markov dengan cara ini untuk mencari suatu
+	vektor basis bagi <m>E_1</m>; seperti yang dilihat dalam
+	<xref ref="sec-stochastic"/>, pada dasarnya beginilah cara kerja
+	algoritma PageRank Google.
 
       </p>
     </example>
 
     <example>
-      <p> Let's now look at the matrix <m>A = \left[\begin{array}{rr}
-      2 \amp 1 \\ 1 \amp 2 \\ \end{array}\right] </m>, which has
-      eigenvalues <m>\lambda_1=3</m> and <m>\lambda_2 = 1</m>.  The
-      dominant eigenvalue is <m>\lambda_1=3</m>, and the associated
-      eigenvectors are <m>\vvec_1 = \twovec{1}{1}</m> and <m>\vvec_{2} =
-      \twovec{-1}{1}</m>.  Once again, begin with the vector <m>
-      \xvec_0 = \twovec{1}{0}=\frac12 \vvec_1 - \frac12 \vvec_2</m> so
-      that
+      <p> Sekarang, mari kita perhatikan matriks
+      <m>A = \left[\begin{array}{rr}
+      2 \amp 1 \\ 1 \amp 2 \\ \end{array}\right] </m>, yang memiliki
+      yang memiliki nilai-nilai eigen <m>\lambda_1=3</m> dan
+      <m>\lambda_2 = 1</m>. Nilai eigen dominannya adalah
+      <m>\lambda_1=3</m>, sedangkan vektor-vektor eigen terkait adalah
+      <m>\vvec_1 = \twovec{1}{1}</m> dan
+      <m>\vvec_{2} = \twovec{-1}{1}</m>. Sekali lagi, mulailah dengan
+      vektor <m>\xvec_0 = \twovec{1}{0}=\frac12 \vvec_1 -
+      \frac12 \vvec_2</m>, sehingga
       <md>
 	\begin{aligned}
 	\xvec_1 \amp {}={} A\xvec_0 = 3\frac12 \vvec_1 - \frac12
 	\vvec_2 \\
-	\xvec_2 \amp {}={} A^2\xvec_0 = 3^2\frac13 \vvec_1 - \frac12
+	\xvec_2 \amp {}={} A^2\xvec_0 = 3^2\frac12 \vvec_1 - \frac12
 	\vvec_2 \\
-	\xvec_3 \amp {}={} A^3\xvec_0 = 3^3\frac13 \vvec_1 - \frac12
+	\xvec_3 \amp {}={} A^3\xvec_0 = 3^3\frac12 \vvec_1 - \frac12
 	\vvec_2 \\
 	\amp \vdots \\
-	\xvec_k \amp {}={} A^k\xvec_0 = 3^k\frac13 \vvec_1 - \frac12
+	\xvec_k \amp {}={} A^k\xvec_0 = 3^k\frac12 \vvec_1 - \frac12
 	\vvec_2\text{.} \\
 	\end{aligned}
       </md>
       </p>
 
       <sidebyside widths="60% 40%">
-	<p> As the figure shows, the vectors <m>\xvec_k</m> are
-	stretched by a factor of <m>3</m> in the <m>\vvec_1</m>
-	direction and not at all in the <m>\vvec_2</m> direction.
-	Consequently, the vectors <m>\xvec_k</m> become increasingly
-	long, but their direction becomes
-	closer to the direction of the eigenvector
-	<m>\vvec_1=\twovec{1}{1}</m> associated to the dominant
-	eigenvalue. 
+	<p> Seperti yang ditunjukkan gambar, vektor-vektor <m>\xvec_k</m>
+	diregangkan dengan faktor <m>3</m> pada arah <m>\vvec_1</m> dan tidak
+	diregangkan sama sekali pada arah <m>\vvec_2</m>. Akibatnya,
+	vektor-vektor <m>\xvec_k</m> menjadi makin panjang, tetapi arahnya
+	makin mendekati arah vektor eigen <m>\vvec_1=\twovec{1}{1}</m> yang
+	terkait dengan nilai eigen dominan.
 	</p>
 
 	<image>
           <shortdescription>
-            Three vectors obtained by repeatedly multiplying by a
-            matrix.
+            Tiga vektor yang diperoleh dengan mengalikan berulang kali
+            oleh suatu matriks.
           </shortdescription>
           <description>
-            <p>There is a standard <m>1\times1</m> coordinate grid and
-            set of coordinates axes.  The viewing window extends both
-            horiztonally and vertically from <m>-1</m> to <m>8</m>.
-            The vector <m>\xvec_0=\twovec10</m> is shown as well as
-            <m>\xvec_1=\twovec21</m>, <m>\xvec_2=\twovec54</m>, and
-            <m>\xvec_3=\twovec{14}{13}</m>.  The last vector
-            <m>\xvec_3</m> very nearly
-            points in the same direction as the eigenvector
-            <m>\vvec_1=\twovec11</m> and extends off the right side of
-            the diagram
-            indicating that its length is large.</p>
+            <p>Terdapat kisi koordinat baku <m>1\times1</m> beserta
+            sepasang sumbu koordinat. Jendela tampilan membentang secara
+            horizontal dan vertikal dari <m>-1</m> hingga <m>8</m>.
+            Ditampilkan vektor <m>\xvec_0=\twovec10</m>,
+            <m>\xvec_1=\twovec21</m>, <m>\xvec_2=\twovec54</m>, dan
+            <m>\xvec_3=\twovec{14}{13}</m>. Vektor terakhir
+            <m>\xvec_3</m> hampir searah dengan vektor eigen
+            <m>\vvec_1=\twovec11</m> dan memanjang keluar dari sisi kanan
+            diagram, yang menunjukkan bahwa panjangnya besar.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-numerical-power">
@@ -289,56 +285,56 @@ I = matrix(2,2,[1, 0, 0, 1])
         </image>
       </sidebyside>
 
-      <p> To find an eigenvector associated to the dominant
-      eigenvalue, we will prevent the length of the vectors
-      <m>\xvec_k</m> from growing arbitrarily large by multiplying by
-      an appropriate scaling constant.  Here is one way to do this.
-      Given the vector <m>\xvec_k</m>, we identify its component
-      having the largest absolute value and call it <m>m_k</m>.  We
-      then define <m>\overline{\xvec}_k = \frac{1}{m_k} \xvec_k</m>,
-      which means that the component of <m>\overline{\xvec}_k</m>
-      having the largest absolute value is <m>1</m>.
+      <p> Untuk mencari vektor eigen yang terkait dengan nilai eigen
+      dominan, kita mencegah panjang vektor-vektor <m>\xvec_k</m>
+      bertambah tanpa batas dengan mengalikannya dengan konstanta
+      penskalaan yang sesuai. Berikut salah satu caranya. Untuk vektor
+      <m>\xvec_k</m>, kita tentukan komponen yang memiliki nilai absolut
+      terbesar dan menyebutnya <m>m_k</m>. Selanjutnya, kita definisikan
+      <m>\overline{\xvec}_k = \frac{1}{m_k} \xvec_k</m>, sehingga
+      komponen <m>\overline{\xvec}_k</m> yang memiliki nilai absolut
+      terbesar adalah <m>1</m>.
       </p>
 
-      <p> For example, beginning with <m>\xvec_0 = \twovec{1}{0}</m>, we
-      find 
+      <p> Sebagai contoh, jika kita mulai dengan
+      <m>\xvec_0 = \twovec{1}{0}</m>, kita memperoleh
       <m>\xvec_1 = A\xvec_{0} =
-      \twovec{2}{1}</m>.  The component of <m>\xvec_1</m> having the
-      largest absolute value is <m>m_1=2</m> so we multiply by
-      <m>\frac{1}{m_1} = \frac12</m> to obtain <m>\overline{\xvec}_1 =
-      \twovec{1}{\frac12}</m>.  Then <m>\xvec_2 = A\overline{\xvec}_1 =
-      \twovec{\frac52}{2}</m>.  Now the component having the largest
-      absolute value is <m>m_2=\frac52</m> so we multiply by <m>\frac25</m>
-      to obtain <m>\overline{\xvec}_2 = \twovec{1}{\frac45}</m>.  
+      \twovec{2}{1}</m>. Komponen <m>\xvec_1</m> yang memiliki
+      nilai absolut terbesar adalah <m>m_1=2</m>, sehingga kita
+      mengalikannya dengan <m>\frac{1}{m_1} = \frac12</m> untuk
+      memperoleh <m>\overline{\xvec}_1 = \twovec{1}{\frac12}</m>.
+      Selanjutnya, <m>\xvec_2 = A\overline{\xvec}_1 =
+      \twovec{\frac52}{2}</m>. Sekarang komponen dengan nilai absolut
+      terbesar adalah <m>m_2=\frac52</m>, sehingga kita mengalikannya
+      dengan <m>\frac25</m> untuk memperoleh
+      <m>\overline{\xvec}_2 = \twovec{1}{\frac45}</m>.
       </p>
 
       <sidebyside widths="60% 40%">
-	<p> The
-	resulting sequence of vectors <m>\overline{\xvec}_k</m> is shown in
-	the figure.  Notice how the vectors
-	<m>\overline{\xvec}_k</m> now approach the eigenvector
-	<m>\vvec_1</m>, which gives us a way to find the eigenvector
-	<m>\vvec=\twovec{1}{1}</m>.
-	This is the <em>power method</em> for
-	finding an eigenvector associated to the dominant eigenvalue of
-	a matrix. 
-	<idx> power method </idx>
+	<p> Barisan vektor <m>\overline{\xvec}_k</m> yang dihasilkan
+	ditampilkan pada gambar. Perhatikan bagaimana vektor-vektor
+	<m>\overline{\xvec}_k</m> kini mendekati vektor eigen <m>\vvec_1</m>,
+	yang memberi kita cara untuk mencari vektor eigen
+	<m>\vvec=\twovec{1}{1}</m>. Inilah <em>metode pangkat</em> untuk
+	mencari vektor eigen yang terkait dengan nilai eigen dominan suatu
+	matriks.
+	<idx> metode pangkat </idx>
 	</p>
 	<image>
           <shortdescription>
-            A sequence of vectors produced by the power method.
+            Barisan vektor yang dihasilkan oleh metode pangkat.
           </shortdescription>
           <description>
-            <p>There is a coordinate grid and set of coordinate axes
-            along with the square whose vertices are are
-            <m>(1,1)</m>, <m>(-1,1)</m>, <m>(-1,-1)</m>, and
-            <m>(1,-1)</m>.  The vector <m>\xvec_0=\twovec10</m> is
-            shown with its tip on the square.  Then
-            <m>\overline{\xvec}_1=\twovec{1}{1/2}</m> and
-            <m>\overline{\xvec}_2=\twovec{1}{4/5}</m> appear with
-            their tips on the square.  The vector
-            <m>\overline{\xvec}_3</m> is also shown demonstrating that
-            these vectors are approaching the eigenvector
+            <p>Terdapat kisi koordinat dan sepasang sumbu koordinat,
+            beserta persegi yang titik-titik sudutnya adalah
+            <m>(1,1)</m>, <m>(-1,1)</m>, <m>(-1,-1)</m>, dan
+            <m>(1,-1)</m>. Vektor <m>\xvec_0=\twovec10</m> ditampilkan
+            dengan ujungnya terletak pada persegi. Selanjutnya,
+            <m>\overline{\xvec}_1=\twovec{1}{1/2}</m> dan
+            <m>\overline{\xvec}_2=\twovec{1}{4/5}</m> ditampilkan dengan
+            ujung masing-masing pada persegi. Vektor
+            <m>\overline{\xvec}_3</m> juga ditampilkan untuk menunjukkan
+            bahwa vektor-vektor ini mendekati vektor eigen
             <m>\vvec_1=\twovec11</m>.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
@@ -351,12 +347,12 @@ I = matrix(2,2,[1, 0, 0, 1])
     
     <activity>
       <statement>
-      <p> Let's begin by considering the matrix
+      <p> Mari kita mulai dengan memperhatikan matriks
       <m>A = \left[\begin{array}{rr}
       0.5 \amp 0.2 \\
       0.4 \amp 0.7 \\
       \end{array}\right]
-      </m> and the initial vector <m>\xvec_0 = \twovec{1}{0}</m>.</p>
+      </m> dan vektor awal <m>\xvec_0 = \twovec{1}{0}</m>.</p>
 
       <sage>
 	<input>
@@ -364,28 +360,26 @@ I = matrix(2,2,[1, 0, 0, 1])
       </sage>
       <p>
       <ol marker="a.">
-	<li><p>  Compute the vector <m>\xvec_1 =
-	A\xvec_0</m>. </p></li>
+	<li><p> Hitung vektor <m>\xvec_1 = A\xvec_0</m>. </p></li>
 
-	<li><p> Find <m>m_1</m>, the component of <m>\xvec_1</m> that
-	has the largest absolute value.  Then form <m>\overline{\xvec}_1 =
-	\frac 1{m_1} \xvec_1</m>.  Notice that the component having the
-	largest absolute value of <m>\overline{\xvec}_1</m> is <m>1</m>.
+	<li><p> Tentukan <m>m_1</m>, yaitu komponen <m>\xvec_1</m> yang
+	memiliki nilai absolut terbesar. Kemudian bentuk
+	<m>\overline{\xvec}_1 = \frac 1{m_1} \xvec_1</m>. Perhatikan bahwa
+	komponen <m>\overline{\xvec}_1</m> yang memiliki nilai absolut
+	terbesar adalah <m>1</m>.
 	</p></li>
 
-	<li><p> Find the vector <m>\xvec_2 = A\overline{\xvec}_1</m>.
-	Identify the component <m>m_2</m> of <m>\xvec_2</m> having the
-	largest absolute value.  Then form <m>\overline{\xvec}_2 =
-	\frac1{m_2}\overline{\xvec}_1</m> to obtain a vector in which the
-	component with the largest absolute value is
-	<m>1</m>. </p></li>
+	<li><p> Tentukan vektor <m>\xvec_2 = A\overline{\xvec}_1</m>.
+	Tentukan komponen <m>m_2</m> dari <m>\xvec_2</m> yang memiliki nilai
+	absolut terbesar. Kemudian bentuk
+	<m>\overline{\xvec}_2 = \frac1{m_2}\xvec_2</m> untuk memperoleh vektor
+	yang komponen dengan nilai absolut terbesarnya adalah <m>1</m>. </p></li>
 
-	<li><p> The Sage cell below defines a function that implements
-	the power method.  Define the matrix <m>A</m> and initial
-	vector <m>\xvec_0</m> below.  The command
-	<c>power(A, x0,	N)</c> will print out the
-	multiplier <m>m</m> and the vectors
-	<m>\overline{\xvec}_k</m> for <m>N</m> steps of the power method.</p>
+	<li><p> Sel Sage berikut mendefinisikan fungsi yang menerapkan metode
+	pangkat. Definisikan matriks <m>A</m> dan vektor awal <m>\xvec_0</m>
+	di bawah ini. Perintah <c>power(A, x0,	N)</c> akan mencetak pengali
+	<m>m</m> dan vektor-vektor <m>\overline{\xvec}_k</m> untuk <m>N</m>
+	langkah metode pangkat.</p>
 
 	  <sage>
 	    <input>
@@ -403,155 +397,150 @@ power(A, x0, 20)
 	    </input>
 	  </sage>
 
-	<p> How does this computation identify an eigenvector of the
-	matrix <m>A</m>? </p></li>
+	<p> Bagaimana komputasi ini menentukan suatu vektor eigen matriks
+	<m>A</m>? </p></li>
 
-	<li><p> What is the corresponding eigenvalue of this
-	eigenvector? </p></li>
+	<li><p> Apa nilai eigen yang terkait dengan vektor eigen ini? </p></li>
 
-	<li><p> How do the values of the multipliers <m>m_k</m> tell us
-	the eigenvalue associated to the eigenvector we have found?
+	<li><p> Bagaimana nilai-nilai pengali <m>m_k</m> menunjukkan nilai
+	eigen yang terkait dengan vektor eigen yang telah kita temukan?
 	</p></li>
 
-	<li><p> Consider now the matrix
+	<li><p> Sekarang perhatikan matriks
 	<m>A=\left[\begin{array}{rr}
 	-5.1 \amp 5.7 \\
 	-3.8 \amp 4.4 \\
 	\end{array}\right]
 	</m>.
-	Use the power method to find the dominant eigenvalue of <m>A</m> 
-	and an associated eigenvector. </p></li>
+	Gunakan metode pangkat untuk mencari nilai eigen dominan <m>A</m> dan
+	suatu vektor eigen terkait. </p></li>
       </ol></p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> We find <m>\xvec_1=A\xvec_0 =
+	  <li><p> Kita memperoleh <m>\xvec_1=A\xvec_0 =
 	  \twovec{0.5}{0.4}</m>.  </p></li>
 
-	  <li><p> The first component has the largest absolute value
-	  so <m>m_1=0.5</m>.  Therefore,
-	  <m>\overline{\xvec}_1=\frac1{0.5}\xvec_0 =
+	  <li><p> Komponen pertama memiliki nilai absolut terbesar sehingga
+	  <m>m_1=0.5</m>. Oleh karena itu,
+	  <m>\overline{\xvec}_1=\frac1{0.5}\xvec_1 =
 	  \twovec1{0.8}</m>. </p></li>
 
-	  <li><p> In the same way, we obtain
+	  <li><p> Dengan cara yang sama, kita memperoleh
 	  <m>\xvec_2=A\overline{\xvec}_1 = \twovec{0.66}{0.96}</m>.
-	  We see that <m>m_2=0.96</m> so we have
+	  Kita melihat bahwa <m>m_2=0.96</m>, sehingga
 	  <m>\overline{\xvec}_2= \twovec{0.688}{1}</m>. </p></li>
 
-	  <li><p> We see that the vectors <m>\xvec_k</m> are getting
-	  closer and closer to <m>\twovec{0.5}1</m>, which we
-	  therefore identify as an eigenvector associated to the
-	  dominant eigenvalue. </p></li>
+	  <li><p> Kita melihat bahwa vektor-vektor <m>\xvec_k</m> makin
+	  mendekati <m>\twovec{0.5}1</m>, sehingga vektor tersebut kita
+	  identifikasi sebagai vektor eigen yang terkait dengan nilai eigen
+	  dominan. </p></li>
 
-	  <li><p> We see that <m>A\twovec{0.5}{1} =
-	  \twovec{0.45}{0.9}=0.9 \twovec{0.5}1</m>.  Therefore, the
-	  dominant eigenvalue is <m>\lambda_1=0.9</m>. </p></li>
+	  <li><p> Kita melihat bahwa <m>A\twovec{0.5}{1} =
+	  \twovec{0.45}{0.9}=0.9 \twovec{0.5}1</m>. Oleh karena itu, nilai
+	  eigen dominannya adalah <m>\lambda_1=0.9</m>. </p></li>
 
-	  <li><p> More generally, we see that the multiplier
-	  <m>m_k</m> will converge to the dominant
-	  eigenvalue. </p></li>
+	  <li><p> Secara lebih umum, kita melihat bahwa pengali <m>m_k</m>
+	  akan konvergen menuju nilai eigen dominan. </p></li>
 
-	  <li><p> The power method constructs a sequence of vectors
-	  <m>\overline{\xvec}_k</m> converging to an eigenvector
-	  <m>\vvec_1=\twovec{1}{\frac23}</m>.  The multipliers
-	  <m>m_k</m> converge to <m>\lambda_1=1.3</m>, the dominant
-	  eigenvalue. </p></li>
+	  <li><p> Metode pangkat membentuk barisan vektor
+	  <m>\overline{\xvec}_k</m> yang konvergen menuju vektor eigen
+	  <m>\vvec_1=\twovec{1}{\frac23}</m>. Pengali-pengali <m>m_k</m>
+	  konvergen menuju <m>\lambda_1=1.3</m>, yaitu nilai eigen dominan. </p></li>
 	  </ol></p>
       </solution>
 	  
     </activity>
 
-    <p> Notice that the power method gives us not only an eigenvector
-    <m>\vvec</m> but also its associated eigenvalue.  As in the
-    activity, consider the matrix 
+    <p> Perhatikan bahwa metode pangkat tidak hanya memberi kita vektor
+    eigen <m>\vvec</m>, tetapi juga nilai eigen terkait. Seperti dalam
+    aktivitas tersebut, perhatikan matriks
     <m>A=\left[\begin{array}{rr}
     -5.1 \amp 5.7 \\
     -3.8 \amp 4.4 \\
     \end{array}\right]
-    </m>, which has eigenvector <m>\vvec=\twovec{3}{2}</m>.  The first
-    component has the largest absolute value so we multiply by
-    <m>\frac13</m> to obtain 
-    <m>\overline{\vvec}=\twovec{1}{\frac23}</m>.  When we multiply by
-    <m>A</m>, we have <m>A\overline{\vvec} = \twovec{-1.30}{-0.86}</m>.
-    Notice that the first component still has the largest absolute
-    value so that the multiplier <m>m=-1.3</m> is the eigenvalue
-    <m>\lambda</m> corresponding to the eigenvector.  This
-    demonstrates the fact that the multipliers <m>m_k</m> approach the
-    eigenvalue <m>\lambda</m> having the largest absolute value.</p>
+    </m>, yang memiliki vektor eigen <m>\vvec=\twovec{3}{2}</m>.
+    Komponen pertama memiliki nilai absolut terbesar, sehingga kita
+    mengalikan vektor itu dengan <m>\frac13</m> untuk memperoleh
+    <m>\overline{\vvec}=\twovec{1}{\frac23}</m>. Ketika kita
+    mengalikannya dengan <m>A</m>, kita memperoleh
+    <m>A\overline{\vvec} = \twovec{-1.30}{-0.86}</m>. Perhatikan bahwa
+    komponen pertama masih memiliki nilai absolut terbesar, sehingga
+    pengali <m>m=-1.3</m> merupakan nilai eigen <m>\lambda</m> yang
+    terkait dengan vektor eigen tersebut. Ini memperagakan fakta bahwa
+    pengali-pengali <m>m_k</m> mendekati nilai eigen <m>\lambda</m> yang
+    memiliki nilai absolut terbesar.</p>
 
-    <p> Notice that the power method requires us to choose an initial
-    vector <m>\xvec_0</m>.  For most choices, this method will find
-    the eigenvalue having the largest absolute value.  However, an
-    unfortunate choice of <m>\xvec_0</m> may not.  For instance, if we
-    had chosen <m>\xvec_0 = \vvec_2</m> in our example above, the
-    vectors in the sequence <m>\xvec_k =
-    A^k\xvec_0=\lambda_2^k\vvec_2</m> will not detect the eigenvector
-    <m>\vvec_1</m>.  However, it usually happens that our
-    initial guess <m>\xvec_0</m> has some contribution from
-    <m>\vvec_1</m> that enables us to find it.
+    <p> Perhatikan bahwa metode pangkat mengharuskan kita memilih vektor
+    awal <m>\xvec_0</m>. Untuk sebagian besar pilihan, metode ini akan
+    menemukan nilai eigen yang memiliki nilai absolut terbesar. Namun,
+    pilihan <m>\xvec_0</m> yang kurang menguntungkan mungkin gagal
+    menemukannya. Misalnya, jika pada contoh di atas kita memilih
+    <m>\xvec_0 = \vvec_2</m>, vektor-vektor dalam barisan
+    <m>\xvec_k = A^k\xvec_0=\lambda_2^k\vvec_2</m> tidak akan mendeteksi
+    vektor eigen <m>\vvec_1</m>. Meskipun demikian, biasanya tebakan awal
+    <m>\xvec_0</m> memiliki suatu kontribusi dari <m>\vvec_1</m> yang
+    memungkinkan kita menemukannya.
     </p>
 
-    <p> The power method, as presented here, will fail for certain
-    unlucky matrices.  This is examined in <xref
-    ref="exercise-power-method" /> along with a means to improve the
-    power method to work for all matrices.
+    <p> Metode pangkat sebagaimana disajikan di sini akan gagal untuk
+    matriks-matriks tertentu yang kurang menguntungkan. Hal ini ditelaah
+    dalam <xref ref="exercise-power-method" />, bersama dengan suatu cara
+    untuk menyempurnakan metode pangkat agar dapat digunakan pada semua
+    matriks.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> Finding other eigenvalues </title>
+    <title> Mencari nilai-nilai eigen lainnya </title>
 
-    <p> The power method gives a technique for finding the dominant
-    eigenvalue 
-    of a matrix.  We can modify
-    the method to find the other eigenvalues as well.</p>
+    <p> Metode pangkat memberikan teknik untuk mencari nilai eigen
+    dominan suatu matriks. Kita dapat memodifikasi metode ini agar juga
+    dapat mencari nilai-nilai eigen lainnya.</p>
 
     <activity>
       <statement>
-      <p> The key to finding the eigenvalue of <m>A</m> having the
-      smallest absolute value is to note
-      that the eigenvectors of <m>A</m> are the same as those of
-      <m>A^{-1}</m>.
+      <p> Kunci untuk mencari nilai eigen <m>A</m> yang memiliki nilai
+      absolut terkecil adalah mengamati bahwa vektor-vektor eigen
+      <m>A</m> sama dengan vektor-vektor eigen <m>A^{-1}</m>.
 
       <ol marker="a.">
-	<li><p> If <m>\vvec</m> is an eigenvector of <m>A</m> with
-	associated eigenvector <m>\lambda</m>, explain why
-	<m>\vvec</m> is an eigenvector of <m>A^{-1}</m> with
-	associated eigenvalue <m>\lambda^{-1}</m>. </p></li>
+	<li><p> Jika <m>\vvec</m> merupakan vektor eigen <m>A</m> dengan
+	nilai eigen terkait <m>\lambda</m>, jelaskan mengapa <m>\vvec</m>
+	merupakan vektor eigen <m>A^{-1}</m> dengan nilai eigen terkait
+	<m>\lambda^{-1}</m>. </p></li>
 
-	<li><p> Explain why the eigenvalue of <m>A</m> having the
-	smallest absolute value is the reciprocal of the dominant
-	eigenvalue of 
+	<li><p> Jelaskan mengapa nilai eigen <m>A</m> yang memiliki nilai
+	absolut terkecil merupakan kebalikan dari nilai eigen dominan
 	<m>A^{-1}</m>. </p></li>
 
-	<li><p> Explain how to use the power method applied
-	to <m>A^{-1}</m> to find the eigenvalue of <m>A</m> having the
-	smallest absolute value. </p></li>
+	<li><p> Jelaskan cara menggunakan metode pangkat pada <m>A^{-1}</m>
+	untuk mencari nilai eigen <m>A</m> yang memiliki nilai absolut
+	terkecil. </p></li>
 
-	<li><p> If we apply the power method to <m>A^{-1}</m>, we
-	begin with an intial vector <m>\xvec_0</m> and generate the
-	sequence <m>\xvec_{k+1} = A^{-1}\xvec_k</m>.  It is not
-	computationally efficient to compute <m>A^{-1}</m>, however,
-	so instead we solve the equation <m>A\xvec_{k+1} =
-	\xvec_k</m>.  Explain why an <m>LU</m> factorization of
-	<m>A</m> is useful for implementing the power method applied to
-	<m>A^{-1}</m>. </p></li>
+	<li><p> Jika kita menerapkan metode pangkat pada <m>A^{-1}</m>, kita
+	mulai dengan suatu vektor awal <m>\xvec_0</m> dan menghasilkan barisan
+	<m>\xvec_{k+1} = A^{-1}\xvec_k</m>. Namun, menghitung <m>A^{-1}</m>
+	tidak efisien secara komputasi, sehingga sebagai gantinya kita
+	menyelesaikan persamaan <m>A\xvec_{k+1} = \xvec_k</m>. Jelaskan mengapa
+	faktorisasi <m>LU</m> dari <m>A</m> berguna untuk menerapkan metode
+	pangkat pada <m>A^{-1}</m>. </p></li>
 
-	<li><p> The following Sage cell defines a command called
-	<c>inverse_power</c> that applies the power method to
-	<m>A^{-1}</m>.  That is, <c>inverse_power(A, x0, N)</c>
-	prints the vectors <m>\xvec_k</m>, where <m>\xvec_{k+1} =
-	A^{-1}\xvec_k</m>, and multipliers <m>\frac{1}{m_k}</m>, which
-	approximate the eigenvalue of <m>A</m>.  Use it to find
-	the eigenvalue of
+	<li><p> Sel Sage berikut mendefinisikan perintah
+	<c>inverse_power</c> yang menerapkan metode pangkat pada
+	<m>A^{-1}</m>. Artinya, <c>inverse_power(A, x0, N)</c> mencetak
+	vektor-vektor <m>\xvec_k</m>, dengan
+	<m>\xvec_{k+1} = A^{-1}\xvec_k</m>, serta pengali-pengali
+	<m>\frac{1}{m_k}</m> yang menghampiri nilai eigen <m>A</m>. Gunakan
+	perintah tersebut untuk mencari nilai eigen dari
 	<m>A=\left[\begin{array}{rr}
 	-5.1 \amp 5.7 \\
 	-3.8 \amp 4.4 \\
 	\end{array}\right]
 	</m>
-	having the smallest absolute value.</p>
+	yang memiliki nilai absolut terkecil.</p>
 
 	<sage>
 	  <input>
@@ -569,12 +558,12 @@ inverse_power(A, x0, 20)
 	</sage>
 	</li>
 
-	<li><p> The inverse power method only works if <m>A</m> is
-	invertible.  If <m>A</m> is not invertible, what is its
-	eigenvalue having the smallest absolute value? </p></li>
+	<li><p> Metode pangkat invers hanya dapat digunakan jika <m>A</m>
+	invertibel. Jika <m>A</m> tidak invertibel, berapakah nilai eigennya yang
+	memiliki nilai absolut terkecil? </p></li>
 
-	<li><p> Use the power method and the inverse power method to
-	find the eigenvalues and associated eigenvectors of the matrix
+	<li><p> Gunakan metode pangkat dan metode pangkat invers untuk mencari
+	nilai-nilai eigen dan vektor-vektor eigen terkait dari matriks
 	<m>A = \left[\begin{array}{rr}
 	-0.23 \amp -2.33 \\
 	-1.16 \amp 1.08 \\
@@ -586,81 +575,77 @@ inverse_power(A, x0, 20)
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> If <m>\lambda</m> is an eigenvalue of <m>A</m>, then
-	  <m>A\vvec=\lambda\vvec</m> for an associated eigenvector
-	  <m>\vvec</m>.  Multiplying by <m>A^{-1}</m> and
-	  <m>\lambda^{-1}</m>, we obtain <m>\lambda^{-1}\vvec =
-	  A^{-1}\vvec</m>, which shows that <m>\lambda^{-1}</m> is an
-	  eigenvalue of <m>A^{-1}</m>. </p></li>
+	  <li><p> Jika <m>\lambda</m> merupakan nilai eigen <m>A</m>, maka
+	  <m>A\vvec=\lambda\vvec</m> untuk suatu vektor eigen terkait
+	  <m>\vvec</m>. Dengan mengalikan persamaan tersebut dengan
+	  <m>A^{-1}</m> dan <m>\lambda^{-1}</m>, kita memperoleh
+	  <m>\lambda^{-1}\vvec = A^{-1}\vvec</m>, yang menunjukkan bahwa
+	  <m>\lambda^{-1}</m> merupakan nilai eigen <m>A^{-1}</m>. </p></li>
 
-	  <li><p> If <m>|\lambda_2| \lt |\lambda_1|</m>, then
-	  <m>|\lambda_2^{-1}| \gt |\lambda_1^{-1}|</m>.  Therefore,
-	  the reciprocal of the smallest eigenvalue of <m>A</m> is the
-	  dominant eigenvalue of <m>A^{-1}</m>. </p></li>
+	  <li><p> Jika <m>|\lambda_2| \lt |\lambda_1|</m>, maka
+	  <m>|\lambda_2^{-1}| \gt |\lambda_1^{-1}|</m>. Oleh karena itu,
+	  kebalikan dari nilai eigen <m>A</m> yang memiliki nilai absolut
+	  terkecil merupakan nilai eigen dominan <m>A^{-1}</m>. </p></li>
 
-	  <li><p> If we apply the power method to the matrix
-	  <m>A^{-1}</m>, we will find the dominant eigenvalue
-	  <m>\lambda</m> and an
-	  associated eigenvector <m>\vvec</m> of <m>A^{-1}</m>.  We
-	  know, however, that <m>\lambda^{-1}</m> will be the
-	  eigenvalue of <m>A</m> having the smallest absolute value
-	  and <m>\vvec</m> will be an associated eigenvector. </p></li>
+	  <li><p> Jika kita menerapkan metode pangkat pada matriks
+	  <m>A^{-1}</m>, kita akan menemukan nilai eigen dominan
+	  <m>\lambda</m> beserta suatu vektor eigen terkait <m>\vvec</m> dari
+	  <m>A^{-1}</m>. Namun, kita mengetahui bahwa <m>\lambda^{-1}</m>
+	  merupakan nilai eigen <m>A</m> yang memiliki nilai absolut terkecil,
+	  dan <m>\vvec</m> merupakan vektor eigen terkait. </p></li>
 
-	  <li><p> We would like to solve equations of the form
-	  <m>A\xvec = \bvec</m> for many different vectors
-	  <m>\bvec</m>.  Using an <m>LU</m> factorization allows us to
-	  recycle for subsequent equations the effort we expend
-	  performing Gaussian elimination to solve the first
-	  equation. </p></li>
+	  <li><p> Kita ingin menyelesaikan persamaan berbentuk
+	  <m>A\xvec = \bvec</m> untuk banyak vektor <m>\bvec</m> yang berbeda.
+	  Dengan menggunakan faktorisasi <m>LU</m>, kerja yang telah kita
+	  lakukan dalam eliminasi Gauss untuk menyelesaikan persamaan pertama
+	  dapat digunakan kembali pada persamaan-persamaan berikutnya. </p></li>
 
-	  <li><p> We obtain the eigenvector <m>\vvec_2=\twovec11</m>
-	  and associated eigenvalue <m>\lambda_2=0.6</m>. </p></li>
+	  <li><p> Kita memperoleh vektor eigen <m>\vvec_2=\twovec11</m> dan
+	  nilai eigen terkait <m>\lambda_2=0.6</m>. </p></li>
 
-	  <li><p> If <m>A</m> is not invertible, then <m>\lambda=0</m>
-	  is the eigenvalue having the smallest absolute
-	  value. </p></li>
+	  <li><p> Jika <m>A</m> tidak invertibel, maka <m>\lambda=0</m>
+	  merupakan nilai eigen yang memiliki nilai absolut terkecil. </p></li>
 
-	  <li><p> We find the dominant eigenvalue to be
-	  <m>\lambda_1=2.195</m> with associated eigenvector
-	  <m>\vvec_1=\twovec{-0.961}1</m>.  The smallest eigenvalue is
-	  <m>\lambda_2=-1.345</m> with associated eigenvector
-	  <m>\vvec_2=\twovec1{0.478}</m>. </p></li>
+	  <li><p> Kita memperoleh nilai eigen dominan
+	  <m>\lambda_1=2.195</m> dengan vektor eigen terkait
+	  <m>\vvec_1=\twovec{-0.961}1</m>. Nilai eigen yang memiliki nilai
+	  absolut terkecil adalah <m>\lambda_2=-1.345</m>, dengan vektor eigen
+	  terkait <m>\vvec_2=\twovec1{0.478}</m>. </p></li>
 	</ol></p>
       </solution>
 
     </activity>
 
-    <p> With the power method and the inverse power method, we can now
-    find the eigenvalues of a matrix <m>A</m> having the largest and
-    smallest absolute values.  With one more modification, we can find
-    all the eigenvalues of <m>A</m>. </p>
+    <p> Dengan metode pangkat dan metode pangkat invers, kini kita dapat
+    mencari nilai-nilai eigen matriks <m>A</m> yang memiliki nilai absolut
+    terbesar dan terkecil. Dengan satu modifikasi lagi, kita dapat
+    mencari semua nilai eigen <m>A</m>. </p>
 
     <activity>
       <statement>
-      <p> Remember that the absolute value of a number tells us how
-      far that number is from <m>0</m> on the real number line.  We
-      may therefore think of the inverse power method as telling us
-      the eigenvalue closest to <m>0</m>.
+      <p> Ingatlah bahwa nilai absolut suatu bilangan menunjukkan jarak
+      bilangan tersebut dari <m>0</m> pada garis bilangan real. Oleh
+      karena itu, kita dapat memandang metode pangkat invers sebagai
+      metode yang menunjukkan nilai eigen terdekat dengan <m>0</m>.
 
       <ol marker="a.">
-	<li><p> If <m>\vvec</m> is an eigenvector of <m>A</m> with
-	associated eigenvalue <m>\lambda</m>, explain why <m>\vvec</m>
-	is an eigenvector of <m>A - sI</m> where <m>s</m> is some
-	scalar. </p></li>
+	<li><p> Jika <m>\vvec</m> merupakan vektor eigen <m>A</m> dengan nilai
+	eigen terkait <m>\lambda</m>, jelaskan mengapa <m>\vvec</m> merupakan
+	vektor eigen <m>A - sI</m>, dengan <m>s</m> suatu skalar. </p></li>
 
-	<li><p> What is the eigenvalue of <m>A-sI</m> associated to
-	the eigenvector <m>\vvec</m>? </p></li>
+	<li><p> Berapakah nilai eigen <m>A-sI</m> yang terkait dengan vektor
+	eigen <m>\vvec</m>? </p></li>
 
-	<li><p> Explain why the eigenvalue of <m>A</m> closest to
-	<m>s</m> is the eigenvalue of <m>A-sI</m> closest to
-	<m>0</m>.  </p></li>
+	<li><p> Jelaskan mengapa nilai eigen <m>A</m> yang terdekat dengan
+	<m>s</m> merupakan nilai eigen <m>A-sI</m> yang terdekat dengan
+	<m>0</m>. </p></li>
 
-	<li><p> Explain why applying the inverse power method to
-	<m>A-sI</m> gives the eigenvalue of <m>A</m> closest to
+	<li><p> Jelaskan mengapa penerapan metode pangkat invers pada
+	<m>A-sI</m> memberikan nilai eigen <m>A</m> yang terdekat dengan
 	<m>s</m>.
 	</p></li>
 
-	<li><p> Consider the matrix
+	<li><p> Perhatikan matriks
 	<m>A = \left[\begin{array}{rrrr}
 	3.6 \amp 1.6 \amp 4.0 \amp 7.6 \\
 	1.6 \amp 2.2 \amp 4.4 \amp 4.1 \\
@@ -668,32 +653,31 @@ inverse_power(A, x0, 20)
 	7.6 \amp 4.1 \amp 0.6 \amp 5.0 \\
 	\end{array}\right]
 	</m>.
-	If we use the power method and inverse power method, we find 
-	two eigenvalues, <m>\lambda_1=16.35</m>
-	and <m>\lambda_2=0.75</m>.  Viewing these eigenvalues on a
-	number line, we know that the other eigenvalues lie in the
-	range between <m>-\lambda_1</m> and <m>\lambda_1</m>, as
-	shaded in <xref ref="fig-numerical-power-line" />. </p>
+	Jika kita menggunakan metode pangkat dan metode pangkat invers, kita
+	memperoleh dua nilai eigen, <m>\lambda_1=16.35</m> dan
+	<m>\lambda_2=0.75</m>. Dengan melihat nilai-nilai eigen ini pada garis
+	bilangan, kita mengetahui bahwa nilai-nilai eigen lainnya berada dalam
+	rentang antara <m>-\lambda_1</m> dan <m>\lambda_1</m>, sebagaimana
+	diarsir pada <xref ref="fig-numerical-power-line" />. </p>
 
 	<figure xml:id="fig-numerical-power-line">
-	  <caption> The range of eigenvalues of <m>A</m>.
+	  <caption> Rentang nilai-nilai eigen <m>A</m>.
 	  </caption>
 	  <image width="75%">
             <shortdescription>
-              A number line with regions indicated in which the other
-              eigenvalues may lie.
+              Garis bilangan dengan daerah-daerah yang menunjukkan
+              kemungkinan letak nilai-nilai eigen lainnya.
             </shortdescription>
             <description>
-              <p>A horizontal number line representing values from
-              <m>-20</m>
-              to <m>20</m>.  There are vertical lines drawn at the
-              values <m>\lambda_1=16.35</m> and
-              <m>\lambda_2=0.75</m>.  The region between these
-              vertical lines is shaded indicating that the other
-              eigenvalues may lie inside this region.  The region
-              from <m>-\lambda_1=-16.35</m> to
-              <m>-\lambda_2=-0.75</m> is also shaded indicating that
-              eigenvalues may lie in this region.</p>
+              <p>Garis bilangan horizontal yang menyatakan nilai dari
+              <m>-20</m> hingga <m>20</m>. Garis-garis vertikal digambar
+              pada nilai <m>\lambda_1=16.35</m> dan
+              <m>\lambda_2=0.75</m>. Daerah di antara kedua garis
+              vertikal ini diarsir untuk menunjukkan bahwa nilai-nilai
+              eigen lainnya mungkin berada di dalamnya. Daerah dari
+              <m>-\lambda_1=-16.35</m> hingga
+              <m>-\lambda_2=-0.75</m> juga diarsir untuk menunjukkan
+              bahwa nilai-nilai eigen mungkin berada di daerah ini.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-numerical-power-line">
@@ -702,15 +686,15 @@ inverse_power(A, x0, 20)
           </image>
 	</figure>
 
-	<p> The Sage cell below has a function
-	<c>find_closest_eigenvalue(A, s, x, N)</c> that implements
-	<m>N</m> steps of the inverse power method using the matrix
-	<m>A-sI</m> and an initial vector <m>x</m>.  This function
-	prints approximations to the eigenvalue of <m>A</m> closest to
-	<m>s</m> and its associated eigenvector.  By trying different
-	values of <m>s</m> in the shaded regions of the number line
-	shown in <xref ref="fig-numerical-power-line"/>, find the
-	other two eigenvalues of <m>A</m>.</p>
+	<p> Sel Sage berikut memuat fungsi
+	<c>find_closest_eigenvalue(A, s, x, N)</c> yang menerapkan <m>N</m>
+	langkah metode pangkat invers dengan menggunakan matriks <m>A-sI</m>
+	dan vektor awal <m>x</m>. Fungsi ini mencetak hampiran nilai eigen
+	<m>A</m> yang terdekat dengan <m>s</m> beserta vektor eigen terkait.
+	Dengan mencoba berbagai nilai <m>s</m> di dalam daerah-daerah yang
+	diarsir pada garis bilangan dalam
+	<xref ref="fig-numerical-power-line"/>, carilah dua nilai eigen
+	lainnya dari <m>A</m>.</p>
 
 	<sage>
 	  <input>
@@ -729,85 +713,83 @@ find_closest_eigenvalue(A, 2, x0, 20)
 	</sage>
 	</li>
 
-	<li><p> Write a list of the four eigenvalues of <m>A</m> in
-	increasing order. </p></li>
+	<li><p> Tuliskan daftar keempat nilai eigen <m>A</m> dalam urutan
+	menaik. </p></li>
       </ol></p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> If <m>A\vvec=\lambda\vvec</m>, then <m>(A-sI)\vvec =
-	  (\lambda-s)\vvec</m>, which shows that <m>\vvec</m> is also
-	  an eigenvector of <m>A-sI</m>. </p></li>
+	  <li><p> Jika <m>A\vvec=\lambda\vvec</m>, maka
+	  <m>(A-sI)\vvec = (\lambda-s)\vvec</m>, yang menunjukkan bahwa
+	  <m>\vvec</m> juga merupakan vektor eigen <m>A-sI</m>. </p></li>
 
-	  <li><p> From the previous part, we see that the associated
-	  eigenvalue is <m>\lambda-s</m>. </p></li>
+	  <li><p> Dari bagian sebelumnya, kita melihat bahwa nilai eigen
+	  terkait adalah <m>\lambda-s</m>. </p></li>
 
-	  <li><p> If <m>\lambda</m> is the eigenvalue of <m>A</m>
-	  closest to <m>s</m>, then <m>\lambda-s</m> is an eigenvalue
-	  of <m>A-sI</m> that must be the closest to <m>0</m>.
+	  <li><p> Jika <m>\lambda</m> merupakan nilai eigen <m>A</m> yang
+	  terdekat dengan <m>s</m>, maka <m>\lambda-s</m> merupakan nilai eigen
+	  <m>A-sI</m> yang harus paling dekat dengan <m>0</m>.
 	  </p></li>
 
-	  <li><p> The inverse power method applied to <m>A-sI</m>
-	  tells us the eigenvalue of <m>A-sI</m> having the smallest
-	  absolute value and an associated eigenvector <m>\vvec</m>.
-	  Therefore, 
-	  <m>\lambda+s</m> is the eigenvalue of <m>A</m> closest to
-	  <m>s</m> and <m>\vvec</m> is an associated
-	  eigenvector. </p></li>
+	  <li><p> Metode pangkat invers yang diterapkan pada <m>A-sI</m>
+	  memberi kita nilai eigen <m>A-sI</m> yang memiliki nilai absolut
+	  terkecil beserta suatu vektor eigen terkait <m>\vvec</m>. Oleh
+	  karena itu, <m>\lambda+s</m> merupakan nilai eigen <m>A</m> yang
+	  terdekat dengan <m>s</m>, dan <m>\vvec</m> merupakan vektor eigen
+	  terkait. </p></li>
 
-	  <li><p> We begin by trying to find the closest eigenvalue
-	  to, say, <m>-10</m>.  The power method tells us that this
-	  eigenvalue is <m>\lambda_3=-4.823</m>. If we then try to
-	  find the eigenvalue closest to <m>10</m>, we find the fourth
-	  eigenvalue <m>\lambda_4=7.526</m>.  It may require some
-	  experimentation to find all of the eigenvalues. </p></li>
+	  <li><p> Kita mulai dengan mencoba mencari nilai eigen yang terdekat
+	  dengan, misalnya, <m>-10</m>. Metode pangkat menunjukkan bahwa nilai
+	  eigen tersebut adalah <m>\lambda_3=-4.823</m>. Jika kemudian kita
+	  mencoba mencari nilai eigen yang terdekat dengan <m>10</m>, kita
+	  memperoleh nilai eigen keempat <m>\lambda_4=7.526</m>. Mungkin
+	  diperlukan beberapa percobaan untuk mencari semua nilai eigen. </p></li>
 
-	  <li><p> The eigenvalues are <m>-4.823, 0.746, 7.526,
+	  <li><p> Nilai-nilai eigennya adalah <m>-4.823, 0.746, 7.526,
 	  16.351</m>. </p></li>
 	</ol></p>
       </solution>
 
     </activity>
 
-    <p> There are some restrictions on the matrices to which this
-    technique applies as we have assumed that the eigenvalues of
-    <m>A</m> are real and distinct.  If <m>A</m> has repeated or
-    complex eigenvalues, this technique will need to be modified, as
-    explored in some of the exercises.
+    <p> Terdapat beberapa pembatasan pada matriks yang dapat dikenai
+    teknik ini karena kita telah mengasumsikan bahwa nilai-nilai eigen
+    <m>A</m> real dan berbeda. Jika <m>A</m> memiliki nilai eigen berulang
+    atau kompleks, teknik ini perlu dimodifikasi, seperti yang ditelaah
+    dalam beberapa latihan.
     </p>
 	
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
-    <p> We have explored the power method as a
-    tool for numerically approximating the eigenvalues and eigenvectors
-    of a matrix.
+    <p> Kita telah menelaah metode pangkat sebagai alat untuk menghampiri
+    nilai-nilai eigen dan vektor-vektor eigen suatu matriks secara
+    numerik.
     <ul>
-      <li><p> After choosing an initial vector <m>\xvec_0</m>, we
-      define the sequence <m>\xvec_{k+1}=A\xvec_k</m>.  As <m>k</m>
-      grows larger, the direction of the vectors
-      <m>\xvec_k</m> closely approximates the direction
-      of the eigenspace corresponding to the eigenvalue
-      <m>\lambda_1</m> having the
-      largest absolute value. </p></li>
+      <li><p> Setelah memilih vektor awal <m>\xvec_0</m>, kita
+      mendefinisikan barisan <m>\xvec_{k+1}=A\xvec_k</m>. Ketika
+      <m>k</m> membesar, arah vektor-vektor <m>\xvec_k</m> menghampiri
+      dengan saksama arah ruang eigen yang bersesuaian dengan nilai
+      eigen <m>\lambda_1</m> yang memiliki nilai absolut terbesar. </p></li>
 
-      <li><p> We normalize the vectors <m>\xvec_k</m> by multiplying
-      by <m>\frac{1}{m_k}</m>, where <m>m_k</m> is the component
-      having the largest absolute value.  In this way, the vectors
-      <m>\overline{\xvec}_k</m> approach an eigenvector associated to
-      <m>\lambda_1</m>, and the multipliers <m>m_k</m> approach the
-      eigenvalue <m>\lambda_1</m>. </p></li>
+      <li><p> Kita menormalisasi vektor-vektor <m>\xvec_k</m> dengan
+      mengalikannya dengan <m>\frac{1}{m_k}</m>, dengan <m>m_k</m>
+      komponen yang memiliki nilai absolut terbesar. Dengan cara ini,
+      vektor-vektor <m>\overline{\xvec}_k</m> mendekati suatu vektor
+      eigen yang terkait dengan <m>\lambda_1</m>, sedangkan
+      pengali-pengali <m>m_k</m> mendekati nilai eigen
+      <m>\lambda_1</m>. </p></li>
 
-      <li><p> To find the eigenvalue having the smallest absolute
-      value, we apply the power method using the matrix
-      <m>A^{-1}</m>.  </p></li>
+      <li><p> Untuk mencari nilai eigen yang memiliki nilai absolut
+      terkecil, kita menerapkan metode pangkat dengan menggunakan
+      matriks <m>A^{-1}</m>. </p></li>
 
-      <li><p> To find the eigenvalue closest to some number <m>s</m>,
-      we apply the power method using the matrix
-      <m>(A-sI)^{-1}</m>. </p></li>
+      <li><p> Untuk mencari nilai eigen yang terdekat dengan suatu
+      bilangan <m>s</m>, kita menerapkan metode pangkat dengan
+      menggunakan matriks <m>(A-sI)^{-1}</m>. </p></li>
     </ul></p>
 
 

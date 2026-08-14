@@ -1,0 +1,39 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-det-orientation-b-figure" speech2="Sebuah basis berorientasi negatif untuk R dua">
+      <grouped>pf-det-orientation-b-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-det-orientation-b-v</active>
+        <active>pf-det-orientation-b-w</active>
+        <active>pf-det-orientation-b-angle</active>
+      </children>
+      <components>
+        <active>pf-det-orientation-b-v</active>
+        <active>pf-det-orientation-b-w</active>
+        <active>pf-det-orientation-b-angle</active>
+      </components>
+    </annotation>
+    <annotation id="pf-det-orientation-b-v" speech2="Vektor v satu">
+      <active>pf-det-orientation-b-v</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-det-orientation-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-det-orientation-b-w" speech2="Vektor v dua">
+      <active>pf-det-orientation-b-w</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-det-orientation-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-det-orientation-b-angle" speech2="Sudut yang diperoleh dengan merotasikan v satu berlawanan arah jarum jam menuju v dua">
+      <active>pf-det-orientation-b-angle</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-det-orientation-b-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

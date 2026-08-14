@@ -3,15 +3,17 @@
 <exercises>
   <exercise>
     <statement>
-      <p> Give a brief explanation of your response to the
-      following questions.
+      <p> Berikan penjelasan singkat untuk jawaban Anda atas
+      pertanyaan-pertanyaan berikut.
       <ol marker="a.">
-	<li> Suppose we have a system of 500 linear equations in 10
-	unknowns.  What would be a reasonable guess about which of
-	the three possibilities for the set of solutions holds? </li>
-	<li> Suppose we have a system of 10 linear equations in 500
-	unknowns.  What would be a reasonable guess about which of
-	the three possibilities for the set of solutions holds? </li>
+	<li> Misalkan kita memiliki sistem 500 persamaan linear dalam
+	10 peubah tak diketahui. Menurut perkiraan yang wajar, manakah
+	di antara ketiga kemungkinan bagi himpunan solusi yang akan
+	berlaku? </li>
+	<li> Misalkan kita memiliki sistem 10 persamaan linear dalam
+	500 peubah tak diketahui. Menurut perkiraan yang wajar, manakah
+	di antara ketiga kemungkinan bagi himpunan solusi yang akan
+	berlaku? </li>
       </ol></p>
     </statement>
   </exercise>
@@ -19,8 +21,8 @@
   <exercise>
     <statement>
       <p>
-	Which of the following equations are linear?  Please provide
-	a justification for your response.
+	Manakah di antara persamaan-persamaan berikut yang linear?
+	Berikan alasan untuk jawaban Anda.
 	<ol marker="a.">
 	  <li> <md> 2x + xy -3y^2 = 2 </md>. </li>
 	  <li> <md> -2x_1 + 3x_2 +4x_3 - x_5 = 0 </md>. </li>
@@ -32,7 +34,7 @@
 
   <exercise>
     <statement>
-      <p> Consider the system of linear equations:
+      <p> Perhatikan sistem persamaan linear:
       <md>
 	\begin{alignedat}{4}
 	x \amp {}+{} \amp y \amp \amp \amp {}={}
@@ -44,12 +46,12 @@
 	\end{alignedat}
       </md>
       <ol marker="a.">
-	<li> Is <m>(x,y,z) = (1,2,0)</m> a solution? </li>
-	<li> Is <m>(x,y,z) = (-2,1,0)</m> a solution? </li>
-	<li> Is <m>(x,y,z) = (0,-3,1)</m> a solution? </li>
-	<li> Can you find a solution in which <m> y = 0</m>? </li>
-	<li> Do you think there are other solutions? Please explain
-	your response. </li>
+	<li> Apakah <m>(x,y,z) = (1,2,0)</m> merupakan solusi? </li>
+	<li> Apakah <m>(x,y,z) = (-2,1,0)</m> merupakan solusi? </li>
+	<li> Apakah <m>(x,y,z) = (0,-3,1)</m> merupakan solusi? </li>
+	<li> Dapatkah Anda menemukan solusi dengan <m> y = 0</m>? </li>
+	<li> Menurut Anda, apakah terdapat solusi lain? Jelaskan
+	jawaban Anda. </li>
       </ol>
       </p>
     </statement>
@@ -57,36 +59,39 @@
 
   <exercise>
     <statement>
-      <p> This exercise concerns systems of equations having three
-      unknowns.  In this case, we know that the solution space of a
-      single equation is a plane.  If it helps with visualization,
-      consider using <m>3\times5</m>
-      index cards to represent planes.
+      <p> Latihan ini membahas sistem persamaan yang memiliki tiga
+      peubah tak diketahui. Dalam kasus ini, kita mengetahui bahwa
+      ruang solusi satu persamaan merupakan bidang. Jika membantu
+      visualisasi, pertimbangkan untuk menggunakan kartu indeks
+      berukuran <m>3\times5</m>
+      inci sebagai representasi bidang.
       <ol marker="a.">
 	<li>
-	  <p> Is it possible that the solution space of a system of
-	  four equations in three unknowns is a line?  Either sketch
-	  an example or give a reason why it can't happen.
+	  <p> Mungkinkah ruang solusi suatu sistem empat persamaan
+	  dalam tiga peubah tak diketahui merupakan garis? Buatlah
+	  sketsa contoh atau berikan alasan mengapa hal itu tidak
+	  mungkin terjadi.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    What would you usually expect for the solution space to
-	    a system of four equations in three unknowns?
+	    Apa yang biasanya Anda harapkan mengenai ruang solusi
+	    suatu sistem empat persamaan dalam tiga peubah tak
+	    diketahui?
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    Is it possible that there are no solutions to a system of two
-	    equations in three unknowns?  Either sketch
-	    an example or give a reason why it can't happen.
+	    Mungkinkah suatu sistem dua persamaan dalam tiga peubah tak
+	    diketahui tidak memiliki solusi? Buatlah sketsa contoh atau
+	    berikan alasan mengapa hal itu tidak mungkin terjadi.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    Is it possible that there is exactly one solution to a
-	    system of two equations in three unknowns?  Either
-	    sketch an example or give a reason why it can't happen.
+	    Mungkinkah suatu sistem dua persamaan dalam tiga peubah tak
+	    diketahui memiliki tepat satu solusi? Buatlah sketsa contoh
+	    atau berikan alasan mengapa hal itu tidak mungkin terjadi.
 	  </p>
 	</li>
       </ol>
@@ -95,4 +100,3 @@
   </exercise>
   
 </exercises>
-

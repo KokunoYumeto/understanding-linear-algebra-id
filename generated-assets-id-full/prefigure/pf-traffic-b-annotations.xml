@@ -1,0 +1,172 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-traffic-b-figure" speech2="Jaringan jalan satu arah dengan banyaknya mobil per jam yang melintas di setiap jalan.">
+      <grouped>pf-traffic-b-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-traffic-b-node-2</active>
+        <active>pf-traffic-b-node-6</active>
+        <active>pf-traffic-b-node-3</active>
+        <active>pf-traffic-b-node-7</active>
+      </children>
+      <components>
+        <active>pf-traffic-b-node-2</active>
+        <active>pf-traffic-b-node-6</active>
+        <active>pf-traffic-b-node-3</active>
+        <active>pf-traffic-b-node-7</active>
+      </components>
+    </annotation>
+    <annotation id="pf-traffic-b-node-2" speech2="Persimpangan kiri atas">
+      <grouped>pf-traffic-b-node-2</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-traffic-b-edge-1-2</active>
+        <active>pf-traffic-b-edge-2-3</active>
+        <active>pf-traffic-b-edge-2-6</active>
+      </children>
+      <components>
+        <active>pf-traffic-b-edge-1-2</active>
+        <active>pf-traffic-b-edge-2-3</active>
+        <active>pf-traffic-b-edge-2-6</active>
+      </components>
+      <parents>
+        <grouped>pf-traffic-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-1-2" speech2="Banyaknya mobil yang masuk dari kiri adalah x">
+      <active>pf-traffic-b-edge-1-2</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-traffic-b-node-2</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-2-3" speech2="Banyaknya mobil yang keluar ke kanan adalah 100">
+      <active>pf-traffic-b-edge-2-3</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-traffic-b-node-2</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-2-6" speech2="Banyaknya mobil yang keluar ke bawah adalah y">
+      <active>pf-traffic-b-edge-2-6</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-traffic-b-node-2</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-node-6" speech2="Persimpangan kiri bawah">
+      <grouped>pf-traffic-b-node-6</grouped>
+      <position>2</position>
+      <children>
+        <active>pf-traffic-b-edge-2-6</active>
+        <active>pf-traffic-b-edge-5-6</active>
+        <active>pf-traffic-b-edge-6-7</active>
+      </children>
+      <components>
+        <active>pf-traffic-b-edge-2-6</active>
+        <active>pf-traffic-b-edge-5-6</active>
+        <active>pf-traffic-b-edge-6-7</active>
+      </components>
+      <parents>
+        <grouped>pf-traffic-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-2-6" speech2="Banyaknya mobil yang masuk dari atas adalah y">
+      <active>pf-traffic-b-edge-2-6</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-traffic-b-node-6</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-5-6" speech2="Banyaknya mobil yang masuk dari kiri adalah 250">
+      <active>pf-traffic-b-edge-5-6</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-traffic-b-node-6</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-6-7" speech2="Banyaknya mobil yang keluar ke kanan adalah z">
+      <active>pf-traffic-b-edge-6-7</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-traffic-b-node-6</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-node-3" speech2="Persimpangan kanan atas">
+      <grouped>pf-traffic-b-node-3</grouped>
+      <position>3</position>
+      <children>
+        <active>pf-traffic-b-edge-2-3</active>
+        <active>pf-traffic-b-edge-7-3</active>
+        <active>pf-traffic-b-edge-3-4</active>
+      </children>
+      <components>
+        <active>pf-traffic-b-edge-2-3</active>
+        <active>pf-traffic-b-edge-7-3</active>
+        <active>pf-traffic-b-edge-3-4</active>
+      </components>
+      <parents>
+        <grouped>pf-traffic-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-2-3" speech2="Banyaknya mobil yang masuk dari kiri adalah 100">
+      <active>pf-traffic-b-edge-2-3</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-traffic-b-node-3</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-7-3" speech2="Banyaknya mobil yang masuk dari bawah adalah w">
+      <active>pf-traffic-b-edge-7-3</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-traffic-b-node-3</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-3-4" speech2="Banyaknya mobil yang keluar ke kanan adalah 260">
+      <active>pf-traffic-b-edge-3-4</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-traffic-b-node-3</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-node-7" speech2="Persimpangan kanan bawah">
+      <grouped>pf-traffic-b-node-7</grouped>
+      <position>4</position>
+      <children>
+        <active>pf-traffic-b-edge-6-7</active>
+        <active>pf-traffic-b-edge-7-3</active>
+        <active>pf-traffic-b-edge-7-8</active>
+      </children>
+      <components>
+        <active>pf-traffic-b-edge-6-7</active>
+        <active>pf-traffic-b-edge-7-3</active>
+        <active>pf-traffic-b-edge-7-8</active>
+      </components>
+      <parents>
+        <grouped>pf-traffic-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-6-7" speech2="Banyaknya mobil yang masuk dari kiri adalah z">
+      <active>pf-traffic-b-edge-6-7</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-traffic-b-node-7</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-7-3" speech2="Banyaknya mobil yang keluar ke atas adalah w">
+      <active>pf-traffic-b-edge-7-3</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-traffic-b-node-7</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-traffic-b-edge-7-8" speech2="Banyaknya mobil yang keluar ke kanan adalah 390">
+      <active>pf-traffic-b-edge-7-8</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-traffic-b-node-7</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

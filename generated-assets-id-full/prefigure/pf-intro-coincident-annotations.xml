@@ -1,0 +1,79 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-intro-coincident-figure" speech2="Tiga garis pada bidang yang memiliki titik potong bersama">
+      <grouped>pf-intro-coincident-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-intro-coincident-grid-axes</active>
+        <active>pf-intro-coincident-line1</active>
+        <active>pf-intro-coincident-line2</active>
+        <active>pf-intro-coincident-line3</active>
+        <active>pf-intro-coincident-point</active>
+      </children>
+      <components>
+        <active>pf-intro-coincident-grid-axes</active>
+        <active>pf-intro-coincident-line1</active>
+        <active>pf-intro-coincident-line2</active>
+        <active>pf-intro-coincident-line3</active>
+        <active>pf-intro-coincident-point</active>
+      </components>
+    </annotation>
+    <annotation id="pf-intro-coincident-grid-axes" speech2="The coordinate grid and axes">
+      <grouped>pf-intro-coincident-grid-axes</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-intro-coincident-grid</active>
+        <active>pf-intro-coincident-axes</active>
+      </children>
+      <components>
+        <active>pf-intro-coincident-grid</active>
+        <active>pf-intro-coincident-axes</active>
+      </components>
+      <parents>
+        <grouped>pf-intro-coincident-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-intro-coincident-grid" speech2="The coordinate grid">
+      <active>pf-intro-coincident-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-intro-coincident-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-intro-coincident-axes" speech2="The coordinate axes">
+      <active>pf-intro-coincident-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-intro-coincident-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-intro-coincident-line1" speech2="Garis pertama melalui titik dengan x sama dengan nol dan y sama dengan negatif satu serta memiliki gradien satu">
+      <active>pf-intro-coincident-line1</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-intro-coincident-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-intro-coincident-line2" speech2="Garis kedua melalui titik asal dan memiliki gradien satu per dua">
+      <active>pf-intro-coincident-line2</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-intro-coincident-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-intro-coincident-line3" speech2="Garis ketiga melalui titik dengan x sama dengan nol dan y sama dengan tiga serta memiliki gradien negatif satu.">
+      <active>pf-intro-coincident-line3</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-intro-coincident-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-intro-coincident-point" speech2="Ketiga garis melalui titik ini.">
+      <active>pf-intro-coincident-point</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-intro-coincident-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

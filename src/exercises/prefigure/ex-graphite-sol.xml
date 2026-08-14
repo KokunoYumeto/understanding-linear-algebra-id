@@ -33,9 +33,9 @@
     <point at="0" p="(0,0)" size="10" fill="yellow"/>
     <label at="0-label" anchor="(0,0)" alignment="c">0</label>
 
-    <label anchor="v1" alignment="c">i</label>
-    <label anchor="v2" alignment="c">ii</label>
-    <label anchor="2*v1+v2" alignment="c">iii</label>
+    <label at="i-label" anchor="v1" alignment="c">i</label>
+    <label at="ii-label" anchor="v2" alignment="c">ii</label>
+    <label at="iii-label" anchor="2*v1+v2" alignment="c">iii</label>
 
     <point at="C" p="v1+v2" size="10" fill="lightgray"/>
     <label at="C-label" anchor="v1+v2" alignment="c">C</label>
@@ -49,5 +49,19 @@
       <label at="1-label" anchor="(0,0)" alignment="c">1</label>
     </transform>
   </coordinates>
+
+  <annotations text="Kisi atom grafit dengan satu segi enam kuning yang titik asalnya berlabel nol, tiga titik sudut awal berlabel i, ii, dan iii, pusatnya berlabel C, serta segi enam lain yang ditranslasikan dan berlabel satu">
+    <annotation ref="v1" text="Vektor basis v satu"/>
+    <annotation ref="v2" text="Vektor basis v dua"/>
+    <annotation ref="atoms" text="Kisi segi enam yang merepresentasikan atom-atom grafit"/>
+    <annotation ref="origin" text="Enam titik sudut segi enam acuan yang diarsir kuning"/>
+    <annotation ref="0-label" text="Titik asal berlabel nol"/>
+    <annotation ref="i-label" text="Titik sudut pertama berlabel i"/>
+    <annotation ref="ii-label" text="Titik sudut kedua berlabel ii"/>
+    <annotation ref="iii-label" text="Titik sudut ketiga berlabel iii"/>
+    <annotation ref="C-label" text="Pusat segi enam berlabel C"/>
+    <annotation ref="translate" text="Enam titik sudut segi enam lain yang ditranslasikan"/>
+    <annotation ref="1-label" text="Segi enam yang ditranslasikan berlabel satu"/>
+  </annotations>
 
 </diagram>

@@ -6,20 +6,30 @@
     <grid at="grid"/>
     <axes at="axes" decorations="no"/>
     <definition>x=t(x)</definition>
-    <vector v="x" alignment="nw" stroke="blue">
+    <vector at="Ax" v="x" alignment="nw" stroke="blue">
       <m>A\xvec</m>
     </vector>
     <definition>x=t(x)</definition>
-    <vector v="x" alignment="sw" stroke="blue">
+    <vector at="A2x" v="x" alignment="sw" stroke="blue">
       <m>A^2\xvec</m>
     </vector>
     <definition>x=t(x)</definition>
-    <vector v="x" alignment="se" stroke="blue">
+    <vector at="A3x" v="x" alignment="se" stroke="blue">
       <m>A^3\xvec</m>
     </vector>
     <definition>x=t(x)</definition>
-    <vector v="x" alignment="ne" stroke="blue">
+    <vector at="A4x" v="x" alignment="ne" stroke="blue">
       <m>A^4\xvec</m>
     </vector>
   </coordinates>
+
+  <annotations text="Empat hasil berturut-turut dari perkalian vektor x dengan matriks A">
+    <annotation ref="grid" text="Kisi koordinat dengan jarak antargaris satu satuan">
+      <annotation ref="axes"/>
+    </annotation>
+    <annotation ref="Ax" text="Vektor A kali x mengarah ke atas dan memiliki panjang dua koma empat"/>
+    <annotation ref="A2x" text="Vektor A kuadrat kali x mengarah ke kiri dan memiliki panjang satu koma sembilan dua"/>
+    <annotation ref="A3x" text="Vektor A pangkat tiga kali x mengarah ke bawah dan memiliki panjang satu koma lima tiga enam"/>
+    <annotation ref="A4x" text="Vektor A pangkat empat kali x mengarah ke kanan dan memiliki panjang satu koma dua dua delapan delapan"/>
+  </annotations>
 </diagram>

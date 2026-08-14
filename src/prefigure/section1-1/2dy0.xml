@@ -7,10 +7,10 @@
           stroke="blue" thickness="3"/>
   </coordinates>
   
-  <annotations text="A set of two dimensional coordinate axes and the line y equals zero.">
+  <annotations text="Sepasang sumbu koordinat dua dimensi dan garis y sama dengan nol.">
     <annotation ref="axes"
-                text="The standard two dimensional coordinate axes labeled x and y"/>
+                text="Sumbu koordinat dua dimensi standar yang diberi label x dan y"/>
     <annotation ref="line"
-                text="The line defined by the equation y equals zero."/>
+                text="Garis yang didefinisikan oleh persamaan y sama dengan nol."/>
   </annotations>
 </diagram>

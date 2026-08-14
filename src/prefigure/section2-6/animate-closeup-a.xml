@@ -17,8 +17,8 @@
     </transform>
   </coordinates>
 
-  <annotations text="The character has been translated down by one unit">
+  <annotations text="Karakter telah ditranslasikan ke bawah sejauh satu satuan">
     <annotation ref="char"
-                text="The translated character"/>
+                text="Karakter hasil translasi"/>
   </annotations>
 </diagram>

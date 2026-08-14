@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <backmatter xml:id="backmatter" xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title>Back Matter</title>
+  <title>Bagian Akhir</title>
 
   <xi:include href="./sage-reference.xml" />
 
   <appendix xml:id="proteus-questions" component="proteus">
-    <title>Proteus questions</title>
+    <title>Pertanyaan PROTEUS</title>
     <list-of elements="inlineexercise" divisions="section" />
   </appendix>
 
   <index>
-    <title>Index</title>
+    <title>Indeks</title>
     <index-list />
   </index>
   <colophon>
     <p>
-      This book was authored in <pretext />.
+      Buku ini ditulis menggunakan <pretext />.
     </p>
   </colophon>
 

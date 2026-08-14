@@ -6,11 +6,11 @@
   <document-id component="proteus-id">ula-proteus</document-id>
   <document-id component="proteus-playground">ula-proteus-playground</document-id>
   <blurb shelf="Mathematics">
-    A open-access textbook to support a two-course sequence in linear
-    algebra that does not require calculus as a prerequisite.  The text
-    includes many activities designed to facilitate an active learning
-    environment, embedded Sage cells to develop
-    computational proficiency, and numerous realistic applications.
+    Buku teks akses terbuka untuk mendukung rangkaian dua mata kuliah aljabar
+    linear tanpa mensyaratkan kalkulus. Teks ini memuat banyak aktivitas yang
+    dirancang untuk memfasilitasi lingkungan pembelajaran aktif, sel Sage
+    tertanam untuk mengembangkan kecakapan komputasi, serta berbagai
+    penerapan realistis.
   </blurb>
   <macros>
     \newcommand{\avec}{{\mathbf a}}
@@ -82,7 +82,7 @@
     \newcommand{\basis}[2]{#1_1,#1_2,\ldots,#1_{#2}}
   </macros>
   <directories data="data"/>
-  <rename element="exploration">Preview Activity</rename>
-  <rename element="convention">Notation</rename>
+  <rename element="exploration">Aktivitas Pratinjau</rename>
+  <rename element="convention">Notasi</rename>
 
 </docinfo>

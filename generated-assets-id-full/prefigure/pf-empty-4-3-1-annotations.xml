@@ -1,0 +1,30 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-empty-4-3-1-figure" speech2="Kisi koordinat kosong beserta sumbu-sumbunya untuk menggambar grafik">
+      <grouped>pf-empty-4-3-1-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-empty-4-3-1-grid</active>
+        <active>pf-empty-4-3-1-axes</active>
+      </children>
+      <components>
+        <active>pf-empty-4-3-1-grid</active>
+        <active>pf-empty-4-3-1-axes</active>
+      </components>
+    </annotation>
+    <annotation id="pf-empty-4-3-1-grid" speech2="Kisi koordinat satu kali satu">
+      <active>pf-empty-4-3-1-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-empty-4-3-1-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-empty-4-3-1-axes" speech2="Sepasang sumbu koordinat">
+      <active>pf-empty-4-3-1-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-empty-4-3-1-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

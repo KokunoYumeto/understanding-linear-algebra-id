@@ -1,0 +1,70 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-diag-D-b-figure" speech2="Matriks diagonal D memetakan vektor basis standar e dua ke negatif e dua">
+      <grouped>pf-diag-D-b-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-diag-D-b-grid-axes</active>
+        <active>pf-diag-D-b-axes</active>
+        <active>pf-diag-D-b-e2</active>
+        <active>pf-diag-D-b-De2</active>
+      </children>
+      <components>
+        <active>pf-diag-D-b-grid-axes</active>
+        <active>pf-diag-D-b-axes</active>
+        <active>pf-diag-D-b-e2</active>
+        <active>pf-diag-D-b-De2</active>
+      </components>
+    </annotation>
+    <annotation id="pf-diag-D-b-grid-axes" speech2="The coordinate grid and axes">
+      <grouped>pf-diag-D-b-grid-axes</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-diag-D-b-grid</active>
+        <active>pf-diag-D-b-axes</active>
+      </children>
+      <components>
+        <active>pf-diag-D-b-grid</active>
+        <active>pf-diag-D-b-axes</active>
+      </components>
+      <parents>
+        <grouped>pf-diag-D-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-diag-D-b-grid" speech2="The coordinate grid">
+      <active>pf-diag-D-b-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-diag-D-b-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-diag-D-b-axes" speech2="The coordinate axes">
+      <active>pf-diag-D-b-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-diag-D-b-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-diag-D-b-axes" speech2="Kisi dan sumbu koordinat">
+      <active>pf-diag-D-b-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-diag-D-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-diag-D-b-e2" speech2="Vektor e dua berkomponen nol dan satu">
+      <active>pf-diag-D-b-e2</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-diag-D-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-diag-D-b-De2" speech2="Vektor D kali e dua berkomponen nol dan negatif satu">
+      <active>pf-diag-D-b-De2</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-diag-D-b-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

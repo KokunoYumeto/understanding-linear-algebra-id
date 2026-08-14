@@ -23,23 +23,23 @@
       <m>\vvec + \wvec</m>
     </vector>
   </coordinates>
-  <annotations text="A parallelogram formed by two vectors and their sum drawn as a diagonal of the parallelogram.">
+  <annotations text="Jajar genjang yang dibentuk oleh dua vektor, dengan jumlah kedua vektor digambar sebagai diagonalnya.">
     <annotation ref="sides-v"
-                text="Two sides of the parallelogram are formed by the vector v">
+                text="Dua sisi jajar genjang dibentuk oleh vektor v">
       <annotation ref="v"
-                  text="The vector v placed at the origin"/>
+                  text="Vektor v yang diletakkan di titik asal"/>
       <annotation ref="v-trans"
-                  text="The vector v placed at the tip of w"/>
+                  text="Vektor v yang diletakkan pada ujung w"/>
     </annotation>
     <annotation ref="sides-w"
-                text="Two sides of the parallelogram are formed by the vector w">
+                text="Dua sisi jajar genjang dibentuk oleh vektor w">
       <annotation ref="w"
-                  text="The vector w placed at the origin"/>
+                  text="Vektor w yang diletakkan di titik asal"/>
       <annotation ref="w-trans"
-                  text="The vector w placed at the tip of v"/>
+                  text="Vektor w yang diletakkan pada ujung v"/>
     </annotation>
     <annotation ref="sum"
-                text="The vector sum v plus w is a diagonal of the parallelogram"/>
+                text="Vektor hasil penjumlahan v dan w merupakan sebuah diagonal jajar genjang"/>
   </annotations>
       
 </diagram>

@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <frontmatter xml:id="frontmatter" xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title>Front Matter</title>
+  <title>Bagian Awal</title>
 
   <bibinfo>
     <author>
       <personname> David Austin </personname>
-      <department> Department of Mathematics </department>
+      <department> Departemen Matematika </department>
       <institution> Grand Valley State University </institution>
       <email> austind@gvsu.edu </email>
     </author>
 
-    <date> <today /> </date>
-
+    <date>14 Agustus 2026</date>
     <edition>
-      2026 Update
+      Pembaruan 2026
     </edition>
     <website>
       <url href="https://understandinglinearalgebra.org"
@@ -22,19 +21,18 @@
     <copyright>
       <year> 2026 </year>
       <holder>David Austin</holder>
-      <minilicense>CC BY 4.0 License</minilicense>
+      <minilicense>Lisensi CC BY 4.0</minilicense>
       <shortlicense>
-	This work is licensed under a <url
+	Karya ini dilisensikan berdasarkan <url
 	href="http://creativecommons.org/licenses/by/4.0/"
-	visual="creativecommons.org">Creative
-	Commons Attribution 4.0 International License</url>.  
+	visual="creativecommons.org">Lisensi Creative Commons Atribusi 4.0
+	Internasional</url>.
 	<image source="images/license" width="25%">
-          <shortdescription>Creative Commons logo</shortdescription>
+          <shortdescription>Logo Creative Commons</shortdescription>
         </image>
       </shortlicense>
     </copyright>
   </bibinfo>
-
   <titlepage>
     <titlepage-items/>
   </titlepage>
@@ -43,71 +41,82 @@
     <colophon-items/>
   </colophon>
 
+  <preface xml:id="id-edition-notice">
+    <title>Tentang edisi ini</title>
+    <p>
+      Edisi ini merupakan terjemahan Bahasa Indonesia yang diproduksi dan
+      dipelihara secara independen melalui alur kerja AI berbasis sumber dari
+      revisi
+      <url href="https://github.com/davidaustinm/ula/tree/d60f8a2e7c78c1397b9690847e5a4f0d460c6bd3"
+           visual="d60f8a2e7c78c1397b9690847e5a4f0d460c6bd3"/>.
+      Penerjemahan dan rekayasa edisi merupakan perubahan terhadap karya asli.
+      Edisi ini tidak menyiratkan dukungan dari David Austin, Grand Valley
+      State University, LibreTexts, ataupun PreTeXt.
+    </p>
+    <p>
+      Identitas sumber, atribusi, lisensi, perubahan, keputusan komponen, dan
+      bukti pemeriksaan edisi dicatat dalam berkas kontrol yang menyertai
+      mirror ini.
+    </p>
+  </preface>
+
   <dedication>
     <p>
-      For Sam and Henry
+      Untuk Sam dan Henry
     </p>
   </dedication>
-
   <acknowledgement>
     <p>
-      Many people have supported and shaped this project.  First is my
-      colleague Matt Boelkins, whose <em><url
-      href="http://activecalculus.org">Active Calculus</url></em>
-      is a model for how an open textbook can encourage and facilitate
-      good pedagogy.  The debt that this book owes to Matt's cannot be
-      overstated.  In addition, he has provided a great deal of
-      editorial feedback on this text and improved it in
-      countless ways.  Over many, many years, I have valued Matt's
-      friendship and wise counsel.
+      Banyak orang telah mendukung dan membentuk proyek ini. Yang pertama
+      adalah kolega saya, Matt Boelkins, yang karyanya, <em><url
+      href="http://activecalculus.org">Active Calculus</url></em>,
+      menjadi teladan tentang bagaimana buku teks terbuka dapat mendorong dan
+      memfasilitasi pedagogi yang baik. Besarnya utang buku ini kepada karya
+      Matt tidak mungkin dilebih-lebihkan. Selain itu, ia telah memberikan
+      banyak sekali masukan editorial atas teks ini dan memperbaikinya dengan
+      cara yang tak terhitung jumlahnya. Selama bertahun-tahun, saya sangat
+      menghargai persahabatan dan nasihat bijaknya.
     </p>
-
     <p>
-      I could not imagine a more supportive environment than the
-      mathematics department at Grand Valley State University.  The
-      influence of my colleagues and their deep commitment to student
-      growth is embedded in every page of this book.  Conversations
-      about the teaching of linear algebra with Paul Fishback
-      have been especially helpful as has editorial feedback from
-      Lauren Keough and Lora Bailey.  I am
-      also grateful for a sabbatical leave in 2017 during which I
-      began this project.
+      Saya tidak dapat membayangkan lingkungan yang lebih mendukung daripada
+      Departemen Matematika di Grand Valley State University. Pengaruh para
+      kolega saya dan komitmen mendalam mereka terhadap perkembangan mahasiswa
+      tertanam pada setiap halaman buku ini. Percakapan tentang pengajaran
+      aljabar linear dengan Paul Fishback sangat membantu, demikian pula
+      masukan editorial dari Lauren Keough dan Lora Bailey. Saya juga
+      bersyukur atas cuti sabatikal pada 2017, ketika saya memulai proyek ini.
     </p>
-
     <p>
-      In addition to my colleagues, I am grateful for
-      the many students who have helped me grow as a teacher.
-      Thank you for your willingness to engage in this very human art
-      of learning and for sharing your experiences, frustrations, and
-      successes with me.
+      Selain kepada para kolega, saya berterima kasih kepada banyak mahasiswa
+      yang telah membantu saya berkembang sebagai pengajar. Terima kasih atas
+      kesediaan Anda untuk terlibat dalam seni belajar yang sangat manusiawi
+      ini dan untuk berbagi pengalaman, frustrasi, serta keberhasilan Anda
+      dengan saya.
     </p>
-
     <p>
-      The open textbook community that has grown around the <pretext/>
-      authoring and publishing system is a continual source of support
-      and inspiration.  The goal of providing all students with
-      high-quality, affordable textbooks is ambitious, but the
-      commitment of this passionate and dedicated group makes clear
-      that it is possible.  As part of that community, Mitch Keller
-      and Kathy Yoshiwara have read much of this book and provided
-      detailed and insightful editorial feedback.
+      Komunitas buku teks terbuka yang tumbuh di sekitar sistem penulisan dan
+      penerbitan <pretext/> terus menjadi sumber dukungan dan inspirasi.
+      Tujuan menyediakan buku teks bermutu tinggi dan terjangkau bagi semua
+      mahasiswa memang ambisius, tetapi komitmen kelompok yang penuh semangat
+      dan berdedikasi ini menunjukkan bahwa tujuan tersebut dapat dicapai.
+      Sebagai bagian dari komunitas itu, Mitch Keller dan Kathy Yoshiwara
+      telah membaca sebagian besar buku ini serta memberikan masukan editorial
+      yang terperinci dan tajam.
     </p>
-
     <p>
-      There coud be no better partners than Candice Price, Miloš
-      Savić, and their team at <url
+      Sulit membayangkan mitra yang lebih baik daripada Candice Price, Miloš
+      Savić, dan tim mereka di <url
       href="https://www.619wreath.com/">619 Wreath Publishing.</url>
-      Thank you for your support of this project and for everything
-      you do to further your mission to <q>foster creativity,
-      equity, and scholarship.</q>
+      Terima kasih atas dukungan Anda terhadap proyek ini dan atas segala yang
+      Anda lakukan untuk menjalankan misi <q>menumbuhkan kreativitas,
+      kesetaraan, dan keilmuan.</q>
     </p>
-
     <p>
-      Finally, a book is nothing without readers, and I am so thankful
-      for all the instructors, students, and self-learners who have
-      reached out with suggestions, comments, and questions.  Hearing
-      from those who are using the book gives meaning to this project,
-      so please know that your voice is always welcomed.
+      Akhirnya, sebuah buku tidak berarti apa-apa tanpa pembaca. Saya sangat
+      berterima kasih kepada semua pengajar, mahasiswa, dan pembelajar mandiri
+      yang telah menghubungi saya dengan saran, komentar, dan pertanyaan.
+      Mendengar dari mereka yang menggunakan buku ini memberi makna pada
+      proyek ini; karena itu, ketahuilah bahwa masukan Anda selalu saya sambut.
     </p>
   </acknowledgement>
 
@@ -115,4 +124,3 @@
   <xi:include href="./print-note.xml" />
 
 </frontmatter>
-

@@ -26,7 +26,7 @@
     </label>
   </transform>
 
-  <annotations text="A set of three dimensional coordinate axes labeled x, y, and z.">
+  <annotations text="Tiga sumbu koordinat dalam ruang tiga dimensi yang diberi label x, y, dan z.">
     <annotation ref="axes">
       <annotation ref="x-label"/>
       <annotation ref="y-label"/>

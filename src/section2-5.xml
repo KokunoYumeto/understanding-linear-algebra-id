@@ -4,108 +4,107 @@
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    Matrix transformations
+    Transformasi matriks
   </title>
 
   <introduction>
     <p>
-      The past few sections introduced us to matrix-vector
-      multiplication as a means of thinking geometrically about the
-      solutions to a linear system.  In particular, we rewrote a
-      linear system as a matrix equation <m>A\xvec = \bvec</m> and
-      developed the concepts of span and linear independence in
-      response to our
+      Beberapa bagian sebelumnya memperkenalkan perkalian matriks-vektor
+      sebagai sarana untuk memikirkan solusi sistem linear secara geometris.
+      Secara khusus, kita menuliskan kembali suatu sistem linear sebagai
+      persamaan matriks <m>A\xvec = \bvec</m> dan mengembangkan konsep
+      rentang serta kebebasan linear untuk menjawab
       <xref ref="fundamental-questions" text="custom">
-	two fundamental questions.
+	dua pertanyaan mendasar kita.
       </xref>
     </p>
 
     <p>
-      In this section, we will explore how matrix-vector
-      multiplication defines certain types of functions, which we call
-      <em> matrix transformations</em>, similar to those encountered
-      in previous algebra courses.  In particular, we will develop
-      some algebraic tools for thinking about matrix transformations
-      and look at some motivating examples.  In the next section, we
-      will see how matrix transformations describe important geometric
-      operations and how they are used in computer animation.
+      Dalam bagian ini, kita akan menyelidiki bagaimana perkalian
+      matriks-vektor mendefinisikan jenis fungsi tertentu, yang kita sebut
+      <em>transformasi matriks</em>, serupa dengan fungsi yang dijumpai dalam
+      mata kuliah aljabar sebelumnya. Secara khusus, kita akan mengembangkan
+      beberapa alat aljabar untuk memikirkan transformasi matriks dan melihat
+      beberapa contoh yang memotivasi. Dalam bagian berikutnya, kita akan
+      melihat bagaimana transformasi matriks mendeskripsikan operasi geometris
+      penting dan bagaimana transformasi tersebut digunakan dalam animasi
+      komputer.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration label="ula-preview-2-5">
       <introduction>
-        <p> We will begin by considering a more familiar situation;
-        namely, the function <m>f(x) = x^2</m>, which takes a real
-        number <m>x</m> as an input and produces its square <m>x^2</m>
-        as its output.
+        <p> Kita mulai dengan meninjau situasi yang lebih dikenal, yaitu
+        fungsi <m>f(x) = x^2</m>, yang menerima bilangan real <m>x</m>
+        sebagai masukan dan menghasilkan kuadratnya <m>x^2</m> sebagai
+        keluaran.
         </p>
       </introduction>
 
       <task label="ula-preview-2-5-a">
         <statement>
-	  <p> What is the value of <m>f(3)</m>? </p>
+	  <p> Berapakah nilai <m>f(3)</m>? </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
           <p><m>f(3) = 3^2 = 9</m>. </p>
         </answer>
         <solution>
-	  <p> We find <m>f(3) = 3^2 = 9</m>. </p>
+	  <p> Kita memperoleh <m>f(3) = 3^2 = 9</m>. </p>
         </solution>
       </task>
 
       <task label="ula-preview-2-5-b">
         <statement>
-	  <p> Can we solve the equation <m>f(x) = 4</m>?  If so, is
-	  the solution unique? </p>
+	  <p> Dapatkah kita menyelesaikan persamaan <m>f(x) = 4</m>? Jika
+	  dapat, apakah solusinya tunggal? </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
-          <p>There is not a unique solution.</p>
+          <p>Solusinya tidak tunggal.</p>
         </answer>
         <solution>
-	  <p> If <m>f(x)=x^2 = 4</m>, then <m>x = \pm2</m> so
-	  there is not a unique solution. </p>
+	  <p> Jika <m>f(x)=x^2 = 4</m>, maka <m>x = \pm2</m> sehingga
+	  solusinya tidak tunggal. </p>
         </solution>
       </task>
 
       <task label="ula-preview-2-5-c">
         <statement>
-	  <p> Can we solve the equation <m>f(x) = -10</m>?  If so, is
-	  the solution unique? </p>
+	  <p> Dapatkah kita menyelesaikan persamaan <m>f(x) = -10</m>? Jika
+	  dapat, apakah solusinya tunggal? </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
-          <p>There are no solutions.</p>
+          <p>Tidak ada solusi.</p>
         </answer>
         <solution>
-	  <p> There are no solutions to the equation
-	  <m>f(x)=x^2=-10</m>. </p>
+	  <p> Persamaan <m>f(x)=x^2=-10</m> tidak memiliki solusi. </p>
         </solution>
       </task>
 
       <task label="ula-preview-2-5-d"
             attachment="yes">
         <statement>
-	  <p> Sketch a graph of the function <m>f(x)=x^2</m> in
+	  <p> Buatlah sketsa grafik fungsi <m>f(x)=x^2</m> pada
 	  <xref ref="fig-graph-square"/>.</p>
 
 	  <figure xml:id="fig-graph-square">
 	    <caption>
-	      Graph the function <m>f(x)=x^2</m> above.
+	      Gambarkan fungsi <m>f(x)=x^2</m> di atas.
 	    </caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and set of axes.
+                Kisi koordinat dan sepasang sumbu.
               </shortdescription>
               <description>
-                <p>A <m>1\times1</m> coordinate grid and a set of
-                labelled axes.  Both the horizontal and vertical
-                ranges of the viewing window are from <m>-4</m> to
-                <m>4</m>.</p>
+                <p>Kisi koordinat dengan setiap petak berukuran
+                <m>1\times1</m> satuan dan sepasang sumbu berlabel.
+                Rentang horizontal maupun vertikal
+                jendela tampilan adalah dari <m>-4</m> hingga <m>4</m>.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-empty-4-2-5-1">
@@ -113,21 +112,39 @@
               </prefigure>
             </image>
 	  </figure>
-          <p component="rs-preview">You can scan your graph and attach
-          it below.
+          <p component="rs-preview">Anda dapat memindai grafik Anda dan
+          melampirkannya di bawah ini.
           </p>
         </statement>
         <response component="rs-preview"/>
-        <answer>
+	<answer>
 	  <image width="50%">
+            <shortdescription>
+              Grafik parabola y sama dengan x kuadrat.
+            </shortdescription>
+            <description>
+              <p>Grafik fungsi <m>y=x^2</m> berpuncak di
+              <m>(0,0)</m>, membuka ke atas, serta melalui
+              <m>(-2,4)</m>, <m>(-1,1)</m>, <m>(1,1)</m>, dan
+              <m>(2,4)</m>.</p>
+            </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-graph-x-squared-ans">
               <xi:include href="prefigure/section2-5/ex-graph-x-squared.xml"/>
             </prefigure>
           </image>
         </answer>
-        <solution>
+	<solution>
 	  <image width="50%">
+            <shortdescription>
+              Grafik parabola y sama dengan x kuadrat.
+            </shortdescription>
+            <description>
+              <p>Grafik fungsi <m>y=x^2</m> berpuncak di
+              <m>(0,0)</m>, membuka ke atas, serta melalui
+              <m>(-2,4)</m>, <m>(-1,1)</m>, <m>(1,1)</m>, dan
+              <m>(2,4)</m>.</p>
+            </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-graph-x-squared">
               <xi:include href="prefigure/section2-5/ex-graph-x-squared.xml"/>
@@ -139,27 +156,26 @@
       <task label="ula-preview-2-5-e">
         <statement>
 	  <p>
-	    We will now consider functions having the form
-	    <m>g(x)=mx</m>.  Draw a graph of the function
-	    <m>g(x) = 2x</m> on the left in <xref
+	    Sekarang kita akan meninjau fungsi yang berbentuk
+	    <m>g(x)=mx</m>. Gambarkan grafik fungsi <m>g(x) = 2x</m>
+	    di sebelah kiri dalam <xref
 	    ref="fig-graph-linear" />.
           </p>
 
 	  <figure xml:id="fig-graph-linear">
 	    <caption>
-	      Graphs of the function <m>g(x)=2x</m> and <m>h(x) =
-	      -\frac13 x</m>.
+	      Grafik fungsi <m>g(x)=2x</m> dan <m>h(x) = -\frac13 x</m>.
 	    </caption>
 	    <sidebyside widths="45% 45%">
 	      <image>
                 <shortdescription>
-                  A coordinate grid and set of axes.
+                  Kisi koordinat dan sepasang sumbu.
                 </shortdescription>
                 <description>
-                  <p>A <m>1\times1</m> coordinate grid and a set of
-                  labelled axes.  Both the horizontal and vertical
-                  ranges of the viewing window are from <m>-4</m> to
-                  <m>4</m>.</p>
+                  <p>Kisi koordinat dengan setiap petak berukuran
+                  <m>1\times1</m> satuan dan sepasang sumbu berlabel.
+                  Rentang horizontal maupun vertikal
+                  jendela tampilan adalah dari <m>-4</m> hingga <m>4</m>.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-empty-4-2-5-2">
@@ -168,13 +184,13 @@
               </image>
 	      <image>
                 <shortdescription>
-                  A coordinate grid and set of axes.
+                  Kisi koordinat dan sepasang sumbu.
                 </shortdescription>
                 <description>
-                  <p>A <m>1\times1</m> coordinate grid and a set of
-                  labelled axes.  Both the horizontal and vertical
-                  ranges of the viewing window are from <m>-4</m> to
-                  <m>4</m>.</p>
+                  <p>Kisi koordinat dengan setiap petak berukuran
+                  <m>1\times1</m> satuan dan sepasang sumbu berlabel.
+                  Rentang horizontal maupun vertikal
+                  jendela tampilan adalah dari <m>-4</m> hingga <m>4</m>.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-empty-4-2-5-3">
@@ -184,20 +200,36 @@
 	    </sidebyside>
 	  </figure>
 
-          <p component="rs-preview">You will have a chance to upload
-          your response after completing the next part of this activity.
+          <p component="rs-preview">Anda akan memperoleh kesempatan untuk
+          mengunggah jawaban setelah menyelesaikan bagian berikutnya dari
+          aktivitas ini.
           </p>
         </statement>
         <answer>
-	  <p> The graph is shown on the left below.</p>
+	  <p> Grafiknya ditunjukkan di sebelah kiri di bawah ini.</p>
 	  <sidebyside widths="45% 45%">
 	    <image>
+              <shortdescription>
+                Grafik garis y sama dengan dua x.
+              </shortdescription>
+              <description>
+                <p>Grafik fungsi <m>y=2x</m> berupa garis yang
+                melalui <m>(0,0)</m> dan memiliki gradien <m>2</m>.</p>
+              </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-graph-2x-ans">
                 <xi:include href="prefigure/section2-5/ex-graph-2x.xml"/>
               </prefigure>
-            </image>
+	    </image>
 	    <image>
+              <shortdescription>
+                Grafik garis y sama dengan negatif sepertiga x.
+              </shortdescription>
+              <description>
+                <p>Grafik fungsi <m>y=-\frac13x</m> berupa garis yang
+                melalui <m>(0,0)</m> dan memiliki gradien
+                <m>-\frac13</m>.</p>
+              </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-graph-fracx-ans">
                 <xi:include href="prefigure/section2-5/ex-graph-fracx.xml"/>
@@ -206,15 +238,30 @@
 	  </sidebyside>
         </answer>
         <solution>
-	  <p> The graph is shown on the left below.</p>
+	  <p> Grafiknya ditunjukkan di sebelah kiri di bawah ini.</p>
 	  <sidebyside widths="45% 45%">
 	    <image>
+              <shortdescription>
+                Grafik garis y sama dengan dua x.
+              </shortdescription>
+              <description>
+                <p>Grafik fungsi <m>y=2x</m> berupa garis yang
+                melalui <m>(0,0)</m> dan memiliki gradien <m>2</m>.</p>
+              </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-graph-2x">
                 <xi:include href="prefigure/section2-5/ex-graph-2x.xml"/>
               </prefigure>
-            </image>
+	    </image>
 	    <image>
+              <shortdescription>
+                Grafik garis y sama dengan negatif sepertiga x.
+              </shortdescription>
+              <description>
+                <p>Grafik fungsi <m>y=-\frac13x</m> berupa garis yang
+                melalui <m>(0,0)</m> dan memiliki gradien
+                <m>-\frac13</m>.</p>
+              </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-graph-fracx">
                 <xi:include href="prefigure/section2-5/ex-graph-fracx.xml"/>
@@ -227,27 +274,27 @@
       <task label="ula-preview-2-5-f"
             attachment="yes">
         <statement>
-	  <p> Draw a graph of the function <m>h(x) = -\frac13 x</m>
-	  on the right of <xref ref="fig-graph-linear" />.  </p>
-          <p component="rs-preview">You can scan your graphs and attach
-          them below.
+	  <p> Gambarkan grafik fungsi <m>h(x) = -\frac13 x</m> di sebelah
+	  kanan dalam <xref ref="fig-graph-linear" />. </p>
+          <p component="rs-preview">Anda dapat memindai grafik-grafik Anda
+          dan melampirkannya di bawah ini.
           </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
-	  <p> The graph is shown on the right above. </p>
+	  <p> Grafiknya ditunjukkan di sebelah kanan di atas. </p>
         </answer>
         <solution>
-	  <p> The graph is shown on the right above. </p>
+	  <p> Grafiknya ditunjukkan di sebelah kanan di atas. </p>
         </solution>
       </task>
 
       <task label="ula-preview-2-5-g">
         <statement>
-	  <p> Remember that composing two functions means we use the
-	  output from one function as the input into the
-	  other; that is, <m>(g\circ h)(x) = g(h(x))</m>.  What function
-	  results from composing <m>(g\circ h)(x)</m>?
+	  <p> Ingat bahwa mengomposisikan dua fungsi berarti kita menggunakan
+	  keluaran satu fungsi sebagai masukan bagi fungsi lainnya; yaitu,
+	  <m>(g\circ h)(x) = g(h(x))</m>. Fungsi apakah yang dihasilkan oleh
+	  komposisi <m>(g\circ h)(x)</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
@@ -256,10 +303,10 @@
 	  g(-\frac13x)= -\frac23 x</m>.</p>
         </answer>
         <solution>
-	  <p> Composing the functions, we find that <m>g(h(x)) =
-	  g(-\frac13x)= -\frac23 x</m>.  We see that the composition
-	  is a new linear function whose slope is obtained by
-	  multiplying the slopes of <m>g</m> and <m>h</m>.
+	  <p> Dengan mengomposisikan fungsi-fungsi tersebut, kita memperoleh
+	  <m>g(h(x)) = g(-\frac13x)= -\frac23 x</m>. Kita melihat bahwa
+	  komposisi tersebut merupakan fungsi linear baru yang gradiennya
+	  diperoleh dengan mengalikan gradien <m>g</m> dan <m>h</m>.
 	  </p>
         </solution>
       </task>
@@ -267,14 +314,14 @@
       <task component="rs-preview">
         <query label="ula-preview-2-5-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin dengan materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -282,8 +329,8 @@
       <task component="rs-preview"
             label="ula-preview-2-5-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin dengan
+          materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -292,32 +339,31 @@
   </subsection>
 
   <subsection>
-    <title> Matrix transformations </title>
+    <title> Transformasi matriks </title>
 
     <p>
-      In the preview activity, we considered familiar linear
-      functions of a single variable, such as <m>g(x) = 2x</m>.
-      We construct a function like this by choosing a number <m>m</m>;
-      when given an input <m>x</m>, the output <m>g(x) = mx</m> is
-      formed by multiplying <m>x</m> by <m>m</m>.
+      Dalam aktivitas pratinjau, kita meninjau fungsi linear satu variabel
+      yang sudah dikenal, seperti <m>g(x) = 2x</m>. Kita membentuk fungsi
+      seperti ini dengan memilih suatu bilangan <m>m</m>; ketika diberi
+      masukan <m>x</m>, keluaran <m>g(x) = mx</m> dibentuk dengan mengalikan
+      <m>x</m> dengan <m>m</m>.
     </p>
 
     <p>
-      In this section, we will consider functions whose inputs are
-      vectors and whose outputs are vectors defined through
-      matrix-vector multiplication.  That is, if
-      <m>A</m> is a matrix and <m>\xvec</m> is a vector, 
-      the function <m>T(\xvec) = A\xvec</m> forms the product
-      <m>A\xvec</m> as its output.  Such a function is called a
-      matrix transformation.  
+      Dalam bagian ini, kita akan meninjau fungsi yang masukannya berupa
+      vektor dan keluarannya berupa vektor yang didefinisikan melalui
+      perkalian matriks-vektor. Artinya, jika <m>A</m> adalah matriks dan
+      <m>\xvec</m> adalah vektor, fungsi <m>T(\xvec) = A\xvec</m>
+      menghasilkan hasil kali <m>A\xvec</m> sebagai keluarannya. Fungsi
+      seperti ini disebut transformasi matriks.
     </p>
 
     <definition>
       <statement>
-	<p><idx> matrix transformation </idx>
-	  The <term> matrix transformation</term> associated to the
-	  matrix <m>A</m> is the function that assigns to the vector
-	  <m>\xvec</m> the vector <m>A\xvec</m>; that is,
+	<p><idx> transformasi matriks </idx>
+	  <term>Transformasi matriks</term> yang terkait dengan matriks
+	  <m>A</m> adalah fungsi yang memetakan vektor <m>\xvec</m> ke vektor
+	  <m>A\xvec</m>; yaitu,
 	  <m>T(\xvec) = A\xvec</m>.
 	</p>
       </statement>
@@ -326,15 +372,15 @@
     <example xml:id="example-matrix-to-mt">
       <statement>
 	<p>
-	  The matrix
+	  Matriks
 	  <m>A =
 	  \begin{bmatrix} 3 \amp -2 \\
 	  1 \amp 2 \\
 	  0 \amp 3
 	  \end{bmatrix}
 	  </m>
-	  defines a matrix transformation <m>T(\xvec) =
-	  A\xvec</m> in the following way:
+	  mendefinisikan transformasi matriks <m>T(\xvec) = A\xvec</m>
+	  dengan cara berikut:
 	  <md>
 	    T\left(\twovec{x_1}{x_2}\right) =
 	    \begin{bmatrix} 3 \amp -2 \\
@@ -346,15 +392,15 @@
 	  </md>
 	</p>
 	<p>
-	  Notice that the input to <m>T</m> is a two-dimensional
-	  vector <m>\twovec{x_1}{x_2}</m> and the output is a
-	  three-dimensional vector <m>\cthreevec{3x_1 - 2x_2}{x_1 +
-	  2x_2}{3x_2}</m>.  As a shorthand, we will write
+	  Perhatikan bahwa masukan bagi <m>T</m> adalah vektor berdimensi dua
+	  <m>\twovec{x_1}{x_2}</m> dan keluarannya adalah vektor berdimensi tiga
+	  <m>\cthreevec{3x_1 - 2x_2}{x_1 + 2x_2}{3x_2}</m>. Sebagai notasi
+	  ringkas, kita akan menuliskan
 	  <md>
 	    T:\real^2\to\real^3
 	  </md>
-	  to indicate that the inputs are two-dimensional vectors
-	  and the outputs are three-dimensional vectors.
+	  untuk menunjukkan bahwa masukannya berupa vektor berdimensi dua dan
+	  keluarannya berupa vektor berdimensi tiga.
 	</p>
       </statement>
     </example>
@@ -362,8 +408,8 @@
     <example xml:id="example-mt-to-matrix">
       <statement>
 	<p>
-	  Suppose we have a function <m>T:\real^3\to\real^2</m> that
-	  has the form
+	  Misalkan kita memiliki fungsi <m>T:\real^3\to\real^2</m> yang
+	  berbentuk
 	  <md>
 	    T\left(\threevec{x_1}{x_2}{x_3}\right) =
 	    \begin{bmatrix}
@@ -371,7 +417,7 @@
 	    x_1 + 2x_2 - x_3 \\
 	    \end{bmatrix}.
 	  </md>
-	  We may write
+	  Kita dapat menuliskan
 	  <md>
 	    \begin{aligned}
 	    T\left(\threevec{x_1}{x_2}{x_3}\right) 
@@ -393,8 +439,8 @@
 	    \threevec{x_1}{x_2}{x_3}.
 	    \end{aligned}
 	  </md>
-	  This shows that <m>T</m> is a matrix transformation
-	  <m>T(\xvec) = A\xvec</m> associated to the matrix
+	  Hal ini menunjukkan bahwa <m>T</m> merupakan transformasi matriks
+	  <m>T(\xvec) = A\xvec</m> yang terkait dengan matriks
 	  <m>A = 
 	  \begin{bmatrix}
 	  -4 \amp -1 \amp 2 \\
@@ -407,41 +453,41 @@
 
     <activity>
       <statement>
-	<p> In this activity, we will look at some examples of matrix
-	transformations. 
+	<p> Dalam aktivitas ini, kita akan melihat beberapa contoh transformasi
+	matriks.
 	<ol marker="a."> 
 	  <li><p>
-	    To begin, suppose that <m>A</m> is the matrix
+	    Sebagai permulaan, misalkan <m>A</m> adalah matriks berikut:
 	    <md>A = \left[\begin{array}{rr}
 	    2 \amp 1 \\
 	    1 \amp 2 \\
 	    \end{array}\right].
 	    </md>
-	    with associated matrix transformation <m>T(\xvec) =
-	    A\xvec</m>.
+	    Transformasi matriks terkait diberikan oleh
+	    <m>T(\xvec) = A\xvec</m>.
 
 	    <ol marker="1.">
-	      <li><p>What is
+	      <li><p>Berapakah
 	      <m>T\left(\twovec{1}{-2}\right)</m>?</p></li> 
 
-	      <li><p>What is
+	      <li><p>Berapakah
 	      <m>T\left(\twovec{1}{0}\right)</m>?</p></li> 
 
-	      <li><p>What is
+	      <li><p>Berapakah
 	      <m>T\left(\twovec{0}{1}\right)</m>?</p></li>
 
-	      <li><p> Is there a vector <m>\xvec</m> such that
+	      <li><p> Apakah terdapat vektor <m>\xvec</m> sedemikian sehingga
 	      <m>T(\xvec) = \twovec{3}{0}</m>? </p></li>
 
 	      <li><p>
-		Write <m>T\left(\twovec xy\right)</m> as a
-		two-dimensional vector.
+		Tuliskan <m>T\left(\twovec xy\right)</m> sebagai vektor
+		berdimensi dua.
 	      </p>
 	      </li>
 	    </ol></p>
 	  </li>
 
-	  <li> <p> Suppose that <m>T(\xvec) = A\xvec</m> where
+	  <li> <p> Misalkan <m>T(\xvec) = A\xvec</m>, dengan
 	  <md>
 	    A=\left[\begin{array}{rrrr}
 	    3 \amp 3 \amp -2 \amp 1 \\
@@ -450,37 +496,36 @@
 	    \end{array}\right]
 	    </md>.
 	    <ol marker="1.">  
-	      <li><p> What is the dimension of the vectors
-	      <m>\xvec</m> that are inputs for <m>T</m>?  </p></li>
+	      <li><p> Berapa dimensi vektor <m>\xvec</m> yang menjadi
+	      masukan bagi <m>T</m>? </p></li>
 
-	      <li><p> What is the dimension of the vectors
-	      <m>T(\xvec)=A\xvec</m> that are outputs? </p></li>
+	      <li><p> Berapa dimensi vektor <m>T(\xvec)=A\xvec</m> yang
+	      menjadi keluaran? </p></li>
 
-	      <li><p> If we describe this transformation as
-	      <m>T:\real^n\to\real^m</m>, what are the values of
-	      <m>n</m> and <m>m</m> and how do they relate to the
-	      shape of <m>A</m>? </p></li>
+	      <li><p> Jika transformasi ini kita deskripsikan sebagai
+	      <m>T:\real^n\to\real^m</m>, berapakah nilai <m>n</m> dan
+	      <m>m</m>, serta bagaimana keduanya berkaitan dengan ukuran
+	      <m>A</m>? </p></li>
 
-	      <li><p> Describe the vectors <m>\xvec</m> for which
+	      <li><p> Deskripsikan vektor-vektor <m>\xvec</m> yang memenuhi
 	      <m>T(\xvec) = \zerovec</m>. </p></li>
 	  </ol></p></li>
 
-	  <li><p> If <m>A</m> is the matrix
+	  <li><p> Jika <m>A</m> adalah matriks
 	  <m>A=\left[\begin{array}{rr} \vvec_1 \amp \vvec_2
 	  \end{array}\right]</m>,
-	  what is <m>T\left(\twovec10\right)</m> in terms of the
-	  vectors <m>\vvec_1</m> and <m>\vvec_2</m>?
-	  What about
+	  nyatakan <m>T\left(\twovec10\right)</m> dalam bentuk
+	  <m>\vvec_1</m> dan <m>\vvec_2</m>. Bagaimana dengan
 	  <m>T\left(\twovec{0}{1}\right)</m>?
 	  </p></li>
 
-	  <li><p> Suppose that <m>A</m> is a <m>3\times 2</m> matrix
-	  and that <m>T(\xvec)=A\xvec</m>.  If
+	  <li><p> Misalkan <m>A</m> adalah matriks <m>3\times 2</m> dan
+	  <m>T(\xvec)=A\xvec</m>. Jika
 	  <md>
 	    T\left(\twovec{1}{0}\right) = \threevec{3}{-1}{1},
 	    T\left(\twovec{0}{1}\right) = \threevec{2}{2}{-1}
 	    </md>,
-	    what is the matrix <m>A</m>?
+	    tentukan matriks <m>A</m>.
 	  </p></li>
 
 	</ol></p>
@@ -488,8 +533,8 @@
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> If <m>A = \left[\begin{array}{rr} 2 \amp 1 \\
-	  1 \amp 2 \end{array}\right]</m>, then
+	  <li><p> Jika <m>A = \left[\begin{array}{rr} 2 \amp 1 \\
+	  1 \amp 2 \end{array}\right]</m>, maka
 	  <ol marker="1.">
 	    <li><p> <m>T\left(\twovec{1}{-2}\right) =
 	    A\twovec{1}{-2} = \twovec{0}{-3}</m>.
@@ -503,19 +548,19 @@
 	    A\twovec{0}{1} = \twovec{1}{2}</m>.
 	    </p></li>
 
-	    <li><p> <m>T\left(\twovec xy\right) =
-	    \twovec{2x+y}{x+2y}</m>.
+	    <li><p> Kita mencari vektor <m>\xvec</m> sedemikian sehingga
+	    <m>T(\xvec) = A\xvec=\twovec{3}{0}</m>. Dengan menyelesaikan
+	    persamaan ini, kita memperoleh solusi tunggal
+	    <m>\xvec=\twovec{2}{-1}</m>.
 	    </p></li>
 
-	    <li><p> We seek a vector <m>\xvec</m> such that
-	    <m>T(\xvec) = A\xvec=\twovec{3}{0}</m>.  We can solve
-	    this equation to find the unique solution
-	    <m>\xvec=\twovec{2}{-1}</m>.
+	    <li><p> <m>T\left(\twovec xy\right) =
+	    \twovec{2x+y}{x+2y}</m>.
 	    </p></li>
 	  </ol>
 	  </p></li>
 
-	  <li><p> Now if
+	  <li><p> Selanjutnya, jika
 	  <md>
 	    A=\left[\begin{array}{rrrr}
 	    3 \amp 3 \amp -2 \amp 1 \\
@@ -523,33 +568,33 @@
 	    -2 \amp 1 \amp 4 \amp -4
 	    \end{array}\right]\text{,}
 	  </md>
-	  the matrix has dimensions <m>3\times4</m>.
+	  matriks tersebut berukuran <m>3\times4</m>.
 	  <ol marker="1.">
-	    <li><p> <m>\xvec</m> must be a four-dimensional
-	    vector. </p></li>
+	    <li><p> <m>\xvec</m> harus berupa vektor berdimensi empat.
+	    </p></li>
 
-	    <li><p> <m>A\xvec</m> must be a three-dimensional
-	    vector. </p></li>
+	    <li><p> <m>A\xvec</m> harus berupa vektor berdimensi tiga.
+	    </p></li>
 
-	    <li><p> For this matrix, we have
-	    <m>T:\real^4\to\real^3</m>.  In general, if <m>A</m>
-	    is an <m>m\times n</m> matrix,
+	    <li><p> Untuk matriks ini, kita memiliki
+	    <m>T:\real^4\to\real^3</m>. Secara umum, jika <m>A</m>
+	    adalah matriks <m>m\times n</m>, maka
 	    <m>T:\real^n\to\real^m</m>.
 	    </p></li>
 
-	    <li><p> If we solve the homogeneous equation
-	    <m>A\xvec=\zerovec</m>, we find that
+	    <li><p> Jika kita menyelesaikan persamaan homogen
+	    <m>A\xvec=\zerovec</m>, kita memperoleh
 	    <m>\xvec=x_4\fourvec{-3}{2}{-1}{1}</m>.
 	    </p></li>
 	  </ol>
 	  </p></li>
 
-	  <li><p> <m>T\left(\twovec{1}{0}\right) = \vvec_1</m>, the
-	  first column of the matrix.  Similarly,
-	  <m>T\left(\twovec{0}{1}\right)</m> gives the second column
-	  of the matrix.  </p></li>
+	  <li><p> <m>T\left(\twovec{1}{0}\right) = \vvec_1</m>, yaitu
+	  kolom pertama matriks. Demikian pula,
+	  <m>T\left(\twovec{0}{1}\right)</m> menghasilkan kolom kedua
+	  matriks. </p></li>
 
-	  <li><p> The matrix is
+	  <li><p> Matriksnya adalah
 	  <m>A=\left[
 	  \begin{array}{rr}
 	  3 \amp 2 \\
@@ -564,35 +609,32 @@
     </activity>
 
     <p>
-      Let's discuss a few of the issues that appear in this
-      activity.  First, notice that the shape of the matrix <m>A</m>
-      and the dimension of the input vector <m>\xvec</m> must be
-      compatible if the product <m>A\xvec</m> is to be defined.  In
-      particular, if <m>A</m> is an <m>m\times n</m> matrix,
-      <m>\xvec</m> needs to be an <m>n</m>-dimensional vector, and
-      the resulting product <m>A\xvec</m> will be an
-      <m>m</m>-dimensional vector.  For the associated matrix
-      transformation, we
-      therefore write <m>T:\real^n\to\real^m</m> meaning <m>T</m>
-      takes vectors in <m>\real^n</m> as inputs and produces vectors
-      in <m>\real^m</m> as outputs.  For instance, if
+      Mari kita bahas beberapa persoalan yang muncul dalam aktivitas ini.
+      Pertama, perhatikan bahwa ukuran matriks <m>A</m> dan dimensi vektor
+      masukan <m>\xvec</m> harus bersesuaian agar hasil kali
+      <m>A\xvec</m> terdefinisi. Secara khusus, jika <m>A</m> adalah matriks
+      <m>m\times n</m>, maka <m>\xvec</m> harus berupa vektor berdimensi
+      <m>n</m>, dan hasil kali <m>A\xvec</m> berupa vektor berdimensi
+      <m>m</m>. Oleh karena itu, untuk transformasi matriks terkait, kita
+      menuliskan <m>T:\real^n\to\real^m</m>, yang berarti <m>T</m>
+      menerima vektor dalam <m>\real^n</m> sebagai masukan dan menghasilkan
+      vektor dalam <m>\real^m</m> sebagai keluaran. Sebagai contoh, jika
       <md>
 	A=\left[\begin{array}{rrrr}
 	4 \amp 0 \amp -3 \amp 2 \\
 	0 \amp 1 \amp 3 \amp 1 \\
 	\end{array}\right]
 	</md>,
-	then <m>T:\real^4\to\real^2</m>.
+	maka <m>T:\real^4\to\real^2</m>.
     </p>
 
     <p>
-      Second, we can often reconstruct the matrix <m>A</m> if we
-      only know some output values from its associated linear
-      transformation <m>T</m> by remembering that matrix-vector
-      multiplication constructs linear combinations.
-      For instance, if <m>A</m> is an
-      <m>m\times2</m> matrix <m>A=\left[\begin{array}{rr} \vvec_1
-      \amp \vvec_2 \end{array}\right]</m>, then
+      Kedua, kita sering dapat merekonstruksi matriks <m>A</m> hanya dengan
+      mengetahui beberapa nilai keluaran transformasi matriks terkait
+      <m>T</m>, dengan mengingat bahwa perkalian matriks-vektor membentuk
+      kombinasi linear. Sebagai contoh, jika <m>A</m> adalah matriks
+      <m>m\times2</m>, <m>A=\left[\begin{array}{rr} \vvec_1
+      \amp \vvec_2 \end{array}\right]</m>, maka
       <md>
 	T\left(\twovec{1}{0}\right) =
 	\left[\begin{array}{rr}
@@ -600,15 +642,15 @@
 	\end{array}\right]\twovec{1}{0} = 1\vvec_1 + 0\vvec_2 =
 	\vvec_1
 	</md>.
-	That is, we can find the first column of <m>A</m> by
-	evaluating <m>T\left(\twovec{1}{0}\right)</m>.  Similarly,
-	the second column of <m>A</m> is found by evaluating
+	Artinya, kita dapat menemukan kolom pertama <m>A</m> dengan
+	menghitung <m>T\left(\twovec{1}{0}\right)</m>. Demikian pula,
+	kolom kedua <m>A</m> ditemukan dengan menghitung
 	<m>T\left(\twovec{0}{1}\right)</m>. 
     </p>
 
     <p>
-      More generally, we will write the columns of the <m>n\times
-      n</m> identity matrix as
+      Secara lebih umum, kita akan menuliskan kolom-kolom matriks identitas
+      <m>n\times n</m> sebagai
       <md>
 	\evec_1 = \left[\begin{array}{c}
 	1 \\ 0 \\ \vdots \\ 0 \end{array}\right],~~~
@@ -618,24 +660,23 @@
 	\evec_n = \left[\begin{array}{c}
 	0 \\ 0 \\ \vdots \\ 1 \end{array}\right]
       </md>
-      so that
+      sehingga
       <md>
 	T(\evec_j) = \left[\begin{array}{rrrr}
 	\vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_n
 	\end{array}\right]
 	~\evec_j = \vvec_j
 	</md>.
-	This means that the <m>j^{th}</m> column of <m>A</m> is found
-	by evaluating <m>T(\evec_j)</m>.  We record this fact in the
-	following proposition.
+	Ini berarti bahwa kolom ke-<m>j</m> dari <m>A</m> ditemukan dengan
+	menghitung <m>T(\evec_j)</m>. Kita mencatat fakta ini dalam proposisi
+	berikut.
     </p>
 
     <proposition xml:id="prop-linear-trans-columns">
       <statement>
-	<p> If <m>T:\real^n\to\real^m</m> is a matrix
-	transformation given by <m>T(\xvec) = A\xvec</m>,
-	then the matrix <m>A</m> has columns <m>T(\evec_j)</m>;
-	that is,
+	<p> Jika <m>T:\real^n\to\real^m</m> adalah transformasi matriks yang
+	diberikan oleh <m>T(\xvec) = A\xvec</m>, maka kolom-kolom matriks
+	<m>A</m> adalah <m>T(\evec_j)</m>; yaitu,
 	<md>
 	  A = \left[\begin{array}{rrrr}
 	  T(\evec_1) \amp T(\evec_2) \amp \cdots \amp T(\evec_n)
@@ -648,35 +689,34 @@
     <activity xml:id="activity-mt-intro">
       <statement>
 	<p>
-	  Let's look at some examples and apply these observations.
+	  Mari kita lihat beberapa contoh dan terapkan pengamatan-pengamatan ini.
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		To begin, suppose that <m>T</m> is the matrix
-		transformation that takes a two-dimensional vector
-		<m>\xvec</m> as an input and outputs
-		<m>T(\xvec)</m>, the two-dimensional vector
-		obtained by rotating <m>\xvec</m> counterclockwise by
-		<m>90^\circ</m>, as shown in <xref
+		Sebagai permulaan, misalkan <m>T</m> adalah transformasi matriks
+		yang menerima vektor berdimensi dua <m>\xvec</m> sebagai masukan
+		dan menghasilkan <m>T(\xvec)</m>, yaitu vektor berdimensi dua
+		yang diperoleh dengan memutar <m>\xvec</m> sebesar
+		<m>90^\circ</m> berlawanan arah jarum jam, seperti ditunjukkan
+		dalam <xref
 		ref="fig-mt-rotate"/>.
 	      </p>
 	      <figure xml:id="fig-mt-rotate">
 		<caption>
-		  The matrix transformation <m>T</m> takes
-		  two-dimensional vectors on the left and rotates
-		  them by <m>90^\circ</m> counterclockwise into the
-		  vectors on the right.
+		  Transformasi matriks <m>T</m> menerima vektor berdimensi dua
+		  di sebelah kiri dan memutarnya sebesar <m>90^\circ</m>
+		  berlawanan arah jarum jam menjadi vektor di sebelah kanan.
 		</caption>
 		<sidebyside widths="45% 45%" margins="2% 2%">
 		  <image>
                     <shortdescription>
-                      Three two dimensional vectors
+                      Tiga vektor berdimensi dua
                     </shortdescription>
                     <description>
-                      <p>The standard two dimensional basis vectors
-                      <m>\evec_1=\twovec10</m> and
-                      <m>\evec_2=\twovec01</m> along with a third
-                      vector <m>\vvec=\twovec{-2}{-1}=-2\evec_1 -
+                      <p>Vektor basis standar berdimensi dua
+                      <m>\evec_1=\twovec10</m> dan
+                      <m>\evec_2=\twovec01</m>, bersama vektor ketiga
+                      <m>\vvec=\twovec{-2}{-1}=-2\evec_1 -
                       \evec_2</m>.
                       </p>
                     </description>
@@ -687,21 +727,19 @@
                   </image>
 		  <image>
                     <shortdescription>
-                      Three two dimensional vectors obtained by
-                      rotating the vectors in the previous figure.
+                      Tiga vektor berdimensi dua yang diperoleh dengan
+                      memutar vektor-vektor pada gambar sebelumnya.
                     </shortdescription>
                     <description>
-                      <p>The three vectors, <m>\evec_1</m>,
-                      <m>\evec_2</m>, and <m>\vvec</m>, from the
-                      previous diagram
-                      have been rotated counterclockwise through
-                      <m>90^\circ</m> by the matrix transformation
-                      <m>T</m>.  The vector <m>T(\evec_1)</m> points
-                      up the positive vertical axis while
-                      <m>T(\evec_2)</m> points horizontally to the
-                      left.  The vector <m>\vvec=\twovec{-2}{-1}</m>
-                      has also been rotated into <m>T(\vvec)</m>,
-                      which demonstrates that
+                      <p>Ketiga vektor <m>\evec_1</m>, <m>\evec_2</m>,
+                      dan <m>\vvec</m> dari diagram sebelumnya telah
+                      diputar sebesar <m>90^\circ</m> berlawanan arah
+                      jarum jam oleh transformasi matriks <m>T</m>.
+                      Vektor <m>T(\evec_1)</m> mengarah ke atas sepanjang
+                      sumbu vertikal positif, sedangkan
+                      <m>T(\evec_2)</m> mengarah mendatar ke kiri. Vektor
+                      <m>\vvec=\twovec{-2}{-1}</m> juga telah diputar
+                      menjadi <m>T(\vvec)</m>, yang menunjukkan bahwa
                       <md>
                         T(\vvec) = T(-2\evec_1-\evec_2) =
                         -2T(\evec_1)-T(\evec_2)
@@ -716,37 +754,37 @@
 		</sidebyside>
 	      </figure>
 	      <p>
-		We will see in the next section that many geometric
-		operations like this one can be performed by matrix
-		transformations. 
+		Dalam bagian berikutnya, kita akan melihat bahwa banyak operasi
+		geometris seperti ini dapat dilakukan oleh transformasi matriks.
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      If we write <m>T:\real^n\to\real^m</m>, what are the
-		      values of <m>m</m> and <m>n</m>, and what is the 
-		      shape of the associated matrix <m>A</m>?
+		      Jika kita menuliskan <m>T:\real^n\to\real^m</m>, berapakah
+		      nilai <m>m</m> dan <m>n</m>, serta berapakah ukuran matriks
+		      terkait <m>A</m>?
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Determine the matrix <m>A</m> 
-		      by applying <xref ref="prop-linear-trans-columns"/>.
+		      Tentukan matriks <m>A</m> dengan menerapkan
+		      <xref ref="prop-linear-trans-columns"/>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      If <m>\vvec=\twovec{-2}{-1}</m> as shown on the left
-		      in <xref ref="fig-mt-rotate"/>, use your matrix to
-		      determine <m>T(\vvec)</m> and verify that it agrees
-		      with that shown on the right of <xref
+		      Jika <m>\vvec=\twovec{-2}{-1}</m> seperti ditunjukkan di
+		      sebelah kiri dalam <xref ref="fig-mt-rotate"/>, gunakan
+		      matriks Anda untuk menentukan <m>T(\vvec)</m> dan pastikan
+		      bahwa hasilnya sesuai dengan yang ditunjukkan di sebelah
+		      kanan dalam <xref
 		      ref="fig-mt-rotate"/>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      If <m>\xvec=\twovec xy</m>, determine the vector
-		      <m>T(\xvec)</m> obtained by rotating <m>\xvec</m>
-		      counterclockwise by <m>90^\circ</m>.
+		      Jika <m>\xvec=\twovec xy</m>, tentukan vektor
+		      <m>T(\xvec)</m> yang diperoleh dengan memutar <m>\xvec</m>
+		      sebesar <m>90^\circ</m> berlawanan arah jarum jam.
 		    </p>
 		  </li>
 		</ol>
@@ -754,63 +792,59 @@
 	    </li>
 	    <li>
 	      <p>
-		Suppose that we work for a company that makes baked
-		goods, including cakes, doughnuts, and eclairs.  The
-		company operates two bakeries, Bakery 1 and Bakery
-		2.  In one hour of operation,
+		Misalkan kita bekerja untuk perusahaan yang membuat produk
+		panggang, termasuk kue, donat, dan eclair. Perusahaan tersebut
+		mengoperasikan dua toko roti, Toko Roti 1 dan Toko Roti 2.
+		Dalam satu jam operasi,
 		<ul>
-		  <li><p> Bakery 1 produces 10 cakes, 50 doughnuts,
-		  and 30 eclairs. </p></li>
+		  <li><p> Toko Roti 1 menghasilkan 10 kue, 50 donat,
+		  dan 30 eclair. </p></li>
 		  
-		  <li><p> Bakery 2 produces 20 cakes, 30 doughnuts,
-		  and 30 eclairs. </p></li>
+		  <li><p> Toko Roti 2 menghasilkan 20 kue, 30 donat,
+		  dan 30 eclair. </p></li>
 		</ul>
-		If Bakery 1 operates for <m>x_1</m> hours and
-		Bakery 2 for <m>x_2</m> hours, we will use the
-		vector <m>\xvec=\twovec{x_1}{x_2}</m> to describe
-		the operation of the two bakeries.
+		Jika Toko Roti 1 beroperasi selama <m>x_1</m> jam dan Toko Roti 2
+		selama <m>x_2</m> jam, kita akan menggunakan vektor
+		<m>\xvec=\twovec{x_1}{x_2}</m> untuk mendeskripsikan operasi
+		kedua toko roti tersebut.
 	      </p>
 	      <p>
-		We would like to describe a matrix transformation
-		<m>T</m> where <m>\xvec</m> describes the number of
-		hours the bakeries operate and <m>T(\xvec)</m>
-		describes the total number of cakes, doughnuts, and
-		eclairs produced.  That is,
-		<m>T(\xvec) = \threevec{y_1}{y_2}{y_3}</m> where
-		<m>y_1</m> is the number of cakes, <m>y_2</m> is the
-		number of doughnuts, and <m>y_3</m> is the number of
-		eclairs produced.
+		Kita ingin mendeskripsikan transformasi matriks <m>T</m>, dengan
+		<m>\xvec</m> menyatakan jumlah jam operasi kedua toko roti dan
+		<m>T(\xvec)</m> menyatakan jumlah keseluruhan kue, donat, serta
+		eclair yang dihasilkan. Artinya,
+		<m>T(\xvec) = \threevec{y_1}{y_2}{y_3}</m>, dengan <m>y_1</m>
+		menyatakan jumlah kue, <m>y_2</m> jumlah donat, dan <m>y_3</m>
+		jumlah eclair yang dihasilkan.
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      If <m>T:\real^n\to\real^m</m>, what are the
-		      values of <m>m</m> and <m>n</m>, and what is
-		      the shape of the associated matrix <m>A</m>?
+		      Jika <m>T:\real^n\to\real^m</m>, berapakah nilai
+		      <m>m</m> dan <m>n</m>, serta berapakah ukuran matriks terkait
+		      <m>A</m>?
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      We can determine the matrix <m>A</m> using 
-		      <xref ref="prop-linear-trans-columns"/>.  For
-		      instance, <m>T\left(\twovec10\right)</m> will
-		      describe the number of cakes, doughnuts, and
-		      eclairs produced when Bakery 1 operates for
-		      one hour and Bakery 2 sits idle.  What is this
-		      vector?
+		      Kita dapat menentukan matriks <m>A</m> menggunakan
+		      <xref ref="prop-linear-trans-columns"/>. Sebagai contoh,
+		      <m>T\left(\twovec10\right)</m> akan mendeskripsikan jumlah
+		      kue, donat, dan eclair yang dihasilkan ketika Toko Roti 1
+		      beroperasi selama satu jam dan Toko Roti 2 tidak beroperasi.
+	      Tentukan vektor ini.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      In the same way, determine
-		      <m>T\left(\twovec01\right)</m>.  What is the
-		      matrix <m>A</m>?
+		      Dengan cara yang sama, tentukan
+	      <m>T\left(\twovec01\right)</m>. Tentukan matriks <m>A</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      If Bakery 1 operates for 120 hours and Bakery
-		      2 for 180 hours, what is the total number of
-		      cakes, doughnuts, and eclairs produced?
+		      Jika Toko Roti 1 beroperasi selama 120 jam dan Toko Roti 2
+		      selama 180 jam, berapakah jumlah keseluruhan kue, donat, dan
+		      eclair yang dihasilkan?
                     </p>
 		    <sage>
 		      <input>
@@ -819,18 +853,16 @@
 		  </li>
 		  <li>
 		    <p>
-		      Suppose that in one period of time, the
-		      company produces 5060 cakes, 14310 doughnuts,
-		      and 10470 eclairs.  How long did each bakery
-		      operate? 
+		      Misalkan dalam suatu periode waktu perusahaan menghasilkan
+		      5060 kue, 14310 donat, dan 10470 eclair. Berapa lama setiap
+		      toko roti beroperasi?
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Suppose that the company receives an order for
-		      a certain number of cakes, doughnuts, and
-		      eclairs.  Can you guarantee that you can fill
-		      the order without having leftovers?
+		      Misalkan perusahaan menerima pesanan untuk sejumlah kue,
+		      donat, dan eclair tertentu. Dapatkah Anda menjamin bahwa
+		      pesanan tersebut dapat dipenuhi tanpa menyisakan produk?
 		    </p>
 		  </li>
 		</ol>
@@ -847,20 +879,19 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      Since both the inputs and the outputs of
-		      <m>T</m> are two-dimensional, it follows that
-		      <m>T:\real^2\to\real^2</m> and that <m>A</m>
-		      is a <m>2\times2</m> matrix.
+		      Karena masukan maupun keluaran <m>T</m> berdimensi dua,
+		      diperoleh <m>T:\real^2\to\real^2</m> dan <m>A</m> merupakan
+		      matriks <m>2\times2</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Since
+		      Karena
 		      <md>
 			T\left(\twovec10\right) = \twovec01,~~~
 			T\left(\twovec01\right) = \twovec{-1}0,
 		      </md>
-		      we have <m>A=\begin{bmatrix}
+		      kita memperoleh <m>A=\begin{bmatrix}
 		      0 \amp -1 \\
 		      1 \amp 0 \\
 		      \end{bmatrix}</m>.
@@ -868,10 +899,9 @@
 		  </li>
 		  <li>
 		    <p>
-		      Multiplying <m>T(\vvec) = A\vvec =
-		      \twovec{1}{-2}</m>, 
-		      which agrees with the vector shown in the
-		      figure.
+		      Dengan mengalikan, diperoleh <m>T(\vvec) = A\vvec =
+		      \twovec{1}{-2}</m>, yang sesuai dengan vektor yang
+		      ditunjukkan dalam gambar.
 		    </p>
 		  </li>
 		  <li>
@@ -888,8 +918,8 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      The shape of matrix <m>A</m> is <m>3\times
-		      2</m>, and <m>T:\real^2\to\real^3</m>.
+		      Matriks <m>A</m> berukuran <m>3\times2</m>, dan
+		      <m>T:\real^2\to\real^3</m>.
 		    </p>
 		  </li>
 		  <li>
@@ -916,26 +946,24 @@
 		  </li>
 		  <li>
 		    <p>
-		      We solve the equation <m>T(\xvec) = A\xvec =
-		      \threevec{5060}{14310}{10470}</m> to obtain
+		      Dengan menyelesaikan persamaan <m>T(\xvec) = A\xvec =
+		      \threevec{5060}{14310}{10470}</m>, kita memperoleh
 		      <m>\xvec = \twovec{192}{157}.
 		      </m>
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      No, you cannot guarantee this because the two
-		      columns of <m>A</m> cannot span
-		      <m>\real^3</m>.  If we view an 
-		      order received as a three-dimensional vector
-		      <m>\bvec</m>, then a solution to the equation
-		      <m>A\xvec = \bvec</m> tells us how long to
-		      operate the two bakeries to produce this
-		      order.  However, since <m>A</m> is a
-		      <m>3\times 2</m> matrix, it must have a row
-		      without a pivot position, which means that
-		      the equation <m>A\xvec = \bvec</m> will be
-		      inconsistent for some vectors <m>\bvec</m>.
+		      Tidak, hal ini tidak dapat dijamin karena kedua kolom
+		      <m>A</m> tidak dapat merentang <m>\real^3</m>. Jika pesanan
+		      yang diterima dipandang sebagai vektor berdimensi tiga
+		      <m>\bvec</m>, maka solusi persamaan <m>A\xvec = \bvec</m>
+		      memberi tahu berapa lama kedua toko roti harus beroperasi
+		      untuk menghasilkan pesanan tersebut. Namun, karena <m>A</m>
+		      adalah matriks <m>3\times 2</m>, matriks itu pasti memiliki
+		      baris tanpa posisi pivot. Ini berarti bahwa persamaan
+		      <m>A\xvec = \bvec</m> tidak konsisten untuk beberapa vektor
+		      <m>\bvec</m>.
 		    </p>
 		  </li>
 		</ol>
@@ -947,143 +975,142 @@
     </activity>
 
     <p>
-      In these examples, we glided over an important point: how do we
-      know these functions <m>T:\real^n\to\real^m</m> can be expressed
-      as matrix transformations?  We will take up this question in
-      detail in the next section and not worry about it for now.
+      Dalam contoh-contoh ini, kita mengabaikan sementara satu hal penting:
+      bagaimana kita
+      mengetahui bahwa fungsi-fungsi <m>T:\real^n\to\real^m</m> dapat
+      dinyatakan sebagai transformasi matriks? Kita akan membahas pertanyaan
+      ini secara terperinci dalam bagian berikutnya dan tidak perlu
+      mempersoalkannya sekarang.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> Composing matrix transformations </title>
+    <title> Mengomposisikan transformasi matriks </title>
 
     <p>
-      It sometimes happens that we want to combine matrix
-      transformations by performing one and then another.  In the last
-      activity, for instance, we considered the matrix transformation
-      where <m>T(\xvec)</m> is the result of rotating the
-      two-dimensional vector <m>\xvec</m> by <m>90^\circ</m>. 
-      Now suppose we are interested in rotating that vector twice;  that is,
-      we take a vector <m>\xvec</m>, rotate it by <m>90^\circ</m> to
-      obtain <m>T(\xvec)</m>, and then rotate the result by
-      <m>90^\circ</m> again to obtain <m>T(T(\xvec))</m>.
+      Terkadang kita ingin menggabungkan transformasi matriks dengan
+      melakukan satu transformasi lalu transformasi lainnya. Sebagai contoh,
+      dalam aktivitas terakhir kita meninjau transformasi matriks dengan
+      <m>T(\xvec)</m> sebagai hasil pemutaran vektor berdimensi dua
+      <m>\xvec</m> sebesar <m>90^\circ</m>. Sekarang misalkan kita ingin
+      memutar vektor tersebut dua kali; artinya, kita mengambil vektor
+      <m>\xvec</m>, memutarnya sebesar <m>90^\circ</m> untuk memperoleh
+      <m>T(\xvec)</m>, lalu memutar hasilnya sebesar <m>90^\circ</m> lagi
+      untuk memperoleh <m>T(T(\xvec))</m>.
     </p>
 
     <p>
-      This process is called function <em>composition</em> and 
-      likely appeared in an earlier algebra course.  For
-      instance, if <m>g(x) = 2x + 1</m> and <m>h(x) = x^2</m>, the
-      composition of these functions obtained by first performing
-      <m>g</m> and then performing <m>h</m> is denoted by
+      Proses ini disebut <em>komposisi</em> fungsi dan mungkin telah dijumpai
+      dalam mata kuliah aljabar sebelumnya. Sebagai contoh, jika
+      <m>g(x) = 2x + 1</m> dan <m>h(x) = x^2</m>, komposisi fungsi yang
+      diperoleh dengan terlebih dahulu menerapkan <m>g</m> lalu <m>h</m>
+      dinotasikan dengan
       <md>
 	(h\circ g)(x) = h(g(x)) = h(2x+1) = (2x+1)^2.
       </md>
     </p>
 
     <p>
-      Composing matrix transformations is similar.  Suppose that we
-      have two matrix transformations, <m>T:\real^n\to\real^m</m> and
-      <m>S:\real^m\to\real^p</m>.  Their associated matrices will be
-      denoted by <m>A</m> and <m>B</m> so that <m>T(\xvec) =
-      A\xvec</m> and <m>S(\xvec) = B\xvec</m>.  If we apply <m>T</m>
-      to a vector <m>\xvec</m> to obtain <m>T(\xvec)</m> and then
-      apply <m>S</m> to the result, we have
+      Mengomposisikan transformasi matriks dilakukan dengan cara serupa.
+      Misalkan kita memiliki dua transformasi matriks,
+      <m>T:\real^n\to\real^m</m> dan <m>S:\real^m\to\real^p</m>.
+      Matriks-matriks terkaitnya dinotasikan dengan <m>A</m> dan <m>B</m>,
+      sehingga <m>T(\xvec) = A\xvec</m> dan <m>S(\xvec) = B\xvec</m>.
+      Jika kita menerapkan <m>T</m> pada vektor <m>\xvec</m> untuk
+      memperoleh <m>T(\xvec)</m>, lalu menerapkan <m>S</m> pada hasilnya,
+      kita memperoleh
       <md>
 	(S\circ T)(\xvec) = S(T(\xvec)) = S(A\xvec) = BA\xvec =
 	(BA)\xvec.
       </md>
-      Notice that this implies that the composition <m>(S\circ T)</m>
-      is itself a matrix transformation and that the associated matrix
-      is the product <m>BA</m>.
+      Perhatikan bahwa hal ini menyiratkan bahwa komposisi <m>(S\circ T)</m>
+      itu sendiri merupakan transformasi matriks dengan matriks terkait berupa
+      hasil kali <m>BA</m>.
     </p>
 
     <proposition>
       <statement>
         <p>
-	  If <m>T:\real^n\to\real^m</m> and <m>S:\real^m\to\real^p</m>
-	  are matrix transformations with associated matrices <m>A</m>
-	  and <m>B</m> respectively, then the composition <m>(S\circ
-	  T)</m> is also a matrix transformation whose associated matrix
-	  is the product <m>BA</m>.
+	  Jika <m>T:\real^n\to\real^m</m> dan <m>S:\real^m\to\real^p</m>
+	  adalah transformasi matriks dengan matriks terkait masing-masing
+	  <m>A</m> dan <m>B</m>, maka komposisi <m>(S\circ T)</m> juga
+	  merupakan transformasi matriks dengan matriks terkait berupa hasil
+	  kali <m>BA</m>.
         </p>
       </statement>
     </proposition>
 
     <p>
-      Notice that the matrix transformations must be compatible if
-      they are to be composed.  In particular, 
-      the vector <m>T(\xvec)</m>, an <m>m</m>-dimensional
-      vector, must be a suitable input vector for <m>S</m>, which
-      means that the inputs to <m>S</m> must be <m>m</m>-dimensional.
-      In fact, this is the same condition we need to form the product
-      <m>BA</m> of their associated matrices, namely, that the
-      number of columns of <m>B</m> is the same as the number of
-      rows of <m>A</m>.
+      Perhatikan bahwa transformasi-transformasi matriks tersebut harus
+      bersesuaian agar dapat dikomposisikan. Secara khusus, vektor
+      <m>T(\xvec)</m>, yang berdimensi <m>m</m>, harus menjadi vektor
+      masukan yang sesuai bagi <m>S</m>. Ini berarti bahwa masukan <m>S</m>
+      harus berdimensi <m>m</m>. Sebenarnya, ini adalah syarat yang sama
+      untuk membentuk hasil kali <m>BA</m> dari matriks-matriks terkait,
+      yaitu jumlah kolom <m>B</m> harus sama dengan jumlah baris <m>A</m>.
     </p>
 
 
     <activity>
       <statement>
 	<p>
-	  We will explore the composition of matrix transformations by
-	  revisiting the matrix transformations from <xref 
+	  Kita akan menyelidiki komposisi transformasi matriks dengan meninjau
+	  kembali transformasi matriks dari <xref
 	  ref="activity-mt-intro"/>.
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Let's begin with the matrix transformation
-		<m>T:\real^2\to\real^2</m> that rotates a
-		two-dimensional vector <m>\xvec</m> by <m>90^\circ</m>
-		to produce <m>T(\xvec)</m>.  We saw in the earlier
-		activity that the associated matrix is
+		Mari kita mulai dengan transformasi matriks
+		<m>T:\real^2\to\real^2</m> yang memutar vektor berdimensi dua
+		<m>\xvec</m> sebesar <m>90^\circ</m> untuk menghasilkan
+		<m>T(\xvec)</m>. Dalam aktivitas sebelumnya, kita melihat bahwa
+		matriks terkaitnya adalah
 		<m>A = \begin{bmatrix}
 		0 \amp -1 \\
 		1 \amp 0 \\
 		\end{bmatrix}
 		</m>.
-		Suppose that we compose this matrix transformation
-		with itself to obtain <m>(T\circ T)(\xvec) =
-		T(T(\xvec))</m>, which is the result of rotating
-		<m>\xvec</m> by <m>90^\circ</m> twice.
+		Misalkan kita mengomposisikan transformasi matriks ini dengan
+		dirinya sendiri untuk memperoleh <m>(T\circ T)(\xvec) =
+		T(T(\xvec))</m>, yaitu hasil memutar <m>\xvec</m> sebesar
+		<m>90^\circ</m> dua kali.
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      What is the matrix associated to the composition
-		      <m>(T\circ T)</m>?
+		      Tentukan matriks yang terkait dengan komposisi
+		      <m>(T\circ T)</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      What is the result of rotating
-		      <m>\vvec=\twovec{-2}{-1}</m> twice?
+		      Apa hasil yang diperoleh dengan memutar
+		      <m>\vvec=\twovec{-2}{-1}</m> dua kali?
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Suppose that 
-		      <m>R:\real^2\to\real^2</m> is the matrix
-		      transformation that rotates vectors by
-		      <m>180^\circ</m>, as shown in <xref
+		      Misalkan <m>R:\real^2\to\real^2</m> adalah transformasi
+		      matriks yang memutar vektor sebesar <m>180^\circ</m>, seperti
+		      ditunjukkan dalam <xref
 		      ref="fig-mt-180"/>.
 		    </p>
 		    <figure xml:id="fig-mt-180">
 		      <caption>
-			The matrix transformation <m>R</m> takes
-			two-dimensional vectors on the left and rotates
-			them by <m>180^\circ</m> into the
-			vectors on the right.
+			Transformasi matriks <m>R</m> menerima vektor berdimensi dua
+			di sebelah kiri dan memutarnya sebesar <m>180^\circ</m>
+			menjadi vektor di sebelah kanan.
 		      </caption>
 		      <sidebyside widths="45% 45%" margins="2% 2%">
 			<image>
                           <shortdescription>
-                            Three two dimensional vectors
+                            Tiga vektor berdimensi dua
                           </shortdescription>
                           <description>
-                            <p>The standard two dimensional basis vectors
-                            <m>\evec_1=\twovec10</m> and
-                            <m>\evec_2=\twovec01</m> along with a third
-                            vector <m>\vvec=\twovec{-2}{-1}=-2\evec_1 -
+                            <p>Vektor basis standar berdimensi dua
+                            <m>\evec_1=\twovec10</m> dan
+                            <m>\evec_2=\twovec01</m>, bersama vektor ketiga
+                            <m>\vvec=\twovec{-2}{-1}=-2\evec_1 -
                             \evec_2</m>.
                             </p>
                           </description>
@@ -1094,22 +1121,19 @@
                         </image>
 			<image>
                           <shortdescription>
-                            Three two dimensional vectors obtained by
-                            rotating the vectors in the previous figure.
+                            Tiga vektor berdimensi dua yang diperoleh dengan
+                            memutar vektor-vektor pada gambar sebelumnya.
                           </shortdescription>
                           <description>
-                            <p>The three vectors, <m>\evec_1</m>,
-                            <m>\evec_2</m>, and <m>\vvec</m>, from the
-                            previous diagram
-                            have been rotated through
-                            <m>180^\circ</m> by the matrix transformation
-                            <m>R</m>.  The vector <m>R(\evec_1)</m> points
-                            points horizontally to the
-                            left while <m>R(\evec_2)</m> points
-                            vertically downward.  The vector
-                            <m>\vvec=\twovec{-2}{-1}</m>
-                            has also been rotated into <m>R(\vvec)</m>,
-                            which demonstrates that
+                            <p>Ketiga vektor <m>\evec_1</m>,
+                            <m>\evec_2</m>, dan <m>\vvec</m> dari diagram
+                            sebelumnya telah diputar sebesar
+                            <m>180^\circ</m> oleh transformasi matriks
+                            <m>R</m>. Vektor <m>R(\evec_1)</m> mengarah
+                            mendatar ke kiri, sedangkan <m>R(\evec_2)</m>
+                            mengarah vertikal ke bawah. Vektor
+                            <m>\vvec=\twovec{-2}{-1}</m> juga telah diputar
+                            menjadi <m>R(\vvec)</m>, yang menunjukkan bahwa
                             <md>
                               R(\vvec) = R(-2\evec_1-\evec_2) =
                               -2R(\evec_1)-R(\evec_2)
@@ -1124,19 +1148,18 @@
 		      </sidebyside>
 		    </figure>
 		    <p>
-		      Use <xref ref="prop-linear-trans-columns"/> to
-		      find the matrix associated to <m>R</m> and
-		      explain why it is the same matrix associated to
-		      <m>(T\circ T)</m>.
+		      Gunakan <xref ref="prop-linear-trans-columns"/> untuk
+		      menemukan matriks yang terkait dengan <m>R</m> dan jelaskan
+		      mengapa matriks tersebut sama dengan matriks yang terkait
+		      dengan <m>(T\circ T)</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Write the two-dimensional vector <m>(T\circ
-		      T)\left(\twovec xy\right)</m>.  How might this
-		      vector be expressed in terms of scalar
-		      multiplication and why does this make sense
-		      geometrically?
+		      Tuliskan vektor berdimensi dua <m>(T\circ
+		      T)\left(\twovec xy\right)</m>. Bagaimana vektor ini dapat
+		      dinyatakan menggunakan perkalian skalar, dan mengapa hal
+		      tersebut masuk akal secara geometris?
 		    </p>
 		  </li>
 		</ol>
@@ -1144,14 +1167,13 @@
 	    </li>
 	    <li>
 	      <p>
-		In the previous activity, we imagined a company that
-		operates two bakeries.
-		We found the matrix transformation
-		<m>T:\real^2\to\real^3</m> where
-		<m>T\left(\twovec{x_1}{x_2}\right)</m> describes the
-		number of cakes, doughnuts, and eclairs when Bakery1
-		runs for <m>x_1</m> hours and Bakery 2 runs for
-		<m>x_2</m> hours.  The associated matrix is
+		Dalam aktivitas sebelumnya, kita membayangkan sebuah perusahaan
+		yang mengoperasikan dua toko roti. Kita memperoleh transformasi matriks
+		<m>T:\real^2\to\real^3</m>, dengan
+		<m>T\left(\twovec{x_1}{x_2}\right)</m> mendeskripsikan jumlah
+		kue, donat, dan eclair ketika Toko Roti 1 beroperasi selama
+		<m>x_1</m> jam dan Toko Roti 2 selama <m>x_2</m> jam. Matriks
+		terkaitnya adalah
 		<m>A = \begin{bmatrix}
 		10 \amp 20 \\
 		50 \amp 30 \\
@@ -1159,36 +1181,35 @@
 		\end{bmatrix}
 		</m>.
 	      </p>
-	      <p> Suppose now that 
+	      <p> Sekarang misalkan
 	      <ul>
-		<li><p> Each cake requires 4 cups of flour and
-		and 2 cups of sugar. </p></li>
+		<li><p> Setiap kue memerlukan 4 cangkir tepung dan 2 cangkir
+		gula. </p></li>
 		
-		<li><p> Each doughnut requires 1 cup of flour and 1 cup of 
-		sugar. </p></li>
+		<li><p> Setiap donat memerlukan 1 cangkir tepung dan 1 cangkir
+		gula. </p></li>
 		
-		<li><p> Each eclair requires 1 cup of flour and 2 cups
-		of sugar. </p></li>
+		<li><p> Setiap eclair memerlukan 1 cangkir tepung dan 2 cangkir
+		gula. </p></li>
 	      </ul>
-	      We will describe a matrix transformation
-	      <m>S:\real^3\to\real^2</m> where
-	      <m>S\left(\threevec{y_1}{y_2}{y_3}\right)</m> is a
-	      two-dimensional vector describing the number of cups of
-	      flour and sugar required to make <m>y_1</m> cakes,
-	      <m>y_2</m> doughnuts, and <m>y_3</m> eclairs.
+	      Kita akan mendeskripsikan transformasi matriks
+	      <m>S:\real^3\to\real^2</m>, dengan
+	      <m>S\left(\threevec{y_1}{y_2}{y_3}\right)</m> berupa vektor
+	      berdimensi dua yang mendeskripsikan jumlah cangkir tepung dan gula
+	      yang diperlukan untuk membuat <m>y_1</m> kue, <m>y_2</m> donat,
+	      dan <m>y_3</m> eclair.
 	      <ol marker="1.">
 		<li>
 		  <p>
-		    Use <xref ref="prop-linear-trans-columns"/> to
-		    write the matrix <m>B</m> associated to the
-		    transformation <m>S</m>.
+		    Gunakan <xref ref="prop-linear-trans-columns"/> untuk
+		    menuliskan matriks <m>B</m> yang terkait dengan transformasi
+		    <m>S</m>.
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    If we make 1200 cakes, 2850 doughnuts, and 2250
-		    eclairs, how many cups of flour and sugar are
-		    required?
+		    Jika kita membuat 1200 kue, 2850 donat, dan 2250 eclair,
+		    berapa cangkir tepung dan gula yang diperlukan?
                   </p>
 		  <sage>
 		    <input>
@@ -1197,24 +1218,22 @@
 		</li>
 		<li>
 		  <p>
-		    Suppose that Bakery 1 operates for 75 hours and
-		    Bakery 2 operates for 53 hours.  How many cakes,
-		    doughnuts, and eclairs are produced?  How many
-		    cups of flour and sugar are required?
+		    Misalkan Toko Roti 1 beroperasi selama 75 jam dan Toko Roti 2
+		    selama 53 jam. Berapa banyak kue, donat, dan eclair yang
+		    dihasilkan? Berapa cangkir tepung dan gula yang diperlukan?
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    What is the meaning of the composition <m>(S\circ
-		    T)</m> and what is its associated matrix?
+		    Apa makna komposisi <m>(S\circ T)</m>, dan matriks apakah
+		    yang terkait dengannya?
 		  </p>
 		</li>
 		<li>
 		  <p>
-		    In a certain time interval, both bakeries 
-		    use a total of 5800 cups of flour and 5980 cups of
-		    sugar.  How long have the two bakeries been
-		    operating?
+		    Dalam suatu selang waktu, kedua toko roti menggunakan total
+		    5800 cangkir tepung dan 5980 cangkir gula. Berapa lama kedua
+		    toko roti tersebut beroperasi?
 		  </p>
 		</li>
 	      </ol>
@@ -1232,7 +1251,7 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      The matrix is <m>B=AA=A^2 = \begin{bmatrix}
+		      Matriks terkait adalah <m>A^2=AA = \begin{bmatrix}
 		      -1 \amp 0 \\
 		      0 \amp -1 \\
 		      \end{bmatrix}
@@ -1246,17 +1265,16 @@
 		  </li>
 		  <li>
 		    <p>
-		      The matrix associated to <m>R</m> is also
-		      <m>A^2</m> since rotating by <m>90^\circ</m>
-		      twice is the same as rotating once by
-		      <m>180^\circ</m>.
+		      Matriks yang terkait dengan <m>R</m> juga <m>A^2</m> karena
+		      memutar sebesar <m>90^\circ</m> dua kali sama dengan memutar
+		      sebesar <m>180^\circ</m> sekali.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
 		      <m>(T\circ T)(\xvec) = R(\xvec) = -\xvec</m>,
-		      which makes sense because multiplying a vector
-		      by <m>-1</m> simply changes its direction.
+		      yang masuk akal karena mengalikan vektor dengan <m>-1</m>
+		      hanya mengubah arahnya.
 		    </p>
 		  </li>
 		</ol>
@@ -1284,19 +1302,18 @@
 		  <li>
 		    <p>
 		      <m>T\left(\twovec{75}{53}\right) =
-		      \threevec{1810}{5340}{3840}</m> and
+		      \threevec{1810}{5340}{3840}</m> dan
 		      <m>S\left(\threevec{1810}{5340}{3840}\right) =
-		      \twovec{16430}{16640}</m>.
+		      \twovec{16420}{16640}</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      <m>(S\circ T)</m> takes as input a vector
-		      <m>\xvec</m> that records the number of hours
-		      both bakeries operate and outputs a vector
-		      <m>(S\circ T)(\xvec)</m> that tells us the total
-		      number of cups of flour and sugar used.  The
-		      associated matrix is
+		      <m>(S\circ T)</m> menerima sebagai masukan suatu vektor
+		      <m>\xvec</m> yang mencatat jumlah jam operasi kedua toko roti
+		      dan menghasilkan vektor <m>(S\circ T)(\xvec)</m> yang
+		      menyatakan jumlah keseluruhan cangkir tepung dan gula yang
+		      digunakan. Matriks terkaitnya adalah
 		      <m>BA=\begin{bmatrix}
 		      120 \amp 140 \\
 		      130 \amp 130 \\
@@ -1305,11 +1322,10 @@
 		  </li>
 		  <li>
 		    <p>
-		      We want to find the vector <m>\xvec</m> for
-		      which
+		      Kita ingin menemukan vektor <m>\xvec</m> yang memenuhi
 		      <m>(S\circ T)(\xvec) = BA\xvec =
-		      \twovec{5800}{5980}</m>.  Solving this equation
-		      gives <m>\xvec=\twovec{32}{14}</m>.
+		      \twovec{5800}{5980}</m>. Penyelesaian persamaan ini
+		      menghasilkan <m>\xvec=\twovec{32}{14}</m>.
 		    </p>
 		  </li>
 		</ol>
@@ -1323,36 +1339,32 @@
   </subsection>
 
   <subsection xml:id="subsec-dynamical-systems">
-    <title> Discrete Dynamical Systems </title>
+    <title> Sistem dinamis diskret </title>
 
-    <p> In <xref ref="chap4" />, we will give considerable
-    attention to a specific type of matrix transformation, which is
-    illustrated in the next activity. </p>
+    <p> Dalam <xref ref="chap4" />, kita akan memberi perhatian besar pada
+    jenis transformasi matriks tertentu yang diilustrasikan dalam aktivitas
+    berikut. </p>
     
     <activity>
       <statement>
-	<p> Suppose we run a company that has two warehouses, which we
-	will call
-	<m>P</m> and <m>Q</m>, and a fleet of 1000 delivery trucks.
-	Every morning, a delivery truck goes out from one of the
-	warehouses and returns in the evening to one of the
-	warehouses.  It is observed that
+	<p> Misalkan kita menjalankan perusahaan yang memiliki dua gudang, yang
+	kita sebut <m>P</m> dan <m>Q</m>, serta armada 1000 truk pengiriman.
+	Setiap pagi, sebuah truk pengiriman berangkat dari salah satu gudang dan
+	kembali pada malam hari ke salah satu gudang. Diamati bahwa
 	<ul>
-	  <li><p> 70% of the trucks that leave <m>P</m> return to
-	  <m>P</m>.  The other 30% return to <m>Q</m>. </p></li>
+	  <li><p> 70% truk yang berangkat dari <m>P</m> kembali ke <m>P</m>.
+	  Sebanyak 30% sisanya kembali ke <m>Q</m>. </p></li>
 	  
-	  <li><p> 50% of the trucks that leave <m>Q</m> return to
-	  <m>Q</m> and 50% return to <m>P</m>. </p></li>
+	  <li><p> 50% truk yang berangkat dari <m>Q</m> kembali ke <m>Q</m>,
+	  dan 50% kembali ke <m>P</m>. </p></li>
 	  
 	</ul></p>
 	
-	<p> The distribution of trucks is represented by the
-	vector <m>\xvec=\twovec{x_1}{x_2}</m> when there are
-	<m>x_1</m> trucks at location <m>P</m> and <m>x_2</m> trucks
-	at <m>Q</m>.  If <m>\xvec</m> describes the distribution of
-	trucks in the morning, then the matrix transformation
-	<m>T(\xvec)</m> will describe the distribution in the
-	evening.</p>
+	<p> Distribusi truk direpresentasikan oleh vektor
+	<m>\xvec=\twovec{x_1}{x_2}</m> ketika terdapat <m>x_1</m> truk di
+	lokasi <m>P</m> dan <m>x_2</m> truk di <m>Q</m>. Jika <m>\xvec</m>
+	mendeskripsikan distribusi truk pada pagi hari, maka transformasi matriks
+	<m>T(\xvec)</m> akan mendeskripsikan distribusi pada malam hari.</p>
 	
 	<sage>
 	  <input>
@@ -1361,77 +1373,73 @@
 
         <p>
 	<ol marker="a.">
-	  <li><p> Suppose that all 1000 trucks begin the day at
-	  location <m>P</m> and none at <m>Q</m>.  How many trucks are
-	  at each location that evening?  Using our vector
-	  representation, what is 
+	  <li><p> Misalkan semua 1000 truk memulai hari di lokasi <m>P</m> dan
+	  tidak ada yang berada di <m>Q</m>. Berapa banyak truk di setiap lokasi
+	  pada malam itu? Dengan menggunakan representasi vektor kita, berapakah
 	  <m>T\left(\ctwovec{1000}{0}\right)</m>?</p>
-	  <p> So that we can find the matrix <m>A</m> associated to
-	  <m>T</m>, what does this tell us about
+	  <p> Agar kita dapat menemukan matriks <m>A</m> yang terkait dengan
+	  <m>T</m>, apa yang dapat disimpulkan mengenai
 	  <m>T\left(\twovec{1}{0}\right)</m>?  </p></li>
 
-	  <li><p> In the same way, suppose that all 1000 trucks begin
-	  the day at location <m>Q</m> and none at <m>P</m>.  How many
-	  trucks are at each location that evening?
-	  What is the result <m>T\left(\ctwovec{0}{1000}\right)</m>
-	  and what is <m>T\left(\twovec01\right)</m>?
+	  <li><p> Dengan cara yang sama, misalkan semua 1000 truk memulai hari
+	  di lokasi <m>Q</m> dan tidak ada yang berada di <m>P</m>. Berapa banyak
+	  truk di setiap lokasi pada malam itu? Berapakah
+	  <m>T\left(\ctwovec{0}{1000}\right)</m> dan
+	  <m>T\left(\twovec01\right)</m>?
 	  </p></li>
 
-	  <li><p> Find the matrix <m>A</m> such that <m>T(\xvec) =
+	  <li><p> Carilah matriks <m>A</m> sedemikian sehingga <m>T(\xvec) =
 	  A\xvec</m>.  </p></li>
 
-	  <li><p> Suppose that there are 100 trucks at <m>P</m> and
-	  900 at <m>Q</m> in the morning.  How many are
-	  there at the two locations in the evening? </p></li>
+	  <li><p> Misalkan pada pagi hari terdapat 100 truk di <m>P</m> dan
+	  900 di <m>Q</m>. Berapa banyak truk yang berada di masing-masing
+	  lokasi tersebut pada malam hari? </p></li>
 
-	  <li><p> Suppose that there are 550 trucks at <m>P</m> and
-	  450 at <m>Q</m> in the evening.  How many trucks were
-	  there at the two locations that morning? </p></li>
+	  <li><p> Misalkan pada malam hari terdapat 550 truk di <m>P</m> dan
+	  450 di <m>Q</m>. Berapa banyak truk yang berada di masing-masing
+	  lokasi tersebut pada pagi hari itu? </p></li>
 
-	  <li><p> Suppose that all of the trucks are at location
-	  <m>Q</m> on Monday morning.
+	  <li><p> Misalkan semua truk berada di lokasi <m>Q</m> pada Senin pagi.
 	  <ol marker="1.">
-	    <li><p> How many trucks are at each location Monday
-	    evening? </p></li>
+	    <li><p> Berapa banyak truk di setiap lokasi pada Senin malam?
+	    </p></li>
 
-	    <li><p> How many trucks are at each location Tuesday
-	    evening?  </p></li>
+	    <li><p> Berapa banyak truk di setiap lokasi pada Selasa malam?
+	    </p></li>
 
-	    <li><p> How many trucks are at each location Wednesday
-	    evening? </p></li>
+	    <li><p> Berapa banyak truk di setiap lokasi pada Rabu malam?
+	    </p></li>
 
 	  </ol></p></li>
 
-	  <li><p> Suppose that <m>S</m> is the matrix transformation
-	  that transforms the distribution of trucks <m>\xvec</m> one
-	  morning into the distribution of trucks in the morning one
-	  week (seven days) later.  What is the matrix that defines
-	  the transformation <m>S</m>?  </p></li>
+	  <li><p> Misalkan <m>S</m> adalah transformasi matriks yang mengubah
+	  distribusi truk <m>\xvec</m> pada suatu pagi menjadi distribusi truk
+	  pada pagi hari satu minggu (tujuh hari) kemudian. Matriks apakah yang
+	  mendefinisikan transformasi <m>S</m>? </p></li>
 
 	</ol></p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> If 1000 trucks begin at <m>P</m>, that evening we
-	  find that 70% of them are at <m>P</m> with the
-	  remaining 30% at <m>Q</m>.  Therefore,
+	  <li><p> Jika 1000 truk memulai hari di <m>P</m>, pada malam harinya
+	  70% berada di <m>P</m> dan 30% sisanya di <m>Q</m>. Oleh karena itu,
 	  <m>T\left(\ctwovec{1000}{0}\right) =
-	  \twovec{700}{300}</m>.  Since
+	  \twovec{700}{300}</m>. Karena
 	  <m>T\left(\ctwovec{1000}{0}\right) =
-	  1000A\twovec{1}{0}</m>, we see that
+	  1000A\twovec{1}{0}</m>, kita melihat bahwa
 	  <m>T\left(\twovec{1}{0}\right) = \twovec{0.7}{0.3}</m>.
 	  </p></li>
 
-	  <li><p> In the same way, we see that
+	  <li><p> Dengan cara yang sama, kita melihat bahwa
 	  <m>T\left(\ctwovec{0}{1000}\right) = \twovec{500}{500}</m>
-	  so that <m>T\left(\twovec{0}{1}\right) =
+	  sehingga <m>T\left(\twovec{0}{1}\right) =
 	  \twovec{0.5}{0.5}</m>.
 	  </p></li>
 
-	  <li><p> The columns of <m>A</m> are
-	  <m>T\left(\twovec{1}{0}\right)</m> and
-	  <m>T\left(\twovec{0}{1}\right)</m> so that
+	  <li><p> Kolom-kolom <m>A</m> adalah
+	  <m>T\left(\twovec{1}{0}\right)</m> dan
+	  <m>T\left(\twovec{0}{1}\right)</m>, sehingga
 	  <m>A=\left[\begin{array}{rr}
 	  0.7 \amp 0.5 \\
 	  0.3 \amp 0.5 \\
@@ -1440,36 +1448,36 @@
 	  </p></li>
 
 	  <li><p>
-	    Evaluate <m>T\left(\twovec{100}{900}\right) =
+	    Hitung <m>T\left(\twovec{100}{900}\right) =
 	    A\twovec{100}{900} = \twovec{520}{480}</m>.
 	  </p></li>
 
 	  <li><p>
-	    We solve <m>T(\xvec) = A\xvec = \twovec{550}{450}</m> to
-	    find <m>\xvec=\twovec{250}{750}</m>.
+	    Dengan menyelesaikan <m>T(\xvec) = A\xvec =
+	    \twovec{550}{450}</m>, kita memperoleh
+	    <m>\xvec=\twovec{250}{750}</m>.
 	  </p></li>
 
-	  <li><p> We denote the distribution of trucks Monday
-	  morning by
+	  <li><p> Distribusi truk pada Senin pagi kita notasikan dengan
 	  <m>\xvec_0 = \ctwovec{0}{1000}</m>.
 	  <ol marker="i.">
-	    <li><p> Monday evening, we have <m>\xvec_1=A\xvec_0 =
+	    <li><p> Pada Senin malam, kita memiliki <m>\xvec_1=A\xvec_0 =
 	    \twovec{500}{500}</m>.
 	    </p></li>
 
-	    <li><p> Tuesday evening, we have 
+	    <li><p> Pada Selasa malam, kita memiliki
 	    <m>\xvec_2=A\xvec_1 =
 	    \twovec{600}{400}</m>.
 	    </p></li>
 
-	    <li><p> Wednesday evening, we have 
+	    <li><p> Pada Rabu malam, kita memiliki
 	    <m>\xvec_3=A\xvec_2 =
 	    \twovec{620}{380}</m>.
 	    </p></li>
 	  </ol>
 	  </p></li>
 
-	  <li><p> The matrix is <m>A^7 = \left[\begin{array}{rr}
+	  <li><p> Matriksnya adalah <m>A^7 \approx \left[\begin{array}{rr}
 	  0.625 \amp 0.625 \\
 	  0.375 \amp 0.375 \\
 	  \end{array}\right]
@@ -1481,21 +1489,20 @@
 
     </activity>
 
-    <p> As we will see later, this type of situation occurs
-    frequently.  We have a vector 
-    <m>\xvec</m> that describes the state of some system; in this
-    case, <m>\xvec</m> describes the distribution of trucks between
-    the two locations at a particular time.  Then there is a matrix
-    transformation  <m>T(\xvec) = A\xvec</m> that describes the
-    state at some later time.  We call <m>\xvec</m> the
-    <em>state</em> vector and <m>T</m> the <em>transition</em>
-    function, as it describes the transition of the state vector
-    from one time to the next.  <idx> state vector </idx> <idx>
-    transition function </idx>
+    <p> Seperti yang akan kita lihat nanti, situasi semacam ini sering
+    terjadi. Kita memiliki vektor <m>\xvec</m> yang mendeskripsikan keadaan
+    suatu sistem; dalam kasus ini, <m>\xvec</m> mendeskripsikan distribusi
+    truk di antara dua lokasi pada waktu tertentu. Kemudian terdapat
+    transformasi matriks <m>T(\xvec) = A\xvec</m> yang mendeskripsikan
+    keadaan pada waktu berikutnya. Kita menyebut <m>\xvec</m> sebagai vektor
+    <em>keadaan</em> dan <m>T</m> sebagai fungsi <em>transisi</em>, karena
+    fungsi itu mendeskripsikan peralihan vektor keadaan dari satu waktu ke
+    waktu berikutnya. <idx> vektor keadaan </idx> <idx>
+    fungsi transisi </idx>
     </p>
 
-    <p> Beginning with an initial state <m>\xvec_0</m>,
-    we would like to know how the state evolves over time.  For instance,
+    <p> Dimulai dari keadaan awal <m>\xvec_0</m>, kita ingin mengetahui
+    bagaimana keadaan tersebut berkembang seiring waktu. Sebagai contoh,
     <md>
       \begin{aligned}
       \xvec_1 \amp = T(\xvec_0)=A\xvec_0 \\
@@ -1503,50 +1510,49 @@
       \xvec_3 \amp = T(\xvec_2) = A^3\xvec_0
       \end{aligned}
     </md>
-    and so on.
+    dan seterusnya.
     </p>
     
     <p>
-      <idx> discrete dynamical system </idx> We call this situation
-      where the state of a system evolves from one time to the
-      next according to the rule <m>\xvec_{k+1}=A\xvec_k</m> a
-      <em>discrete dynamical system</em>.  In <xref ref="chap4" />,
-      we will develop a theory that enables us to make
-      long-term predictions about the evolution of the state vector.
+      <idx> sistem dinamis diskret </idx> Situasi ketika keadaan suatu sistem
+      berkembang dari satu waktu ke waktu berikutnya menurut aturan
+      <m>\xvec_{k+1}=A\xvec_k</m> kita sebut <em>sistem dinamis diskret</em>.
+      Dalam <xref ref="chap4" />, kita akan mengembangkan teori yang
+      memungkinkan kita membuat prediksi jangka panjang mengenai perkembangan
+      vektor keadaan.
     </p>
 
   </subsection>
   
   <subsection>
     <title>
-      Summary
+      Ringkasan
     </title>
 
-    <p>This section introduced matrix transformations, 
-    functions that are defined by matrix-vector multiplication, such
-    as <m>T(\xvec) = A\xvec</m> for some matrix <m>A</m>.
+    <p>Bagian ini memperkenalkan transformasi matriks, yaitu fungsi yang
+    didefinisikan oleh perkalian matriks-vektor, seperti
+    <m>T(\xvec) = A\xvec</m> untuk suatu matriks <m>A</m>.
 
     <ul>
-      <li><p> If <m>A</m> is an <m>m\times n</m> matrix, then
+	  <li><p> Jika <m>A</m> adalah matriks <m>m\times n</m>, maka
       <m>T:\real^n\to\real^m</m>. </p></li>
 
-      <li><p> The columns of the matrix <m>A</m> are given by
-      evaluating the transformation <m>T</m> on the vectors
-      <m>\evec_j</m>;  that is,
+	  <li><p> Kolom-kolom matriks <m>A</m> diperoleh dengan menghitung
+	  transformasi <m>T</m> pada vektor-vektor <m>\evec_j</m>; yaitu,
       <md>
 	A=\left[\begin{array}{rrrr}
 	T(\evec_1) \amp T(\evec_2) \amp \cdots \amp T(\evec_n)
 	\end{array}\right]
       </md>. </p></li>
 
-      <li><p> The composition of matrix transformations corresponds to 
-      matrix multiplication.</p></li>
+	  <li><p> Komposisi transformasi matriks bersesuaian dengan perkalian
+	  matriks.</p></li>
 
-      <li><p> A discrete dynamical system consists of a state vector
-      <m>\xvec</m> along with a transition function <m>T(\xvec) =
-      A\xvec</m> that describes how the state vector evolves from one
-      time to the next.  Powers of the matrix <m>A</m> determine the
-      long-term behavior of the state vector. </p></li>
+	  <li><p> Sistem dinamis diskret terdiri atas vektor keadaan
+	  <m>\xvec</m> beserta fungsi transisi <m>T(\xvec) = A\xvec</m> yang
+	  mendeskripsikan bagaimana vektor keadaan berkembang dari satu waktu ke
+	  waktu berikutnya. Pangkat-pangkat matriks <m>A</m> menentukan perilaku
+	  jangka panjang vektor keadaan. </p></li>
     </ul>
     </p>
 
@@ -1555,4 +1561,3 @@
   <xi:include href="exercises/exercises2-5.xml" />
   
 </section>
-

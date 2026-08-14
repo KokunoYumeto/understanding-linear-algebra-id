@@ -15,12 +15,12 @@
     </transform>
   </coordinates>
 
-  <annotations text="The vector x and line L have been rotated clockwise by an angle theta">
+  <annotations text="Garis L dan vektor x telah dirotasikan searah jarum jam sebesar theta; garis hasil rotasi terletak pada sumbu horizontal dan vektor hasilnya adalah R dari x">
     <annotation ref="axes"
-                text="The horizontal and vertical axes"/>
+                text="Sumbu horizontal dan vertikal yang berpotongan di titik asal"/>
     <annotation ref="line"
-                text="The rotated line L now lies on the horizontal axis"/>
+                text="Garis L hasil rotasi kini berimpit dengan sumbu horizontal"/>
     <annotation ref="v"
-                text="The rotated vector is R of x"/>
+                text="Vektor hasil rotasi R dari x berpangkal di titik asal dan berakhir kira-kira di titik nol koma tujuh nol tiga, satu koma lima dua tiga"/>
   </annotations>
 </diagram>

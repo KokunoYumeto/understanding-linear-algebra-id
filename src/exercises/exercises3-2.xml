@@ -4,26 +4,26 @@
 
   <exercise>
     <statement>
-      <p> Shown in <xref ref="fig-ex-basis" /> are two vectors
-      <m>\vvec_1</m> and <m>\vvec_2</m> in the plane <m>\real^2</m>.
+      <p> Pada <xref ref="fig-ex-basis" /> ditunjukkan dua vektor
+      <m>\vvec_1</m> dan <m>\vvec_2</m> pada bidang <m>\real^2</m>.
       </p>
 
       <figure xml:id="fig-ex-basis">
 	<caption>
-	  Vectors <m>\vvec_1</m> and <m>\vvec_2</m> in
+	  Vektor <m>\vvec_1</m> dan <m>\vvec_2</m> di
 	  <m>\real^2</m>.
 	</caption>
 	<image width="60%">
           <shortdescription>
-            Two vectors and the skewed grid of linear combinations
-            that they define.
+            Dua vektor dan kisi miring kombinasi linear yang
+            didefinisikannya.
           </shortdescription>
           <description>
-            <p>There is a standard <m>1\times1</m> coordinate grid
-            and a set of labelled coordinate axes.  The vectors
-            <m>\vvec_1=\twovec21</m> and <m>\vvec_2=\twovec{-2}2</m>
-            are shown along with the usual sets of lines parallel to
-            both vectors.</p>
+            <p>Terdapat kisi koordinat standar <m>1\times1</m> dan
+            sepasang sumbu koordinat berlabel. Vektor
+            <m>\vvec_1=\twovec{-2}2</m> dan <m>\vvec_2=\twovec21</m>
+            ditunjukkan bersama kelompok garis yang sejajar dengan
+            masing-masing vektor.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-ex-basis-3-2">
@@ -33,11 +33,11 @@
       </figure>
 
       <p><ol marker="a.">
-	<li><p> Explain why <m>\bcal=\{\vvec_1,\vvec_2\}</m> is a
-	basis for <m>\real^2</m>. </p></li>
+	<li><p> Jelaskan mengapa <m>\bcal=\{\vvec_1,\vvec_2\}</m>
+	merupakan basis untuk <m>\real^2</m>. </p></li>
 
-	<li><p> Using <xref ref="fig-ex-basis" />, indicate the
-	vectors <m>\xvec</m> such that
+	<li><p> Dengan menggunakan <xref ref="fig-ex-basis" />, tunjukkan
+	vektor-vektor <m>\xvec</m> sedemikian sehingga
 	<ol marker="1.">
 	  <li><p> <m>\coords{\xvec}{\bcal} = \twovec{2}{-1}</m>
 	  </p></li>
@@ -47,15 +47,15 @@
 	  </p></li>
 	</ol></p></li>
 
-	<li><p> Using <xref ref="fig-ex-basis" />, find the
-	representation <m>\coords{\xvec}{\bcal}</m> if
+	<li><p> Dengan menggunakan <xref ref="fig-ex-basis" />, tentukan
+	representasi <m>\coords{\xvec}{\bcal}</m> jika
 	<ol marker="1.">
 	  <li><p> <m>\xvec = \twovec{-2}{-1}</m>.  </p></li>
 	  <li><p> <m>\xvec = \twovec{2}{4}</m>.  </p></li>
 	  <li><p> <m>\xvec = \twovec{2}{-5}</m>.  </p></li>
 	</ol></p></li>
 
-	<li><p> Find <m>\coords{\xvec}{\bcal}</m> if
+	<li><p> Tentukan <m>\coords{\xvec}{\bcal}</m> jika
 	<m>\xvec=\twovec{60}{90}</m>. </p></li>
       </ol></p>
     </statement>
@@ -63,11 +63,11 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  The vectors are linearly independent and span
+	  Vektor-vektor tersebut bebas linear dan merentang
 	  <m>\real^2</m>.
 	</p></li>
 
-	<li><p> The grid on the figure indicates that
+	<li><p> Kisi pada gambar menunjukkan bahwa
 	<ol marker="1.">
 	  <li><p> <m>\xvec = \twovec{-6}{3}</m>. </p></li>
 	  <li><p> <m>\xvec = \twovec{-2}{-4}</m>. </p></li>
@@ -75,7 +75,7 @@
 	</ol>
 	</p></li>
 
-	<li><p> The grid on the figure indicates that
+	<li><p> Kisi pada gambar menunjukkan bahwa
 	<ol marker="1.">
 	  <li><p> <m>\coords{\xvec}{\bcal} = \twovec{0}{-1}</m>. </p></li>
 	  <li><p> <m>\coords{\xvec}{\bcal} = \twovec{1}{2}</m>. </p></li>
@@ -91,8 +91,8 @@
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  The vectors are linearly independent and span <m>\real^2</m>.
-	  We can see this by forming the matrix
+	  Vektor-vektor tersebut bebas linear dan merentang
+	  <m>\real^2</m>. Kita dapat melihatnya dengan membentuk matriks
 	  <md>
 	    \left[\begin{array}{rr}
 	    \vvec_1 \amp \vvec_2
@@ -110,7 +110,7 @@
 	  </md>
 	</p></li>
 
-	<li><p> The grid on the figure indicates that
+	<li><p> Kisi pada gambar menunjukkan bahwa
 	<ol marker="1.">
 	  <li><p> <m>\xvec = \twovec{-6}{3}</m>. </p></li>
 	  <li><p> <m>\xvec = \twovec{-2}{-4}</m>. </p></li>
@@ -118,7 +118,7 @@
 	</ol>
 	</p></li>
 
-	<li><p> The grid on the figure indicates that
+	<li><p> Kisi pada gambar menunjukkan bahwa
 	<ol marker="1.">
 	  <li><p> <m>\coords{\xvec}{\bcal} = \twovec{0}{-1}</m>. </p></li> 
 	  <li><p> <m>\coords{\xvec}{\bcal} = \twovec{1}{2}</m>. </p></li> 
@@ -127,7 +127,7 @@
 	</p></li>
 
 	<li><p> 
-	  We form the matrix
+	  Kita membentuk matriks
 	  <md>P_{\bcal}=\left[\begin{array}{rr}
 	  \vvec_1 \amp \vvec_2 \end{array}\right]
 	  = \left[\begin{array}{rr}
@@ -135,10 +135,10 @@
 	  2 \amp 1 \\
 	  \end{array}\right]
 	  </md>
-	  so that <m>\xvec=P_{\bcal}\coords{\xvec}{\bcal}</m>.  We
-	  then need to solve the equation
+	  sehingga <m>\xvec=P_{\bcal}\coords{\xvec}{\bcal}</m>. Selanjutnya
+	  kita perlu menyelesaikan persamaan
 	  <m>P_{\bcal}\coords{\xvec}{\bcal} = \twovec{60}{90}</m>,
-	  which gives <m>\coords{\xvec}{\bcal} = \twovec{20}{50}</m>.
+	  yang menghasilkan <m>\coords{\xvec}{\bcal} = \twovec{20}{50}</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -148,29 +148,29 @@
 
   <exercise>
     <statement>
-      <p> Consider vectors
+      <p> Perhatikan vektor-vektor
       <md>\begin{aligned}
       \vvec_1=\twovec{1}{2}, \amp \vvec_2=\twovec{1}{-3} \\
       \wvec_1=\twovec{2}{3}, \amp \wvec_2=\twovec{-1}{-2} \text{.} \\
       \end{aligned}
       </md>
-      and let <m>\bcal = \{\vvec_1,\vvec_2\}</m> and <m>\ccal =
+      dan tetapkan <m>\bcal = \{\vvec_1,\vvec_2\}</m> serta <m>\ccal =
       \{\wvec_1,\wvec_2\}</m>.
       <ol marker="a.">
-	<li><p> Explain why <m>\bcal</m> and <m>\ccal</m> are both
-	bases of <m>\real^2</m>. </p></li>
+	<li><p> Jelaskan mengapa <m>\bcal</m> dan <m>\ccal</m> keduanya
+	merupakan basis untuk <m>\real^2</m>. </p></li>
 
-	<li><p> If <m>\xvec = \twovec{5}{-3}</m>, find
-	<m>\coords{\xvec}{\bcal}</m> and
+	<li><p> Jika <m>\xvec = \twovec{5}{-3}</m>, tentukan
+	<m>\coords{\xvec}{\bcal}</m> dan
 	<m>\coords{\xvec}{\ccal}</m>. </p> </li>
 
-	<li><p> If <m>\coords{\xvec}{\bcal}=\twovec{2}{-4}</m>, find
-	<m> \xvec</m> and <m>\coords{\xvec}{\ccal}</m>. </p></li>
+	<li><p> Jika <m>\coords{\xvec}{\bcal}=\twovec{2}{-4}</m>, tentukan
+	<m> \xvec</m> dan <m>\coords{\xvec}{\ccal}</m>. </p></li>
       
-	<li><p> If <m>\coords{\xvec}{\ccal}=\twovec{-3}{2}</m>, find
-	<m> \xvec</m> and <m>\coords{\xvec}{\bcal}</m>. </p></li>
+	<li><p> Jika <m>\coords{\xvec}{\ccal}=\twovec{-3}{2}</m>, tentukan
+	<m> \xvec</m> dan <m>\coords{\xvec}{\bcal}</m>. </p></li>
 
-	<li><p> Find a matrix <m>Q</m> such that
+	<li><p> Tentukan matriks <m>Q</m> sedemikian sehingga
 	<m>\coords{\xvec}{\bcal} = Q\coords{\xvec}{\ccal}</m>.
 	</p></li>
       </ol></p>
@@ -178,22 +178,22 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> The sets of the vectors are both
-	linearly independent and span <m>\real^2</m>.
+	<li><p> Kedua himpunan vektor tersebut bebas linear dan merentang
+	<m>\real^2</m>.
 	</p></li>
 
 	<li><p>
-	<m>\coords{\xvec}{\bcal}=\twovec{12/5}{13/5}</m> and
+	<m>\coords{\xvec}{\bcal}=\twovec{12/5}{13/5}</m> dan
 	<m>\coords{\xvec}{\ccal}=\twovec{13}{21}</m>.
 	</p></li>
 
 	<li><p> <m>\xvec=
-	\twovec{-2}{16}</m> and
+	\twovec{-2}{16}</m> dan
 	<m>\coords{\xvec}{\ccal}=\twovec{-20}{-38}</m>.
 	</p></li>
 
 	<li><p> <m>\xvec=\twovec{-8}{-13}</m>
-	and <m>\coords{\xvec}{\ccal}=\twovec{-37/5}{-3/5}</m>.
+	dan <m>\coords{\xvec}{\bcal}=\twovec{-37/5}{-3/5}</m>.
 	</p></li>
 
 	<li><p>
@@ -208,7 +208,7 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> In both cases, we see that
+	<li><p> Dalam kedua kasus, kita melihat bahwa
 	<md>
 	  P_{\bcal}=\left[\begin{array}{rr}
 	  \vvec_1\amp\vvec_2
@@ -227,30 +227,32 @@
 	  0\amp1\\
 	  \end{array}\right]
 	</md>
-	so that both sets of vectors are linearly independent and span
+	sehingga kedua himpunan vektor tersebut bebas linear dan merentang
 	<m>\real^2</m>.
 	</p></li>
 
-	<li><p> We solve <m>P_{\bcal}\coords{\xvec}{\bcal} = \xvec</m>
-	and <m>P_{\ccal}\coords{\xvec}{\ccal} = \xvec</m> to find
-	<m>\coords{\xvec}{\bcal}=\twovec{12/5}{13/5}</m> and
+	<li><p> Kita menyelesaikan <m>P_{\bcal}\coords{\xvec}{\bcal} = \xvec</m>
+	dan <m>P_{\ccal}\coords{\xvec}{\ccal} = \xvec</m>
+	untuk memperoleh
+	<m>\coords{\xvec}{\bcal}=\twovec{12/5}{13/5}</m> dan
 	<m>\coords{\xvec}{\ccal}=\twovec{13}{21}</m>.
 	</p></li>
 
-	<li><p> We have <m>\xvec=P_{\bcal}\coords{\xvec}{\bcal} =
-	\twovec{-2}{16}</m>.  We then solve
-	<m>P_{\ccal}\coords{\xvec}{\ccal} = \twovec{-2}{16}</m> to
-	find <m>\coords{\xvec}{\ccal}=\twovec{-20}{-38}</m>.
+	<li><p> Kita mempunyai <m>\xvec=P_{\bcal}\coords{\xvec}{\bcal} =
+	\twovec{-2}{16}</m>. Selanjutnya kita menyelesaikan
+	<m>P_{\ccal}\coords{\xvec}{\ccal} = \twovec{-2}{16}</m> untuk
+	memperoleh <m>\coords{\xvec}{\ccal}=\twovec{-20}{-38}</m>.
 	</p></li>
 
-	<li><p> In the same way, we find <m>\xvec=\twovec{-8}{-13}</m>
-	and <m>\coords{\xvec}{\ccal}=\twovec{-37/5}{-3/5}</m>.
+	<li><p> Dengan cara yang sama, kita memperoleh
+	<m>\xvec=\twovec{-8}{-13}</m> dan
+	<m>\coords{\xvec}{\bcal}=\twovec{-37/5}{-3/5}</m>.
 	</p></li>
 
-	<li><p> We have <m>\coords{\xvec}{\bcal} =
+	<li><p> Kita mempunyai <m>\coords{\xvec}{\bcal} =
 	P_{\bcal}^{-1}\xvec = 
 	P_{\bcal}^{-1}P_{\ccal}\coords{\xvec}{\ccal}</m>,
-	which shows that <m>Q = 
+	yang menunjukkan bahwa <m>Q =
 	P_{\bcal}^{-1}P_{\ccal}=
 	\left[\begin{array}{rr}
 	\frac95 \amp -1 \\
@@ -266,7 +268,7 @@
       
   <exercise>
     <statement>
-      <p> Consider the following vectors in <m>\real^4</m>:
+      <p> Perhatikan vektor-vektor berikut di <m>\real^4</m>:
       <md>
 	\vvec_1 = \fourvec{1}{1}{1}{1},
 	\vvec_2 = \fourvec{0}{1}{1}{1},
@@ -274,24 +276,23 @@
 	\vvec_4 = \fourvec{0}{0}{0}{1}
       </md>.
       <ol marker="a.">
-	<li><p> Explain why
-	<m>\bcal=\{\vvec_1,\vvec_2,\vvec_3,\vvec_4\}</m> forms a basis
-	for <m>\real^4</m>. </p></li>
+	<li><p> Jelaskan mengapa
+	<m>\bcal=\{\vvec_1,\vvec_2,\vvec_3,\vvec_4\}</m> membentuk basis
+	untuk <m>\real^4</m>. </p></li>
 
-	<li><p> Explain how to convert <m>\coords{\xvec}{\bcal}</m>,
-	the representation of a vector <m>\xvec</m> in the coordinates
-	defined by <m>\bcal</m>, into <m>\xvec</m>, its representation
-	in the standard coordinate system. </p></li>
+	<li><p> Jelaskan cara mengonversi <m>\coords{\xvec}{\bcal}</m>,
+	yaitu representasi vektor <m>\xvec</m> dalam koordinat yang
+	didefinisikan oleh <m>\bcal</m>, menjadi <m>\xvec</m>, yaitu
+	representasinya dalam sistem koordinat standar. </p></li>
 
-	<li><p> Explain how to convert the vector <m>\xvec</m> into
-	<m>\coords{\xvec}{\bcal}</m>, 
-	its representation in the coordinate system defined by
-	<m>\bcal</m>. </p></li>
+	<li><p> Jelaskan cara mengonversi vektor <m>\xvec</m> menjadi
+	<m>\coords{\xvec}{\bcal}</m>, yaitu representasinya dalam sistem
+	koordinat yang didefinisikan oleh <m>\bcal</m>. </p></li>
 
-	<li><p> If <m>\xvec=\fourvec{23}{12}{10}{19}</m>, find
+	<li><p> Jika <m>\xvec=\fourvec{23}{12}{10}{19}</m>, tentukan
 	<m>\coords{\xvec}{\bcal}</m>. </p></li>
 
-	<li><p> If <m>\coords{\xvec}{\bcal}=\fourvec{3}{1}{-3}{-4}</m>, find
+	<li><p> Jika <m>\coords{\xvec}{\bcal}=\fourvec{3}{1}{-3}{-4}</m>, tentukan
 	<m>\xvec</m>. </p></li>
       </ol></p>
     </statement>
@@ -299,14 +300,14 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  The vectors are linearly independent and span
+	  Vektor-vektor tersebut bebas linear dan merentang
 	  <m>\real^4</m>.
 	</p></li>
 
-	<li><p> We have <m>\xvec = P_{\bcal}\coords{\xvec}{\bcal}</m>.
+	<li><p> Kita mempunyai <m>\xvec = P_{\bcal}\coords{\xvec}{\bcal}</m>.
 	</p></li>
 
-	<li><p> We have <m>\coords{\xvec}{\bcal} =
+	<li><p> Kita mempunyai <m>\coords{\xvec}{\bcal} =
 	P_{\bcal}^{-1}\xvec</m>.
 	</p></li>
 
@@ -321,7 +322,7 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Form the matrix
+	<li><p> Bentuk matriks
 	<md>
 	  P_{\bcal} =
 	  \left[\begin{array}{rrrr}
@@ -338,15 +339,15 @@
 	  0 \amp 0 \amp 0 \amp 1
 	  \end{array}\right]\text{,}
 	</md>
-	which shows that the vectors are linearly independent and span
+	yang menunjukkan bahwa vektor-vektor tersebut bebas linear dan merentang
 	<m>\real^4</m>.
 	</p></li>
 
-	<li><p> We have <m>\xvec = P_{\bcal}\coords{\xvec}{\bcal}</m>.
+	<li><p> Kita mempunyai <m>\xvec = P_{\bcal}\coords{\xvec}{\bcal}</m>.
 	</p></li>
 
-	<li><p> We have <m>\coords{\xvec}{\bcal} =
-	P_{\bcal}^{-1}\xvec</m> where
+	<li><p> Kita mempunyai <m>\coords{\xvec}{\bcal} =
+	P_{\bcal}^{-1}\xvec</m>, dengan
 	<md>
 	  P_{\bcal}^{-1} = 
 	  \left[\begin{array}{rrrr}
@@ -359,12 +360,12 @@
 	</p></li>
 
 	<li><p>
-	  We find
+	  Kita memperoleh
 	  <m>\coords{\xvec}{\bcal}=\fourvec{23}{-11}{-2}{9}</m>.
 	</p></li>
 
 	<li><p>
-	  We find
+	  Kita memperoleh
 	  <m>\xvec=\fourvec{3}{4}{1}{-3}</m>.
 	</p></li>
       </ol></p>
@@ -375,7 +376,7 @@
 
   <exercise>
     <statement>
-      <p> Consider the following vectors in <m>\real^3</m>:
+      <p> Perhatikan vektor-vektor berikut di <m>\real^3</m>:
       <md>
 	\vvec_1=\threevec{1}{3}{2},
 	\vvec_2=\threevec{0}{1}{4},
@@ -384,19 +385,19 @@
 	\vvec_5=\threevec{1}{-2}{-1}
       </md>.
       <ol marker="a.">
-	<li><p> Do these vectors form a basis for <m>\real^3</m>?
-	Explain your thinking.</p>
+	<li><p> Apakah vektor-vektor ini membentuk basis untuk
+	<m>\real^3</m>? Jelaskan alasan Anda.</p>
 	<sage>
 	  <input>
 	  </input>
 	</sage>
 	</li>
 
-	<li><p> Find a subset of these vectors that forms a basis of
+	<li><p> Tentukan subhimpunan vektor-vektor ini yang membentuk basis untuk
 	<m>\real^3</m>.  </p></li>
 
-	<li><p> Suppose you have a set of vectors <m>\vvec_1,
-	\vvec_2,\ldots,\vvec_6</m> in <m>\real^4</m> such that
+	<li><p> Misalkan Anda memiliki himpunan vektor <m>\vvec_1,
+	\vvec_2,\ldots,\vvec_6</m> di <m>\real^4</m> sedemikian sehingga
 	<md>
 	  \left[\begin{array}{rrrr}
 	  \vvec_1 \amp \vvec_2 \amp \ldots \amp \vvec_6
@@ -409,30 +410,30 @@
 	  0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 1 \\
 	  \end{array}\right]
 	</md>.
-	Find a subset of the vectors that forms a basis for
+	Tentukan subhimpunan vektor tersebut yang membentuk basis untuk
 	<m>\real^4</m>. </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> No, because a basis for <m>\real^3</m> must contain
-	exactly three vectors.
+	<li><p> Tidak, karena basis untuk <m>\real^3</m> harus memuat
+	tepat tiga vektor.
 	</p></li>
 
 	<li><p>
 	  <m>\vvec_1</m>,
-	  <m>\vvec_2</m>, and <m>\vvec_4</m>.
+	  <m>\vvec_2</m>, dan <m>\vvec_4</m>.
 	</p></li>
 
 	<li><p> <m>\vvec_1</m>,
-	<m>\vvec_2</m>, <m>\vvec_4</m>, and <m>\vvec_6</m>.
+	<m>\vvec_2</m>, <m>\vvec_4</m>, dan <m>\vvec_6</m>.
 	</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Looking at the reduced row echelon form, we find
+	<li><p> Dengan melihat bentuk eselon baris tereduksi, kita memperoleh
 	<md>
 	  \left[\begin{array}{rrrrr}
 	  \vvec_1 \amp 
@@ -448,25 +449,25 @@
 	  0 \amp 0 \amp 0 \amp 1 \amp -1 \\
 	  \end{array}\right]\text{.}
 	</md>
-	This shows that the vectors are not linearly independent since
-	there is not a pivot position in every column.  Therefore, the
-	set of vectors does not form a basis for <m>\real^3</m>.  Of
-	course, we also know this because a set of vectors for
-	<m>\real^3</m> must contain exactly three vectors.
+	Hal ini menunjukkan bahwa vektor-vektor tersebut tidak bebas
+	linear karena tidak terdapat posisi pivot pada setiap kolom. Oleh
+	karena itu, himpunan vektor tersebut tidak membentuk basis untuk
+	<m>\real^3</m>. Tentu saja, kita juga mengetahui hal ini karena
+	basis untuk <m>\real^3</m> harus memuat tepat tiga vektor.
 	</p></li>
 
-	<li><p> From the reduced row echelon form, we see that the set
-	of vectors spans <m>\real^3</m> because there is a pivot
-	position in every row.  We also see that
-	<m>\vvec_3 = -2\vvec_1+\vvec_2</m> and <m>\vvec_5 =
-	-\vvec_1-\vvec_4</m>.  This means that <m>\vvec_1</m>,
-	<m>\vvec_2</m>, and <m>\vvec_4</m> will span <m>\real^3</m>
-	and therefore form a basis.
+	<li><p> Dari bentuk eselon baris tereduksi, kita melihat bahwa
+	himpunan vektor tersebut merentang <m>\real^3</m> karena terdapat
+	posisi pivot pada setiap baris. Kita juga melihat bahwa
+	<m>\vvec_3 = -2\vvec_1+\vvec_2</m> dan <m>\vvec_5 =
+	-\vvec_1-\vvec_4</m>. Artinya, <m>\vvec_1</m>,
+	<m>\vvec_2</m>, dan <m>\vvec_4</m> akan merentang <m>\real^3</m>
+	dan dengan demikian membentuk basis.
 	</p></li>
 
-	<li><p> In the same way, we see that <m>\vvec_1</m>,
-	<m>\vvec_2</m>, <m>\vvec_4</m>, and <m>\vvec_6</m> for a basis
-	for <m>\real^4</m>.
+	<li><p> Dengan cara yang sama, kita melihat bahwa <m>\vvec_1</m>,
+	<m>\vvec_2</m>, <m>\vvec_4</m>, dan <m>\vvec_6</m> membentuk basis
+	untuk <m>\real^4</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -476,25 +477,25 @@
 
   <exercise>
     <statement>
-      <p> This exercise involves a simple Fourier transform, which
-      will play an important role in the next section.
+      <p> Latihan ini melibatkan transformasi Fourier sederhana, yang
+      akan berperan penting pada bagian berikutnya.
       </p>
 
       <p>
-	Suppose that we have the vectors
+	Misalkan kita memiliki vektor-vektor
       <md>
 	\vvec_1=\threevec{1}{1}{1},
 	\vvec_2=\threevec{\cos\left(\frac\pi6\right)}
 	{\cos\left(\frac{3\pi}6\right)}
-	{\cos\left(\frac{5\pi}6\right)}
+	{\cos\left(\frac{5\pi}6\right)},
 	\vvec_3=\threevec{\cos\left(\frac{2\pi}6\right)}
 	{\cos\left(\frac{6\pi}6\right)}
 	{\cos\left(\frac{10\pi}6\right)}
       </md>.
       <ol marker="a.">
-	<li><p> Explain why <m>\bcal=\{\vvec_1,\vvec_2,\vvec_3\}</m>
-	is a basis for <m>\real^3</m>.  Notice that you may enter
-	<m>\cos\left(\frac\pi6\right)</m> into Sage as
+	<li><p> Jelaskan mengapa <m>\bcal=\{\vvec_1,\vvec_2,\vvec_3\}</m>
+	merupakan basis untuk <m>\real^3</m>. Perhatikan bahwa Anda dapat
+	memasukkan <m>\cos\left(\frac\pi6\right)</m> ke Sage sebagai
 	<c>cos(pi/6)</c>. </p>
 	<sage>
 	  <input>
@@ -502,15 +503,15 @@
 	</sage>
 	</li>
 
-	<li><p> If <m>\xvec=\threevec{15}{15}{15}</m>, find
+	<li><p> Jika <m>\xvec=\threevec{15}{15}{15}</m>, tentukan
 	<m>\coords{\xvec}{\bcal}</m>. </p></li>
 
-	<li><p> Find the matrices <m>P_{\bcal}</m> and
-	<m>P_{\bcal}^{-1}</m>.  If
-	<m>\xvec=\threevec{x_1}{x_2}{x_3}</m> and
+	<li><p> Tentukan matriks <m>P_{\bcal}</m> dan
+	<m>P_{\bcal}^{-1}</m>. Jika
+	<m>\xvec=\threevec{x_1}{x_2}{x_3}</m> dan
 	<m>\coords{\xvec}{\bcal} = \threevec{c_1}{c_2}{c_3}</m>,
-	explain why <m>c_1</m> is the average of <m>x_1</m>,
-	<m>x_2</m>, and <m>x_3</m>. </p></li>
+	jelaskan mengapa <m>c_1</m> adalah rata-rata dari <m>x_1</m>,
+	<m>x_2</m>, dan <m>x_3</m>. </p></li>
       </ol>
       </p>
     </statement>
@@ -518,16 +519,15 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  The vectors
-	  are linearly independent and span <m>\real^3</m>.
+	  Vektor-vektor tersebut bebas linear dan merentang <m>\real^3</m>.
 	</p></li>
 
 	<li><p> <m>\coords{\xvec}{\bcal} = \threevec{15}{0}{0}</m>.
 	</p></li>
 
 	<li><p>
-	  Since we have
-	  <m>\coords{\xvec}{\bcal}=C_{\bcal}^{-1}\xvec</m>, we have
+	  Karena berlaku
+	  <m>\coords{\xvec}{\bcal}=P_{\bcal}^{-1}\xvec</m>, kita memperoleh
 	  <m>c_1=\frac13 x_1 + \frac13 x_2 + \frac13 x_3 =
 	  \frac13(x_1+x_2+x_3)
 	  </m>.
@@ -536,20 +536,22 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> By forming the matrix
+	<li><p> Dengan membentuk matriks
 	<m>P_{\bcal}=\left[\begin{array}{rrr}
-	\vvec_1 \amp \vvec_2 \amp \vvec_3 \end{array}\right]</m> and
-	finding its reduced row echelon form, we see that the vectors
-	are linearly independent and span <m>\real^3</m>.  They
-	therefore form a basis of <m>\real^3</m>.
+	\vvec_1 \amp \vvec_2 \amp \vvec_3 \end{array}\right]</m> dan
+	menentukan bentuk eselon baris tereduksinya, kita melihat bahwa
+	vektor-vektor tersebut bebas linear dan merentang <m>\real^3</m>.
+	Oleh karena itu, vektor-vektor tersebut membentuk basis untuk
+	<m>\real^3</m>.
 	</p></li>
 
-	<li><p> We solve <m>P_{\bcal}\coords{\xvec}{\bcal} = \xvec</m>
-	to find <m>\coords{\xvec}{\bcal} = \threevec{15}{0}{0}</m>.
+	<li><p> Kita menyelesaikan <m>P_{\bcal}\coords{\xvec}{\bcal} = \xvec</m>
+	untuk memperoleh
+	<m>\coords{\xvec}{\bcal} = \threevec{15}{0}{0}</m>.
 	</p></li>
 
 	<li><p>
-	  We have
+	  Kita mempunyai
 	  <md>
 	    P_{\bcal}=
 	    \left[\begin{array}{rrr}
@@ -564,8 +566,8 @@
 	    \frac{1}{3} \amp -\frac{2}{3} \amp \frac{1}{3}
 	    \end{array}\right]\text{.}
 	  </md>
-	  Since we have
-	  <m>\coords{\xvec}{\bcal}=C_{\bcal}^{-1}\xvec</m>, we have
+	  Karena berlaku
+	  <m>\coords{\xvec}{\bcal}=P_{\bcal}^{-1}\xvec</m>, kita memperoleh
 	  <m>c_1=\frac13 x_1 + \frac13 x_2 + \frac13 x_3 =
 	  \frac13(x_1+x_2+x_3)
 	  </m>.
@@ -579,26 +581,26 @@
   <exercise>
     <statement>
       <p>
-      Determine whether the following statements are true or false and
-      provide a justification for your response.
+      Tentukan apakah pernyataan-pernyataan berikut benar atau salah,
+      dan berikan alasan untuk jawaban Anda.
       <ol marker="a.">
-	<li><p> If the columns of a matrix <m>A</m> form a basis for
-	<m>\real^m</m>, then <m>A</m> is invertible. </p></li>
+	<li><p> Jika kolom-kolom matriks <m>A</m> membentuk basis untuk
+	<m>\real^m</m>, maka <m>A</m> invertibel. </p></li>
 
-	<li><p> There must be 125 vectors in a basis for
+	<li><p> Harus ada 125 vektor dalam basis untuk
 	<m>\real^{125}</m>. </p></li>
 
-	<li><p> If <m>\bcal=\{\vvec_1,\vvec_2,\ldots,\vvec_n\}</m> is
-	a basis of <m>\real^m</m>, then 
-	every vector in <m>\real^m</m> can be expressed as a linear
-	combination of basis vectors. </p></li>
+	<li><p> Jika <m>\bcal=\{\vvec_1,\vvec_2,\ldots,\vvec_n\}</m>
+	merupakan basis untuk <m>\real^m</m>, maka setiap vektor di
+	<m>\real^m</m> dapat dinyatakan sebagai kombinasi linear vektor
+	basis. </p></li>
 
-	<li><p> The coordinates <m>\coords{\xvec}{\bcal}</m> are the
-	weights that form <m>\xvec</m> as a linear combination of
-	basis vectors. </p></li>
+	<li><p> Koordinat <m>\coords{\xvec}{\bcal}</m> adalah bobot-bobot
+	yang membentuk <m>\xvec</m> sebagai kombinasi linear vektor basis.
+	</p></li>
 
-	<li><p> If the basis vectors form the columns of the matrix
-	<m>P_{\bcal}</m>, then <m>\coords{\xvec}{\bcal} =
+	<li><p> Jika vektor basis membentuk kolom-kolom matriks
+	<m>P_{\bcal}</m>, maka <m>\coords{\xvec}{\bcal} =
 	P_{\bcal}\xvec</m>. </p></li>
       </ol>
       </p>
@@ -606,42 +608,42 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> True </p></li>
-	<li><p> True </p></li>
-	<li><p> True </p></li>
-	<li><p> True </p></li>
-	<li><p> False </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Salah </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  True.  If the columns of <m>A</m> form a basis, then
-	  <m>A</m> has a pivot position in every row and every
-	  column.  Therefore, the reduced row echelon form of <m>A</m>
-	  is the identity matrix, which implies that <m>A</m> is
-	  invertible.
+	  Benar. Jika kolom-kolom <m>A</m> membentuk basis, maka
+	  <m>A</m> memiliki posisi pivot pada setiap baris dan setiap
+	  kolom. Oleh karena itu, bentuk eselon baris tereduksi <m>A</m>
+	  adalah matriks identitas, yang menyiratkan bahwa <m>A</m>
+	  invertibel.
 	</p></li>
 
 	<li><p>
-	  True.  The number of vectors in a basis of <m>\real^m</m>
-	  must be <m>m</m>.
+	  Benar. Banyaknya vektor dalam basis untuk <m>\real^m</m>
+	  haruslah <m>m</m>.
 	</p></li>
 
 	<li><p>
-	  True.  If <m>\bcal</m> is a basis, then the vectors in
-	  <m>\bcal</m> span <m>\real^m</m>, which means that every
-	  vector in <m>\real^m</m> can be written as a linear
-	  combination of the vectors in <m>\bcal</m>.
+	  Benar. Jika <m>\bcal</m> merupakan basis, maka vektor-vektor
+	  dalam <m>\bcal</m> merentang <m>\real^m</m>, yang berarti bahwa
+	  setiap vektor di <m>\real^m</m> dapat ditulis sebagai kombinasi
+	  linear vektor-vektor dalam <m>\bcal</m>.
 	</p></li>
 
 	<li><p>
-	  True.  This is the definition of
+	  Benar. Ini adalah definisi
 	  <m>\coords{\xvec}{\bcal}</m>.
 	</p></li>
 
 	<li><p>
-	  False.  The relationship is
+	  Salah. Hubungan yang benar adalah
 	  <m>\xvec=P_{\bcal}\coords{\xvec}{\bcal}</m>.
 	</p></li>
 
@@ -653,71 +655,70 @@
 
   <exercise>
     <statement>
-      <p>  Provide a justification for your response to each of the
-      following questions.
+      <p>  Berikan alasan untuk jawaban Anda atas setiap pertanyaan
+      berikut.
       <ol marker="a.">
-	<li><p> Suppose you have <m>m</m> linearly independent
-	vectors in <m>\real^m</m>.  Can you guarantee that they form a
-	basis of <m>\real^m</m>? </p></li>
+	<li><p> Misalkan Anda memiliki <m>m</m> vektor bebas linear di
+	<m>\real^m</m>. Dapatkah Anda memastikan bahwa vektor-vektor
+	tersebut membentuk basis untuk <m>\real^m</m>? </p></li>
 
-	<li><p> If <m>A</m> is an invertible <m>m\times m</m> matrix,
-	do the columns necessarily form a basis of <m>\real^m</m>?
+	<li><p> Jika <m>A</m> adalah matriks invertibel <m>m\times m</m>,
+	apakah kolom-kolomnya pasti membentuk basis untuk <m>\real^m</m>?
 	</p></li>
 
-	<li><p> Suppose we have an invertible <m>m\times m</m> matrix
-	<m>A</m>, and we perform a sequence of row operations on
-	<m>A</m> to form a matrix <m>B</m>.  Can you guarantee that
-	the columns of <m>B</m> form a basis for <m>\real^m</m>?
+	<li><p> Misalkan kita memiliki matriks invertibel <m>m\times m</m>
+	<m>A</m> dan melakukan serangkaian operasi baris pada <m>A</m>
+	untuk membentuk matriks <m>B</m>. Dapatkah Anda memastikan bahwa
+	kolom-kolom <m>B</m> membentuk basis untuk <m>\real^m</m>?
 	</p></li>
 
-	<li><p> Suppose you have a set of 10 vectors in
-	<m>\real^{10}</m> and that every vector in <m>\real^{10}</m>
-	can be written as a linear combination of these vectors.
-	Can you guarantee that this set of vectors
-	is a basis for <m>\real^{10}</m>?
+	<li><p> Misalkan Anda memiliki himpunan 10 vektor di
+	<m>\real^{10}</m> dan setiap vektor di <m>\real^{10}</m> dapat
+	ditulis sebagai kombinasi linear vektor-vektor tersebut. Dapatkah
+	Anda memastikan bahwa himpunan vektor itu merupakan basis untuk
+	<m>\real^{10}</m>?
 	</p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> Yes </p></li>
-	<li><p> Yes </p></li>
-	<li><p> Yes </p></li>
-	<li><p> Yes </p></li>
+	<li><p> Ya </p></li>
+	<li><p> Ya </p></li>
+	<li><p> Ya </p></li>
+	<li><p> Ya </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  Yes.  A matrix formed from <m>m</m> linearly independent
-	  vectors in <m>\real^m</m> will have a pivot position in
-	  every column.  Since the matrix has the same number of rows
-	  and columns, there must also be a pivot position in every
-	  row.  This means that the vectors span <m>\real^m</m> and
-	  therefore form a basis.
+	  Ya. Matriks yang dibentuk dari <m>m</m> vektor bebas linear di
+	  <m>\real^m</m> akan memiliki posisi pivot pada setiap kolom.
+	  Karena matriks tersebut memiliki jumlah baris dan kolom yang
+	  sama, harus terdapat pula posisi pivot pada setiap baris.
+	  Artinya, vektor-vektor tersebut merentang <m>\real^m</m> dan
+	  dengan demikian membentuk basis.
 	</p></li>
 
 	<li><p>
-	  Yes.  An invertible matrix is row
-	  equivalent to the identity 
-	  matrix, which means that the columns are linearly
-	  independent and span <m>\real^m</m>.  This implies that the
-	  columns form a basis of <m>\real^m</m>.
+	  Ya. Matriks invertibel ekuivalen baris dengan matriks identitas,
+	  yang berarti bahwa kolom-kolomnya bebas linear dan merentang
+	  <m>\real^m</m>. Ini menyiratkan bahwa kolom-kolom tersebut
+	  membentuk basis untuk <m>\real^m</m>.
 	</p></li>
 
 	<li><p>
-	  Yes.  The matrix <m>A</m> is row equivalent to the identity
-	  matrix 
-	  so <m>B</m> must be as well.  This means that the columns of
-	  <m>B</m> form a basis for <m>\real^m</m>.
+	  Ya. Matriks <m>A</m> ekuivalen baris dengan matriks identitas,
+	  sehingga <m>B</m> juga demikian. Artinya, kolom-kolom <m>B</m>
+	  membentuk basis untuk <m>\real^m</m>.
 	</p></li>
 
-	<li><p> Yes.  The span of the set of vectors is
-	<m>\real^{10}</m>, which says that the associated matrix is
-	square and has a pivot position in every row. Therefore, it
-	must have a pivot position in every column, which means that
-	the set of vectors forms a basis for <m>\real^{10}</m>.
+	<li><p> Ya. Rentang linear himpunan vektor tersebut adalah
+	<m>\real^{10}</m>, yang berarti bahwa matriks terkait berbentuk
+	bujur sangkar dan memiliki posisi pivot pada setiap baris. Oleh
+	karena itu, matriks tersebut harus memiliki posisi pivot pada
+	setiap kolom, yang berarti bahwa himpunan vektor itu membentuk
+	basis untuk <m>\real^{10}</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -726,42 +727,40 @@
 
   <exercise>
     <statement>
-      <p> Crystallographers find it convenient to use coordinate
-      systems that are adapted to the specific geometry of a crystal.
-      As a two-dimensional example, consider a layer of
-      graphite in which carbon atoms are arranged in regular hexagons
-      to form the crystalline structure shown in <xref
+      <p> Para ahli kristalografi merasa lebih mudah menggunakan sistem
+      koordinat yang disesuaikan dengan geometri khusus suatu kristal.
+      Sebagai contoh dua dimensi, perhatikan lapisan grafit yang
+      atom-atom karbonnya disusun dalam segi enam beraturan sehingga
+      membentuk struktur kristal yang ditunjukkan pada <xref
       ref="fig-ex-graphite" />.
       </p>
 
       <figure xml:id="fig-ex-graphite">
 	<caption>
-	  A layer of carbon atoms in a graphite crystal.
+	  Lapisan atom karbon dalam kristal grafit.
 	</caption>
 	<image width="60%">
           <shortdescription>
-            The hexagonal array of carbon atoms in a layer of
-            graphite.
+            Susunan segi enam atom karbon dalam lapisan grafit.
           </shortdescription>
           <description>
-            <p>A regular hexagonal array of carbon atoms.  The top
-            and bottom of each hexagon is horizontal and each edge
-            belongs to two hexagons.  Attention is drawn to a special
-            hexagon in which the bottom left carbon atom is denoted
-            <m>0</m>.  There is a vector <m>\vvec_1</m> that begins
-            at the carbon atom labelled <m>0</m> and extends
-            horizontally to the next carbon atom.  A second vector
-            <m>\vvec_1</m> begins at the carbon atom labelled
-            <m>0</m> and extends upward and to the left to the
-            adjacent carbon atom in that hexagon.</p>
-            <p>There is a location denoted <m>C</m> in the center of
-            this special hexagon.</p>
-            <p>There is another carbon atom denoted by <m>1</m>.  To
-            travel to this carbon atom from the atom labelled
-            <m>0</m>, one walks through a sequence of carbon atoms,
-            first moving horizontally, then upward and to the right,
-            then horizontally, and finally upward and to the
-            right.</p>
+            <p>Susunan atom karbon dalam segi enam beraturan. Bagian
+            atas dan bawah setiap segi enam mendatar, dan setiap sisi
+            dimiliki oleh dua segi enam. Perhatian diarahkan pada satu
+            segi enam khusus yang atom karbon di kiri bawahnya diberi
+            tanda <m>0</m>. Sebuah vektor <m>\vvec_1</m> berawal pada
+            atom karbon berlabel <m>0</m> dan membentang secara mendatar
+            ke atom karbon berikutnya. Vektor kedua <m>\vvec_2</m>
+            berawal pada atom karbon berlabel <m>0</m> dan membentang
+            ke atas dan ke kiri menuju atom karbon yang bersebelahan
+            dalam segi enam tersebut.</p>
+            <p>Terdapat lokasi bertanda <m>C</m> di pusat segi enam
+            khusus ini.</p>
+            <p>Terdapat atom karbon lain yang diberi tanda <m>1</m>.
+            Untuk menuju atom karbon ini dari atom berlabel <m>0</m>,
+            seseorang melewati serangkaian atom karbon dengan bergerak
+            mendatar, lalu ke atas dan ke kanan, kemudian mendatar, dan
+            terakhir ke atas dan ke kanan.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-ex-graphite">
@@ -770,14 +769,14 @@
         </image>
       </figure>
 
-      <p> The origin of the coordinate system is at the carbon atom
-      labeled by <q>0</q>.  It is convenient to choose the basis
-      <m>\bcal</m> defined by the vectors <m>\vvec_1</m> and
-      <m>\vvec_2</m> and the coordinate system it defines.
+      <p> Titik asal sistem koordinat berada pada atom karbon berlabel
+      <q>0</q>. Akan lebih mudah jika kita memilih basis <m>\bcal</m>
+      yang didefinisikan oleh vektor <m>\vvec_1</m> dan <m>\vvec_2</m>,
+      beserta sistem koordinat yang didefinisikannya.
       </p>
 
       <p><ol marker="a.">
-	<li><p> Locate the points <m>\xvec</m> for which
+	<li><p> Tentukan letak titik-titik <m>\xvec</m> dengan
 	<ol marker="i.">
 	  <li><p> <m>\coords{\xvec}{\bcal} = \twovec{1}{0}</m>, </p></li>
 	  <li><p> <m>\coords{\xvec}{\bcal} = \twovec{0}{1}</m>, </p></li>
@@ -786,30 +785,39 @@
 	</ol>
 	</p></li>
 
-	<li><p> Find the coordinates <m>\coords{\xvec}{\bcal}</m> for
-	all the carbon atoms in the hexagon whose lower left vertex is
-	labeled <q>0</q>. </p></li>
+	<li><p> Tentukan koordinat <m>\coords{\xvec}{\bcal}</m> untuk
+	semua atom karbon dalam segi enam yang titik sudut kiri bawahnya
+	berlabel <q>0</q>. </p></li>
 
-	<li><p> What are the coordinates <m>\coords{\xvec}{\bcal}</m>
-	of the center of that hexagon, which is labeled <q>C</q>? </p></li>
+	<li><p> Tentukan koordinat <m>\coords{\xvec}{\bcal}</m> dari pusat
+	segi enam tersebut, yang berlabel <q>C</q>? </p></li>
 
-	<li><p> How do the coordinates of the atoms in the hexagon
-	whose lower left corner is labeled <q>1</q> compare to the
-	coordinates in the hexagon whose lower left corner is labeled
-	"0"? </p></li>
+	<li><p> Bagaimana perbandingan koordinat atom-atom dalam segi enam
+	yang sudut kiri bawahnya berlabel <q>1</q> dengan koordinat dalam
+	segi enam yang sudut kiri bawahnya berlabel "0"? </p></li>
 
-	<li><p> Does the point <m>\xvec</m> whose coordinates are
-	<m>\coords{\xvec}{\bcal} = \twovec{16}{4}</m> correspond to a
-	carbon atom or the center of a hexagon? </p></li>
+	<li><p> Apakah titik <m>\xvec</m> dengan koordinat
+	<m>\coords{\xvec}{\bcal} = \twovec{16}{4}</m> bersesuaian dengan
+	atom karbon atau pusat segi enam? </p></li>
 	</ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  The points are indicated in the figure.
+	  Titik-titik tersebut ditunjukkan pada gambar.
           </p>
 	  <image width="50%">
+            <shortdescription>
+              Kisi atom grafit dengan satu segi enam yang titik-titik
+              sudutnya ditandai untuk dibaca dalam basis baru.
+            </shortdescription>
+            <description>
+              <p>Kisi atom grafit. Enam titik sudut sebuah segi enam
+              diarsir kuning; tiga titik pertama berlabel i, ii, dan iii.
+              Titik asal berlabel 0, pusat segi enam berlabel C, dan
+              segi enam lain yang ditranslasikan berlabel 1.</p>
+            </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-graphite-sol-ans">
               <xi:include href="prefigure/ex-graphite-sol.xml"/>
@@ -826,11 +834,11 @@
 	<li><p> <m>\coords{\xvec}{\bcal} = \twovec{1}{1}</m>.
 	</p></li>
 
-	<li><p> The coordinates differ by
+	<li><p> Koordinat-koordinat tersebut berbeda sebesar
 	<m>\twovec{4}{2}</m>
 	</p></li>
 
-	<li><p> It is the center of a hexagon.
+	<li><p> Titik itu merupakan pusat segi enam.
 	</p></li>
       </ol></p>
     </answer>
@@ -838,14 +846,24 @@
       <p><ol marker="a.">
 	<li>
 	  <p>
-	    The points are indicated in <xref
+	    Titik-titik tersebut ditunjukkan pada <xref
 	    ref="fig-ex-graphite-sol"/>.
 	  </p>
 	  <figure xml:id="fig-ex-graphite-sol">
 	    <caption>
-	      The points requested in part a of this exercise.
+	      Titik-titik yang diminta pada bagian a latihan ini.
 	    </caption>
 	    <image width="50%">
+              <shortdescription>
+                Kisi atom grafit dengan satu segi enam yang titik-titik
+                sudutnya ditandai untuk dibaca dalam basis baru.
+              </shortdescription>
+              <description>
+                <p>Kisi atom grafit. Enam titik sudut sebuah segi enam
+                diarsir kuning; tiga titik pertama berlabel i, ii, dan iii.
+                Titik asal berlabel 0, pusat segi enam berlabel C, dan
+                segi enam lain yang ditranslasikan berlabel 1.</p>
+              </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-ex-graphite-sol-sol">
                 <xi:include href="prefigure/ex-graphite-sol.xml"/>
@@ -854,8 +872,8 @@
 	  </figure>
 	</li>
 	  
-	<li><p> Moving counterclockwise around the hexagon, the
-	coordinates are
+	<li><p> Dengan bergerak berlawanan arah jarum jam mengelilingi segi
+	enam, koordinatnya adalah
 	<md>\coords{\xvec}{\bcal} = 
 	\twovec{0}{0}, \twovec{1}{0}, \twovec{2}{1}, \twovec{2}{2},
 	\twovec{1}{2}, \twovec{0}{1}\text{.}
@@ -865,18 +883,20 @@
 	<li><p> <m>\coords{\xvec}{\bcal} = \twovec{1}{1}</m>.
 	</p></li>
 
-	<li><p> We obtain the coordinates for the hexagon with the
-	vertex labeled <q>1</q> by adding the coordinate expression of
-	the point <q>1</q>, which is
-	<m>\coords{\xvec}{\bcal}=\twovec{4}{2}</m> to those of the
-	original hexagon.
+	<li><p> Kita memperoleh koordinat segi enam dengan titik sudut
+	berlabel <q>1</q> dengan menambahkan representasi koordinat titik
+	<q>1</q>, yaitu <m>\coords{\xvec}{\bcal}=\twovec{4}{2}</m>, pada
+	koordinat-koordinat segi enam semula.
 	</p></li>
 
-	<li><p> It is the center of a hexagon.  Adding or subtracting
-	<m>\twovec{3}{0}</m> to the coordinates translates one hexagon to
-	another.  This means that <m>\coords{\xvec}{\bcal} =
-	\twovec{16}{4}</m> can be translated to <m>\coords{\xvec}{\bcal} =
-	\twovec{1}{4}</m>, which is the center of a hexagon.
+	<li><p> Titik itu merupakan pusat segi enam. Menambahkan atau
+	mengurangkan <m>\twovec{3}{0}</m> pada koordinat mentranslasikan
+	satu segi enam ke segi enam lain. Artinya,
+	<m>\coords{\xvec}{\bcal} =
+	\twovec{16}{4}</m> dapat ditranslasikan menjadi
+	<m>\coords{\xvec}{\bcal} =
+	\twovec{1}{4}</m>, yang
+	merupakan pusat segi enam.
 	</p></li>
       </ol></p>
     </solution>
@@ -886,48 +906,48 @@
 
   <exercise>
     <statement>
-      <p> Suppose that <m>A=\left[\begin{array}{rr} 2 \amp 1 \\ 1\amp
-      2 \\ \end{array}\right]</m> and
+      <p> Misalkan <m>A=\left[\begin{array}{rr} 2 \amp 1 \\ 1\amp
+      2 \\ \end{array}\right]</m> dan
       <md>
 	\vvec_1=\twovec{1}{1},~~~
 	\vvec_2=\twovec{1}{-1}
       </md>.
       <ol marker="a.">
-	<li><p> Explain why <m>\bcal=\{\vvec_1,\vvec_2\}</m> is a
-	basis for <m>\real^2</m>. </p></li>
+	<li><p> Jelaskan mengapa <m>\bcal=\{\vvec_1,\vvec_2\}</m>
+	merupakan basis untuk <m>\real^2</m>. </p></li>
 
-	<li><p> Find <m>A\vvec_1</m> and <m>A\vvec_2</m>. </p></li>
+	<li><p> Tentukan <m>A\vvec_1</m> dan <m>A\vvec_2</m>. </p></li>
 
-	<li><p> Use what you found in the previous part of this
-	problem to find <m>\coords{A\vvec_1}{\bcal}</m> and
+	<li><p> Gunakan hasil yang Anda peroleh pada bagian sebelumnya
+	untuk menentukan <m>\coords{A\vvec_1}{\bcal}</m> dan
 	<m>\coords{A\vvec_2}{\bcal}</m>.  </p> </li>
 
-	<li><p> If <m>\coords{\xvec}{\bcal} = \twovec{1}{-5}</m>, find
+	<li><p> Jika <m>\coords{\xvec}{\bcal} = \twovec{1}{-5}</m>, tentukan
 	<m>\coords{A\xvec}{\bcal} </m>. </p></li>
 
-	<li><p> Find a matrix <m>D</m> such that 
+	<li><p> Tentukan matriks <m>D</m> sedemikian sehingga
 	<m>\coords{A\xvec}{\bcal} =
 	D\coords{\xvec}{\bcal}</m>. </p></li>
       </ol>
 
-	You should find that the matrix <m>D</m> is a very simple
-	matrix, which means that this basis <m>\bcal</m> is well
-	suited to study the effect of multiplication by <m>A</m>.
-	This observation is the central idea of the next chapter.
+	Anda seharusnya mendapati bahwa matriks <m>D</m> sangat sederhana,
+	yang berarti bahwa basis <m>\bcal</m> sangat sesuai untuk mengkaji
+	pengaruh perkalian dengan <m>A</m>. Pengamatan ini merupakan gagasan
+	utama bab berikutnya.
       </p>
     </statement>
       
   <answer>
     <p><ol marker="a.">
-      <li><p> The vectors are linearly independent and span
+      <li><p> Vektor-vektor tersebut bebas linear dan merentang
       <m>\real^2</m>.
       </p></li>
 
-      <li><p> <m>A\vvec_1 = 3\vvec_1</m> and
+      <li><p> <m>A\vvec_1 = 3\vvec_1</m> dan
       <m>A\vvec_2=\vvec_2</m>.
       </p></li>
 
-      <li><p> <m>\coords{A\vvec_1}{\bcal} = \twovec{3}{0}</m> and
+      <li><p> <m>\coords{A\vvec_1}{\bcal} = \twovec{3}{0}</m> dan
       <m>\coords{A\vvec_2}{\bcal} = \twovec{0}{1}</m>.
       </p></li>
 
@@ -947,27 +967,27 @@
   </answer>
   <solution>
     <p><ol marker="a.">
-      <li><p> The vectors are linearly independent and span
+      <li><p> Vektor-vektor tersebut bebas linear dan merentang
       <m>\real^2</m>.
       </p></li>
 
-      <li><p> We compute that <m>A\vvec_1 = 3\vvec_1</m> and
+      <li><p> Kita menghitung bahwa <m>A\vvec_1 = 3\vvec_1</m> dan
       <m>A\vvec_2=\vvec_2</m>.
       </p></li>
 
-      <li><p> <m>\coords{A\vvec_1}{\bcal} = \twovec{3}{0}</m> and 
+      <li><p> <m>\coords{A\vvec_1}{\bcal} = \twovec{3}{0}</m> dan
       <m>\coords{A\vvec_2}{\bcal} = \twovec{0}{1}</m>.
       </p></li>
 
-      <li><p> We know that <m>\xvec = \vvec_1-5\vvec_2</m>, which
-      means that <m>A\xvec = 3\vvec_1-5\vvec_2</m>.  Therefore,
+      <li><p> Kita tahu bahwa <m>\xvec = \vvec_1-5\vvec_2</m>, yang
+      berarti <m>A\xvec = 3\vvec_1-5\vvec_2</m>. Oleh karena itu,
       <m>\coords{A\xvec}{\bcal}=\twovec{3}{-5}</m>.
       </p></li>
 
-      <li><p> If <m>\coords{\xvec}{\bcal} = \twovec{c_1}{c_2}</m>,
-      then <m>\xvec=c_1\vvec_1+c_2\vvec_2</m> and
-      <m>A\xvec=3c_1\vvec_1+c_2\vvec_2</m>.  Therefore,
-      <m>D\twovec{c_1}{c_2} = \twovec{3c_1}{c_2}</m>, which says that
+      <li><p> Jika <m>\coords{\xvec}{\bcal} = \twovec{c_1}{c_2}</m>,
+      maka <m>\xvec=c_1\vvec_1+c_2\vvec_2</m> dan
+      <m>A\xvec=3c_1\vvec_1+c_2\vvec_2</m>. Oleh karena itu,
+      <m>D\twovec{c_1}{c_2} = \twovec{3c_1}{c_2}</m>, yang berarti bahwa
       <m>D=
       \left[\begin{array}{rr}
       3 \amp 0 \\

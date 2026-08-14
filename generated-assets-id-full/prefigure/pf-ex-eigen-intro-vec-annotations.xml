@@ -1,0 +1,70 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-eigen-intro-vec-figure" speech2="Tiga vektor segaris: negatif v, v, dan dua kali v">
+      <grouped>pf-ex-eigen-intro-vec-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-eigen-intro-vec-grid-axes</active>
+        <active>pf-ex-eigen-intro-vec-vminus</active>
+        <active>pf-ex-eigen-intro-vec-v</active>
+        <active>pf-ex-eigen-intro-vec-v2</active>
+      </children>
+      <components>
+        <active>pf-ex-eigen-intro-vec-grid-axes</active>
+        <active>pf-ex-eigen-intro-vec-vminus</active>
+        <active>pf-ex-eigen-intro-vec-v</active>
+        <active>pf-ex-eigen-intro-vec-v2</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-eigen-intro-vec-grid-axes" speech2="The coordinate grid and axes">
+      <grouped>pf-ex-eigen-intro-vec-grid-axes</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-eigen-intro-vec-grid</active>
+        <active>pf-ex-eigen-intro-vec-axes</active>
+      </children>
+      <components>
+        <active>pf-ex-eigen-intro-vec-grid</active>
+        <active>pf-ex-eigen-intro-vec-axes</active>
+      </components>
+      <parents>
+        <grouped>pf-ex-eigen-intro-vec-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-intro-vec-grid" speech2="The coordinate grid">
+      <active>pf-ex-eigen-intro-vec-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-eigen-intro-vec-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-intro-vec-axes" speech2="The coordinate axes">
+      <active>pf-ex-eigen-intro-vec-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-eigen-intro-vec-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-intro-vec-vminus" speech2="Vektor negatif v">
+      <active>pf-ex-eigen-intro-vec-vminus</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-eigen-intro-vec-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-intro-vec-v" speech2="Vektor v">
+      <active>pf-ex-eigen-intro-vec-v</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-eigen-intro-vec-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-eigen-intro-vec-v2" speech2="Vektor dua kali v">
+      <active>pf-ex-eigen-intro-vec-v2</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex-eigen-intro-vec-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

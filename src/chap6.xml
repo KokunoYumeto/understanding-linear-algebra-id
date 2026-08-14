@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <chapter xml:id="chap6" xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title> Orthogonality and Least Squares </title>
+  <title> Ortogonalitas dan kuadrat terkecil </title>
 
   <introduction>
     <p>
-      We introduced vectors as a means to develop visual intuition
-      about our basic questions concerning linear systems.  For
-      example, vectors allow us to reinterpret questions about the
-      existence of solutions to linear systems as questions about the
-      span of a set of vectors.  Questions about the uniqueness of
-      solutions led to the concept of linear independence.
+      Kita memperkenalkan vektor sebagai sarana untuk membangun intuisi
+      visual mengenai pertanyaan-pertanyaan dasar tentang sistem linear.
+      Sebagai contoh, vektor memungkinkan kita menafsirkan kembali
+      pertanyaan tentang keberadaan solusi sistem linear sebagai
+      pertanyaan tentang rentang linear suatu himpunan vektor. Pertanyaan
+      tentang keunikan solusi membawa kita kepada konsep kebebasan linear.
     </p>
 
     <p>
-      In this chapter, we will begin to think of vectors as geometric
-      objects that have lengths and that form angles.  In some cases,
-      this will simplify our search for solutions to a linear system.
-      Perhaps more importantly, we will be able to measure the
-      distance between vectors.  This means that if a system
-      <m>A\xvec=\bvec</m> is inconsistent, we can look for
-      <m>\xhat</m>, the vector for which <m>A\xhat</m> is as close to
-      <m>\bvec</m> as possible.  This leads to the method of <em>least
-      squares</em>, which underpins regression, a key tool in
-      data science.
+      Dalam bab ini, kita akan mulai memandang vektor sebagai objek
+      geometris yang memiliki panjang dan membentuk sudut. Dalam beberapa
+      kasus, pandangan ini akan mempermudah pencarian solusi suatu sistem
+      linear. Hal yang mungkin lebih penting ialah bahwa kita akan dapat
+      mengukur jarak antara vektor. Artinya, jika sistem
+      <m>A\xvec=\bvec</m> tidak konsisten, kita dapat mencari
+      <m>\xhat</m>, yaitu vektor yang membuat <m>A\xhat</m> sedekat
+      mungkin dengan <m>\bvec</m>. Hal ini menghasilkan metode
+      <em>kuadrat terkecil</em>, yang mendasari regresi, salah satu alat
+      penting dalam sains data.
     </p>
 
   </introduction>

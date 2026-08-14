@@ -1,0 +1,79 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-line-regress-2-ans-figure" speech2="Tiga titik data dan garis kuadrat terkecil yang menghampiri hubungan linear di antara titik-titik tersebut">
+      <grouped>pf-line-regress-2-ans-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-line-regress-2-ans-grid-axes</active>
+        <active>pf-line-regress-2-ans-line</active>
+        <active>pf-line-regress-2-ans-p1</active>
+        <active>pf-line-regress-2-ans-p2</active>
+        <active>pf-line-regress-2-ans-p3</active>
+      </children>
+      <components>
+        <active>pf-line-regress-2-ans-grid-axes</active>
+        <active>pf-line-regress-2-ans-line</active>
+        <active>pf-line-regress-2-ans-p1</active>
+        <active>pf-line-regress-2-ans-p2</active>
+        <active>pf-line-regress-2-ans-p3</active>
+      </components>
+    </annotation>
+    <annotation id="pf-line-regress-2-ans-grid-axes" speech2="The coordinate grid and axes">
+      <grouped>pf-line-regress-2-ans-grid-axes</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-line-regress-2-ans-grid</active>
+        <active>pf-line-regress-2-ans-axes</active>
+      </children>
+      <components>
+        <active>pf-line-regress-2-ans-grid</active>
+        <active>pf-line-regress-2-ans-axes</active>
+      </components>
+      <parents>
+        <grouped>pf-line-regress-2-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-line-regress-2-ans-grid" speech2="The coordinate grid">
+      <active>pf-line-regress-2-ans-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-line-regress-2-ans-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-line-regress-2-ans-axes" speech2="The coordinate axes">
+      <active>pf-line-regress-2-ans-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-line-regress-2-ans-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-line-regress-2-ans-line" speech2="Garis kuadrat terkecil">
+      <active>pf-line-regress-2-ans-line</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-line-regress-2-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-line-regress-2-ans-p1" speech2="Titik data pertama dengan koordinat satu dan satu">
+      <active>pf-line-regress-2-ans-p1</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-line-regress-2-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-line-regress-2-ans-p2" speech2="Titik data kedua dengan koordinat dua dan satu">
+      <active>pf-line-regress-2-ans-p2</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-line-regress-2-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-line-regress-2-ans-p3" speech2="Titik data ketiga dengan koordinat tiga dan tiga">
+      <active>pf-line-regress-2-ans-p3</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-line-regress-2-ans-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

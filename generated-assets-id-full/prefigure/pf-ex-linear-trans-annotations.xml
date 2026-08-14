@@ -1,0 +1,70 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-linear-trans-figure" speech2="Diagram dua dimensi ini memuat tiga vektor: v satu, v dua, dan v tiga">
+      <grouped>pf-ex-linear-trans-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-linear-trans-grid-axes</active>
+        <active>pf-ex-linear-trans-v1</active>
+        <active>pf-ex-linear-trans-v2</active>
+        <active>pf-ex-linear-trans-v3</active>
+      </children>
+      <components>
+        <active>pf-ex-linear-trans-grid-axes</active>
+        <active>pf-ex-linear-trans-v1</active>
+        <active>pf-ex-linear-trans-v2</active>
+        <active>pf-ex-linear-trans-v3</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-linear-trans-grid-axes" speech2="The coordinate grid and axes">
+      <grouped>pf-ex-linear-trans-grid-axes</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-linear-trans-grid</active>
+        <active>pf-ex-linear-trans-axes</active>
+      </children>
+      <components>
+        <active>pf-ex-linear-trans-grid</active>
+        <active>pf-ex-linear-trans-axes</active>
+      </components>
+      <parents>
+        <grouped>pf-ex-linear-trans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-linear-trans-grid" speech2="The coordinate grid">
+      <active>pf-ex-linear-trans-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-linear-trans-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-linear-trans-axes" speech2="The coordinate axes">
+      <active>pf-ex-linear-trans-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-linear-trans-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-linear-trans-v1" speech2="Vektor v satu memiliki komponen dua dan satu">
+      <active>pf-ex-linear-trans-v1</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-linear-trans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-linear-trans-v2" speech2="Vektor v dua memiliki komponen negatif satu dan satu">
+      <active>pf-ex-linear-trans-v2</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-linear-trans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-linear-trans-v3" speech2="Vektor v tiga memiliki komponen negatif satu dan negatif dua">
+      <active>pf-ex-linear-trans-v3</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex-linear-trans-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

@@ -20,15 +20,15 @@
     </vector>
   </coordinates>
 
-  <annotations text="In the coordinate system defined by the eigenvectors, the unit square is transformed into a rectangle whose width is three and height is one.">
-    <annotation ref="axes" text="The standard set of axes"/>
+  <annotations text="Dalam sistem koordinat yang didefinisikan oleh vektor-vektor eigen, persegi satuan ditransformasikan menjadi persegi panjang dengan lebar tiga dan tinggi satu">
+    <annotation ref="axes" text="Sumbu koordinat standar"/>
     <annotation ref="group"
-                text="In the coordinate system defined by the eigenvectors, multiplying by A stretches by three in the direction of v one and multiplies by negative one in the direction of v two">
-      <annotation ref="v1" text="Three times v one"/>
-      <annotation ref="v2" text="Negative one v two"/>
-      <annotation ref="grid" text="The stretched and flipped grid of linear combinations of v one and v two"/>
+                text="Dalam sistem koordinat yang didefinisikan oleh vektor-vektor eigen, perkalian dengan A meregangkan sebesar tiga pada arah v satu dan mengalikan dengan negatif satu pada arah v dua">
+      <annotation ref="v1" text="Tiga kali v satu"/>
+      <annotation ref="v2" text="Negatif v dua"/>
+      <annotation ref="grid" text="Kisi kombinasi linear v satu dan v dua yang diregangkan dan dibalik"/>
     </annotation>
     <annotation ref="square"
-                text="In this coordinate system, the unit square is stretched and flipped"/>
+                text="Dalam sistem koordinat ini, persegi satuan diregangkan dan dibalik"/>
   </annotations>
 </diagram>

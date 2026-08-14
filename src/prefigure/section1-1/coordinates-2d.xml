@@ -4,7 +4,7 @@
     <axes at="axes" decorations="no" xlabel="x" ylabel="y"
           thickness="2"/>
   </coordinates>
-  <annotations text="A set of two dimensional coordinate axes labeled x and y.">
+  <annotations text="Sepasang sumbu koordinat dua dimensi yang diberi label x dan y.">
     <annotation ref="axes"/>
   </annotations>
 </diagram>

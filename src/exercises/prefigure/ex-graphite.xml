@@ -46,28 +46,28 @@
     </transform>
   </coordinates>
 
-  <annotations text="A group of carbon atoms forming a layer of graphite">
+  <annotations text="Sekumpulan atom karbon yang membentuk lapisan grafit">
     <annotation ref="atoms"
-                text="The carbon atoms are arranged in a hexagonal grid"/>
+                text="Atom-atom karbon tersusun dalam kisi segi enam"/>
     <annotation ref="v1"
-                text="A basis vector v one"/>
+                text="Vektor basis v satu"/>
     <annotation ref="v2"
-                text="A basis vector v two"/>
+                text="Vektor basis v dua"/>
     <annotation ref="origin"
-                text="A hexagonal ring of carbon atoms">
+                text="Cincin segi enam atom karbon">
       <annotation ref="0"
-                  text="The lower left carbon atom is labeled 0">
+                  text="Atom karbon kiri bawah diberi label 0">
         <annotation ref="0-label"/>
       </annotation>
       <annotation ref="C"
-                  text="The location in the center of this hexagonal ring is labeled C">
+                  text="Lokasi di pusat cincin segi enam ini diberi label C">
         <annotation ref="C-label"/>
       </annotation>
     </annotation>
     <annotation ref="translate"
-                text="A second hexagonal ring of carbon atoms">
+                text="Cincin segi enam kedua dari atom-atom karbon">
       <annotation ref="1"
-                  text="The lower left carbon atom is labeled 1">
+                  text="Atom karbon kiri bawah diberi label 1">
         <annotation ref="1-label"/>
       </annotation>
     </annotation>

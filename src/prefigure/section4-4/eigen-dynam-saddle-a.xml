@@ -28,34 +28,34 @@
       <change-basis basis="(v1, v2)"/>
       <repeat at="trajectories" parameter="p in x"
               annotate="yes"
-              text="A set of trajectories beginning with different initial state vectors">
+              text="Sekumpulan trajektori yang bermula dari vektor keadaan awal yang berbeda-beda">
           <definition>f(t)=g(t,p)</definition>
           <parametric-curve at="curve" function="f" domain="(-5,7)"
                             arrows="1" arrow-width="5" annotate="yes"
-                            text="A trajectory"
+                            text="Sebuah trajektori"
                             arrow-location="-0.4" stroke="blue"/>
           <point at="point-2" p="f(-2)" fill="black" stroke="none"
                  annotate="yes" cliptobbox="yes"
-                 text="An initial state vector"/>
+                 text="Vektor keadaan awal"/>
           <point at="point-1" p="f(-1)" fill="black" stroke="none"
                  annotate="yes" cliptobbox="yes"
-                 text="The next state vector"/>
+                 text="Vektor keadaan berikutnya"/>
           <point at="point0" p="f(0)" fill="black" stroke="none"
                  annotate="yes" cliptobbox="yes"
-                 text="The next state vector"/>
+                 text="Vektor keadaan berikutnya"/>
           <point at="point1" p="f(1)" fill="black" stroke="none"
                  annotate="yes" cliptobbox="yes"
-                 text="The next state vector"/>
+                 text="Vektor keadaan berikutnya"/>
           <point at="point2" p="f(2)" fill="black" stroke="none"
                  annotate="yes" cliptobbox="yes"
-                 text="The next state vector"/>
+                 text="Vektor keadaan berikutnya"/>
       </repeat>
     </transform>
   </coordinates>
 
-  <annotations text="This diagram shows how the state vector evolves in the coordinate system defined by the eigenvectors.">
+  <annotations text="Diagram ini menunjukkan perkembangan vektor keadaan dalam sistem koordinat yang didefinisikan oleh vektor-vektor eigen.">
     <annotation ref="grid"
-                text="The coordinate grid and axes in the coordinate system defined by the eigenvectors">
+                text="Kisi dan sumbu koordinat dalam sistem koordinat yang didefinisikan oleh vektor-vektor eigen">
       <annotation ref="axes"/>
     </annotation>
     <annotation ref="trajectories"/>

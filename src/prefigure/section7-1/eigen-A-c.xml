@@ -1,12 +1,17 @@
 <diagram xmlns="https://prefigure.org"
          dimensions="(250, 250)" margins="5">
   <coordinates bbox="(-4,-4,4,4)">
-    <grid-axes/>
-    <vector v="(4,2)" stroke="blue" alignment="nw">
+    <grid-axes at="axes"/>
+    <vector at="Ax" v="(4,2)" stroke="blue" alignment="nw">
       <m>A(\vvec_1+\vvec_2)</m>
     </vector>
-    <vector v="(0,2)" stroke="black" alignment="nw" offset="(0,5)">
+    <vector at="x" v="(0,2)" stroke="black" alignment="nw" offset="(0,5)">
       <m>\vvec_1+\vvec_2</m>
     </vector>
   </coordinates>
+  <annotations text="Matriks A memetakan jumlah v satu dan v dua ke vektor berkomponen empat dan dua">
+    <annotation ref="axes" text="Kisi dan sumbu koordinat"/>
+    <annotation ref="x" text="Vektor v satu ditambah v dua berkomponen nol dan dua"/>
+    <annotation ref="Ax" text="Hasil A kali v satu ditambah v dua berkomponen empat dan dua"/>
+  </annotations>
 </diagram>

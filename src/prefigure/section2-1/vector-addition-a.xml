@@ -16,13 +16,13 @@
       <m>\vvec + \wvec</m>
     </vector>
   </coordinates>
-  <annotations text="Two vectors v and w and their vector sum">
+  <annotations text="Dua vektor v dan w beserta jumlah keduanya">
     <annotation ref="v"
-                text="The vector v drawn from the origin"/>
+                text="Vektor v yang digambar dari titik asal"/>
     <annotation ref="w"
-                text="The vector w drawn from the tip of v"/>
+                text="Vektor w yang digambar dari ujung v"/>
     <annotation ref="sum"
-                text="The vector sum v plus w"/>
+                text="Vektor hasil penjumlahan v dan w"/>
   </annotations>
       
 </diagram>

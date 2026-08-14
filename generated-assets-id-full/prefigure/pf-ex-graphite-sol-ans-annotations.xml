@@ -1,0 +1,111 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-graphite-sol-ans-figure" speech2="Kisi atom grafit dengan satu segi enam kuning yang titik asalnya berlabel nol, tiga titik sudut awal berlabel i, ii, dan iii, pusatnya berlabel C, serta segi enam lain yang ditranslasikan dan berlabel satu">
+      <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-graphite-sol-ans-v1</active>
+        <active>pf-ex-graphite-sol-ans-v2</active>
+        <active>pf-ex-graphite-sol-ans-atoms</active>
+        <active>pf-ex-graphite-sol-ans-origin</active>
+        <active>pf-ex-graphite-sol-ans-0-label</active>
+        <active>pf-ex-graphite-sol-ans-i-label</active>
+        <active>pf-ex-graphite-sol-ans-ii-label</active>
+        <active>pf-ex-graphite-sol-ans-iii-label</active>
+        <active>pf-ex-graphite-sol-ans-C-label</active>
+        <active>pf-ex-graphite-sol-ans-translate</active>
+        <active>pf-ex-graphite-sol-ans-1-label</active>
+      </children>
+      <components>
+        <active>pf-ex-graphite-sol-ans-v1</active>
+        <active>pf-ex-graphite-sol-ans-v2</active>
+        <active>pf-ex-graphite-sol-ans-atoms</active>
+        <active>pf-ex-graphite-sol-ans-origin</active>
+        <active>pf-ex-graphite-sol-ans-0-label</active>
+        <active>pf-ex-graphite-sol-ans-i-label</active>
+        <active>pf-ex-graphite-sol-ans-ii-label</active>
+        <active>pf-ex-graphite-sol-ans-iii-label</active>
+        <active>pf-ex-graphite-sol-ans-C-label</active>
+        <active>pf-ex-graphite-sol-ans-translate</active>
+        <active>pf-ex-graphite-sol-ans-1-label</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-graphite-sol-ans-v1" speech2="Vektor basis v satu">
+      <active>pf-ex-graphite-sol-ans-v1</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-graphite-sol-ans-v2" speech2="Vektor basis v dua">
+      <active>pf-ex-graphite-sol-ans-v2</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-graphite-sol-ans-atoms" speech2="Kisi segi enam yang merepresentasikan atom-atom grafit">
+      <active>pf-ex-graphite-sol-ans-atoms</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-graphite-sol-ans-origin" speech2="Enam titik sudut segi enam acuan yang diarsir kuning">
+      <active>pf-ex-graphite-sol-ans-origin</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-graphite-sol-ans-0-label" speech2="Titik asal berlabel nol">
+      <active>pf-ex-graphite-sol-ans-0-label</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-graphite-sol-ans-i-label" speech2="Titik sudut pertama berlabel i">
+      <active>pf-ex-graphite-sol-ans-i-label</active>
+      <position>6</position>
+      <parents>
+        <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-graphite-sol-ans-ii-label" speech2="Titik sudut kedua berlabel ii">
+      <active>pf-ex-graphite-sol-ans-ii-label</active>
+      <position>7</position>
+      <parents>
+        <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-graphite-sol-ans-iii-label" speech2="Titik sudut ketiga berlabel iii">
+      <active>pf-ex-graphite-sol-ans-iii-label</active>
+      <position>8</position>
+      <parents>
+        <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-graphite-sol-ans-C-label" speech2="Pusat segi enam berlabel C">
+      <active>pf-ex-graphite-sol-ans-C-label</active>
+      <position>9</position>
+      <parents>
+        <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-graphite-sol-ans-translate" speech2="Enam titik sudut segi enam lain yang ditranslasikan">
+      <active>pf-ex-graphite-sol-ans-translate</active>
+      <position>10</position>
+      <parents>
+        <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-graphite-sol-ans-1-label" speech2="Segi enam yang ditranslasikan berlabel satu">
+      <active>pf-ex-graphite-sol-ans-1-label</active>
+      <position>11</position>
+      <parents>
+        <grouped>pf-ex-graphite-sol-ans-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

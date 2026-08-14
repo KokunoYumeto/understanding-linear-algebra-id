@@ -22,12 +22,21 @@
       <m>A^{-1}\xvec</m>
     </vector>
     <vector at="Ax" v="v1-4*v2" stroke="blue">
-      <m>\xvec</m>
+      <m>A\xvec</m>
     </vector>
     <vector at="A2x" v="-v1-8*v2" stroke="blue" cliptobbox="yes"
             label-location="0.5">
       <m>A^2\xvec</m>
     </vector>
   </coordinates>
+
+  <annotations text="Vektor x serta hasil perkaliannya dengan A invers, A, dan A kuadrat dalam sistem koordinat yang didefinisikan oleh vektor eigen v satu dan v dua">
+    <annotation ref="v1" text="Vektor eigen v satu"/>
+    <annotation ref="v2" text="Vektor eigen v dua"/>
+    <annotation ref="x" text="Vektor x"/>
+    <annotation ref="Anegx" text="Vektor A invers kali x sama dengan v satu dikurangi v dua"/>
+    <annotation ref="Ax" text="Vektor A kali x sama dengan v satu dikurangi empat kali v dua"/>
+    <annotation ref="A2x" text="Vektor A kuadrat kali x sama dengan negatif v satu dikurangi delapan kali v dua"/>
+  </annotations>
 
 </diagram>

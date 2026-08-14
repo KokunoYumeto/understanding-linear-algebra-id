@@ -43,15 +43,15 @@
   <rectangle lower-left="(0,0)" dimensions="(bbox[2],bbox[3])"
              stroke="black"/>
 
-  <annotations text="The span of these two three dimensional vectors is a plane">
+  <annotations text="Rentang linear kedua vektor tiga dimensi ini merupakan sebuah bidang">
     <annotation ref="v1"
-                text="The vector v one"/>
+                text="Vektor v satu"/>
     <annotation ref="v2"
-                text="The vector v two"/>
+                text="Vektor v dua"/>
     <annotation ref="grid"
-                text="A grid representing some of the linear combinations of v one and v two"/>
+                text="Kisi yang merepresentasikan beberapa kombinasi linear dari v satu dan v dua"/>
     <annotation ref="plane"
-                text="This plane contains all linear combinations of v one and v two, which means that it is the span of v one and v two"/>
+                text="Bidang ini memuat semua kombinasi linear dari v satu dan v dua, yang berarti bahwa bidang ini merupakan rentang linear dari v satu dan v dua"/>
   </annotations>
     
 </diagram>

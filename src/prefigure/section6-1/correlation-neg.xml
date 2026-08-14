@@ -20,10 +20,10 @@
     </group>
   </coordinates>
 
-  <annotations text="Two time series that are negatively correlated">
+  <annotations text="Dua deret waktu yang berkorelasi negatif">
     <annotation ref="series-1"
-                text="The first time series"/>
+                text="Deret waktu pertama"/>
     <annotation ref="series-2"
-                text="The second time series"/>
+                text="Deret waktu kedua"/>
   </annotations>
 </diagram>

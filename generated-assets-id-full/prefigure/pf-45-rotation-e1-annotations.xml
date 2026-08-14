@@ -1,0 +1,70 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-45-rotation-e1-figure" speech2="Vektor T dari e satu yang telah dirotasi membentuk segitiga siku-siku sama kaki dengan sisi miring sepanjang satu">
+      <grouped>pf-45-rotation-e1-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-45-rotation-e1-grid-axes</active>
+        <active>pf-45-rotation-e1-vector</active>
+        <active>pf-45-rotation-e1-horizontal</active>
+        <active>pf-45-rotation-e1-vertical</active>
+      </children>
+      <components>
+        <active>pf-45-rotation-e1-grid-axes</active>
+        <active>pf-45-rotation-e1-vector</active>
+        <active>pf-45-rotation-e1-horizontal</active>
+        <active>pf-45-rotation-e1-vertical</active>
+      </components>
+    </annotation>
+    <annotation id="pf-45-rotation-e1-grid-axes" speech2="The coordinate grid and axes">
+      <grouped>pf-45-rotation-e1-grid-axes</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-45-rotation-e1-grid</active>
+        <active>pf-45-rotation-e1-axes</active>
+      </children>
+      <components>
+        <active>pf-45-rotation-e1-grid</active>
+        <active>pf-45-rotation-e1-axes</active>
+      </components>
+      <parents>
+        <grouped>pf-45-rotation-e1-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-45-rotation-e1-grid" speech2="The coordinate grid">
+      <active>pf-45-rotation-e1-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-45-rotation-e1-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-45-rotation-e1-axes" speech2="The coordinate axes">
+      <active>pf-45-rotation-e1-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-45-rotation-e1-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-45-rotation-e1-vector" speech2="Vektor T dari e satu memiliki panjang satu dan membentuk sudut 45 derajat terhadap sumbu horizontal">
+      <active>pf-45-rotation-e1-vector</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-45-rotation-e1-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-45-rotation-e1-horizontal" speech2="Sisi mendatar segitiga siku-siku tersebut memiliki panjang satu dibagi akar kuadrat dari dua">
+      <active>pf-45-rotation-e1-horizontal</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-45-rotation-e1-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-45-rotation-e1-vertical" speech2="Sisi tegak segitiga siku-siku tersebut memiliki panjang satu dibagi akar kuadrat dari dua">
+      <active>pf-45-rotation-e1-vertical</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-45-rotation-e1-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

@@ -8,13 +8,13 @@
       </ylabel>
     </axes>
     <repeat at="data" parameter="p in points" annotate="yes"
-            text="The components of the basis vector">
+            text="Komponen-komponen vektor basis">
       <point at="point" p="p" fill="blue" annotate="yes"
-             text="The point ${p[0]} ${p[1]}"/>
+             text="Titik ${p[0]} ${p[1]}"/>
     </repeat>
   </coordinates>
-  <annotations text="The components of the third basis vector">
-    <annotation ref="axes" text="A set of axes"/>
+  <annotations text="Komponen-komponen vektor basis ketiga">
+    <annotation ref="axes" text="Sepasang sumbu"/>
     <annotation ref="data"/>
   </annotations>
 </diagram>

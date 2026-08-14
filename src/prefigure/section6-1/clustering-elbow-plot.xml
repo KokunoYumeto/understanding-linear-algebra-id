@@ -6,12 +6,20 @@
     <grid at="grid-2" spacings="((0,1,9),(0,0.5,4))" stroke="#cccccc"/>
     <axes at="axes" hlabels="(0,1,9)" vlabels="(0,1,3)" xlabel="k">
       <ylabel alignment="se">
-        Objective
+        Nilai objektif
       </ylabel>
     </axes>
-    <polygon points="points" stroke="black"/>
-    <repeat parameter="p in points">
+    <polygon at="curve" points="points" stroke="black"/>
+    <repeat at="points" parameter="p in points">
       <point p="p" fill="#8080ff"/>
     </repeat>
   </coordinates>
+
+  <annotations text="Grafik nilai fungsi objektif terhadap banyaknya klaster k, dari dua hingga sembilan klaster">
+    <annotation ref="grid-1" text="Kisi koordinat halus"/>
+    <annotation ref="grid-2" text="Kisi koordinat utama"/>
+    <annotation ref="axes" text="Sumbu horizontal k dan sumbu vertikal nilai objektif"/>
+    <annotation ref="curve" text="Kurva yang menurun tajam lalu melandai setelah sekitar empat klaster"/>
+    <annotation ref="points" text="Delapan nilai fungsi objektif untuk k dari dua hingga sembilan"/>
+  </annotations>
 </diagram>

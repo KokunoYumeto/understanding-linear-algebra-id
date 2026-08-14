@@ -33,12 +33,12 @@
     </label>
   </transform>
 
-  <annotations text="The span of a single vector is a line">
+  <annotations text="Rentang linear suatu vektor tunggal merupakan sebuah garis">
     <annotation ref="axes"
-                text="A set of three dimensional coordinate axes"/>
+                text="Tiga sumbu koordinat dalam ruang tiga dimensi"/>
     <annotation ref="v"
-                text="The vector v"/>
+                text="Vektor v"/>
     <annotation ref="line"
-                text="The line that is the span of v"/>
+                text="Garis yang merupakan rentang linear v"/>
   </annotations>
 </diagram>

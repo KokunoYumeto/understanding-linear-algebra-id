@@ -8,7 +8,7 @@
     <grid at="grid" spacings="((-6,1,6),(-6,1,6))"/>
     <axes at="axes" decorations="no"/>
     <repeat at="curves" parameter="p in x"
-            annotate="yes" text="A set of trajectories">
+            annotate="yes" text="Sekumpulan trajektori">
       <repeat at="permute" parameter="k=0..3"
               annotate="yes">
         <definition>f(t)=g(t,p)</definition>

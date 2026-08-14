@@ -15,17 +15,17 @@
     </vector>
   </coordinates>
 
-  <annotations text="A vector v and two other vectors w one and w two used to form parallelograms">
+  <annotations text="Vektor v dan dua vektor lain w satu dan w dua yang digunakan untuk membentuk jajar genjang">
     <annotation ref="v"
-                text="The vector v is horizontal"/>
+                text="Vektor v bersifat horizontal"/>
     <annotation ref="group"
-                text="The vectors w one and w two end on the same horizontal line">
+                text="Vektor w satu dan w dua berujung pada garis horizontal yang sama">
       <annotation ref="horizontal"
-                  text="A horizontal line"/>
+                  text="Sebuah garis horizontal"/>
       <annotation ref="w1"
-                  text="The vector w one"/>
+                  text="Vektor w satu"/>
       <annotation ref="w2"
-                  text="The vector w two"/>
+                  text="Vektor w dua"/>
     </annotation>
   </annotations>
 </diagram>

@@ -4,63 +4,63 @@
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    The span of a set of vectors
+    Rentang linear suatu himpunan vektor
   </title>
 
   <introduction>
     <p>
-      Matrix multiplication allows us to rewrite a linear system
-      in the form <m>A\xvec = \bvec</m>.  Besides being a more compact
-      way of expressing a linear system, this form allows us to think
-      about linear systems geometrically since matrix multiplication
-      is defined in terms of linear combinations of vectors.
+      Perkalian matriks memungkinkan kita menuliskan kembali suatu sistem
+      linear dalam bentuk <m>A\xvec = \bvec</m>. Selain merupakan cara
+      yang lebih ringkas untuk menyatakan sistem linear, bentuk ini
+      memungkinkan kita memikirkan sistem linear secara geometris karena
+      perkalian matriks didefinisikan melalui kombinasi linear vektor-vektor.
     </p>
 
     <p>
-      We now return to our
+      Sekarang kita kembali ke
       <xref ref="fundamental-questions" text="custom">
-	two fundamental questions, 
+	dua pertanyaan mendasar kita, 
       </xref>
-      rephrased here in terms of matrix multiplication.
+      yang di sini dirumuskan kembali dalam konteks perkalian matriks.
       <ul>
-	<li><p> <em>Existence:</em> Is there a solution to the
-	equation <m>A\xvec=\bvec</m>?
+	<li><p> <em>Keberadaan:</em> Apakah terdapat solusi untuk
+	persamaan <m>A\xvec=\bvec</m>?
 	</p> </li>
 
-	<li><p> <em> Uniqueness:</em> If there is a solution to the
-	equation <m>A\xvec=\bvec</m>, is it unique? </p></li>
+	<li><p> <em> Ketunggalan:</em> Jika terdapat solusi untuk
+	persamaan <m>A\xvec=\bvec</m>, apakah solusi tersebut tunggal? </p></li>
 
       </ul>
-      In this section, we focus on the existence question and
-      see how it leads to the concept of the <em>span</em> of a set of
-      vectors. 
+      Dalam bagian ini, kita berfokus pada pertanyaan tentang keberadaan
+      dan melihat bagaimana pertanyaan tersebut mengantarkan kita pada
+      konsep <em>rentang linear</em> suatu himpunan vektor.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration label="ula-preview-2-3">
-      <title> The existence of solutions </title>
+      <title> Keberadaan solusi </title>
 
       <task label="ula-preview-2-3-a">
         <statement>
-	  <p> If the equation <m>A\xvec = \bvec</m> is
-	  inconsistent, what can we say about the pivot positions of the
-	  augmented matrix
+	  <p> Jika persamaan <m>A\xvec = \bvec</m> tidak konsisten,
+	  apa yang dapat kita katakan tentang posisi-posisi pivot pada
+	  matriks diperbesar
 	  <m>\left[\begin{array}{r|r} A \amp \bvec
 	  \end{array}\right]</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
-	  <p> We know there must be a pivot position in the rightmost
-	  column of the augmented matrix.
+	  <p> Kita mengetahui bahwa harus terdapat posisi pivot pada kolom
+	  paling kanan matriks diperbesar.
 	  </p>
         </answer>
         <solution>
-	  <p> We know there must be a pivot position in the rightmost
-	  column of the augmented matrix.
+	  <p> Kita mengetahui bahwa harus terdapat posisi pivot pada kolom
+	  paling kanan matriks diperbesar.
 	  </p>
         </solution>
       </task>
@@ -68,7 +68,7 @@
       <task label="ula-preview-2-3-b">
         <statement>
 	  <p>
-	    Consider the matrix <m>A</m>
+	    Perhatikan matriks <m>A</m>
 	    <md>
 	      A = \left[
 	      \begin{array}{rrr}
@@ -77,8 +77,8 @@
 	      1 \amp 1 \amp -3
 	      \end{array}\right]
 	    </md>.
-	    If <m>\bvec=\threevec{2}{2}{5}</m>, is the equation
-	    <m>A\xvec = \bvec</m> consistent?  If so, find a solution.
+	    Jika <m>\bvec=\threevec{2}{2}{5}</m>, apakah persamaan
+	    <m>A\xvec = \bvec</m> konsisten? Jika ya, tentukan suatu solusi.
           </p>
 	  <sage>
 	    <input>
@@ -91,7 +91,7 @@
         </answer>
         <solution>
 	  <p>
-	    We construct the augmented matrix
+	    Kita membentuk matriks diperbesar
 	    <md>
 	      \left[\begin{array}{rrr|r}
 	      1 \amp 0 \amp -2 \amp 2 \\
@@ -105,8 +105,8 @@
 	      0 \amp 0 \amp 0 \amp 0
 	      \end{array}\right]\text{,}
 	    </md>
-	    which shows that the system is consistent.  The solution
-	    space is described parametrically as
+	    yang menunjukkan bahwa sistem tersebut konsisten. Ruang
+	    solusinya dideskripsikan secara parametrik sebagai
 	    <md>
 	      \xvec=\threevec{2}{3}{0}+x_3\threevec{2}{1}{1}
 	    </md>.
@@ -116,8 +116,8 @@
 
       <task label="ula-preview-2-3-c">
         <statement>
-	  <p> If <m>\bvec=\threevec{2}{2}{6}</m>, is the equation
-	  <m>A\xvec = \bvec</m> consistent?  If so, find a solution.</p>
+	  <p> Jika <m>\bvec=\threevec{2}{2}{6}</m>, apakah persamaan
+	  <m>A\xvec = \bvec</m> konsisten? Jika ya, tentukan suatu solusi.</p>
 	  <sage>
 	    <input>
 	    </input>
@@ -125,11 +125,11 @@
         </statement>
         <response component="rs-preview"/>
         <answer>
-          <p>The equation <m>A\xvec=\bvec</m> is inconsistent.</p>
+          <p>Persamaan <m>A\xvec=\bvec</m> tidak konsisten.</p>
         </answer>
         <solution>
 	  <p>
-	    Now the augmented matrix is
+	    Sekarang matriks diperbesarnya adalah
 	    <md>
 	      \left[\begin{array}{rrr|r}
 	      1 \amp 0 \amp -2 \amp 2 \\
@@ -143,23 +143,23 @@
 	      0 \amp 0 \amp 0 \amp 1
 	      \end{array}\right]
 	    </md>
-	    showing that the equation <m>A\xvec=\bvec</m> is
-	    inconsistent.
+	    yang menunjukkan bahwa persamaan <m>A\xvec=\bvec</m> tidak
+	    konsisten.
 	  </p>
         </solution>
       </task>
 
       <task label="ula-preview-2-3-d">
         <statement>
-	  <p> Identify the pivot positions of <m>A</m>. </p>
+	  <p> Identifikasilah posisi-posisi pivot pada <m>A</m>. </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
-          <p>There are two pivot positions.</p>
+          <p>Terdapat dua posisi pivot.</p>
         </answer>
         <solution>
 	  <p>
-	    There are two pivot positions in <m>A</m>, as shown.
+	    Terdapat dua posisi pivot pada <m>A</m>, seperti yang ditunjukkan.
 	    <md>
 	      \left[\begin{array}{rrr}
 	      {\mathbf 1} \amp 0 \amp -2 \\
@@ -179,22 +179,22 @@
 
       <task label="ula-preview-2-3-e">
         <statement>
-	  <p> For our two choices of the vector <m>\bvec</m>, one
-	  equation <m>A\xvec = \bvec</m> has a solution and the other
-	  does not.  What feature of the pivot positions of the
-	  matrix <m>A</m> tells us to expect this? </p>
+	  <p> Untuk dua pilihan vektor <m>\bvec</m> kita, salah satu
+	  persamaan <m>A\xvec = \bvec</m> memiliki solusi dan yang lainnya
+	  tidak. Karakteristik apa dari posisi-posisi pivot matriks
+	  <m>A</m> yang membuat kita menduga hal ini? </p>
         </statement>
         <response component="rs-preview"/>
         <answer>
-          <p>There is a row of <m>A</m> without a pivot position.</p>
+          <p>Terdapat satu baris <m>A</m> tanpa posisi pivot.</p>
         </answer>
         <solution>
 	  <p>
-	    Since there is a row of <m>A</m> that does not have a
-	    pivot position, it is possible to augment <m>A</m> by a
-	    vector <m>\bvec</m> so that we obtain a pivot position in
-	    the rightmost column of the augmented matrix.  In this
-	    case, we have an inconsistent system.
+	    Karena terdapat satu baris <m>A</m> yang tidak memiliki posisi
+	    pivot, <m>A</m> dapat diperbesar dengan suatu vektor
+	    <m>\bvec</m> sedemikian sehingga kita memperoleh posisi pivot
+	    pada kolom paling kanan matriks diperbesar. Dalam kasus ini,
+	    kita memperoleh sistem yang tidak konsisten.
 	  </p>
         </solution>
       </task>
@@ -202,14 +202,14 @@
       <task component="rs-preview">
         <query label="ula-preview-2-3-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -217,8 +217,8 @@
       <task component="rs-preview"
             label="ula-preview-2-3-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa
+          lebih yakin dalam memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -226,45 +226,44 @@
   </subsection>
   
   <subsection>
-    <title> The span of a set of vectors </title>
+    <title> Rentang linear suatu himpunan vektor </title>
 
-    <p>  In the preview activity, we considered a <m>3\times3</m>
-    matrix <m>A</m> and found that the equation <m>A\xvec = \bvec</m>
-    has a solution for some vectors <m>\bvec</m> in <m>\real^3</m> and
-    has no solution for others.  We will introduce a concept called
-    <em>span</em> that describes the vectors <m>\bvec</m> for which
-    there is a solution.
+    <p>  Dalam Aktivitas Pratinjau, kita memperhatikan matriks
+    <m>3\times3</m> <m>A</m> dan menemukan bahwa persamaan
+    <m>A\xvec = \bvec</m> memiliki solusi untuk beberapa vektor
+    <m>\bvec</m> di <m>\real^3</m>, tetapi tidak memiliki solusi untuk
+    vektor lainnya. Kita akan memperkenalkan konsep yang disebut
+    <em>rentang linear</em>, yang mendeskripsikan vektor-vektor
+    <m>\bvec</m> yang membuat persamaan tersebut memiliki solusi.
     </p>
 
-    <p>  We can write an <m>m\times n</m> matrix <m>A</m> in terms of
-    its columns 
+    <p>  Kita dapat menuliskan matriks <m>m\times n</m> <m>A</m>
+    berdasarkan kolom-kolomnya
     <md>
       A = \left[\begin{array}{rrrr}
       \vvec_1\amp\vvec_2\amp\cdots\amp\vvec_n
       \end{array}\right]
     </md>.
-    Remember that <xref ref="prop-matrix-eq-solution" /> says that the
-    equation <m>A\xvec = \bvec</m> is consistent if and only if we can
-    express 
-    <m>\bvec</m> as a linear combination of
+    Ingatlah bahwa <xref ref="prop-matrix-eq-solution" /> menyatakan bahwa
+    persamaan <m>A\xvec = \bvec</m> konsisten jika dan hanya jika kita
+    dapat menyatakan <m>\bvec</m> sebagai kombinasi linear dari
     <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m>.  
     </p>
     
     <definition>
       <statement>
         <p>
-          <idx> span </idx>
-          The <term>span</term> of a set of vectors
-          <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> is the set of all linear
-          combinations that can be formed from the vectors.
+          <idx> rentang linear </idx>
+          <term>Rentang linear</term> suatu himpunan vektor
+          <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> adalah himpunan semua
+          kombinasi linear yang dapat dibentuk dari vektor-vektor tersebut.
         </p>
         <p>
-	  Alternatively, if
+	  Dengan kata lain, jika
 	  <m>A = \begin{bmatrix} \vvec_1 \amp \vvec_2 \amp \cdots \amp
-	  \vvec_n \end{bmatrix}</m>, then the span of the vectors
-	  consists of all 
-	  vectors <m>\bvec</m> for which the equation <m>A\xvec = \bvec</m>
-	  is consistent.
+	  \vvec_n \end{bmatrix}</m>, rentang linear vektor-vektor tersebut
+	  terdiri atas semua vektor <m>\bvec</m> yang membuat persamaan
+	  <m>A\xvec = \bvec</m> konsisten.
         </p>
       </statement>
     </definition>
@@ -272,20 +271,20 @@
     <example>
       <statement>
 	<p>
-	  Considering the set of vectors <m>\vvec=\twovec{-2}{1}</m> and
-	  <m>\wvec = \twovec{8}{-4}</m>, we see that the vector
+	  Perhatikan himpunan vektor <m>\vvec=\twovec{-2}{1}</m> dan
+	  <m>\wvec = \twovec{8}{-4}</m>. Kita melihat bahwa vektor
 	  <md>
 	    \bvec = 3\vvec + \wvec = \twovec2{-1}
 	  </md>
-	  is one vector in the span of the vectors <m>\vvec</m> and
-	  <m>\wvec</m> because it is a linear combination of
-	  <m>\vvec</m> and <m>\wvec</m>.
+	  merupakan salah satu vektor dalam rentang linear vektor
+	  <m>\vvec</m> dan <m>\wvec</m> karena vektor tersebut merupakan
+	  kombinasi linear dari <m>\vvec</m> dan <m>\wvec</m>.
 	</p>
 
 	<p>
-	  To determine whether the vector <m>\bvec=\twovec{5}{2}</m>
-	  is in the span of <m>\vvec</m> and <m>\wvec</m>, we form the
-	  matrix
+	  Untuk menentukan apakah vektor <m>\bvec=\twovec{5}{2}</m>
+	  berada dalam rentang linear <m>\vvec</m> dan <m>\wvec</m>, kita
+	  membentuk matriks
 	  <md>
 	    A = \begin{bmatrix} \vvec \amp \wvec \end{bmatrix} = 
 	    \begin{bmatrix}
@@ -293,7 +292,7 @@
 	    1 \amp -4 \\
 	    \end{bmatrix}
 	  </md>
-	  and consider the equation <m>A\xvec=\bvec</m>.  We have
+	  dan memperhatikan persamaan <m>A\xvec=\bvec</m>. Kita memperoleh
 	  <md>
 	    \left[
 	    \begin{array}{rr|r}
@@ -309,20 +308,20 @@
 	    \end{array}
 	    \right],
 	  </md>
-	  which shows that the equation <m>A\xvec = \bvec</m> is
-	  inconsistent.  Therefore, <m>\bvec=\twovec52</m> is one
-	  vector that is not in the span of <m>\vvec</m> and
-	  <m>\wvec</m>.
+	  yang menunjukkan bahwa persamaan <m>A\xvec = \bvec</m> tidak
+	  konsisten. Oleh karena itu, <m>\bvec=\twovec52</m> merupakan salah
+	  satu vektor yang tidak berada dalam rentang linear <m>\vvec</m>
+	  dan <m>\wvec</m>.
 	</p>
       </statement>
     </example>
 
     <activity xml:id="activity-intro-span">
       <statement>
-      <p>  Let's look at two examples to develop some intuition for
-      the concept of span.
+      <p>  Mari kita telaah dua contoh untuk membangun intuisi mengenai
+      konsep rentang linear.
       <ol marker="a.">
-	<li><p> First, we will consider the set of vectors
+	<li><p> Pertama-tama, kita akan memperhatikan himpunan vektor
 	<md>
 	  \vvec = \twovec{1}{2}, ~~~\wvec = \twovec{-2}{-4}
 	</md>.
@@ -330,8 +329,8 @@
 
       <figure xml:id="js-span-1">
 	<caption>
-	  An interactive diagram for constructing linear combinations
-	  of the vectors <m>\vvec</m> and <m>\wvec</m>. 
+	  Diagram interaktif untuk membentuk kombinasi linear dari vektor
+	  <m>\vvec</m> dan <m>\wvec</m>.
 	</caption>
 
 	<interactive xml:id="interactive-span1"
@@ -342,19 +341,19 @@
 		     preview="preview/span1-preview.png"
 		     >
           <shortdescription>
-            An interactive for exploring linear combinations of two
-            vectors.
+            Media interaktif untuk mengeksplorasi kombinasi linear dua
+            vektor.
           </shortdescription>
           <description>
-            <p>There is a diagram with two vectors
-            <m>\vvec=twovec12</m> and <m>\wvec=\twovec{-2}{-4}</m>
-            shown.  These vectors lie on a line, which is also
-            shown.</p>
-            <p>At the top of the diagram are two sliders, which allow
-            the reader to vary two scalars <m>c</m> and <m>d</m>.
-            The linear combination <m>c\vvec+d\wvec</m> is also shown.
-            When either of the two sliders is changed, the new linear
-            combination is shown.</p>
+            <p>Terdapat diagram yang menampilkan dua vektor
+            <m>\vvec=\twovec{1}{2}</m> dan <m>\wvec=\twovec{-2}{-4}</m>
+            yang terletak pada sebuah garis; garis tersebut juga
+            ditampilkan.</p>
+            <p>Di bagian atas diagram terdapat dua penggeser yang
+            memungkinkan pembaca mengubah dua skalar <m>c</m> dan <m>d</m>.
+            Kombinasi linear <m>c\vvec+d\wvec</m> juga ditampilkan.
+            Ketika salah satu penggeser diubah, kombinasi linear yang
+            baru akan ditampilkan.</p>
           </description>
 	  <sbsgroup>
 	    <sidebyside width="60%">
@@ -370,26 +369,25 @@
 	  </sbsgroup>
 	  <instructions>
 	    <p>
-	      The diagram below can be used to construct linear
-	      combinations whose weights <m>c</m> and <m>d</m> may be
-	      varied using the sliders at the top.  The vectors
-	      <m>\vvec</m> and <m>\wvec</m> are outlined while
-	      the linear combination
+	      Diagram di bawah ini dapat digunakan untuk membentuk kombinasi
+	      linear dengan bobot <m>c</m> dan <m>d</m> yang dapat diubah
+	      menggunakan penggeser di bagian atas. Vektor <m>\vvec</m> dan
+	      <m>\wvec</m> ditampilkan dengan garis tepi, sedangkan kombinasi
+	      linear
 	      <md>
 		c\vvec + d\wvec
 	      </md>
-	      is shaded in red.
+	      diarsir merah.
 	    </p>
 	  </instructions>
           <static>
             <sidebyside width="100%">
               <p>
-                There is an interactive diagram,
-                available at <url
+                Terdapat diagram interaktif yang tersedia di <url
                 href="http://gvsu.edu/s/0Jg"
-                visual="gvsu.edu/s/0Jg"/>, that
-                accompanies this activity.  The diagram at the top of
-		that page accompanies part a of this activity.
+                visual="gvsu.edu/s/0Jg"/>, yang menyertai aktivitas ini.
+                Diagram di bagian atas
+		halaman tersebut menyertai bagian a dari aktivitas ini.
               </p>
             </sidebyside>
             <sidebyside width="45%">
@@ -400,46 +398,46 @@
       </figure>
 
       <p> <ol marker="1.">
-	<li><p> What vector is the linear combination of <m>\vvec</m>
-	and <m>\wvec</m> with weights:
+	<li><p> Vektor apa yang merupakan kombinasi linear <m>\vvec</m>
+	dan <m>\wvec</m> dengan bobot:
 	<ul>
-	  <li> <p> <m> c = 2</m> and <m>d=0</m>? </p></li>
-	  <li> <p> <m> c = 1</m> and <m>d=1</m>? </p></li>
-	  <li> <p> <m> c = 0</m> and <m>d=-1</m>? </p></li>
+	  <li> <p> <m> c = 2</m> dan <m>d=0</m>? </p></li>
+	  <li> <p> <m> c = 1</m> dan <m>d=1</m>? </p></li>
+	  <li> <p> <m> c = 0</m> dan <m>d=-1</m>? </p></li>
 	</ul>
 	</p> </li>
 
 	<li> <p>
-	  Can the vector <m> \twovec{2}{4}</m> be expressed as a
-	  linear combination of <m>\vvec</m> and <m>\wvec</m>?  Is the
-	  vector <m> \twovec{2}{4}</m> in the span of <m>\vvec</m> and
-	  <m>\wvec</m>?  
+	  Dapatkah vektor <m> \twovec{2}{4}</m> dinyatakan sebagai kombinasi
+	  linear dari <m>\vvec</m> dan <m>\wvec</m>? Apakah vektor
+	  <m> \twovec{2}{4}</m> berada dalam rentang linear <m>\vvec</m> dan
+	  <m>\wvec</m>?
 	</p></li>
 
 	<li> <p>
-	  Can the vector <m> \twovec{3}{0}</m> be expressed as a
-	  linear combination of <m>\vvec</m> and <m>\wvec</m>?  Is the
-	  vector <m> \twovec{3}{0}</m> in the span of <m>\vvec</m> and
-	  <m>\wvec</m>?  
+	  Dapatkah vektor <m> \twovec{3}{0}</m> dinyatakan sebagai kombinasi
+	  linear dari <m>\vvec</m> dan <m>\wvec</m>? Apakah vektor
+	  <m> \twovec{3}{0}</m> berada dalam rentang linear <m>\vvec</m> dan
+	  <m>\wvec</m>?
 	</p></li>
 
 	<li> <p>
-	  Describe the set of vectors in the span of <m>\vvec</m> and
+	  Deskripsikan himpunan vektor dalam rentang linear <m>\vvec</m> dan
 	  <m>\wvec</m>.
 	</p></li>
 
-	<li> <p> For what vectors <m>\bvec</m> does the equation
+	<li> <p> Untuk vektor <m>\bvec</m> apa persamaan
 	<md>
 	  \left[\begin{array}{rr} 1 \amp -2 \\ 2 \amp -4
 	  \end{array}\right] \xvec = \bvec
 	</md>
-	have a solution?
+	memiliki solusi?
 	</p></li>
       </ol> </p>
       </li> 
 
       <li> <p>
-	We will now look at an example where
+	Sekarang kita akan menelaah contoh dengan
 	<md>
 	  \vvec = \twovec{2}{1}, ~~~\wvec = \twovec{1}{2}
 	</md>.
@@ -447,8 +445,8 @@
 
       <figure xml:id="js-span-2">
 	<caption>
-	  An interactive diagram for constructing linear combinations
-	  of the vectors <m>\vvec</m> and <m>\wvec</m>. 
+	  Diagram interaktif untuk membentuk kombinasi linear dari vektor
+	  <m>\vvec</m> dan <m>\wvec</m>.
 	</caption>
 
 	<interactive xml:id="interactive-span2"
@@ -458,23 +456,22 @@
 			     jslibrary/span2.js"
 		     preview="preview/span2-preview.png">
           <shortdescription>
-            An interactive for exploring linear combinations of two
-            vectors.
+            Media interaktif untuk mengeksplorasi kombinasi linear dua
+            vektor.
           </shortdescription>
           <description>
-            <p>There is a diagram with two vectors
-            <m>\vvec=twovec21</m> and <m>\wvec=\twovec12</m>
-            shown.  There is also a grid consisting of two sets of
-            parallel lines.  One set of parallel lines is parallel to
-            <m>\vvec</m> and passes through integer multiples of
-            <m>\wvec</m>.  The other set of parallel lines is parallel
-            to <m>\wvec</m> and passes through integer multiples of
-            <m>\vvec</m>. </p>
-            <p>At the top of the diagram are two sliders, which allow
-            the reader to vary two scalars <m>c</m> and <m>d</m>.
-            The linear combination <m>c\vvec+d\wvec</m> is also shown.
-            When either of the two sliders is changed, the new linear
-            combination is shown.</p>
+            <p>Terdapat diagram yang menampilkan dua vektor
+            <m>\vvec=\twovec{2}{1}</m> dan <m>\wvec=\twovec{1}{2}</m>
+            serta sebuah kisi yang terdiri atas dua kumpulan garis
+            sejajar. Satu kumpulan garis sejajar tersebut sejajar dengan
+            <m>\vvec</m> dan melalui kelipatan bilangan bulat <m>\wvec</m>.
+            Kumpulan garis sejajar lainnya sejajar dengan <m>\wvec</m>
+            dan melalui kelipatan bilangan bulat <m>\vvec</m>. </p>
+            <p>Di bagian atas diagram terdapat dua penggeser yang
+            memungkinkan pembaca mengubah dua skalar <m>c</m> dan <m>d</m>.
+            Kombinasi linear <m>c\vvec+d\wvec</m> juga ditampilkan.
+            Ketika salah satu penggeser diubah, kombinasi linear yang
+            baru akan ditampilkan.</p>
           </description>
 	  <sbsgroup>
 	    <sidebyside width="60%">
@@ -490,8 +487,8 @@
 	  </sbsgroup>
 	  <instructions>
 	    <p>
-	      In a similar way, the diagram below can be used to construct
-	      linear combinations 
+	      Dengan cara serupa, diagram di bawah ini dapat digunakan untuk
+	      membentuk kombinasi linear
 	      <md>
 		c\vvec + d\wvec.
 	      </md>
@@ -500,12 +497,11 @@
           <static>
             <sidebyside width="100%">
               <p>
-		The diagram at the bottom of
-		the page at
+		Diagram di bagian bawah halaman pada
 		<url
                 href="http://gvsu.edu/s/0Jg"
                 visual="gvsu.edu/s/0Jg"/>
-		accompanies part b of this activity.
+		menyertai bagian b dari aktivitas ini.
               </p>
             </sidebyside>
             <sidebyside width="45%">
@@ -516,40 +512,40 @@
       </figure>
 
       <p> <ol marker="1.">
-	<li><p> What vector is the linear combination of <m>\vvec</m>
-	and <m>\wvec</m> with weights:
+	<li><p> Vektor apa yang merupakan kombinasi linear <m>\vvec</m>
+	dan <m>\wvec</m> dengan bobot:
 	<ul>
-	  <li> <p> <m> c = 2</m> and <m>d=0</m>? </p></li>
-	  <li> <p> <m> c = 1</m> and <m>d=1</m>? </p></li>
-	  <li> <p> <m> c = 0</m> and <m>d=-1</m>? </p></li>
+	  <li> <p> <m> c = 2</m> dan <m>d=0</m>? </p></li>
+	  <li> <p> <m> c = 1</m> dan <m>d=1</m>? </p></li>
+	  <li> <p> <m> c = 0</m> dan <m>d=-1</m>? </p></li>
 	</ul>
 	</p> </li>
 
 	<li> <p>
-	  Can the vector <m> \twovec{-2}{2}</m> be expressed as a
-	  linear combination of <m>\vvec</m> and <m>\wvec</m>?  Is the
-	  vector <m> \twovec{-2}{2}</m> in the span of <m>\vvec</m> and
-	  <m>\wvec</m>?  
+	  Dapatkah vektor <m> \twovec{-2}{2}</m> dinyatakan sebagai kombinasi
+	  linear dari <m>\vvec</m> dan <m>\wvec</m>? Apakah vektor
+	  <m> \twovec{-2}{2}</m> berada dalam rentang linear <m>\vvec</m> dan
+	  <m>\wvec</m>?
 	</p></li>
 
 	<li> <p>
-	  Can the vector <m> \twovec{3}{0}</m> be expressed as a
-	  linear combination of <m>\vvec</m> and <m>\wvec</m>?  Is the
-	  vector <m> \twovec{3}{0}</m> in the span of <m>\vvec</m> and
-	  <m>\wvec</m>?  
+	  Dapatkah vektor <m> \twovec{3}{0}</m> dinyatakan sebagai kombinasi
+	  linear dari <m>\vvec</m> dan <m>\wvec</m>? Apakah vektor
+	  <m> \twovec{3}{0}</m> berada dalam rentang linear <m>\vvec</m> dan
+	  <m>\wvec</m>?
 	</p></li>
 
 	<li> <p>
-	  Describe the set of vectors in the span of <m>\vvec</m> and
+	  Deskripsikan himpunan vektor dalam rentang linear <m>\vvec</m> dan
 	  <m>\wvec</m>.
 	</p></li>
 
-	<li> <p> For what vectors <m>\bvec</m> does the equation
+	<li> <p> Untuk vektor <m>\bvec</m> apa persamaan
 	<md>
 	  \left[\begin{array}{rr} 2 \amp 1 \\ 1 \amp 2
 	  \end{array}\right] \xvec = \bvec
 	</md>
-	have a solution?
+	memiliki solusi?
 	</p></li>
       </ol> </p>
       </li> 
@@ -559,84 +555,84 @@
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> For the first set of vectors, we find:
+	  <li><p> Untuk himpunan vektor pertama, kita memperoleh:
 	  <ol marker="1.">
-	    <li><p> We can form the linear combinations:
+	    <li><p> Kita dapat membentuk kombinasi linear berikut:
 	      <ul>
-		<li><p> When <m> c = 2</m> and <m>d=0</m>,
-		the linear combination is <m>\twovec{2}{4}</m>.
+		<li><p> Ketika <m> c = 2</m> dan <m>d=0</m>,
+		kombinasi linearnya adalah <m>\twovec{2}{4}</m>.
 		</p></li>
-		<li> <p> When <m> c = 1</m> and <m>d=1</m>, the linear
-		combination is <m>\twovec{-1}{-2}</m>.
+		<li> <p> Ketika <m> c = 1</m> dan <m>d=1</m>, kombinasi
+		linearnya adalah <m>\twovec{-1}{-2}</m>.
 		</p></li>
-		<li> <p> When <m> c = 0</m> and <m>d=-1</m>, the
-		linear combination is <m>\twovec{2}{4}</m>.
+		<li> <p> Ketika <m> c = 0</m> dan <m>d=-1</m>, kombinasi
+		linearnya adalah <m>\twovec{2}{4}</m>.
 		</p></li>
 	      </ul>
 	    </p></li>
 
-	    <li><p> Yes, we saw that there are at least two ways.
-	    For instance, when the weights are <m>c=2</m> and
-	    <m>d=0</m>.  This means that <m>\twovec24</m> is in
-	    the span of <m>\vvec</m> and <m>\wvec</m>.
+	    <li><p> Ya, kita telah melihat bahwa setidaknya terdapat dua cara.
+	    Misalnya, ketika bobotnya <m>c=2</m> dan <m>d=0</m>. Ini berarti
+	    bahwa <m>\twovec24</m> berada dalam rentang linear <m>\vvec</m>
+	    dan <m>\wvec</m>.
 	    </p></li>
 
 	    <li><p>
-	      No.  No matter how we change the weights, the linear
-	      combination lies on the line through <m>\vvec</m> and
-	      <m>\wvec</m>.  This means that <m>\twovec{3}{0}</m> is
-	      not in the span of <m>\vvec</m> and <m>\wvec</m>.
+	      Tidak. Bagaimanapun kita mengubah bobotnya, kombinasi linear
+	      tersebut terletak pada garis yang melalui <m>\vvec</m> dan
+	      <m>\wvec</m>. Ini berarti bahwa <m>\twovec{3}{0}</m> tidak
+	      berada dalam rentang linear <m>\vvec</m> dan <m>\wvec</m>.
 	    </p></li>
 
 	    <li><p>
-	      The span of <m>\vvec</m> and <m>\wvec</m> is the set of
-	      all vectors on the line through <m>\vvec</m>.
+	      Rentang linear <m>\vvec</m> dan <m>\wvec</m> adalah himpunan
+	      semua vektor pada garis yang melalui <m>\vvec</m>.
 	    </p></li>
 
 	    <li><p>
-	      If the equation has a solution, <m>\bvec</m> must lie on
-	      the line defined by <m>\vvec</m>.
+	      Jika persamaan tersebut memiliki solusi, <m>\bvec</m> harus
+	      terletak pada garis yang ditentukan oleh <m>\vvec</m>.
 	    </p></li>
 
 	  </ol></p> </li>
 
-	  <li><p> For the second set of vectors, we have:
+	  <li><p> Untuk himpunan vektor kedua, kita memperoleh:
 	    <ol marker="1.">
-	      <li><p> We can form the linear combinations:
+	      <li><p> Kita dapat membentuk kombinasi linear berikut:
 		<ul>
-		  <li> <p> When <m> c = 2</m> and <m>d=0</m>, the
-		  linear combination is <m>\twovec42</m>.
+		  <li> <p> Ketika <m> c = 2</m> dan <m>d=0</m>, kombinasi
+		  linearnya adalah <m>\twovec42</m>.
 		  </p></li>
-		  <li> <p> When <m> c = 1</m> and <m>d=1</m>, the
-		  linear combination is <m>\twovec{3}{3}</m>.
+		  <li> <p> Ketika <m> c = 1</m> dan <m>d=1</m>, kombinasi
+		  linearnya adalah <m>\twovec{3}{3}</m>.
 		  </p></li>
-		  <li> <p> When <m> c = 0</m> and <m>d=-1</m>, the
-		  linear combination is <m>\twovec{-1}{-2}</m>.
+		  <li> <p> Ketika <m> c = 0</m> dan <m>d=-1</m>, kombinasi
+		  linearnya adalah <m>\twovec{-1}{-2}</m>.
 		  </p></li>
 		</ul>
 	      </p></li>
 
 	      <li><p>
-		Yes.  Using the diagram, we see that
-		<m>\twovec{-2}{2}=-2\vvec + 2\wvec</m>.  This means
-		that <m>\twovec{-2}{2}</m> is in the span of
-		<m>\vvec</m> and <m>\wvec</m>.
+		Ya. Dengan menggunakan diagram, kita melihat bahwa
+		<m>\twovec{-2}{2}=-2\vvec + 2\wvec</m>. Ini berarti bahwa
+		<m>\twovec{-2}{2}</m> berada dalam rentang linear
+		<m>\vvec</m> dan <m>\wvec</m>.
 	      </p></li>
 
 	      <li><p>
-		Yes.  Using the diagram, we see that
-		<m>\twovec{3}{0}=2\vvec-1\wvec</m>.  This means that
-		<m>\twovec{3}{0}</m> is in the span of <m>\vvec</m>
-		and <m>\wvec</m>.
+		Ya. Dengan menggunakan diagram, kita melihat bahwa
+		<m>\twovec{3}{0}=2\vvec-1\wvec</m>. Ini berarti bahwa
+		<m>\twovec{3}{0}</m> berada dalam rentang linear <m>\vvec</m>
+		dan <m>\wvec</m>.
 	      </p></li>
 
 	      <li><p>
-		Every two-dimensional vector is in the span of
-		<m>\vvec</m> and <m>\wvec</m>.
+		Setiap vektor berdimensi dua berada dalam rentang linear
+		<m>\vvec</m> dan <m>\wvec</m>.
 	      </p></li>
 
 	      <li><p>
-		The equation has a solution for every <m>\bvec</m>.
+		Persamaan tersebut memiliki solusi untuk setiap <m>\bvec</m>.
 	      </p></li>
 	    </ol></p></li>
 	</ol></p>
@@ -644,42 +640,41 @@
     </activity>
 
     <p>
-      This activity aims to convey the geometric meaning of span.
-      Remember that we can think of a linear combination of the two
-      vectors <m>\vvec</m> and <m>\wvec</m> as a recipe for walking in
-      the plane <m>\real^2</m>.  We first move a prescribed amount in
-      the direction of <m>\vvec</m> and then a prescribed amount in the
-      direction of <m>\wvec</m>.  The span consists of all the places
-      we can walk to.
+      Aktivitas ini bertujuan menjelaskan makna geometris rentang linear.
+      Ingatlah bahwa kita dapat memandang kombinasi linear dari dua
+      vektor <m>\vvec</m> dan <m>\wvec</m> sebagai petunjuk untuk berjalan
+      pada bidang <m>\real^2</m>. Mula-mula kita bergerak sejauh nilai
+      yang ditetapkan dalam arah <m>\vvec</m>, lalu bergerak sejauh nilai
+      yang ditetapkan dalam arah <m>\wvec</m>. Rentang linear terdiri atas
+      semua tempat yang dapat kita capai.
     </p>
 
     <example xml:id="example-span-linear-indep">
       <statement>
 	<p>
-	  Let's consider the vectors <m>\vvec=\twovec20</m> and
-	  <m>\wvec=\twovec{-1}1</m> as shown in <xref
+	  Mari kita perhatikan vektor <m>\vvec=\twovec20</m> dan
+	  <m>\wvec=\twovec{-1}1</m> seperti yang ditunjukkan pada <xref
 	  ref="fig-span-linear-indep"/>.
         </p>
 
 	<figure xml:id="fig-span-linear-indep">
-	  <caption> The vectors <m>\vvec</m> and <m>\wvec</m> and
-	  some linear combinations they create.
+	  <caption> Vektor <m>\vvec</m> dan <m>\wvec</m> beserta beberapa
+	  kombinasi linear yang dibentuknya.
 	  </caption>
 	  <image width="50%">
             <shortdescription>
-              Two vectors in the plane along with a grid
-              representing the linear combinations of these
-              vectors.
+              Dua vektor pada bidang beserta kisi yang merepresentasikan
+              kombinasi linear dari kedua vektor tersebut.
             </shortdescription>
             <description>
-              <p>Two vectors <m>\vvec=\twovec20</m> and
-              <m>\wvec=\twovec{-1}1</m> are shown along with the
-              standard set of axes with labels. There are also two
-              sets of parallel lines defined by these vectors.
-              One set is parallel to <m>\vvec</m> and passes
-              through integer multiples of <m>\wvec</m> while the
-              other set is parallel to <m>\wvec</m> and passes
-              through integer multiples of <m>\vvec</m>.
+              <p>Dua vektor <m>\vvec=\twovec20</m> dan
+              <m>\wvec=\twovec{-1}1</m> ditampilkan bersama sumbu-sumbu
+              standar berlabel. Dua kumpulan garis sejajar yang
+              ditentukan oleh vektor-vektor ini juga ditampilkan.
+              Satu kumpulan sejajar dengan <m>\vvec</m> dan melalui
+              kelipatan bilangan bulat <m>\wvec</m>, sedangkan kumpulan
+              lainnya sejajar dengan <m>\wvec</m> dan melalui kelipatan
+              bilangan bulat <m>\vvec</m>.
               </p>
             </description>
             <prefigure xmlns="https://prefigure.org"
@@ -690,16 +685,16 @@
 	</figure>
 
 	<p>
-	  The figure shows us that <m>\bvec = \vvec + 2\wvec =
-	  \twovec02</m> is a linear combination of <m>\vvec</m> and
-	  <m>\wvec</m>.  Indeed, we can verify this algebraically by
-	  constructing the linear system
+	  Gambar tersebut menunjukkan bahwa <m>\bvec = \vvec + 2\wvec =
+	  \twovec02</m> merupakan kombinasi linear dari <m>\vvec</m> dan
+	  <m>\wvec</m>. Kita dapat memverifikasi hal ini secara aljabar dengan
+	  membentuk sistem linear
 	  <md>
 	    \begin{bmatrix}\vvec \amp \wvec \end{bmatrix} ~
 	    \xvec = \twovec02,
 	  </md>
-	  whose corresponding augmented matrix has the reduced row
-	  echelon form 
+	  yang matriks diperbesar terkaitnya memiliki bentuk eselon baris
+	  tereduksi
 	  <md>
 	    \left[
 	    \begin{array}{rr|r}
@@ -715,13 +710,13 @@
 	    \end{array}
 	    \right].
 	  </md>
-	  Because this system is consistent, we know that
-	  <m>\bvec=\twovec02</m> is in the span of <m>\vvec</m> and
-	  <m>\wvec</m>.
+	  Karena sistem ini konsisten, kita mengetahui bahwa
+	  <m>\bvec=\twovec02</m> berada dalam rentang linear <m>\vvec</m>
+	  dan <m>\wvec</m>.
 	</p>
 	<p>
-	  In fact, we can say more.  Notice that the coefficient
-	  matrix
+	  Bahkan, kita dapat mengatakan lebih jauh. Perhatikan bahwa matriks
+	  koefisien
 	  <md>
 	    \begin{bmatrix}
 	    2 \amp -1 \\
@@ -733,12 +728,12 @@
 	    0 \amp 1 \\
 	    \end{bmatrix}
 	  </md>
-	  has a pivot position in every row.  This means that for any
-	  other vector <m>\bvec</m>, the augmented matrix
-	  corresponding to the
-	  equation <m>\begin{bmatrix}\vvec \amp \wvec \end{bmatrix}
-	  ~\xvec = \bvec</m> cannot have a pivot position in its
-	  rightmost column:
+	  memiliki posisi pivot pada setiap baris. Ini berarti bahwa untuk
+	  sembarang vektor <m>\bvec</m> lainnya, matriks diperbesar yang
+	  bersesuaian dengan persamaan
+	  <m>\begin{bmatrix}\vvec \amp \wvec \end{bmatrix}
+	  ~\xvec = \bvec</m> tidak mungkin memiliki posisi pivot pada kolom
+	  paling kanannya:
 	  <md>
 	    \left[
 	    \begin{array}{rr|r}
@@ -754,20 +749,20 @@
 	    \end{array}
 	    \right].
 	  </md>
-	  Therefore, the equation
+	  Oleh karena itu, persamaan
 	  <m>\begin{bmatrix}\vvec \amp \wvec \end{bmatrix}
 	  ~\xvec = \bvec</m>
-	  is consistent for every two-dimensional vector
-	  <m>\bvec</m>, which tells us that every two-dimensional
-	  vector is in the span of <m>\vvec</m> and <m>\wvec</m>.
-	  In this case, we say that the span of <m>\vvec</m> and
-	  <m>\wvec</m> is <m>\real^2</m>.
+	  konsisten untuk setiap vektor berdimensi dua <m>\bvec</m>, yang
+	  memberi tahu kita bahwa setiap vektor berdimensi dua berada dalam
+	  rentang linear <m>\vvec</m> dan <m>\wvec</m>. Dalam kasus ini, kita
+	  mengatakan bahwa rentang linear <m>\vvec</m> dan <m>\wvec</m>
+	  adalah <m>\real^2</m>.
 	</p>
 
 	<p>
-	  The intuitive meaning is that we can walk to any point in
-	  the plane by moving an appropriate distance in the
-	  <m>\vvec</m> and <m>\wvec</m> directions.
+	  Secara intuitif, hal ini berarti bahwa kita dapat berjalan ke
+	  sembarang titik pada bidang dengan bergerak sejauh jarak yang
+	  sesuai dalam arah <m>\vvec</m> dan <m>\wvec</m>.
 	</p>
       </statement>
     </example>
@@ -776,24 +771,24 @@
     <example xml:id="example-span-linear-dep">
       <statement>
 	<p>
-	  Now let's consider the vectors <m>\vvec=\twovec{-1}1</m> and
-	  <m>\wvec=\twovec2{-2}</m> as shown in <xref
+	  Sekarang mari kita perhatikan vektor <m>\vvec=\twovec{-1}1</m> dan
+	  <m>\wvec=\twovec2{-2}</m> seperti yang ditunjukkan pada <xref
 	  ref="fig-span-linear-dep"/>.
         </p>
 
         <figure xml:id="fig-span-linear-dep">
-	  <caption> The vectors <m>\vvec</m> and <m>\wvec</m> and
-	  some linear combinations they create.
+	  <caption> Vektor <m>\vvec</m> dan <m>\wvec</m> beserta beberapa
+	  kombinasi linear yang dibentuknya.
 	  </caption>
 	  <image width="50%">
             <shortdescription>
-              Two vectors that lie on a line.
+              Dua vektor yang terletak pada sebuah garis.
             </shortdescription>
             <description>
-              <p>Two vectors, <m>\vvec=\twovec{-1}1</m> and
-              <m>\wvec=\twovec{2}{-2}</m> are shown along with a
-              standard set of labelled axes.  These
-              vectors lie on a line, which is also shown.
+              <p>Dua vektor, <m>\vvec=\twovec{-1}1</m> dan
+              <m>\wvec=\twovec{2}{-2}</m>, ditampilkan bersama
+              sumbu-sumbu standar berlabel. Vektor-vektor ini terletak
+              pada sebuah garis; garis tersebut juga ditampilkan.
               </p>
             </description>
             <prefigure xmlns="https://prefigure.org"
@@ -804,16 +799,15 @@
 	</figure>
 
 	<p>
-	  From the figure, we expect that 
-	  <m>\bvec = \twovec02</m> is not a linear combination of
-	  <m>\vvec</m> and 
-	  <m>\wvec</m>.  Once again, we can verify this algebraically by
-	  constructing the linear system
+	  Dari gambar tersebut, kita menduga bahwa
+	  <m>\bvec = \twovec02</m> bukan kombinasi linear dari
+	  <m>\vvec</m> dan <m>\wvec</m>. Sekali lagi, kita dapat
+	  memverifikasi hal ini secara aljabar dengan membentuk sistem linear
 	  <md>
 	    \begin{bmatrix}\vvec \amp \wvec \end{bmatrix} ~
 	    \xvec = \twovec02.
 	  </md>
-	  The augmented matrix has the reduced row echelon form
+	  Matriks diperbesarnya memiliki bentuk eselon baris tereduksi
 	  <md>
 	    \left[
 	    \begin{array}{rr|r}
@@ -829,13 +823,12 @@
 	    \end{array}
 	    \right],
 	  </md>
-	  from which we see that the system is inconsistent.
-	  Therefore, <m>\bvec=\twovec02</m> is not in the span of
-	  <m>\vvec</m> and <m>\wvec</m>.
+	  yang menunjukkan bahwa sistem tersebut tidak konsisten. Oleh karena
+	  itu, <m>\bvec=\twovec02</m> tidak berada dalam rentang linear
+	  <m>\vvec</m> dan <m>\wvec</m>.
 	</p>
 	<p>
-	  We should expect this behavior from the coefficient
-	  matrix
+	  Kita dapat menduga perilaku ini dari matriks koefisien
 	  <md>
 	    \begin{bmatrix}
 	    -1 \amp 2 \\
@@ -847,12 +840,11 @@
 	    0 \amp 0 \\
 	    \end{bmatrix}.
 	  </md>
-	  Because the second row of the coefficient matrix does not
-	  have a pivot position, it is 
-	  possible for a linear system
+	  Karena baris kedua matriks koefisien tidak memiliki posisi pivot,
+	  suatu sistem linear
 	  <m>\begin{bmatrix}\vvec \amp \wvec \end{bmatrix}
-	  ~\xvec = \bvec</m> to have a pivot position in its
-	  rightmost column:
+	  ~\xvec = \bvec</m> mungkin memiliki posisi pivot pada kolom paling
+	  kanannya:
 	  <md>
 	    \left[
 	    \begin{array}{rr|r}
@@ -871,83 +863,81 @@
 	</p>
 
 	<p>
-	  If we notice that <m>\wvec = -2\vvec</m>, we see that any
-	  linear combination of <m>\vvec</m> and <m>\wvec</m>,
+	  Jika kita memperhatikan bahwa <m>\wvec = -2\vvec</m>, kita melihat
+	  bahwa sembarang kombinasi linear dari <m>\vvec</m> dan <m>\wvec</m>,
 	  <md>
 	    c\vvec + d\wvec =
 	    c\vvec -2d\vvec = (c-2d)\vvec,
 	  </md>
-	  is actually a scalar multiple of <m>\vvec</m>.  Therefore,
-	  the span of <m>\vvec</m> and <m>\wvec</m> is the line
-	  defined by the vector <m>\vvec</m>.
-	  Intuitively, this means that we can only walk to points on
-	  this line using these two vectors.
+	  sebenarnya merupakan kelipatan skalar <m>\vvec</m>. Oleh karena itu,
+	  rentang linear <m>\vvec</m> dan <m>\wvec</m> adalah garis yang
+	  ditentukan oleh vektor <m>\vvec</m>. Secara intuitif, ini berarti
+	  bahwa dengan kedua vektor tersebut kita hanya dapat berjalan ke
+	  titik-titik pada garis ini.
 	</p>
       </statement>
     </example>
 
     <convention>
-      <p> We will denote the span of the set of vectors
-      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> by
+      <p> Kita akan menyatakan rentang linear himpunan vektor
+      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> dengan
       <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n}</m>.
       </p>
     </convention>
 
     <p>
-      In <xref ref="example-span-linear-indep"/>, we saw that
-      <m>\laspan{\vvec,\wvec} = \real^2</m>.  However, for the vectors
-      in <xref ref="example-span-linear-dep"/>, we saw that
-      <m>\laspan{\vvec,\wvec}</m> is simply a line.
+      Dalam <xref ref="example-span-linear-indep"/>, kita melihat bahwa
+      <m>\laspan{\vvec,\wvec} = \real^2</m>. Namun, untuk vektor-vektor
+      dalam <xref ref="example-span-linear-dep"/>, kita melihat bahwa
+      <m>\laspan{\vvec,\wvec}</m> hanyalah sebuah garis.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> Pivot positions and span </title>
+    <title> Posisi pivot dan rentang linear </title>
     
     <p>
-      A set of vectors <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> naturally
-      defines a matrix <m>A =
+      Suatu himpunan vektor <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> secara
+      alami menentukan matriks <m>A =
       \begin{bmatrix}\vvec_1\amp\vvec_2\amp\cdots\vvec_n\end{bmatrix}
-      </m> whose columns are the given vectors.  As we've seen, a
-      vector <m>\bvec</m> is in
-      <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n}</m> precisely when
-      the linear system <m>A\xvec=\bvec</m> is consistent.
+      </m> yang kolom-kolomnya adalah vektor-vektor yang diberikan.
+      Seperti yang telah kita lihat, vektor <m>\bvec</m> berada dalam
+      <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n}</m> tepat ketika sistem
+      linear <m>A\xvec=\bvec</m> konsisten.
     </p>
 
     <p>
-      The previous examples point to the fact that the span
-      is related to the pivot positions of <m>A</m>.  While
+      Contoh-contoh sebelumnya menunjukkan bahwa rentang linear berkaitan
+      dengan posisi-posisi pivot <m>A</m>. Meskipun
       <xref ref="sec-linear-dep" />
-      and <xref ref="sec-subspaces" />
-      develop this idea more fully, 
-      we will now examine the possibilities in
-      <m>\real^3</m>.  
+      dan <xref ref="sec-subspaces" />
+      mengembangkan gagasan ini secara lebih lengkap, sekarang kita akan
+      menelaah berbagai kemungkinan dalam <m>\real^3</m>.
     </p>
     
     <activity xml:id="activity-span-r3">
       <statement>
-	<p> In this activity, we will look at the span of sets of
-	vectors in <m>\real^3</m>.
+	<p> Dalam aktivitas ini, kita akan menelaah rentang linear berbagai
+	himpunan vektor dalam <m>\real^3</m>.
 	<ol marker="a.">
-	  <li> <p> Suppose <m>\vvec=\threevec{1}{2}{1}</m>.  Give a
-	  geometric 
-	  description of 
-	  <m>\laspan{\vvec}</m> and a rough sketch of <m>\vvec</m> and
-	  its span in <xref ref="fig-3d-span-1"/>.
+	  <li> <p> Misalkan <m>\vvec=\threevec{1}{2}{1}</m>. Berikan
+	  deskripsi geometris <m>\laspan{\vvec}</m> dan buatlah sketsa kasar
+	  <m>\vvec</m> beserta rentang linearnya pada <xref
+	  ref="fig-3d-span-1"/>.
 	  </p>
 	  <figure xml:id="fig-3d-span-1">
 	    <caption>
-	      A three-dimensional coordinate system for sketching
-	      <m>\vvec</m> and its span.
+	      Sistem koordinat berdimensi tiga untuk membuat sketsa
+	      <m>\vvec</m> dan rentang linearnya.
 	    </caption>
 	    <image width="50%">
               <shortdescription>
-                A set of three dimensional coordinate axes.
+                Seperangkat sumbu koordinat berdimensi tiga.
               </shortdescription>
               <description>
-                <p>The standard three-dimensional coordinate axes
-                labelled <m>x</m>, <m>y</m>, and <m>z</m>.
+                <p>Sumbu-sumbu koordinat berdimensi tiga standar yang
+                diberi label <m>x</m>, <m>y</m>, dan <m>z</m>.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -958,27 +948,27 @@
 	  </figure>
 	  </li>
 
-	  <li> <p> Now consider the two vectors
+	  <li> <p> Sekarang perhatikan kedua vektor
 	  <md>
 	    \evec_1 = \threevec{1}{0}{0},~~~
 	    \evec_2 = \threevec{0}{1}{0}
 	  </md>.
-	  Sketch the vectors below.  Then give a geometric description of
-	  <m>\laspan{\evec_1,\evec_2}</m> and a rough sketch of  the
-	  span in <xref ref = "fig-3d-span-2"/>.
+	  Buatlah sketsa vektor-vektor tersebut di bawah ini. Kemudian berikan
+	  deskripsi geometris <m>\laspan{\evec_1,\evec_2}</m> dan buatlah
+	  sketsa kasar rentang linearnya pada <xref ref = "fig-3d-span-2"/>.
 	</p>
 	<figure xml:id="fig-3d-span-2">
 	  <caption>
-	    A coordinate system for sketching <m>\evec_1</m>,
-	    <m>\evec_2</m>, and <m>\laspan{\evec_1,\evec_2}</m>.
+	    Sistem koordinat untuk membuat sketsa <m>\evec_1</m>,
+	    <m>\evec_2</m>, dan <m>\laspan{\evec_1,\evec_2}</m>.
 	  </caption>
 	  <image width="50%">
             <shortdescription>
-              A set of three dimensional coordinate axes.
+              Seperangkat sumbu koordinat berdimensi tiga.
             </shortdescription>
             <description>
-              <p>The standard three-dimensional coordinate axes
-              labelled <m>x</m>, <m>y</m>, and <m>z</m>.
+              <p>Sumbu-sumbu koordinat berdimensi tiga standar yang
+              diberi label <m>x</m>, <m>y</m>, dan <m>z</m>.
               </p>
             </description>
             <prefigure xmlns="https://prefigure.org"
@@ -989,12 +979,11 @@
 	</figure>
 	</li>
 
-	<li><p> Let's now look at this situation algebraically by
-	writing write <m>\bvec = \threevec{b_1}{b_2}{b_3}</m>.
-	Determine the conditions on <m>b_1</m>, <m>b_2</m>, and
-	<m>b_3</m> so that <m>\bvec</m> is in
-	<m>\laspan{\evec_1,\evec_2}</m> by considering the linear
-	system
+	<li><p> Sekarang mari kita telaah situasi ini secara aljabar dengan
+	menuliskan <m>\bvec = \threevec{b_1}{b_2}{b_3}</m>. Tentukan
+	syarat-syarat bagi <m>b_1</m>, <m>b_2</m>, dan <m>b_3</m> agar
+	<m>\bvec</m> berada dalam <m>\laspan{\evec_1,\evec_2}</m> dengan
+	memperhatikan sistem linear
 	<md>
 	  \left[\begin{array}{rr}
 	  \evec_1 \amp \evec_2 \\
@@ -1002,7 +991,7 @@
 	  ~\xvec =
 	  \bvec
 	</md>
-	or
+	atau
 	<md>
 	  \left[\begin{array}{rr}
 	  1 \amp 0 \\
@@ -1012,19 +1001,19 @@
 	  \xvec =
 	  \threevec{b_1}{b_2}{b_3}
 	</md>.
-	Explain how this relates to your sketch of
-	<m>\laspan{\evec_1,\evec_2}</m>. 
+	Jelaskan hubungan hasil ini dengan sketsa
+	<m>\laspan{\evec_1,\evec_2}</m> Anda.
 	  
 	</p></li>
 
-	<li> <p> Consider the vectors
+	<li> <p> Perhatikan vektor-vektor
 	<md>
 	  \vvec_1 = \threevec{1}{1}{-1},~~
 	  \vvec_2 = \threevec{0}{2}{1}.
 	</md>
 	  <ol marker="1.">
-	    <li> <p> Is the vector <m>\bvec=\threevec{1}{-2}{4}</m> in
-	    <m>\laspan{\vvec_1,\vvec_2}</m>?
+	    <li> <p> Apakah vektor <m>\bvec=\threevec{1}{-2}{4}</m> berada
+	    dalam <m>\laspan{\vvec_1,\vvec_2}</m>?
             </p>
 	    <sage>
 	      <input>
@@ -1032,48 +1021,48 @@
 	    </sage>
 	    </li>
 
-	    <li> <p> Is the vector <m>\bvec=\threevec{-2}{0}{3}</m> in
-	    <m>\laspan{\vvec_1,\vvec_2}</m>?</p>
+	    <li> <p> Apakah vektor <m>\bvec=\threevec{-2}{0}{3}</m> berada
+	    dalam <m>\laspan{\vvec_1,\vvec_2}</m>?</p>
 	    <sage>
 	      <input>
 	      </input>
 	    </sage>
 	    </li>
 
-	    <li><p> Give a geometric description of 
+	    <li><p> Berikan deskripsi geometris
 	    <m>\laspan{\vvec_1,\vvec_2}</m>.
 	    </p></li>
 
 	  </ol></p>
 	  </li>
 
-	  <li><p> Consider the vectors
+	  <li><p> Perhatikan vektor-vektor
 	  <md>
 	    \vvec_1 = \threevec{1}{1}{-1},
 	    \vvec_2 = \threevec{0}{2}{1},
 	    \vvec_3 = \threevec{1}{-2}{4}
 	  </md>.
-	  Form the matrix <m>\left[\begin{array}{rrrr} \vvec_1 \amp \vvec_2
-	  \amp \vvec_3 \end{array}\right]</m> and find its reduced row
-	  echelon form.</p>
+	  Bentuklah matriks <m>\left[\begin{array}{rrrr} \vvec_1 \amp \vvec_2
+	  \amp \vvec_3 \end{array}\right]</m> dan tentukan bentuk eselon
+	  baris tereduksinya.</p>
 	    <sage>
 	      <input>
 	      </input>
 	    </sage>
             <p>
-	    What does this tell you about
+	    Apa yang disampaikan hasil ini mengenai
 	    <m>\laspan{\vvec_1,\vvec_2,\vvec_3}</m>? 
 	  </p></li>
 
-	  <li> <p> If the span of a set of vectors
-	  <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> is <m>\real^3</m>,
-	  what can you say about the pivot positions of the matrix
+	  <li> <p> Jika rentang linear suatu himpunan vektor
+	  <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> adalah <m>\real^3</m>,
+	  apa yang dapat Anda katakan tentang posisi-posisi pivot matriks
 	  <m>\left[\begin{array}{rrrr}
 	  \vvec_1\amp\vvec_2\amp\ldots\amp\vvec_n
 	  \end{array}\right]</m>?
 	  </p></li>
 
-	  <li><p> What is the smallest number of vectors such that
+	  <li><p> Berapa jumlah minimum vektor sedemikian sehingga
 	  <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n} = \real^3</m>?
 	  </p></li>	  
 	</ol></p>
@@ -1081,29 +1070,28 @@
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> <m>\laspan{\vvec}</m> is the line defined by
+	  <li><p> <m>\laspan{\vvec}</m> adalah garis yang ditentukan oleh
 	  <m>\vvec</m>.
 	  </p></li>
 	  
 	  <li><p>
-	    <m>\laspan{\evec_1,\evec_2}</m> is the
-	    <m>xy</m>-plane.
+	    <m>\laspan{\evec_1,\evec_2}</m> adalah bidang-<m>xy</m>.
 	  </p></li>
 
 	  <li>
 	    <p>
-	      For the linear system to be consistent, we need
-	      <m>b_3=0</m>, which means that the third coordinate of
-	      the vector <m>\bvec</m> must be 0 for <m>\bvec</m> to be
-	      in <m>\laspan{\evec_1,\evec_2}</m>.  In other words,
-	      <m>\bvec</m> must lie in the <m>xy</m>-plane.
+	      Agar sistem linear konsisten, kita memerlukan <m>b_3=0</m>, yang
+	      berarti bahwa koordinat ketiga vektor <m>\bvec</m> harus bernilai
+	      0 agar <m>\bvec</m> berada dalam
+	      <m>\laspan{\evec_1,\evec_2}</m>. Dengan kata lain, <m>\bvec</m>
+	      harus terletak pada bidang-<m>xy</m>.
 	    </p>
 	  </li>
 	  
-	  <li><p> We consider the two cases.
+	  <li><p> Kita memperhatikan kedua kasus berikut.
 	  <ol marker="1.">
 	    <li><p>
-	      We have the augmented matrix
+	      Kita memperoleh matriks diperbesar
 	      <md>
 		\left[\begin{array}{rr|r}
 		1 \amp 0 \amp 1 \\
@@ -1117,12 +1105,13 @@
 		0 \amp 0 \amp 1
 		\end{array}\right]\text{,}
 	      </md>
-	      which shows that the system is inconsistent.  Therefore,
-	      <m>\bvec</m> is not in <m>\laspan{\vvec_1, \vvec_2}</m>.
+	      yang menunjukkan bahwa sistem tersebut tidak konsisten. Oleh
+	      karena itu, <m>\bvec</m> tidak berada dalam
+	      <m>\laspan{\vvec_1, \vvec_2}</m>.
 	    </p></li>
 	    
 	    <li><p>
-	      We have the augmented matrix
+	      Kita memperoleh matriks diperbesar
 	      <md>
 		\left[\begin{array}{rr|r}
 		1 \amp 0 \amp -2 \\
@@ -1136,18 +1125,19 @@
 		0 \amp 0 \amp 0
 		\end{array}\right]\text{,}
 	      </md>
-	      which shows that the system is consistent.  Therefore,
-	      <m>\bvec</m> is in <m>\laspan{\vvec_1, \vvec_2}</m>.
+	      yang menunjukkan bahwa sistem tersebut konsisten. Oleh karena
+	      itu, <m>\bvec</m> berada dalam
+	      <m>\laspan{\vvec_1, \vvec_2}</m>.
 	    </p></li>
 	    
-	    <li><p> The span is the plane in <m>\real^3</m>
-		defined by <m>\vvec_1</m> and <m>\vvec_2</m>.
+	    <li><p> Rentang linearnya adalah bidang dalam <m>\real^3</m>
+		yang ditentukan oleh <m>\vvec_1</m> dan <m>\vvec_2</m>.
 	    </p></li>
 	    
 	  </ol></p></li>
 	  
 	  <li><p>
-	    We have the reduced row echelon form
+	    Kita memperoleh bentuk eselon baris tereduksi
 	    <md>
 	      \left[\begin{array}{rrr}
 	      1 \amp 0 \amp 1 \\
@@ -1161,23 +1151,22 @@
 	      0 \amp 0 \amp 1
 	      \end{array}\right]\text{.}
 	    </md>
-	    Since there is a pivot position in every row, this says
-	    that every equation <m>A\xvec=\bvec</m> is consistent.
-	    The <m>\laspan{\vvec_1, \vvec_2, \vvec_3}</m> is therefore
-	    <m>\real^3</m>.
+	    Karena terdapat posisi pivot pada setiap baris, hasil ini
+	    menyatakan bahwa setiap persamaan <m>A\xvec=\bvec</m> konsisten.
+	    Oleh karena itu, <m>\laspan{\vvec_1, \vvec_2, \vvec_3}</m>
+	    adalah <m>\real^3</m>.
 	  </p></li>
 	  
 	  <li><p>
-	    There must be a pivot position in every row.
+	    Harus terdapat posisi pivot pada setiap baris.
 	  </p></li>
 	  
 	  <li><p>
-	    If a set of vectors spans <m>\real^3</m>, its
-	    corresponding matrix must have a pivot position in every
-	    row. Because there can be at most one pivot position in a
-	    column, there must be at least three columns.  
-	    Therefore, the smallest number of vectors that span
-	    <m>\real^3</m> is three.
+	    Jika suatu himpunan vektor merentang <m>\real^3</m>, matriks yang
+	    bersesuaian dengannya harus memiliki posisi pivot pada setiap
+	    baris. Karena dalam satu kolom paling banyak terdapat satu posisi
+	    pivot, harus terdapat setidaknya tiga kolom. Oleh karena itu,
+	    jumlah minimum vektor yang merentang <m>\real^3</m> adalah tiga.
 	  </p></li>
 	</ol></p>
       </solution>
@@ -1185,30 +1174,29 @@
     </activity>
     
     <p>
-      The types of sets that appear as the span of a set of
-      vectors in <m>\real^3</m> are relatively simple.
+      Jenis himpunan yang muncul sebagai rentang linear suatu himpunan
+      vektor dalam <m>\real^3</m> relatif sederhana.
       <ul>
 	<li>
-	  <p> First, with a single nonzero vector, all linear
-	  combinations are simply scalar multiples of that vector so
-	  that the span of this vector is a line,
-	  as shown in <xref ref="fig-span-line"/>.
+	  <p> Pertama, untuk satu vektor taknol, semua kombinasi linear
+	  hanyalah kelipatan skalar vektor tersebut sehingga rentang linear
+	  vektor ini merupakan sebuah garis, seperti ditunjukkan pada
+	  <xref ref="fig-span-line"/>.
 	  </p>
 
 	  <figure xml:id="fig-span-line">
 	    <caption>
-	      The span of a single nonzero vector is a line.
+	      Rentang linear satu vektor taknol merupakan sebuah garis.
 	    </caption>
 	    <image width="70%">
               <shortdescription>
-                A three dimensional diagram showing a vector, the
-                line it defines, and the standard coordinate axes.
+                Diagram berdimensi tiga yang menampilkan sebuah vektor,
+                garis yang ditentukannya, dan sumbu-sumbu koordinat standar.
               </shortdescription>
               <description>
-                <p>A three dimensional vector <m>\vvec</m> is shown
-                along with the line that it defines.  The standard
-                set of three dimensional coordinate axes are also
-                represented.
+                <p>Sebuah vektor berdimensi tiga <m>\vvec</m> ditampilkan
+                bersama garis yang ditentukannya. Sumbu-sumbu koordinat
+                berdimensi tiga standar juga direpresentasikan.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -1218,32 +1206,34 @@
             </image>
 	  </figure>
 	  <p>
-	  Notice that the matrix formed by this vector has one
-	  pivot position.  For example, 
+	  Perhatikan bahwa matriks yang dibentuk oleh vektor ini memiliki
+	  satu posisi pivot. Sebagai contoh,
 	  <md>
 	    \threevec{-2}{3}{1} \sim \threevec{1}{0}{0}
 	    </md>.
 	</p> </li>
 
-	<li> <p> The span of two vectors in <m>\real^3</m> that do not
-	lie on the same line will be a plane, as seen in <xref
+	<li> <p> Rentang linear dua vektor dalam <m>\real^3</m> yang tidak
+	terletak pada garis yang sama akan berupa sebuah bidang, seperti
+	terlihat pada <xref
 	ref="fig-span-plane"/>.
 	</p>
 
 	<figure xml:id="fig-span-plane">
 	  <caption>
-	    The span of these two vectors in <m>\real^3</m> is a plane.
+	    Rentang linear kedua vektor dalam <m>\real^3</m> ini merupakan
+	    sebuah bidang.
 	  </caption>
 	  <image width="70%">
             <shortdescription>
-              The span of two three dimensional vectors.
+              Rentang linear dua vektor berdimensi tiga.
             </shortdescription>
             <description>
-              <p>Two three-dimensional vectors <m>\vvec_1</m> and
-              <m>\vvec_2</m> are shown along with the plane
-              consisting of all linear combinations of these two
-              vectors.  In this plane is the usual set of parallel
-              lines defined by these two vectors.</p>
+              <p>Dua vektor berdimensi tiga <m>\vvec_1</m> dan
+              <m>\vvec_2</m> ditampilkan bersama bidang yang terdiri
+              atas semua kombinasi linear kedua vektor tersebut. Pada
+              bidang ini terdapat kumpulan garis sejajar seperti biasa
+              yang ditentukan oleh kedua vektor tersebut.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-3d-plane-nonstd-2-3">
@@ -1252,12 +1242,12 @@
           </image>
 	</figure>
 	<p>
-	  For example, the vectors 
+	  Sebagai contoh, vektor-vektor
 	  <md>
 	    \vvec_1=\threevec{-2}{3}{1},~~~
 	    \vvec_2=\threevec{1}{-1}{3}
 	  </md>
-	  lead to the matrix
+	  menghasilkan matriks
 	  <md>
 	    \left[\begin{array}{rr}
 	    -2 \amp 1 \\
@@ -1271,17 +1261,17 @@
 	    0 \amp 0 \\
 	    \end{array}\right]
 	  </md>
-	  with two pivot positions.
+	  dengan dua posisi pivot.
 	</p></li>
 
 	<li> <p>
-	  Finally, a set of three vectors, such as
+	  Terakhir, suatu himpunan tiga vektor, seperti
 	  <md>
 	    \vvec_1=\threevec12{-1},~~~
 	    \vvec_2=\threevec201,~~~
 	    \vvec_3=\threevec{-2}20
 	  </md>
-	  may form a matrix having three pivot positions
+	  dapat membentuk matriks yang memiliki tiga posisi pivot
 	  <md>
 	    \left[\begin{array}{rrr}
 	    \vvec_1 \amp \vvec_2 \amp \vvec_3
@@ -1298,9 +1288,9 @@
 	    0 \amp 0 \amp 1 \\
 	    \end{array}\right],
 	  </md>
-	  one in every row.  When this happens, no matter how we
-	  augment this matrix, it is impossible to obtain a pivot
-	  position in the rightmost column:
+	  masing-masing satu pada setiap baris. Ketika hal ini terjadi,
+	  bagaimanapun kita memperbesar matriks ini, posisi pivot tidak
+	  mungkin muncul pada kolom paling kanan:
 	  <md>
 	    \left[\begin{array}{rrr|r}
 	    1 \amp 2 \amp -2 \amp *\\
@@ -1314,60 +1304,60 @@
 	    0 \amp 0 \amp 1 \amp * \\
 	    \end{array}\right].
 	  </md>
-	  Therefore, any linear system
+	  Oleh karena itu, setiap sistem linear
 	  <m>\begin{bmatrix}\vvec_1\amp\vvec_2\amp\vvec_3\end{bmatrix}
-	  ~\xvec = \bvec</m> is consistent,
-	  which tells us that
+	  ~\xvec = \bvec</m> konsisten, yang memberi tahu kita bahwa
 	  <m>\laspan{\vvec_1,\vvec_2,\vvec_3} = \real^3</m>.
 	</p></li>
       </ul>
     </p>
 
-    <p> To summarize, we looked at the pivot positions in a matrix
-    whose columns are the three-dimensional vectors
-    <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m>.  We found that with
+    <p> Sebagai rangkuman, kita menelaah posisi-posisi pivot pada matriks
+    yang kolom-kolomnya merupakan vektor berdimensi tiga
+    <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m>. Kita menemukan bahwa dengan
     <ul>
-      <li> <p> one pivot position, the span was a line. </p> </li>
-      <li> <p> two pivot positions, the span was a plane. </p></li>
-      <li> <p> three pivot positions, the span was
+      <li> <p> satu posisi pivot, rentang linearnya berupa garis. </p> </li>
+      <li> <p> dua posisi pivot, rentang linearnya berupa bidang. </p></li>
+      <li> <p> tiga posisi pivot, rentang linearnya adalah
       <m>\real^3</m>. </p></li> 
     </ul>
-    Though we will return to these ideas later, for now take note of
-    the fact that the span of a set of vectors in <m>\real^3</m> is a
-    relatively simple, familiar geometric object.
+    Meskipun kita akan kembali membahas gagasan-gagasan ini nanti, untuk
+    saat ini perhatikan bahwa rentang linear suatu himpunan vektor dalam
+    <m>\real^3</m> merupakan objek geometris yang relatif sederhana dan
+    tidak asing.
     </p>
 
     <p>
-      The reasoning that led us to conclude that the span of a set of
-      vectors is <m>\real^3</m> when the associated matrix has a pivot
-      position 
-      in every row applies more generally.
+      Penalaran yang menuntun kita pada kesimpulan bahwa rentang linear
+      suatu himpunan vektor adalah <m>\real^3</m> ketika matriks terkaitnya
+      memiliki posisi pivot pada setiap baris berlaku secara lebih umum.
     </p>
 
     <proposition xml:id="prop-pivot-row">
       <statement>
-	<p> Suppose we have vectors
-	<m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> in <m>\real^m</m>.
-	Then <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n}=\real^m</m>
-	if and only if the matrix
+	<p> Misalkan kita memiliki vektor-vektor
+	<m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> dalam <m>\real^m</m>.
+	Maka <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n}=\real^m</m>
+	jika dan hanya jika matriks
 	<m>\left[\begin{array}{rrrr}
 	\vvec_1\amp\vvec_2\amp\cdots\amp\vvec_n
 	\end{array}\right]
-	</m> has a pivot position in every row.
+	</m> memiliki posisi pivot pada setiap baris.
 	</p>
       </statement>
     </proposition>
 
     <p>
-      This tells us something important about the number of vectors
-      needed to span <m>\real^m</m>.  Suppose we have <m>n</m> vectors
-      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> that span
-      <m>\real^m</m>.  The proposition tells us that the matrix
+      Hal ini menyampaikan sesuatu yang penting mengenai jumlah vektor
+      yang diperlukan untuk merentang <m>\real^m</m>. Misalkan kita
+      memiliki <m>n</m> vektor <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m>
+      yang merentang <m>\real^m</m>. Proposisi tersebut menyatakan bahwa
+      matriks
       <m> A = \left[\begin{array}{rrrr}
       \vvec_1\amp\vvec_2\amp\ldots\amp\vvec_n
       \end{array}\right]
-      </m> has a pivot position in every row, such as in this
-      reduced row echelon matrix.
+      </m> memiliki posisi pivot pada setiap baris, seperti pada matriks
+      berbentuk eselon baris tereduksi berikut.
       <md>
 	\left[\begin{array}{rrrrrr}
 	1 \amp 0 \amp * \amp 0 \amp * \amp 0 \\
@@ -1376,45 +1366,42 @@
 	0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 1 \\
 	\end{array}\right].
       </md>
-      Since a matrix can have at most one pivot position in a
-      column, there must be at least as many columns as there are
-      rows, which implies that <m>n\geq m</m>.  
-      For instance, if we have a set of vectors that span
-      <m>\real^{632}</m>, there must be at least 632 vectors in the
-      set.
+      Karena dalam satu kolom suatu matriks paling banyak terdapat satu
+      posisi pivot, jumlah kolom setidaknya harus sama dengan jumlah baris,
+      yang menyiratkan bahwa <m>n\geq m</m>. Sebagai contoh, jika kita
+      memiliki suatu himpunan vektor yang merentang <m>\real^{632}</m>,
+      himpunan tersebut harus memuat setidaknya 632 vektor.
     </p>
 
     <proposition xml:id="prop-span-bound">
       <statement>
-	<p> A set of vectors whose span is <m>\real^m</m> contains 
-	at least <m>m</m> vectors.</p>
+	<p> Suatu himpunan vektor yang rentang linearnya adalah
+	<m>\real^m</m> memuat setidaknya <m>m</m> vektor.</p>
       </statement>
     </proposition>
 
     <p>
-      We have thought about a linear
-      combination of a set of vectors
-      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> as the result of walking
-      a certain distance in the direction of <m>\vvec_1</m>,
-      followed by walking a certain distance in the direction of
-      <m>\vvec_2</m>, and so on.  If
-      <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n} = \real^m</m>, this
-      means that we can walk to every point in <m>\real^m</m> using the
-      directions <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m>.  Intuitively,
-      this proposition is telling us that we need at least <m>m</m>
-      directions to have the flexibility needed to reach every point in
-      <m>\real^m</m>. 
+      Kita telah memandang kombinasi linear suatu himpunan vektor
+      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> sebagai hasil berjalan sejauh
+      jarak tertentu dalam arah <m>\vvec_1</m>, lalu berjalan sejauh jarak
+      tertentu dalam arah <m>\vvec_2</m>, dan seterusnya. Jika
+      <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n} = \real^m</m>, hal ini
+      berarti bahwa kita dapat berjalan ke setiap titik dalam
+      <m>\real^m</m> menggunakan arah <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m>.
+      Secara intuitif, proposisi ini menyatakan bahwa kita memerlukan
+      setidaknya <m>m</m> arah agar memiliki keluwesan yang diperlukan
+      untuk mencapai setiap titik dalam <m>\real^m</m>.
     </p>
 
     <assemblage>
-      <title> Terminology </title>
+      <title> Terminologi </title>
       <p>
-	Because span is a concept that is connected to a set of
-	vectors, we say, <q>The span of the set of vectors <m>\vvec_1,
-	\vvec_2, \ldots, \vvec_n</m> is ....</q> While it may be
-	tempting to say, <q>The span of the matrix <m>A</m> is
-	...,</q> we should instead say <q> The span of the columns of
-	the matrix <m>A</m> is ....</q>
+	Karena rentang linear merupakan konsep yang berkaitan dengan suatu
+	himpunan vektor, kita mengatakan, <q>Rentang linear himpunan vektor
+	<m>\vvec_1, \vvec_2, \ldots, \vvec_n</m> adalah ....</q> Meskipun
+	kita mungkin tergoda untuk mengatakan, <q>Rentang linear matriks
+	<m>A</m> adalah ...,</q> seharusnya kita mengatakan <q>Rentang linear
+	kolom-kolom matriks <m>A</m> adalah ....</q>
       </p>
     </assemblage>
     
@@ -1422,62 +1409,64 @@
 
   <subsection>
     <title>
-      Summary
+      Ringkasan
     </title>
 
-    <p> We defined the span of a set of vectors and developed some
-    intuition for this concept through a series of examples.
+    <p> Kita telah mendefinisikan rentang linear suatu himpunan vektor dan
+    membangun intuisi tentang konsep ini melalui serangkaian contoh.
 
     <ul>
-      <li> <p> The span of a set of vectors
-      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> is the set of linear
-      combinations of the vectors.  We denote the span by
+      <li> <p> Rentang linear himpunan vektor
+      <m>\vvec_1,\vvec_2,\ldots,\vvec_n</m> adalah himpunan semua
+      kombinasi linear dari vektor-vektor tersebut. Kita menotasikan
+      rentang linear ini dengan
       <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n}</m>.
       </p></li>
 
-      <li> <p> A vector <m>\bvec</m> is in
-      <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n}</m> if and only if the
-      linear system
+      <li> <p> Suatu vektor <m>\bvec</m> berada dalam
+      <m>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n}</m> jika dan hanya jika
+      sistem linear
       <md>
 	\left[\begin{array}{rrrr}
 	\vvec_1\amp\vvec_2\amp\ldots\vvec_n
 	\end{array}\right]
 	~\xvec = \bvec
       </md>
-      is consistent. </p></li>
+      konsisten. </p></li>
 
-      <li> <p> If the <m>m\times n</m> matrix
+      <li> <p> Jika matriks <m>m\times n</m>
       <md>
 	\left[\begin{array}{rrrr}
 	\vvec_1\amp\vvec_2\amp\ldots\vvec_n
 	\end{array}\right]
       </md>
-      has a pivot position in every row, then the span of these vectors is
-      <m>\real^m</m>;  that is,
+      memiliki posisi pivot pada setiap baris, maka rentang linear
+      vektor-vektor tersebut adalah <m>\real^m</m>; yaitu,
       <md>\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n} =
       \real^m.</md>
       </p></li>
 
-      <li><p> Any set of vectors that spans <m>\real^m</m> must have
-      at least <m>m</m> vectors. </p></li>
+      <li><p> Setiap himpunan vektor yang merentang <m>\real^m</m> harus
+      memiliki sekurang-kurangnya <m>m</m> vektor. </p></li>
 
     </ul></p>
 
     <exercise component="proteus"
               label="ula-proteus-2-3-span-geometric">
-      <title>Describing span geometrically</title>
+      <title>Mendeskripsikan rentang linear secara geometris</title>
       <!--
           Written at Proteus Ann Arbor workshop, 6/24/25
       -->
       <task label="ula-proteus-2-3-span-geometric-a-v1">
         <statement>
           <p>
-            Let <m>\vvec</m> be a nonzero vector in
-            <m>\real^3</m>. Explain why 
+            Misalkan <m>\vvec</m> adalah vektor tak nol dalam
+            <m>\real^3</m>. Jelaskan mengapa
             <m>\laspan{\vvec}</m>
-            is always an infinite set of vectors and describe
+            selalu merupakan himpunan vektor tak berhingga, lalu
+            deskripsikan
             <m>\laspan{\vvec}</m>
-            geometrically.
+            secara geometris.
           </p>
         </statement>
         <response/>
@@ -1486,12 +1475,12 @@
       <task label="ula-proteus-2-3-span-geometric-b-v1">
         <statement>
           <p>
-            If <m>\vvec_1</m>, <m>\vvec_2</m>, and <m>\vvec_3</m> are
-            nonzero vectors in <m>\real^4</m> and
-            <m>\laspan{\vvec_1, \vvec_2,\vvec_3}</m> is a line, 
-            what can you say about the vectors <m>\vvec_1</m>,
-            <m>\vvec_2</m>, and <m>\vvec_3</m>?  Explain your
-            thinking. 
+            Jika <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>
+            adalah vektor-vektor tak nol dalam <m>\real^4</m> dan
+            <m>\laspan{\vvec_1, \vvec_2,\vvec_3}</m> merupakan sebuah
+            garis, apa yang dapat Anda simpulkan tentang vektor-vektor
+            <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>?
+            Jelaskan pemikiran Anda.
           </p>
         </statement>
         <response/>
@@ -1500,26 +1489,26 @@
 
     <exercise component="proteus"
               label="ula-proteus-2-3-span-algebraic">
-      <title>Describing span algebraically</title>
+      <title>Mendeskripsikan rentang linear secara aljabar</title>
 
       <!--
           Written at Proteus Ann Arbor workshop, 6/24/25
       -->
       <introduction>
         <p>
-          Suppose that <m>A</m> is a <m>4\times3</m> matrix whose
-          columns are <m>\vvec_1</m>, <m>\vvec_2</m>, and
-          <m>\vvec_3</m> and that <m>\bvec</m> is a vector in
-          <m>\real^4</m>. 
+          Misalkan <m>A</m> adalah matriks <m>4\times3</m> yang
+          kolom-kolomnya adalah <m>\vvec_1</m>, <m>\vvec_2</m>, dan
+          <m>\vvec_3</m>, serta <m>\bvec</m> adalah vektor dalam
+          <m>\real^4</m>.
         </p>
       </introduction>
 
       <task label="ula-proteus-2-3-span-algebraic-a-v1">
         <statement>
-          <p>If <m>\bvec</m> is in
-            <m>\laspan{\vvec_1,\vvec_2,\vvec_3}</m> , what 
-            can we conclude about the set of solutions to the equation
-            <m>A\xvec = \bvec</m>?  Explain your thinking.
+          <p>Jika <m>\bvec</m> berada dalam
+            <m>\laspan{\vvec_1,\vvec_2,\vvec_3}</m>, apa yang dapat kita
+            simpulkan tentang himpunan solusi persamaan
+            <m>A\xvec = \bvec</m>? Jelaskan pemikiran Anda.
           </p>
         </statement>
         <response/>
@@ -1528,10 +1517,10 @@
       <task label="ula-proteus-2-3-span-algebraic-b-v1">
         <statement>
           <p>
-            If <m>2\vvec_1-\vvec_2+3\vvec_3 = \bvec</m>, what can we
-            say about the relationship between <m>\bvec</m> and
+            Jika <m>2\vvec_1-\vvec_2+3\vvec_3 = \bvec</m>, apa yang
+            dapat kita katakan tentang hubungan antara <m>\bvec</m> dan
             <m>\laspan{\vvec_1,\vvec_2,\vvec_3}</m>?
-            Explain your thinking. 
+            Jelaskan pemikiran Anda.
           </p>
         </statement>
         <response/>
@@ -1540,22 +1529,22 @@
 
     <exercise component="proteus"
               label="ula-proteus-2-3-span-rref">
-      <title>Connecting span with reduced row echelon form</title>
+      <title>Menghubungkan rentang linear dengan bentuk eselon baris tereduksi</title>
       <!--
           Written at Proteus Ann Arbor workshop, 6/24/25
       -->
 
       <statement>
-        <p>Suppose that <m>\vvec_1, \vvec_2, \vvec_3, \vvec_4</m> are
-        vectors in 
-        <m>\real^3</m>. The matrices in the left column are some possible
-        reduced row echelon forms for the matrix
+        <p>Misalkan <m>\vvec_1, \vvec_2, \vvec_3, \vvec_4</m> adalah
+        vektor-vektor dalam <m>\real^3</m>. Matriks-matriks di kolom kiri
+        merupakan beberapa kemungkinan bentuk eselon baris tereduksi dari
+        matriks
         <m>
           \begin{bmatrix}
           \vvec_1\amp\vvec_2\amp\vvec_3\amp\vvec_4
           \end{bmatrix}
-        </m>. If possible, match the matrices to the corresponding
-        geometric object for <m>\laspan{\vvec_1,\vvec_2, \vvec_3,
+        </m>. Jika memungkinkan, pasangkan setiap matriks dengan objek
+        geometris yang bersesuaian bagi <m>\laspan{\vvec_1,\vvec_2, \vvec_3,
         \vvec_4}</m>. </p>
       </statement>
 
@@ -1582,8 +1571,8 @@
           </premise>
           <response>
             <p>
-              <m>\laspan{\vvec_1,\vvec_2, \vvec_3, \vvec_4}</m> is a plane
-              in <m>\real^3</m>.
+              <m>\laspan{\vvec_1,\vvec_2, \vvec_3, \vvec_4}</m> adalah
+              sebuah bidang dalam <m>\real^3</m>.
             </p>
           </response>
         </match>
@@ -1600,8 +1589,8 @@
           </premise>
           <response>
             <p>
-              <m>\laspan{\vvec_1,\vvec_2, \vvec_3, \vvec_4}</m> is a line
-              in <m>\real^3</m>.
+              <m>\laspan{\vvec_1,\vvec_2, \vvec_3, \vvec_4}</m> adalah
+              sebuah garis dalam <m>\real^3</m>.
             </p>
           </response>
         </match>
@@ -1627,7 +1616,7 @@
           </premise>
           <response>
             <p>
-              <m>\laspan{\vvec_1,\vvec_2, \vvec_3, \vvec_4}</m> is
+              <m>\laspan{\vvec_1,\vvec_2, \vvec_3, \vvec_4}</m> adalah
               <m>\real^3</m>.
             </p>
           </response> 
@@ -1635,7 +1624,7 @@
         <match>
           <response>
             <p>
-              <m>\laspan{\vvec_1,\vvec_2, \vvec_3, \vvec_4}</m> is
+              <m>\laspan{\vvec_1,\vvec_2, \vvec_3, \vvec_4}</m> adalah
               <m>\real^2</m>.
             </p>
           </response> 
@@ -1643,7 +1632,7 @@
         <match>
           <response>
             <p>
-              <m>\laspan{\vvec_1,\vvec_2, \vvec_3, \vvec_4}</m> is
+              <m>\laspan{\vvec_1,\vvec_2, \vvec_3, \vvec_4}</m> adalah
               <m>\real^4</m>.
             </p>
           </response> 
@@ -1653,23 +1642,23 @@
 
     <exercise component="proteus"
               label="ula-proteus-2-3-identifying-span">
-      <title>Identifying vectors in the span of a set of vectors</title>
+      <title>Mengidentifikasi vektor dalam rentang linear suatu himpunan vektor</title>
 
       <statement>
         <p>
-          Suppose that
+          Misalkan
           <md>
             \vvec_1=\fourvec{1}{2}{-1}{3},
             \vvec_2=\fourvec{2}{0}{1}{1},
             \vvec_3=\fourvec{0}{1}{2}{-1}
           </md>
-          and that
+          dan
           <m>
             A=\begin{bmatrix}
             \vvec_1\amp\vvec_2\amp\vvec_3
             \end{bmatrix}
           </m>.
-          Determine if each vector in the left column is in
+          Tentukan apakah setiap vektor di kolom kiri berada dalam
           <m>\laspan{\vvec_1,\vvec_2, \vvec_3}</m>.
         </p>
       </statement>
@@ -1677,23 +1666,23 @@
         <match>
           <premise><m>\fourvec{4}{3}{-3}{8}</m></premise>
           <premise><m>A\threevec{2}{1}{3}</m></premise>
-          <premise>The zero vector <m>\zerovec</m> in
-          <m>\real^4</m></premise> 
+          <premise>Vektor nol <m>\zerovec</m> dalam
+          <m>\real^4</m></premise>
           <premise><m>-\vvec_1</m></premise>
-          <response><p>Is in <m>\laspan{\vvec_1,\vvec_2,
+          <response><p>Berada dalam <m>\laspan{\vvec_1,\vvec_2,
           \vvec_3}</m>.</p></response> 
         </match>
         <match>
           <premise><m>\fourvec{1}{3}{2}{3}</m></premise>
-          <premise><p>The vector <m>\bvec</m> where <m>A\xvec=\bvec</m>
-          is inconsistent</p></premise>
-          <premise><p>Any vector in <m>\real^3</m></p></premise>
-          <response><p>Is not in <m>\laspan{\vvec_1,\vvec_2,
+          <premise><p>Vektor <m>\bvec</m> yang membuat persamaan
+          <m>A\xvec=\bvec</m> tidak konsisten</p></premise>
+          <premise><p>Setiap vektor dalam <m>\real^3</m></p></premise>
+          <response><p>Tidak berada dalam <m>\laspan{\vvec_1,\vvec_2,
           \vvec_3}</m>.</p></response> 
         </match>
         <match>
-          <premise><p>Any vector in <m>\real^4</m></p></premise>
-          <response><p>Not enough information to determine 
+          <premise><p>Setiap vektor dalam <m>\real^4</m></p></premise>
+          <response><p>Informasi tidak cukup untuk menentukan
           </p></response>
         </match>
       </cardsort>
@@ -1701,52 +1690,52 @@
 
     <exercise component="proteus"
               label="ula_proteus_2-3_Span_Matching_True_False_Sometimes_v1">
-      <title>Understanding Span - True/False/Sometimes</title>
+      <title>Memahami rentang linear — benar, salah, atau kadang-kadang</title>
       <statement>
         <p>
-        Determine whether each of the statements in the left column is
-        always true, never true, or sometimes true.
+        Tentukan apakah setiap pernyataan di kolom kiri selalu benar,
+        tidak pernah benar, atau kadang-kadang benar.
         </p> 
       </statement>
 
       <cardsort>
         <match>
           <premise>
-            If <m>\bvec</m> is in
-            <m>\laspan{\vvec_1,\vvec_2,\vvec_1+\vvec_2}</m>, then 
-            <m>\bvec</m> is in <m>\laspan{\vvec_1,\vvec_2}</m>.
+            Jika <m>\bvec</m> berada dalam
+            <m>\laspan{\vvec_1,\vvec_2,\vvec_1+\vvec_2}</m>, maka
+            <m>\bvec</m> berada dalam <m>\laspan{\vvec_1,\vvec_2}</m>.
           </premise>
           <premise>
-            If <m>\vvec_1,\ldots,\vvec_{n}</m> are vectors
-            in <m>\real^{23}</m> and
+            Jika <m>\vvec_1,\ldots,\vvec_{n}</m> adalah vektor-vektor
+            dalam <m>\real^{23}</m> dan
             <m>A= \begin{bmatrix}
             \vvec_1\amp\vvec_2\amp\cdots\amp\vvec_{n}
             \end{bmatrix}</m>
-            has a pivot in every row, then 
+            memiliki pivot pada setiap baris, maka
             <m>\laspan{\vvec_1,\ldots,\vvec_{n}}=\real^{23}</m>.
           </premise>
           <premise>
-            If <m>\vvec_1,\ldots,\vvec_{23}</m> are vectors
-            in <m>\real^{23}</m> and
-            <m>\laspan{\vvec_1,\ldots,\vvec_{23}}=\real^{23}</m>, then  
+            Jika <m>\vvec_1,\ldots,\vvec_{23}</m> adalah vektor-vektor
+            dalam <m>\real^{23}</m> dan
+            <m>\laspan{\vvec_1,\ldots,\vvec_{23}}=\real^{23}</m>, maka
             <m>A= \begin{bmatrix}
             \vvec_1\amp\vvec_2\amp\cdots\amp\vvec_{23}
             \end{bmatrix}</m> 
-            has a pivot in every column.
+            memiliki pivot pada setiap kolom.
           </premise>
           <response>
-            Always True
+            Selalu Benar
           </response>
         </match>
 
         <match>
           <premise>
-            If <m>\vvec_1,\ldots,\vvec_{22}</m> is a set of 22 vectors
-            in <m>\real^{23}</m>, 
-            then  <m>\laspan{\vvec_1,\ldots,\vvec_{22}}=\real^{23}</m>.
+            Jika <m>\vvec_1,\ldots,\vvec_{22}</m> adalah himpunan 22
+            vektor dalam <m>\real^{23}</m>, maka
+            <m>\laspan{\vvec_1,\ldots,\vvec_{22}}=\real^{23}</m>.
           </premise>
           <response>
-            Never true
+            Tidak Pernah Benar
           </response>
         </match>
 
@@ -1759,27 +1748,27 @@
           </premise>
           -->
           <premise>
-            If <m>\vvec_1,\ldots,\vvec_{23}</m> are vectors
-            in <m>\real^{23}</m>, then
+            Jika <m>\vvec_1,\ldots,\vvec_{23}</m> adalah vektor-vektor
+            dalam <m>\real^{23}</m>, maka
             <m>\laspan{\vvec_1,\ldots,\vvec_{23}}=\real^{23}</m>. 
           </premise>
           <premise>
-            If <m>\vvec_1,\ldots,\vvec_{n}</m> are vectors
-            in <m>\real^{23}</m> and
+            Jika <m>\vvec_1,\ldots,\vvec_{n}</m> adalah vektor-vektor
+            dalam <m>\real^{23}</m> dan
             <m>\laspan{\vvec_1,\ldots,\vvec_{n}}=\real^{23}</m>, 
-            then <m>n=23</m>.
+            maka <m>n=23</m>.
           </premise>
           <premise>
-            If <m>\vvec_1,\ldots,\vvec_{n}</m> are vectors
-            in <m>\real^{23}</m> and
+            Jika <m>\vvec_1,\ldots,\vvec_{n}</m> adalah vektor-vektor
+            dalam <m>\real^{23}</m> dan
             <m>A= \begin{bmatrix}
             \vvec_1\amp\vvec_2\amp\cdots\amp\vvec_{n}
             \end{bmatrix}</m>
-            has a pivot in every column, then 
+            memiliki pivot pada setiap kolom, maka
             <m>\laspan{\vvec_1,\ldots,\vvec_{n}}=\real^{23}</m>.
           </premise>
           <response>
-            Sometimes True
+            Kadang-kadang Benar
           </response>
         </match>
       </cardsort>
@@ -1791,4 +1780,3 @@
   <xi:include href="exercises/exercises2-3.xml" />
   
 </section>
-

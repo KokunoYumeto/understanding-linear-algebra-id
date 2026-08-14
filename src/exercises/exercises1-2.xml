@@ -3,12 +3,11 @@
 <exercises>
   <exercise>
     <statement>
-      <p> For each of the linear systems below, write the associated
-      augmented matrix and find the reduced row echelon matrix
-      that is row equivalent to it.  Identify the basic and free
-      variables and then describe the
-      solution space of the original linear system using a
-      parametric description, if appropriate. </p>
+      <p> Untuk setiap sistem linear di bawah ini, tuliskan matriks
+      diperbesar yang terkait dan temukan matriks eselon baris tereduksi
+      yang ekuivalen baris dengannya. Identifikasi variabel dasar dan variabel
+      bebas, lalu deskripsikan ruang solusi sistem linear semula dengan
+      menggunakan deskripsi parametrik jika sesuai. </p>
       <p>
 	<ol marker="a.">
 	  <li> <p>
@@ -71,7 +70,7 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> The reduced row echelon form is
+	<li><p> Bentuk eselon baris tereduksinya adalah
 	<md>
 	  \left[\begin{array}{rr|r}
 	  1 \amp 0 \amp -1 \\
@@ -79,11 +78,11 @@
 	  0 \amp 0 \amp 0 \\
 	  \end{array}\right]\text{,}
 	</md>
-	and there is a single solution.  Every variable is basic.
+	dan terdapat satu solusi. Setiap variabel merupakan variabel dasar.
 	</p></li>
 
 	<li><p>
-	  The reduced row echelon form is
+	  Bentuk eselon baris tereduksinya adalah
 	  <md>
 	    \left[\begin{array}{rrr|r}
 	    1 \amp 0 \amp 0 \amp -1 \\
@@ -91,12 +90,12 @@
 	    0 \amp 0 \amp 1 \amp 1 \\
 	    \end{array}\right]\text{.}
 	  </md>
-	  All the variables are basic so there is a unique solution:
-	  <m>x_1 = -1</m>, <m>x_2=0</m>, and <m>x_3=1</m>.
+	  Semua variabel merupakan variabel dasar sehingga terdapat solusi
+	  tunggal: <m>x_1 = -1</m>, <m>x_2=0</m>, dan <m>x_3=1</m>.
 	</p></li>
 
 	<li><p>
-	  The reduced row echelon form is
+	  Bentuk eselon baris tereduksinya adalah
 	  <md>
 	    \left[\begin{array}{rrrr|r}
 	    1 \amp 0 \amp -1 \amp 0 \amp 2 \\
@@ -105,24 +104,25 @@
 	    0 \amp 0 \amp 0 \amp 0 \amp 0
 	    \end{array}\right]\text{,}
 	  </md>
-	  which gives the equations
+	  yang menghasilkan persamaan-persamaan
 	  <md>
 	    \begin{aligned}
 	    x_1 \amp = 2 + x_3 \\
 	    x_2 \amp = -3 + 2x_3 \\
-	    x_4 \amp = -1 - x_3. \\
+	    x_4 \amp = -1. \\
 	    \end{aligned}
 	  </md>
-	  This shows that <m>x_3</m> is a free variable and <m>x_1</m>,
-	  <m>x_2</m>, and <m>x_4</m> are basic variables.  There are
-	  therefore infinitely many solutions.
+	  Hal ini menunjukkan bahwa <m>x_3</m> merupakan variabel bebas,
+	  sedangkan <m>x_1</m>, <m>x_2</m>, dan <m>x_4</m> merupakan
+	  variabel dasar. Oleh karena itu, terdapat tak berhingga banyak
+	  solusi.
 	</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The augmented matrix and its reduced row echelon form
-	are
+	<li><p> Matriks diperbesar beserta bentuk eselon baris tereduksinya
+	adalah
 	<md>
 	  \left[\begin{array}{rr|r}
 	  2 \amp 1 \amp 0 \\
@@ -136,8 +136,8 @@
 	  0 \amp 0 \amp 0 \\
 	  \end{array}\right]\text{.}
 	</md>
-	The linear system corresponding to the reduced row echelon
-	form is
+	Sistem linear yang bersesuaian dengan bentuk eselon baris tereduksi
+	adalah
 	<md>
 	  \begin{alignedat}{3}
 	  x \amp \amp \amp {}={} \amp -1 \\
@@ -145,12 +145,12 @@
 	  \amp \amp 0 \amp {}={} \amp 0\text{.} \\
 	  \end{alignedat}
 	</md>
-	This shows that there is a single solution <m>(-1,2)</m> and
-	that every variable is a basic variable.
+	Hal ini menunjukkan bahwa terdapat satu solusi <m>(-1,2)</m> dan
+	setiap variabel merupakan variabel dasar.
 	</p></li>
 
 	<li><p>
-	  We have the augmented matrix
+	  Kita memiliki matriks diperbesar
 	  <md>
 	    \left[\begin{array}{rrr|r}
 	    -1 \amp 2 \amp 1 \amp 2 \\
@@ -164,14 +164,14 @@
 	    0 \amp 0 \amp 1 \amp 1 \\
 	    \end{array}\right]\text{.}
 	  </md>
-	  This shows that all the variables are basic variables and
-	  that there is a unique solution:
+	  Hal ini menunjukkan bahwa semua variabel merupakan variabel dasar
+	  dan terdapat solusi tunggal:
 	  <m>x_1 = -1</m>,
-	  <m>x_2=0</m>, and <m>x_3=1</m>.
+	  <m>x_2=0</m>, dan <m>x_3=1</m>.
 	</p></li>
 
 	<li><p>
-	  The augmented matrix and its reduced row echelon form are
+	  Matriks diperbesar beserta bentuk eselon baris tereduksinya adalah
 	  <md>
 	    \left[\begin{array}{rrrr|r}
 	    1 \amp 2 \amp -5 \amp -1 \amp -3 \\
@@ -187,7 +187,7 @@
 	    0 \amp 0 \amp 0 \amp 0 \amp 0
 	    \end{array}\right]\text{.}
 	  </md>
-	  This gives the equations
+	  Matriks ini menghasilkan persamaan-persamaan
 	  <md>
 	    \begin{aligned}
 	    x_1 \amp =  2 + x_3 \\
@@ -195,9 +195,10 @@
 	    x_4 \amp = -1 \\
 	    \end{aligned}
 	  </md>
-	  showing that <m>x_3</m> is a free variable and <m>x_1</m>,
-	  <m>x_2</m>, and <m>x_4</m> are basic variables.  There are
-	  therefore infinitely many solutions.
+	  yang menunjukkan bahwa <m>x_3</m> merupakan variabel bebas,
+	  sedangkan <m>x_1</m>, <m>x_2</m>, dan <m>x_4</m> merupakan
+	  variabel dasar. Oleh karena itu, terdapat tak berhingga banyak
+	  solusi.
 	</p></li>
       </ol></p>
     </solution>
@@ -207,13 +208,13 @@
 
   <exercise>
     <statement>
-      <p> Consider each matrix below and determine if it is in reduced
-      row echelon form.  If not, indicate the reason and apply a
-      sequence of row operations to find its reduced row echelon
-      matrix. For each matrix, indicate whether the corresponding
-      linear system  
-      has infinitely many solutions, exactly one solution, or no
-      solutions.
+      <p> Perhatikan setiap matriks di bawah ini dan tentukan apakah
+      matriks tersebut berada dalam bentuk eselon baris tereduksi. Jika
+      tidak, nyatakan alasannya dan terapkan serangkaian operasi baris
+      untuk menemukan matriks eselon baris tereduksinya. Untuk setiap
+      matriks, nyatakan apakah sistem linear yang bersesuaian memiliki
+      tak berhingga banyak solusi, tepat satu solusi, atau tidak memiliki
+      solusi.
       <ol marker="a.">
 	<li> <p>
 	  <md>
@@ -271,7 +272,7 @@
 
     <answer>
       <p><ol marker="a.">
-	<li> <p> The reduced row echelon form is
+	<li> <p> Bentuk eselon baris tereduksinya adalah
 	  <md>
 	    \left[
 	    \begin{array}{rrrr|r}
@@ -281,10 +282,10 @@
 	    \end{array}
 	    \right]\text{,}
 	  </md>
-	  and there are infinitely many solutions.
+	  dan terdapat tak berhingga banyak solusi.
 	</p> </li>
 
-	<li> <p> The reduced row echelon form is
+	<li> <p> Bentuk eselon baris tereduksinya adalah
 	  <md>
 	    \left[
 	    \begin{array}{rrrr|r}
@@ -296,10 +297,10 @@
 	    \end{array}
 	    \right]\text{,}
 	  </md>
-	  and there are no solutions.
+	  dan tidak terdapat solusi.
 	</p> </li>
 
-	<li> <p> The reduced row echelon form is
+	<li> <p> Bentuk eselon baris tereduksinya adalah
 	  <md>
 	    \left[
 	    \begin{array}{rrrr|r}
@@ -310,10 +311,10 @@
 	    \end{array}
 	    \right]\text{,}
 	  </md>
-	  and this linear system has a single solution.
+	  dan sistem linear ini memiliki satu solusi.
 	</p> </li>
 
-	<li> <p> The reduced row echelon form is
+	<li> <p> Bentuk eselon baris tereduksinya adalah
 	  <md>
 	    \left[
 	    \begin{array}{rrrr|r}
@@ -323,16 +324,17 @@
 	    \end{array}
 	    \right]\text{,}
 	  </md>
-	  and there are infinitely many solutions.
+	  dan terdapat tak berhingga banyak solusi.
 	</p> </li>
       </ol>
       </p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li> <p> This is not in reduced row echelon form since the
-	leading entry in the second row is not the only nonzero entry
-	in its column.  Applying a replacement operation gives,
+	<li> <p> Matriks ini tidak berada dalam bentuk eselon baris
+	tereduksi karena entri utama pada baris kedua bukan satu-satunya
+	entri tak nol dalam kolomnya. Dengan menerapkan operasi penggantian
+	baris, diperoleh
 	  <md>
 	    \left[
 	    \begin{array}{rrrr|r}
@@ -350,13 +352,14 @@
 	    \end{array}
 	    \right]\text{.}
 	  </md>
-	  There are infinitely many solutions since <m>x_4</m> is a
-	  free variable.
+	  Terdapat tak berhingga banyak solusi karena <m>x_4</m> merupakan
+	  variabel bebas.
 	</p> </li>
 
-	<li> <p> This is not in reduced row echelon form since the
-	leading entries are not all <m>1</m>.  We can scale those rows
-	to find the reduced row echelon form.
+	<li> <p> Matriks ini tidak berada dalam bentuk eselon baris tereduksi
+	karena entri utamanya tidak semuanya bernilai <m>1</m>. Kita dapat
+	menskalakan baris-baris tersebut untuk menemukan bentuk eselon baris
+	tereduksi.
 	  <md>
 	    \left[
 	    \begin{array}{rrrr|r}
@@ -378,13 +381,13 @@
 	    \end{array}
 	    \right]\text{.}
 	  </md>
-	  There are no solutions since the last row gives the equation
+	  Tidak terdapat solusi karena baris terakhir menghasilkan persamaan
 	  <m>0=1</m>. 
 	</p> </li>
 
-	<li> <p> This is not in reduced row echelon form since the
-	leading entry in the last row is not <m>1</m> and is not the
-	only nonzero entry in its column.
+	<li> <p> Matriks ini tidak berada dalam bentuk eselon baris tereduksi
+	karena entri utama pada baris terakhir bukan <m>1</m> dan bukan
+	satu-satunya entri tak nol dalam kolomnya.
 	  <md>
 	    \left[
 	    \begin{array}{rrrr|r}
@@ -404,11 +407,11 @@
 	    \end{array}
 	    \right]\text{.}
 	  </md>
-	  This linear system has a single solution.
+	  Sistem linear ini memiliki satu solusi.
 	</p> </li>
 
-	<li> <p> This is not in reduced row echelon form since the
-	leading entries appear in the wrong order.
+	<li> <p> Matriks ini tidak berada dalam bentuk eselon baris tereduksi
+	karena entri utamanya muncul dalam urutan yang keliru.
 	  <md>
 	    \left[
 	    \begin{array}{rrrr|r}
@@ -426,8 +429,8 @@
 	    \end{array}
 	    \right]\text{.}
 	  </md>
-	  Since <m>x_4</m> is a free variable, there are infinitely
-	  many solutions.
+	  Karena <m>x_4</m> merupakan variabel bebas, terdapat tak berhingga
+	  banyak solusi.
 	</p> </li>
       </ol>
       </p>
@@ -438,29 +441,29 @@
 
   <exercise>
     <statement>
-      <p> Give an example of a reduced row echelon matrix that
-      describes a linear system having the stated properties.  If it
-      is not possible to find such an example, explain why not.
+      <p> Berikan contoh matriks eselon baris tereduksi yang
+      mendeskripsikan sistem linear dengan sifat-sifat yang dinyatakan.
+      Jika contoh semacam itu tidak mungkin ditemukan, jelaskan alasannya.
 	<ol marker="a.">
-	  <li> <p> Write a reduced row echelon matrix for a linear
-	  system having five equations and three variables and having
-	  exactly one solution. </p></li>
+	  <li> <p> Tuliskan matriks eselon baris tereduksi untuk sistem
+	  linear yang memiliki lima persamaan dalam tiga variabel dan tepat
+	  satu solusi. </p></li>
 
-	  <li> <p> Write a reduced row echelon matrix for a linear
-	  system having three equations and three variables and having
-	  no solution. </p></li>
+	  <li> <p> Tuliskan matriks eselon baris tereduksi untuk sistem
+	  linear yang memiliki tiga persamaan dalam tiga variabel dan tidak
+	  memiliki solusi. </p></li>
 
-	  <li> <p> Write a reduced row echelon matrix for a linear
-	  system having three equations and five variables and having
-	  infinitely many solutions. </p></li>
+	  <li> <p> Tuliskan matriks eselon baris tereduksi untuk sistem
+	  linear yang memiliki tiga persamaan dalam lima variabel dan tak
+	  berhingga banyak solusi. </p></li>
 
-	  <li> <p> Write a reduced row echelon matrix for a linear
-	  system having three equations and four variables and having
-	  exactly one solution. </p></li>
+	  <li> <p> Tuliskan matriks eselon baris tereduksi untuk sistem
+	  linear yang memiliki tiga persamaan dalam empat variabel dan tepat
+	  satu solusi. </p></li>
 
-	  <li> <p> Write a reduced row echelon matrix for a linear
-	  system having four equations and four variables and having
-	  exactly one solution. </p></li>
+	  <li> <p> Tuliskan matriks eselon baris tereduksi untuk sistem
+	  linear yang memiliki empat persamaan dalam empat variabel dan
+	  tepat satu solusi. </p></li>
 	</ol>
       </p>
     </statement>
@@ -499,7 +502,7 @@
 	</m>
 	</p></li>
 
-	<li><p> This is not possible.
+	<li><p> Hal ini tidak mungkin.
 	</p></li>
 
 	<li><p>
@@ -516,8 +519,8 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Our matrix should have five rows and four columns.
-	Here is an example.
+	<li><p> Matriks yang dicari harus memiliki lima baris dan empat kolom.
+	Berikut salah satu contohnya.
 	<md>
 	  \left[\begin{array}{rrr|r}
 	  1 \amp 0 \amp 0 \amp 3 \\
@@ -529,7 +532,7 @@
 	</md>
 	</p></li>
 
-	<li><p> Here is an example.
+	<li><p> Berikut salah satu contohnya.
 	<md>
 	  \left[\begin{array}{rrr|r}
 	  1 \amp 0 \amp -2 \amp 0 \\
@@ -539,7 +542,7 @@
 	</md>
 	</p></li>
 
-	<li><p> Here is an example.
+	<li><p> Berikut salah satu contohnya.
 	<md>
 	  \left[\begin{array}{rrrrr|r}
 	  1 \amp 0 \amp 0 \amp -2 \amp 3 \amp 7 \\
@@ -549,9 +552,9 @@
 	</md>
 	</p></li>
 
-	<li><p> This is not possible.  If there is a solution, there
-	will always be a free variable so there will be infinitely
-	many solutions.
+	<li><p> Hal ini tidak mungkin. Jika terdapat solusi, akan selalu
+	terdapat variabel bebas sehingga terdapat tak berhingga banyak
+	solusi.
 	<md>
 	  \left[\begin{array}{rrrr|r}
 	  1 \amp 0 \amp 0 \amp * \amp * \\
@@ -561,7 +564,7 @@
 	</md>
 	</p></li>
 
-	<li><p> Here is an example.
+	<li><p> Berikut salah satu contohnya.
 	<md>
 	  \left[\begin{array}{rrrr|r}
 	  1 \amp 0 \amp 0 \amp 0 \amp 1 \\
@@ -580,14 +583,14 @@
   <exercise>
     <statement>
       <p>
-	For any given matrix, <xref ref="thm-rref-is-unique"/> tells
-	us that there is a reduced row echelon matrix that is row
-	equivalent to it.  This exercise demonstrates why this is the
-	case.  Each of the following matrices satisfies three of the
-	four conditions required of a reduced row echelon matrix as
-	prescribed by <xref ref="reduced-row-echelon" />.  For each,
-	indicate how a sequence of row operations  can be applied to
-	form a row equivalent reduced row echelon matrix.
+	Untuk setiap matriks, <xref ref="thm-rref-is-unique"/>
+	menyatakan bahwa terdapat matriks eselon baris tereduksi yang
+	ekuivalen baris dengannya. Latihan ini memperlihatkan alasannya.
+	Setiap matriks berikut memenuhi tiga dari empat syarat matriks
+	eselon baris tereduksi sebagaimana ditetapkan dalam <xref
+	ref="reduced-row-echelon" />. Untuk setiap matriks, tunjukkan cara
+	menerapkan serangkaian operasi baris untuk membentuk matriks eselon
+	baris tereduksi yang ekuivalen baris.
 	<ol marker="a.">
 	  <li>
 	    <p>
@@ -644,24 +647,23 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Interchange the second and third rows.
+	      Tukarkan baris kedua dan ketiga.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Scale the second row by <m>-1/2</m>.
+	      Skalakan baris kedua dengan <m>-1/2</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Perform interchanges among the first three rows.
+	      Lakukan pertukaran di antara tiga baris pertama.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Perform row replacement operations so that the leading
-	      entry in the third row is the only nonzero entry in its
-	      column.
+	      Lakukan operasi penggantian baris agar entri utama pada baris
+	      ketiga menjadi satu-satunya entri tak nol dalam kolomnya.
 	    </p>
 	  </li>
 	</ol>
@@ -672,7 +674,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Interchange the second and third rows to form
+	      Tukarkan baris kedua dan ketiga untuk membentuk
 	      <md>
 		\begin{bmatrix}
 		1 \amp 0 \amp 2 \amp 3 \\
@@ -690,7 +692,7 @@
 	  </li>
 	  <li>
 	    <p>
-	      Scale the second row by <m>-1/2</m> to form
+	      Skalakan baris kedua dengan <m>-1/2</m> untuk membentuk
 	      <md>
 		\begin{bmatrix}
 		1 \amp 0 \amp 0 \amp 2 \\
@@ -709,7 +711,7 @@
 	  </li>
 	  <li>
 	    <p>
-	      Perform interchanges among the first three rows so that
+	      Lakukan pertukaran di antara tiga baris pertama sehingga
 	      <md>
 		\begin{bmatrix}
 		0 \amp 1 \amp 0 \amp -2 \\
@@ -731,9 +733,8 @@
 	  </li>
 	  <li>
 	    <p>
-	      Perform row replacement operations so that the leading
-	      entry in the third row is the only nonzero entry in its
-	      column. 
+	      Lakukan operasi penggantian baris agar entri utama pada baris
+	      ketiga menjadi satu-satunya entri tak nol dalam kolomnya.
 	      <md>
 		\begin{bmatrix}
 		1 \amp 0 \amp 2 \amp 3 \\
@@ -758,66 +759,67 @@
 
   <exercise>
     <statement>
-      <p> For each of the questions below, provide a justification
-      for your response.
+      <p> Untuk setiap pertanyaan di bawah ini, berikan alasan yang
+      mendukung jawaban Anda.
       <ol marker="a.">
-	<li> <p> What does the presence of a row whose entries are
-	all zero in an augmented matrix tell us about the solution
-	space of the linear system? </p></li>
+	<li> <p> Apa yang dapat kita simpulkan tentang ruang solusi sistem
+	linear dari adanya baris yang semua entrinya nol dalam suatu matriks
+	diperbesar? </p></li>
 
-	<li> <p> How can you determine if a linear system has no
-	solutions directly from its reduced row echelon matrix?
+	<li> <p> Bagaimana Anda dapat menentukan secara langsung dari
+	matriks eselon baris tereduksinya bahwa suatu sistem linear tidak
+	memiliki solusi?
 	</p></li>
 
-	<li> <p> How can you determine if a linear system has
-	infinitely many solutions directly from its reduced row
-	echelon matrix? </p></li>
+	<li> <p> Bagaimana Anda dapat menentukan secara langsung dari
+	matriks eselon baris tereduksinya bahwa suatu sistem linear memiliki
+	tak berhingga banyak solusi? </p></li>
 
-	<li> <p> What can you say about the solution space of a linear
-	system if there are more variables than equations and at
-	least one solution exists? </p></li>
+	<li> <p> Apa yang dapat Anda katakan tentang ruang solusi suatu
+	sistem linear jika jumlah variabel lebih banyak daripada jumlah
+	persamaan dan setidaknya terdapat satu solusi? </p></li>
       </ol>
       </p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> Nothing. </p></li>
+	<li><p> Tidak ada kesimpulan tentang ruang solusi. </p></li>
 
-	<li><p> The leading entry of some row appears in the rightmost
-	column of the augmented matrix.
+	<li><p> Entri utama suatu baris muncul dalam kolom paling kanan
+	matriks diperbesar.
 	</p></li>
 
-	<li><p> There is a column that is not the rightmost and that
-	does not contain the leading entry of a row.  Also, the
-	rightmost column does not contain a leading entry.
+	<li><p> Terdapat kolom yang bukan kolom paling kanan dan tidak
+	memuat entri utama suatu baris. Selain itu, kolom paling kanan tidak
+	memuat entri utama.
 	</p></li>
 
-	<li><p> There are infinitely many solutions. </p></li>
+	<li><p> Terdapat tak berhingga banyak solusi. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> It doesn't tell us anything.  The equation is true for
-	any values of the variables.  Therefore, it does not provide a
-	restriction on the solution space.
+	<li><p> Hal itu tidak memberi tahu kita apa pun. Persamaan tersebut
+	benar untuk sembarang nilai variabel. Oleh karena itu, persamaan
+	tersebut tidak memberikan batasan pada ruang solusi.
 	</p></li>
 
-	<li><p> There must be an equation having the form <m>0=1</m>
-	so there is a row whose leading entry is in the rightmost
-	column of the augmented matrix.
+	<li><p> Harus terdapat persamaan berbentuk <m>0=1</m>, sehingga
+	terdapat baris yang entri utamanya berada dalam kolom paling kanan
+	matriks diperbesar.
 	</p></li>
 
-	<li><p> First, we know there are solutions so no row can have
-	its leading entry in the rightmost column of the augmented matrix.
-	Second, there must be a free variable to have infinitely many
-	solutions.  Therefore, there must be at least one column that
-	corresponds to a variable that does not contain the leading
-	entry of a row.
+	<li><p> Pertama, kita mengetahui bahwa terdapat solusi, sehingga
+	tidak ada baris yang entri utamanya berada dalam kolom paling kanan
+	matriks diperbesar. Kedua, harus terdapat variabel bebas agar
+	terdapat tak berhingga banyak solusi. Oleh karena itu, setidaknya
+	harus terdapat satu kolom yang bersesuaian dengan suatu variabel dan
+	tidak memuat entri utama suatu baris.
 	</p></li>
 
-	<li><p> There must be infinitely many solutions since there
-	will be a free variable.
+	<li><p> Harus terdapat tak berhingga banyak solusi karena akan
+	terdapat variabel bebas.
 	</p></li>
       </ol></p>
     </solution>
@@ -827,58 +829,62 @@
 
   <exercise>
     <statement>
-      <p> Determine whether the following statements are true or
-      false and explain your reasoning.
+      <p> Tentukan apakah pernyataan-pernyataan berikut benar atau salah,
+      lalu jelaskan penalaran Anda.
       <ol marker="a.">
-	<li> <p> If every variable is basic, then the linear system
-	has exactly one solution. </p></li>
+	<li> <p> Jika setiap variabel merupakan variabel dasar, sistem
+	linear tersebut memiliki tepat satu solusi. </p></li>
 
-	<li> <p> If two augmented matrices are row equivalent to one
-	another, then they describe two linear systems having the
-	same solution spaces. </p></li>
+	<li> <p> Jika dua matriks diperbesar ekuivalen baris satu sama lain,
+	keduanya mendeskripsikan dua sistem linear yang memiliki ruang solusi
+	sama. </p></li>
 
-	<li> <p> The presence of a free variable indicates that there
-	are no solutions to the linear system. </p></li>
+	<li> <p> Adanya variabel bebas menunjukkan bahwa sistem linear tidak
+	memiliki solusi. </p></li>
 
-	<li> <p> If a linear system has exactly one solution, then
-	it must have the same number of equations as variables. </p>
+	<li> <p> Jika suatu sistem linear memiliki tepat satu solusi, jumlah
+	persamaannya harus sama dengan jumlah variabelnya. </p>
 	</li>
 
-	<li> <p> If a linear system has the same number of equations
-	as variables, then it has exactly one solution. </p></li>
+	<li> <p> Jika suatu sistem linear memiliki jumlah persamaan yang sama
+	dengan jumlah variabel, sistem tersebut memiliki tepat satu solusi.
+	</p></li>
       </ol>
       </p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> True. </p></li>
-	<li><p> True. </p></li>
-	<li><p> False. </p></li>
-	<li><p> False. </p></li>
-	<li><p> False. </p></li>
+	<li><p> Salah. </p></li>
+	<li><p> Benar. </p></li>
+	<li><p> Salah. </p></li>
+	<li><p> Salah. </p></li>
+	<li><p> Salah. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> This is true provided that there is some solution to
-	the linear system.  We have to avoid the situation when there
-	are infinitely many solutions, and this happens only when there is
-	a free variable.
+	<li><p> Pernyataan ini salah sebagaimana ditulis. Semua variabel dapat
+	merupakan variabel dasar, tetapi sebuah baris dengan entri utama pada
+	kolom paling kanan matriks diperbesar dapat membuat sistem tidak
+	memiliki solusi. Jika sistem diketahui konsisten, semua variabel dasar
+	memang menghasilkan tepat satu solusi.
 	</p></li>
 
-	<li><p> This is true.  When two matrices are row equivalent,
-	there is a sequence of scaling, interchange, and replacement
-	operations that transforms one matrix into the other.  These
-	operations do not change the solution space of the matrix.
+	<li><p> Pernyataan ini benar. Ketika dua matriks ekuivalen baris,
+	terdapat serangkaian operasi penskalaan, pertukaran, dan penggantian
+	yang mengubah satu matriks menjadi matriks lainnya. Operasi-operasi
+	tersebut tidak mengubah ruang solusi sistem linear yang
+	direpresentasikan oleh matriks-matriks itu.
 	</p></li>
 
-	<li><p> This is false.  The presence of a free variable tells
-	us there are infinitely many solutions.
+	<li><p> Pernyataan ini salah. Jika sistem konsisten, adanya variabel
+	bebas menunjukkan bahwa terdapat tak berhingga banyak solusi; jika
+	sistem tidak konsisten, sistem tidak memiliki solusi.
 	</p></li>
 
-	<li><p> This is false.  The reduced row echelon form of the
-	augmented matrix could look like
+	<li><p> Pernyataan ini salah. Bentuk eselon baris tereduksi matriks
+	diperbesar dapat berbentuk seperti
 	<md>
 	  \left[\begin{array}{rr|r}
 	  1 \amp 0 \amp -3 \\
@@ -886,12 +892,12 @@
 	  0 \amp 0 \amp 0 \\
 	  \end{array}\right]\text{.}
 	</md>
-	In this case, there are three equations in two variables, and
-	the system has exactly one solution.
+	Dalam kasus ini, terdapat tiga persamaan dalam dua variabel, dan
+	sistem tersebut memiliki tepat satu solusi.
 	</p></li>
 
-	<li><p> This is false, and here is a reduced row echelon
-	matrix that illustrates why.
+	<li><p> Pernyataan ini salah, dan berikut adalah matriks eselon baris
+	tereduksi yang memperlihatkan alasannya.
 	<md>
 	  \left[\begin{array}{rr|r}
 	  1 \amp 2 \amp -1 \\

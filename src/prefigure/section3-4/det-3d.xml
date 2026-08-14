@@ -53,15 +53,15 @@
     </vector>
   </transform>
 
-  <annotations text="The absolute value of the determinant is the volume of the parallelpiped defined by the columns of the matrix">
+  <annotations text="Nilai mutlak determinan adalah volume paralelepiped yang ditentukan oleh kolom-kolom matriks">
     <annotation ref="v-group"
-                text="The columns of the matrix, v one, v two, and v three">
-      <annotation ref="v1" text="The vector v one"/>
-      <annotation ref="v2" text="The vector v two"/>
-      <annotation ref="v3" text="The vector v three"/>
+                text="Kolom-kolom matriks, v satu, v dua, dan v tiga">
+      <annotation ref="v1" text="Vektor v satu"/>
+      <annotation ref="v2" text="Vektor v dua"/>
+      <annotation ref="v3" text="Vektor v tiga"/>
     </annotation>
     <annotation ref="volume"
-                text="The parallelpiped defined by the vectors">
+                text="Paralelepiped yang ditentukan oleh vektor-vektor tersebut">
       <annotation ref="back"/>
       <annotation ref="left"/>
       <annotation ref="bottom"/>

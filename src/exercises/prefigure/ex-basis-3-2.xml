@@ -16,12 +16,12 @@
     </vector>
   </coordinates>
 
-  <annotations text="A pair of two dimensional vectors and a grid formed by the linear combinations they create">
+  <annotations text="Sepasang vektor dua dimensi dan kisi yang dibentuk oleh kombinasi linearnya">
     <annotation ref="v1"
-                text="The vector v one"/>
+                text="Vektor v satu"/>
     <annotation ref="v2"
-                text="The vector v two"/>
+                text="Vektor v dua"/>
     <annotation ref="grid"
-                text="The linear combinations formed by v one and v two"/>
+                text="Kombinasi linear yang dibentuk oleh v satu dan v dua"/>
   </annotations>
 </diagram>

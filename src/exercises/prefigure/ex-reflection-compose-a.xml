@@ -17,16 +17,16 @@
     </vector>
   </coordinates>
 
-  <annotations text="A vector x and a line L">
+  <annotations text="Pada bidang koordinat, garis L melalui titik asal dan membentuk sudut theta terhadap sumbu horizontal positif; vektor x juga berpangkal di titik asal">
     <annotation ref="axes"
-                text="The horizontal and vertical axes"/>
+                text="Sumbu horizontal dan vertikal yang berpotongan di titik asal"/>
     <annotation ref="line"
-                text="The line L">
+                text="Garis L melalui titik asal dengan arah satu koma satu koma dua lima">
       <annotation ref="line-label"/>
     </annotation>
     <annotation ref="angle"
-                text="The line makes an angle theta with the positive horizontal axis"/>
+                text="Garis L membentuk sudut theta berlawanan arah jarum jam terhadap sumbu horizontal positif"/>
     <annotation ref="v"
-                text="The vector x"/>
+                text="Vektor x dari titik asal ke titik negatif nol koma tujuh lima, satu koma lima"/>
   </annotations>
 </diagram>

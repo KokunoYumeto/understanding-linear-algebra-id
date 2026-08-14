@@ -11,12 +11,12 @@
       <m>\wvec</m>
     </vector>
   </coordinates>
-  <annotations text="Two vectors v and w that lie on the same line">
+  <annotations text="Dua vektor v dan w yang terletak pada garis yang sama">
     <annotation ref="v"
-                text="The vector v"/>
+                text="Vektor v"/>
     <annotation ref="w"
-                text="The vector w"/>
+                text="Vektor w"/>
     <annotation ref="line"
-                text="Both vectors v and w lie on the same line"/>
+                text="Kedua vektor v dan w terletak pada garis yang sama"/>
   </annotations>
 </diagram>

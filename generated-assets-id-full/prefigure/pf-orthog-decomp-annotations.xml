@@ -1,0 +1,104 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-orthog-decomp-figure" speech2="Vektor b adalah jumlah b topi, yaitu proyeksi ortogonal pada garis L, dan b tegak lurus, yaitu proyeksi ortogonal pada komplemen ortogonal L">
+      <grouped>pf-orthog-decomp-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-orthog-decomp-grid</active>
+        <active>pf-orthog-decomp-b</active>
+        <active>pf-orthog-decomp-bhat</active>
+        <active>pf-orthog-decomp-bperp</active>
+      </children>
+      <components>
+        <active>pf-orthog-decomp-grid</active>
+        <active>pf-orthog-decomp-b</active>
+        <active>pf-orthog-decomp-bhat</active>
+        <active>pf-orthog-decomp-bperp</active>
+      </components>
+    </annotation>
+    <annotation id="pf-orthog-decomp-grid" speech2="Kisi dan sumbu koordinat">
+      <grouped>pf-orthog-decomp-grid</grouped>
+      <position>1</position>
+      <components>
+        <passive>pf-orthog-decomp-axes</passive>
+      </components>
+      <parents>
+        <grouped>pf-orthog-decomp-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-decomp-axes">
+      <passive>pf-orthog-decomp-axes</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-orthog-decomp-grid</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-decomp-b" speech2="Vektor b">
+      <active>pf-orthog-decomp-b</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-orthog-decomp-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-decomp-bhat" speech2="Vektor b topi adalah proyeksi ortogonal b pada L">
+      <grouped>pf-orthog-decomp-bhat</grouped>
+      <position>3</position>
+      <children>
+        <active>pf-orthog-decomp-L</active>
+      </children>
+      <components>
+        <active>pf-orthog-decomp-L</active>
+      </components>
+      <parents>
+        <grouped>pf-orthog-decomp-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-decomp-L" speech2="Garis L">
+      <grouped>pf-orthog-decomp-L</grouped>
+      <position>1</position>
+      <components>
+        <passive>pf-orthog-decomp-L-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-orthog-decomp-bhat</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-decomp-L-label">
+      <passive>pf-orthog-decomp-L-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-orthog-decomp-L</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-decomp-bperp" speech2="Vektor b tegak lurus adalah proyeksi ortogonal b pada komplemen ortogonal L">
+      <grouped>pf-orthog-decomp-bperp</grouped>
+      <position>4</position>
+      <children>
+        <active>pf-orthog-decomp-L-perp</active>
+      </children>
+      <components>
+        <active>pf-orthog-decomp-L-perp</active>
+      </components>
+      <parents>
+        <grouped>pf-orthog-decomp-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-decomp-L-perp" speech2="Komplemen ortogonal L">
+      <grouped>pf-orthog-decomp-L-perp</grouped>
+      <position>1</position>
+      <components>
+        <passive>pf-orthog-decomp-L-perp-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-orthog-decomp-bperp</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-decomp-L-perp-label">
+      <passive>pf-orthog-decomp-L-perp-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-orthog-decomp-L-perp</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

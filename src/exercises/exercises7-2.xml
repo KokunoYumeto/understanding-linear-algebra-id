@@ -5,34 +5,32 @@
   <exercise>
     <statement>
       <p>
-	Suppose that
+	Misalkan
 	<m>A = \begin{bmatrix} 4 \amp 2 \\ 2 \amp 7 \end{bmatrix}</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find an orthogonal diagonalization of <m>A</m>.
+	      Tentukan diagonalisasi ortogonal dari <m>A</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Evaluate the quadratic form
+	      Hitung nilai bentuk kuadratik
 	      <m>q_A\left(\twovec11\right)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the unit vector <m>\uvec</m> for which
-	      <m>q_A(\uvec)</m> is as large as 
-	      possible.  What is the value of <m>q_A(\uvec)</m> in
-	      this direction?
+	      Tentukan vektor satuan <m>\uvec</m> yang membuat
+	      <m>q_A(\uvec)</m> sebesar mungkin. Berapakah nilai
+	      <m>q_A(\uvec)</m> dalam arah ini?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the unit vector <m>\uvec</m> for which
-	      <m>q_A(\uvec)</m> is as small as 
-	      possible.  What is the value of <m>q_A(\uvec)</m> in
-	      this direction?
+	      Tentukan vektor satuan <m>\uvec</m> yang membuat
+	      <m>q_A(\uvec)</m> sekecil mungkin. Berapakah nilai
+	      <m>q_A(\uvec)</m> dalam arah ini?
 	    </p>
 	  </li>
 	</ol>
@@ -44,7 +42,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>A = QDQ^T</m> where
+	      <m>A = QDQ^T</m>, dengan
 	      <md>
 		D=\begin{bmatrix}
 		8 \amp 0 \\
@@ -64,13 +62,13 @@
 	  </li>
 	  <li>
 	    <p>
-	      The maximum value is <m>8</m> in the direction
+	      Nilai maksimumnya adalah <m>8</m> dalam arah
 	      <m>\twovec{1/\sqrt{5}}{2/\sqrt{5}}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The minimum value is <m>3</m> in the direction
+	      Nilai minimumnya adalah <m>3</m> dalam arah
 	      <m>\twovec{2/\sqrt{5}}{-1/\sqrt{5}}</m>.
 	    </p>
 	  </li>
@@ -82,7 +80,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>A = QDQ^T</m> where
+	      <m>A = QDQ^T</m>, dengan
 	      <md>
 		D=\begin{bmatrix}
 		8 \amp 0 \\
@@ -103,13 +101,13 @@
 	  </li>
 	  <li>
 	    <p>
-	      The maximum value is <m>8</m> in the direction
+	      Nilai maksimumnya adalah <m>8</m> dalam arah
 	      <m>\twovec{1/\sqrt{5}}{2/\sqrt{5}}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The minimum value is <m>3</m> in the direction
+	      Nilai minimumnya adalah <m>3</m> dalam arah
 	      <m>\twovec{2/\sqrt{5}}{-1/\sqrt{5}}</m>.
 	    </p>
 	  </li>
@@ -123,7 +121,7 @@
   <exercise>
     <statement>
       <p>
-	Consider the quadratic form
+	Perhatikan bentuk kuadratik
 	<md>
 	  q\left(\twovec{x_1}{x_2}\right) =
 	  3x_1^2 - 4x_1x_2 + 6x_2^2.
@@ -131,15 +129,15 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find a matrix <m>A</m> such that <m>q(\xvec) =
+	      Tentukan matriks <m>A</m> sedemikian sehingga <m>q(\xvec) =
 	      \xvec^TA\xvec</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the maximum and minimum values of <m>q(\uvec)</m>
-	      among all unit vectors <m>\uvec</m> and describe the
-	      directions in which they occur.
+	      Tentukan nilai maksimum dan minimum <m>q(\uvec)</m>
+	      di antara semua vektor satuan <m>\uvec</m>, serta jelaskan
+	      arah-arah tempat nilai tersebut dicapai.
 	    </p>
 	  </li>
 	</ol>
@@ -159,9 +157,9 @@
 	  </li>
 	  <li>
 	    <p>
-	      The maximum value is <m>7</m> in the direction
+	      Nilai maksimumnya adalah <m>7</m> dalam arah
 	      <m>\twovec{1/\sqrt{5}}{-2/\sqrt{5}}</m>.
-	      The minimum value is <m>2</m> in the direction
+	      Nilai minimumnya adalah <m>2</m> dalam arah
 	      <m>\twovec{2/\sqrt{5}}{1/\sqrt{5}}</m>.
 	    </p>
 	  </li>	      
@@ -181,9 +179,9 @@
 	  </li>
 	  <li>
 	    <p>
-	      The maximum value is <m>7</m> in the direction
+	      Nilai maksimumnya adalah <m>7</m> dalam arah
 	      <m>\twovec{1/\sqrt{5}}{-2/\sqrt{5}}</m>.
-	      The minimum value is <m>2</m> in the direction
+	      Nilai minimumnya adalah <m>2</m> dalam arah
 	      <m>\twovec{2/\sqrt{5}}{1/\sqrt{5}}</m>.
 	    </p>
 	  </li>	      
@@ -195,7 +193,7 @@
   <exercise>
     <statement>
       <p>
-	Suppose that <m>A</m> is a demeaned data matrix:
+	Misalkan <m>A</m> adalah matriks data terpusat:
 	<md>
 	  A = \begin{bmatrix}
 	  1 \amp -2 \amp 0 \amp 1 \\
@@ -205,24 +203,24 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find the covariance matrix <m>C</m>.
+	      Tentukan matriks kovarians <m>C</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      What is the variance of the data projected onto the line
-	      defined by <m>\uvec=\twovec{1/\sqrt{2}}{1/\sqrt{2}}</m>.
+	      Berapakah varians data yang diproyeksikan ke garis
+	      yang ditentukan oleh <m>\uvec=\twovec{1/\sqrt{2}}{1/\sqrt{2}}</m>?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      What is the total variance?
+	      Berapakah varians totalnya?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      In which direction is the variance greatest and what is the
-	      variance in this direction?
+	      Dalam arah manakah varians mencapai nilai terbesar, dan berapakah
+	      varians dalam arah tersebut?
 	    </p>
 	  </li>
 	</ol>
@@ -252,8 +250,8 @@
 	  </li>
 	  <li>
 	    <p>
-	      In the direction
-	      <m>\uvec=\twovec{0.79}{0.62}</m> where
+	      Dalam arah
+	      <m>\uvec=\twovec{0.79}{0.62}</m>, dengan
 	      <m>V_{\uvec}=2.28</m>.
 	    </p>
 	  </li>
@@ -278,13 +276,13 @@
 	  </li>
 	  <li>
 	    <p>
-	      The total variance is <m>V_x+V_y = 3/2+1=5/2</m>.
+	      Varians totalnya adalah <m>V_x+V_y = 3/2+1=5/2</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The variance is greatest in the direction
-	      <m>\uvec=\twovec{0.79}{0.62}</m> where
+	      Varians terbesar dicapai dalam arah
+	      <m>\uvec=\twovec{0.79}{0.62}</m>, dengan
 	      <m>V_{\uvec}=2.28</m>.
 	    </p>
 	  </li>
@@ -296,7 +294,7 @@
   <exercise>
     <statement>
       <p>
-	Consider the matrix
+	Perhatikan matriks
 	<m>
 	  A = \begin{bmatrix}
 	  4 \amp -3 \amp -3 \\
@@ -307,20 +305,20 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find <m>Q</m> and <m>D</m> such that <m>A=QDQ^T</m>.
+	      Tentukan <m>Q</m> dan <m>D</m> sedemikian sehingga <m>A=QDQ^T</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the maximum and minimum values of <m>q(\uvec) =
-	      \xvec^TA\xvec</m> among all unit vectors <m>\uvec</m>.
+	      Tentukan nilai maksimum dan minimum <m>q(\uvec) =
+	      \uvec^TA\uvec</m> di antara semua vektor satuan <m>\uvec</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Describe the direction in which the minimum value occurs.
-	      What can you say about the direction in which the maximum
-	      occurs?
+	      Jelaskan arah tempat nilai minimum dicapai.
+	      Apa yang dapat Anda simpulkan tentang arah tempat nilai maksimum
+	      dicapai?
 	    </p>
 	  </li>
 	</ol>
@@ -348,17 +346,17 @@
 	  </li>
 	  <li>
 	    <p>
-	      The maximum is 7 and the minimum is -2.
+	      Maksimumnya adalah 7 dan minimumnya adalah -2.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The minimum occurs in the direction of
+	      Nilai minimum dicapai dalam arah
 	      <m>\threevec{1/\sqrt{3}}{1/\sqrt{3}}{1/\sqrt{3}}</m>.
-	      The maximum occurs along a circle defined by
-	      <m>c_1\uvec_1+c_2\uvec_2</m> where <m>c_1^2+c_2^2=1</m>
-	      and <m>\uvec_1</m> and <m>\uvec_2</m> are the first two
-	      columns of <m>Q</m>.
+	      Nilai maksimum dicapai sepanjang lingkaran yang ditentukan oleh
+	      <m>c_1\uvec_1+c_2\uvec_2</m>, dengan <m>c_1^2+c_2^2=1</m>
+	      dan <m>\uvec_1</m> serta <m>\uvec_2</m> merupakan dua kolom
+	      pertama <m>Q</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -385,17 +383,17 @@
 	  </li>
 	  <li>
 	    <p>
-	      The maximum is 7 and the minimum is -2.
+	      Maksimumnya adalah 7 dan minimumnya adalah -2.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The minimum occurs in the direction of
+	      Nilai minimum dicapai dalam arah
 	      <m>\threevec{1/\sqrt{3}}{1/\sqrt{3}}{1/\sqrt{3}}</m>.
-	      The maximum occurs along a circle defined by 
-	      <m>c_1\uvec_1+c_2\uvec_2</m> where <m>c_1^2+c_2^2=1</m>
-	      and <m>\uvec_1</m> and <m>\uvec_2</m> are the first two
-	      columns of <m>Q</m>.
+	      Nilai maksimum dicapai sepanjang lingkaran yang ditentukan oleh 
+	      <m>c_1\uvec_1+c_2\uvec_2</m>, dengan <m>c_1^2+c_2^2=1</m>
+	      dan <m>\uvec_1</m> serta <m>\uvec_2</m> merupakan dua kolom
+	      pertama <m>Q</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -408,28 +406,28 @@
   <exercise>
     <statement>
       <p>
-	Consider the matrix
+	Perhatikan matriks
 	<m>B = \begin{bmatrix} -2 \amp 1 \\ 4 \amp -2 \\ 2 \amp -1 \\
 	\end{bmatrix}</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find the matrix <m>A</m> so that
+	      Tentukan matriks <m>A</m> sedemikian sehingga
 	      <m>q\left(\twovec{x_1}{x_2}\right) = 
 	      \len{B\xvec}^2=q_A(\xvec)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the maximum and minimum values of <m>q(\uvec)</m>
-	      among all unit vectors <m>\uvec</m>
-	      and describe the directions in which they occur.
+	      Tentukan nilai maksimum dan minimum <m>q(\uvec)</m>
+	      di antara semua vektor satuan <m>\uvec</m>,
+	      serta jelaskan arah tempat nilai tersebut dicapai.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      What does the minimum value of <m>q(\uvec)</m> tell you
-	      about the matrix <m>B</m>?
+	      Apa yang ditunjukkan nilai minimum <m>q(\uvec)</m>
+	      tentang matriks <m>B</m>?
 	    </p>
 	  </li>
 	</ol>
@@ -449,16 +447,15 @@
 	  </li>
 	  <li>
 	    <p>
-	      The maximum value is <m>30</m> in the direction
-	      <m>\twovec{2/\sqrt{5}}{-1/\sqrt{5}}</m> and the minimum
-	      value is <m>0</m> in the direction
+	      Nilai maksimumnya adalah <m>30</m> dalam arah
+	      <m>\twovec{2/\sqrt{5}}{-1/\sqrt{5}}</m>, sedangkan nilai
+	      minimumnya adalah <m>0</m> dalam arah
 	      <m>\twovec{1/\sqrt{5}}{2/\sqrt{5}}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The columns of <m>B</m> are linearly
-	      dependent.
+	      Kolom-kolom <m>B</m> bergantung linear.
 	    </p>
 	  </li>
 	</ol>
@@ -470,7 +467,7 @@
 	  <li>
 	    <p>
 	      <m>q(\xvec) = |B\xvec|^2 = (B\xvec)\cdot(B\xvec) =
-	      \xvec\cdot(B^TB\xvec)</m> so <m>A = B^TB=\begin{bmatrix}
+	      \xvec\cdot(B^TB\xvec)</m>, sehingga <m>A = B^TB=\begin{bmatrix}
 	      24 \amp -12 \\
 	      -12 \amp 6 \\
 	      \end{bmatrix}</m>.
@@ -478,20 +475,19 @@
 	  </li>
 	  <li>
 	    <p>
-	      The maximum value is <m>30</m> in the direction
-	      <m>\twovec{2/\sqrt{5}}{-1/\sqrt{5}}</m> and the minimum
-	      value is <m>0</m> in the direction 
+	      Nilai maksimumnya adalah <m>30</m> dalam arah
+	      <m>\twovec{2/\sqrt{5}}{-1/\sqrt{5}}</m>, sedangkan nilai
+	      minimumnya adalah <m>0</m> dalam arah 
 	      <m>\twovec{1/\sqrt{5}}{2/\sqrt{5}}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The minimum value of <m>0</m> says there is a vector
-	      such that <m>q(\uvec) = |B\uvec|^2 = 0</m>, which means
-	      that <m>B\uvec=0</m>.  So there is a nonzero vector that
-	      is a solution to the homogeneous equations, which
-	      implies that the columns of <m>B</m> are linearly
-	      dependent.
+	      Nilai minimum <m>0</m> menunjukkan bahwa terdapat vektor
+	      sedemikian sehingga <m>q(\uvec) = |B\uvec|^2 = 0</m>, yang berarti
+	      <m>B\uvec=0</m>. Jadi, terdapat vektor tak nol yang merupakan
+	      solusi persamaan homogen. Hal ini menyiratkan bahwa kolom-kolom
+	      <m>B</m> bergantung linear.
 	    </p>
 	  </li>
 	</ol>
@@ -502,7 +498,7 @@
   <exercise>
     <statement>
       <p>
-	Consider the quadratic form
+	Perhatikan bentuk kuadratik
 	<md>
 	  q\left(\threevec{x_1}{x_2}{x_3}\right) =
 	  7x_1^2 + 4x_2^2 + 7x_3^2 - 2x_1x_2 -4x_1x_3-2x_2x_3.
@@ -510,22 +506,22 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      What can you say about the definiteness of the matrix
-	      <m>A</m> that defines the quadratic form?
+	      Apa yang dapat Anda simpulkan tentang sifat definit matriks
+	      <m>A</m> yang mendefinisikan bentuk kuadratik tersebut?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find a matrix <m>Q</m> so that the change of coordinates
-	      <m>\yvec = Q^T\xvec</m> transforms the quadratic form
-	      into one that has no cross terms.  Write the quadratic
-	      form in terms of <m>\yvec</m>.
+	      Tentukan matriks <m>Q</m> sedemikian sehingga perubahan koordinat
+	      <m>\yvec = Q^T\xvec</m> mentransformasikan bentuk kuadratik
+	      menjadi bentuk tanpa suku silang. Tuliskan bentuk kuadratik
+	      tersebut dalam <m>\yvec</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      What are the maximum and minimum values for
-	      <m>q(\uvec)</m> among all unit vectors <m>\uvec</m>?
+	      Berapakah nilai maksimum dan minimum
+	      <m>q(\uvec)</m> di antara semua vektor satuan <m>\uvec</m>?
 	    </p>
 	  </li>
 	</ol>
@@ -537,7 +533,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>A</m> is positive definite.
+	      <m>A</m> definit positif.
 	    </p>
 	  </li>
 	  <li>
@@ -547,14 +543,14 @@
 	      0 \amp -1/\sqrt{3} \amp 2/\sqrt{6} \\
 	      -1/\sqrt{2} \amp 1/\sqrt{3} \amp 1/\sqrt{6} \\
 	      \end{bmatrix}
-	      </m> and <m>
+	      </m> dan <m>
 	      q_A(\xvec) = 9y_1^2 + 6y_2^2 + 3y_3^2</m>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The maximum value is <m>9</m> and the minimum value is
-	      <m>3</m>.
+	      Nilai maksimumnya adalah <m>9</m> dan nilai minimumnya
+	      adalah <m>3</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -565,13 +561,13 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The matrix
+	      Matriks
 	      <m>A = \begin{bmatrix}
 	      7 \amp -1 \amp -2 \\
 	      -1 \amp 4 \amp -1 \\
 	      -2 \amp -1 \amp 7
-	      \end{bmatrix}</m> has eigenvalues <m>3</m>, <m>6</m>,
-	      and <m>9</m> so <m>A</m> is positive definite.
+	      \end{bmatrix}</m> memiliki nilai-nilai eigen <m>3</m>, <m>6</m>,
+	      dan <m>9</m>, sehingga <m>A</m> definit positif.
 	    </p>
 	  </li>
 	  <li>
@@ -581,15 +577,15 @@
 	      0 \amp -1/\sqrt{3} \amp 2/\sqrt{6} \\
 	      -1/\sqrt{2} \amp 1/\sqrt{3} \amp 1/\sqrt{6} \\
 	      \end{bmatrix}
-	      </m>.  If <m>\yvec=Q^T\xvec</m>, then <md>
+	      </m>. Jika <m>\yvec=Q^T\xvec</m>, maka <md>
 	      q_A(\xvec) = 9y_1^2 + 6y_2^2 + 3y_3^2\text{.}
 	    </md>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The maximum value is <m>9</m> and the minimum value is
-	      <m>3</m>.
+	      Nilai maksimumnya adalah <m>9</m> dan nilai minimumnya
+	      adalah <m>3</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -600,26 +596,25 @@
   <exercise>
     <statement>
       <p>
-	Explain why the following statements are true.
+	Jelaskan mengapa pernyataan-pernyataan berikut benar.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Given any matrix <m>B</m>, the matrix <m>B^TB</m> is a
-	      symmetric, positive semidefinite matrix.
+	      Untuk sebarang matriks <m>B</m>, matriks <m>B^TB</m> adalah
+	      matriks simetris semidefinit positif.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If both <m>A</m> and <m>B</m> are symmetric, positive
-	      definite matrices, then <m>A+B</m> is a
-	      symmetric, positive definite matrix.
+	      Jika <m>A</m> dan <m>B</m> keduanya merupakan matriks simetris
+	      definit positif, maka <m>A+B</m> juga merupakan matriks simetris
+	      definit positif.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>A</m> is a symmetric, invertible, positive
-	      definite matrix, 
-	      then <m>A^{-1}</m> is also.
+	      Jika <m>A</m> adalah matriks simetris, dapat dibalik, dan
+	      definit positif, maka <m>A^{-1}</m> juga demikian.
 	    </p>
 	  </li>
 	</ol>
@@ -643,8 +638,8 @@
 	  </li>
 	  <li>
 	    <p>
-	      The eigenvalues of <m>A^{-1}</m> are the reciprocals of
-	      the eigenvalues of <m>A</m>.
+	      Nilai-nilai eigen <m>A^{-1}</m> adalah kebalikan dari
+	      nilai-nilai eigen <m>A</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -655,16 +650,16 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The matrix is symmetric because <m>(B^TB)^T = B^T(B^T)^T
-	      = B^TB</m>.  If <m>\uvec</m> is an eigenvector having
-	      unit length, then <m>q(\uvec) = \uvec\cdot(B^TB\uvec) =
-	      \lambda</m> and <m>q(\uvec) = \uvec\cdot(B^TB\uvec) =
+	      Matriks tersebut simetris karena <m>(B^TB)^T = B^T(B^T)^T
+	      = B^TB</m>. Jika <m>\uvec</m> adalah vektor eigen satuan, maka
+	      <m>q(\uvec) = \uvec\cdot(B^TB\uvec) =
+	      \lambda</m> dan <m>q(\uvec) = \uvec\cdot(B^TB\uvec) =
 	      (B\uvec)\cdot(B\uvec) = |B\uvec|^2 = \lambda \geq 0</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>\xvec</m> is a nonzero vector, then
+	      Jika <m>\xvec</m> adalah vektor tak nol, maka
 	      <m>q_{A+B}(\xvec) = \xvec\cdot((A+B)\xvec) =
 	      \xvec\cdot(A\xvec) + \xvec\cdot(B\xvec) = q_A(\xvec) +
 	      q_B(\xvec) \gt 0</m>.
@@ -672,10 +667,10 @@
 	  </li>
 	  <li>
 	    <p>
-	      In this case, we know that the eigenvalues of <m>A</m>
-	      are all positive.  If <m>\lambda</m> is an eigenvalue of
-	      <m>A</m>, then <m>1/\lambda</m> is an eigenvalue of
-	      <m>A^{-1}</m> so <m>A^{-1}</m> is also positive definite.
+	      Dalam hal ini, kita mengetahui bahwa semua nilai eigen <m>A</m>
+	      positif. Jika <m>\lambda</m> adalah nilai eigen <m>A</m>, maka
+	      <m>1/\lambda</m> adalah nilai eigen <m>A^{-1}</m>, sehingga
+	      <m>A^{-1}</m> juga definit positif.
 	    </p>
 	  </li>
 	</ol>
@@ -688,40 +683,40 @@
   <exercise>
     <statement>
       <p>
-	Determine whether the following statements are true or false
-	and explain your reasoning.
+	Tentukan apakah pernyataan-pernyataan berikut benar atau salah,
+	dan jelaskan alasan Anda.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      If <m>A</m> is an indefinite matrix, we can't know
-	      whether it is positive definite or not.
+	      Jika <m>A</m> adalah matriks tak definit, kita tidak dapat mengetahui
+	      apakah matriks tersebut definit positif atau bukan.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If the smallest eigenvalue of <m>A</m> is 3, then
-	      <m>A</m> is positive definite.
+	      Jika nilai eigen terkecil <m>A</m> adalah 3, maka
+	      <m>A</m> definit positif.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>C</m> is the covariance matrix associated with a
-	      dataset, then <m>C</m> is positive semidefinite.
+	      Jika <m>C</m> adalah matriks kovarians yang terkait dengan suatu
+	      himpunan data, maka <m>C</m> semidefinit positif.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>A</m> is a symmetric <m>2\times2</m> matrix and
-	      the maximum and minimum values of <m>q_A(\uvec)</m>
-	      occur at <m>\twovec10</m> and <m>\twovec01</m>, then
-	      <m>A</m> is diagonal.
+	      Jika <m>A</m> adalah matriks simetris <m>2\times2</m> dan
+	      nilai maksimum dan minimum <m>q_A(\uvec)</m>
+	      dicapai pada <m>\twovec10</m> dan <m>\twovec01</m>, maka
+	      <m>A</m> diagonal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>A</m> is negative definite and <m>Q</m> is an
-	      orthogonal matrix with <m>B = QAQ^T</m>, then <m>B</m>
-	      is negative definite.
+	      Jika <m>A</m> definit negatif dan <m>Q</m> adalah
+	      matriks ortogonal dengan <m>B = QAQ^T</m>, maka <m>B</m>
+	      definit negatif.
 	    </p>
 	  </li>
 	</ol>
@@ -733,27 +728,27 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      False
+	      Salah
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True
+	      Benar
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True
+	      Benar
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True
+	      Benar
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True
+	      Benar
 	    </p>
 	  </li>
 	</ol>
@@ -764,22 +759,22 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      False.  We know that it is neither positive nor negative
-	      definite.
+	      Salah. Kita mengetahui bahwa matriks tersebut bukan definit positif
+	      maupun definit negatif.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True.  This implies that <m>q_A(\uvec) \geq 3</m> for
-	      all unit vectors <m>\uvec</m>.  Then for any other
-	      vector <m>q_A(\xvec) =q_A(|\xvec|\uvec)= |\xvec|^2
+	      Benar. Hal ini menyiratkan bahwa <m>q_A(\uvec) \geq 3</m> untuk
+	      semua vektor satuan <m>\uvec</m>. Untuk sebarang vektor lain,
+	      <m>q_A(\xvec) =q_A(|\xvec|\uvec)= |\xvec|^2
 	      q_A(\uvec) \gt 0</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True.  If <m>\lambda</m> is an eigenvalue with associated
-	      unit eigenvector <m>\uvec</m>, then
+	      Benar. Jika <m>\lambda</m> adalah nilai eigen dengan vektor eigen
+	      satuan terkait <m>\uvec</m>, maka
 	      <md>
 		q_C(\uvec) = \uvec\cdot(C\uvec) =
 		\frac1N\uvec\cdot(AA^T\uvec) =
@@ -790,17 +785,17 @@
 	  </li>
 	  <li>
 	    <p>
-	      True.  The matrix <m>Q=\begin{bmatrix} 1 \amp 0 \\
+	      Benar. Matriks <m>Q=\begin{bmatrix} 1 \amp 0 \\
 	      0 \amp 1 \\
-	      \end{bmatrix}</m> is the identity so <m>A = QDQ^T =
+	      \end{bmatrix}</m> adalah matriks identitas, sehingga <m>A = QDQ^T =
 	      D</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      True.  In this case, <m>A</m> and <m>B</m> are similar
-	      so they have the same eigenvalues, all of which are
-	      negative.
+	      Benar. Dalam hal ini, <m>A</m> dan <m>B</m> serupa,
+	      sehingga keduanya memiliki nilai-nilai eigen yang sama, dan semuanya
+	      negatif.
 	    </p>
 	  </li>
 	</ol>
@@ -811,10 +806,10 @@
   <exercise>
     <statement>
       <p>
-	Determine the critical points for each of the following
-	functions.  At each critical point, determine the Hessian
-	<m>H</m>, describe the definiteness of <m>H</m>, and determine
-	whether the critical point is a local maximum or minimum.
+	Tentukan titik-titik kritis untuk setiap fungsi berikut.
+	Pada setiap titik kritis, tentukan matriks Hessian <m>H</m>, jelaskan
+	sifat definit <m>H</m>, dan tentukan apakah titik kritis tersebut
+	merupakan maksimum atau minimum lokal.
 	<ol marker="a.">
 	  <li>
 	    <p>
@@ -835,14 +830,13 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m>(\sqrt[3]{2}, \sqrt[3]{2})</m> is neither a local
-	      maximum nor minimum.
+	      <m>(\sqrt[3]{2}, \sqrt[3]{2})</m> merupakan minimum lokal.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>(0,0)</m> is neither a local maximum nor minimum.
-	      Both <m>(1,1)</m> and <m>(-1,-1)</m> are local minima.
+	      <m>(0,0)</m> bukan maksimum maupun minimum lokal.
+	      <m>(1,1)</m> dan <m>(-1,-1)</m> keduanya merupakan minimum lokal.
 	    </p>
 	  </li>
 	</ol>
@@ -861,18 +855,17 @@
 		  f_y \amp {}={} x - \frac2{y^2} = 0
 		</mrow>
               </md>
-	      so <m>x^2y=2</m> and <m>xy^2=2</m>.  Therefore,
-	      <m>xy(x-y)=0</m> so <m>x=y=\sqrt[3]{2}</m>.
+	      sehingga <m>x^2y=2</m> dan <m>xy^2=2</m>. Oleh karena itu,
+	      <m>xy(x-y)=0</m>, sehingga <m>x=y=\sqrt[3]{2}</m>.
 	    </p>
 	    <p>
-	      Also, <m>f_{xx} = \frac4{x^3}</m>, <m>f_{xy} = 1</m>,
-	      and <m>f_{yy} = \frac4{y^3}</m> so that the Hessian
-	      matrix is
-	      <m>\begin{bmatrix} 1/2 \amp 1 \\
-	      1 \amp 1/2 \end{bmatrix}</m>.  The eigenvalues are
-	      <m>-1/2</m> and <m>3/2</m> so this matrix is indefinite
-	      and the critical point is neither a local maximum nor
-	      minimum.
+	      Selain itu, <m>f_{xx} = \frac4{x^3}</m>, <m>f_{xy} = 1</m>,
+	      dan <m>f_{yy} = \frac4{y^3}</m>, sehingga matriks Hessian
+	      pada titik kritis tersebut adalah
+	      <m>\begin{bmatrix} 2 \amp 1 \\
+	      1 \amp 2 \end{bmatrix}</m>. Nilai-nilai eigennya adalah
+	      <m>1</m> dan <m>3</m>, sehingga matriks ini definit positif
+	      dan titik kritis tersebut merupakan minimum lokal.
 	    </p>
 	  </li>
 	  <li>
@@ -885,22 +878,21 @@
 		  f_y \amp {}={} 4y^3 - 4x = 0
 		</mrow>
 	      </md>
-	      so <m>x=y^3</m> and <m>y=x^3</m>.  Therefore,
-	      <m>x=x^9</m> so <m>x=y=0</m>, <m>1</m>, or <m>-1</m>. 
+	      sehingga <m>x=y^3</m> dan <m>y=x^3</m>. Oleh karena itu,
+	      <m>x=x^9</m>, sehingga <m>x=y=0</m>, <m>1</m>, atau <m>-1</m>. 
 	    </p>
 	    <p>
-	      Also, <m>f_{xx} = 12{x^2}</m>, <m>f_{xy} = -4</m>,
-	      and <m>f_{yy} = 12{y^2}</m> so that the Hessian
-	      matrix is
+	      Selain itu, <m>f_{xx} = 12{x^2}</m>, <m>f_{xy} = -4</m>,
+	      dan <m>f_{yy} = 12{y^2}</m>, sehingga matriks Hessian adalah
 	      <m>\begin{bmatrix} 12x^2 \amp -4 \\
 	      -4 \amp 12y^2 \end{bmatrix}</m>.
 	    </p>
 
 	    <p>
-	      At <m>(0,0)</m>, the Hessian is indefinite so this
-	      critical point is neither a local maximum nor minimum.
-	      At both <m>(1,1)</m> and <m>(-1,-1)</m>, it is positive
-	      definite so the critical points are local minima.
+	      Pada <m>(0,0)</m>, matriks Hessian tak definit, sehingga titik
+	      kritis ini bukan maksimum maupun minimum lokal.
+	      Pada <m>(1,1)</m> dan <m>(-1,-1)</m>, matriks tersebut definit
+	      positif, sehingga kedua titik kritis itu merupakan minimum lokal.
 	    </p>
 	  </li>
 	</ol>
@@ -911,26 +903,26 @@
   <exercise>
     <statement>
       <p>
-	Consider the function <m>f(x,y,z) = x^4 + y^4 +z^4 -
+	Perhatikan fungsi <m>f(x,y,z) = x^4 + y^4 +z^4 -
 	4xyz</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Show that <m>f</m> has a critical point at
-	      <m>(-1,1,-1)</m> and construct the Hessian <m>H</m> at
-	      that point.
+	      Tunjukkan bahwa <m>f</m> memiliki titik kritis di
+	      <m>(-1,1,-1)</m>, lalu bentuk matriks Hessian <m>H</m> pada
+	      titik tersebut.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Find the eigenvalues of <m>H</m>.  Is this a definite
-	      matrix of some kind?
+	      Tentukan nilai-nilai eigen <m>H</m>. Apakah matriks ini memiliki
+	      suatu sifat definit?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      What does this imply about whether <m>(-1,1,-1)</m> is a
-	      local maximum or minimum?
+	      Apa implikasinya terhadap apakah <m>(-1,1,-1)</m> merupakan
+	      maksimum atau minimum lokal?
 	    </p>
 	  </li>
 	</ol>
@@ -942,7 +934,7 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The Hessian matrix at that point is
+	      Matriks Hessian pada titik tersebut adalah
 	      <m>H=\begin{bmatrix}
 	      12 \amp 4 \amp -4 \\
 	      4 \amp 12 \amp 4 \\
@@ -952,12 +944,12 @@
 	  </li>
 	  <li>
 	    <p>
-	      <m>H</m> is positive definite.
+	      <m>H</m> definit positif.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The critical point is a local minimum.
+	      Titik kritis tersebut merupakan minimum lokal.
 	    </p>
 	  </li>
 	</ol>
@@ -979,11 +971,11 @@
 		  f_z \amp {}={} 4z^3 - 4xy = 0
 		</mrow>
 	      </md>
-	      and all three equations are satisfied at the point
+	      dan ketiga persamaan dipenuhi pada titik
 	      <m>(-1,1,-1)</m>.
 	    </p>
 	    <p>
-	      The Hessian matrix at that point is
+	      Matriks Hessian pada titik tersebut adalah
 	      <m>H=\begin{bmatrix}
 	      12 \amp 4 \amp -4 \\
 	      4 \amp 12 \amp 4 \\
@@ -993,13 +985,14 @@
 	  </li>
 	  <li>
 	    <p>
-	      The eigenvalues are <m>4</m>, <m>16</m>, and <m>16</m> so
-	      <m>H</m> is positive definite
+	      Nilai-nilai eigennya adalah <m>4</m>, <m>16</m>, dan <m>16</m>,
+	      sehingga <m>H</m> definit positif.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      This implies that the critical point is a local minimum.
+	      Hal ini menyiratkan bahwa titik kritis tersebut merupakan
+	      minimum lokal.
 	    </p>
 	  </li>
 	</ol>
@@ -1008,4 +1001,3 @@
   </exercise>
 
 </exercises>
-

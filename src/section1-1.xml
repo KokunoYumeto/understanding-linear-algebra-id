@@ -4,48 +4,50 @@
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    What can we expect
+    Apa yang dapat kita harapkan
   </title>
 
   <introduction>
     <p>
-      At its heart, the subject of linear algebra is about linear
-      equations and, more specifically, sets of two or more linear
-      equations.  Google routinely deals with a set of
-      trillions of equations each of which has trillions of unknowns.
-      We will eventually understand how to deal with that kind of
-      complexity.  To begin, however, we will look at a more familiar
-      situation in which there are a small number of equations and a small
-      number of unknowns.  In spite of its relative simplicity, this
-      situation is rich enough to demonstrate some fundamental
-      concepts that will motivate much of our exploration.
+      Pada intinya, aljabar linear membahas persamaan linear dan, secara
+      lebih khusus, himpunan yang terdiri atas dua atau lebih persamaan
+      linear. Google secara rutin menangani himpunan yang terdiri atas
+      triliunan persamaan, yang masing-masing memiliki triliunan peubah
+      tak diketahui. Pada akhirnya, kita akan memahami cara menangani
+      kerumitan semacam itu. Namun, sebagai permulaan, kita akan
+      mempelajari situasi yang lebih familier, yaitu situasi dengan
+      sedikit persamaan dan sedikit peubah tak diketahui. Meskipun
+      relatif sederhana, situasi ini cukup kaya untuk memperlihatkan
+      beberapa konsep mendasar yang akan memotivasi sebagian besar
+      penelusuran kita.
     </p>
     
   </introduction>
 
   <subsection>
     <title>
-      Some simple examples
+      Beberapa contoh sederhana
     </title>
 
     <activity label="ula-preview-1-1">
       <introduction>
 	<p>
-	  In this activity, we consider sets of linear equations
-	  having just two unknowns.  In this case, we can graph the
-	  solutions sets for the equations, which allows us to
-	  visualize different types of behavior.
+	  Dalam kegiatan ini, kita mempelajari himpunan persamaan linear
+	  yang hanya memiliki dua peubah tak diketahui. Dalam kasus ini,
+	  kita dapat menggambar grafik himpunan solusi persamaan-persamaan
+	  tersebut sehingga berbagai jenis perilakunya dapat kita
+	  visualisasikan.
 	</p>
-        <p component="rs-preview">Please complete your work on a sheet
-        of paper.  When you have finished, you can scan it and upload
-        it at the end of this activity.
+        <p component="rs-preview">Selesaikan pekerjaan Anda pada
+        selembar kertas. Setelah selesai, Anda dapat memindainya dan
+        mengunggahnya pada akhir kegiatan ini.
         </p>
       </introduction>
 
       <task label="ula-preview-1-1-a">
         <statement>
 	  <p>
-	    On the grid below, graph the lines
+	    Pada kisi di bawah ini, gambarkan grafik garis-garis
 	    <md>
 	      \begin{aligned}
 	      y \amp = x+1 \\
@@ -54,26 +56,27 @@
 	    </md>
 	  </p>
 	  <p>
-	    At what point or points <m>(x,y)</m>, do the lines
-	    intersect?  How many points <m>(x,y)</m> satisfy both
-	    equations?
+	    Di titik atau titik-titik <m>(x,y)</m> manakah garis-garis
+	    tersebut berpotongan? Berapa banyak titik <m>(x,y)</m> yang
+	    memenuhi kedua persamaan?
 	  </p>
           <figure>
             <caption>
-              A coordinate grid and axes for
-              plotting two lines.
+              Kisi koordinat dan sumbu untuk
+              menggambar dua garis.
             </caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and axes for
-                plotting two lines.
+                Kisi koordinat dan sumbu untuk
+                menggambar dua garis.
               </shortdescription>
               <description>
                 <p>
-                  A coordinate grid and axes where the horizontal and
-                  vertical coordinates range from -4 to 4.  There are
-                  no other features as the reader is asked to graph
-                  two lines with this image as a guide.
+                  Kisi koordinat dan sumbu dengan koordinat horizontal
+                  dan vertikal yang berkisar dari -4 hingga 4. Tidak
+                  terdapat unsur lain karena pembaca diminta menggambar
+                  dua garis dengan menggunakan gambar ini sebagai
+                  panduan.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -85,20 +88,20 @@
         </statement>
 
         <answer>
-	  <p> There is exactly one point, the point <m>(2,3)</m>,
-	  that satisfies both equations.
+	  <p> Terdapat tepat satu titik, yaitu titik <m>(2,3)</m>,
+	  yang memenuhi kedua persamaan.
 	  </p>
         </answer>
         <solution>
 	  <sidebyside widths="50% 40%" margins="0%">
 	    <p>
-              The graph of the two lines is as shown on the right.
-	      There is a single point, the point <m>(2,3)</m>, at
-	      which the lines intersect.  Therefore, there is a
-	      single point that satisfies both equations.
+              Grafik kedua garis ditampilkan di sebelah kanan.
+	      Terdapat satu titik, yaitu titik <m>(2,3)</m>, tempat
+	      kedua garis berpotongan. Oleh karena itu, terdapat satu
+	      titik yang memenuhi kedua persamaan.
 	    </p>
 	    <image>
-              <shortdescription>Two lines that intersect in a point</shortdescription>
+              <shortdescription>Dua garis yang berpotongan di satu titik</shortdescription>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-intro-two">
                 <xi:include href="prefigure/section1-1/intro-two.xml"/>
@@ -111,7 +114,7 @@
       <task label="ula-preview-1-1-b">
         <statement>
 	  <p>
-	    On the grid below, graph the lines
+	    Pada kisi di bawah ini, gambarkan grafik garis-garis
 	    <md>
 	      \begin{aligned}
 	      y \amp = x+1 \\
@@ -120,26 +123,27 @@
 	    </md>
 	  </p>
 	  <p>
-	    At what point or points <m>(x,y)</m>, do the lines
-	    intersect?  How many points <m>(x,y)</m> satisfy both
-	    equations?
+	    Di titik atau titik-titik <m>(x,y)</m> manakah garis-garis
+	    tersebut berpotongan? Berapa banyak titik <m>(x,y)</m> yang
+	    memenuhi kedua persamaan?
 	  </p>
           <figure>
             <caption>
-              A coordinate grid and axes for
-              plotting two lines.
+              Kisi koordinat dan sumbu untuk
+              menggambar dua garis.
             </caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and axes for
-                plotting two lines.
+                Kisi koordinat dan sumbu untuk
+                menggambar dua garis.
               </shortdescription>
               <description>
                 <p>
-                  A coordinate grid and axes where the horizontal and
-                  vertical coordinates range from -4 to 4.  There are
-                  no other features as the reader is asked to graph
-                  two lines with this image as a guide.
+                  Kisi koordinat dan sumbu dengan koordinat horizontal
+                  dan vertikal yang berkisar dari -4 hingga 4. Tidak
+                  terdapat unsur lain karena pembaca diminta menggambar
+                  dua garis dengan menggunakan gambar ini sebagai
+                  panduan.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -152,18 +156,18 @@
 
         <answer>
 	  <p>
-	    There are no points that satisfy both equations.
+	    Tidak ada titik yang memenuhi kedua persamaan.
 	  </p>
         </answer>
         <solution>
 	  <sidebyside widths="50% 40%" margins="0%">
 	    <p>
-	      These two lines are parallel, which means there is no
-	      point at which the lines intersect.  Therefore, there
-	      is no point that satisfies both equations.
+	      Kedua garis ini sejajar, yang berarti tidak ada titik
+	      tempat kedua garis berpotongan. Oleh karena itu, tidak
+	      ada titik yang memenuhi kedua persamaan.
 	    </p>
 	    <image>
-              <shortdescription>Two parallel lines</shortdescription>
+              <shortdescription>Dua garis sejajar</shortdescription>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-intro-parallel">
                 <xi:include href="prefigure/section1-1/intro-parallel.xml"/>
@@ -176,31 +180,32 @@
       <task label="ula-preview-1-1-c">
         <statement>
 	  <p>
-	    On the grid below, graph the line
+	    Pada kisi di bawah ini, gambarkan grafik garis
 	    <md>
 	      y = x+1
 	      </md>.
 	  </p>
 	  <p>
-	    How many points <m>(x,y)</m> satisfy this
-	    equation?
+	    Berapa banyak titik <m>(x,y)</m> yang memenuhi
+	    persamaan ini?
 	  </p>
           <figure>
             <caption>
-              A coordinate grid and axes for
-              plotting two lines.
+              Kisi koordinat dan sumbu untuk
+              menggambar satu garis.
             </caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and axes for
-                plotting two lines.
+                Kisi koordinat dan sumbu untuk
+                menggambar satu garis.
               </shortdescription>
               <description>
                 <p>
-                  A coordinate grid and axes where the horizontal and
-                  vertical coordinates range from -4 to 4.  There are
-                  no other features as the reader is asked to graph
-                  two lines with this image as a guide.
+                  Kisi koordinat dan sumbu dengan koordinat horizontal
+                  dan vertikal yang berkisar dari -4 hingga 4. Tidak
+                  terdapat unsur lain karena pembaca diminta menggambar
+                  satu garis dengan menggunakan gambar ini sebagai
+                  panduan.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -213,16 +218,20 @@
 
         <answer>
 	  <p>
-	    There are infinitely many points.
+	    Terdapat tak berhingga banyak titik.
 	  </p>
         </answer>
         <solution>
 	  <sidebyside widths="50% 40%" margins="0%">
 	    <p>
-	      There are infinitely many points that lie on this line
-	      and that, therefore, satisfy this single equation.
+	      Terdapat tak berhingga banyak titik yang terletak pada
+	      garis ini dan, dengan demikian, memenuhi persamaan
+	      tunggal ini.
 	    </p>
 	    <image>
+              <shortdescription>
+                Garis y sama dengan x ditambah satu.
+              </shortdescription>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-intro-single">
                 <xi:include href="prefigure/section1-1/intro-single.xml"/>
@@ -235,7 +244,7 @@
       <task label="ula-preview-1-1-d">
         <statement>
 	  <p>
-	    On the grid below, graph the lines
+	    Pada kisi di bawah ini, gambarkan grafik garis-garis
 	    <md>
 	      \begin{aligned}
 	      y \amp = x+1 \\
@@ -245,26 +254,27 @@
 	    </md>
 	  </p>
 	  <p>
-	    At what point or points <m>(x,y)</m>, do the lines
-	    intersect?  How many points <m>(x,y)</m> satisfy all
-	    three equations?
+	    Di titik atau titik-titik <m>(x,y)</m> manakah garis-garis
+	    tersebut berpotongan? Berapa banyak titik <m>(x,y)</m> yang
+	    memenuhi ketiga persamaan?
 	  </p>
           <figure>
             <caption>
-              A coordinate grid and axes for
-              plotting two lines.
+              Kisi koordinat dan sumbu untuk
+              menggambar tiga garis.
             </caption>
 	    <image width="50%">
               <shortdescription>
-                A coordinate grid and axes for
-                plotting two lines.
+                Kisi koordinat dan sumbu untuk
+                menggambar tiga garis.
               </shortdescription>
               <description>
                 <p>
-                  A coordinate grid and axes where the horizontal and
-                  vertical coordinates range from -4 to 4.  There are
-                  no other features as the reader is asked to graph
-                  two lines with this image as a guide.
+                  Kisi koordinat dan sumbu dengan koordinat horizontal
+                  dan vertikal yang berkisar dari -4 hingga 4. Tidak
+                  terdapat unsur lain karena pembaca diminta menggambar
+                  tiga garis dengan menggunakan gambar ini sebagai
+                  panduan.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -277,17 +287,20 @@
 
         <answer>
 	  <p>
-	    There are no points that satisfy all three equations.
+	    Tidak ada titik yang memenuhi ketiga persamaan.
 	  </p>
         </answer>
         <solution>
 	  <sidebyside widths="50% 40%" margins="0%">
 	    <p>
-	      These three lines do not have a common intersection
-	      point.  Consequently, there is no point satisfying all
-	      three equations.
+	      Ketiga garis ini tidak memiliki titik potong bersama.
+	      Akibatnya, tidak ada titik yang memenuhi ketiga
+	      persamaan.
 	    </p>
 	    <image>
+              <shortdescription>
+                Tiga garis yang tidak memiliki titik potong bersama.
+              </shortdescription>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-intro-three">
                 <xi:include href="prefigure/section1-1/intro-three.xml"/>
@@ -300,23 +313,25 @@
     </activity>
 
     <p>
-      The examples in this introductory activity demonstrate several
-      possible outcomes for the solutions to a set of linear
-      equations.  Notice that we are interested in points that satisfy
-      each equation in the set and that these are seen as intersection
-      points of the lines.  Similar to the examples considered in the
-      activity, three types of outcomes are seen in <xref
+      Contoh-contoh dalam kegiatan pendahuluan ini memperlihatkan
+      beberapa hasil yang mungkin bagi solusi suatu himpunan persamaan
+      linear. Perhatikan bahwa kita mencari titik-titik yang memenuhi
+      setiap persamaan dalam himpunan tersebut dan bahwa titik-titik
+      itu terlihat sebagai titik potong garis-garis. Seperti pada
+      contoh-contoh yang dipelajari dalam kegiatan tersebut, tiga jenis
+      hasil ditampilkan pada <xref
       ref="fig-three-possibilities"/>.
     </p>
 
     <figure xml:id = "fig-three-possibilities">
       <caption>
-	Three sets of linear equations demonstrating there can be
-        infinitely, exactly one, or no solutions.
+	Tiga himpunan persamaan linear yang memperlihatkan bahwa
+        suatu himpunan dapat memiliki tak berhingga banyak solusi,
+        tepat satu solusi, atau tidak memiliki solusi.
       </caption>
       <sidebyside widths="30% 30% 30%">
         <image>
-          <shortdescription>A single line</shortdescription>
+          <shortdescription>Satu garis</shortdescription>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-three-possibilities-1">
             <xi:include href="prefigure/section1-1/three-possibilities-1.xml"/>
@@ -324,7 +339,7 @@
         </image>
 
         <image>
-          <shortdescription>Two lines that intersect in a point</shortdescription>
+          <shortdescription>Dua garis yang berpotongan di satu titik</shortdescription>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-three-possibilities-2">
             <xi:include href="prefigure/section1-1/three-possibilities-2.xml"/>
@@ -332,7 +347,7 @@
         </image>
 
         <image>
-          <shortdescription>Three lines that have no common point of intersection</shortdescription>
+          <shortdescription>Tiga garis yang tidak memiliki titik potong bersama</shortdescription>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-three-possibilities-3">
             <xi:include href="prefigure/section1-1/three-possibilities-3.xml"/>
@@ -342,83 +357,86 @@
     </figure>
 
     <p>
-      In <xref ref="fig-three-possibilities"/>, we see that
+      Pada <xref ref="fig-three-possibilities"/>, kita melihat bahwa
     
     <ul>
-      <li>With a single equation, there are infinitely many points
+      <li>Dengan satu persamaan, terdapat tak berhingga banyak titik
       <m>(x,y)</m> 
-      satisfying that equation.</li>
-      <li>Adding a second equation adds another condition we place
-      on the points <m>(x,y)</m> resulting in a single point
-      that satisfies both equations.</li>
-      <li>Adding a third equation adds a third condition on the
-      points <m>(x,y)</m>, and there is no point that satisfies
-      all three equations.</li>
+      yang memenuhi persamaan tersebut.</li>
+      <li>Penambahan persamaan kedua menambahkan syarat lain yang kita
+      berlakukan pada titik-titik <m>(x,y)</m>, sehingga menghasilkan
+      satu titik yang memenuhi kedua persamaan.</li>
+      <li>Penambahan persamaan ketiga menambahkan syarat ketiga pada
+      titik-titik <m>(x,y)</m>, dan tidak ada titik yang memenuhi
+      ketiga persamaan.</li>
     </ul>
     </p>
     <p>
-      Generally speaking, a single equation will have many solutions,
-      in fact, infinitely many.  As we add equations, we add
-      conditions which lead, in a sense we will make precise later, to
-      a smaller number of solutions.  Eventually, we have too many
-      equations and find there are no points that satisfy all of them.
+      Secara umum, satu persamaan akan memiliki banyak solusi, bahkan
+      tak berhingga banyaknya. Ketika kita menambahkan persamaan, kita
+      menambahkan syarat yang—dalam pengertian yang kelak akan kita
+      rumuskan secara tepat—menghasilkan jumlah solusi yang lebih
+      sedikit. Pada akhirnya, kita memiliki terlalu banyak persamaan
+      dan mendapati bahwa tidak ada titik yang memenuhi semuanya.
     </p>
 
     <p>
-      This example illustrates a general principle to which we will
-      frequently return.  
+      Contoh ini memperlihatkan suatu prinsip umum yang akan sering
+      kita bahas kembali.
     </p>
 
     <assemblage xml:id="solution-possibilities">
-      <title> Solutions to sets of linear equations </title>
+      <title> Solusi himpunan persamaan linear </title>
       <p>
-	Given a set of linear equations, there are either:
+	Untuk suatu himpunan persamaan linear, terdapat salah satu dari:
 	<ul>
-	  <li> <p> infinitely many points,</p> </li>
-	  <li> <p> exactly one point, or</p> </li>
-	  <li> <p> no points </p></li>
+	  <li> <p> tak berhingga banyak titik,</p> </li>
+	  <li> <p> tepat satu titik, atau</p> </li>
+	  <li> <p> tidak ada titik </p></li>
 	</ul>
-	that satisfy every equation in the set.
+	yang memenuhi setiap persamaan dalam himpunan tersebut.
       </p>
     </assemblage>
 
     <p>
-      Notice that we can see a bit more.  In
-      <xref ref="fig-three-possibilities" />, we are looking at equations
-      in two unknowns.  Here we see that
+      Perhatikan bahwa kita dapat melihat sedikit lebih jauh. Pada
+      <xref ref="fig-three-possibilities" />, kita mempelajari persamaan
+      dalam dua peubah tak diketahui. Di sini kita melihat bahwa
       <ul>
-	<li> <p> One equation has infinitely many solutions.</p> </li>
-	<li> <p> Two equations have exactly one solution. </p></li>
-	<li> <p> Three equations have no solutions. </p></li>
+	<li> <p> Satu persamaan memiliki tak berhingga banyak solusi.</p> </li>
+	<li> <p> Dua persamaan memiliki tepat satu solusi. </p></li>
+	<li> <p> Tiga persamaan tidak memiliki solusi. </p></li>
       </ul>
     </p>
 
     <p>
-      It seems reasonable to wonder if the number of solutions depends
-      on whether the number of equations is less than, equal to, or
-      greater than the number of unknowns.  Of course, one of the
-      examples in the activity shows that there are exceptions to this
-      simple rule, as seen in <xref ref="solution-exceptions"/>.  For
-      instance, two equations in two unknowns may correspond to
-      parallel lines so that the set of equations has no solutions.
-      It may also happen that a set of three equations in two unknowns
-      has a single solution.  However, it seems safe to think that the
-      more equations we have, the smaller the set of solutions will
-      be.
+      Wajar jika kita bertanya apakah jumlah solusi bergantung pada
+      apakah jumlah persamaan lebih kecil daripada, sama dengan, atau
+      lebih besar daripada jumlah peubah tak diketahui. Tentu saja,
+      salah satu contoh dalam kegiatan tersebut menunjukkan bahwa
+      terdapat pengecualian terhadap kaidah sederhana ini, sebagaimana
+      terlihat pada <xref ref="solution-exceptions"/>. Misalnya, dua
+      persamaan dalam dua peubah tak diketahui dapat bersesuaian dengan
+      garis-garis sejajar sehingga himpunan persamaan tersebut tidak
+      memiliki solusi. Dapat pula terjadi bahwa himpunan tiga persamaan
+      dalam dua peubah tak diketahui memiliki satu solusi. Namun,
+      tampaknya aman untuk beranggapan bahwa semakin banyak persamaan
+      yang kita miliki, semakin kecil himpunan solusinya.
     </p>
 
     <figure xml:id="solution-exceptions">
       <caption>
-	A set of two equations in two unknowns can have no solutions,
-	and a set of three equations can have one solution.
+	Himpunan dua persamaan dalam dua peubah tak diketahui dapat
+	tidak memiliki solusi, sedangkan himpunan tiga persamaan dapat
+	memiliki satu solusi.
       </caption>
       <sidebyside widths="40% 40%" margins="8% 8%">
 	<image>
-          <shortdescription>Two parallel lines</shortdescription>
+          <shortdescription>Dua garis sejajar</shortdescription>
           <description>
-            <p>Two parallel lines are shown, which demonstrates the
-            fact that a set of two equations in two unknowns may have
-            no solutions.</p>
+            <p>Ditampilkan dua garis sejajar, yang memperlihatkan bahwa
+            himpunan dua persamaan dalam dua peubah tak diketahui dapat
+            tidak memiliki solusi.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-intro-parallel-2">
@@ -428,13 +446,13 @@
         </image>
 	<image>
           <shortdescription>
-            Three lines that intersect in a single point.
+            Tiga garis yang berpotongan di satu titik.
           </shortdescription>
           <description>
-            <p>Three lines are shown in the two dimensional plane and
-            intersect in a single point.  This demonstrates that a set
-            of three equations in two unknowns may have exactly one
-            solution.</p>
+            <p>Ditampilkan tiga garis pada bidang dua dimensi yang
+            berpotongan di satu titik. Hal ini memperlihatkan bahwa
+            himpunan tiga persamaan dalam dua peubah tak diketahui dapat
+            memiliki tepat satu solusi.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-intro-coincident">
@@ -446,32 +464,32 @@
     </figure>
     
     <p>
-      Let's also consider some examples of equations having three
-      unknowns, which we call <m>x</m>, <m>y</m>, and <m>z</m>.  Just as
-      solutions to linear equations in two unknowns formed straight
-      lines, solutions to linear equations in three
-      unknowns form planes.
+      Mari kita pelajari juga beberapa contoh persamaan yang memiliki
+      tiga peubah tak diketahui, yang kita sebut <m>x</m>, <m>y</m>,
+      dan <m>z</m>. Sebagaimana solusi persamaan linear dalam dua
+      peubah tak diketahui membentuk garis lurus, solusi persamaan
+      linear dalam tiga peubah tak diketahui membentuk bidang.
     </p>
 
     <p>
-      When we consider an equation in three unknowns graphically, we
-      need to add a third coordinate axis, as shown in
-      <xref ref="fig-coordinates" />.
+      Ketika mempelajari suatu persamaan dalam tiga peubah tak diketahui
+      secara grafis, kita perlu menambahkan sumbu koordinat ketiga,
+      sebagaimana ditampilkan pada <xref ref="fig-coordinates" />.
     </p>
 
     <figure xml:id = "fig-coordinates">
       <caption>
-	Coordinate systems in two and three dimensions.
+	Sistem koordinat dalam dua dan tiga dimensi.
       </caption>
       <sidebyside widths="40% 40%">
 	<image>
           <shortdescription>
-            A set of two dimensional coordinate axes labelled by x and
-            y.
+            Sepasang sumbu koordinat dua dimensi yang diberi label x
+            dan y.
           </shortdescription>
           <description>
-            <p>A set of two dimensional coordinate axes labelled by x
-            and y.</p>
+            <p>Sepasang sumbu koordinat dua dimensi yang diberi label x
+            dan y.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-cooordinates-2d">
@@ -481,12 +499,12 @@
         </image>
 	<image>
           <shortdescription>
-            A set of three dimensional coordinate axes labelled by x,
-            y, and z.
+            Tiga sumbu koordinat dalam ruang tiga dimensi yang diberi
+            label x, y, dan z.
           </shortdescription>
           <description>
-            <p>A set of three dimensional coordinate axes labelled by x,
-            y, and z.
+            <p>Tiga sumbu koordinat dalam ruang tiga dimensi yang diberi
+            label x, y, dan z.
             </p>
           </description>
           <prefigure xmlns="https://prefigure.org"
@@ -499,27 +517,27 @@
     </figure>
 
     <p>
-      As shown in <xref ref="fig-plane-z0" />,
-      a linear equation in two unknowns, such as <m>y=0</m>, is a
-      line while a linear equation in three unknowns, such as
-      <m>z=0</m>, is a plane.
+      Sebagaimana ditampilkan pada <xref ref="fig-plane-z0" />,
+      persamaan linear dalam dua peubah tak diketahui, seperti
+      <m>y=0</m>, merupakan garis, sedangkan persamaan linear dalam tiga
+      peubah tak diketahui, seperti <m>z=0</m>, merupakan bidang.
     </p>
 
     <figure xml:id = "fig-plane-z0">
       <caption>
-	The solutions to the equation <m>y=0</m> in two dimensions and
-	<m>z=0</m> in three.
+	Solusi persamaan <m>y=0</m> dalam dua dimensi dan
+	<m>z=0</m> dalam tiga dimensi.
       </caption>
       <sidebyside widths="40% 40%">
 
 	<image>
           <shortdescription>
-            The solution to the equation y equals zero
-            in two dimensions
+            Solusi persamaan y sama dengan nol
+            dalam dua dimensi
           </shortdescription>
           <description>
-            <p>The solution to the equation <m>y=0</m> in two
-            dimensions consists of the <m>x</m>-axis.
+            <p>Solusi persamaan <m>y=0</m> dalam dua dimensi
+            terdiri atas sumbu <m>x</m>.
             </p>
           </description>
           <prefigure xmlns="https://prefigure.org"
@@ -530,12 +548,12 @@
 
 	<image>
           <shortdescription>
-            The solution to the equation z equals zero in three
-            dimensions.
+            Solusi persamaan z sama dengan nol dalam tiga
+            dimensi.
           </shortdescription>
           <description>
-            <p>The solution to the equation <m>z=0</m> in three
-            dimensions consists of the <m>xy</m>-plane.
+            <p>Solusi persamaan <m>z=0</m> dalam tiga dimensi
+            terdiri atas bidang <m>xy</m>.
             </p>
           </description>
           <prefigure xmlns="https://prefigure.org"
@@ -548,26 +566,25 @@
     </figure>
 
     <p>
-      In three unknowns, the set of solutions to one linear
-      equation forms a plane.  The set of solutions to a pair of
-      linear equations is seen graphically as the
-      intersection of the two planes.  As in <xref
-      ref="fig-two-planes" />, we typically expect this intersection
-      to be a line.
+      Dalam tiga peubah tak diketahui, himpunan solusi satu persamaan
+      linear membentuk bidang. Himpunan solusi sepasang persamaan
+      linear terlihat secara grafis sebagai perpotongan kedua bidang.
+      Seperti pada <xref ref="fig-two-planes" />, kita biasanya
+      mengharapkan perpotongan ini berupa garis.
     </p>
 
     <figure xml:id="fig-two-planes">
       <caption>
-	A single plane and the intersection of two planes.
+	Satu bidang dan perpotongan dua bidang.
       </caption>
       <sidebyside widths="50% 50%">
 	<image>
           <shortdescription>
-            A single plane in three dimensions.
+            Satu bidang dalam tiga dimensi.
           </shortdescription>
           <description>
-            <p>The solutions to one equation in three unknowns form a
-            plane.</p>
+            <p>Solusi satu persamaan dalam tiga peubah tak diketahui
+            membentuk bidang.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-plane-simple">
@@ -576,12 +593,12 @@
         </image>
 	<image>
           <shortdescription>
-            Two planes intersecting in a line.
+            Dua bidang yang berpotongan pada satu garis.
           </shortdescription>
           <description>
-            <p>The set of solutions to two equations in three unknowns
-            is represented by a pair of planes that intersect in a
-            single line.</p>
+            <p>Himpunan solusi dua persamaan dalam tiga peubah tak
+            diketahui direpresentasikan oleh sepasang bidang yang
+            berpotongan pada satu garis.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-plane-int-1">
@@ -592,27 +609,27 @@
     </figure>
 
     <p>
-      When we add a third equation, we are looking for the
-      intersection of three planes, which we expect to form a point,
-      as in the left of <xref ref="fig-three-planes" />.  However, in
-      certain special cases, it may happen that there are no
-      solutions, as seen on the right.
+      Ketika kita menambahkan persamaan ketiga, kita mencari
+      perpotongan tiga bidang, yang kita harapkan membentuk satu titik,
+      seperti di sebelah kiri <xref ref="fig-three-planes" />. Namun,
+      dalam kasus khusus tertentu, mungkin saja tidak ada solusi,
+      seperti yang terlihat di sebelah kanan.
     </p>
 
     <figure xml:id="fig-three-planes">
       <caption>
-	Two examples showing the intersections of three planes.
+	Dua contoh yang menampilkan perpotongan tiga bidang.
       </caption>
       <sidebyside widths="50% 50%">
 	<image>
           <shortdescription>
-            Three planes that intersect in a single point.
+            Tiga bidang yang berpotongan di satu titik.
           </shortdescription>
           <description>
             <p>
-              This set of solutions to three equations in three unknowns
-              is represented by three planes that intersect in a single
-              point.
+              Himpunan solusi tiga persamaan dalam tiga peubah tak
+              diketahui ini direpresentasikan oleh tiga bidang yang
+              berpotongan di satu titik.
             </p>
           </description>
           <prefigure xmlns="https://prefigure.org"
@@ -622,13 +639,15 @@
         </image>
 	<image>
           <shortdescription>
-            Three planes that do not intersect in any common points.
+            Tiga bidang yang tidak berpotongan di titik bersama
+            mana pun.
           </shortdescription>
           <description>
-            <p>This set of three equations in three unknowns is
-            represented by three planes that have no common points of
-            intersection.  This demonstrates that a set of three
-            equations in three unknowns may have no solutions.</p>
+            <p>Himpunan tiga persamaan dalam tiga peubah tak diketahui
+            ini direpresentasikan oleh tiga bidang yang tidak memiliki
+            titik potong bersama. Hal ini memperlihatkan bahwa
+            himpunan tiga persamaan dalam tiga peubah tak diketahui
+            dapat tidak memiliki solusi.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-plane-int-3">
@@ -640,104 +659,107 @@
 
     <activity>
       <statement>
-      <p> This activity considers sets of equations having three
-      unknowns.  In this case, we know that the solutions of a single
-      equation form a plane.  If it helps with visualization, consider
-      using <m>3\times5</m>-inch index cards to represent planes.
+      <p> Kegiatan ini mempelajari himpunan persamaan yang memiliki
+      tiga peubah tak diketahui. Dalam kasus ini, kita mengetahui bahwa
+      solusi satu persamaan membentuk bidang. Jika membantu visualisasi,
+      pertimbangkan untuk menggunakan kartu indeks berukuran
+      <m>3\times5</m> inci sebagai representasi bidang.
       <ol marker="a.">
 	<li> <p>
-	  Is it possible that there are no solutions to two linear
-	  equations in three unknowns?  Either sketch
-	  an example or state a reason why it can't happen.
+	  Mungkinkah dua persamaan linear dalam tiga peubah tak
+	  diketahui tidak memiliki solusi? Buatlah sketsa contoh atau
+	  nyatakan alasan mengapa hal itu tidak mungkin terjadi.
 	</p> </li>
 
 	<li> <p>
-	  Is it possible that there is exactly one solution to 
-	  two linear equations in three unknowns?  Either
-	  sketch an example or state a reason why it can't happen.
+	  Mungkinkah terdapat tepat satu solusi untuk dua persamaan
+	  linear dalam tiga peubah tak diketahui? Buatlah sketsa contoh
+	  atau nyatakan alasan mengapa hal itu tidak mungkin terjadi.
 	</p> </li>
 
-	<li> <p> Is it possible that the solutions to
-	  four equations in three unknowns form a line?  Either sketch 
-	  an example or state a reason why it can't happen.
+	<li> <p> Mungkinkah solusi empat persamaan dalam tiga peubah tak
+	  diketahui membentuk garis? Buatlah sketsa contoh atau nyatakan
+	  alasan mengapa hal itu tidak mungkin terjadi.
 	</p> </li>
 
 	<li> <p>
-	  What would you usually expect for the set of solutions to
-	  four equations in three unknowns?
+	  Apa yang biasanya Anda harapkan mengenai himpunan solusi
+	  empat persamaan dalam tiga peubah tak diketahui?
 	</p> </li>
 
-	<li> <p> Suppose we have a set of 500 linear equations in 10
-	unknowns.  Which of the
+	<li> <p> Misalkan kita memiliki himpunan 500 persamaan linear
+	dalam 10 peubah tak diketahui. Manakah di antara
 	<xref ref="solution-possibilities" text="custom">
-	  three possibilities
+	  ketiga kemungkinan
 	</xref>
-	would you expect to hold?
+	yang Anda perkirakan akan berlaku?
 	</p></li>
 
-	<li> <p> Suppose we have a set of 10 linear equations in 500
-	unknowns.  Which of the three possibilities would you expect
-	to hold?
+	<li> <p> Misalkan kita memiliki himpunan 10 persamaan linear
+	dalam 500 peubah tak diketahui. Manakah di antara ketiga
+	kemungkinan yang Anda perkirakan akan berlaku?
 	</p></li>
 
       </ol></p>
       </statement>
       <answer>
 	<p><ol marker="a.">
-	  <li> <p> Yes. </p></li>
-	  <li> <p> No. </p></li>
-	  <li> <p> Yes. </p></li>
-	  <li> <p> We would expect there to be no solutions. </p></li>
-	  <li> <p> We would expect there to be no solutions. </p></li>
-	  <li> <p> We would expect there to be infinitely many
-	  solutions. </p></li>
+	  <li> <p> Ya. </p></li>
+	  <li> <p> Tidak. </p></li>
+	  <li> <p> Ya. </p></li>
+	  <li> <p> Kita memperkirakan bahwa tidak akan ada solusi. </p></li>
+	  <li> <p> Kita memperkirakan bahwa tidak akan ada solusi. </p></li>
+	  <li> <p> Kita memperkirakan bahwa akan terdapat tak berhingga
+	  banyak solusi. </p></li>
 	</ol></p>
       </answer>
       <solution>
 	<p><ol marker="a.">
 	  <li>
-	    <p> Yes, it is possible if the two planes are parallel to
-	    one another.
+	    <p> Ya, hal itu mungkin jika kedua bidang sejajar satu
+	    sama lain.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      No, this is not possible.  Two planes will either
-	      intersect in a line, if they are not parallel, or not
-	      intersect at all, if they are parallel.
+	      Tidak, hal ini tidak mungkin. Dua bidang akan berpotongan
+	      pada satu garis jika keduanya tidak sejajar, atau sama
+	      sekali tidak berpotongan jika keduanya sejajar.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      Yes, it is possible that four planes intersect in a
-	      line.  One may sketch four planes that intersect in,
-	      say, the <m>z</m>-axis.   
+	      Ya, mungkin saja empat bidang berpotongan pada satu
+	      garis. Kita dapat membuat sketsa empat bidang yang
+	      berpotongan, misalnya, pada sumbu <m>z</m>.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      In general, we would expect there to be no solutions to
-	      four equations in three unknowns because there are more
-	      equations than unknowns.
+	      Secara umum, kita memperkirakan bahwa empat persamaan
+	      dalam tiga peubah tak diketahui tidak memiliki solusi
+	      karena jumlah persamaannya lebih banyak daripada jumlah
+	      peubah tak diketahuinya.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      Since there are more equations than unknowns, we would
-	      expect there to be no solutions.  We cannot guarantee
-	      this, however.
+	      Karena jumlah persamaan lebih banyak daripada jumlah
+	      peubah tak diketahui, kita memperkirakan bahwa tidak akan
+	      ada solusi. Namun, kita tidak dapat menjaminnya.
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      Since there are fewer equations than unknowns, we would
-	      expect there to be infinitely many solutions.  We cannot
-	      guarantee this, however.
+	      Karena jumlah persamaan lebih sedikit daripada jumlah
+	      peubah tak diketahui, kita memperkirakan bahwa akan
+	      terdapat tak berhingga banyak solusi. Namun, kita tidak
+	      dapat menjaminnya.
 	    </p>
 	  </li>
 	</ol></p>
@@ -750,61 +772,61 @@
 
   <subsection>
     <title>
-      Systems of linear equations
+      Sistem persamaan linear
     </title>
 
     <p>
-      Now that we have seen some simple examples, let's agree on some
-      terminology to help us think more precisely about sets of
-      equations. 
+      Setelah melihat beberapa contoh sederhana, mari kita menyepakati
+      beberapa istilah yang akan membantu kita berpikir secara lebih
+      tepat tentang himpunan persamaan.
     </p>
 
     <p>
-      First, we considered a linear equation having the form
-      <md> y = 2x - 1</md>.  It will be convenient for us to rewrite
-      this so that all the unknowns are on one side of the equation:
+      Pertama, kita mempelajari persamaan linear yang berbentuk
+      <md> y = 2x - 1</md>. Akan lebih mudah jika kita menuliskannya
+      kembali sehingga semua peubah tak diketahui berada di satu sisi
+      persamaan:
       <md> -2x + y = -1</md>.
-      More generally, the equation of a line can always be expressed
-      in the form <md>ax + by = c,</md> which
-      gives us the flexibility to describe
-      all lines.  For 
-      instance, vertical lines, such as <m>x=3</m>, may be represented
-      in this form.
+      Secara lebih umum, persamaan suatu garis selalu dapat dinyatakan
+      dalam bentuk <md>ax + by = c,</md> yang memberi kita
+      keleluasaan untuk mendeskripsikan semua garis. Misalnya, garis
+      vertikal, seperti <m>x=3</m>, dapat direpresentasikan dalam
+      bentuk ini.
     </p>
     <p>
-      Notice that each term on the left is the product of a constant
-      and the first power of an unknown.  In the future, we will want
-      to consider equations having many more unknowns, which we
-      will sometimes
-      denote as <m>x_1, x_2, \ldots, x_n</m>.  This leads to the
-      following definition:
+      Perhatikan bahwa setiap suku di ruas kiri merupakan hasil kali
+      suatu konstanta dengan pangkat pertama suatu peubah tak diketahui.
+      Kelak, kita akan mempelajari persamaan yang memiliki jauh lebih
+      banyak peubah tak diketahui, yang kadang-kadang akan kita
+      lambangkan sebagai <m>x_1, x_2, \ldots, x_n</m>. Hal ini
+      menghasilkan definisi berikut:
     </p>
 
     <definition>
       <statement>
         <p>
-	  <idx> <h> linear equation </h></idx>
-	  A linear equation in the unknowns <m>x_1,x_2,\ldots,x_n</m> may
-	  be written in the form
+	  <idx> <h> persamaan linear </h></idx>
+	  Persamaan linear dalam peubah tak diketahui
+	  <m>x_1,x_2,\ldots,x_n</m> dapat ditulis dalam bentuk
 	  <md>
 	    a_1x_1 + a_2x_2 + \ldots + a_nx_n = b
 	  </md>,
-          where <m>a_1,a_2,\ldots,a_n</m> are real numbers known
-	  as <em>coefficients</em>.  We also say that
-	  <m>x_1,x_2,\ldots,x_n</m> are the <em>variables</em> in the
-	  equation. 
+          dengan <m>a_1,a_2,\ldots,a_n</m> berupa bilangan real yang
+	  disebut <em>koefisien</em>. Kita juga mengatakan bahwa
+	  <m>x_1,x_2,\ldots,x_n</m> merupakan <em>variabel</em> dalam
+	  persamaan tersebut.
         </p>
         <p>
-          By a <term>system of linear equations</term> or a
-          <idx> <h> linear system</h></idx>
-          <term>linear system</term>, we mean a
-          set of linear equations written in a common set of
-          unknowns.
+          Yang dimaksud dengan <term>sistem persamaan linear</term> atau
+          <idx> <h> sistem linear</h></idx>
+          <term>sistem linear</term> adalah
+          himpunan persamaan linear yang ditulis menggunakan kumpulan
+          peubah tak diketahui yang sama.
         </p>
       </statement>
     </definition>
     <p>
-      For instance,
+      Sebagai contoh,
       <md>
 	\begin{alignedat}{4}
 	2x_1 \amp {} + \amp {} 1.2x_2 \amp {}-{} \amp 4x_3 \amp {}={}
@@ -815,29 +837,29 @@
 	1.4 \\
 	\end{alignedat}
       </md>
-      is an example of a linear system.
+      merupakan contoh sistem linear.
     </p>
 
     <definition>
       <statement>
-        <p><idx><h>solution</h></idx>
-        A <term> solution </term> to a linear system is simply 
-        a set of numbers <m>x_1 = s_1, x_2 = s_2, \ldots, x_n=s_n</m>
-        that satisfy all the equations in the system.
+        <p><idx><h>solusi</h></idx>
+        <term> Solusi </term> suatu sistem linear hanyalah
+        sekumpulan bilangan <m>x_1 = s_1, x_2 = s_2, \ldots, x_n=s_n</m>
+        yang memenuhi semua persamaan dalam sistem tersebut.
         </p>
       </statement>
     </definition>
 
     <p>
-      For instance, we earlier considered the linear system
+      Sebagai contoh, sebelumnya kita mempelajari sistem linear
       <md>
 	\begin{alignedat}{3}
 	-x \amp {}+{} \amp y \amp {} = {} \amp 1 \\
 	-2x \amp {}+{} \amp y \amp {} = {} \amp -1. \\
 	\end{alignedat}
       </md>
-      To check that <m>(x,y) = (2,3)</m> is a solution, we verify that the
-      following equations are true.
+      Untuk memeriksa bahwa <m>(x,y) = (2,3)</m> merupakan solusi,
+      kita memverifikasi bahwa persamaan-persamaan berikut benar.
       <md>
 	\begin{alignedat}{3}
 	-2 \amp {}+{} \amp 3 \amp {} = {} \amp 1 \\
@@ -849,21 +871,21 @@
     <definition>
       <statement>
         <p>
-	  <idx><h> solution space</h> </idx>
-	  We call the set of all solutions the <term> solution space
-          </term> of the linear system.
+	  <idx><h> ruang solusi</h> </idx>
+	  Kita menyebut himpunan semua solusi sebagai <term>ruang solusi
+          </term> dari sistem linear tersebut.
         </p>
       </statement>
     </definition>
 
     <activity>
-      <title> Linear equations and their solutions </title>
+      <title> Persamaan linear dan solusinya </title>
       <statement>
       <p>
 	<ol marker="a.">
 	  <li><p>
-	    Which of the following equations are linear?  Please provide
-	    a justification for your response.
+	    Manakah di antara persamaan-persamaan berikut yang linear?
+	    Berikan alasan untuk jawaban Anda.
 	    <ol marker="1.">
 	      <li> <p><md> 2x + xy -3y^2 = 2 </md>. </p></li>
 	      <li> <p><md> -2x_1 + 3x_2 +4x_3 - x_5 = 0 </md>. </p></li>
@@ -871,7 +893,7 @@
 	    </ol>
 	  </p></li>
       
-	  <li><p> Consider the system of linear equations:
+	  <li><p> Perhatikan sistem persamaan linear:
 	  <md>
 	    \begin{alignedat}{4}
 	    x \amp {}+{} \amp y \amp \amp \amp {}={}
@@ -883,12 +905,12 @@
 	    \end{alignedat}
 	  </md>
 	  <ol marker="1.">
-	    <li> <p>Is <m>(x,y,z) = (1,2,0)</m> a solution? </p></li>
-	    <li> <p>Is <m>(x,y,z) = (-2,1,0)</m> a solution?</p> </li>
-	    <li> <p>Is <m>(x,y,z) = (0,-3,1)</m> a solution? </p></li>
-	    <li> <p>Can you find a solution in which <m> y = 0</m>? </p></li>
-	    <li> <p>Do you think there are other solutions? Please explain
-	    your response.</p> </li>
+	    <li> <p>Apakah <m>(x,y,z) = (1,2,0)</m> merupakan solusi? </p></li>
+	    <li> <p>Apakah <m>(x,y,z) = (-2,1,0)</m> merupakan solusi?</p> </li>
+	    <li> <p>Apakah <m>(x,y,z) = (0,-3,1)</m> merupakan solusi? </p></li>
+	    <li> <p>Dapatkah Anda menemukan solusi dengan <m> y = 0</m>? </p></li>
+	    <li> <p>Menurut Anda, apakah terdapat solusi lain? Jelaskan
+	    jawaban Anda.</p> </li>
 	  </ol>
 	  </p></li>
 	</ol>
@@ -897,25 +919,25 @@
 
       <answer>
 	<p><ol marker="a.">
-	  <li><p> There are two linear equations in this list.
+	  <li><p> Dalam daftar ini terdapat dua persamaan linear.
 	    <ol marker="1.">
-	      <li><p> This is not a linear equation. </p></li>
-	      <li><p> This is a linear equation. </p></li>
-	      <li><p> This is a linear equation. </p></li>
+	      <li><p> Ini bukan persamaan linear. </p></li>
+	      <li><p> Ini merupakan persamaan linear. </p></li>
+	      <li><p> Ini merupakan persamaan linear. </p></li>
 	    </ol>
 	  </p>
 	  </li>
 
-	  <li><p> We will see that the system of linear equations has
-	  infinitely many solutions.
+	  <li><p> Kita akan melihat bahwa sistem persamaan linear
+	  tersebut memiliki tak berhingga banyak solusi.
 	    <ol marker="1.">
-	      <li><p> This is a solution. </p></li>
-	      <li><p> This is a not solution. </p></li>
-	      <li><p> This is a not solution. </p></li>
-	      <li><p> Yes, <m>(x,y,z) = (3,0,-2)</m> is a
-	      solution. </p></li>
-	      <li><p> Yes, because there should be infinitely many
-	      solutions. </p></li>
+	      <li><p> Ini merupakan solusi. </p></li>
+	      <li><p> Ini bukan solusi. </p></li>
+	      <li><p> Ini bukan solusi. </p></li>
+	      <li><p> Ya, <m>(x,y,z) = (3,0,-2)</m> merupakan
+	      solusi. </p></li>
+	      <li><p> Ya, karena seharusnya terdapat tak berhingga
+	      banyak solusi. </p></li>
 	    </ol>
 	  </p></li>
 	</ol>
@@ -923,43 +945,43 @@
       </answer>
       <solution>
 	<p><ol marker="a.">
-	  <li><p> There are two linear equations in this list.
+	  <li><p> Dalam daftar ini terdapat dua persamaan linear.
 	    <ol marker="1.">
 	      <li><p>
-		This is not a linear equation due to the presence of
-		<m>y^2</m> in the third term on the left.
+		Ini bukan persamaan linear karena terdapat <m>y^2</m>
+		pada suku ketiga di ruas kiri.
 	      </p></li>
 
 	      <li><p>
-		This is a linear equation.
+		Ini merupakan persamaan linear.
 	      </p></li>
 
 	      <li><p>
-		This is a linear equation since it can be rewritten in
-		the form <m>x + 4y - 3z = 0</m>.
+		Ini merupakan persamaan linear karena dapat ditulis kembali
+		dalam bentuk <m>x + 4y - 3z = 0</m>.
 	      </p></li>
 	    </ol>
 	  </p>
 	  </li>
 
-	  <li><p> We will see that the system of linear equations has
-	  infinitely many solutions. 
+	  <li><p> Kita akan melihat bahwa sistem persamaan linear
+	  tersebut memiliki tak berhingga banyak solusi.
 	    <ol marker="1.">
-	      <li><p> Yes, this is a solution since all three
-	      equations are satisfied if we set <m>x=1</m>,
-	      <m>y=2</m>, and <m>z=0</m>.
+	      <li><p> Ya, ini merupakan solusi karena ketiga persamaan
+	      terpenuhi jika kita menetapkan <m>x=1</m>,
+	      <m>y=2</m>, dan <m>z=0</m>.
 	      </p></li>
 
-	      <li><p> No, this is not a solution since the first
-	      equation is not satisfied if <m>x=-2</m> and
+	      <li><p> Tidak, ini bukan solusi karena persamaan pertama
+	      tidak terpenuhi jika <m>x=-2</m> dan
 	      <m>y=1</m>.
 	      </p></li>
 
-	      <li><p> This is also not a solution.
+	      <li><p> Ini juga bukan solusi.
 	      </p></li>
 
-	      <li><p> If <m>y=0</m>, then we arrive at the system of
-	      three linear equations:
+	      <li><p> Jika <m>y=0</m>, kita memperoleh sistem tiga
+	      persamaan linear:
 	      <md>
 		\begin{alignedat}{4}
 		x \amp \amp \amp {}={}
@@ -970,14 +992,16 @@
 		4. \\
 		\end{alignedat}
 	      </md>
-	      We have a solution when <m>x=3</m> and <m>z=-2</m>.
-	      Therefore, <m>(x,y,z)=(3,0,-2)</m> is a solution to the
-	      original system of equations.
+	      Kita memperoleh solusi ketika <m>x=3</m> dan
+	      <m>z=-2</m>. Oleh karena itu,
+	      <m>(x,y,z)=(3,0,-2)</m> merupakan solusi sistem
+	      persamaan semula.
 	      </p></li>
 
-	      <li><p> Since we have found more than one solution to the system
-	      of equations, we should expect that there are infinitely
-	      many.  Therefore, there should be many other solutions.
+	      <li><p> Karena kita telah menemukan lebih dari satu solusi
+	      sistem persamaan tersebut, kita seharusnya memperkirakan
+	      bahwa terdapat tak berhingga banyak solusi. Oleh karena
+	      itu, semestinya terdapat banyak solusi lain.
 	      </p></li>
 	    </ol>
 	  </p></li>
@@ -992,36 +1016,36 @@
   
   <subsection>
     <title>
-      Summary
+      Ringkasan
     </title>
 
-    <p> The point of this section is to build some intuition about the
-    behavior of solutions to linear systems through consideration of
-    some simple examples.  We will develop a deeper and more precise
-    understanding of these phenomena in our future explorations.
+    <p> Tujuan bagian ini adalah membangun intuisi mengenai perilaku
+    solusi sistem linear dengan mempelajari beberapa contoh sederhana.
+    Dalam penelusuran selanjutnya, kita akan mengembangkan pemahaman
+    yang lebih mendalam dan lebih tepat mengenai fenomena-fenomena ini.
     </p>
     <p><ul>
       <li><p>
-	A linear equation is one that may be written in the form
+	Persamaan linear adalah persamaan yang dapat ditulis dalam bentuk
 	<md>
 	  a_1x_1 + a_2x_2 + \ldots + a_nx_n = b
 	  </md>.
       </p></li>
 
-      <li><p> A linear system is a set of linear equations and
-      a solution is a set of values assigned to the unknowns
-      that make each equation true.
+      <li><p> Sistem linear merupakan himpunan persamaan linear, dan
+      solusi merupakan sekumpulan nilai yang diberikan kepada peubah
+      tak diketahui sehingga setiap persamaan bernilai benar.
       </p></li>
 
       <li> <p>
-	We came to expect that a linear system has either
-	infinitely many solutions, exactly one solution, or no
-	solutions.
+	Kita sampai pada perkiraan bahwa suatu sistem linear memiliki
+	tak berhingga banyak solusi, tepat satu solusi, atau tidak
+	memiliki solusi.
       </p></li>
 
       <li> <p>
-	When we add more equations to a system, the solution space
-	usually seems to become smaller.
+	Ketika kita menambahkan lebih banyak persamaan ke dalam suatu
+	sistem, ruang solusinya biasanya tampak semakin kecil.
       </p></li>
     </ul></p>
 
@@ -1030,4 +1054,3 @@
   <xi:include href="exercises/exercises1-1.xml"/>
 
 </section>
-

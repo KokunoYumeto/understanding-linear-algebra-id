@@ -1,0 +1,70 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-basis-revenue-elements-b-figure" speech2="Dua komponen pertama vektor basis kedua bernilai satu dan dua komponen terakhirnya bernilai negatif satu">
+      <grouped>pf-ex-basis-revenue-elements-b-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-basis-revenue-elements-b-axes</active>
+        <active>pf-ex-basis-revenue-elements-b-data</active>
+      </children>
+      <components>
+        <active>pf-ex-basis-revenue-elements-b-axes</active>
+        <active>pf-ex-basis-revenue-elements-b-data</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-basis-revenue-elements-b-axes" speech2="Sepasang sumbu">
+      <active>pf-ex-basis-revenue-elements-b-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-basis-revenue-elements-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-basis-revenue-elements-b-data" speech2="Komponen-komponen vektor basis">
+      <grouped>pf-ex-basis-revenue-elements-b-data</grouped>
+      <position>2</position>
+      <children>
+        <active>pf-ex-basis-revenue-elements-b-point-p_0</active>
+        <active>pf-ex-basis-revenue-elements-b-point-p_1</active>
+        <active>pf-ex-basis-revenue-elements-b-point-p_2</active>
+        <active>pf-ex-basis-revenue-elements-b-point-p_3</active>
+      </children>
+      <components>
+        <active>pf-ex-basis-revenue-elements-b-point-p_0</active>
+        <active>pf-ex-basis-revenue-elements-b-point-p_1</active>
+        <active>pf-ex-basis-revenue-elements-b-point-p_2</active>
+        <active>pf-ex-basis-revenue-elements-b-point-p_3</active>
+      </components>
+      <parents>
+        <grouped>pf-ex-basis-revenue-elements-b-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-basis-revenue-elements-b-point-p_0" speech2="Titik dengan koordinat x 1.0 dan y 1.0">
+      <active>pf-ex-basis-revenue-elements-b-point-p_0</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-basis-revenue-elements-b-data</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-basis-revenue-elements-b-point-p_1" speech2="Titik dengan koordinat x 2.0 dan y 1.0">
+      <active>pf-ex-basis-revenue-elements-b-point-p_1</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-basis-revenue-elements-b-data</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-basis-revenue-elements-b-point-p_2" speech2="Titik dengan koordinat x 3.0 dan y -1.0">
+      <active>pf-ex-basis-revenue-elements-b-point-p_2</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-basis-revenue-elements-b-data</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-basis-revenue-elements-b-point-p_3" speech2="Titik dengan koordinat x 4.0 dan y -1.0">
+      <active>pf-ex-basis-revenue-elements-b-point-p_3</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex-basis-revenue-elements-b-data</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

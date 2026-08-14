@@ -31,19 +31,19 @@
     </vector>
   </coordinates>
 
-  <annotations text="A vector b is the sum of b hat, the orthogonal projection onto the line L, and b perp, the orthogonal projection onto the orthogonal complement of L">
-    <annotation ref="grid" text="The coordinate grid and axes">
+  <annotations text="Vektor b adalah jumlah b topi, yaitu proyeksi ortogonal pada garis L, dan b tegak lurus, yaitu proyeksi ortogonal pada komplemen ortogonal L">
+    <annotation ref="grid" text="Kisi dan sumbu koordinat">
       <annotation ref="axes"/>
     </annotation>
-    <annotation ref="b" text="The vector b"/>
-    <annotation ref="bhat" text="The vector b hat is the orthogonal projection of b onto L">
-      <annotation ref="L" text="The line L">
+    <annotation ref="b" text="Vektor b"/>
+    <annotation ref="bhat" text="Vektor b topi adalah proyeksi ortogonal b pada L">
+      <annotation ref="L" text="Garis L">
         <annotation ref="L-label"/>
       </annotation>
     </annotation>
-    <annotation ref="bperp" text="The vector b perp is the orthogonal projection of b onto the orthogonal complement of L">
-      <annotation ref="L-perp" text="The orthogonal complement of L">
-        <annotation ref="l-perp-label"/>
+    <annotation ref="bperp" text="Vektor b tegak lurus adalah proyeksi ortogonal b pada komplemen ortogonal L">
+      <annotation ref="L-perp" text="Komplemen ortogonal L">
+        <annotation ref="L-perp-label"/>
       </annotation>
     </annotation>
   </annotations>

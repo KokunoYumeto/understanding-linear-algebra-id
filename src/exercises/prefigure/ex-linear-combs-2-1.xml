@@ -36,19 +36,19 @@
       <m>v</m>
     </point>
   </coordinates>
-  <annotations text="Linear combinations of two vectors v and w">
+  <annotations text="Kombinasi linear dari dua vektor v dan w">
     <annotation ref="combs"
-                 text="The vectors v and w and the skewed grid formed by their linear combinations">
-      <annotation ref="v" text="The vector v"/>
-      <annotation ref="w" text="The vector w"/>
-      <annotation ref="grid" text="The grid formed by their linear combinations"/>
+                 text="Vektor v dan w serta kisi miring yang dibentuk oleh kombinasi linear keduanya">
+      <annotation ref="v" text="Vektor v"/>
+      <annotation ref="w" text="Vektor w"/>
+      <annotation ref="grid" text="Kisi yang dibentuk oleh kombinasi linear keduanya"/>
     </annotation>
-    <annotation ref="p" text="The point p"/>
-    <annotation ref="q" text="The point q"/>
-    <annotation ref="r" text="The point r"/>
-    <annotation ref="s" text="The point s"/>
-    <annotation ref="t" text="The point t"/>
-    <annotation ref="u" text="The point u"/>
-    <annotation ref="v-point" text="The point v"/>
+    <annotation ref="p" text="Titik p"/>
+    <annotation ref="q" text="Titik q"/>
+    <annotation ref="r" text="Titik r"/>
+    <annotation ref="s" text="Titik s"/>
+    <annotation ref="t" text="Titik t"/>
+    <annotation ref="u" text="Titik u"/>
+    <annotation ref="v-point" text="Titik v"/>
   </annotations>
 </diagram>

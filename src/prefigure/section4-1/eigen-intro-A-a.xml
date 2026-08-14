@@ -20,15 +20,15 @@
     </vector>
   </coordinates>
 
-  <annotations text="The unit square in the coordinate system defined by the eigenvectors.">
-    <annotation ref="axes" text="The standard set of axes"/>
+  <annotations text="Persegi satuan dalam sistem koordinat yang didefinisikan oleh vektor-vektor eigen">
+    <annotation ref="axes" text="Sumbu koordinat standar"/>
     <annotation ref="group"
-                text="The coordinate system defined by the eigenvectors">
-      <annotation ref="v1" text="The vector v one"/>
-      <annotation ref="v2" text="The vector v two"/>
-      <annotation ref="grid" text="The grid of linear combinations of v one and v two"/>
+                text="Sistem koordinat yang didefinisikan oleh vektor-vektor eigen">
+      <annotation ref="v1" text="Vektor v satu"/>
+      <annotation ref="v2" text="Vektor v dua"/>
+      <annotation ref="grid" text="Kisi kombinasi linear v satu dan v dua"/>
     </annotation>
     <annotation ref="square"
-                text="The unit square in this coordinate system"/>
+                text="Persegi satuan dalam sistem koordinat ini"/>
   </annotations>
 </diagram>

@@ -23,14 +23,14 @@
       <m>\xvec</m>
     </vector>
   </coordinates>
-  <annotations text="Four vectors, u, v, w, and x">
+  <annotations text="Empat vektor, u, v, w, dan x">
     <annotation ref="u"
-                text="The vector u"/>
+                text="Vektor u"/>
     <annotation ref="v"
-                text="The vector v"/>
+                text="Vektor v"/>
     <annotation ref="w"
-                text="The vector w"/>
+                text="Vektor w"/>
     <annotation ref="x"
-                text="The vector x"/>
+                text="Vektor x"/>
   </annotations>
 </diagram>

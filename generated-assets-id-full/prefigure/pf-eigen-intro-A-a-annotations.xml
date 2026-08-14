@@ -1,0 +1,70 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-eigen-intro-A-a-figure" speech2="Persegi satuan dalam sistem koordinat yang didefinisikan oleh vektor-vektor eigen">
+      <grouped>pf-eigen-intro-A-a-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-eigen-intro-A-a-axes</active>
+        <active>pf-eigen-intro-A-a-group</active>
+        <active>pf-eigen-intro-A-a-square</active>
+      </children>
+      <components>
+        <active>pf-eigen-intro-A-a-axes</active>
+        <active>pf-eigen-intro-A-a-group</active>
+        <active>pf-eigen-intro-A-a-square</active>
+      </components>
+    </annotation>
+    <annotation id="pf-eigen-intro-A-a-axes" speech2="Sumbu koordinat standar">
+      <active>pf-eigen-intro-A-a-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-eigen-intro-A-a-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-eigen-intro-A-a-group" speech2="Sistem koordinat yang didefinisikan oleh vektor-vektor eigen">
+      <grouped>pf-eigen-intro-A-a-group</grouped>
+      <position>2</position>
+      <children>
+        <active>pf-eigen-intro-A-a-v1</active>
+        <active>pf-eigen-intro-A-a-v2</active>
+        <active>pf-eigen-intro-A-a-grid</active>
+      </children>
+      <components>
+        <active>pf-eigen-intro-A-a-v1</active>
+        <active>pf-eigen-intro-A-a-v2</active>
+        <active>pf-eigen-intro-A-a-grid</active>
+      </components>
+      <parents>
+        <grouped>pf-eigen-intro-A-a-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-eigen-intro-A-a-v1" speech2="Vektor v satu">
+      <active>pf-eigen-intro-A-a-v1</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-eigen-intro-A-a-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-eigen-intro-A-a-v2" speech2="Vektor v dua">
+      <active>pf-eigen-intro-A-a-v2</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-eigen-intro-A-a-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-eigen-intro-A-a-grid" speech2="Kisi kombinasi linear v satu dan v dua">
+      <active>pf-eigen-intro-A-a-grid</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-eigen-intro-A-a-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-eigen-intro-A-a-square" speech2="Persegi satuan dalam sistem koordinat ini">
+      <active>pf-eigen-intro-A-a-square</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-eigen-intro-A-a-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

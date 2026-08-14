@@ -21,21 +21,21 @@
     </transform>
   </coordinates>
 
-  <annotations text="The parallelogram representing the sum of two vectors v and w rotated by 45 degrees by the matrix transformation T">
+  <annotations text="Jajar genjang yang merepresentasikan jumlah dua vektor v dan w setelah dirotasi sebesar 45 derajat oleh transformasi matriks T">
     <annotation ref="group"
-                text="The parallelogram formed by T of v and T of w">
+                text="Jajar genjang yang dibentuk oleh T dari v dan T dari w">
       <annotation ref="v-sides"
-                  text="Opposite sides of the parallelogram formed by T of v">
+                  text="Sisi-sisi berhadapan dari jajar genjang yang dibentuk oleh T dari v">
         <annotation ref="v"/>
         <annotation ref="v-trans"/>
       </annotation>
       <annotation ref="w-sides"
-                  text="Opposite sides of the parallelogram formed by T of w">
+                  text="Sisi-sisi berhadapan dari jajar genjang yang dibentuk oleh T dari w">
         <annotation ref="w"/>
         <annotation ref="w-trans"/>
       </annotation>
     </annotation>
     <annotation ref="sum"
-                text="The sum T of v plus T of w is the diagonal of the parallelogram"/>
+                text="Jumlah T dari v ditambah T dari w merupakan diagonal jajar genjang"/>
   </annotations>
 </diagram>

@@ -4,7 +4,7 @@
 
   <exercise>
     <statement>
-      <p> Consider the matrix and vectors
+      <p> Perhatikan matriks dan vektor berikut:
       <md>
 	A = \left[\begin{array}{rr}
 	8 \amp -10 \\
@@ -14,35 +14,35 @@
 	\vvec_2=\twovec{1}{1}
       </md>.
       <ol marker="a.">
-	<li><p> Show that <m>\vvec_1</m> and
-	<m>\vvec_2</m> are eigenvectors of <m>A</m> and find their
-	associated eigenvalues. </p>
+	<li><p> Tunjukkan bahwa <m>\vvec_1</m> dan
+	<m>\vvec_2</m> merupakan vektor eigen dari <m>A</m>, lalu tentukan
+	nilai eigen yang terkait dengan masing-masing vektor. </p>
 	<sage>
 	  <input>
 	  </input>
 	</sage>
 	</li>
 
-	<li><p> Express the vector <m>\xvec = \twovec{-4}{-1}</m> as a
-	linear combination of <m>\vvec_1</m> and
+	<li><p> Nyatakan vektor <m>\xvec = \twovec{-4}{-1}</m> sebagai
+	kombinasi linear dari <m>\vvec_1</m> dan
 	<m>\vvec_2</m>. </p></li>
 
-	<li><p> Use this expression to compute <m>A\xvec</m>,
-	<m>A^2\xvec</m>, and <m>A^{-1}\xvec</m> as a linear
-	combination of eigenvectors. </p></li>
+	<li><p> Gunakan bentuk tersebut untuk menghitung <m>A\xvec</m>,
+	<m>A^2\xvec</m>, dan <m>A^{-1}\xvec</m> sebagai kombinasi linear
+	dari vektor-vektor eigen. </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> We find that <m>A\vvec_1 = 3\vvec_1</m> and
-	<m>A\vvec_2=-2\vvec_2</m> so the associated eigenvalues are
-	<m>\lambda_1 = 3</m> and <m>\lambda_2=-2</m>. </p></li>
+	<li><p> Kita memperoleh <m>A\vvec_1 = 3\vvec_1</m> dan
+	<m>A\vvec_2=-2\vvec_2</m>, sehingga nilai eigen yang terkait adalah
+	<m>\lambda_1 = 3</m> dan <m>\lambda_2=-2</m>. </p></li>
 
 	<li><p> <m>\xvec=\twovec{-4}{-1} = -3\vvec_1 +
 	2\vvec_2</m>. </p></li>
 
-	<li><p> We find
+	<li><p> Kita memperoleh
 	<md>
 	  \begin{alignedat}{3}
 	  A\xvec\amp{}={}\amp -9\vvec_1 \amp{}-{}\amp 4\vvec_2\\
@@ -55,15 +55,15 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We find that <m>A\vvec_1 = 3\vvec_1</m> and
-	<m>A\vvec_2=-2\vvec_2</m> so the associated eigenvalues are
-	<m>\lambda_1 = 3</m> and <m>\lambda_2=-2</m>. </p></li>
+	<li><p> Kita memperoleh <m>A\vvec_1 = 3\vvec_1</m> dan
+	<m>A\vvec_2=-2\vvec_2</m>, sehingga nilai eigen yang terkait adalah
+	<m>\lambda_1 = 3</m> dan <m>\lambda_2=-2</m>. </p></li>
 
-	<li><p> Setting up an augmented matrix and row reducing shows
-	us that <m>\xvec=\twovec{-4}{-1} = -3\vvec_1 +
+	<li><p> Pembentukan matriks diperbesar dan reduksi baris menunjukkan
+	bahwa <m>\xvec=\twovec{-4}{-1} = -3\vvec_1 +
 	2\vvec_2</m>. </p></li>
 
-	<li><p> We then have
+	<li><p> Selanjutnya, kita memperoleh
 	<md>
 	  \begin{alignedat}{3}
 	  A\xvec\amp{}={}\amp -9\vvec_1 \amp{}-{}\amp 4\vvec_2\\
@@ -79,7 +79,7 @@
 	
   <exercise>
     <statement>
-      <p> Consider the matrix and vectors
+      <p> Perhatikan matriks dan vektor berikut:
       <md>
 	A = \left[\begin{array}{rrr}
 	-5 \amp -2 \amp 2 \\
@@ -91,9 +91,9 @@
 	\vvec_3=\threevec{0}{-1}{-1}
       </md>
       <ol marker="a.">
-	<li><p> Show that the vectors <m>\vvec_1</m>, <m>\vvec_2</m>, and
-	<m>\vvec_3</m> are eigenvectors of <m>A</m> and find their
-	associated eigenvalues.
+	<li><p> Tunjukkan bahwa vektor <m>\vvec_1</m>, <m>\vvec_2</m>, dan
+	<m>\vvec_3</m> merupakan vektor eigen dari <m>A</m>, lalu tentukan
+	nilai eigen yang terkait dengan masing-masing vektor.
       </p>
       <sage>
 	<input>
@@ -101,26 +101,26 @@
       </sage>
 	</li>
 
-	<li><p> Express the vector <m>\xvec = \threevec{0}{-3}{-4}</m>
-	as a linear combination of the eigenvectors. </p></li>
+	<li><p> Nyatakan vektor <m>\xvec = \threevec{0}{-3}{-4}</m>
+	sebagai kombinasi linear dari vektor-vektor eigen tersebut. </p></li>
 
-	<li><p> Use this expression to compute <m>A\xvec</m>,
-	<m>A^2\xvec</m>, and <m>A^{-1}\xvec</m> as a linear
-	combination of eigenvectors. </p></li>
+	<li><p> Gunakan bentuk tersebut untuk menghitung <m>A\xvec</m>,
+	<m>A^2\xvec</m>, dan <m>A^{-1}\xvec</m> sebagai kombinasi linear
+	dari vektor-vektor eigen. </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> We see that <m>A\vvec_1=-3\vvec_1</m>, <m>A\vvec_2 =
-	-2\vvec_2</m>, and <m>A\vvec_3=4\vvec_3</m>.  The associated
-	eigenvalues are <m>\lambda_1 = -3</m>, <m>\lambda_2=-2</m>,
-	and <m>\lambda_3=4</m>. </p></li>
+	<li><p> Kita melihat bahwa <m>A\vvec_1=-3\vvec_1</m>, <m>A\vvec_2 =
+	-2\vvec_2</m>, dan <m>A\vvec_3=4\vvec_3</m>. Nilai eigen yang
+	terkait adalah <m>\lambda_1 = -3</m>, <m>\lambda_2=-2</m>, dan
+	<m>\lambda_3=4</m>. </p></li>
 
 	<li><p>
 	<m>\xvec=2\vvec_1 -\vvec_2+2\vvec_3</m>. </p></li>
 
-	<li><p> We find
+	<li><p> Kita memperoleh
 	<md>
 	  \begin{alignedat}{4}
 	  A\xvec\amp{}={}\amp -6\vvec_1 \amp{}+{}\amp
@@ -136,15 +136,15 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We see that <m>A\vvec_1=-3\vvec_1</m>, <m>A\vvec_2 =
-	-2\vvec_2</m>, and <m>A\vvec_3=4\vvec_3</m>.  The associated
-	eigenvalues are <m>\lambda_1 = -3</m>, <m>\lambda_2=-2</m>,
-	and <m>\lambda_3=4</m>. </p></li>
+	<li><p> Kita melihat bahwa <m>A\vvec_1=-3\vvec_1</m>, <m>A\vvec_2 =
+	-2\vvec_2</m>, dan <m>A\vvec_3=4\vvec_3</m>. Nilai eigen yang
+	terkait adalah <m>\lambda_1 = -3</m>, <m>\lambda_2=-2</m>, dan
+	<m>\lambda_3=4</m>. </p></li>
 
-	<li><p> After forming an augmented matrix, we find
+	<li><p> Setelah membentuk matriks diperbesar, kita memperoleh
 	<m>\xvec=2\vvec_1 -\vvec_2+2\vvec_3</m>. </p></li>
 
-	<li><p> We then have
+	<li><p> Selanjutnya, kita memperoleh
 	<md>
 	  \begin{alignedat}{4}
 	  A\xvec\amp{}={}\amp -6\vvec_1 \amp{}+{}\amp
@@ -164,100 +164,102 @@
 
   <exercise>
     <statement>
-      <p> Suppose that <m>A</m> is an <m>n\times n</m> matrix.
+      <p> Misalkan <m>A</m> adalah matriks <m>n\times n</m>.
       <ol marker="a.">
-	<li><p> Explain why <m>\lambda = 0</m> is an eigenvalue of
-	<m>A</m> if and only if there is a nonzero solution to the
-	homogeneous equation <m>A\xvec = 0</m>. </p></li>
+	<li><p> Jelaskan mengapa <m>\lambda = 0</m> merupakan nilai eigen
+	dari <m>A</m> jika dan hanya jika persamaan homogen
+	<m>A\xvec = 0</m> memiliki solusi tak nol. </p></li>
 
-	<li><p> Explain why <m>A</m> is not invertible
-	if and only if <m>\lambda=0</m> is an eigenvalue.</p></li>
+	<li><p> Jelaskan mengapa <m>A</m> tidak invertibel jika dan hanya
+	jika <m>\lambda=0</m> merupakan nilai eigen.</p></li>
 
-	<li><p> If <m>\vvec</m> is an 
-	eigenvector of <m>A</m> having associated eigenvalue
-	<m>\lambda</m>, explain why <m>\vvec</m> is also an
-	eigenvector of <m>A^2</m> with associated eigenvalue
+	<li><p> Jika <m>\vvec</m> merupakan vektor eigen dari <m>A</m>
+	dengan nilai eigen terkait <m>\lambda</m>, jelaskan mengapa
+	<m>\vvec</m> juga merupakan vektor eigen dari <m>A^2</m> dengan
+	nilai eigen terkait
 	<m>\lambda^2</m>.  </p></li>
 
-	<li><p> If <m>A</m> is invertible and <m>\vvec</m> is
-	eigenvector of <m>A</m> having associated eigenvalue
-	<m>\lambda</m>, explain why <m>\vvec</m> is also an
-	eigenvector of <m>A^{-1}</m> with associated eigenvalue
+	<li><p> Jika <m>A</m> invertibel dan <m>\vvec</m> merupakan vektor
+	eigen dari <m>A</m> dengan nilai eigen terkait <m>\lambda</m>,
+	jelaskan mengapa <m>\vvec</m> juga merupakan vektor eigen dari
+	<m>A^{-1}</m> dengan nilai eigen terkait
 	<m>\lambda^{-1}</m>. </p></li>
 
-	<li><p> The matrix
+	<li><p> Matriks
 	<m>
-	  A=\
+	  A=
 	  \left[\begin{array}{rr}
 	  1 \amp 2 \\
 	  2 \amp 1 \\
 	  \end{array}\right]
 	</m>
-	has eigenvectors <m>\vvec_1=\twovec{1}{1}</m> and
-	<m>\vvec_2=\twovec{-1}{1}</m> and associated eigenvalues <m>\lambda_1
-	= 3</m> and <m>\lambda=-1</m>.  What are some eigenvectors and
-	associated eigenvalues for <m>A^5</m>? </p></li>
+	memiliki vektor eigen <m>\vvec_1=\twovec{1}{1}</m> dan
+	<m>\vvec_2=\twovec{-1}{1}</m> dengan nilai eigen terkait
+	<m>\lambda_1 = 3</m> dan <m>\lambda_2=-1</m>. Sebutkan beberapa
+	vektor eigen beserta nilai eigen terkait untuk <m>A^5</m>. </p></li>
       </ol>
       </p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> If <m>\lambda=0</m> is an eigenvalue, then there is a
-	nonzero vector <m>\vvec</m> such that <m>A\vvec=\lambda\vvec =
+	<li><p> Jika <m>\lambda=0</m> merupakan nilai eigen, terdapat vektor
+	tak nol <m>\vvec</m> sedemikian sehingga <m>A\vvec=\lambda\vvec =
 	\zerovec</m>.  </p></li>
 
-	<li><p> If <m>\lambda =0</m> is an eigenvalue of <m>A</m>,
-	then there is a nonzero solution to the homogeneous
-	equation <m>A\xvec=\zerovec</m>.</p></li>
-
-	<li><p> If <m>A\vvec=\lambda\vvec</m>, we can multiply both
-	sides by <m>A^{-1}</m> and <m>\frac1\lambda</m> to obtain
-	<m>\frac1\lambda\vvec=A^{-1}\vvec</m>.
+	<li><p> Nilai <m>\lambda =0</m> merupakan nilai eigen dari <m>A</m>
+	tepat ketika persamaan homogen <m>A\xvec=\zerovec</m> memiliki solusi
+	tak nol. Kondisi ini setara dengan pernyataan bahwa matriks tersebut
+	tidak invertibel.
 	</p></li>
 
-	<li><p> Notice that <m>A^2\vvec =
-	A(A\vvec) = \lambda A\vvec = \lambda^2\vvec</m>, which means
-	that <m>\vvec</m> is an eigenvector with associated eigenvalue
-	<m>\lambda^2</m>. </p></li>
+	<li><p> Jika <m>A\vvec=\lambda\vvec</m>, perhatikan bahwa
+	<m>A^2\vvec = A(A\vvec) = \lambda A\vvec = \lambda^2\vvec</m>.
+	Artinya, <m>\vvec</m> merupakan vektor eigen dengan nilai eigen
+	terkait <m>\lambda^2</m>. </p></li>
 
-	<li><p> The vectors <m>\vvec_1</m> and <m>\vvec_2</m> are
-	eigenvectors of <m>A^5</m> with associated eigenvalues
-	<m>\lambda_1^5 = 3^5=243</m> and <m>\lambda_2^5 = (-1)^5 =
+	<li><p> Dari <m>A\vvec=\lambda\vvec</m>, kita memperoleh
+	<m>A^{-1}\vvec=\lambda^{-1}\vvec</m>. Jadi, vektor tersebut merupakan
+	vektor eigen dari invers matriks tersebut dengan nilai eigen terkait
+	<m>\lambda^{-1}</m>.
+	</p></li>
+
+	<li><p> Vektor <m>\vvec_1</m> dan <m>\vvec_2</m> merupakan vektor
+	eigen dari <m>A^5</m> dengan nilai eigen terkait
+	<m>\lambda_1^5 = 3^5=243</m> dan <m>\lambda_2^5 = (-1)^5 =
 	-1</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> If <m>\lambda=0</m> is an eigenvalue, then there is a
-	nonzero vector <m>\vvec</m> such that <m>A\vvec=\lambda\vvec =
-	\zerovec</m>.  This means that an associated eigenvector is a
-	nonzero solution to the homogeneous equation
+	<li><p> Jika <m>\lambda=0</m> merupakan nilai eigen, terdapat vektor
+	tak nol <m>\vvec</m> sedemikian sehingga <m>A\vvec=\lambda\vvec =
+	\zerovec</m>. Artinya, suatu vektor eigen terkait merupakan solusi
+	tak nol dari persamaan homogen
 	<m>A\xvec=\zerovec</m>.  </p></li>
 
-	<li><p> If <m>\lambda =0</m> is an eigenvalue of <m>A</m>,
-	then there is a nonzero solution to the homogeneous
-	equation <m>A\xvec=\zerovec</m>, which happens exactly when
-	<m>A</m> is not 
-	invertible. </p></li>
+	<li><p> Jika <m>\lambda =0</m> merupakan nilai eigen dari <m>A</m>,
+	terdapat solusi tak nol dari persamaan homogen
+	<m>A\xvec=\zerovec</m>. Hal ini terjadi tepat ketika <m>A</m> tidak
+	invertibel. </p></li>
 
-	<li><p> If <m>\vvec</m> is an eigenvector of <m>A</m> with
-	associated eigenvalue <m>\lambda</m>, then
-	<m>A\vvec=\lambda\vvec</m>.  Therefore, <m>A^2\vvec =
-	A(A\vvec) = \lambda A\vvec = \lambda^2\vvec</m>, which means
-	that <m>\vvec</m> is an eigenvector with associated eigenvalue
+	<li><p> Jika <m>\vvec</m> merupakan vektor eigen dari <m>A</m> dengan
+	nilai eigen terkait <m>\lambda</m>, maka
+	<m>A\vvec=\lambda\vvec</m>. Oleh karena itu, <m>A^2\vvec =
+	A(A\vvec) = \lambda A\vvec = \lambda^2\vvec</m>, yang berarti bahwa
+	<m>\vvec</m> merupakan vektor eigen dengan nilai eigen terkait
 	<m>\lambda^2</m>. </p></li>
 
-	<li><p> If <m>A\vvec=\lambda\vvec</m>, we can multiply both
-	sides by <m>A^{-1}</m> and <m>\frac1\lambda</m> to obtain
-	<m>\frac1\lambda\vvec=A^{-1}\vvec</m>.  This shows that
-	<m>\vvec</m> is an eigenvector of <m>A^{-1}</m> with
-	associated eigenvalue <m>\frac1\lambda</m>.
+	<li><p> Jika <m>A\vvec=\lambda\vvec</m>, kita dapat mengalikan kedua
+	ruas dengan <m>A^{-1}</m> dan <m>\frac1\lambda</m> untuk memperoleh
+	<m>\frac1\lambda\vvec=A^{-1}\vvec</m>. Hal ini menunjukkan bahwa
+	<m>\vvec</m> merupakan vektor eigen dari <m>A^{-1}</m> dengan nilai
+	eigen terkait <m>\frac1\lambda</m>.
 	</p></li>
 
-	<li><p> The vectors <m>\vvec_1</m> and <m>\vvec_2</m> are
-	eigenvectors of <m>A^5</m> with associated eigenvalues
-	<m>\lambda_1^5 = 3^5=243</m> and <m>\lambda_2^5 = (-1)^5 =
+	<li><p> Vektor <m>\vvec_1</m> dan <m>\vvec_2</m> merupakan vektor
+	eigen dari <m>A^5</m> dengan nilai eigen terkait
+	<m>\lambda_1^5 = 3^5=243</m> dan <m>\lambda_2^5 = (-1)^5 =
 	-1</m>. </p></li>
       </ol></p>
     </solution>
@@ -269,27 +271,27 @@
   <exercise>
     <statement>
       <p>
-	Suppose that <m>A</m> is a matrix with eigenvectors
-	<m>\vvec_1</m> and <m>\vvec_2</m> and eigenvalues <m>\lambda_1 =
-	-1</m> and <m>\lambda_2=2</m> as shown in <xref
-	ref="figure-eigen-exercise"/>.  
+	Misalkan <m>A</m> adalah matriks dengan vektor eigen
+	<m>\vvec_1</m> dan <m>\vvec_2</m> serta nilai eigen
+	<m>\lambda_1 = -1</m> dan <m>\lambda_2=2</m>, seperti yang
+	diperlihatkan pada <xref ref="figure-eigen-exercise"/>.
       </p>
       <figure xml:id="figure-eigen-exercise">
 	<caption>
-	  The vectors <m>\vvec_1</m> and <m>\vvec_2</m> are
-	  eigenvectors of <m>A</m>.
+	  Vektor <m>\vvec_1</m> dan <m>\vvec_2</m> merupakan vektor eigen
+	  dari <m>A</m>.
 	</caption>
 	<image width="50%">
           <shortdescription>
-            A pair of eigenvectors and a linear combination formed
-            from them.
+            Sepasang vektor eigen dan kombinasi linear yang dibentuk
+            dari keduanya.
           </shortdescription>
           <description>
-            <p>Eigenvectors <m>\vvec_1</m> and <m>\vvec_2</m> are
-            shown as well as the skewed coordinate grid of their
-            linear combinations.  The vector <m>\xvec</m>, which can
-            be interpreted as a linear combination of eigenvectors
-            using the grid lines, also appears.</p>
+            <p>Vektor eigen <m>\vvec_1</m> dan <m>\vvec_2</m>
+            ditampilkan bersama kisi koordinat miring dari kombinasi
+            linearnya. Vektor <m>\xvec</m>, yang dapat ditafsirkan
+            sebagai kombinasi linear vektor-vektor eigen dengan
+            menggunakan garis kisi, juga ditampilkan.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-ex-eigen-powers">
@@ -298,7 +300,7 @@
         </image>
       </figure>
       <p>
-	Sketch the vectors <m>A\xvec</m>, <m>A^2\xvec</m>, and
+	Buat sketsa vektor <m>A\xvec</m>, <m>A^2\xvec</m>, dan
 	<m>A^{-1}\xvec</m>.
       </p>
     </statement>
@@ -323,9 +325,9 @@
 
   <exercise>
     <statement>
-      <p> For the following matrices, find the eigenvectors and
-      associated eigenvalues by thinking geometrically about the
-      corresponding matrix transformation.
+      <p> Untuk matriks-matriks berikut, tentukan vektor eigen dan nilai
+      eigen terkait dengan meninjau secara geometris transformasi
+      matriks yang bersesuaian.
       <ol marker="a.">
 	<li><p>
 	  <m>
@@ -343,11 +345,11 @@
 	    \end{array}\right]
 	</m>.</p></li>
 	    
-	<li><p> What are the eigenvectors and associated eigenvalues
-	of the identity matrix? </p></li>
+	<li><p> Apa saja vektor eigen dan nilai eigen terkait dari matriks
+	identitas? </p></li>
 
-	<li><p> What are the eigenvectors and associated eigenvalues
-	of a diagonal matrix with distinct diagonal entries? </p></li>
+	<li><p> Apa saja vektor eigen dan nilai eigen terkait dari matriks
+	diagonal dengan entri-entri diagonal yang berbeda? </p></li>
 
       </ol></p>
     </statement>
@@ -355,48 +357,45 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  Every two-dimensional vector is an eigenvector
-	  with associated eigenvalue <m>\lambda=3</m>.
+	  Setiap vektor tak nol berdimensi dua merupakan vektor eigen
+	  dengan nilai eigen terkait <m>\lambda=3</m>.
 	</p></li>
 
-	<li><p> We have
-	eigenvectors <m>\vvec_1=\twovec{1}{0}</m> with associated
-	eigenvalue <m>\lambda_1=-2</m> and
-	<m>\vvec_2=\twovec{0}{1}</m> with
+	<li><p> Kita memiliki vektor eigen
+	<m>\vvec_1=\twovec{1}{0}</m> dengan nilai eigen terkait
+	<m>\lambda_1=-2</m> dan <m>\vvec_2=\twovec{0}{1}</m> dengan
 	<m>\lambda_2=4</m>. </p></li>
 
-	<li><p> Every vector is an
-	eigenvector of the identity matrix with associated eigenvalue
-	<m>\lambda=1</m>. </p></li>
+	<li><p> Setiap vektor tak nol merupakan vektor eigen dari matriks
+	identitas dengan nilai eigen terkait <m>\lambda=1</m>. </p></li>
 
-	<li><p> The standard basis vectors <m>\evec_j</m> are
-	eigenvectors and the associated eigenvalues are the
-	corresponding diagonal entries. </p></li>
+	<li><p> Vektor-vektor tak nol yang merupakan kelipatan skalar dari
+	vektor basis standar <m>\evec_j</m> adalah vektor eigen, dan nilai
+	eigen terkait adalah entri diagonal yang bersesuaian. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The corresponding matrix transformation stretches
-	every two-dimensional vector by a factor of <m>3</m>.
-	Therefore, every two-dimensional vector is an eigenvector
-	with associated eigenvalue <m>\lambda=3</m>. </p></li>
+	<li><p> Transformasi matriks yang bersesuaian meregangkan setiap
+	vektor berdimensi dua dengan faktor <m>3</m>. Oleh karena itu,
+	setiap vektor tak nol berdimensi dua merupakan vektor eigen dengan
+	nilai eigen terkait <m>\lambda=3</m>. </p></li>
 
-	<li><p> The corresponding matrix transformation stretches
-	vectors horizontally by a factor of <m>2</m> and reflects them
-	while stretching by a factor of <m>4</m> vertically.  We have
-	eigenvectors <m>\vvec_1=\twovec{1}{0}</m> with associated
-	eigenvalue <m>\lambda_1=-2</m> and
-	<m>\vvec_2=\twovec{0}{1}</m> with
-	<m>\lambda_2=4</m>. </p></li>
+	<li><p> Transformasi matriks yang bersesuaian meregangkan vektor
+	secara horizontal dengan faktor <m>2</m> sekaligus mencerminkannya,
+	serta meregangkan vektor secara vertikal dengan faktor <m>4</m>.
+	Kita memiliki vektor eigen <m>\vvec_1=\twovec{1}{0}</m> dengan nilai
+	eigen terkait <m>\lambda_1=-2</m> dan
+	<m>\vvec_2=\twovec{0}{1}</m> dengan <m>\lambda_2=4</m>. </p></li>
 
-	<li><p> For any vector <m>\vvec</m>, we have
-	<m>I\vvec=\vvec</m>.  Therefore, every vector is an
-	eigenvector of the identity matrix with associated eigenvalue
+	<li><p> Untuk setiap vektor <m>\vvec</m>, berlaku
+	<m>I\vvec=\vvec</m>. Oleh karena itu, setiap vektor tak nol merupakan
+	vektor eigen dari matriks identitas dengan nilai eigen terkait
 	<m>\lambda=1</m>. </p></li>
 
-	<li><p> The standard basis vectors <m>\evec_j</m> are
-	eigenvectors and the associated eigenvalues are the
-	corresponding diagonal entries. </p></li>
+	<li><p> Vektor-vektor tak nol yang merupakan kelipatan skalar dari
+	vektor basis standar <m>\evec_j</m> adalah vektor eigen, dan nilai
+	eigen terkait adalah entri diagonal yang bersesuaian. </p></li>
       </ol></p>
     </solution>
 
@@ -405,29 +404,29 @@
 
   <exercise>
     <statement>
-      <p> Suppose that <m>A</m> is a <m>2\times2</m> matrix having
-      eigenvectors
+      <p> Misalkan <m>A</m> adalah matriks <m>2\times2</m> yang memiliki
+	  vektor eigen
       <md>
 	\vvec_1=\twovec{2}{1}, \qquad
 	\vvec_2=\twovec{-1}{2}
       </md>
-      and associated eigenvalues <m>\lambda_1=2</m> and
-      <m>\lambda_2=-3</m>.
+	  dengan nilai eigen terkait <m>\lambda_1=2</m> dan
+	  <m>\lambda_2=-3</m>.
       <ol marker="a.">
 	<li>
 	  <p>
-	    If <m>\xvec=\twovec{5}{0}</m>, find the
-	    vector <m>A^4\xvec</m>.
+	    Jika <m>\xvec=\twovec{5}{0}</m>, tentukan vektor
+	    <m>A^4\xvec</m>.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    Find the vectors <m>A\twovec10</m> and <m>A\twovec01</m>.
+	    Tentukan vektor <m>A\twovec10</m> dan <m>A\twovec01</m>.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    What is the matrix <m>A</m>?
+	    Tentukan matriks <m>A</m>.
 	  </p>
 	</li>
       </ol>
@@ -443,7 +442,7 @@
 	    </p>
 	  </li>
 	  <li>
-	    <p> <m>A\twovec10 = \twovec12</m> and
+	    <p> <m>A\twovec10 = \twovec12</m> dan
 	    <m>A\twovec01 = \twovec2{-2}</m>.
 	    </p>
 	  </li>
@@ -464,28 +463,28 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      We have <m>\xvec = 2\vvec_1-\vvec_2</m>.  Therefore,
+	      Kita memiliki <m>\xvec = 2\vvec_1-\vvec_2</m>. Oleh karena itu,
 	      <m>A^4\xvec = 2\lambda_1^4\vvec_1-\lambda_2^4\vvec_2 =
 	      32\vvec_1-81\vvec_2=\twovec{145}{-130}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      We have
+	      Kita memiliki
 	      <md>
-		\twovec10 = \frac25 \vvec_1 - \frac15 \vvec2,~~~
-		\twovec01 = \frac15 \vvec_1 + \frac25 \vvec2,
+		\twovec10 = \frac25 \vvec_1 - \frac15 \vvec_2,~~~
+		\twovec01 = \frac15 \vvec_1 + \frac25 \vvec_2,
 	      </md>
-	      and so
+	      sehingga
 	      <md>
-		A\twovec10 = \frac45 \vvec_1 + \frac35 \vvec2 = \twovec12,~~~
-		A\twovec01 = \frac25 \vvec_1 - \frac65 \vvec2 = \twovec2{-2}.
+		A\twovec10 = \frac45 \vvec_1 + \frac35 \vvec_2 = \twovec12,~~~
+		A\twovec01 = \frac25 \vvec_1 - \frac65 \vvec_2 = \twovec2{-2}.
 	      </md>
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      From the results of the previous part, we have
+	      Dari hasil pada bagian sebelumnya, kita memperoleh
 	      <m>A = \begin{bmatrix}
 	      1 \amp 2 \\
 	      2 \amp -2 \\
@@ -502,54 +501,54 @@
 	
   <exercise>
     <statement>
-      <p> Determine whether the following statements are true or false
-      and provide a justification for your response.
+      <p> Tentukan apakah pernyataan-pernyataan berikut benar atau salah,
+      lalu berikan alasan untuk jawaban Anda.
       <ol marker="a."> 
-	<li><p> The eigenvalues of a diagonal matrix are equal to the
-	entries on the diagonal. </p></li>
+	<li><p> Nilai eigen suatu matriks diagonal sama dengan entri-entri
+	pada diagonalnya. </p></li>
 
-	<li><p> If <m>A\vvec=\lambda\vvec</m>, then
-	<m>A^2\vvec=\lambda\vvec</m> as well. </p></li>
+	<li><p> Jika <m>A\vvec=\lambda\vvec</m>, maka
+	<m>A^2\vvec=\lambda\vvec</m> juga berlaku. </p></li>
 
-	<li><p> Every vector is an eigenvector of the identity
-	matrix. </p></li>
+	<li><p> Setiap vektor tak nol merupakan vektor eigen dari matriks
+	identitas. </p></li>
 
-	<li><p> If <m>\lambda=0</m> is an eigenvalue of <m>A</m>, then
-	<m>A</m> is invertible. </p></li>
+	<li><p> Jika <m>\lambda=0</m> merupakan nilai eigen dari <m>A</m>,
+	maka <m>A</m> invertibel. </p></li>
 
-	<li><p> For every <m>n\times n</m> matrix <m>A</m>, it is
-	possible to find a basis of <m>\real^n</m> consisting of
-	eigenvectors of <m>A</m>. </p></li>
+	<li><p> Untuk setiap matriks <m>n\times n</m> <m>A</m>, dapat
+	ditemukan basis untuk <m>\real^n</m> yang terdiri atas vektor-vektor
+	eigen dari <m>A</m>. </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> True </p></li>
-	<li><p> False </p></li>
-	<li><p> True </p></li>
-	<li><p> False </p></li>
-	<li><p> False </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Salah </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Salah </p></li>
+	<li><p> Salah </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> True.  The associated eigenvectors are the standard
-	basis vectors <m>\evec_j</m>. </p></li>
+	<li><p> Benar. Vektor-vektor basis standar <m>\evec_j</m> merupakan
+	vektor eigen yang terkait. </p></li>
 
-	<li><p> False.  <m>A^2\vvec=\lambda^2\vvec</m>. </p></li>
+	<li><p> Salah. <m>A^2\vvec=\lambda^2\vvec</m>. </p></li>
 
-	<li><p> True, because <m>I\vvec = \vvec</m>. </p></li>
+	<li><p> Benar, karena <m>I\vvec = \vvec</m>. </p></li>
 
-	<li><p> False.  If <m>\lambda=0</m> is an eigenvalue of
-	<m>A</m>, then there is a nonzero solution to the
-	homogeneous equation so <m>A</m> is not invertible. </p></li>
+	<li><p> Salah. Jika <m>\lambda=0</m> merupakan nilai eigen dari
+	<m>A</m>, persamaan homogen memiliki solusi tak nol, sehingga
+	<m>A</m> tidak invertibel. </p></li>
 
-	<li><p> False.  We saw the example <m>\left[\begin{array}{rr}
+	<li><p> Salah. Kita telah melihat contoh <m>\left[\begin{array}{rr}
 	0 \amp -1 \\
 	1 \amp 0 \\
-	\end{array}\right]</m>, which represents a <m>90^\circ</m>
-	rotation and has no eigenvectors. </p></li>
+	\end{array}\right]</m>, yang merepresentasikan rotasi sebesar
+	<m>90^\circ</m> dan tidak memiliki vektor eigen. </p></li>
       </ol></p>
     </solution>
 
@@ -559,26 +558,26 @@
   <exercise>
     <statement>
       <p>
-	Suppose that <m>A</m> is an <m>n\times n</m> matrix.
+	Misalkan <m>A</m> adalah matriks <m>n\times n</m>.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Assuming that <m>\vvec</m> is an eigenvector of
-	      <m>A</m> whose associated eigenvalue is nonzero,
-	      explain why <m>\vvec</m> is in <m>\col(A)</m>.
+	      Dengan mengasumsikan bahwa <m>\vvec</m> merupakan vektor eigen
+	      dari <m>A</m> yang nilai eigen terkaitnya tak nol, jelaskan
+	      mengapa <m>\vvec</m> berada dalam <m>\col(A)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Assuming that <m>\vvec</m> is an eigenvector of
-	      <m>A</m> whose associated eigenvalue is zero,
-	      explain why <m>\vvec</m> is in <m>\nul(A)</m>.
+	      Dengan mengasumsikan bahwa <m>\vvec</m> merupakan vektor eigen
+	      dari <m>A</m> yang nilai eigen terkaitnya nol, jelaskan mengapa
+	      <m>\vvec</m> berada dalam <m>\nul(A)</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Consider the two special matrices below and find their
-	      eigenvectors and associated eigenvalues.
+	      Perhatikan kedua matriks khusus di bawah ini, lalu tentukan
+	      vektor eigen dan nilai eigen terkaitnya.
 	      <md>
 		A = \left[\begin{array}{rrr}
 		1 \amp 1 \amp 1 \\
@@ -599,67 +598,68 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  Because <m>A\vvec = \lambda\vvec</m>.
+	  Karena <m>A\vvec = \lambda\vvec</m>.
 	</p></li>
 
 	<li><p>
-	  Because <m>A\vvec = 0\vvec = \zerovec</m>.
+	  Karena <m>A\vvec = 0\vvec = \zerovec</m>.
 	</p></li>
 
 	<li><p>
-	  For the matrix <m>A</m>,
-	  <m>\vvec_1=\threevec{1}{1}{1}</m> with associated eigenvalue
-	  <m>\lambda_1=3</m>, and
-	  <m>\vvec_2=\threevec{-1}{1}{0}</m> and
-	  <m>\vvec_3=\threevec{-1}{0}{1}</m>  with
-	  associated eigenvalue <m>\lambda_2=\lambda_3 =
+	  Untuk matriks <m>A</m>,
+	  <m>\vvec_1=\threevec{1}{1}{1}</m> memiliki nilai eigen terkait
+	  <m>\lambda_1=3</m>, sedangkan
+	  <m>\vvec_2=\threevec{-1}{1}{0}</m> dan
+	  <m>\vvec_3=\threevec{-1}{0}{1}</m> memiliki nilai eigen terkait
+	  <m>\lambda_2=\lambda_3 =
 	  0</m>.
 	</p>
-	<p> For <m>B</m>,
+	<p> Untuk <m>B</m>,
 	<m>\vvec_1=\threevec{1}{2}{3}</m>
-	with associated eigenvalue <m>\lambda_1=6</m> and
-	<m>\vvec_2=\threevec{-1}{1}{0}</m> and
-	<m>\vvec_3=\threevec{-1}{0}{1}</m> with
-	associated eigenvalue <m>\lambda_2=\lambda_3=0</m>. </p></li>
+	memiliki nilai eigen terkait <m>\lambda_1=6</m>, sedangkan
+	<m>\vvec_2=\threevec{-1}{1}{0}</m> dan
+	<m>\vvec_3=\threevec{-1}{0}{1}</m> memiliki nilai eigen terkait
+	<m>\lambda_2=\lambda_3=0</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
 	<li>
 	  <p>
-	    In this case, we have <m>A\vvec = \lambda\vvec</m> or
-	    <m>A\left(\frac1\lambda\vvec\right) = \vvec</m>, which
-	    says that 
-	    the equation <m>A\xvec = \vvec</m> is consistent.
+	    Dalam hal ini, kita memiliki <m>A\vvec = \lambda\vvec</m> atau
+	    <m>A\left(\frac1\lambda\vvec\right) = \vvec</m>, yang berarti
+	    bahwa persamaan <m>A\xvec = \vvec</m> konsisten.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    With this assumption, <m>A\vvec = 0\vvec = \zerovec</m>,
-	    which means that <m>\vvec</m> is a solution to the
-	    homogeneous equation <m>A\xvec = \zerovec</m>.
+	    Berdasarkan asumsi ini, <m>A\vvec = 0\vvec = \zerovec</m>, yang
+	    berarti bahwa <m>\vvec</m> merupakan solusi persamaan homogen
+	    <m>A\xvec = \zerovec</m>.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    The column space of <m>A</m>
-	    is spanned by <m>\vvec_1=\threevec{1}{1}{1}</m> and we notice
-	    that <m>A\vvec_1 = 3\vvec_1</m>.  Therefore, <m>\vvec_1</m> is
-	    an eigenvector with associated eigenvalue <m>\lambda_1=3</m>.
+	    Ruang kolom <m>A</m> direntang oleh
+	    <m>\vvec_1=\threevec{1}{1}{1}</m>, dan kita melihat bahwa
+	    <m>A\vvec_1 = 3\vvec_1</m>. Oleh karena itu, <m>\vvec_1</m>
+	    merupakan vektor eigen dengan nilai eigen terkait
+	    <m>\lambda_1=3</m>.
 	  </p>
 
-	  <p> We also know that that the rank of this matrix is 1 so
-	  <m>\nul(A)</m> is two-dimensional.  A basis for the null space
-	  is <m>\vvec_2=\threevec{-1}{1}{0}</m> and
-	  <m>\vvec_3=\threevec{-1}{0}{1}</m> so these vectors are
-	  eigenvectors with associated eigenvalue <m>\lambda_2=\lambda_3 =
+	  <p> Kita juga mengetahui bahwa rank matriks ini adalah 1,
+	  sehingga <m>\nul(A)</m> berdimensi dua. Basis untuk ruang nolnya
+	  adalah <m>\vvec_2=\threevec{-1}{1}{0}</m> dan
+	  <m>\vvec_3=\threevec{-1}{0}{1}</m>, sehingga vektor-vektor ini
+	  merupakan vektor eigen dengan nilai eigen terkait
+	  <m>\lambda_2=\lambda_3 =
 	  0</m>. 
 
-	  In the same way, <m>\vvec_1=\threevec{1}{2}{3}</m> is an
-	  eigenvector of <m>B</m> with associated eigenvalue
-	  <m>\lambda_1=6</m> and <m>\vvec_2=\threevec{-1}{1}{0}</m>
-	  and <m>\vvec_3=\threevec{-1}{0}{1}</m> are eigenvectors with
-	  associated eigenvalue
+	  Dengan cara yang sama, <m>\vvec_1=\threevec{1}{2}{3}</m> merupakan
+	  vektor eigen dari <m>B</m> dengan nilai eigen terkait
+	  <m>\lambda_1=6</m>, sedangkan <m>\vvec_2=\threevec{-1}{1}{0}</m>
+	  dan <m>\vvec_3=\threevec{-1}{0}{1}</m> merupakan vektor eigen
+	  dengan nilai eigen terkait
 	  <m>\lambda_2=\lambda_3=0</m>. </p></li>
       </ol></p>
     </solution>
@@ -669,73 +669,69 @@
 
   <exercise>
     <statement>
-      <p> For each of the following matrix transformations, describe
-      the eigenvalues and eigenvectors of the corresponding matrix
-      <m>A</m>.
+      <p> Untuk setiap transformasi matriks berikut, jelaskan nilai eigen
+      dan vektor eigen dari matriks <m>A</m> yang bersesuaian.
       <ol marker="a.">
-	<li><p> A reflection in <m>\real^2</m> in the line
+	<li><p> Pencerminan dalam <m>\real^2</m> terhadap garis
 	<m>y=x</m>. </p></li>
 
-	<li><p> A <m>180^\circ</m> rotation in <m>\real^2</m>. </p></li>
+	<li><p> Rotasi sebesar <m>180^\circ</m> dalam <m>\real^2</m>. </p></li>
 
-	<li><p> A <m>180^\circ</m> rotation in <m>\real^3</m> about
-	the <m>y</m>-axis. </p></li>
+	<li><p> Rotasi sebesar <m>180^\circ</m> dalam <m>\real^3</m>
+	terhadap sumbu <m>y</m>. </p></li>
 
-	<li><p> A <m>90^\circ</m> rotation in <m>\real^3</m> about the
-	<m>x</m>-axis. </p></li>
+	<li><p> Rotasi sebesar <m>90^\circ</m> dalam <m>\real^3</m>
+	terhadap sumbu <m>x</m>. </p></li>
       </ol> </p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> <m>\twovec{1}{1}</m> with
-	associated eigenvalue <m>\lambda = 1</m> and
-	<m>\twovec{1}{-1}</m>
-	with associated
-	eigenvalue <m>\lambda=-1</m>. </p></li>
+	<li><p> <m>\twovec{1}{1}</m> dengan nilai eigen terkait
+	<m>\lambda = 1</m> dan <m>\twovec{1}{-1}</m> dengan nilai eigen
+	terkait <m>\lambda=-1</m>. </p></li>
 
-	<li><p> Every two-dimensional vector is an
-	eigenvector with associated eigenvalue
+	<li><p> Setiap vektor tak nol berdimensi dua merupakan vektor eigen
+	dengan nilai eigen terkait
 	<m>\lambda=-1</m>. </p></li>
 
 	<li><p>
-	<m>\threevec{0}{1}{0}</m> with associated
-	eigenvalue <m>\lambda=1</m>.
-	<m>\threevec{1}{0}{0}</m> and
-	<m>\threevec{0}{0}{1}</m> with associated
-	eigenvalue <m>\lambda=-1</m>. </p></li>
+	<m>\threevec{0}{1}{0}</m> dengan nilai eigen terkait
+	<m>\lambda=1</m>.
+	<m>\threevec{1}{0}{0}</m> dan
+	<m>\threevec{0}{0}{1}</m> memiliki nilai eigen terkait
+	<m>\lambda=-1</m>. </p></li>
 
 	<li><p> <m>\threevec{1}{0}{0}</m>
-	with associated eigenvalue <m>\lambda=1</m>.
+	dengan nilai eigen terkait <m>\lambda=1</m>.
 	</p> </li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> A vector lying along the line of reflection is
-	unchanged so <m>A\twovec{1}{1} = \twovec{1}{1}</m>, which
-	shows that <m>\twovec{1}{1}</m> is an eigenvector with
-	associated eigenvalue <m>\lambda = 1</m>.  At the same time,
-	<m>A\twovec{1}{-1} = -\twovec{1}{-1}</m> so
-	<m>\twovec{1}{-1}</m> is an eigenvector with associated
-	eigenvalue <m>\lambda=-1</m>. </p></li>
+	<li><p> Vektor yang terletak pada garis pencerminan tidak berubah,
+	sehingga <m>A\twovec{1}{1} = \twovec{1}{1}</m>. Hal ini menunjukkan
+	bahwa <m>\twovec{1}{1}</m> merupakan vektor eigen dengan nilai eigen
+	terkait <m>\lambda = 1</m>. Pada saat yang sama,
+	<m>A\twovec{1}{-1} = -\twovec{1}{-1}</m>, sehingga
+	<m>\twovec{1}{-1}</m> merupakan vektor eigen dengan nilai eigen
+	terkait <m>\lambda=-1</m>. </p></li>
 
-	<li><p> Every vector <m>\vvec</m> satisfies
-	<m>A\vvec=-\vvec</m> so every two-dimensional vector is an
-	eigenvector with associated eigenvalue
+	<li><p> Setiap vektor <m>\vvec</m> memenuhi
+	<m>A\vvec=-\vvec</m>, sehingga setiap vektor tak nol berdimensi dua
+	merupakan vektor eigen dengan nilai eigen terkait
 	<m>\lambda=-1</m>. </p></li>
 
-	<li><p> Vectors along the <m>y</m>-axis are unchanged so
-	<m>\threevec{0}{1}{0}</m> is an eigenvector with associated
-	eigenvalue <m>\lambda=1</m>.  Vectors in the <m>xz</m>-plane
-	are multiplied by <m>-1</m> so <m>\threevec{1}{0}{0}</m> and
-	<m>\threevec{0}{0}{1}</m> are eigenvectors with associated
-	eigenvalue <m>\lambda=-1</m>. </p></li>
+	<li><p> Vektor-vektor sepanjang sumbu <m>y</m> tidak berubah, sehingga
+	<m>\threevec{0}{1}{0}</m> merupakan vektor eigen dengan nilai eigen
+	terkait <m>\lambda=1</m>. Vektor-vektor pada bidang <m>xz</m>
+	dikalikan dengan <m>-1</m>, sehingga <m>\threevec{1}{0}{0}</m> dan
+	<m>\threevec{0}{0}{1}</m> merupakan vektor eigen dengan nilai eigen
+	terkait <m>\lambda=-1</m>. </p></li>
 
-	<li><p> The vector <m>\threevec{1}{0}{0}</m> is an eigenvector
-	with associated eigenvalue <m>\lambda=1</m>.  There are no
-	other eigenvectors that are not scalar multiples of this
-	one. </p> </li>
+	<li><p> Vektor <m>\threevec{1}{0}{0}</m> merupakan vektor eigen
+	dengan nilai eigen terkait <m>\lambda=1</m>. Tidak ada vektor eigen
+	lain yang bukan kelipatan skalar dari vektor ini. </p> </li>
       </ol></p>
     </solution>
 
@@ -744,18 +740,18 @@
 
   <exercise>
     <statement>
-      <p> Suppose we have two species, <m>P</m> and <m>Q</m>, where
-      species <m>P</m> preys on <m>Q</m>.  Their populations, in
-      millions, in year <m>k</m> are denoted by <m>P_k</m> and
-      <m>Q_k</m> and satisfy
+      <p> Misalkan terdapat dua spesies, <m>P</m> dan <m>Q</m>, dengan
+      spesies <m>P</m> memangsa <m>Q</m>. Populasi keduanya, dalam jutaan,
+      pada tahun <m>k</m> dinyatakan oleh <m>P_k</m> dan <m>Q_k</m> serta
+      memenuhi
       <md>
 	\begin{aligned}
 	P_{k+1} \amp {}={} 0.8P_k + 0.2Q_k \\
 	Q_{k+1} \amp {}={} -0.3P_k + 1.5Q_k \\
 	\end{aligned}
       </md>.
-      We will keep track of the populations in year <m>k</m> using the
-      vector <m>\xvec_k=\twovec{P_k}{Q_k}</m> so that
+      Kita mencatat populasi pada tahun <m>k</m> dengan menggunakan
+      vektor <m>\xvec_k=\twovec{P_k}{Q_k}</m>, sehingga
       <md>
 	\xvec_{k+1} = A\xvec_k =
 	\left[\begin{array}{rr}
@@ -765,38 +761,36 @@
 	\xvec_k
       </md>.
       <ol marker="a.">
-	<li><p> Show that <m>\vvec_1=\twovec{1}{3}</m> and
-	<m>\vvec_2=\twovec{2}{1}</m> are eigenvectors of <m>A</m> and
-	find their associated eigenvalues. </p></li>
+	<li><p> Tunjukkan bahwa <m>\vvec_1=\twovec{1}{3}</m> dan
+	<m>\vvec_2=\twovec{2}{1}</m> merupakan vektor eigen dari <m>A</m>,
+	lalu tentukan nilai eigen yang terkait. </p></li>
 
-	<li><p> Suppose that the initial populations are described by
-	the vector
-	<m>\xvec_0 = \twovec{38}{44}</m>.  Express <m>\xvec_0</m> as a
-	linear combination of <m>\vvec_1</m> and
+	<li><p> Misalkan populasi awal dinyatakan oleh vektor
+	<m>\xvec_0 = \twovec{38}{44}</m>. Nyatakan <m>\xvec_0</m> sebagai
+	kombinasi linear dari <m>\vvec_1</m> dan
 	<m>\vvec_2</m>. </p></li>
 
-	<li><p> Find the populations after one year, two years, and
-	three years by writing the vectors <m>\xvec_1</m>,
-	<m>\xvec_2</m>, and <m>\xvec_3</m> as linear combinations of
-	<m>\vvec_1</m> and <m>\vvec_2</m>. </p></li>
+	<li><p> Tentukan populasi setelah satu tahun, dua tahun, dan tiga
+	tahun dengan menuliskan vektor <m>\xvec_1</m>, <m>\xvec_2</m>, dan
+	<m>\xvec_3</m> sebagai kombinasi linear dari <m>\vvec_1</m> dan
+	<m>\vvec_2</m>. </p></li>
 
-	<li><p> What is the general form for <m>\xvec_k</m>?</p></li>
+	<li><p> Tentukan bentuk umum untuk <m>\xvec_k</m>.</p></li>
 
-	<li><p> After a very long time, what is the ratio of
-	<m>P_k</m> to <m>Q_k</m>? </p></li>
+	<li><p> Setelah waktu yang sangat lama, berapakah rasio <m>P_k</m>
+	terhadap <m>Q_k</m>? </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> <m>\vvec_1</m>
-	with associated eigenvalue <m>\lambda_1=1.4</m>
-	and <m>\vvec_2</m> with associated
-	eigenvalue <m>\lambda_2=0.9</m>. </p></li>
+	<li><p> <m>\vvec_1</m> dengan nilai eigen terkait
+	<m>\lambda_1=1.4</m> dan <m>\vvec_2</m> dengan nilai eigen terkait
+	<m>\lambda_2=0.9</m>. </p></li>
 
 	<li><p> <m>\xvec_0=10\vvec_1+14\vvec_2</m>. </p></li>
 
-	<li><p> We have
+	<li><p> Kita memiliki
 	<md>
 	  \begin{alignedat}{4}
 	  \xvec_1\amp{}={}\amp A\xvec_0 \amp {}={} 10(1.4)\vvec_1 \amp
@@ -809,26 +803,25 @@
 	</md>
 	</p></li>
 
-	<li><p> In general, <m>\xvec_k = 10(1.4)^k\vvec_1 +
+	<li><p> Secara umum, <m>\xvec_k = 10(1.4)^k\vvec_1 +
 	14(0.9)^k\vvec_2</m>. </p></li>
 
-	<li><p> The ratio of <m>P_k</m> to <m>Q_k</m> is
-	1:3.</p></li>
+	<li><p> Rasio <m>P_k</m> terhadap <m>Q_k</m> adalah 1:3.</p></li>
       </ol></p>
 
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We can compute <m>A\vvec_1 = 1.4\vvec_1</m> and
-	<m>A\vvec_2=0.9\vvec_2</m>.  This means that <m>\vvec_1</m> is
-	an eigenvector with associated eigenvalue <m>\lambda_1=1.4</m>
-	and <m>\vvec_2</m> is an eigenvector with associated
-	eigenvalue <m>\lambda_2=0.9</m>. </p></li>
+	<li><p> Kita dapat menghitung <m>A\vvec_1 = 1.4\vvec_1</m> dan
+	<m>A\vvec_2=0.9\vvec_2</m>. Artinya, <m>\vvec_1</m> merupakan vektor
+	eigen dengan nilai eigen terkait <m>\lambda_1=1.4</m>, sedangkan
+	<m>\vvec_2</m> merupakan vektor eigen dengan nilai eigen terkait
+	<m>\lambda_2=0.9</m>. </p></li>
 
-	<li><p> Setting up an augmented matrix and row reducing shows
-	that <m>\xvec_0=10\vvec_1+14\vvec_2</m>. </p></li>
+	<li><p> Pembentukan matriks diperbesar dan reduksi baris menunjukkan
+	bahwa <m>\xvec_0=10\vvec_1+14\vvec_2</m>. </p></li>
 
-	<li><p> We have
+	<li><p> Kita memiliki
 	<md>
 	  \begin{alignedat}{4}
 	  \xvec_1\amp{}={}\amp A\xvec_0 \amp {}={} 10(1.4)\vvec_1 \amp
@@ -841,15 +834,15 @@
 	</md>
 	</p></li>
 
-	<li><p> In general, <m>\xvec_k = 10(1.4)^k\vvec_1 +
+	<li><p> Secara umum, <m>\xvec_k = 10(1.4)^k\vvec_1 +
 	14(0.9)^k\vvec_2</m>. </p></li>
 
-	<li><p> After a long time, <m>k</m> becomes large so that
-	<m>0.9^k</m> becomes very close to zero.  This means that
-	<m>\xvec_k\approx 10(1.4)^k\vvec_1</m>.  So
-	<m>P_k\approx10(1.4)^k</m> and <m>Q_k\approx30(1.4)^k</m>.
-	This means the ratio of <m>P_k</m> to <m>Q_k</m> is
-	1:3.</p></li> 
+	<li><p> Setelah waktu yang lama, <m>k</m> menjadi besar sehingga
+	<m>0.9^k</m> menjadi sangat dekat dengan nol. Artinya,
+	<m>\xvec_k\approx 10(1.4)^k\vvec_1</m>. Jadi,
+	<m>P_k\approx10(1.4)^k</m> dan <m>Q_k\approx30(1.4)^k</m>.
+	Dengan demikian, rasio <m>P_k</m> terhadap <m>Q_k</m> adalah
+	1:3.</p></li>
       </ol></p>
     </solution>
 

@@ -1,0 +1,61 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-area-shear-figure" speech2="Vektor v dan dua vektor lain w satu dan w dua yang digunakan untuk membentuk jajar genjang">
+      <grouped>pf-area-shear-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-area-shear-v</active>
+        <active>pf-area-shear-group</active>
+      </children>
+      <components>
+        <active>pf-area-shear-v</active>
+        <active>pf-area-shear-group</active>
+      </components>
+    </annotation>
+    <annotation id="pf-area-shear-v" speech2="Vektor v bersifat horizontal">
+      <active>pf-area-shear-v</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-area-shear-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-area-shear-group" speech2="Vektor w satu dan w dua berujung pada garis horizontal yang sama">
+      <grouped>pf-area-shear-group</grouped>
+      <position>2</position>
+      <children>
+        <active>pf-area-shear-horizontal</active>
+        <active>pf-area-shear-w1</active>
+        <active>pf-area-shear-w2</active>
+      </children>
+      <components>
+        <active>pf-area-shear-horizontal</active>
+        <active>pf-area-shear-w1</active>
+        <active>pf-area-shear-w2</active>
+      </components>
+      <parents>
+        <grouped>pf-area-shear-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-area-shear-horizontal" speech2="Sebuah garis horizontal">
+      <active>pf-area-shear-horizontal</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-area-shear-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-area-shear-w1" speech2="Vektor w satu">
+      <active>pf-area-shear-w1</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-area-shear-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-area-shear-w2" speech2="Vektor w dua">
+      <active>pf-area-shear-w2</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-area-shear-group</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

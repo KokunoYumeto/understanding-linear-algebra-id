@@ -7,7 +7,7 @@
     </vector>
   </coordinates>
 
-  <annotations text="A two dimensional vector x">
-    <annotation ref="v" text="The vector x"/>
+  <annotations text="Pada bidang koordinat, vektor x sama dengan dua tiga digambar dari titik asal ke titik dua tiga">
+    <annotation ref="v" text="Vektor x sama dengan dua tiga"/>
   </annotations>
 </diagram>    

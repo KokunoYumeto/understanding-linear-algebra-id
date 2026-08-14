@@ -4,44 +4,43 @@
 	  xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <title>
-    Sage Reference
+    Referensi Sage
   </title>
 
   <p>
-    We have introduced a number of Sage commands throughout the
-    text, and the most important ones are summarized here
-    in a single place.  
+    Kita telah memperkenalkan sejumlah perintah Sage di seluruh buku.
+    Perintah-perintah yang paling penting dirangkum di sini dalam satu
+    tempat.  
   </p>
 
   <p>
     <dl>
-      <li><title> Accessing Sage </title>
-      <p> In addition to the Sage cellls included throughout the book,
-      there are a number of ways to access Sage. 
+      <li><title> Mengakses Sage </title>
+      <p> Selain sel-sel Sage yang disertakan di seluruh buku, terdapat
+      beberapa cara untuk mengakses Sage. 
       <ol marker="a.">
-	<li><p> There is a freely available Sage cell at  
+	<li><p> Terdapat sel Sage yang dapat digunakan secara gratis di  
 	<url href="https://sagecell.sagemath.org/"
 	     visual="sagecell.sagemath.org" />.
 	</p></li>
-	<li><p> You can save your Sage work by creating an account at
+	<li><p> Anda dapat menyimpan pekerjaan Sage dengan membuat akun di
 	<url href="https://cocalc.com"
 	     visual="cocalc.com"/>
-	and working in a Sage worksheet.
+	dan bekerja dalam lembar kerja Sage.
 	</p></li>
-	<li><p> There is a page of Sage cells at
+	<li><p> Terdapat halaman berisi sel-sel Sage di
 	<url href="http://gvsu.edu/s/0Ng"
 	     visual="gvsu.edu/s/0Ng"/>.
-	The results obtained from
-	evaluating one cell are available in other cells on that page.
-	However, you will lose any work once
-	the page is reloaded.  
+	Hasil yang diperoleh dengan menjalankan satu sel tersedia bagi
+	sel-sel lain pada halaman tersebut. Namun, seluruh pekerjaan akan
+	hilang ketika halaman dimuat ulang.  
       </p></li>
       </ol>
       </p></li>
 
-      <li><title> Creating matrices </title>
-      <p> There are a couple of ways to create matrices.  For
-      instance, the matrix
+      <li><title> Membuat matriks </title>
+      <p> Terdapat beberapa cara untuk membuat matriks. Sebagai contoh,
+      matriks
       <md>
 	\begin{bmatrix}
 	-2 \amp 3 \amp 0 \amp 4 \\
@@ -49,7 +48,7 @@
 	0 \amp 2 \amp 3 \amp 0 \\
 	\end{bmatrix}
       </md>
-      can be created in either of the two following ways.
+      dapat dibuat dengan salah satu dari dua cara berikut.
 	<ol marker="a.">
 	  <li> <p>
 	    <cd>
@@ -70,25 +69,24 @@ matrix([ [-2, 3, 0, 4],
 	</ol>
       </p>
       <p>
-	Be aware that Sage can treat mathematically equivalent
-	matrices in different ways depending on how they are entered. 
-	For instance, the matrix
+	Perhatikan bahwa Sage dapat memperlakukan matriks yang ekuivalen
+	secara matematis dengan cara berbeda, bergantung pada cara matriks
+	dimasukkan. Sebagai contoh, matriks
 	<cd>
 matrix([ [1, 2],
          [2, 1] ])
 	</cd>
-	has integer entries while
+	memiliki entri bilangan bulat, sedangkan
 	<cd>
 matrix([ [1.0, 2.0],
          [2.0, 1.0] ])
 	</cd>
-	has floating point entries.
+	memiliki entri bilangan titik mengambang.
       </p>
 
       <p>
-	If you would like the entries to be considered as floating
-	point numbers, you can include <c>RDF</c> in the definition
-	of the matrix.
+	Jika entri hendak diperlakukan sebagai bilangan titik mengambang,
+	sertakan <c>RDF</c> dalam definisi matriks.
 	<cd>
 matrix(RDF, [ [1, 2],
               [2, 1] ])
@@ -97,23 +95,23 @@ matrix(RDF, [ [1, 2],
       </li>
 
       <li>
-	<title> Special matrices </title>
+	<title> Matriks khusus </title>
 	<p>
-	  The <m>4\times 4</m> identity matrix can be created with
+	  Matriks identitas <m>4\times 4</m> dapat dibuat dengan
 	  <cd>
 identity_matrix(4)	    
 	  </cd>
-	  A diagonal matrix can be created from a list of its diagonal entries.  For instance,
+	  Matriks diagonal dapat dibuat dari daftar entri diagonalnya. Sebagai contoh,
 	  <cd>
 diagonal_matrix([3,-4,2])	    
 	  </cd>
 	</p>
       </li>
       <li>
-	<title>Reduced row echelon form</title>
+	<title>Bentuk eselon baris tereduksi</title>
 	<p>
-	  The reduced row echelon form of a matrix can be obtained
-	  using the <c>rref()</c> function.  For instance,
+	  Bentuk eselon baris tereduksi suatu matriks dapat diperoleh dengan
+	  fungsi <c>rref()</c>. Sebagai contoh,
 	  <cd>
 A = matrix([ [1,2], [2,1] ])
 A.rref()
@@ -122,9 +120,9 @@ A.rref()
       </li>
 
       <li>
-	<title>Vectors</title>
+	<title>Vektor</title>
 	<p>
-	  A vector is defined by listing its components.
+	  Vektor didefinisikan dengan menuliskan komponen-komponennya.
 	  <cd>
 v = vector([3,-1,2])
 	  </cd>
@@ -132,9 +130,8 @@ v = vector([3,-1,2])
       </li>
 
       <li>
-	<title> Addition </title>
-	<p> The <c>+</c> operator performs vector and matrix
-	addition.
+	<title> Penjumlahan </title>
+	<p> Operator <c>+</c> melakukan penjumlahan vektor dan matriks.
 	<cd>
 v = vector([2,1])
 w = vector([-3,2])
@@ -149,10 +146,9 @@ print(A+B)
       </li>
 
       <li>
-	<title> Multiplication </title>
+	<title> Perkalian </title>
 	<p>
-	  The <c>*</c> operator performs scalar multiplication of
-	  vectors and matrices.
+	  Operator <c>*</c> melakukan perkalian skalar pada vektor dan matriks.
 	  <cd>
 v = vector([2,1])
 print(3*v)
@@ -162,8 +158,8 @@ print(3*A)
 	</p>
 
 	<p>
-	  Similarly, the <c>*</c> is used for matrix-vector and
-	  matrix-matrix multiplication.
+	  Operator <c>*</c> juga digunakan untuk perkalian matriks-vektor dan
+	  matriks-matriks.
 	  <cd>
 A = matrix([[2,-3],[1,2]])
 v = vector([2,1])	    
@@ -175,18 +171,18 @@ print(A*B)
       </li>
 
       <li>
-	<title> Operations on vectors </title>
+	<title> Operasi pada vektor </title>
 	<p>
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The length of a vector <c>v</c> is found using
+		Panjang vektor <c>v</c> diperoleh dengan
 		<c>v.norm()</c>.  
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The dot product of two vectors <c>v</c> and <c>w</c> is
+		Hasil kali titik dua vektor <c>v</c> dan <c>w</c> adalah
 		<c>v*w</c>.
 	      </p>
 	    </li>
@@ -195,37 +191,37 @@ print(A*B)
       </li>
 
       <li>
-	<title> Operations on matrices </title>
+	<title> Operasi pada matriks </title>
 	<p><ol marker="a.">
 	  <li>
-	    <p> The transpose of a matrix <c>A</c> is obtained using either
-	    <c>A.transpose()</c> or <c>A.T</c>.
+	    <p> Transpos matriks <c>A</c> diperoleh dengan
+	    <c>A.transpose()</c> atau <c>A.T</c>.
 	    </p>
 	  </li>
 	  <li>
-	    <p> The inverse of a matrix <c>A</c> is obtained using either
-	    <c>A.inverse()</c> or <c>A^-1</c>.
+	    <p> Invers matriks <c>A</c> diperoleh dengan
+	    <c>A.inverse()</c> atau <c>A^-1</c>.
 	    </p>
 	  </li>
 	  <li>
-	    <p> The determinant of <c>A</c> is <c>A.det()</c>.
+	    <p> Determinan <c>A</c> adalah <c>A.det()</c>.
 	    </p>
 	  </li>
 	  <li>
-	    <p> A basis for the null space <m>\nul(A)</m> is found with
+	    <p> Basis untuk ruang nol <m>\nul(A)</m> diperoleh dengan
 	    <c>A.right_kernel()</c>. </p>
 	  </li>
 	  <li>
 	    <p>
-	      Pull out a column of <c>A</c> using, for instance,
-	      <c>A.column(0)</c>, which returns the vector that is the
-	      first column of <c>A</c>.
+	      Ambil sebuah kolom <c>A</c>, misalnya dengan
+	      <c>A.column(0)</c>, yang mengembalikan vektor berupa kolom
+	      pertama <c>A</c>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The command <c>A.matrix_from_columns([0,1,2])</c>
-	      returns the matrix formed by the first three columns of
+	      Perintah <c>A.matrix_from_columns([0,1,2])</c>
+	      mengembalikan matriks yang dibentuk oleh tiga kolom pertama
 	      <c>A</c>.
 	    </p>
 	  </li>
@@ -234,37 +230,36 @@ print(A*B)
       </li>
 
       <li>
-	<title> Eigenvectors and eigenvalues </title>
+	<title> Vektor eigen dan nilai eigen </title>
 	<p>
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The eigenvalues of a matrix <c>A</c> can be found with
-		<c>A.eigenvalues()</c>.
-		The number of times that an eigenvalue appears in the list
-		equals its multiplicity.
+		Nilai-nilai eigen matriks <c>A</c> dapat diperoleh dengan
+		<c>A.eigenvalues()</c>. Banyaknya kemunculan suatu nilai eigen
+		dalam daftar sama dengan multiplisitasnya.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The eigenvectors of a matrix having rational entries can be
-		found with <c>A.eigenvectors_right()</c>.
+		Vektor-vektor eigen matriks yang memiliki entri rasional dapat
+		diperoleh dengan <c>A.eigenvectors_right()</c>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		If <m>A</m> can be diagonalized as <m>A=PDP^{-1}</m>, then
+		Jika <m>A</m> dapat didiagonalisasi sebagai <m>A=PDP^{-1}</m>, maka
 		<cd>
 D, P = A.right_eigenmatrix()
 		</cd>
-		provides the matrices <c>D</c> and <c>P</c>.
+		menghasilkan matriks <c>D</c> dan <c>P</c>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The characteristic polynomial of <c>A</c> is
+		Polinomial karakteristik <c>A</c> adalah
 		<c>A.charpoly('x')</c>
-		and its factored form
+		dan bentuk terfaktornya adalah
 		<c>A.fcp('x')</c>.
 	      </p>
 	    </li>
@@ -272,33 +267,33 @@ D, P = A.right_eigenmatrix()
 	</p>
       </li>
       <li>
-	<title> Matrix factorizations </title>
+	<title> Faktorisasi matriks </title>
 	<p>
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The <m>LU</m> factorization of a matrix 
+		Faktorisasi <m>LU</m> suatu matriks 
 		<cd>
 P, L, U = A.LU()	    
 		</cd>
-		gives matrices so that <m>PA = LU</m>.
+		menghasilkan matriks-matriks yang memenuhi <m>PA = LU</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		A singular value decomposition is obtained with
+		Dekomposisi nilai singular diperoleh dengan
 		<cd>
 U, Sigma, V = A.SVD()	    
 		</cd>
-		It's important to note that the matrix must be defined using
-		<c>RDF</c>.  For instance,
+		Perhatikan bahwa matriks harus didefinisikan menggunakan
+		<c>RDF</c>. Sebagai contoh,
 		<c>A = matrix(RDF, 3,2,[1,0,-1,1,1,1])</c>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The <m>QR</m> factorization of <c>A</c> is
-		<c>A.QR()</c> provided that <c>A</c> is defined using
+		Faktorisasi <m>QR</m> dari <c>A</c> adalah
+		<c>A.QR()</c>, asalkan <c>A</c> didefinisikan menggunakan
 		<c>RDF</c>.
 	      </p>
 	    </li>

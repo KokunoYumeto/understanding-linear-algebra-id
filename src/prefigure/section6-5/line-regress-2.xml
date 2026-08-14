@@ -10,4 +10,11 @@
     <point at="p2" p="(2,1)" fill="#ff8080" stroke="black"/>
     <point at="p3" p="(3,3)" fill="#ff8080" stroke="black"/>
   </coordinates>
+
+  <annotations text="Tiga titik data dan garis kuadrat terkecil yang menghampiri hubungan linear di antara titik-titik tersebut">
+    <annotation ref="line" text="Garis kuadrat terkecil"/>
+    <annotation ref="p1" text="Titik data pertama dengan koordinat satu dan satu"/>
+    <annotation ref="p2" text="Titik data kedua dengan koordinat dua dan satu"/>
+    <annotation ref="p3" text="Titik data ketiga dengan koordinat tiga dan tiga"/>
+  </annotations>
 </diagram>

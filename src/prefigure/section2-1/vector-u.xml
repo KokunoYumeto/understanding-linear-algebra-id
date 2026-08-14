@@ -6,8 +6,8 @@
       <m>\vvec</m>
     </vector>
   </coordinates>
-  <annotations text="A graphical representation of a two dimensional vector v">
+  <annotations text="Representasi grafis vektor v yang berdimensi dua">
     <annotation ref="vector"
-                text="The vector v whose components are two and one"/>
+                text="Vektor v dengan komponen dua dan satu"/>
   </annotations>
 </diagram>

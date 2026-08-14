@@ -1,0 +1,67 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-comp-power-a-ans-figure" speech2="Empat hasil berturut-turut dari perkalian vektor x dengan matriks A">
+      <grouped>pf-ex-comp-power-a-ans-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-comp-power-a-ans-grid</active>
+        <active>pf-ex-comp-power-a-ans-Ax</active>
+        <active>pf-ex-comp-power-a-ans-A2x</active>
+        <active>pf-ex-comp-power-a-ans-A3x</active>
+        <active>pf-ex-comp-power-a-ans-A4x</active>
+      </children>
+      <components>
+        <active>pf-ex-comp-power-a-ans-grid</active>
+        <active>pf-ex-comp-power-a-ans-Ax</active>
+        <active>pf-ex-comp-power-a-ans-A2x</active>
+        <active>pf-ex-comp-power-a-ans-A3x</active>
+        <active>pf-ex-comp-power-a-ans-A4x</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-comp-power-a-ans-grid" speech2="Kisi koordinat dengan jarak antargaris satu satuan">
+      <grouped>pf-ex-comp-power-a-ans-grid</grouped>
+      <position>1</position>
+      <components>
+        <passive>pf-ex-comp-power-a-ans-axes</passive>
+      </components>
+      <parents>
+        <grouped>pf-ex-comp-power-a-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-comp-power-a-ans-axes">
+      <passive>pf-ex-comp-power-a-ans-axes</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-ex-comp-power-a-ans-grid</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-comp-power-a-ans-Ax" speech2="Vektor A kali x mengarah ke atas dan memiliki panjang satu koma empat">
+      <active>pf-ex-comp-power-a-ans-Ax</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-comp-power-a-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-comp-power-a-ans-A2x" speech2="Vektor A kuadrat kali x mengarah ke kiri dan memiliki panjang satu koma sembilan enam">
+      <active>pf-ex-comp-power-a-ans-A2x</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-comp-power-a-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-comp-power-a-ans-A3x" speech2="Vektor A pangkat tiga kali x mengarah ke bawah dan memiliki panjang dua koma tujuh empat empat">
+      <active>pf-ex-comp-power-a-ans-A3x</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex-comp-power-a-ans-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-comp-power-a-ans-A4x" speech2="Vektor A pangkat empat kali x mengarah ke kanan dan memiliki panjang tiga koma delapan empat satu enam">
+      <active>pf-ex-comp-power-a-ans-A4x</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-ex-comp-power-a-ans-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

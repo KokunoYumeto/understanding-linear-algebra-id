@@ -12,10 +12,10 @@
     <axes at="axes"/>
   </coordinates>
 
-  <annotations text="The rectangle has been rotated by 45 degrees in the counterclockwise directino">
-    <annotation ref="axes" text="The standard set of axes"/>
-    <annotation ref="grid" text="The rotated coordinate grid"/>
+  <annotations text="Persegi panjang telah dirotasi sebesar 45 derajat berlawanan arah jarum jam">
+    <annotation ref="axes" text="Sepasang sumbu koordinat baku"/>
+    <annotation ref="grid" text="Kisi koordinat yang telah dirotasi"/>
     <annotation ref="square"
-                text="The rotated rectangle having dimensions three and one"/>
+                text="Persegi panjang yang telah dirotasi dengan ukuran tiga kali satu"/>
   </annotations>
 </diagram>

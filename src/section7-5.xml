@@ -2,36 +2,34 @@
 
 <section xml:id="sec-svd-uses"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title> Using Singular Value Decompositions </title>
+  <title> Menggunakan dekomposisi nilai singular </title>
 
   <introduction>
     <p>
-      We've now seen what singular value decompositions are, how to
-      construct them, and how they provide important information about
-      a matrix such as orthonormal bases for the four fundamental
-      subspaces.  This puts us in a good position to begin using
-      singular value decompositions to solve a wide variety of
-      problems.
+      Kita telah melihat apa itu dekomposisi nilai singular, cara
+      membentuknya, dan bagaimana dekomposisi tersebut memberikan informasi
+      penting tentang suatu matriks, seperti basis ortonormal untuk keempat
+      subruang fundamental. Dengan bekal ini, kita dapat mulai menggunakan
+      dekomposisi nilai singular untuk menyelesaikan beragam persoalan.
     </p>
 
     <p>
-      Given the fact that singular value decompositions so immediately
-      convey fundamental data about a matrix, it seems natural that
-      some of our previous work can be reinterpreted in terms of
-      singular value decompositions.  Therefore, we'll take some time
-      in this section to revisit some familiar issues, such as
-      least-squares problems and principal component analysis, while also
-      looking at some new applications.
+      Karena dekomposisi nilai singular secara langsung menyampaikan data
+      fundamental tentang suatu matriks, wajar jika sebagian pembahasan
+      sebelumnya dapat ditafsirkan kembali melalui dekomposisi nilai singular.
+      Oleh karena itu, pada bagian ini kita akan meninjau kembali beberapa
+      persoalan yang sudah dikenal, seperti masalah kuadrat terkecil dan
+      analisis komponen utama, sambil melihat beberapa penerapan baru.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <exploration label="ula-preview-7-5">
       <introduction>
 	<p>
-	  Suppose that <m>A = U\Sigma V^T</m> where
+	  Misalkan <m>A = U\Sigma V^T</m>, dengan
 	  <md>
 	    \Sigma = \begin{bmatrix}
 	    13 \amp 0 \amp 0 \amp 0 \\
@@ -41,24 +39,22 @@
 	    0 \amp0 \amp 0 \amp 0
 	    \end{bmatrix},
 	  </md>
-	  vectors <m>\uvec_j</m> form the columns of <m>U</m>, and
-	  vectors 
-	  <m>\vvec_j</m> form the columns of <m>V</m>.
+	  vektor-vektor <m>\uvec_j</m> membentuk kolom-kolom <m>U</m>, dan
+	  vektor-vektor <m>\vvec_j</m> membentuk kolom-kolom <m>V</m>.
         </p>
       </introduction>
 
       <task label="ula-preview-7-5-a">
         <statement>
 	  <p>
-	    What are the shapes of the matrices <m>A</m>,
-	    <m>U</m>, and <m>V</m>?
+	    Berapakah ukuran matriks <m>A</m>, <m>U</m>, dan <m>V</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    <m>A</m> is <m>5\times4</m>, <m>U</m> is
-	    <m>5\times5</m>, and <m>V</m> is <m>4\times4</m>.
+	    <m>A</m> berukuran <m>5\times4</m>, <m>U</m> berukuran
+	    <m>5\times5</m>, dan <m>V</m> berukuran <m>4\times4</m>.
 	  </p>
         </solution>
       </task>
@@ -66,14 +62,13 @@
       <task label="ula-preview-7-5-b">
         <statement>
           <p>
-	    What is the rank of <m>A</m>?
+	    Berapakah peringkat <m>A</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    <m>\rank(A)=3</m> since there are three nonzero
-	    singular values.
+	    <m>\rank(A)=3</m> karena terdapat tiga nilai singular taknol.
 	  </p>
         </solution>
       </task>
@@ -81,16 +76,16 @@
       <task label="ula-preview-7-5-c">
         <statement>
 	  <p>
-	    Describe how to find an orthonormal basis for
+	    Uraikan cara menentukan basis ortonormal untuk
 	    <m>\col(A)</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The first three columns, <m>\uvec_1</m>,
-	    <m>\uvec_2</m>, and <m>\uvec_3</m>, of <m>U</m> form
-	    an orthonormal basis for <m>\col(A)</m>.
+	    Tiga kolom pertama, <m>\uvec_1</m>, <m>\uvec_2</m>, dan
+	    <m>\uvec_3</m>, dari <m>U</m> membentuk basis ortonormal untuk
+	    <m>\col(A)</m>.
 	  </p>
         </solution>
       </task>
@@ -98,15 +93,15 @@
       <task label="ula-preview-7-5-d">
         <statement>
 	  <p>
-	    Describe how to find an orthonormal basis for
+	    Uraikan cara menentukan basis ortonormal untuk
 	    <m>\nul(A)</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The last column <m>\vvec_4</m> of <m>V</m> is a basis
-	    for <m>\nul(A)</m>.
+	    Kolom terakhir, <m>\vvec_4</m>, dari <m>V</m> merupakan basis
+	    untuk <m>\nul(A)</m>.
 	  </p>
         </solution>
       </task>
@@ -114,15 +109,15 @@
       <task label="ula-preview-7-5-e">
         <statement>
 	  <p>
-	    If the columns of <m>Q</m> form an orthonormal basis
-	    for <m>\col(A)</m>, what is <m>Q^TQ</m>?
+	    Jika kolom-kolom <m>Q</m> membentuk basis ortonormal untuk
+	    <m>\col(A)</m>, berapakah <m>Q^TQ</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    <m>Q^TQ=I</m> since each entry is a dot product of two
-	    vectors in an orthonormal set.
+	    <m>Q^TQ=I</m> karena setiap entri merupakan hasil kali titik dari dua
+	    vektor dalam suatu himpunan ortonormal.
 	  </p>
         </solution>
       </task>
@@ -130,14 +125,14 @@
       <task label="ula-preview-7-5-f">
         <statement>
 	  <p>
-	    How would you form a matrix that projects vectors
-	    orthogonally onto <m>\col(A)</m>?
+	    Bagaimana cara membentuk matriks yang memproyeksikan vektor secara
+	    ortogonal ke <m>\col(A)</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    <m>QQ^T</m> projects vectors orthogonally onto
+	    <m>QQ^T</m> memproyeksikan vektor secara ortogonal ke
 	    <m>\col(A)</m>.
 	  </p>
         </solution>
@@ -146,14 +141,14 @@
       <task component="rs-preview">
         <query label="ula-preview-7-5-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -161,8 +156,8 @@
       <task component="rs-preview"
             label="ula-preview-7-5-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -171,37 +166,35 @@
   </subsection>
 
   <subsection>
-    <title> Least-squares problems </title>
+    <title> Masalah kuadrat terkecil </title>
 
     <p>
-      Least-squares problems, which we explored in <xref
-      ref="sec-least-squares" />, arise when we are confronted with an
-      inconsistent linear system <m>A\xvec=\bvec</m>.  Since there is
-      no solution to the system, we instead find the vector
-      <m>\xvec</m> minimizing the distance between <m>\bvec</m>
-      and <m>A\xvec</m>. 
-      That is, we find the
-      vector <m>\xhat</m>, the least-squares approximate solution, by
-      solving <m>A\xhat=\bhat</m> where <m>\bhat</m> is the orthogonal
-      projection of <m>\bvec</m> onto the column space of <m>A</m>.
+      Masalah kuadrat terkecil, yang telah kita pelajari dalam <xref
+      ref="sec-least-squares" />, muncul ketika kita menghadapi sistem linear
+      tak konsisten <m>A\xvec=\bvec</m>. Karena sistem tersebut tidak memiliki
+      solusi, kita mencari vektor <m>\xvec</m> yang meminimumkan jarak antara
+      <m>\bvec</m> dan <m>A\xvec</m>. Dengan kata lain, kita mencari vektor
+      <m>\xhat</m>, yaitu solusi hampiran kuadrat terkecil, dengan
+      menyelesaikan <m>A\xhat=\bhat</m>, dengan <m>\bhat</m> sebagai proyeksi
+      ortogonal dari <m>\bvec</m> ke ruang kolom <m>A</m>.
     </p>
 
     <p>
-      If we have a singular value decomposition <m>A=U\Sigma V^T</m>,
-      then the number of nonzero singular values <m>r</m> tells us the
-      rank of <m>A</m>, and the first <m>r</m> columns of <m>U</m>
-      form an orthonormal basis for <m>\col(A)</m>.  This basis may be
-      used to project vectors onto <m>\col(A)</m> and hence to solve
-      least-squares problems.
+      Jika kita memiliki dekomposisi nilai singular <m>A=U\Sigma V^T</m>,
+      maka banyaknya nilai singular taknol <m>r</m> menyatakan peringkat
+      <m>A</m>, dan <m>r</m> kolom pertama <m>U</m> membentuk basis ortonormal
+      untuk <m>\col(A)</m>. Basis ini dapat digunakan untuk memproyeksikan
+      vektor ke <m>\col(A)</m> dan dengan demikian menyelesaikan masalah
+      kuadrat terkecil.
     </p>
 
     <p>
-      Before exploring this connection further, we will introduce Sage 
-      as a tool for automating the construction of singular value
-      decompositions.  One new feature is that we need to declare our
-      matrix to consist of floating point entries.  We do this by
-      including <c>RDF</c> inside the matrix definition, as
-      illustrated in the following cell.
+      Sebelum menelaah hubungan ini lebih lanjut, kita akan memperkenalkan
+      Sage sebagai alat untuk mengotomatiskan pembentukan dekomposisi nilai
+      singular. Salah satu hal baru ialah kita perlu menyatakan bahwa matriks
+      terdiri atas entri titik mengambang. Hal ini dilakukan dengan
+      menyertakan <c>RDF</c> dalam definisi matriks, seperti ditunjukkan pada
+      sel berikut.
     </p>
     <sage>
       <input>
@@ -218,7 +211,7 @@ print(V)
     <activity>
       <statement>
 	<p>
-	  Consider the equation <m>A\xvec=\bvec</m> where
+	  Perhatikan persamaan <m>A\xvec=\bvec</m>, dengan
 	  <md>
 	    \begin{bmatrix}
 	    1 \amp 0 \\
@@ -231,8 +224,8 @@ print(V)
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Find a singular value decomposition for <m>A</m> using
-		the Sage cell below.  What are singular values of
+		Tentukan dekomposisi nilai singular dari <m>A</m> menggunakan
+		sel Sage di bawah. Apa saja nilai singular
 		<m>A</m>?
               </p>
 	      <sage>
@@ -242,29 +235,27 @@ print(V)
 	    </li>
 	    <li>
 	      <p>
-		What is <m>r</m>, the rank of <m>A</m>?  How can we
-		identify an orthonormal basis for <m>\col(A)</m>?
+		Berapakah <m>r</m>, yaitu peringkat <m>A</m>? Bagaimana cara
+		menentukan basis ortonormal untuk <m>\col(A)</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Form the reduced singular value decomposition
-		<m>U_r\Sigma_rV_r^T</m> by constructing: the matrix
-		<m>U_r</m>, consisting of the first <m>r</m> columns
-		of <m>U</m>; the matrix <m>V_r</m>, consisting of the
-		first <m>r</m> columns of <m>V</m>; and
-		<m>\Sigma_r</m>, a square <m>r\times r</m> diagonal
-		matrix.  Verify that <m>A=U_r\Sigma_r V_r^T</m>.
+		Bentuklah dekomposisi nilai singular tereduksi
+		<m>U_r\Sigma_rV_r^T</m> dengan menyusun: matriks <m>U_r</m>,
+		yang terdiri atas <m>r</m> kolom pertama <m>U</m>; matriks
+		<m>V_r</m>, yang terdiri atas <m>r</m> kolom pertama <m>V</m>;
+		dan <m>\Sigma_r</m>, yaitu matriks diagonal persegi
+		<m>r\times r</m>. Verifikasi bahwa <m>A=U_r\Sigma_r V_r^T</m>.
 	      </p>
 	      <p>
-		You may find it convenient to remember that if
-		<c>B</c> is a matrix defined in Sage, then
-		<c>B.matrix_from_columns( list )</c> and
-		<c>B.matrix_from_rows( list )</c> can be used to
-		extract columns or rows from <c>B</c>.  For instance,
-		<c>B.matrix_from_rows([0,1,2])</c> provides a matrix
-		formed from the first three rows of <c>B</c>.
+		Perlu diingat bahwa jika <c>B</c> adalah matriks yang didefinisikan
+		dalam Sage, maka <c>B.matrix_from_columns( list )</c> dan
+		<c>B.matrix_from_rows( list )</c> dapat digunakan untuk mengambil
+		kolom atau baris dari <c>B</c>. Sebagai contoh,
+		<c>B.matrix_from_rows([0,1,2])</c> menghasilkan matriks yang
+		dibentuk dari tiga baris pertama <c>B</c>.
               </p>
 	      <sage>
 		<input>
@@ -275,16 +266,15 @@ print(V)
 
 	    <li>
 	      <p>
-		How does the reduced singular value decomposition
-		provide a matrix whose columns are an orthonormal basis
-		for <m>\col(A)</m>?
+		Bagaimana dekomposisi nilai singular tereduksi memberikan matriks
+		yang kolom-kolomnya merupakan basis ortonormal untuk <m>\col(A)</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Explain why a least-squares
-		approximate solution <m>\xhat</m> satisfies
+		Jelaskan mengapa solusi hampiran kuadrat terkecil <m>\xhat</m>
+		memenuhi
 		<md>
 		  A\xhat = U_rU_r^T\bvec.
 		</md>
@@ -293,19 +283,19 @@ print(V)
 
 	    <li>
 	      <p>
-		What is the product <m>V_rV_r^T</m> and why does it
-		have this form?
+		Berapakah hasil kali <m>V_rV_r^T</m>, dan mengapa hasil kali
+		tersebut memiliki bentuk ini?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Explain why
+		Jelaskan mengapa
 		<md>
 		  \xhat = V_r\Sigma_r^{-1}U_r^T\bvec
 		</md>
-		is the least-squares approximate solution, and
-		use this expression to find <m>\xhat</m>.
+		merupakan solusi hampiran kuadrat terkecil, lalu gunakan bentuk ini
+		untuk menentukan <m>\xhat</m>.
               </p>
 	      <sage>
 		<input>
@@ -322,19 +312,19 @@ print(V)
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		<m>\sigma_1 = 2.67</m> and
+		<m>\sigma_1 = 2.67</m> dan
 		<m>\sigma_2 = 0.92</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\rank(A) = 2</m> and the first two columns of
-		<m>U</m> form an orthonormal basis for <m>\col(A)</m>.
+		<m>\rank(A) = 2</m> dan dua kolom pertama <m>U</m>
+		membentuk basis ortonormal untuk <m>\col(A)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have
+		Kita memperoleh
 		<md>
 		  U_r = \begin{bmatrix}
 		  -0.22 \amp 0.89 \\
@@ -354,8 +344,8 @@ print(V)
 	    </li>
 	    <li>
 	      <p>
-		The columns of <m>U_r</m> form an orthonormal basis
-		for <m>\col(A)</m>.
+		Kolom-kolom <m>U_r</m> membentuk basis ortonormal untuk
+		<m>\col(A)</m>.
 	      </p>
 	    </li>
 	    <li>
@@ -365,7 +355,7 @@ print(V)
 	    </li>
 	    <li>
 	      <p>
-		<m>V_r^TV_r = I</m>
+		<m>V_rV_r^T = I</m>
 	      </p>
 	    </li>
 	    <li>
@@ -381,20 +371,20 @@ print(V)
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The singular values are <m>\sigma_1 = 2.67</m> and
+		Nilai-nilai singularnya adalah <m>\sigma_1 = 2.67</m> dan
 		<m>\sigma_2 = 0.92</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		There are two nonzero singular values so <m>\rank(A) =
-		2</m>.  The first two columns of <m>U</m> form an
-		orthonormal basis for <m>\col(A)</m>.
+		Terdapat dua nilai singular taknol sehingga <m>\rank(A) =
+		2</m>. Dua kolom pertama <m>U</m> membentuk basis ortonormal
+		untuk <m>\col(A)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have
+		Kita memperoleh
 		<md>
 		  U_r = \begin{bmatrix}
 		  -0.22 \amp 0.89 \\
@@ -414,27 +404,27 @@ print(V)
 	    </li>
 	    <li>
 	      <p>
-		The columns of <m>U_r</m> form an orthonormal basis
-		for <m>\col(A)</m>.
+		Kolom-kolom <m>U_r</m> membentuk basis ortonormal untuk
+		<m>\col(A)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Since <m>\bhat=U_rU_r^T\bvec</m>, we obtain the
-		equation
+		Karena <m>\bhat=U_rU_r^T\bvec</m>, kita memperoleh persamaan
 		<m>A\xhat = U_rU_r^T\bvec</m>.
 	      </p>
 	    </li>
 	    <li>
-	      <p> Because the matrix has full rank, we know that
-              <m>\nul(A)=\{\zerovec\}</m>.  Therefore, <m>V_r=V</m> is
-              a square matrix and <m>V_rV_r^T = I</m> it is orthogonal.
+	      <p> Karena matriks tersebut berperingkat penuh, kita mengetahui bahwa
+	      <m>\nul(A)=\{\zerovec\}</m>. Oleh karena itu, <m>V_r=V</m>
+	      merupakan matriks persegi dan <m>V_rV_r^T = I</m> karena matriks
+	      tersebut ortogonal.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have the equation <m>A\xhat = U_rU_r^T\bvec</m>,
-		which gives
+		Kita mempunyai persamaan <m>A\xhat = U_rU_r^T\bvec</m>,
+		yang menghasilkan
 		<md>
 		  \begin{aligned}
 		  A\xhat \amp = U_rU_r^T\bvec \\
@@ -454,21 +444,21 @@ print(V)
     </activity>
 		
     <p>
-      This activity demonstrates the power of a singular value
-      decomposition to find a least-squares approximate solution for
-      an equation <m>A\xvec = \bvec</m>.  Because it immediately
-      provides an orthonormal basis for <m>\col(A)</m>, something that
-      we've had to construct using the Gram-Schmidt process in the past,
-      we can easily project <m>\bvec</m> onto <m>\col(A)</m>, which
-      results in a simple expression for <m>\xhat</m>.
+      Aktivitas ini memperlihatkan kemampuan dekomposisi nilai singular dalam
+      menentukan solusi hampiran kuadrat terkecil bagi persamaan
+      <m>A\xvec = \bvec</m>. Karena dekomposisi tersebut langsung memberikan
+      basis ortonormal untuk <m>\col(A)</m>, yang sebelumnya harus kita bentuk
+      menggunakan proses Gram–Schmidt, kita dapat dengan mudah memproyeksikan
+      <m>\bvec</m> ke <m>\col(A)</m> dan memperoleh bentuk sederhana bagi
+      <m>\xhat</m>.
     </p>
 
     <proposition xml:id="prop-svd-ols">
       <statement>
 	<p>
-	  If <m>A=U_r\Sigma_r V_r^T</m> is a reduced singular value
-	  decomposition of <m>A</m>, then a least-squares approximate
-	  solution to <m>A\xvec=\bvec</m> is given by
+	  Jika <m>A=U_r\Sigma_r V_r^T</m> adalah dekomposisi nilai singular
+	  tereduksi dari <m>A</m>, maka solusi hampiran kuadrat terkecil untuk
+	  <m>A\xvec=\bvec</m> diberikan oleh
 	  <md>
 	    \xhat = V_r\Sigma_r^{-1}U_r^T\bvec.
 	  </md>
@@ -477,41 +467,39 @@ print(V)
     </proposition>
 
     <p>
-      If the columns of <m>A</m> are linearly independent, then the
-      equation <m>A\xhat = \bhat</m> has only one solution so there is
-      a unique least-squares approximate solution <m>\xhat</m>.
-      Otherwise, the expression in <xref ref="prop-svd-ols"/> produces
-      the solution to <m>A\xhat=\bhat</m> having the shortest
-      length. 
+      Jika kolom-kolom <m>A</m> bebas linear, maka persamaan
+      <m>A\xhat = \bhat</m> hanya memiliki satu solusi, sehingga terdapat
+      solusi hampiran kuadrat terkecil tunggal <m>\xhat</m>. Jika tidak,
+      bentuk dalam <xref ref="prop-svd-ols"/> menghasilkan solusi
+      <m>A\xhat=\bhat</m> yang memiliki panjang terkecil.
     </p>
 
     <p>
-      <idx> Moore-Penrose psuedoinverse </idx>
-      The matrix <m>A^+ = V_r\Sigma_r^{-1}U_r^T</m> is known as
-      the <em> Moore-Penrose psuedoinverse</em> of <m>A</m>.  When
-      <m>A</m> is invertible, <m>A^{-1} = A^+</m>.
+      <idx> pseudoinvers Moore–Penrose </idx>
+      Matriks <m>A^+ = V_r\Sigma_r^{-1}U_r^T</m> dikenal sebagai
+      <em>pseudoinvers Moore–Penrose</em> dari <m>A</m>. Jika <m>A</m>
+      dapat dibalik, maka <m>A^{-1} = A^+</m>.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> Rank <m>k</m> approximations </title>
+    <title> Hampiran berperingkat <m>k</m> </title>
 
     <p>
-      If we have a singular value decomposition for a matrix <m>A</m>,
-      we can form a sequence of matrices <m>A_k</m> that approximate
-      <m>A</m> with increasing accuracy.  This may feel familiar to
-      calculus students who have seen the way in which a
-      function <m>f(x)</m> can be approximated by a linear function, a
-      quadratic function, and so forth with increasing accuracy.
+      Jika kita memiliki dekomposisi nilai singular suatu matriks <m>A</m>,
+      kita dapat membentuk barisan matriks <m>A_k</m> yang menghampiri
+      <m>A</m> dengan ketelitian yang makin tinggi. Hal ini mungkin terasa
+      akrab bagi mahasiswa kalkulus yang telah melihat bagaimana fungsi
+      <m>f(x)</m> dapat dihampiri oleh fungsi linear, fungsi kuadrat, dan
+      seterusnya dengan ketelitian yang makin tinggi.
     </p>
 
     <p>
-      We'll begin with a singular value decomposition of a
-      rank <m>r</m> matrix <m>A</m> so that <m>A=U\Sigma V^T</m>.  To
-      create the approximating matrix <m>A_k</m>, we keep the first
-      <m>k</m> singular values and set the others to zero.  For
-      instance, if
+      Kita mulai dengan matriks berperingkat <m>r</m>, yaitu <m>A</m>, beserta
+      dekomposisi nilai singularnya <m>A=U\Sigma V^T</m>. Untuk membentuk
+      matriks hampiran <m>A_k</m>, kita mempertahankan <m>k</m> nilai singular
+      pertama dan mengubah nilai lainnya menjadi nol. Sebagai contoh, jika
       <m>
 	\Sigma = \begin{bmatrix}
 	22 \amp 0 \amp 0 \amp 0 \amp 0 \\
@@ -519,7 +507,7 @@ print(V)
 	0 \amp 0 \amp 3 \amp 0 \amp 0 \\
 	0 \amp 0 \amp 0 \amp 0 \amp 0 \\
 	\end{bmatrix}
-	</m>, we can form matrices
+	</m>, kita dapat membentuk matriks
 	<md>
 	  \Sigma^{(1)} = \begin{bmatrix}
 	  22 \amp 0 \amp 0 \amp 0 \amp 0 \\
@@ -534,18 +522,17 @@ print(V)
 	  0 \amp 0 \amp 0 \amp 0 \amp 0 \\
 	  \end{bmatrix}
 	</md>
-	and define <m>A_1 = U\Sigma^{(1)}V^T</m> and <m>A_2 =
-	U\Sigma^{(2)}V^T</m>.  Because <m>A_k</m> has <m>k</m> nonzero
-	singular values, we know that
-	<m>\rank(A_k) = k</m>.  In fact,
-	there is a sense in which <m>A_k</m> is the closest matrix to
-	<m>A</m> among all rank <m>k</m> matrices.
+	dan mendefinisikan <m>A_1 = U\Sigma^{(1)}V^T</m> serta <m>A_2 =
+	U\Sigma^{(2)}V^T</m>. Karena <m>A_k</m> mempunyai <m>k</m> nilai singular
+	taknol, kita mengetahui bahwa <m>\rank(A_k) = k</m>. Bahkan, dalam
+	pengertian tertentu, <m>A_k</m> merupakan matriks terdekat dengan
+	<m>A</m> di antara semua matriks berperingkat <m>k</m>.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  Let's consider a matrix <m>A=U\Sigma V^T</m> where
+	  Perhatikan matriks <m>A=U\Sigma V^T</m>, dengan
 	  <md>
 	    <mrow>
 	      \amp U = \begin{bmatrix}
@@ -570,10 +557,10 @@ print(V)
 	      \end{bmatrix}
 	    </mrow>
 	  </md>
-	  Evaluating the following cell will create the matrices
-	  <c>U</c>, <c>V</c>, and <c>Sigma</c>.  Notice how the
-	  <c>diagonal_matrix</c> command provides a convenient way to
-	  form the diagonal matrix <m>\Sigma</m>.
+	  Menjalankan sel berikut akan membuat matriks <c>U</c>, <c>V</c>, dan
+	  <c>Sigma</c>. Perhatikan bahwa perintah <c>diagonal_matrix</c>
+	  menyediakan cara yang praktis untuk membentuk matriks diagonal
+	  <m>\Sigma</m>.
         </p>
 	<sage>
 	  <input>
@@ -587,7 +574,7 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Form the matrix <m>A=U\Sigma V^T</m>.  What is
+		Bentuklah matriks <m>A=U\Sigma V^T</m>. Berapakah
 		<m>\rank(A)</m>?
               </p>
 	      <sage>
@@ -598,8 +585,8 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 
 	    <li>
 	      <p>
-		Now form the approximating matrix <m>A_1=U\Sigma^{(1)}
-		V^T</m>.  What is <m>\rank(A_1)</m>?
+		Sekarang bentuklah matriks hampiran <m>A_1=U\Sigma^{(1)}
+		V^T</m>. Berapakah <m>\rank(A_1)</m>?
               </p>
 	      <sage>
 		<input>
@@ -609,16 +596,15 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 
 	    <li>
 	      <p>
-		Find the error in the approximation <m>A\approx
-		A_1</m> by finding
+		Tentukan galat dalam hampiran <m>A\approx A_1</m> dengan menghitung
 		<m>A-A_1</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Now find <m>A_2 = U\Sigma^{(2)} V^T</m> and the error
-		<m>A-A_2</m>.  What is <m>\rank(A_2)</m>?
+		Sekarang tentukan <m>A_2 = U\Sigma^{(2)} V^T</m> beserta galat
+		<m>A-A_2</m>. Berapakah <m>\rank(A_2)</m>?
               </p>
 	      <sage>
 		<input>
@@ -628,21 +614,21 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 
 	    <li>
 	      <p>
-		Find <m>A_3 = U\Sigma^{(3)} V^T</m> and the error
-		<m>A-A_3</m>.  What is <m>\rank(A_3)</m>?
+		Tentukan <m>A_3 = U\Sigma^{(3)} V^T</m> beserta galat
+		<m>A-A_3</m>. Berapakah <m>\rank(A_3)</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		What would happen if we were to compute <m>A_4</m>?
+		Apa yang terjadi jika kita menghitung <m>A_4</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		What do you notice about the error <m>A-A_k</m> as
-		<m>k</m> increases?
+		Apa yang Anda amati tentang galat <m>A-A_k</m> ketika <m>k</m>
+		meningkat?
 	      </p>
 	    </li>
 	  </ol>
@@ -690,7 +676,7 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 		100 \amp 150 \amp -100 \amp -150 \\
 		100 \amp 150 \amp -100 \amp -150
 		\end{bmatrix}</m>
-		and <m>A-A_2 = \begin{bmatrix}
+		dan <m>A-A_2 = \begin{bmatrix}
 		6 \amp -4 \amp 6 \amp -4 \\
 		-6 \amp 4 \amp -6 \amp 4 \\
 		4 \amp -6 \amp 4 \amp -6 \\
@@ -705,7 +691,7 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 		145 \amp 105 \amp -155 \amp -95 \\
 		105 \amp 145 \amp -95 \amp -155 \\
 		95 \amp 155 \amp -105 \amp -145
-		\end{bmatrix}</m> and
+		\end{bmatrix}</m> dan
 		<m>A-A_3 = \begin{bmatrix}
 		1 \amp 1 \amp 1 \amp 1 \\
 		-1 \amp -1 \amp -1 \amp -1 \\
@@ -721,7 +707,7 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 	    </li>
 	    <li>
 	      <p>
-		The entries get closer to <m>0</m>.
+		Entri-entri tersebut semakin mendekati <m>0</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -732,7 +718,7 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		We find that <m>A</m> is the rank <m>4</m> matrix:
+		Kita memperoleh bahwa <m>A</m> adalah matriks berperingkat <m>4</m>:
 		<m>\begin{bmatrix}
 		156 \amp 96 \amp -144 \amp -104 \\
 		144 \amp 104 \amp -156 \amp -96 \\
@@ -743,9 +729,8 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 	    </li>
 	    <li>
 	      <p>
-		Because it has
-		one nonzero singular value, <m>A_1</m> has rank
-		<m>1</m> and has the form:
+		Karena memiliki satu nilai singular tak nol, <m>A_1</m>
+		berperingkat <m>1</m> dan berbentuk:
 		<m>A_1=\begin{bmatrix}
 		125 \amp 125 \amp -125 \amp -125 \\
 		125 \amp 125 \amp -125 \amp -125 \\
@@ -766,14 +751,14 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 	    </li>
 	    <li>
 	      <p>
-		<m>A_2</m> is the rank <m>2</m> matrix
+		<m>A_2</m> adalah matriks berperingkat <m>2</m>
 		<m>\begin{bmatrix}
 		150 \amp 100 \amp -150 \amp -100 \\
 		150 \amp 100 \amp -150 \amp -100 \\
 		100 \amp 150 \amp -100 \amp -150 \\
 		100 \amp 150 \amp -100 \amp -150
 		\end{bmatrix}</m>
-		and <m>A-A_2 = \begin{bmatrix}
+		dan <m>A-A_2 = \begin{bmatrix}
 		6 \amp -4 \amp 6 \amp -4 \\
 		-6 \amp 4 \amp -6 \amp 4 \\
 		4 \amp -6 \amp 4 \amp -6 \\
@@ -783,13 +768,13 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 	    </li>
 	    <li>
 	      <p>
-		<m>A_3</m> is the rank <m>3</m> matrix
+		<m>A_3</m> adalah matriks berperingkat <m>3</m>
 		<m>\begin{bmatrix}
 		155 \amp 95 \amp -145 \amp -105 \\
 		145 \amp 105 \amp -155 \amp -95 \\
 		105 \amp 145 \amp -95 \amp -155 \\
 		95 \amp 155 \amp -105 \amp -145
-		\end{bmatrix}</m> with
+		\end{bmatrix}</m> dengan
 		<m>A-A_3 = \begin{bmatrix}
 		1 \amp 1 \amp 1 \amp 1 \\
 		-1 \amp -1 \amp -1 \amp -1 \\
@@ -800,14 +785,14 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 	    </li>
 	    <li>
 	      <p>
-		<m>A_4=A</m> since <m>A</m> is a rank <m>4</m> matrix.
+		<m>A_4=A</m> karena <m>A</m> adalah matriks berperingkat <m>4</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		As <m>k</m> increases, the entries in the <m>A-A_k</m>
-		get closer to <m>0</m>.  This means that our
-		approximations <m>A\approx A_k</m> are improving.
+		Ketika <m>k</m> meningkat, entri-entri dalam <m>A-A_k</m>
+		semakin mendekati <m>0</m>. Artinya, hampiran
+		<m>A\approx A_k</m> kita semakin baik.
 	      </p>
 	    </li>
 	  </ol>
@@ -818,17 +803,17 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
     </activity>
 
     <p>
-      In this activity, the approximating matrix <m>A_k</m> has
-      rank <m>k</m> because its singular value decomposition has
-      <m>k</m> nonzero singular values.  We then saw how the
-      difference between <m>A</m> and the approximations <m>A_k</m>
-      decreases as <m>k</m> increases, which means that the sequence <m>A_k</m>
-      forms better approximations as <m>k</m> increases.  
+      Dalam aktivitas ini, matriks hampiran <m>A_k</m> berperingkat
+      <m>k</m> karena dekomposisi nilai singularnya memiliki <m>k</m>
+      nilai singular tak nol. Kemudian kita melihat bahwa selisih antara
+      <m>A</m> dan hampiran <m>A_k</m> mengecil ketika <m>k</m> meningkat,
+      yang berarti barisan <m>A_k</m> menghasilkan hampiran yang semakin
+      baik ketika <m>k</m> meningkat.
     </p>
 
     <p>
-      Another way to represent <m>A_k</m> is with a reduced singular
-      value decomposition so that <m>A_k = U_k\Sigma_kV_k^T</m> where 
+      Cara lain untuk menyatakan <m>A_k</m> adalah dengan dekomposisi
+      nilai singular tereduksi, sehingga <m>A_k = U_k\Sigma_kV_k^T</m>, dengan
       <md>
 	U_k = \begin{bmatrix}
 	\uvec_1 \amp \ldots \amp \uvec_k
@@ -843,10 +828,10 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
 	\vvec_1 \amp \ldots \amp \vvec_k
 	\end{bmatrix}\text{.}
       </md>
-      Notice that the rank <m>1</m> matrix <m>A_1</m> then has the
-      form <m>A_1 = \uvec_1\begin{bmatrix}\sigma_1\end{bmatrix}
-      \vvec_1^T = \sigma_1\uvec_1\vvec_1^T</m> and that we can
-      similarly write:
+      Perhatikan bahwa matriks berperingkat <m>1</m>, <m>A_1</m>, kemudian
+      berbentuk <m>A_1 = \uvec_1\begin{bmatrix}\sigma_1\end{bmatrix}
+      \vvec_1^T = \sigma_1\uvec_1\vvec_1^T</m>, dan secara serupa kita dapat
+      menulis:
       <md>
 	<mrow>
 	  A \approx A_1 \amp = \sigma_1\uvec_1\vvec_1^T
@@ -874,72 +859,69 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
     </p>
 
     <p>
-      Given two vectors <m>\uvec</m> and <m>\vvec</m>, the matrix
-      <m>\uvec~\vvec^T</m> is called the <em> outer product</em> of
-      <m>\uvec</m> and <m>\vvec</m>.  (The dot product
-      <m>\uvec\cdot\vvec=\uvec^T\vvec</m> is sometimes called the
-      <em>inner product</em>.)  An outer product will always be a rank
-      <m>1</m> matrix so we see above how <m>A_k</m> is obtained by
-      adding together <m>k</m> rank <m>1</m> matrices, each of which
-      gets us one step closer to the original matrix <m>A</m>.
+      Untuk dua vektor <m>\uvec</m> dan <m>\vvec</m>, matriks
+      <m>\uvec~\vvec^T</m> disebut <em>hasil kali luar</em> dari
+      <m>\uvec</m> dan <m>\vvec</m>. (Hasil kali titik
+      <m>\uvec\cdot\vvec=\uvec^T\vvec</m> kadang-kadang disebut
+      <em>hasil kali dalam</em>.) Hasil kali luar selalu merupakan matriks
+      berperingkat <m>1</m>; jadi di atas kita melihat bagaimana <m>A_k</m>
+      diperoleh dengan menjumlahkan <m>k</m> matriks berperingkat <m>1</m>,
+      yang masing-masing membawa kita selangkah lebih dekat ke matriks
+      asal <m>A</m>.
     </p>  
 
   </subsection>
       
 
   <subsection>
-    <title> Principal component analysis </title>
+    <title> Analisis komponen utama </title>
 
     <p>
-      In <xref ref="sec-pca" />, we explored principal component
-      analysis as a technique to reduce the dimension of a dataset.
-      In particular, we constructed the covariance matrix <m>C</m>
-      from a demeaned data matrix and saw that the eigenvalues and
-      eigenvectors of <m>C</m> tell us about the variance of the
-      dataset in different directions.  We referred to the
-      eigenvectors of <m>C</m> as <em>principal components</em> and
-      found that projecting the data onto a subspace defined by the
-      first few principal components frequently gave us a way to
-      visualize the dataset.  As we added more principal components,
-      we retained more information about the original dataset.  This
-      feels similar to the rank <m>k</m> approximations we have just
-      seen so let's explore the connection.
+      Dalam <xref ref="sec-pca" />, kita mempelajari analisis komponen utama
+      sebagai teknik untuk mengurangi dimensi suatu himpunan data. Secara
+      khusus, kita membentuk matriks kovarians <m>C</m> dari matriks data
+      terpusat dan melihat bahwa nilai eigen serta vektor eigen <m>C</m>
+      memberi tahu kita tentang varians himpunan data pada berbagai arah.
+      Kita menyebut vektor-vektor eigen <m>C</m> sebagai <em>komponen utama</em>
+      dan mendapati bahwa memproyeksikan data ke subruang yang ditentukan
+      oleh beberapa komponen utama pertama sering memberi kita cara untuk
+      memvisualisasikan himpunan data tersebut. Ketika kita menambahkan lebih
+      banyak komponen utama, kita mempertahankan lebih banyak informasi
+      tentang himpunan data asal. Hal ini terasa serupa dengan hampiran
+      berperingkat <m>k</m> yang baru saja kita lihat, jadi mari kita telusuri
+      kaitannya.
     </p>
 
     <p>
-      Suppose that we have a dataset with <m>N</m> points,
-      that <m>A</m> represents the demeaned data matrix, that
-      <m>A = U\Sigma V^T</m> is a singular value decomposition, and
-      that the singular values are <m>A</m> are denoted as
-      <m>\sigma_i</m>. 
-      It follows that the covariance matrix
+      Misalkan kita memiliki himpunan data dengan <m>N</m> titik,
+      <m>A</m> menyatakan matriks data terpusat,
+      <m>A = U\Sigma V^T</m> adalah suatu dekomposisi nilai singular, dan
+      nilai-nilai singular <m>A</m> dinotasikan dengan <m>\sigma_i</m>.
+      Maka matriks kovarians
       <md>
 	C = \frac1N AA^T = \frac1N (U\Sigma V^T) (U\Sigma V^T)^T =
 	U\left(\frac1N \Sigma \Sigma^T\right) U^T.
       </md>
-      Notice that <m>\frac1N \Sigma\Sigma^T</m> is a diagonal matrix
-      whose diagonal entries are <m>\frac1N\sigma_i^2</m>.  Therefore,
-      it follows that 
+      Perhatikan bahwa <m>\frac1N \Sigma\Sigma^T</m> adalah matriks diagonal
+      yang entri diagonalnya <m>\frac1N\sigma_i^2</m>. Oleh karena itu,
+      diperoleh bahwa
       <md>
 	C = 
 	U\left(\frac1N \Sigma \Sigma^T\right) U^T
       </md>
-      is an orthogonal diagonalization of <m>C</m> showing that
+      merupakan diagonalisasi ortogonal <m>C</m>, yang menunjukkan bahwa
       <ul>
 	<li>
 	  <p>
-	    the principal components of the dataset, which are the
-	    eigenvectors of <m>C</m>, are given by the columns
-	    of <m>U</m>.  In other words, the left singular vectors of
-	    <m>A</m> are the principal components of the
-	    dataset.
+	    komponen utama himpunan data, yaitu vektor-vektor eigen <m>C</m>,
+	    diberikan oleh kolom-kolom <m>U</m>. Dengan kata lain, vektor-vektor
+	    singular kiri <m>A</m> adalah komponen utama himpunan data tersebut.
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    the variance in the direction of a principal
-	    component is the associated eigenvalue of <m>C</m> and 
-	    therefore 
+	    varians pada arah suatu komponen utama adalah nilai eigen <m>C</m>
+	    yang terkait, sehingga
 	    <md>
 	      V_{\uvec_i} = \frac1N\sigma_i^2.
 	    </md>
@@ -951,16 +933,15 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
     <activity>
       <statement>
 	<p>
-	  Let's revisit the iris dataset that we studied in
-	  <xref ref="sec-pca" />.  Remember that there are four
-	  measurements given for each of 150 irises and that each iris
-	  belongs to one of three species.
+	  Mari kita tinjau kembali himpunan data iris yang kita pelajari dalam
+	  <xref ref="sec-pca" />. Ingat bahwa terdapat empat pengukuran untuk
+	  masing-masing dari 150 bunga iris dan setiap bunga iris termasuk dalam
+	  salah satu dari tiga spesies.
 	</p>
 
 	<p>
-	  Evaluating the following cell will load the dataset and
-	  define the demeaned
-	  data matrix <m>A</m> whose shape is <m>4\times150</m>.
+	  Mengevaluasi sel berikut akan memuat himpunan data dan mendefinisikan
+	  matriks data terpusat <m>A</m> yang berukuran <m>4\times150</m>.
         </p>
 	<sage>
 	  <input>
@@ -973,12 +954,11 @@ df.T
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Find the singular values of <m>A</m> using the command
-		<c>A.singular_values()</c> and use them to determine
-		the variance <m>V_{\uvec_j}</m> in the direction of
-		each of the four principal components.  What is the
-		fraction of variance retained by the first two
-		principal components?
+		Tentukan nilai-nilai singular <m>A</m> menggunakan perintah
+		<c>A.singular_values()</c>, lalu gunakan nilai-nilai tersebut untuk
+		menentukan varians <m>V_{\uvec_j}</m> pada arah masing-masing dari
+		empat komponen utama. Berapakah proporsi varians yang dipertahankan
+		oleh dua komponen utama pertama?
               </p>
 	      <sage>
 		<input>
@@ -990,63 +970,54 @@ df.T
 
 	    <li>
 	      <p>
-		We will now write the matrix <m>\Gamma = \Sigma
-		V^T</m> so that <m>A = U\Gamma</m>.
-		Suppose that a demeaned data point, say, the 100th
-		column of <m>A</m>, is written as a
-		linear combination of principal components:
+		Sekarang kita akan menulis matriks <m>\Gamma = \Sigma
+		V^T</m> sehingga <m>A = U\Gamma</m>. Misalkan suatu titik data
+		terpusat, misalnya kolom ke-100 dari <m>A</m>, ditulis sebagai
+		kombinasi linear komponen-komponen utama:
 		<md>
 		  \xvec = c_1\uvec_1+c_2\uvec_2+c_3\uvec_3+c_4\uvec_4.
 		</md>
-		Explain why
-		<m>\fourvec{c_1}{c_2}{c_3}{c_4}</m>,
-		the vector of coordinates of <m>\xvec</m> in the
-		basis of principal components,
-		appears as 100th
-		column of <m>\Gamma</m>.
+		Jelaskan mengapa <m>\fourvec{c_1}{c_2}{c_3}{c_4}</m>,
+		vektor koordinat <m>\xvec</m> dalam basis komponen utama,
+		muncul sebagai kolom ke-100 dari <m>\Gamma</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Suppose that we now project this demeaned data point
-		<m>\xvec</m> orthogonally onto the subspace spanned by
-		the first two principal components <m>\uvec_1</m> and
-		<m>\uvec_2</m>.  What are the coordinates of the
-		projected point in this basis and how can we find them
-		in the matrix <m>\Gamma</m>?
+		Misalkan sekarang kita memproyeksikan titik data terpusat
+		<m>\xvec</m> ini secara ortogonal ke subruang yang direntang oleh
+		dua komponen utama pertama, <m>\uvec_1</m> dan <m>\uvec_2</m>.
+		Apa koordinat titik yang diproyeksikan dalam basis ini, dan bagaimana
+		kita dapat menemukannya dalam matriks <m>\Gamma</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Alternatively, consider the approximation
-		<m>A_2=U_2\Sigma_2V_2^T</m> of the demeaned data
-		matrix <m>A</m>.  
-		Explain why the 100th column of
-		<m>A_2</m> represents the projection of <m>\xvec</m>
-		onto the two-dimensional subspace spanned by the first
-		two principal components, <m>\uvec_1</m> and
-		<m>\uvec_2</m>.  Then explain why the coefficients in
-		that projection, <m>c_1\uvec_1 + c_2\uvec_2</m>, form
-		the two-dimensional vector <m>\twovec{c_1}{c_2}</m> that
-		is the 100th column of <m>\Gamma_2=\Sigma_2
+		Sebagai alternatif, tinjau hampiran
+		<m>A_2=U_2\Sigma_2V_2^T</m> dari matriks data terpusat <m>A</m>.
+		Jelaskan mengapa kolom ke-100 dari <m>A_2</m> menyatakan proyeksi
+		<m>\xvec</m> ke subruang dua dimensi yang direntang oleh dua komponen
+		utama pertama, <m>\uvec_1</m> dan <m>\uvec_2</m>. Kemudian jelaskan
+		mengapa koefisien dalam proyeksi itu, <m>c_1\uvec_1 + c_2\uvec_2</m>,
+		membentuk vektor dua dimensi <m>\twovec{c_1}{c_2}</m> yang merupakan
+		kolom ke-100 dari <m>\Gamma_2=\Sigma_2
 		V_2^T</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Now we've seen that the columns of <m>\Gamma_2 =
-		\Sigma_2 V_2^T</m> form the coordinates of the
-		demeaned data points projected on to the two-dimensional
-		subspace spanned by <m>\uvec_1</m> and <m>\uvec_2</m>.
-		In the cell below, find a singular value decomposition
-		of <m>A</m> and use it to form the matrix
-		<c>Gamma2</c>.  When you 
-		evaluate this cell, you will see a plot of the
-		projected demeaned data plots, similar to the one we
-		created in <xref ref="sec-pca" />.
+		Sekarang kita telah melihat bahwa kolom-kolom <m>\Gamma_2 =
+		\Sigma_2 V_2^T</m> membentuk koordinat titik-titik data terpusat
+		yang diproyeksikan ke subruang dua dimensi yang direntang oleh
+		<m>\uvec_1</m> dan <m>\uvec_2</m>. Dalam sel di bawah, tentukan suatu
+		dekomposisi nilai singular <m>A</m> dan gunakan dekomposisi tersebut
+		untuk membentuk matriks <c>Gamma2</c>. Ketika Anda mengevaluasi sel
+		ini, Anda akan melihat plot titik-titik data terpusat yang
+		diproyeksikan, serupa dengan yang kita buat dalam
+		<xref ref="sec-pca" />.
               </p>
 	      <sage>
 		<input>
@@ -1072,35 +1043,34 @@ data = Gamma2.columns()
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The fraction of the total variance
-		represented by the first two principal components is
-		<m>97.8\%</m>.
+		Proporsi varians total yang diwakili oleh dua komponen utama
+		pertama adalah <m>97.8\%</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		If <m>\xvec =
-		c_1\uvec_1+c_2\uvec_2+c_3\uvec_3+c_4\uvec_4</m>, then
-		<m>\fourvec{c_1}{c_2}{c_3}{c_4}</m> is the
-		corresponding column of <m>U^TA</m>.
+		Jika <m>\xvec =
+		c_1\uvec_1+c_2\uvec_2+c_3\uvec_3+c_4\uvec_4</m>, maka
+		<m>\fourvec{c_1}{c_2}{c_3}{c_4}</m> adalah kolom yang bersesuaian
+		dari <m>U^TA</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We just need the first two components of the
-		corresponding column of <m>\Gamma</m>.
+		Kita hanya memerlukan dua komponen pertama dari kolom
+		<m>\Gamma</m> yang bersesuaian.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\twovec{c_1}{c_2}</m> is
-		the corresponding column of <m>U_2^TA</m>.
+		<m>\twovec{c_1}{c_2}</m> adalah kolom yang bersesuaian dari
+		<m>U_2^TA</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We can construct <m>\Gamma_2=\Sigma_2 V_2^T</m> or
-		just pull out the first two rows of <m>\Gamma=\Sigma
+		Kita dapat membentuk <m>\Gamma_2=\Sigma_2 V_2^T</m> atau cukup
+		mengambil dua baris pertama dari <m>\Gamma=\Sigma
 		V^T</m>.
 	      </p>
 	    </li>
@@ -1112,44 +1082,42 @@ data = Gamma2.columns()
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The singular values are <m>\sigma_1=25.1</m>,
-		<m>\sigma_2 = 6.0</m>, <m>\sigma_3=3.4</m> and
-		<m>\sigma_4 = 1.9</m>.  Since <m>V_{\uvec_i} =
-		\frac{1}{150} \sigma_i^2</m>, the variances are
-		<m>4.20</m>, <m>0.24</m>, <m>0.08</m>, and
-		<m>0.02</m>.  The fraction of the total variance
-		represented by the first two principal components is
-		<m>97.8\%</m>.
+		Nilai-nilai singularnya adalah <m>\sigma_1=25.1</m>,
+		<m>\sigma_2 = 6.0</m>, <m>\sigma_3=3.4</m>, dan
+		<m>\sigma_4 = 1.9</m>. Karena <m>V_{\uvec_i} =
+		\frac{1}{150} \sigma_i^2</m>, variansnya adalah
+		<m>4.20</m>, <m>0.24</m>, <m>0.08</m>, dan <m>0.02</m>.
+		Proporsi varians total yang diwakili oleh dua komponen utama
+		pertama adalah <m>97.8\%</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		If <m>\xvec</m> is the <m>100^{th}</m> column of
-		<m>A</m>, then <m>\fourvec{c_1}{c_2}{c_3}{c_4}</m> is
-		the <m>100^{th}</m> column of <m>U^TA = U^T(U\Sigma
+		Jika <m>\xvec</m> adalah kolom ke-<m>100</m> dari <m>A</m>, maka
+		<m>\fourvec{c_1}{c_2}{c_3}{c_4}</m> adalah kolom ke-<m>100</m>
+		dari <m>U^TA = U^T(U\Sigma
 		V^T) = \Sigma V^T = \Gamma</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The projected data point is <m>\xhat = c_1\uvec_1 +
-		c_2\uvec_2</m> since <m>c_3\uvec_3+c_4\uvec_4</m> is
-		orthogonal to the subspace spanned by the first two
-		principal components.  Therefore, the coordinates of
-		the projected data point are the first two components
-		of the corresponding column of <m>\Gamma</m>.  The
-		coordinates of all the projected data points are given
-		by the first two rows of <m>\Gamma</m>.
+		Titik data yang diproyeksikan adalah <m>\xhat = c_1\uvec_1 +
+		c_2\uvec_2</m> karena <m>c_3\uvec_3+c_4\uvec_4</m> ortogonal terhadap
+		subruang yang direntang oleh dua komponen utama pertama. Oleh karena
+		itu, koordinat titik data yang diproyeksikan adalah dua komponen
+		pertama dari kolom <m>\Gamma</m> yang bersesuaian. Koordinat semua
+		titik data yang diproyeksikan diberikan oleh dua baris pertama
+		dari <m>\Gamma</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Once again, suppose that
+		Sekali lagi, misalkan
 		<m>\xvec=c_1\uvec_1+c_2\uvec_2+c_3\uvec_3+c_4\uvec_4</m>
-		is a column of <m>A</m>
-		and that <m>U_2 = \begin{bmatrix}\uvec_1 \amp \uvec_2
-		\end{bmatrix}</m>.  Then <m>\twovec{c_1}{c_2}</m> is
-		the corresponding column of <m>U_2^TA = U_2(U\Sigma
+		adalah suatu kolom <m>A</m> dan <m>U_2 = \begin{bmatrix}\uvec_1 \amp \uvec_2
+		\end{bmatrix}</m>. Maka
+		<m>\twovec{c_1}{c_2}</m> adalah kolom yang bersesuaian dari
+		<m>U_2^TA = U_2^T(U\Sigma
 		V^T) = \begin{bmatrix}
 		1 \amp 0 \amp 0 \amp 0 \\
 		0 \amp 1 \amp 0 \amp 0 \\
@@ -1158,8 +1126,8 @@ data = Gamma2.columns()
 	    </li>
 	    <li>
 	      <p>
-		We can construct <m>\Gamma_2=\Sigma_2 V_2^T</m> or
-		just pull out the first two rows of <m>\Gamma=\Sigma
+		Kita dapat membentuk <m>\Gamma_2=\Sigma_2 V_2^T</m> atau cukup
+		mengambil dua baris pertama dari <m>\Gamma=\Sigma
 		V^T</m>.
 	      </p>
 	    </li>
@@ -1171,45 +1139,42 @@ data = Gamma2.columns()
     </activity>
 
     <p>
-      In our first encounter with principal component analysis, we
-      began with a demeaned data matrix <m>A</m>, formed the
-      covariance matrix <m>C</m>, and used the eigenvalues and
-      eigenvectors of <m>C</m> to project the demeaned data onto a
-      smaller dimensional subspace.  In this section, we have seen
-      that a singular value decomposition of <m>A</m> provides a more
-      direct route: the left singular vectors of <m>A</m> form the
-      principal components and the approximating matrix <m>A_k</m>
-      represents the data points projected onto the subspace spanned
-      by the first <m>k</m>
-      principal components.  The coordinates of a projected demeaned
-      data point are given by the columns of <m>\Gamma_k =
-      \Sigma_kV_k^T</m>. 
+      Pada perjumpaan pertama kita dengan analisis komponen utama, kita
+      memulai dengan matriks data terpusat <m>A</m>, membentuk matriks
+      kovarians <m>C</m>, lalu menggunakan nilai eigen dan vektor eigen
+      <m>C</m> untuk memproyeksikan data terpusat ke subruang berdimensi
+      lebih kecil. Dalam bagian ini, kita telah melihat bahwa dekomposisi
+      nilai singular <m>A</m> menyediakan jalur yang lebih langsung:
+      vektor-vektor singular kiri <m>A</m> membentuk komponen utama, dan
+      matriks hampiran <m>A_k</m> menyatakan titik-titik data yang
+      diproyeksikan ke subruang yang direntang oleh <m>k</m> komponen utama
+      pertama. Koordinat suatu titik data terpusat yang diproyeksikan
+      diberikan oleh kolom-kolom <m>\Gamma_k =
+      \Sigma_kV_k^T</m>.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> Image compressing and denoising </title>
+    <title> Pemampatan citra dan pengurangan derau </title>
 
     <p>
-      In addition to principal component analysis, the approximations
-      <m>A_k</m> of a matrix <m>A</m> obtained from 
-      a singular value decomposition can be used in image processing.
-      Remember that 
-      we studied the JPEG compression
-      algorithm, whose foundation is the change of basis defined by
-      the Discrete Cosine Transform, in <xref ref="sec-jpeg" />.
-      We will now see how a singular
-      value decomposition provides another tool for both compressing
-      images and removing noise in them.
+      Selain analisis komponen utama, hampiran <m>A_k</m> dari matriks
+      <m>A</m> yang diperoleh dari dekomposisi nilai singular dapat digunakan
+      dalam pengolahan citra. Ingat bahwa kita mempelajari algoritma
+      pemampatan JPEG, yang berlandaskan perubahan basis yang didefinisikan
+      oleh Transformasi Kosinus Diskret, dalam <xref ref="sec-jpeg" />.
+      Sekarang kita akan melihat bagaimana dekomposisi nilai singular
+      menyediakan perangkat lain untuk memampatkan citra sekaligus
+      mengurangi derau di dalamnya.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  Evaluating the following cell loads some data that we'll use
-	  in this activity.  To begin, it defines and displays a
-	  <m>25\times15</m> matrix <m>A</m>.
+	  Mengevaluasi sel berikut akan memuat sejumlah data yang akan kita gunakan
+	  dalam aktivitas ini. Sebagai permulaan, sel tersebut mendefinisikan dan
+	  menampilkan matriks berukuran <m>25\times15</m>, <m>A</m>.
         </p>
 	<sage>
 	  <input>
@@ -1223,8 +1188,8 @@ print(A)
 	  <ol marker="a.">
 	    <li>
 	      <p> 
-		If we interpret 0 as black and 1 as white, this matrix
-		represents an image as shown below.
+		Jika kita menafsirkan 0 sebagai hitam dan 1 sebagai putih, matriks
+		ini menyatakan citra seperti yang ditampilkan di bawah.
               </p>
 	      <sage>
 		<input>
@@ -1233,22 +1198,22 @@ display_matrix(A)
 		</input>
 	      </sage>
               <p>
-		We will explore how the singular value
-		decomposition helps us to compress this image.
+		Kita akan menyelidiki bagaimana dekomposisi nilai singular membantu
+		kita memampatkan citra ini.
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      By inspecting the image represented by <m>A</m>,
-		      identify a basis for <m>\col(A)</m> and
-		      determine <m>\rank(A)</m>.
+		      Dengan mengamati citra yang dinyatakan oleh <m>A</m>,
+		      identifikasilah suatu basis untuk <m>\col(A)</m> dan tentukan
+		      <m>\rank(A)</m>.
 		    </p>
 		  </li>
 
 		  <li>
 		    <p>
-		      The following cell plots the singular values of
-		      <m>A</m>.  Explain how this plot verifies that
-		      the rank is what you found in the previous part.
+		      Sel berikut memplot nilai-nilai singular <m>A</m>. Jelaskan
+		      bagaimana plot ini memverifikasi bahwa peringkatnya sama dengan
+		      yang Anda temukan pada bagian sebelumnya.
                     </p>
 		    <sage>
 		      <input>
@@ -1260,12 +1225,11 @@ plot_sv(A)
 
 		  <li>
 		    <p>
-		      There is a command <c>approximate(A, k)</c> that
-		      creates the approximation <m>A_k</m>.  Use the
-		      cell below to define <m>k</m> and look at the
-		      images represented by the
-		      first few approximations.  What is the smallest
-		      value of <m>k</m> for which <m>A=A_k</m>?
+		      Terdapat perintah <c>approximate(A, k)</c> yang membentuk
+		      hampiran <m>A_k</m>. Gunakan sel di bawah untuk mendefinisikan
+		      <m>k</m> dan mengamati citra yang dinyatakan oleh beberapa
+		      hampiran pertama. Berapakah nilai terkecil <m>k</m> yang
+		      memenuhi <m>A=A_k</m>?
                     </p>
 		    <sage>
 		      <input>
@@ -1277,34 +1241,30 @@ display_matrix(approximate(A, k))
 
 		  <li>
 		    <p>
-		      Now we can see how the singular value
-		      decomposition allows us to compress images.
-		      Since this is a <m>25\times15</m> matrix, we need
-		      <m>25\cdot15=375</m> numbers to
-		      represent the image.  However, we can also
-		      reconstruct the image using a small number of
-		      singular values and vectors:
+		      Sekarang kita dapat melihat bagaimana dekomposisi nilai singular
+		      memungkinkan kita memampatkan citra. Karena ini adalah matriks
+		      <m>25\times15</m>, kita memerlukan <m>25\cdot15=375</m> bilangan
+		      untuk menyatakan citra tersebut. Namun, kita juga dapat
+		      merekonstruksi citra dengan menggunakan sejumlah kecil nilai
+		      singular dan vektor singular:
 		      <md>
 			A = A_k = \sigma_1\uvec_1\vvec_1^T +
 			\sigma_2\uvec_2\vvec_2^T + \ldots +
 			\sigma_k\uvec_k\vvec_k^T.
 		      </md>
-		      What are the dimensions of the singular vectors
-		      <m>\uvec_i</m> and <m>\vvec_i</m>?  Between the
-		      singular vectors and singular values, how many
-		      numbers do we need to reconstruct
-		      <m>A_k</m> for the smallest <m>k</m> for which
-		      <m>A=A_k</m>?  This is the compressed size of
-		      the image.
+		      Apa dimensi vektor-vektor singular <m>\uvec_i</m> dan
+		      <m>\vvec_i</m>? Dengan memperhitungkan vektor singular dan nilai
+		      singular, berapa banyak bilangan yang kita perlukan untuk
+		      merekonstruksi <m>A_k</m> pada nilai terkecil <m>k</m> yang
+		      memenuhi <m>A=A_k</m>? Inilah ukuran termampatkan citra tersebut.
 		    </p>
 		  </li>
 
 		  <li>
 		    <p>
-		      The <em>compression ratio</em> is
-		      the ratio of the uncompressed size to the
-		      compressed size.  What compression ratio does 
-		      this represent?
+		      <em>Rasio pemampatan</em> adalah rasio ukuran tak termampatkan
+		      terhadap ukuran termampatkan. Berapakah rasio pemampatan yang
+		      dihasilkan dalam kasus ini?
 		    </p>
 		  </li>
 		</ol>
@@ -1313,13 +1273,13 @@ display_matrix(approximate(A, k))
 
 	    <li>
 	      <p>
-		Next we'll explore an example based on a photograph. 
+		Selanjutnya kita akan menyelidiki contoh yang didasarkan pada
+		sebuah foto.
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      Consider the following image consisting of an
-		      array of <m>316\times310</m> pixels stored in the
-		      matrix <m>A</m>.
+		      Tinjau citra berikut yang terdiri atas larik piksel berukuran
+		      <m>316\times310</m> yang disimpan dalam matriks <m>A</m>.
                     </p>
 		    <sage>
 		      <input>
@@ -1329,7 +1289,7 @@ display_image(A)
 		      </input>
 		    </sage>
 		    <p>
-		      Plot the singular values of <m>A</m>.
+		      Plot nilai-nilai singular <m>A</m>.
                     </p>
 		    <sage>
 		      <input>
@@ -1340,8 +1300,8 @@ plot_sv(A)
 
 		  <li>
 		    <p>
-		      Use the cell below to study the approximations
-		      <m>A_k</m> for <m>k=1, 10, 20, 50, 100</m>.
+		      Gunakan sel di bawah untuk mempelajari hampiran <m>A_k</m>
+		      untuk <m>k=1, 10, 20, 50, 100</m>.
                     </p>
 		    <sage>
 		      <input>
@@ -1351,15 +1311,14 @@ display_image(approximate(A, k))
 		      </input>
 		    </sage>
                     <p>
-		      Notice how the approximating image
-		      <m>A_k</m> more closely approximates the
-		      original image <m>A</m> as <m>k</m> increases.
+		      Perhatikan bahwa citra hampiran <m>A_k</m> semakin mendekati
+		      citra asal <m>A</m> ketika <m>k</m> meningkat.
 		    </p>
 		    <p>
-		      What is the compression ratio when <m>k=50</m>?
-		      What is the compression ratio when <m>k=100</m>?
-		      Notice how a higher compression ratio leads to a
-		      lower quality reconstruction of the image.
+		      Berapakah rasio pemampatan ketika <m>k=50</m>?
+		      Berapakah rasio pemampatan ketika <m>k=100</m>?
+		      Perhatikan bahwa rasio pemampatan yang lebih tinggi menghasilkan
+		      rekonstruksi citra dengan kualitas yang lebih rendah.
 		    </p>
 		  </li>
 		</ol>
@@ -1368,10 +1327,9 @@ display_image(approximate(A, k))
 
 	    <li>
 	      <p>
-		A second, related application of the singular value
-		decomposition to image processing is called
-		<em>denoising</em>.  For example, consider the image
-		represented by the matrix <m>A</m> below.
+		Penerapan kedua yang berkaitan dari dekomposisi nilai singular dalam
+		pengolahan citra disebut <em>pengurangan derau</em>. Sebagai contoh,
+		tinjau citra yang dinyatakan oleh matriks <m>A</m> di bawah.
               </p>
 	      <sage>
 		<input>
@@ -1380,20 +1338,19 @@ display_matrix(A)
 		</input>
 	      </sage>
               <p>
-		This image is similar to the image of the letter "O"
-		we first studied in this activity, but there are
-		splotchy regions in the background that result,
-		perhaps, from scanning the image.  We think of the
-		splotchy regions as noise, and our goal is to improve
-		the quality of the image by reducing the noise.
+		Citra ini serupa dengan citra huruf "O" yang pertama kali kita
+		pelajari dalam aktivitas ini, tetapi terdapat daerah-daerah bernoda
+		pada latar belakang, yang mungkin timbul akibat pemindaian citra.
+		Kita menganggap daerah bernoda tersebut sebagai derau, dan tujuan
+		kita adalah meningkatkan kualitas citra dengan mengurangi derau.
 
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      Plot the singular values below.  How are the
-		      singular values of this matrix similar to those
-		      represented by the clean image that we 
-		      considered earlier and how are they different?
+		      Plot nilai-nilai singular di bawah. Dalam hal apa nilai-nilai
+		      singular matriks ini serupa dengan nilai-nilai yang dinyatakan
+		      oleh citra bersih yang kita tinjau sebelumnya, dan dalam hal
+		      apa keduanya berbeda?
                     </p>
 		    <sage>
 		      <input>
@@ -1405,19 +1362,16 @@ plot_sv(A)
 
 		  <li>
 		    <p>
-		      There is a natural point where the singular
-		      values dramatically decrease so it makes sense
-		      to think of the noise as being formed by the
-		      small singular values.  To denoise the image, we
-		      will therefore replace <m>A</m> by its
-		      approximation <m>A_k</m>, where <m>k</m> is the
-		      point at which the singular values drop off.
-		      This has the effect of setting the small
-		      singular values to zero and hence eliminating
-		      the noise.  Choose an appropriate value of
-		      <m>k</m> below and notice that the new image
-		      appears to be somewhat cleaned up as a result of
-		      removing the noise.
+		      Terdapat titik alami tempat nilai-nilai singular menurun secara
+		      drastis, sehingga masuk akal untuk menganggap derau terbentuk
+		      oleh nilai-nilai singular kecil. Oleh karena itu, untuk
+		      mengurangi derau citra, kita akan mengganti <m>A</m> dengan
+		      hampiran <m>A_k</m>, dengan <m>k</m> sebagai titik tempat
+		      nilai-nilai singular menurun. Tindakan ini membuat nilai-nilai
+		      singular kecil menjadi nol dan dengan demikian menghilangkan
+		      derau. Pilih nilai <m>k</m> yang sesuai di bawah dan perhatikan
+		      bahwa citra baru tampak agak lebih bersih setelah deraunya
+		      dihilangkan.
                     </p>
 		    <sage>
 		      <input>
@@ -1462,7 +1416,7 @@ display_matrix(approximate(A, k))
 		  </li>
 		  <li>
 		    <p>
-		      The compression ratio is <m>375/123=3.0</m>
+		      Rasio pemampatannya adalah <m>375/123=3.0</m>.
 		    </p>
 		  </li>
 		</ol>
@@ -1473,15 +1427,14 @@ display_matrix(approximate(A, k))
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      The singular values fall off steeply but never
-		      reach <m>0</m>.
+		      Nilai-nilai singular turun tajam, tetapi tidak pernah mencapai
+		      <m>0</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      When <m>k=50</m>, the compression ratio is about
-		      <m>3.1</m>.  When <m>k=100</m>, the compression
-		      ratio is about <m>1.6</m>.
+		      Ketika <m>k=50</m>, rasio pemampatannya sekitar <m>3.1</m>.
+		      Ketika <m>k=100</m>, rasio pemampatannya sekitar <m>1.6</m>.
 		    </p>
 		  </li>
 		</ol>
@@ -1492,13 +1445,13 @@ display_matrix(approximate(A, k))
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      The singular values are similar, but they never
-		      reach <m>0</m>.
+		      Nilai-nilai singularnya serupa, tetapi tidak pernah mencapai
+		      <m>0</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      <m>k=3</m> seems like a natural approximation
+		      <m>k=3</m> tampak sebagai hampiran yang alami.
 		    </p>
 		  </li>
 		</ol>
@@ -1515,56 +1468,35 @@ display_matrix(approximate(A, k))
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      <m>\rank(A) = 3</m> because there are three
-		      distinct columns represented by the first, third,
-		      and sixth columns.
+		      <m>\rank(A) = 3</m> karena terdapat tiga kolom berbeda yang
+		      diwakili oleh kolom pertama, ketiga, dan keenam.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      There are three nonzero singular values so
-		      <m>\rank(A) =3</m> as we suspected.
+		      Terdapat tiga nilai singular taknol sehingga
+		      <m>\rank(A) =3</m>, sesuai dugaan kita.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      The smallest value is <m>k=3</m> since <m>\rank(A)
+		      Nilai terkecilnya adalah <m>k=3</m> karena <m>\rank(A)
 		      = 3</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      The left singular vectors are
-		      <m>25</m>-dimensional and the right singular
-		      vectors are <m>15</m>-dimensional.  If we keep
-		      three singular values, left singular vectors, and
-		      right singular vectors, we have <m>3(1+25+15) =
-		      123</m>.
+		      Vektor-vektor singular kiri berdimensi <m>25</m>, sedangkan
+		      vektor-vektor singular kanan berdimensi <m>15</m>. Jika kita
+		      mempertahankan tiga nilai singular, tiga vektor singular kiri,
+		      dan tiga vektor singular kanan, diperlukan
+		      <m>3(1+25+15) = 123</m> bilangan.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      The compression ratio is <m>375/123=3.0</m> so the
-		      data is compressed by a factor of <m>3</m>.
-		    </p>
-		  </li>
-		</ol>
-	      </p>
-	    </li>
-	    <li>
-	      <p>
-		<ol marker="1.">
-		  <li>
-		    <p>
-		      The singular values fall off steeply but never
-		      reach <m>0</m>.
-		    </p>
-		  </li>
-		  <li>
-		    <p>
-		      When <m>k=50</m>, the compression ratio is about
-		      <m>3.1</m>.  When <m>k=100</m>, the compression
-		      ratio is about <m>1.6</m>.
+		      Rasio pemampatannya adalah <m>375/123=3.0</m>, sehingga data
+		      dimampatkan dengan faktor <m>3</m>.
 		    </p>
 		  </li>
 		</ol>
@@ -1575,15 +1507,32 @@ display_matrix(approximate(A, k))
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      The singular values are similar, but they never
-		      reach <m>0</m>.
+		      Nilai-nilai singular turun tajam, tetapi tidak pernah mencapai
+		      <m>0</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      <m>k=3</m> seems like a natural approximation
-		      since that's the place where the singular values
-		      become almost <m>0</m>.
+		      Ketika <m>k=50</m>, rasio pemampatannya sekitar <m>3.1</m>.
+		      Ketika <m>k=100</m>, rasio pemampatannya sekitar <m>1.6</m>.
+		    </p>
+		  </li>
+		</ol>
+	      </p>
+	    </li>
+	    <li>
+	      <p>
+		<ol marker="1.">
+		  <li>
+		    <p>
+		      Nilai-nilai singularnya serupa, tetapi tidak pernah mencapai
+		      <m>0</m>.
+		    </p>
+		  </li>
+		  <li>
+		    <p>
+		      <m>k=3</m> tampak sebagai hampiran yang alami karena pada titik
+		      inilah nilai-nilai singular menjadi hampir <m>0</m>.
 		    </p>
 		  </li>
 		</ol>
@@ -1597,8 +1546,8 @@ display_matrix(approximate(A, k))
     </activity>
 
     <p>
-      Several examples illustrating how the singular value
-      decomposition compresses images are available at this page from 
+      Beberapa contoh yang memperlihatkan cara dekomposisi nilai singular
+      memampatkan citra tersedia pada halaman milik
       <url
 	  href="http://timbaumann.info/svd-image-compression-demo/"
 	  visual="timbaumann.info/projects.html">
@@ -1609,28 +1558,27 @@ display_matrix(approximate(A, k))
 
   <subsection>
     <title>
-      Analyzing Supreme Court cases
+      Menganalisis perkara Mahkamah Agung
     </title>
 
     <p>
-      As we've seen, a singular value decomposition concentrates the
-      most important features of a matrix into the first singular
-      values and singular vectors.  We will now use this observation
-      to extract meaning from a large dataset giving the
-      voting records of Supreme Court justices.  A similar analysis
-      appears in the paper <url
+      Seperti yang telah kita lihat, dekomposisi nilai singular memusatkan
+      ciri-ciri terpenting suatu matriks pada nilai-nilai singular dan
+      vektor-vektor singular pertama. Sekarang kita akan menggunakan
+      pengamatan ini untuk memperoleh makna dari himpunan data besar yang
+      memuat catatan suara para hakim Mahkamah Agung. Analisis serupa muncul
+      dalam artikel <url
       href="https://www.pnas.org/content/100/13/7432"
       visual="gvsu.edu/s/21F"
       > A pattern
-      analysis of the second Rehnquist U.S. Supreme Court </url> by
-      Lawrence Sirovich.  
+      analysis of the second Rehnquist U.S. Supreme Court </url> oleh
+      Lawrence Sirovich.
     </p>
 
     <p>
-      The makeup of the Supreme Court was unusually stable during a
-      period from 1994-2005 when it was led by Chief Justice William
-      Rehnquist.  This is sometimes called the <em>second Rehnquist
-      court</em>.  The justices during this period were:
+      Susunan Mahkamah Agung luar biasa stabil selama 1994–2005 ketika
+      dipimpin oleh Ketua Hakim William Rehnquist. Masa ini kadang disebut
+      <em>Mahkamah Rehnquist kedua</em>. Para hakim pada masa tersebut adalah:
       <ul>
 	<li><p> William Rehnquist </p></li>
 	<li><p> Antonin Scalia </p></li>
@@ -1645,21 +1593,19 @@ display_matrix(approximate(A, k))
     </p>
 
     <p>
-      During this time, there were 911 cases in which all nine
-      judges voted.  We would like to understand patterns in their
-      voting. 
+      Selama masa ini, terdapat 911 perkara yang diikuti pemungutan suara oleh
+      kesembilan hakim. Kita ingin memahami pola suara mereka.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  Evaluating the following cell loads and displays a dataset
-	  describing the votes of each justice in these 911 cases.
-	  More specifically, an entry of +1 means that the justice
-	  represented by the row voted with the majority in the case
-	  represented by the column.  An entry of -1 means that
-	  justice was in the minority.  This information is also
-	  stored in the <m>9\times911</m> matrix <m>A</m>.
+	  Menjalankan sel berikut memuat dan menampilkan himpunan data yang
+	  menjelaskan suara setiap hakim dalam 911 perkara tersebut. Secara lebih
+	  khusus, entri +1 berarti bahwa hakim yang dinyatakan oleh baris memberikan
+	  suara bersama mayoritas dalam perkara yang dinyatakan oleh kolom. Entri
+	  -1 berarti bahwa hakim tersebut berada dalam minoritas. Informasi ini
+	  juga disimpan dalam matriks <m>9\times911</m> <m>A</m>.
 	</p>
 	<sage>
 	  <input>
@@ -1670,16 +1616,15 @@ cases
 	  </input>
 	</sage>
         <p>
-	  The justices are listed, very roughly, in order from more
-	  conservative to more progressive.
+	  Para hakim dicantumkan, secara sangat kasar, dalam urutan dari yang lebih
+	  konservatif hingga yang lebih progresif.
 	</p>
 
 	<p>
-	  In this activity, it will be helpful to visualize the
-	  entries in various matrices and vectors.  The next cell
-	  displays the first 50 columns of the matrix <m>A</m> with
-	  white representing an entry of +1, red representing -1, and
-	  black representing 0.
+	  Dalam aktivitas ini, visualisasi entri berbagai matriks dan vektor akan
+	  membantu. Sel berikut menampilkan 50 kolom pertama matriks <m>A</m>,
+	  dengan putih menyatakan entri +1, merah menyatakan -1, dan hitam
+	  menyatakan 0.
         </p>
 	<sage>
 	  <input>
@@ -1692,10 +1637,9 @@ display_matrix(A.matrix_from_columns(range(50)))
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Plot the singular values of <m>A</m> below.  Describe
-		the significance of this plot, including the relative
-		contributions from the singular values <m>\sigma_k</m>
-		as <m>k</m> increases.
+		Plot nilai-nilai singular <m>A</m> di bawah. Uraikan makna plot ini,
+		termasuk kontribusi relatif nilai-nilai singular <m>\sigma_k</m>
+		ketika <m>k</m> meningkat.
               </p>
 	      <sage>
 		<input>
@@ -1706,9 +1650,8 @@ plot_sv(A)
 	    
 	    <li>
 	      <p>
-		Form the singular value decomposition <m>A=U\Sigma
-		V^T</m> and the matrix of coefficients <m>\Gamma</m>
-		so that <m>A=U\Gamma</m>.
+		Bentuklah dekomposisi nilai singular <m>A=U\Sigma V^T</m> dan
+		matriks koefisien <m>\Gamma</m> sehingga <m>A=U\Gamma</m>.
               </p>
 	      <sage>
 		<input>
@@ -1719,13 +1662,11 @@ plot_sv(A)
 
 	    <li>
 	      <p>
-		We will now study a particular case, the second case
-		which appears as the column of <m>A</m> indexed
-		by <c>1</c>.
-		There is a command <c>display_column(A, k)</c> that
-		provides a visual display of the <m>k^{th}</m> column
-		of a matrix <m>A</m>.  Describe the justices' votes in
-		the second case.
+		Sekarang kita mempelajari perkara tertentu, yaitu perkara kedua yang
+		muncul sebagai kolom <m>A</m> dengan indeks <c>1</c>. Perintah
+		<c>display_column(A, k)</c> memberikan tampilan visual kolom ke-
+		<m>k</m> dari matriks <m>A</m>. Uraikan suara para hakim dalam
+		perkara kedua.
               </p>
 	      <sage>
 		<input>
@@ -1735,12 +1676,10 @@ plot_sv(A)
 
 	    <li>
 	      <p>
-		Also, display the first left singular vector
-		<m>\uvec_1</m>, the column of 
-		<m>U</m> indexed by <m>0</m>, and the column of
-		<m>\Gamma</m> holding the coefficients that express the
-		second case as a linear combination of left singular
-		vectors.
+		Tampilkan pula vektor singular kiri pertama <m>\uvec_1</m>, yaitu
+		kolom <m>U</m> dengan indeks <m>0</m>, serta kolom <m>\Gamma</m>
+		yang memuat koefisien untuk menyatakan perkara kedua sebagai
+		kombinasi linear vektor-vektor singular kiri.
               </p>
 	      <sage>
 		<input>
@@ -1748,18 +1687,17 @@ plot_sv(A)
 		</input>
 	      </sage>
               <p>
-		What does this tell us about how the second case is
-		constructed as a linear combination of left singular
-		vectors?  What is the significance of the first left
-		singular vector <m>\uvec_1</m>?
+		Apa yang ditunjukkan hal ini tentang cara perkara kedua dibentuk
+		sebagai kombinasi linear vektor-vektor singular kiri? Apa makna
+		vektor singular kiri pertama <m>\uvec_1</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Let's now study the <m>48^{th}</m> case, which is
-		represented by the column of <m>A</m> indexed by
-		<c>47</c>.  Describe the voting pattern in this case.
+		Sekarang kita pelajari perkara ke-<m>48</m>, yang dinyatakan oleh
+		kolom <m>A</m> dengan indeks <c>47</c>. Uraikan pola suara dalam
+		perkara ini.
               </p>
 	      <sage>
 		<input>
@@ -1770,10 +1708,9 @@ plot_sv(A)
 
 	    <li>
 	      <p>
-		Display the second left singular vector <m>\uvec_2</m>
-		and the vector 
-		of coefficients that express the <m>48^{th}</m> case as
-		a linear combination of left singular vectors.
+		Tampilkan vektor singular kiri kedua <m>\uvec_2</m> dan vektor
+		koefisien yang menyatakan perkara ke-<m>48</m> sebagai kombinasi
+		linear vektor-vektor singular kiri.
               </p>
 	      <sage>
 		<input>
@@ -1781,25 +1718,23 @@ plot_sv(A)
 		</input>
 	      </sage>
               <p>
-		Describe how this case is constructed as a linear
-		combination of singular vectors.  What is the
-		significance of the second left singular vector
+		Uraikan bagaimana perkara ini dibentuk sebagai kombinasi linear
+		vektor-vektor singular. Apa makna vektor singular kiri kedua
 		<m>\uvec_2</m>? 
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		The data in <xref ref="table-supreme-cases" />
-		describes the number of cases decided by each possible
-		vote count.
+		Data dalam <xref ref="table-supreme-cases" /> menjelaskan banyaknya
+		perkara yang diputus untuk setiap kemungkinan jumlah suara.
               </p>
 		<table xml:id="table-supreme-cases">
-		  <title> Number of cases by vote count </title>
+		  <title> Banyaknya perkara menurut jumlah suara </title>
 		  <tabular halign="center">
 		    <row bottom="minor">
-		      <cell> Vote count </cell>
-		      <cell> # of cases </cell>
+		      <cell> Jumlah suara </cell>
+		      <cell> Banyaknya perkara </cell>
 		    </row>
 		    <row>
 		      <cell> 9-0 </cell>
@@ -1824,22 +1759,20 @@ plot_sv(A)
 		  </tabular>
 		</table>
                 <p>
-		  How do the singular vectors <m>\uvec_1</m> and
-		  <m>\uvec_2</m> reflect this data?  Would you
-		  characterize the court as leaning toward the
-		  conservatives or progressives?  Use these singular
-		  vectors to explain your response.
+		  Bagaimana vektor-vektor singular <m>\uvec_1</m> dan
+		  <m>\uvec_2</m> mencerminkan data ini? Apakah mahkamah cenderung
+		  konservatif atau progresif? Gunakan vektor-vektor singular ini
+		  untuk menjelaskan jawaban Anda.
                 </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Cases decided by a 5-4 vote are often the most
-		impactful as they represent a sharp divide among the
-		justices and, often, society at large.  For that
-		reason, we will now focus on the 5-4 decisions.
-		Evaluating the next cell forms the <m>9\times188</m>
-		matrix <m>B</m> consisting of 5-4 decisions.
+		Perkara yang diputus dengan suara 5-4 sering kali paling berdampak
+		karena mencerminkan perpecahan tajam di antara para hakim dan sering
+		pula dalam masyarakat luas. Karena itu, sekarang kita berfokus pada
+		putusan 5-4. Menjalankan sel berikut membentuk matriks
+		<m>9\times188</m> <m>B</m> yang terdiri atas putusan 5-4.
               </p>
 	      <sage>
 		<input>
@@ -1849,14 +1782,11 @@ display_matrix(B.matrix_from_columns(range(50)))
 		</input>
 	      </sage>
               <p>
-		Form the singular value decomposition of <m>B=U\Sigma
-		V^T</m> 
-		along with the matrix <m>\Gamma</m> of coefficients so
-		that <m>B=U\Gamma</m> and display the first left
-		singular vector <m>\uvec_1</m>.  Study how the
-		<m>7^{th}</m> case, indexed by <c>6</c>, is
-		constructed as a linear 
-		combination of left singular vectors.
+		Bentuklah dekomposisi nilai singular <m>B=U\Sigma V^T</m> beserta
+		matriks koefisien <m>\Gamma</m> sehingga <m>B=U\Gamma</m>, lalu
+		tampilkan vektor singular kiri pertama <m>\uvec_1</m>. Pelajari cara
+		perkara ke-<m>7</m>, dengan indeks <c>6</c>, dibentuk sebagai
+		kombinasi linear vektor-vektor singular kiri.
               </p>
 	      <sage>
 		<input>
@@ -1864,18 +1794,16 @@ display_matrix(B.matrix_from_columns(range(50)))
 		</input>
 	      </sage>
               <p>
-		What does this singular vector tell us about the
-		make up of the court and whether it leans towards the
-		conservatives or progressives?  
+		Apa yang ditunjukkan vektor singular ini tentang susunan mahkamah dan
+		kecenderungannya ke arah konservatif atau progresif?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Display the second left singular vector
-		<m>\uvec_2</m> and study how the <m>6^{th}</m> case,
-		indexed by <c>5</c>, is constructed as a linear
-		combination of left singular vectors.
+		Tampilkan vektor singular kiri kedua <m>\uvec_2</m> dan pelajari cara
+		perkara ke-<m>6</m>, dengan indeks <c>5</c>, dibentuk sebagai
+		kombinasi linear vektor-vektor singular kiri.
               </p>
 	      <sage>
 		<input>
@@ -1883,21 +1811,20 @@ display_matrix(B.matrix_from_columns(range(50)))
 		</input>
 	      </sage>
               <p>
-		What does <m>\uvec_2</m> tell us about the
-		relative importance of the justices' voting records?
+		Apa yang ditunjukkan <m>\uvec_2</m> tentang arti penting relatif
+		catatan suara para hakim?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		By a <em>swing vote</em>, we mean a justice who is
-		less inclined to vote with a particular bloc of
-		justices but instead swings from one bloc to
-		another with the potential to sway close decisions.
-		What do the singular vectors <m>\uvec_1</m> and
-		<m>\uvec_2</m> tell us about the presence of voting
-		blocs on the court and the presence of a swing vote?
-		Which justice represents the swing vote?
+		Dengan <em>suara penentu</em>, kita maksudkan hakim yang tidak terlalu
+		cenderung memberikan suara bersama satu blok hakim tertentu, tetapi
+		berpindah dari satu blok ke blok lain dan berpotensi menentukan
+		putusan yang selisih suaranya tipis. Apa yang ditunjukkan vektor-vektor
+		singular <m>\uvec_1</m> dan <m>\uvec_2</m> tentang keberadaan blok
+		suara dan suara penentu di mahkamah? Hakim manakah yang menjadi suara
+		penentu?
 	      </p>
 	    </li>
 		
@@ -1910,56 +1837,53 @@ display_matrix(B.matrix_from_columns(range(50)))
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The first two singular values contribute most
-		significantly.
+		Dua nilai singular pertama memberikan kontribusi paling besar.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\Gamma</m> is a <m>9\times911</m> matrix that
-		expresses the cases as linear combinations of the
-		left singular vectors.
+		<m>\Gamma</m> adalah matriks <m>9\times911</m> yang
+		menyatakan perkara-perkara tersebut sebagai kombinasi linear
+		vektor-vektor singular kiri.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		This is a unanimous decision.
+		Putusan ini diambil dengan suara bulat.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\uvec_1</m> represents a
-		unanimous decision.
+		<m>\uvec_1</m> menyatakan putusan dengan suara bulat.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		This is a 5-4 decision with the 5 conservative
-		justices voting in the majority.
+		Putusan ini diambil dengan suara 5-4, dengan lima hakim
+		konservatif memberikan suara bersama mayoritas.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\uvec_2</m> represents a 5-4 decision.
+		<m>\uvec_2</m> menyatakan putusan dengan suara 5-4.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The most frequently occurring decisions are unanimous
-		and the second most frequently occurring are 5-4.
+		Putusan yang paling sering terjadi diambil dengan suara bulat,
+		dan putusan kedua yang paling sering terjadi diambil dengan suara 5-4.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\uvec_1</m> represents a
-		case where the five conservative justices are voting
-		together.
+		<m>\uvec_1</m> menyatakan perkara ketika kelima hakim
+		konservatif memberikan suara bersama.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The second left singular vector <m>\uvec_2</m>
-		essentially records the vote of Sandra Day O'Connor.
+		Vektor singular kiri kedua <m>\uvec_2</m> pada dasarnya
+		mencatat suara Sandra Day O'Connor.
 	      </p>
 	    </li>
 	    <li>
@@ -1975,71 +1899,67 @@ display_matrix(B.matrix_from_columns(range(50)))
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The first two singular values contribute most
-		significantly.
+		Dua nilai singular pertama memberikan kontribusi paling besar.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>\Gamma</m> is a <m>9\times911</m> matrix that
-		expresses the cases as linear combinations of the
-		left singular vectors.
+		<m>\Gamma</m> adalah matriks <m>9\times911</m> yang
+		menyatakan perkara-perkara tersebut sebagai kombinasi linear
+		vektor-vektor singular kiri.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		This is a unanimous decision.
+		Putusan ini diambil dengan suara bulat.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The unanimous decision is essentially represented as
-		<m>-\uvec_1</m> so <m>\uvec_1</m> represents a
-		unanimous decision.
+		Putusan dengan suara bulat pada dasarnya dinyatakan sebagai
+		<m>-\uvec_1</m>, sehingga <m>\uvec_1</m> menyatakan putusan
+		dengan suara bulat.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		This is a 5-4 decision with the 5 conservative
-		justices voting in the majority.
+		Putusan ini diambil dengan suara 5-4, dengan lima hakim
+		konservatif memberikan suara bersama mayoritas.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		This 5-4 decision is essentially represented as
-		<m>\uvec_2</m>, the second most important left
-		singular vector.
+		Putusan 5-4 ini pada dasarnya dinyatakan sebagai
+		<m>\uvec_2</m>, yaitu vektor singular kiri terpenting kedua.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We see that the most decisions are unanimous, which is
-		why <m>\uvec_1</m> represents unanimous decisions.
-		The second most frequently occurring decisions is a
-		5-4 decision, which is why <m>\uvec_2</m> represents a
-		5-4 decision that leans to the conservative justices.
+		Kita melihat bahwa sebagian besar putusan diambil dengan suara
+		bulat; karena itu, <m>\uvec_1</m> menyatakan putusan dengan suara
+		bulat. Putusan kedua yang paling sering terjadi diambil dengan
+		suara 5-4; karena itu, <m>\uvec_2</m> menyatakan putusan 5-4
+		yang condong kepada para hakim konservatif.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The first singular vector <m>\uvec_1</m> represents a
-		case where the five conservative justices are voting
-		together.  From this we conclude that the court leans
-		toward the conservatives.
+		Vektor singular kiri pertama <m>\uvec_1</m> menyatakan perkara
+		ketika kelima hakim konservatif memberikan suara bersama. Dari
+		sini kita menyimpulkan bahwa mahkamah cenderung konservatif.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The second left singular vector <m>\uvec_2</m>
-		essentially records the vote of Sandra Day O'Connor
-		and shows how her vote has the power to swing a 5-4
-		decision from a conservative majority to a progressive
-		majority.
+		Vektor singular kiri kedua <m>\uvec_2</m> pada dasarnya mencatat
+		suara Sandra Day O'Connor dan menunjukkan bahwa suaranya dapat
+		mengubah putusan 5-4 dari mayoritas konservatif menjadi mayoritas
+		progresif.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Sandra Day O'Connor would be the swing vote.
+		Sandra Day O'Connor merupakan suara penentu.
 	      </p>
 	    </li>
 	  </ol>
@@ -2051,30 +1971,29 @@ display_matrix(B.matrix_from_columns(range(50)))
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
     <p>
-      This section has demonstrated some uses of the singular value
-      decomposition.  Because the singular values appear in decreasing
-      order, the decomposition has the effect of concentrating
-      the most important features of the matrix into the first
-      singular values and singular vectors.
+      Bagian ini telah memperlihatkan beberapa penggunaan dekomposisi nilai
+      singular. Karena nilai-nilai singular disusun dalam urutan menurun,
+      dekomposisi ini memusatkan ciri-ciri terpenting matriks pada
+      nilai-nilai singular dan vektor-vektor singular pertama.
       <ul>
 	<li>
 	  <p>
-	    Because the first left singular vectors form an
-	    orthonormal basis for <m>\col(A)</m>, a singular value
-	    decomposition provides a convenient way to project vectors
-	    onto <m>\col(A)</m> and therefore to solve least-squares
-	    problems.
+	    Karena vektor-vektor singular kiri pertama membentuk basis
+	    ortonormal bagi <m>\col(A)</m>, dekomposisi nilai singular
+	    menyediakan cara yang mudah untuk memproyeksikan vektor ke
+	    <m>\col(A)</m> dan, dengan demikian, menyelesaikan masalah kuadrat
+	    terkecil.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    A singular value decomposition of a rank <m>r</m> matrix
-	    <m>A</m> leads to a 
-	    series of approximations <m>A_k</m> of <m>A</m> where 
+	    Dekomposisi nilai singular suatu matriks berperingkat <m>r</m>,
+	    <m>A</m>, menghasilkan serangkaian hampiran <m>A_k</m> bagi
+	    <m>A</m>, dengan
 	    <md>
 	      <mrow>
 		A \approx A_1 \amp = \sigma_1\uvec_1\vvec_1^T
@@ -2099,37 +2018,34 @@ display_matrix(B.matrix_from_columns(range(50)))
 		\sigma_r\uvec_r\vvec_r^T
 	      </mrow>
 	    </md>
-	    In each case, <m>A_k</m> is the rank <m>k</m> matrix that
-	    is closest to <m>A</m>.
+	    Dalam setiap kasus, <m>A_k</m> adalah matriks berperingkat <m>k</m>
+	    yang paling dekat dengan <m>A</m>.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    If <m>A</m> is a demeaned data matrix, the left singular
-	    vectors give the principal components of <m>A</m>, and the
-	    variance in the direction of a principal component can be
-	    simply expressed in terms of the corresponding singular
-	    value.
+	    Jika <m>A</m> merupakan matriks data terpusat, vektor-vektor
+	    singular kiri memberikan komponen-komponen utama <m>A</m>, dan
+	    varians pada arah suatu komponen utama dapat dinyatakan dengan mudah
+	    menggunakan nilai singular yang bersesuaian.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    The singular value decomposition has many applications.
-	    In this section, we looked at how the decomposition is
-	    used in image processing through the techniques of
-	    compression and denoising.
+	    Dekomposisi nilai singular memiliki banyak penerapan. Dalam bagian
+	    ini, kita telah melihat penggunaannya dalam pengolahan citra melalui
+	    teknik pemampatan dan pengurangan derau.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    Because the first few left singular vectors contain the
-	    most important features of a matrix, we can use a singular
-	    value decomposition to extract meaning from a large dataset
-	    as we did when analyzing the voting patterns of the
-	    second Rehnquist court.
+	    Karena beberapa vektor singular kiri pertama memuat ciri-ciri
+	    terpenting suatu matriks, kita dapat menggunakan dekomposisi nilai
+	    singular untuk memperoleh makna dari himpunan data besar, seperti
+	    ketika kita menganalisis pola suara Mahkamah Rehnquist kedua.
 	  </p>
 	</li>
       </ul>
@@ -2141,5 +2057,3 @@ display_matrix(B.matrix_from_columns(range(50)))
   <xi:include href="exercises/exercises7-5.xml" />
 
 </section>
-
-

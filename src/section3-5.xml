@@ -3,27 +3,28 @@
 <section xml:id="sec-subspaces"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title> Subspaces </title>
+  <title> Subruang </title>
 
   <introduction>
-    <p> In this chapter, we have been looking at bases for
-    <m>\real^p</m>, sets of vectors that are linearly independent and
-    span <m>\real^p</m>.  Frequently, however, we focus on only a
-    subset of <m>\real^p</m>.  In particular, if we are given an
-    <m>m\times n</m> matrix <m>A</m>, we have been interested in both
-    the span of the columns of <m>A</m> and the solution space to the
-    homogeneous equation <m>A\xvec = \zerovec</m>.  In this section,
-    we will expand the concept of basis to describe sets like these.
+    <p> Dalam bab ini, kita telah mempelajari basis untuk
+    <m>\real^p</m>, yaitu himpunan vektor yang bebas linear dan
+    merentang <m>\real^p</m>. Namun, kita sering hanya memperhatikan
+    suatu himpunan bagian dari <m>\real^p</m>. Secara khusus, jika
+    diberikan matriks <m>m\times n</m> <m>A</m>, kita telah menelaah
+    rentang linear kolom-kolom <m>A</m> maupun ruang solusi persamaan
+    homogen <m>A\xvec = \zerovec</m>. Dalam bagian ini, kita akan
+    memperluas konsep basis untuk mendeskripsikan himpunan-himpunan
+    semacam itu.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
     
     <exploration label="ula-preview-3-5">
       <introduction>
-        <p> Let's consider the following matrix <m>A</m> and its reduced
-        row echelon form.
+        <p> Perhatikan matriks <m>A</m> berikut beserta bentuk eselon
+        baris tereduksinya.
         <md>
 	  A = \left[\begin{array}{rrrr}
 	  2 \amp -1 \amp 2 \amp 3 \\
@@ -42,28 +43,28 @@
 
       <task label="ula-preview-3-5-a">
         <statement>
-	  <p> Are the columns of <m>A</m> linearly independent?  Is
-	  the span of the columns <m>\real^3</m>?
+	  <p> Apakah kolom-kolom <m>A</m> bebas linear? Apakah rentang
+	  linear kolom-kolom tersebut sama dengan <m>\real^3</m>?
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> The columns of <m>A</m> are not linearly independent
-	  since there is not a pivot position in every column.  Also,
-	  the span of the columns is not <m>\real^3</m> because there
-	  is not a pivot position in every row. </p>
+	  <p> Kolom-kolom <m>A</m> tidak bebas linear karena tidak setiap
+	  kolom memiliki posisi pivot. Selain itu, rentang linear
+	  kolom-kolom tersebut bukan <m>\real^3</m> karena tidak setiap
+	  baris memiliki posisi pivot. </p>
         </solution>
       </task>
 
       <task label="ula-preview-3-5-b">
         <statement>
-	  <p> Give a parametric description of the solution space to
-	  the homogeneous equation <m>A\xvec = \zerovec</m>. </p>
+	  <p> Berikan deskripsi parametrik ruang solusi persamaan homogen
+	  <m>A\xvec = \zerovec</m>. </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> From the reduced row echelon form, we see that the
-	  homogeneous equation leads to the equations
+	  <p> Dari bentuk eselon baris tereduksi, kita melihat bahwa
+	  persamaan homogen tersebut menghasilkan persamaan-persamaan
 	  <md>
 	    \begin{alignedat}{5}
 	    x_1 \amp  \amp  \amp  \amp  \amp  {}+{}  \amp 2x_4 \amp
@@ -72,11 +73,11 @@
 	    x_4 \amp {}={}  \amp 0\text{,} \\ 
 	    \end{alignedat}
 	  </md>
-	  which leads to the parametric description
+	  yang menghasilkan deskripsi parametrik
 	  <md>
 	    \xvec=\fourvec{x_1}{x_2}{x_3}{x_4} =
 	    \fourvec{-2x_4}{2x_3-x_4}{x_3}{x_4} =
-	    x_3\fourvec{0}{2}{1}{0} + x_4\fourvec{2}{-1}{0}{1}\text{.}
+	    x_3\fourvec{0}{2}{1}{0} + x_4\fourvec{-2}{-1}{0}{1}\text{.}
 	  </md>
 	  </p>
         </solution>
@@ -84,84 +85,83 @@
 
       <task label="ula-preview-3-5-c">
         <statement>
-	  <p> Explain how this parametric description produces two
-	  vectors <m>\wvec_1</m> and <m>\wvec_2</m> whose span is the
-	  solution space to the equation <m>A\xvec = \zerovec</m>.
+	  <p> Jelaskan bagaimana deskripsi parametrik ini menghasilkan dua
+	  vektor <m>\wvec_1</m> dan <m>\wvec_2</m> yang rentang linearnya
+	  merupakan ruang solusi persamaan <m>A\xvec = \zerovec</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We see that every vector in the solution space is a
-	  linear combination of the vectors
-	  <m>\wvec_1=\fourvec{0}{2}{1}{0}</m> and <m>\wvec_2 =
-	  \fourvec{2}{-1}{0}{1}</m>.
+	  <p> Kita melihat bahwa setiap vektor dalam ruang solusi merupakan
+	  kombinasi linear dari vektor-vektor
+	  <m>\wvec_1=\fourvec{0}{2}{1}{0}</m> dan <m>\wvec_2 =
+	  \fourvec{-2}{-1}{0}{1}</m>.
 	  </p>
         </solution>
       </task>
 
       <task label="ula-preview-3-5-d">
         <statement>
-	  <p> What can you say about the linear independence of the
-	  set of vectors <m>\wvec_1</m> and <m>\wvec_2</m>? </p>
+	  <p> Apa yang dapat Anda simpulkan mengenai kebebasan linear
+	  himpunan vektor <m>\wvec_1</m> dan <m>\wvec_2</m>? </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> This pair of vectors is linearly independent because one
-	  is not a scalar multiple of the other. </p>
+	  <p> Pasangan vektor ini bebas linear karena tidak ada salah satu
+	  vektor yang merupakan kelipatan skalar dari vektor lainnya. </p>
         </solution>
       </task>
 
       <task label="ula-preview-3-5-e">
         <statement>
-	  <p> Let's denote the columns of <m>A</m> as
+	  <p> Nyatakan kolom-kolom <m>A</m> sebagai
 	  <m>\vvec_1</m>,
 	  <m>\vvec_2</m>,
-	  <m>\vvec_3</m>,  and
+	  <m>\vvec_3</m>, dan
 	  <m>\vvec_4</m>.
-	  Explain why <m>\vvec_3</m> and <m>\vvec_4</m> can be written
-	  as linear combinations of <m>\vvec_1</m> and <m>\vvec_2</m>.
+	  Jelaskan mengapa <m>\vvec_3</m> dan <m>\vvec_4</m> dapat ditulis
+	  sebagai kombinasi linear dari <m>\vvec_1</m> dan <m>\vvec_2</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> From the reduced row echelon form of <m>A</m>, we
-	  see that <m>\vvec_3 = -2\vvec_2</m> and
+	  <p> Dari bentuk eselon baris tereduksi <m>A</m>, kita melihat
+	  bahwa <m>\vvec_3 = -2\vvec_2</m> dan
 	  <m>\vvec_4=2\vvec_1+\vvec_2</m>. </p>
         </solution>
       </task>
 
       <task label="ula-preview-3-5-f">
         <statement>
-	  <p> Explain why <m>\vvec_1</m> and <m>\vvec_2</m> are
-	  linearly independent and <md>\laspan{\vvec_1,\vvec_2} =
+	  <p> Jelaskan mengapa <m>\vvec_1</m> dan <m>\vvec_2</m> bebas
+	  linear dan <md>\laspan{\vvec_1,\vvec_2} =
 	  \laspan{\vvec_1, \vvec_2, \vvec_3, \vvec_4}.</md>
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We see that <m>\vvec_1</m> and <m>\vvec_2</m> are
-	  linearly independent from the reduced row echelon form of
-	  <m>A</m>.  Moreover, we know that <m>\vvec_3</m> and
-	  <m>\vvec_4</m> can be written as linear combinations of
-	  <m>\vvec_1</m> and <m>\vvec_2</m>.  Therefore, any linear
-	  combination of <m>\vvec_1</m>, <m>\vvec_2</m>,
-	  <m>\vvec_3</m>, and <m>\vvec_4</m> can be written as a
-	  linear combination of <m>\vvec_1</m> and <m>\vvec_2</m>
-	  alone. </p>
+	  <p> Kebebasan linear <m>\vvec_1</m> dan <m>\vvec_2</m> tampak dari
+	  bentuk eselon baris tereduksi <m>A</m>. Selain itu,
+	  kita mengetahui bahwa <m>\vvec_3</m> dan <m>\vvec_4</m> dapat
+	  ditulis sebagai kombinasi linear dari <m>\vvec_1</m> dan
+	  <m>\vvec_2</m>. Oleh karena itu, setiap kombinasi linear dari
+	  <m>\vvec_1</m>, <m>\vvec_2</m>, <m>\vvec_3</m>, dan
+	  <m>\vvec_4</m> dapat ditulis sebagai kombinasi linear dari
+	  <m>\vvec_1</m> dan <m>\vvec_2</m> saja. </p>
         </solution>
       </task>
 
       <task component="rs-preview">
         <query label="ula-preview-3-5-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -169,8 +169,8 @@
       <task component="rs-preview"
             label="ula-preview-3-5-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -178,59 +178,61 @@
   </subsection>
 
   <subsection>
-    <title> Subspaces </title>
+    <title> Subruang </title>
 
     <p>
-      Our goal is to develop a common framework for describing subsets
-      like the span of the columns of a matrix and the solution space
-      to a homogeneous equation.  That leads us to the following
-      definition. 
+      Tujuan kita adalah mengembangkan kerangka umum untuk mendeskripsikan
+      himpunan bagian seperti rentang linear kolom-kolom suatu matriks dan
+      ruang solusi suatu persamaan homogen. Hal ini membawa kita pada
+      definisi berikut.
     </p>
 
     <definition>
       <statement>
-	<p><idx> subspace </idx>
-	  A <term>subspace</term> of <m>\real^p</m> is a subset of
-	  <m>\real^p</m> that is the span of a set of vectors.
+	<p><idx> subruang </idx>
+	  <term>Subruang</term> dari <m>\real^p</m> adalah himpunan bagian
+	  dari <m>\real^p</m> yang merupakan rentang linear suatu himpunan
+	  vektor.
 	</p>
       </statement>
     </definition>
 
     <p>
-      Since we have explored the concept of span in some detail, this
-      definition just gives us a new word to describe something
-      familiar.  Let's look at some examples.
+      Karena kita telah mempelajari konsep rentang linear secara cukup
+      terperinci, definisi ini hanya memberi kita istilah baru untuk
+      mendeskripsikan sesuatu yang sudah dikenal. Mari kita lihat beberapa
+      contoh.
     </p>
 
     <example>
-      <title> Subspaces of <m>\real^3</m> </title>
+      <title> Subruang dari <m>\real^3</m> </title>
 
       <p>
-	In <xref ref="activity-span-r3"/> and the following
-	discussion, we looked at subspaces in <m>\real^3</m> without
-	explicitly using that language.  Let's recall some of those
-	examples.
+	Dalam <xref ref="activity-span-r3"/> dan pembahasan sesudahnya,
+	kita telah menelaah subruang dalam <m>\real^3</m> tanpa menggunakan
+	istilah tersebut secara eksplisit. Mari kita mengingat kembali beberapa
+	contohnya.
 	<ul>
 	  <li>
 	      <sidebyside widths="45% 50%">
 		<p>
-		  Suppose we have a single nonzero vector
-		  <m>\vvec</m>.  The span of <m>\vvec</m> is a
-		  subspace, which we'll write as <m>S =
-		  \laspan{\vvec}</m>.  As we have seen, the span of a
-		  single vector consists of all scalar multiples
-		  of that vector, and these form a line passing
-		  through the origin.
+		  Misalkan kita memiliki satu vektor tak nol
+		  <m>\vvec</m>. Rentang linear <m>\vvec</m> merupakan
+		  subruang, yang akan kita tulis sebagai <m>S =
+		  \laspan{\vvec}</m>. Seperti yang telah kita lihat, rentang
+		  linear satu vektor terdiri atas semua kelipatan skalar vektor
+		  tersebut, dan vektor-vektor itu membentuk garis yang melalui
+		  titik asal.
 		</p>
 		<image>
                   <shortdescription>
-                    A line formed by all scalar multiples of a three
-                    dimensional vector.
+                    Garis yang dibentuk oleh semua kelipatan skalar suatu
+                    vektor tiga dimensi.
                   </shortdescription>
                   <description>
-                    <p>A three dimensional diagram showing the three
-                    coordinate axes, a vector <m>\vvec</m>, and the
-                    line formed by all scalar multiples of
+                    <p>Diagram tiga dimensi yang memperlihatkan tiga sumbu
+                    koordinat, sebuah vektor <m>\vvec</m>, dan garis yang
+                    dibentuk oleh semua kelipatan skalar
                     <m>\vvec</m>.</p>
                   </description>
                   <prefigure xmlns="https://prefigure.org"
@@ -243,21 +245,21 @@
 	  <li>
 	    <sidebyside widths="45% 50%">
 	      <p>
-		If instead we have two linearly independent vectors
-		<m>\vvec_1</m> and <m>\vvec_2</m>, the subspace
-		<m>S=\laspan{\vvec_1,\vvec_2}</m> is a plane passing
-		through the origin.
+		Jika kita memiliki dua vektor bebas linear <m>\vvec_1</m>
+		dan <m>\vvec_2</m>, subruang
+		<m>S=\laspan{\vvec_1,\vvec_2}</m> merupakan bidang yang
+		melalui titik asal.
 	      </p>
 	      <image>
                 <shortdescription>
-                  A three dimensional diagram with two vectors and the
-                  plane formed by all their linear combinations.
+                  Diagram tiga dimensi dengan dua vektor dan bidang yang
+                  dibentuk oleh semua kombinasi linear keduanya.
                 </shortdescription>
                 <description>
-                  <p>A three dimensional diagram with two vectors
-                  <m>\vvec_1</m> and <m>\vvec_2</m>.  The set of all
-                  their linear combinations is shown as a plane
-                  passing through the origin.</p>
+                  <p>Diagram tiga dimensi dengan dua vektor
+                  <m>\vvec_1</m> dan <m>\vvec_2</m>. Himpunan semua
+                  kombinasi linear keduanya diperlihatkan sebagai bidang
+                  yang melalui titik asal.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-3d-plane-nonstd-3-5">
@@ -269,20 +271,20 @@
 
 	  <li>
 	    <p>
-	      Consider the three vectors <m>\evec_1</m>,
-	      <m>\evec_2</m>, and <m>\evec_3</m>. Since we know that
-	      every 3-dimensional vector can be written as a linear
-	      combination, we have <m>S = \laspan{\evec_1, \evec_2,
+	      Perhatikan ketiga vektor <m>\evec_1</m>,
+	      <m>\evec_2</m>, dan <m>\evec_3</m>. Karena kita mengetahui
+	      bahwa setiap vektor tiga dimensi dapat ditulis sebagai kombinasi
+	      linear, kita memperoleh <m>S = \laspan{\evec_1, \evec_2,
 	      \evec_3} = \real^3</m>.  
 	    </p>
 	  </li>
 
 	  <li>
 	    <p>
-	      One more subspace worth mentioning is
-	      <m>S=\laspan{\zerovec}</m>.  Since any linear
-	      combination of the zero vector is itself the zero
-	      vector, this subspace consists of a single vector,
+	      Subruang lain yang perlu disebutkan adalah
+	      <m>S=\laspan{\zerovec}</m>. Karena setiap kombinasi linear
+	      vektor nol juga merupakan vektor nol, subruang ini hanya
+	      terdiri atas satu vektor, yaitu
 	      <m>\zerovec</m>. 
 	    </p>
 	  </li>
@@ -290,8 +292,9 @@
       </p>
 
       <p>
-	In fact, any subspace of <m>\real^3</m> is one of these types:
-	the origin, a line, a plane, or all of <m>\real^3</m>.
+	Faktanya, setiap subruang dari <m>\real^3</m> merupakan salah satu
+	dari jenis berikut: titik asal, garis, bidang, atau seluruh
+	<m>\real^3</m>.
       </p>
       
     </example>
@@ -299,40 +302,40 @@
     <activity>
       <statement>
 	<p>
-	  We will look at some sets of vectors and
-	  the subspaces they form.
+	  Kita akan menelaah beberapa himpunan vektor dan subruang yang
+	  dibentuknya.
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		If <m>\vvec_1, \vvec_2,\ldots,\vvec_n</m> is a set of
-		vectors in <m>\real^m</m>, explain why <m>\zerovec</m> can
-		be expressed as a 
-		linear combination of these vectors.  Use this fact to
-		explain why the zero vector <m>\zerovec</m> belongs to any
-		subspace in <m>\real^m</m>.  
+		Jika <m>\vvec_1, \vvec_2,\ldots,\vvec_n</m> merupakan
+		himpunan vektor dalam <m>\real^m</m>, jelaskan mengapa
+		<m>\zerovec</m> dapat dinyatakan sebagai kombinasi linear
+		vektor-vektor tersebut. Gunakan fakta ini untuk menjelaskan
+		mengapa vektor nol <m>\zerovec</m> termasuk dalam setiap
+		subruang dari <m>\real^m</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Explain why the line on the left of <xref
-		ref="figure-lines-r2"/> is not a subspace of
-		<m>\real^2</m> and why the line on the right is.
+		Jelaskan mengapa garis di sebelah kiri <xref
+		ref="figure-lines-r2"/> bukan merupakan subruang dari
+		<m>\real^2</m>, sedangkan garis di sebelah kanan merupakan
+		subruang.
 	      </p>
 
 	      <figure xml:id="figure-lines-r2">
-		<caption> Two lines in <m>\real^2</m>, one of which is a
-		subspace and one of which is not.
+		<caption> Dua garis dalam <m>\real^2</m>; salah satunya
+		merupakan subruang dan yang lainnya bukan.
 		</caption>
 		<sidebyside widths="40% 40%" margins="5% 5%">
 		  <image>
                     <shortdescription>
-                      A line in two dimensions that does not pass
-                      through the origin.
+                      Garis dalam dua dimensi yang tidak melalui titik asal.
                     </shortdescription>
                     <description>
-                      <p>A line in two dimensions that does not pass
-                      through the origin.</p>
+                      <p>Garis dalam dua dimensi yang tidak melalui titik
+                      asal.</p>
                     </description>
                     <prefigure xmlns="https://prefigure.org"
                                label="pf-subspace-line-skew">
@@ -341,12 +344,10 @@
                   </image>
 		  <image>
                     <shortdescription>
-                      A line in two dimensions that does passes
-                      through the origin.
+                      Garis dalam dua dimensi yang melalui titik asal.
                     </shortdescription>
                     <description>
-                      <p>A line in two dimensions that does passes
-                      through the origin.</p>
+                      <p>Garis dalam dua dimensi yang melalui titik asal.</p>
                     </description>
                     <prefigure xmlns="https://prefigure.org"
                                label="pf-subspace-line-origin">
@@ -359,14 +360,14 @@
 
 	    <li>
 	      <p>
-		Consider the vectors
+		Perhatikan vektor-vektor
 		<md>
 		  \vvec_1=\threevec101,~~~
 		  \vvec_2=\threevec011,~~~
 		  \vvec_3=\threevec110,
 		</md>
-		and describe the subspace
-		<m>S=\laspan{\vvec_1,\vvec_2,\vvec_3}</m> of
+		dan deskripsikan subruang
+		<m>S=\laspan{\vvec_1,\vvec_2,\vvec_3}</m> dari
 		<m>\real^3</m>.
               </p>
 	      <sage>
@@ -377,7 +378,7 @@
 
 	    <li>
 	      <p>
-		Consider the vectors
+		Perhatikan vektor-vektor
 		<md>
 		  \wvec_1=\threevec210,~~~
 		  \wvec_2=\threevec{-1}1{-1},~~~
@@ -386,20 +387,20 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      Write <m>\wvec_3</m> as a linear combination of
-		      <m>\wvec_1</m> and <m>\wvec_2</m>.
+		      Tuliskan <m>\wvec_3</m> sebagai kombinasi linear dari
+		      <m>\wvec_1</m> dan <m>\wvec_2</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Explain why <m>\laspan{\wvec_1,\wvec_2,\wvec_3} =
+		      Jelaskan mengapa <m>\laspan{\wvec_1,\wvec_2,\wvec_3} =
 		      \laspan{\wvec_1, \wvec_2}</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Describe the subspace <m>S =
-		      \laspan{\wvec_1,\wvec_2,\wvec_3}</m> of <m>\real^3</m>.
+		      Deskripsikan subruang <m>S =
+		      \laspan{\wvec_1,\wvec_2,\wvec_3}</m> dari <m>\real^3</m>.
 		    </p>
 		  </li>
 		</ol>
@@ -407,9 +408,9 @@
 	    </li>
 	    <li>
 	      <p>
-		Suppose that <m>\vvec_1</m>, <m>\vvec_2</m>,
-		<m>\vvec_3</m>, and <m>\vvec_4</m> are four vectors in
-		<m>\real^3</m> and that
+		Misalkan <m>\vvec_1</m>, <m>\vvec_2</m>,
+		<m>\vvec_3</m>, dan <m>\vvec_4</m> adalah empat vektor dalam
+		<m>\real^3</m> dan
 		<md>
 		  \begin{bmatrix}
 		  \vvec_1 \amp \vvec_2 \amp \vvec_3 \amp \vvec_4
@@ -421,8 +422,8 @@
 		  0 \amp 0 \amp 0 \amp 0 \\
 		  \end{bmatrix}.
 		</md>
-		Give a description of the subspace
-		<m>S=\laspan{\vvec_1,\vvec_2,\vvec_3,\vvec_4}</m> of
+		Berikan deskripsi subruang
+		<m>S=\laspan{\vvec_1,\vvec_2,\vvec_3,\vvec_4}</m> dari
 		<m>\real^3</m>. 
 	      </p>
 	    </li>
@@ -435,29 +436,28 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		If we choose all the weights <m>c_1=c_2=\ldots=c_n =
-		0</m>, then the linear combination
+		Jika kita memilih semua bobot <m>c_1=c_2=\ldots=c_n =
+		0</m>, maka kombinasi linearnya adalah
 		<md>
 		  c_1\vvec_1 + c_2\vvec_2 + \cdots + c_n\vvec_n = \zerovec.
 		</md>
-		This means that <m>\zerovec</m> is the subspace
+		Ini berarti bahwa <m>\zerovec</m> berada dalam subruang
 		<m>S=\laspan{\vvec_1,\vvec_2,\ldots,\vvec_n}</m>. 		
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The line on the left cannot be a subspace of
-		<m>\real^2</m> since it does not contain the zero
-		vector.  The line on the right is a subspace because
-		it can be represented as the span of any nonzero
-		vector on the line.
+		Garis di sebelah kiri tidak dapat menjadi subruang dari
+		<m>\real^2</m> karena tidak memuat vektor nol. Garis di
+		sebelah kanan merupakan subruang karena dapat dinyatakan
+		sebagai rentang linear sembarang vektor tak nol pada garis itu.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The matrix whose columns are the given vectors has a
-		pivot in every row.  Therefore, the span of these
-		vectors is <m>\real^3</m> and so
+		Matriks yang kolom-kolomnya merupakan vektor-vektor yang
+		diberikan memiliki pivot pada setiap baris. Oleh karena itu,
+		rentang linear vektor-vektor tersebut adalah <m>\real^3</m>, sehingga
 		<m>S=\laspan{\vvec_1,\vvec_2,\vvec_3} = \real^3</m>.
 	      </p>
 	    </li>
@@ -466,23 +466,23 @@
 		<ol marker="1.">
 		  <li>
 		    <p>
-		      We see that <m>\wvec_3 = \wvec_1 + 2\wvec_2</m>.
+		      Kita melihat bahwa <m>\wvec_3 = \wvec_1 + 2\wvec_2</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      Any linear combination
+		      Sembarang kombinasi linear
 		      <md>
-			c_1\wvec_1 + c_2\wvec_2 + c_2\wvec_3 =
-			(c_1 + c_2)\wvec_1 + (c_2+2c_2)\wvec_2.
+			c_1\wvec_1 + c_2\wvec_2 + c_3\wvec_3 =
+			(c_1 + c_3)\wvec_1 + (c_2+2c_3)\wvec_2.
 		      </md>
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      The subspace
+		      Subruang
 		      <m>S=\laspan{\wvec_1,\wvec_2,\wvec_3} =
-		      \laspan{\wvec_1,\wvec_2}</m> is a plane in
+		      \laspan{\wvec_1,\wvec_2}</m> merupakan bidang dalam
 		      <m>\real^3</m>. 
 		    </p>
 		  </li>
@@ -491,13 +491,13 @@
 	    </li>
 	    <li>
 	      <p>
-		Since we can write <m>\vvec_2 = 2\vvec_1</m> and
-		<m>\vvec_4 = -2\vvec_1 + \vvec_2</m>, then
+		Karena kita dapat menulis <m>\vvec_2 = 2\vvec_1</m> dan
+		<m>\vvec_4 = -2\vvec_1 + \vvec_3</m>, maka
 		<md>
 		  S = \laspan{\vvec_1,\vvec_2,\vvec_3,\vvec_4} =
 		  \laspan{\vvec_1,\vvec_3},
 		</md>
-		which is a plane in <m>\real^3</m>.
+		yang merupakan bidang dalam <m>\real^3</m>.
 	      </p>
 	    </li>
 	  </ol>
@@ -507,33 +507,34 @@
     </activity>
 
     <p>
-      As the activity shows, it is possible to represent some
-      subspaces as the span of more than one set of vectors.  We are
-      particularly interested in representing a subspace as the span
-      of a linearly independent set of vectors.
+      Seperti diperlihatkan oleh aktivitas tersebut, beberapa subruang dapat
+      dinyatakan sebagai rentang linear dari lebih dari satu himpunan
+      vektor. Kita terutama tertarik untuk menyatakan suatu subruang
+      sebagai rentang linear himpunan vektor yang bebas linear.
     </p>
 
     <definition>
       <statement>
         <p>
-	  <idx> dimension </idx>
-	  A <em>basis</em> for a subspace <m>S</m> of <m>\real^p</m>
-	  is a set of vectors in <m>S</m> that are linearly independent
-	  and whose span is <m>S</m>.  We say that the
-	  <em>dimension</em> of the subspace <m>S</m>, denoted <m>\dim
-	  S</m>, is the number of vectors in any basis.
+	  <idx> dimensi </idx>
+	  <em>Basis</em> untuk subruang <m>S</m> dari <m>\real^p</m>
+	  adalah himpunan vektor dalam <m>S</m> yang bebas linear dan yang
+	  rentang linearnya adalah <m>S</m>. <em>Dimensi</em> subruang
+	  <m>S</m>, yang dinotasikan dengan <m>\dim
+	  S</m>, adalah banyaknya
+	  vektor dalam sembarang basis.
 	</p>
       </statement>
     </definition>
 
     <example>
-      <title> A subspace of <m>\real^4</m> </title>
+      <title> Subruang dari <m>\real^4</m> </title>
 
       <p>
-	Suppose we have the 4-dimensional vectors <m>\vvec_1</m>,
-	<m>\vvec_2</m>, and <m>\vvec_3</m> that define the subspace
-	<m>S = \laspan{\vvec_1,\vvec_2,\vvec_3}</m> of
-	<m>\real^4</m>.  Suppose also that
+	Misalkan kita memiliki vektor-vektor empat dimensi <m>\vvec_1</m>,
+	<m>\vvec_2</m>, dan <m>\vvec_3</m> yang mendefinisikan subruang
+	<m>S = \laspan{\vvec_1,\vvec_2,\vvec_3}</m> dari
+	<m>\real^4</m>. Misalkan pula bahwa
 	<md>
 	  \begin{bmatrix}
 	  \vvec_1 \amp \vvec_2 \amp \vvec_3
@@ -546,105 +547,103 @@
 	  0 \amp 0 \amp 0 \\
 	  \end{bmatrix}.
 	</md>
-	From the reduced row echelon form of the matrix, we see that
-	<m>\vvec_2 = -\vvec_1</m>.  Therefore, any linear combination
-	of <m>\vvec_1</m>, <m>\vvec_2</m>, and <m>\vvec_3</m> can be
-	rewritten 
+	Dari bentuk eselon baris tereduksi matriks tersebut, kita melihat
+	bahwa <m>\vvec_2 = -\vvec_1</m>. Oleh karena itu, sembarang kombinasi
+	linear dari <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>
+	dapat ditulis ulang
 	<md>
 	  c_1\vvec_1 + c_2\vvec_2 + c_3 \vvec_3 =
-	  (c_1-c_2)\vvec_1 + c_2\vvec_3
+	  (c_1-c_2)\vvec_1 + c_3\vvec_3
 	</md>
-	as a linear combination of <m>\vvec_1</m> and <m>\vvec_3</m>.
-	This tells us that
+	sebagai kombinasi linear dari <m>\vvec_1</m> dan <m>\vvec_3</m>.
+	Hal ini memberi tahu kita bahwa
 	<md>
 	  S = \laspan{\vvec_1,\vvec_2,\vvec_3}
 	  = \laspan{\vvec_1,\vvec_3}.
 	</md>
       </p>
       <p>
-	Furthermore, the reduced row echelon form of the matrix shows
-	that <m>\vvec_1</m> and <m>\vvec_3</m> are linearly
-	independent.  Therefore, <m>\{\vvec_1,\vvec_3\}</m> is a basis
-	for <m>S</m>, which means that <m>S</m> is a two-dimensional
-	subspace of <m>\real^4</m>.
+	Selain itu, bentuk eselon baris tereduksi matriks tersebut menunjukkan
+	bahwa <m>\vvec_1</m> dan <m>\vvec_3</m> bebas linear. Oleh karena itu,
+	<m>\{\vvec_1,\vvec_3\}</m> merupakan basis untuk <m>S</m>, yang berarti
+	bahwa <m>S</m> adalah subruang berdimensi dua dari <m>\real^4</m>.
       </p>
     </example>
 
     <p>
-      Subspaces of <m>\real^3</m> are either
+      Setiap subruang dari <m>\real^3</m> merupakan salah satu jenis berikut:
       <ul>
 	<li>
 	  <p>
-	    0-dimensional, consisting of the single vector
+	    berdimensi 0, yang hanya terdiri atas vektor
 	    <m>\zerovec</m>,
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    a 1-dimensional line,
+	    garis berdimensi 1,
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    a 2-dimensional plane, or
+	    bidang berdimensi 2, atau
 	  </p>
 	</li>
 	<li>
 	  <p>
-	    the 3-dimensional subspace <m>\real^3</m>.
+	    subruang berdimensi 3 <m>\real^3</m>.
 	  </p>
 	</li>
       </ul>
-      There is no 4-dimensional subspace of
-      <m>\real^3</m> because there is no linearly independent set of
-      four vectors in <m>\real^3</m>.
+      Tidak ada subruang berdimensi 4 dari <m>\real^3</m> karena tidak
+      ada himpunan empat vektor yang bebas linear dalam <m>\real^3</m>.
     </p>
 
     <p>
-      There are two important subspaces associated to any matrix, each
-      of which springs from one of our
+      Ada dua subruang penting yang terkait dengan setiap matriks;
+      masing-masing muncul dari salah satu dari
       <xref ref="fundamental-questions" text="custom">
-	two fundamental questions,
+	dua pertanyaan mendasar kita,
       </xref>
-      as we will now see.
+      seperti yang akan kita lihat sekarang.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> The column space of <m>A</m> </title>
+    <title> Ruang kolom <m>A</m> </title>
 
     <p>
-      The first subspace associated to a matrix that we'll consider is
-      its column space. 
+      Subruang pertama terkait suatu matriks yang akan kita perhatikan
+      adalah ruang kolomnya.
     </p>
 
     <definition>
       <statement>
         <p>
-	  <idx> column space </idx>
-	  If <m>A</m> is an <m>m\times n</m> matrix, we call the
-	  span of its columns the <em>column space</em> of <m>A</m> and
-	  denote it as <m>\col(A)</m>.
+	  <idx> ruang kolom </idx>
+	  Jika <m>A</m> adalah matriks <m>m\times n</m>, rentang linear
+	  kolom-kolomnya disebut <em>ruang kolom</em> dari <m>A</m> dan
+	  dinotasikan dengan <m>\col(A)</m>.
 	</p>
       </statement>
     </definition>
 
     <p>
-      Notice that the columns of <m>A</m> are vectors in
-      <m>\real^m</m>, which means that any linear combination of the
-      columns is also in <m>\real^m</m>.  Since the column space is
-      described as the span of a set of vectors, we see that
-      <m>\col(A)</m> is
-      a subspace of <m>\real^m</m>.
+      Perhatikan bahwa kolom-kolom <m>A</m> adalah vektor-vektor dalam
+      <m>\real^m</m>, yang berarti bahwa setiap kombinasi linear
+      kolom-kolom tersebut juga berada dalam <m>\real^m</m>. Karena
+      ruang kolom dinyatakan sebagai rentang linear suatu himpunan
+      vektor, kita melihat bahwa <m>\col(A)</m> merupakan subruang dari
+      <m>\real^m</m>.
     </p>
 
     <activity>
       <statement>
-      <p> We will explore some column spaces in this activity.
+      <p> Dalam aktivitas ini, kita akan menelaah beberapa ruang kolom.
       <ol marker="a.">
 	<li><p>
-	  Consider the matrix
+	  Perhatikan matriks
 	  <md>A= \left[\begin{array}{rrr}
 	  \vvec_1 \amp \vvec_2 \amp \vvec_3
 	  \end{array}\right]
@@ -655,23 +654,23 @@
 	  1 \amp 2 \amp 0 \\
 	  \end{array}\right].
 	  </md>
-	  Since <m>\col(A)</m> is the span of the columns,
-	  we have
+	  Karena <m>\col(A)</m> adalah rentang linear kolom-kolom tersebut,
+	  kita memperoleh
 	  <md>
 	    \col(A) = \laspan{\vvec_1,\vvec_2,\vvec_3}.
 	  </md>
-	  Explain why <m>\vvec_3</m> can be written as a linear
-	  combination of <m>\vvec_1</m> and <m>\vvec_2</m> and
-	  why <m>\col(A)=\laspan{\vvec_1,\vvec_2}</m>.
+	  Jelaskan mengapa <m>\vvec_3</m> dapat ditulis sebagai kombinasi
+	  linear dari <m>\vvec_1</m> dan <m>\vvec_2</m>, serta mengapa
+	  <m>\col(A)=\laspan{\vvec_1,\vvec_2}</m>.
 	</p> </li>
 
-	<li><p> Explain why the vectors <m>\vvec_1</m> and
-	<m>\vvec_2</m> form a basis for <m>\col(A)</m> and why
-	<m>\col(A)</m> is a 2-dimensional subspace of
-	<m>\real^3</m> and therefore a plane. </p></li>
+	<li><p> Jelaskan mengapa vektor-vektor <m>\vvec_1</m> dan
+	<m>\vvec_2</m> membentuk basis untuk <m>\col(A)</m>, serta mengapa
+	<m>\col(A)</m> merupakan subruang berdimensi 2 dari
+	<m>\real^3</m> dan dengan demikian merupakan bidang. </p></li>
 
-	<li><p> Now consider the matrix <m>B</m> and its reduced row
-	echelon form:
+	<li><p> Sekarang perhatikan matriks <m>B</m> beserta bentuk eselon
+	baris tereduksinya:
 	<md>
 	  B = \left[\begin{array}{rrrr}
 	  -2 \amp -4 \amp 0 \amp 6 \\
@@ -683,27 +682,27 @@
 	  0 \amp 0 \amp 0 \amp 0 \\
 	  \end{array}\right].
 	</md>
-	Explain why <m>\col(B)</m> is a 1-dimensional
-	subspace of <m>\real^2</m> and is therefore a line.
+	Jelaskan mengapa <m>\col(B)</m> merupakan subruang berdimensi 1
+	dari <m>\real^2</m> dan dengan demikian merupakan garis.
 	</p></li>
 
-	<li><p> For a general matrix <m>A</m>, what is the
-	relationship between the dimension 
-	<m>\dim~\col(A)</m> and the number of pivot positions in
+	<li><p> Untuk matriks umum <m>A</m>, apa hubungan antara dimensi
+	<m>\dim~\col(A)</m> dan banyaknya posisi pivot dalam
 	<m>A</m>? </p></li>
 
-	<li><p> How does the location of the pivot positions indicate
-	a basis for <m>\col(A)</m>?
+	<li><p> Bagaimana letak posisi-posisi pivot menunjukkan suatu basis
+	untuk <m>\col(A)</m>?
 	</p></li>
 
-	<li><p> If <m>A</m> is an invertible <m>9\times9</m> matrix,
-	what can you say about the column space <m>\col(A)</m>?
+	<li><p> Jika <m>A</m> merupakan matriks <m>9\times9</m> yang
+	invertibel, apa yang dapat Anda simpulkan mengenai ruang kolom
+	<m>\col(A)</m>?
 	</p></li>
 
 	<li>
-	  <p> Suppose that <m>A</m> is an <m>8\times 10</m> matrix and
-	  that <m>\col(A) = \real^8</m>.  If <m>\bvec</m> is an
-	  8-dimensional vector, what can you say about the equation
+	  <p> Misalkan <m>A</m> adalah matriks <m>8\times 10</m> dan
+	  <m>\col(A) = \real^8</m>. Jika <m>\bvec</m> adalah vektor
+	  berdimensi 8, apa yang dapat Anda simpulkan mengenai persamaan
 	  <m>A\xvec = \bvec</m>?
 	  </p>
 	</li>
@@ -713,7 +712,7 @@
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p>  We have
+	  <li><p> Kita memperoleh
 	  <md>A=\left[\begin{array}{rrr}
 	  1 \amp 3 \amp -1 \\
 	  -2 \amp 0 \amp -4 \\
@@ -725,54 +724,54 @@
 	  0 \amp 0 \amp 0 \\
 	  \end{array}\right]\text{,}
 	  </md>
-	  which shows that the vectors are not linearly
-	  independent and, in fact, that <m>\vvec_3 = 2\vvec_1 -
-	  \vvec_2</m>.  As we've seen several times, this means that
-	  any linear combination of <m>\vvec_1</m>, <m>\vvec_2</m>, and
-	  <m>\vvec_3</m> can be written as a linear combination of
-	  <m>\vvec_1</m> and <m>\vvec_2</m> alone and hence that
+	  yang menunjukkan bahwa vektor-vektor tersebut tidak bebas linear
+	  dan, secara khusus, bahwa <m>\vvec_3 = 2\vvec_1 -
+	  \vvec_2</m>. Seperti yang telah beberapa kali kita lihat, ini
+	  berarti bahwa sembarang kombinasi linear dari <m>\vvec_1</m>,
+	  <m>\vvec_2</m>, dan <m>\vvec_3</m> dapat ditulis sebagai kombinasi
+	  linear dari <m>\vvec_1</m> dan <m>\vvec_2</m> saja, sehingga
 	  <md>\col(A)=\laspan{\vvec_1,\vvec_2,\vvec_3} =
 	  \laspan{\vvec_1,\vvec_2}.</md>  
 	  </p></li>
 
-	  <li><p> The reduced row echelon form of <m>A</m> shows that
-	  <m>\vvec_1</m> and <m>\vvec_2</m> are linearly independent.
-	  We also know that the span of these two vectors is
-	  <m>\col(A)</m>.  Therefore, they form a basis for
+	  <li><p> Bentuk eselon baris tereduksi <m>A</m> menunjukkan bahwa
+	  <m>\vvec_1</m> dan <m>\vvec_2</m> bebas linear. Kita juga mengetahui
+	  bahwa rentang linear kedua vektor ini adalah <m>\col(A)</m>.
+	  Oleh karena itu, keduanya membentuk basis untuk
 	  <m>\col(A)</m>. </p></li>
 
-	  <li><p> Denoting the columns of <m>B</m> as <m>\vvec_i</m>,
-	  the reduced row echelon form shows that
-	  <m>\vvec_2=2\vvec_1</m>, <m>\vvec_3=0\vvec_1</m>, and
+	  <li><p> Dengan menotasikan kolom-kolom <m>B</m> sebagai
+	  <m>\vvec_i</m>, bentuk eselon baris tereduksi menunjukkan bahwa
+	  <m>\vvec_2=2\vvec_1</m>, <m>\vvec_3=0\vvec_1</m>, dan
 	  <m>\vvec_4 = -3\vvec_1</m>.
-	  Therefore, any linear combination of <m>\vvec_1</m>,
-	  <m>\vvec_2</m>, <m>\vvec_3</m>, and <m>\vvec_4</m> can be
-	  written as a linear combination of <m>\vvec_1</m>
-	  alone.  This means that <m>\vvec_1</m> forms a basis for
-	  <m>\col(A)</m>, which is then the line consisting of all
-	  scalar multiples of <m>\vvec_1</m>.
-p	  </p></li>
-
-	  <li><p> The number of vectors in a basis of <m>\col(A)</m>
-	  equals the number of pivot positions.  Therefore,
-	  <m>\dim~\col(A)</m> equals the number of pivot positions in
-	  <m>A</m>. </p></li>
-
-	  <li><p> As the examples in this activity illustrate, the
-	  columns of <m>A</m> that contain pivot positions form a
-	  basis for <m>\col(A)</m>.
+	  Oleh karena itu, sembarang kombinasi linear dari <m>\vvec_1</m>,
+	  <m>\vvec_2</m>, <m>\vvec_3</m>, dan <m>\vvec_4</m> dapat ditulis
+	  sebagai kombinasi linear dari <m>\vvec_1</m> saja. Ini berarti
+	  bahwa <m>\vvec_1</m> membentuk basis untuk <m>\col(B)</m>, yang
+	  merupakan garis yang terdiri atas semua kelipatan skalar
+	  <m>\vvec_1</m>.
 	  </p></li>
 
-	  <li><p> If <m>A</m> is invertible, then it has a pivot
-	  position in every row, which means that the span of the
-	  columns is <m>\real^9</m>.  Therefore, <m>\col(A) =
+	  <li><p> Banyaknya vektor dalam suatu basis untuk <m>\col(A)</m>
+	  sama dengan banyaknya posisi pivot. Oleh karena itu,
+	  <m>\dim~\col(A)</m> sama dengan banyaknya posisi pivot dalam
+	  <m>A</m>. </p></li>
+
+	  <li><p> Seperti diperlihatkan oleh contoh-contoh dalam aktivitas
+	  ini, kolom-kolom <m>A</m> yang memuat posisi pivot membentuk basis
+	  untuk <m>\col(A)</m>.
+	  </p></li>
+
+	  <li><p> Jika <m>A</m> invertibel, maka matriks tersebut memiliki
+	  posisi pivot pada setiap baris, yang berarti bahwa rentang linear
+	  kolom-kolomnya adalah <m>\real^9</m>. Oleh karena itu, <m>\col(A) =
 	  \real^9</m>. </p></li>
 
-	  <li><p> Since <m>\col(A)=\real^8</m>, we know that every
-	  8-dimensional vector <m>\bvec</m> is in <m>\col(A)</m>.
-	  This means that <m>\bvec</m> is in the span of the columns
-	  of <m>A</m> so the equation <m>A\xvec = \bvec</m> must be
-	  consistent. </p></li>
+	  <li><p> Karena <m>\col(A)=\real^8</m>, kita mengetahui bahwa setiap
+	  vektor berdimensi 8 <m>\bvec</m> berada dalam <m>\col(A)</m>.
+	  Ini berarti bahwa <m>\bvec</m> berada dalam rentang linear
+	  kolom-kolom <m>A</m>, sehingga persamaan <m>A\xvec = \bvec</m>
+	  pasti konsisten. </p></li>
 
 	</ol></p>
       </solution>
@@ -780,8 +779,7 @@ p	  </p></li>
 
     <example xml:id="example-col-basis">
       <p>
-	Consider the matrix <m>A</m> and its
-	reduced row echelon form:
+	Perhatikan matriks <m>A</m> beserta bentuk eselon baris tereduksinya:
 	<md>
 	  A =
 	  \left[\begin{array}{rrrrr}
@@ -796,19 +794,20 @@ p	  </p></li>
 	  0 \amp 0 \amp 0 \amp 0 \amp 0 \\
 	  \end{array}\right],
 	  </md>
-	  and denote the columns of <m>A</m> as
+	  dan notasikan kolom-kolom <m>A</m> sebagai
 	  <m>\vvec_1,\vvec_2,\ldots,\vvec_5</m>.
       </p>
       
-      <p> It is certainly true that <m>\col(A) =
-      \laspan{\vvec_1,\vvec_2,\ldots,\vvec_5}</m> by the definition of
-      the column space.  However, the reduced row echelon form of the
-      matrix shows us that the vectors are not linearly independent so
-      <m>\vvec_1,\vvec_2,\ldots,\vvec_5</m> do not form a basis for
+      <p> Berdasarkan definisi ruang kolom, tentu saja berlaku
+      <m>\col(A) =
+      \laspan{\vvec_1,\vvec_2,\ldots,\vvec_5}</m>.
+      Namun, bentuk eselon baris tereduksi matriks tersebut menunjukkan
+      bahwa vektor-vektor itu tidak bebas linear, sehingga
+      <m>\vvec_1,\vvec_2,\ldots,\vvec_5</m> tidak membentuk basis untuk
       <m>\col(A)</m>. 
       </p>
       
-      <p> From the reduced row echelon form, however, we can see that
+      <p> Namun, dari bentuk eselon baris tereduksi kita dapat melihat bahwa
       <md>
 	\begin{aligned}
 	\vvec_3 \amp {}={} -2\vvec_1 + \vvec_2 \\
@@ -816,42 +815,40 @@ p	  </p></li>
 	\vvec_5 \amp {}={} -2\vvec_2 \\
 	\end{aligned}
 	</md>.
-	This means that any linear combination of
-	<m>\vvec_1,\vvec_2,\ldots,\vvec_5</m> can be written as a linear
-	combination of just <m>\vvec_1</m> and <m>\vvec_2</m>.  Therefore,
-	we see that <m>\col(A) = \laspan{\vvec_1,\vvec_2}</m>.
+	Ini berarti bahwa sembarang kombinasi linear dari
+	<m>\vvec_1,\vvec_2,\ldots,\vvec_5</m> dapat ditulis sebagai kombinasi
+	linear dari <m>\vvec_1</m> dan <m>\vvec_2</m> saja. Oleh karena itu,
+	kita melihat bahwa <m>\col(A) = \laspan{\vvec_1,\vvec_2}</m>.
       </p>
 
       <p>
-	Moreover,
-	the reduced row echelon form shows that <m>\vvec_1</m> and
-	<m>\vvec_2</m> are linearly independent, which implies that they
-	form a basis for <m>\col(A)</m>.  This means that
-	<m>\col(A)</m> is a 
-	2-dimensional subspace of <m>\real^3</m>, which is a plane in
-	<m>\real^3</m>, having basis
+	Selain itu, bentuk eselon baris tereduksi menunjukkan bahwa
+	<m>\vvec_1</m> dan <m>\vvec_2</m> bebas linear, yang menyiratkan bahwa
+	keduanya membentuk basis untuk <m>\col(A)</m>. Ini berarti bahwa
+	<m>\col(A)</m> merupakan subruang berdimensi 2 dari <m>\real^3</m>,
+	yaitu suatu bidang dalam <m>\real^3</m>, dengan basis
 	<md>
 	  \threevec{2}{-4}{0},
 	  \qquad
-	  \threevec{0}{-1}{1}
+	  \threevec{0}{-1}{-1}
 	  </md>.
       </p>
     </example>
       
-    <p> In general, a column without a pivot position can be written
-    as a linear combination of the columns that have pivot positions.
-    This means that a basis for <m>\col(A)</m> will always be given by
-    the columns of <m>A</m> having pivot positions.  This leads us to
-    the following definition and proposition.
+    <p> Secara umum, suatu kolom tanpa posisi pivot dapat ditulis sebagai
+    kombinasi linear dari kolom-kolom yang memiliki posisi pivot. Ini
+    berarti bahwa basis untuk <m>\col(A)</m> selalu diberikan oleh
+    kolom-kolom <m>A</m> yang memiliki posisi pivot. Hal ini membawa kita
+    pada definisi dan proposisi berikut.
     </p>
 
     <definition>
       <statement>
 	<p>
           <idx> rank </idx>
-          <idx> matrix, rank </idx>
-	  The <term>rank</term> of a matrix <m>A</m> is the number of
-	  pivot positions in <m>A</m> and is denoted by
+          <idx> matriks, rank </idx>
+	  <term>Rank</term> suatu matriks <m>A</m> adalah banyaknya posisi
+	  pivot dalam <m>A</m> dan dinotasikan dengan
 	  <m>\rank(A)</m>.
 	</p>
       </statement>
@@ -860,75 +857,75 @@ p	  </p></li>
     <proposition xml:id="proposition-col-dim">
       <statement>
 	<p>
-	  If <m>A</m> is an <m>m\times n</m> matrix, then
-	  <m>\col(A)</m> is a subspace of <m>\real^m</m> whose
-	  dimension equals <m>\rank(A)</m>.  The columns of <m>A</m>
-	  that contain pivot positions form a basis for <m>\col(A)</m>.
+	  Jika <m>A</m> adalah matriks <m>m\times n</m>, maka
+	  <m>\col(A)</m> merupakan subruang dari <m>\real^m</m> yang
+	  dimensinya sama dengan <m>\rank(A)</m>. Kolom-kolom <m>A</m>
+	  yang memuat posisi pivot membentuk basis untuk <m>\col(A)</m>.
 	</p>
       </statement>
     </proposition>
 
     <p>
-      For example, the rank of the matrix <m>A</m> in <xref
-      ref="example-col-basis"/> is two because there are two pivot
-      positions.  A basis for <m>\col(A)</m> is given by the first two
-      columns of <m>A</m> since those columns have pivot positions.
+      Sebagai contoh, rank matriks <m>A</m> dalam <xref
+      ref="example-col-basis"/> adalah dua karena terdapat dua posisi
+      pivot. Basis untuk <m>\col(A)</m> diberikan oleh dua kolom pertama
+      <m>A</m> karena kolom-kolom tersebut memiliki posisi pivot.
     </p>
 
     <p>
-      As a note of caution, we determine the pivot positions by
-      looking at the reduced row echelon form of <m>A</m>.  However,
-      we form a basis of <m>\col(A)</m> from the columns of <m>A</m>
-      rather than the columns of the reduced row echelon matrix.
+      Sebagai catatan penting, kita menentukan posisi-posisi pivot dengan
+      melihat bentuk eselon baris tereduksi <m>A</m>. Namun, kita membentuk
+      basis untuk <m>\col(A)</m> dari kolom-kolom <m>A</m>, bukan dari
+      kolom-kolom matriks bentuk eselon baris tereduksi tersebut.
     </p>
 
   </subsection>
 
   <subsection>
-    <title> The null space of <m>A</m> </title>
+    <title> Ruang nol <m>A</m> </title>
 
     <p>
-      The second subspace associated to a matrix is its null space.
+      Subruang kedua yang terkait dengan suatu matriks adalah ruang nolnya.
     </p>
     
     <definition>
       <statement>
         <p>
-	  <idx> null space </idx>
-	  If <m>A</m> is an <m>m\times n</m> matrix, we call the
-	  subset of vectors <m>\xvec</m> in <m>\real^n</m> satisfying
-	  <m> A\xvec = \zerovec</m> the <em>null space</em> of
-	  <m>A</m> and denote it by <m>\nul(A)</m>.
+	  <idx> ruang nol </idx>
+	  Jika <m>A</m> adalah matriks <m>m\times n</m>, himpunan bagian
+	  vektor <m>\xvec</m> dalam <m>\real^n</m> yang memenuhi
+	  <m> A\xvec = \zerovec</m> disebut <em>ruang nol</em> dari
+	  <m>A</m> dan dinotasikan dengan <m>\nul(A)</m>.
 	</p>
       </statement>
     </definition>
 
     <p>
-      Remember that a subspace is a subset that can be represented as
-      the span of a set of vectors.  The column space of <m>A</m>,
-      which is simply the span of the columns of <m>A</m>, fits this
-      definition.  It may not be immediately clear how the null space of
-      <m>A</m>, which is the solution space of the equation <m>A\xvec
-      = \zerovec</m>, does, but we will see that <m>\nul(A)</m> is a
-      subspace of <m>\real^n</m>.
+      Ingat bahwa subruang adalah himpunan bagian yang dapat dinyatakan
+      sebagai rentang linear suatu himpunan vektor. Ruang kolom
+      <m>A</m>, yang merupakan rentang linear kolom-kolom <m>A</m>,
+      memenuhi definisi ini. Mungkin belum langsung terlihat bagaimana
+      ruang nol <m>A</m>, yaitu ruang solusi persamaan <m>A\xvec
+      = \zerovec</m>, memenuhi definisi tersebut. Namun, kita akan melihat
+      bahwa <m>\nul(A)</m> merupakan subruang dari <m>\real^n</m>.
     </p>
 
     <activity>
       <statement>
-      <p> We will explore some null spaces in this activity and see
-      why <m>\nul(A)</m> satisfies the definition of a subspace.
+      <p> Dalam aktivitas ini, kita akan menelaah beberapa ruang nol dan
+      melihat mengapa <m>\nul(A)</m> memenuhi definisi suatu subruang.
       <ol marker="a.">
 	<li><p>
-	  Consider the matrix
+	  Perhatikan matriks
 	  <md>A=\begin{bmatrix}
 	  1 \amp 3 \amp -1 \amp 2 \\
 	  -2 \amp 0 \amp -4 \amp 2 \\
 	  1 \amp 2 \amp 0 \amp 1
 	  \end{bmatrix}
 	  </md>
-	  and give a parametric description of the solution space to
-	  the equation <m>A\xvec = \zerovec</m>.  In other words, give
-	  a parametric description of <m>\nul(A)</m>.</p>
+	  dan berikan deskripsi parametrik ruang solusi persamaan
+	  <m>A\xvec = \zerovec</m>. Dengan kata lain, berikan deskripsi
+	  parametrik <m>\nul(A)</m>.</p>
 	  <sage>
 	    <input>
 	    </input>
@@ -937,27 +934,27 @@ p	  </p></li>
 
 	<li>
 	  <p>
-	    This parametric description shows that the vectors 
-	    satisfying the equation <m>A\xvec=\zerovec</m> can be written as
-	    a linear combination of a set of vectors.  In other words,
-	    this description shows why <m>\nul(A)</m> is the span of a set
-	    of vectors and is therefore a subspace.
-	    Identify a set of vectors
-	    whose span is <m>\nul(A)</m>.
+	    Deskripsi parametrik ini menunjukkan bahwa vektor-vektor yang
+	    memenuhi persamaan <m>A\xvec=\zerovec</m> dapat ditulis sebagai
+	    kombinasi linear suatu himpunan vektor. Dengan kata lain,
+	    deskripsi ini menunjukkan mengapa <m>\nul(A)</m> merupakan rentang
+	    linear suatu himpunan vektor dan dengan demikian merupakan
+	    subruang. Tentukan suatu himpunan vektor yang rentang linearnya
+	    adalah <m>\nul(A)</m>.
 	  </p>
 	</li>
 
 	<li>
-	  <p> Use this set of vectors to find a basis for
-	    <m>\nul(A)</m> and state the dimension of <m>\nul(A)</m>. 
+	  <p> Gunakan himpunan vektor ini untuk mencari basis bagi
+	    <m>\nul(A)</m> dan nyatakan dimensi <m>\nul(A)</m>.
 	  </p>
 	</li>
 
-	<li><p> The null space <m>\nul(A)</m> is a subspace of
-	<m>\real^p</m> for which value of <m>p</m>? </p></li>
+	<li><p> Ruang nol <m>\nul(A)</m> merupakan subruang dari
+	<m>\real^p</m> untuk nilai <m>p</m> berapa? </p></li>
 
-	<li><p> Now consider the matrix <m>B</m> whose reduced row
-	echelon form is given by
+	<li><p> Sekarang perhatikan matriks <m>B</m> yang bentuk eselon baris
+	tereduksinya diberikan oleh
 	<md>
 	  B \sim
 	  \left[\begin{array}{rrrr}
@@ -965,29 +962,28 @@ p	  </p></li>
 	  0 \amp 0 \amp 0 \amp 0 \\
 	  \end{array}\right].
 	</md>
-	Give a parametric description of <m>\nul(B)</m>.  </p></li>
+	Berikan deskripsi parametrik <m>\nul(B)</m>. </p></li>
 
 	<li>
 	  <p>
-	    The parametric description gives a set of vectors that span
-	    <m>\nul(B)</m>.  Explain why this set of vectors is linearly
-	    independent and hence forms a basis.  What is the dimension of
-	    <m>\nul(B)</m>?
+	    Deskripsi parametrik tersebut memberikan himpunan vektor yang
+	    merentang <m>\nul(B)</m>. Jelaskan mengapa himpunan vektor ini
+	    bebas linear dan dengan demikian membentuk basis. Berapakah
+	    dimensi <m>\nul(B)</m>?
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    For a general matrix <m>A</m>, how does the number of
-	    pivot positions indicate the dimension of <m>\nul(A)</m>?
+	    Untuk matriks umum <m>A</m>, bagaimana banyaknya posisi pivot
+	    menunjukkan dimensi <m>\nul(A)</m>?
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    Suppose that the columns of a matrix <m>A</m> are
-	    linearly independent.  What can you say about
-	    <m>\nul(A)</m>? 
+	    Misalkan kolom-kolom suatu matriks <m>A</m> bebas linear. Apa
+	    yang dapat Anda simpulkan mengenai <m>\nul(A)</m>?
 	  </p>
 	</li>
 
@@ -996,7 +992,7 @@ p	  </p></li>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p>  We have
+	  <li><p> Kita memperoleh
 	  <md>A=\begin{bmatrix}
 	  1 \amp 3 \amp -1 \amp 2 \\
 	  -2 \amp 0 \amp -4 \amp 2 \\
@@ -1008,53 +1004,50 @@ p	  </p></li>
 	  0 \amp 0 \amp 0 \amp 0\\
 	  \end{bmatrix},
 	  </md>
-	  which leads to the parametric description of the solution
-	  space to the homogeneous equation:
+	  yang menghasilkan deskripsi parametrik ruang solusi persamaan
+	  homogen:
 	  <md>\xvec=x_3\fourvec{-2}{1}{1}0 +
 	  x_4\fourvec{1}{-1}01.
 	  </md>
 	  </p></li>
 
-	  <li><p> The parametric description shows that every solution
-	  to the equation <m>A\xvec=\zerovec</m> is a linear
-	  combination of <m>\wvec_1=\fourvec{-2}110</m> and
+	  <li><p> Deskripsi parametrik tersebut menunjukkan bahwa setiap
+	  solusi persamaan <m>A\xvec=\zerovec</m> merupakan kombinasi
+	  linear dari <m>\wvec_1=\fourvec{-2}110</m> dan
 	  <m>\wvec_2=\fourvec1{-1}01</m>. </p></li>
 
 	  <li>
 	    <p>
-	      The vectors <m>\wvec_1</m> and <m>\wvec_2</m> are
-	      linearly independent so they form a basis for
-	      <m>\nul(A)</m>.  Therefore, <m>\nul(A)</m> is
-	      2-dimensional.
+	      Vektor-vektor <m>\wvec_1</m> dan <m>\wvec_2</m> bebas linear,
+	      sehingga keduanya membentuk basis untuk <m>\nul(A)</m>.
+	      Oleh karena itu, <m>\nul(A)</m> berdimensi 2.
 	    </p>
 	  </li>
 
 	  <li><p>
-	    The vectors in <m>\nul(A)</m> are 4-dimensional so
-	    <m>\nul(A)</m> is a subspace of <m>\real^4</m>.
+	    Vektor-vektor dalam <m>\nul(A)</m> berdimensi 4, sehingga
+	    <m>\nul(A)</m> merupakan subruang dari <m>\real^4</m>.
 	  </p></li>
 
-	  <li><p> A parametric description of the null space is
+	  <li><p> Deskripsi parametrik ruang nol tersebut adalah
 	  <m>\xvec=x_2\fourvec{-2}{1}{0}{0} + x_3\fourvec0010 + 
-	  x_4\fourvec{3}{0}{-2}{1}</m>.  We can check that the vectors
+	  x_4\fourvec{3}{0}{0}{1}</m>. Kita dapat memeriksa bahwa vektor-vektor
 	  <md>
-	    \fourvec{-2}100,~~~\fourvec0010,~~~\fourvec30{-2}1
+	    \fourvec{-2}100,~~~\fourvec0010,~~~\fourvec3001
 	  </md>
-	  are linearly independent so they form a basis for
-	  <m>\nul(A)</m>.  This means that <m>\nul(A)</m> is
-	  3-dimensional. 
+	  bebas linear, sehingga membentuk basis untuk <m>\nul(B)</m>. Ini
+	  berarti bahwa <m>\nul(B)</m> berdimensi 3.
 	  </p></li>
 
-	  <li><p> The number of vectors in a basis of the null space
-	  equals the number of free variables that appear in the
-	  equation <m>A\xvec=\zerovec</m>, which is the number of columns
-	  that do not have pivot positions.  This says that
-	  <m>\dim~\nul(A)</m> equals the number of columns of <m>A</m>
-	  minus the number of pivot positions. </p></li>
+	  <li><p> Banyaknya vektor dalam suatu basis ruang nol sama dengan
+	  banyaknya variabel bebas yang muncul dalam persamaan
+	  <m>A\xvec=\zerovec</m>, yaitu banyaknya kolom yang tidak memiliki
+	  posisi pivot. Dengan demikian, <m>\dim~\nul(A)</m> sama dengan
+	  banyaknya kolom <m>A</m> dikurangi banyaknya posisi pivot. </p></li>
 
-	  <li><p> If the columns are linearly independent, then the
-	  homogeneous equation <m>A\xvec=\zerovec</m> has only the
-	  zero solution <m>\xvec=\zerovec</m>.  Therefore,
+	  <li><p> Jika kolom-kolom tersebut bebas linear, persamaan homogen
+	  <m>A\xvec=\zerovec</m> hanya memiliki solusi nol
+	  <m>\xvec=\zerovec</m>. Oleh karena itu,
 	  <m>\nul(A) = \{\zerovec\}</m>. </p></li>
 
 	</ol></p>
@@ -1064,8 +1057,7 @@ p	  </p></li>
 
     <example xml:id="example-null-intro">
       <p>
-	Consider the matrix <m>A</m> along with its reduced row
-	echelon form: 
+	Perhatikan matriks <m>A</m> beserta bentuk eselon baris tereduksinya:
 	<md>
 	  A =
 	  \left[\begin{array}{rrrrr}
@@ -1082,10 +1074,10 @@ p	  </p></li>
 	</md>
       </p>
       
-      <p> To find a parametric description of the solution space to
-      <m>A\xvec=\zerovec</m>, imagine that we augment both <m>A</m> and
-      its reduced row echelon form by a column of zeroes, which leads
-      to the equations
+      <p> Untuk mencari deskripsi parametrik ruang solusi
+      <m>A\xvec=\zerovec</m>, bayangkan bahwa kita memperbesar <m>A</m>
+      dan bentuk eselon baris tereduksinya dengan kolom nol. Hal ini
+      menghasilkan persamaan-persamaan
       <md>
 	\begin{alignedat}{6}
 	x_1 \amp  \amp  \amp  {}-{}  \amp 2x_3 \amp  {}-{}  \amp 3x_4 \amp
@@ -1094,15 +1086,16 @@ p	  </p></li>
 	{}-{}  \amp 2x_5 \amp  {}={}  \amp 0. \\ 
 	\end{alignedat}
       </md>
-      Notice that <m>x_3</m>, <m>x_4</m>, and <m>x_5</m> are free
-      variables so we rewrite these equations as
+      Perhatikan bahwa <m>x_3</m>, <m>x_4</m>, dan <m>x_5</m> merupakan
+      variabel bebas, sehingga kita menulis ulang persamaan-persamaan
+      tersebut sebagai
       <md>
 	\begin{aligned}
 	x_1 \amp {}={} 2x_3 + 3x_4 \\
 	x_2 \amp {}={} -x_3 - x_4 + 2x_5. \\
 	\end{aligned}
       </md>
-      In vector form, we have
+      Dalam bentuk vektor, kita memperoleh
       <md>
 	\begin{aligned}
 	\xvec \amp {}={} \fivevec{x_1}{x_2}{x_3}{x_4}{x_5} =
@@ -1117,36 +1110,36 @@ p	  </p></li>
       </md>
       </p>
       
-      <p> This expression says that any vector <m>\xvec</m> satisfying
-      <m>A\xvec= \zerovec</m> is a linear combination of the vectors
+      <p> Ekspresi ini menunjukkan bahwa setiap vektor <m>\xvec</m>
+      yang memenuhi <m>A\xvec= \zerovec</m> merupakan kombinasi linear
+      dari vektor-vektor
       <md>
 	\vvec_1 = \fivevec{2}{-1}{1}{0}{0},~~~
 	\vvec_2 = \fivevec{3}{-1}{0}{1}{0},~~~
 	\vvec_3 = \fivevec{0}{2}{0}{0}{1}.
       </md>
-      It is straightforward to check that these vectors are linearly
-      independent, which means that <m>\vvec_1</m>, <m>\vvec_2</m>,
-      and <m>\vvec_3</m> form a basis for <m>\nul(A)</m>, a
-      3-dimensional subspace of <m>\real^5</m>.
+      Mudah untuk memeriksa bahwa vektor-vektor tersebut bebas linear,
+      yang berarti bahwa <m>\vvec_1</m>, <m>\vvec_2</m>, dan
+      <m>\vvec_3</m> membentuk basis untuk <m>\nul(A)</m>, yaitu subruang
+      berdimensi 3 dari <m>\real^5</m>.
       </p>
 
     </example>
 
     <p>
-      As illustrated in this example, the dimension of <m>\nul(A)</m>
-      is equal to the 
-      number of free variables in the equation
-      <m>A\xvec=\zerovec</m>, which equals the number of columns of
-      <m>A</m> without pivot positions or the
-      number of columns of <m>A</m> minus the number of pivot positions.   
+      Seperti diperlihatkan dalam contoh ini, dimensi <m>\nul(A)</m>
+      sama dengan banyaknya variabel bebas dalam persamaan
+      <m>A\xvec=\zerovec</m>. Jumlah tersebut sama dengan banyaknya
+      kolom <m>A</m> tanpa posisi pivot, atau banyaknya kolom <m>A</m>
+      dikurangi banyaknya posisi pivot.
     </p>
 
     <proposition xml:id="proposition-nul-dim">
       <statement>
 	<p>
-	  If <m>A</m> is an <m>m\times n</m> matrix, then
-	  <m>\nul(A)</m> is a subspace of <m>\real^n</m> whose
-	  dimension is
+	  Jika <m>A</m> adalah matriks <m>m\times n</m>, maka
+	  <m>\nul(A)</m> merupakan subruang dari <m>\real^n</m> yang
+	  dimensinya adalah
 	  <md>
 	    \dim~\nul(A) = n - \rank(A).
 	  </md>
@@ -1155,14 +1148,14 @@ p	  </p></li>
     </proposition>
 
     <p>
-      Combining <xref ref="proposition-col-dim"/> and <xref
-      ref="proposition-nul-dim"/> shows that
+      Menggabungkan <xref ref="proposition-col-dim"/> dan <xref
+      ref="proposition-nul-dim"/> menunjukkan bahwa
     </p>
 
     <proposition>
       <statement>
 	<p>
-	  If <m>A</m> is an <m>m\times n</m> matrix, then
+	  Jika <m>A</m> adalah matriks <m>m\times n</m>, maka
 	  <md>
 	    \dim~\col(A) + \dim~\nul(A) = n.
 	  </md>
@@ -1173,46 +1166,46 @@ p	  </p></li>
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
-    <p> Once again, we find ourselves revisiting
+    <p> Sekali lagi, kita kembali pada
     <xref ref="fundamental-questions" text="custom">
-    our two fundamental questions
+    dua pertanyaan mendasar kita
     </xref>
-    concerning the existence and uniqueness of solutions to linear
-    systems.  The column space <m>\col(A)</m> contains all the vectors
-    <m>\bvec</m> for which the equation <m>A\xvec = \bvec</m> is
-    consistent. The null space <m>\nul(A)</m> is the solution
-    space to the equation <m>A\xvec = \zerovec</m>, which reflects on
-    the uniqueness of solutions to this and other equations.
+    mengenai keberadaan dan ketunggalan solusi sistem linear. Ruang
+    kolom <m>\col(A)</m> memuat semua vektor <m>\bvec</m> yang membuat
+    persamaan <m>A\xvec = \bvec</m> konsisten. Ruang nol
+    <m>\nul(A)</m> adalah ruang solusi persamaan
+    <m>A\xvec = \zerovec</m>, yang berkaitan dengan ketunggalan solusi persamaan ini
+    dan persamaan-persamaan lainnya.
     </p>
 
     <p>
       <ul>
-	<li><p> A subspace <m>S</m> of <m>\real^p</m> is a subset of
-	<m>\real^p</m> that can be represented as the span of a set of
-	vectors.  A basis of <m>S</m> is a linearly
-	independent set of vectors whose span is
+	<li><p> Subruang <m>S</m> dari <m>\real^p</m> adalah himpunan bagian
+	dari <m>\real^p</m> yang dapat dinyatakan sebagai rentang linear
+	suatu himpunan vektor. Basis untuk <m>S</m> adalah himpunan vektor
+	yang bebas linear dan yang rentang linearnya adalah
 	<m>S</m>. </p></li>
 
-	<li><p> If <m>A</m> is an <m>m\times n</m> matrix, the column
-	space <m>\col(A)</m> is the span of the 
-	columns of <m>A</m> and forms a subspace of <m>\real^m</m>.
+	<li><p> Jika <m>A</m> adalah matriks <m>m\times n</m>, ruang kolom
+	<m>\col(A)</m> merupakan rentang linear kolom-kolom <m>A</m> dan
+	membentuk subruang dari <m>\real^m</m>.
 	</p></li>
 
-	<li><p> A basis for <m>\col(A)</m> is found from the columns
-	of <m>A</m> that have pivot positions.  The dimension is
-	therefore <m>\dim~\col(A) = \rank(A)</m>.
+	<li><p> Basis untuk <m>\col(A)</m> diperoleh dari kolom-kolom
+	<m>A</m> yang memiliki posisi pivot. Oleh karena itu, dimensinya
+	adalah <m>\dim~\col(A) = \rank(A)</m>.
 	</p></li>
 
-	<li><p> The
-	null space <m>\nul(A)</m> is the solution space to the
-	homogeneous equation <m>A\xvec = \zerovec</m> and is a
-	subspace of <m>\real^n</m>.  </p></li>
+	<li><p> Ruang nol <m>\nul(A)</m> adalah ruang solusi persamaan
+	homogen <m>A\xvec = \zerovec</m> dan merupakan subruang dari
+	<m>\real^n</m>. </p></li>
 
-	<li><p> A basis for <m>\nul(A)</m> is found through a
-	parametric description of the solution space of <m>A\xvec =
-	\zerovec</m>, and we have that <m>\dim~\nul(A) = n -
+	<li><p> Basis untuk <m>\nul(A)</m> diperoleh melalui deskripsi
+	parametrik ruang solusi <m>A\xvec =
+	\zerovec</m>, dan berlaku
+	<m>\dim~\nul(A) = n -
 	\rank(A)</m>.  </p></li>
 
       </ul>
@@ -1220,63 +1213,62 @@ p	  </p></li>
 
     <exercise component="proteus"
               label="ula-proteus-3-5-def-subspace">
-      <title>Defining the column space</title>
+      <title>Mendefinisikan ruang kolom</title>
 
       <statement>
-        <p>Select the best definition of the column space
-        <m>\col(A)</m> of a matrix <m>A</m>.</p>
+        <p>Pilih definisi terbaik untuk ruang kolom <m>\col(A)</m>
+        dari suatu matriks <m>A</m>.</p>
       </statement>
 
       <choices>
         <choice>
           <statement>
-            <p>The columns of <m>A</m> that have a pivot position.</p>
+            <p>Kolom-kolom <m>A</m> yang memiliki posisi pivot.</p>
           </statement>
-          <feedback>This is the algorithm for finding a basis for
-          <m>\col(A)</m> but not the definition.</feedback>
+          <feedback>Ini adalah algoritma untuk mencari basis bagi
+          <m>\col(A)</m>, bukan definisinya.</feedback>
         </choice>
         <choice>
           <statement>
-            <p>The vectors <m>\bvec</m> for which <m>A\xvec =\bvec</m>
-            is consistent.
+            <p>Vektor-vektor <m>\bvec</m> yang membuat
+            <m>A\xvec =\bvec</m> konsisten.
             </p>
           </statement>
-          <feedback>This is a consequence of the definition but not
-          the simplest way in which to think about
+          <feedback>Ini merupakan konsekuensi dari definisi tersebut,
+          tetapi bukan cara paling sederhana untuk memahami
           <m>\col(A)</m>.</feedback>
         </choice>
         <choice>
           <statement>
-            <p>The span of <m>A</m>.</p>
+            <p>Rentang linear <m>A</m>.</p>
           </statement>
-          <feedback>We refer to the span of a set of vectors and
-          not the span of a matrix.</feedback>
+          <feedback>Rentang linear diterapkan pada himpunan vektor,
+          bukan pada matriks.</feedback>
         </choice>
         <choice correct="yes">
           <statement>
-            <p>The span of the columns of <m>A</m>.</p>
+            <p>Rentang linear kolom-kolom <m>A</m>.</p>
           </statement>
-        <feedback>This is correct!  You may wish to select the other
-        choices and consider why each is not the best
-        definition.</feedback>
+        <feedback>Jawaban ini benar! Anda dapat memilih opsi lainnya dan
+        mempertimbangkan mengapa masing-masing bukan definisi terbaik.</feedback>
         </choice>
       </choices>
     </exercise>
 
     <exercise component="proteus"
               label="ula-proteus-3-5-subspace-short-ans">
-      <title>Describing properties of subspaces</title>
+      <title>Mendeskripsikan sifat-sifat subruang</title>
 
       <task label="ula-proteus-3-5-subspace-short-ans-a">
         <statement>
-          <p>What do we mean by a subspace of <m>\real^n</m>?</p>
+          <p>Apa yang dimaksud dengan subruang dari <m>\real^n</m>?</p>
         </statement>
         <response/>
       </task>
 
       <task label="ula-proteus-3-5-subspace-short-ans-b">
         <statement>
-          <p>What do we mean by a basis for a subspace of
+          <p>Apa yang dimaksud dengan basis untuk suatu subruang dari
           <m>\real^n</m>?</p> 
         </statement>
         <response/>
@@ -1284,8 +1276,8 @@ p	  </p></li>
 
       <task label="ula-proteus-3-5-subspace-short-ans-c">
         <statement>
-          <p>Explain in your own words why the zero vector
-          <m>\zerovec</m> must be in every subspace of <m>\real^n</m>.
+          <p>Jelaskan dengan kata-kata Anda sendiri mengapa vektor nol
+          <m>\zerovec</m> harus berada dalam setiap subruang dari <m>\real^n</m>.
           </p>
         </statement>
         <response/>
@@ -1293,8 +1285,8 @@ p	  </p></li>
 
       <task label="ula-proteus-3-5-subspace-short-ans-d">
         <statement>
-          <p>If <m>A</m> is a <m>10\times 8</m> matrix with
-          <m>\rank(A) = 7</m>, what do we know about
+          <p>Jika <m>A</m> adalah matriks <m>10\times 8</m> dengan
+          <m>\rank(A) = 7</m>, apa yang kita ketahui mengenai
           <m>\dim~\col(A)</m>?</p>
         </statement>
         <response/>
@@ -1302,8 +1294,8 @@ p	  </p></li>
 
       <task label="ula-proteus-3-5-subspace-short-ans-e">
         <statement>
-          <p>If <m>A</m> is a <m>10\times 8</m> matrix with
-          <m>\rank(A) = 7</m>, what do we know about
+          <p>Jika <m>A</m> adalah matriks <m>10\times 8</m> dengan
+          <m>\rank(A) = 7</m>, apa yang kita ketahui mengenai
           <m>\dim~\nul(A)</m>?</p>
         </statement>
         <response/>
@@ -1313,10 +1305,10 @@ p	  </p></li>
 
     <exercise component="proteus"
               label="ula-proteus-3-5-eltsofspaces-v1">
-      <title>Determining elements of spaces</title>
+      <title>Menentukan anggota ruang</title>
       <statement>
-        <p>Consider the matrix <m>A</m> and its reduced row
-        echelon form:
+        <p>Perhatikan matriks <m>A</m> beserta bentuk eselon baris
+        tereduksinya:
         <md>
           A=
           \begin{bmatrix}
@@ -1332,28 +1324,28 @@ p	  </p></li>
           0 \amp 0 \amp  0 \amp 0
           \end{bmatrix}
         </md>.
-        If possible, determine if the given vectors are in
-        <m>\nul(A)</m> and/or <m>\col(A)</m>.</p>
+        Jika memungkinkan, tentukan apakah vektor-vektor yang diberikan
+        berada dalam <m>\nul(A)</m> dan/atau <m>\col(A)</m>.</p>
       </statement>
 
       <cardsort>
         <match>
           <premise><m>\fourvec{2}{-1}{1}{0}</m></premise>
-          <response><p>In <m>\nul(A)</m>, but not in
+          <response><p>Berada dalam <m>\nul(A)</m>, tetapi tidak dalam
           <m>\col(A)</m>.</p></response>
         </match>
         <match>
           <premise><m>\fourvec{3}{1}{2}{1}</m></premise>
           <premise><m>\fourvec{4}{-2}{6}{2}</m></premise>
           <premise><m>\fourvec{-5}{-1}{-4}{-2}</m></premise>
-          <response><p>In <m>\col(A)</m>, but not in
+          <response><p>Berada dalam <m>\col(A)</m>, tetapi tidak dalam
           <m>\nul(A)</m>.</p></response>
         </match>
 
         <match>
           <premise><m>\fourvec{1}{0}{0}{0}</m></premise>
           <premise><m>\fivevec{1}{1}{0}{0}{0}</m></premise>
-          <response><p>In neither <m>\nul(A)</m> nor
+          <response><p>Tidak berada dalam <m>\nul(A)</m> maupun
           <m>\col(A)</m>.</p></response>
         </match>
         <match>
@@ -1361,7 +1353,7 @@ p	  </p></li>
             <m>\fourvec{0}{0}{0}{0}</m>
           </premise>
           <response>
-            <p>In both <m>\nul(A)</m> and
+            <p>Berada dalam <m>\nul(A)</m> maupun
             <m>\col(A)</m>.</p>
           </response>
         </match>
@@ -1370,39 +1362,39 @@ p	  </p></li>
 
     <exercise component="proteus"
               label="ula-proteus-3-5-matchdim-v1">
-      <title>Determining dimensions of subspaces</title>
+      <title>Menentukan dimensi subruang</title>
       <statement>
-        <p>Suppose <m>A</m> is a <m>23\times 24</m> matrix with
-        <m>\rank(A)=22</m>. Match the unknown values on the left with
-        the values on the right.</p>
+        <p>Misalkan <m>A</m> adalah matriks <m>23\times 24</m> dengan
+        <m>\rank(A)=22</m>. Pasangkan besaran yang belum diketahui di
+        sebelah kiri dengan nilainya di sebelah kanan.</p>
       </statement>
       <cardsort>
         <match>
           <response><m>1</m></response>
         </match>
         <match>
-          <premise><p>The dimension of <m>\nul(A)</m>.</p></premise>
-          <premise><p>The number of free variables describing the
-          solutions to <m>A\xvec =\zerovec</m>.</p></premise>
+          <premise><p>Dimensi <m>\nul(A)</m>.</p></premise>
+          <premise><p>Banyaknya variabel bebas yang mendeskripsikan
+          solusi <m>A\xvec =\zerovec</m>.</p></premise>
           <response><m>2</m></response>
         </match>
         <match>
           <response><m>3</m></response>
         </match>
         <match>
-          <premise><p>The dimension of <m>\col(A)</m>.</p></premise>
-          <premise><p>The number of pivot positions in <m>A</m>.</p></premise>
-          <premise><p>The number of linearly independent columns of
+          <premise><p>Dimensi <m>\col(A)</m>.</p></premise>
+          <premise><p>Banyaknya posisi pivot dalam <m>A</m>.</p></premise>
+          <premise><p>Banyaknya kolom bebas linear dalam
           <m>A</m>.</p></premise>
           <response><m>22</m></response>
         </match>
 
         <match>
-          <premise><p><m>\col(A)</m> is a subspace of <m>\real^p</m> for which <m>p</m>?</p></premise>
+          <premise><p><m>\col(A)</m> merupakan subruang dari <m>\real^p</m> untuk nilai <m>p</m> berapa?</p></premise>
           <response><m>23</m></response>
         </match>
         <match>
-          <premise><p><m>\nul(A)</m> is a subspace of <m>\real^p</m> for which <m>p</m>?</p></premise>
+          <premise><p><m>\nul(A)</m> merupakan subruang dari <m>\real^p</m> untuk nilai <m>p</m> berapa?</p></premise>
           <premise><p><m>\dim(\nul(A))+\dim(\col(A))=</m>?</p></premise>
           <response><m>24</m></response>
         </match>
@@ -1413,60 +1405,61 @@ p	  </p></li>
 
     <exercise component="proteus"
               label="ula-proteus-3-5-matching-rank-true-false-sometimes">
-      <title>Implications of an <m>n\times n</m> matrix having rank
+      <title>Implikasi matriks <m>n\times n</m> yang memiliki rank
       <m>n</m></title>
 
       <statement>
         <p>
-          Suppose <m>A</m> is a <m>7\times 7</m> matrix with
-          <m>\rank(A) = 7</m>.  Decide whether each of the statements
-          on the left is always true, sometimes true, or never true.
+          Misalkan <m>A</m> adalah matriks <m>7\times 7</m> dengan
+          <m>\rank(A) = 7</m>. Tentukan apakah setiap pernyataan di
+          sebelah kiri selalu benar, kadang-kadang benar, atau tidak
+          pernah benar.
         </p>
       </statement>
 
       <feedback>
-        <p>You may wish to review how the rank of a matrix relates to
-        its RREF, as well as how the RREF relates to concepts such as
-        invertibility, the determinant, solutions to linear systems,
-        and the dimensions of the column space and the null space.
+        <p>Anda dapat meninjau kembali hubungan rank suatu matriks dengan
+        bentuk eselon baris tereduksinya, serta hubungan bentuk tersebut
+        dengan konsep-konsep seperti invertibilitas, determinan, solusi
+        sistem linear, dan dimensi ruang kolom serta ruang nol.
         </p>
       </feedback>
 
       <cardsort>
         <match>
           <premise>
-            <m>A</m> is invertible.
+            <m>A</m> invertibel.
           </premise>
           <premise>
-            <m>\col(A)</m> is <m>\real^7</m>.
+            <m>\col(A)</m> sama dengan <m>\real^7</m>.
           </premise>
           <premise>
-            The columns of <m>A</m> form a basis of <m>\real^7</m>.
+            Kolom-kolom <m>A</m> membentuk basis untuk <m>\real^7</m>.
           </premise>
           <premise>
-            The reduced row echelon form of <m>A</m> is <m>I_7</m>.
+            Bentuk eselon baris tereduksi <m>A</m> adalah <m>I_7</m>.
           </premise>
           <premise>
-            If <m>A\xvec = \zerovec</m>, then <m>\xvec=\zerovec</m>.
+            Jika <m>A\xvec = \zerovec</m>, maka <m>\xvec=\zerovec</m>.
           </premise>
-          <response>Always true</response>
+          <response>Selalu benar</response>
         </match>
         <match>
           <premise>
             <m>\det(A)=0</m>.
           </premise>
           <premise>
-            <m>A\xvec = \zerovec</m> for some nonzero <m>\xvec</m> in
+            <m>A\xvec = \zerovec</m> untuk suatu <m>\xvec</m> tak nol dalam
             <m>\real^7</m>.
           </premise>
           <premise>
-            <m>A\xvec = \bvec</m> is inconsistent for some vector
-            <m>\bvec</m> in <m>\real^7</m>.
+            <m>A\xvec = \bvec</m> tidak konsisten untuk suatu vektor
+            <m>\bvec</m> dalam <m>\real^7</m>.
           </premise>
           <premise>
-            <m>A</m> has a column without a pivot position.
+            <m>A</m> memiliki kolom tanpa posisi pivot.
           </premise>
-          <response>Never true</response>
+          <response>Tidak pernah benar</response>
         </match>
         <match>
           <premise>
@@ -1475,7 +1468,7 @@ p	  </p></li>
           <premise>
             <m>\det(A)=1</m>.
           </premise>
-          <response>Sometimes true</response>
+          <response>Kadang-kadang benar</response>
         </match>
       </cardsort>
     </exercise>

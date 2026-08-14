@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pretext xmlns:xi="http://www.w3.org/2001/XInclude" xml:lang="id-ID">
+
+  <xi:include href="bookinfo.xml" />
+
+  <book xml:id="ula-id-chapter1">
+    <title>Memahami Aljabar Linear</title>
+
+    <xi:include href="./frontmatter.xml" />
+    <xi:include href="./chap1.xml" />
+
+  </book>
+</pretext>

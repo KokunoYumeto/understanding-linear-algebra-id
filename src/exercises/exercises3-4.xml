@@ -4,7 +4,7 @@
 
   <exercise>
     <statement>
-      <p> Consider the matrices
+      <p> Perhatikan matriks
       <md>
 	A =
 	\left[\begin{array}{rrr}
@@ -22,43 +22,41 @@
 	\end{array}\right]
       </md>.
       <ol marker="a.">
-	<li><p> Find the determinants of <m>A</m> and <m>B</m> using
-	row operations. </p> </li>
+	<li><p> Tentukan determinan <m>A</m> dan <m>B</m> dengan menggunakan
+	operasi baris. </p> </li>
 
-	<li><p> Now find the determinants of <m>A</m> and <m>B</m> using
-	cofactor expansions to verify your results </p></li>
+	<li><p> Sekarang tentukan determinan <m>A</m> dan <m>B</m> dengan
+	menggunakan ekspansi kofaktor untuk memverifikasi hasil Anda. </p></li>
       </ol></p>
     </statement>
 
     <answer>
-      <p> <m>\det(A) = 12</m> and <m>\det(B) = -24</m>.
+      <p> <m>\det(A) = 12</m> dan <m>\det(B) = -24</m>.
       </p>
     </answer>
     <solution>
-      <p> We find that <m>\det(A) = 12</m> and <m>\det(B) = -24</m>.
+      <p> Kita memperoleh <m>\det(A) = 12</m> dan <m>\det(B) = -24</m>.
       </p>
     </solution>
   </exercise>
 
   <exercise>
     <statement>
-      <p> This exercise concerns rotations and reflections in
+      <p> Latihan ini membahas rotasi dan pencerminan di
       <m>\real^2</m>.
       <ol marker="a.">
-	<li><p> Suppose that <m>A</m> is the matrix that performs a
-	counterclockwise rotation in
-	<m>\real^2</m>.  Draw a typical picture of the vectors that
-	form the 
-	columns of <m>A</m> and use the geometric definition of the
-	determinant to determine <m>\det(A)</m>. </p></li>
+	<li><p> Misalkan <m>A</m> adalah matriks yang melakukan rotasi
+	berlawanan arah jarum jam di <m>\real^2</m>. Gambarlah ilustrasi
+	umum vektor-vektor yang membentuk kolom <m>A</m>, lalu gunakan
+	definisi geometris determinan untuk menentukan <m>\det(A)</m>. </p></li>
 
-	<li><p> Suppose that <m>B</m> is the matrix that performs a
-	reflection in a line passing through the origin.  Draw a typical
-	picture of the columns of <m>B</m> and use the geometric definition of
-	the determinant to determine <m>\det(B)</m>. </p></li>
+	<li><p> Misalkan <m>B</m> adalah matriks yang melakukan pencerminan
+	terhadap garis yang melalui titik asal. Gambarlah ilustrasi umum
+	kolom-kolom <m>B</m>, lalu gunakan definisi geometris determinan untuk
+	menentukan <m>\det(B)</m>. </p></li>
 
-	<li><p> As we saw in <xref ref="sec-transforms-geom" />, 
-	the matrices have the form
+	<li><p> Seperti telah kita lihat dalam <xref ref="sec-transforms-geom" />,
+	matriks-matriks tersebut berbentuk
 	<md>
 	  A = \left[\begin{array}{rr}
 	  \cos \theta \amp -\sin\theta \\
@@ -70,9 +68,9 @@
 	  \sin(2\theta) \amp -\cos(2\theta) \\
 	  \end{array}\right]
 	</md>.
-	Compute the determinants of <m>A</m> and <m>B</m> and verify
-	that they agree with what you found in the earlier parts of
-	this exercise.
+	Hitung determinan <m>A</m> dan <m>B</m>, lalu verifikasi bahwa hasilnya
+	sesuai dengan yang Anda peroleh pada bagian-bagian sebelumnya dalam
+	latihan ini.
 	</p></li>
       </ol></p>
     </statement>
@@ -85,24 +83,22 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The vectors <m>\vvec_1</m> and <m>\vvec_2</m> that
-	form the columns of <m>A</m> are
-	found by rotating the standard basis vectors <m>\evec_1</m>
-	and <m>\evec_2</m>.  Consequently, they are positively
-	oriented and form a <m>1\times1</m> square.  This says that
+	<li><p> Vektor <m>\vvec_1</m> dan <m>\vvec_2</m> yang membentuk
+	kolom-kolom <m>A</m> diperoleh dengan merotasikan vektor basis standar
+	<m>\evec_1</m> dan <m>\evec_2</m>. Akibatnya, keduanya berorientasi
+	positif dan membentuk persegi <m>1\times1</m>. Ini menunjukkan bahwa
 	<m>\det(A) = 1</m>.
 	</p></li>
 
-	<li><p> The vectors <m>\vvec_1</m> and <m>\vvec_2</m> that
-	form the columns of <m>B</m> are
-	found by reflecting the standard basis vectors <m>\evec_1</m>
-	and <m>\evec_2</m>.  Consequently, they are negatively
-	oriented and form a <m>1\times1</m> square.  This says that
+	<li><p> Vektor <m>\vvec_1</m> dan <m>\vvec_2</m> yang membentuk
+	kolom-kolom <m>B</m> diperoleh dengan mencerminkan vektor basis standar
+	<m>\evec_1</m> dan <m>\evec_2</m>. Akibatnya, keduanya berorientasi
+	negatif dan membentuk persegi <m>1\times1</m>. Ini menunjukkan bahwa
 	<m>\det(B) = -1</m>.
 	</p></li>
 
-	<li> <p>We see that <m>\det(A) =\cos^2\theta + \sin^2\theta =
-	1</m> and <m>\det(B) = -\cos^2(2\theta) -\sin^2(2\theta) =
+	<li> <p>Kita melihat bahwa <m>\det(A) =\cos^2\theta + \sin^2\theta =
+	1</m> dan <m>\det(B) = -\cos^2(2\theta) -\sin^2(2\theta) =
 	-1</m>.
         </p></li>
       </ol></p>
@@ -113,17 +109,17 @@
 
   <exercise>
     <statement>
-      <p> In the next chapter, we will say that matrices <m>A</m> and
-      <m>B</m> are <em>similar</em> if there is a matrix <m>P</m> such
-      that <m>A= PBP^{-1}</m>.
+      <p> Dalam bab berikutnya, kita akan mengatakan bahwa matriks
+      <m>A</m> dan <m>B</m> <em>serupa</em> jika terdapat matriks
+      <m>P</m> sedemikian sehingga <m>A= PBP^{-1}</m>.
 	<ol marker="a.">
-	  <li><p> Suppose that <m>A</m> and <m>B</m> are matrices and
-	  that there is a matrix <m>P</m> such that 
-	  <m>A=PBP^{-1}</m>.  Explain why <m>\det(A) = \det(B)</m>.
+	  <li><p> Misalkan <m>A</m> dan <m>B</m> adalah matriks, dan terdapat
+	  matriks <m>P</m> sedemikian sehingga <m>A=PBP^{-1}</m>. Jelaskan
+	  mengapa <m>\det(A) = \det(B)</m>.
 	  </p></li>
 
-	  <li><p> Suppose that <m>A</m> is a <m>3\times3</m> matrix
-	  and that there is a matrix <m>P</m> such that
+	  <li><p> Misalkan <m>A</m> adalah matriks <m>3\times3</m> dan
+	  terdapat matriks <m>P</m> sedemikian sehingga
 	  <md>
 	    A = P
 	    \left[\begin{array}{rrr}
@@ -133,7 +129,7 @@
 	    \end{array}\right]
 	    P^{-1}
 	  </md>.
-	  Find <m>\det(A)</m>.
+	  Tentukan <m>\det(A)</m>.
 	  </p></li>
 
 	</ol>
@@ -142,7 +138,7 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> <m>\det(A) = \det(B)</m> because <m>\det(P) \det(P^{-1}) =
+	<li><p> <m>\det(A) = \det(B)</m> karena <m>\det(P) \det(P^{-1}) =
 	1</m>. </p></li>
 	<li><p> <m>\det(A) = 30</m>. </p></li>
       </ol></p>
@@ -153,7 +149,7 @@
 	\det(B)</m>. </p></li>  
 
 	<li><p> <m>\det(A) = (\det(P)) (2)(-5)(-3) (\det(P^{-1})) =
-	30</m> since <m>\det(P) \det(P^{-1}) = 1</m>. </p></li>
+	30</m> karena <m>\det(P) \det(P^{-1}) = 1</m>. </p></li>
 
       </ol></p>
     </solution>
@@ -162,26 +158,26 @@
 
   <exercise>
     <statement>
-      <p> Consider the matrix 
+      <p> Perhatikan matriks
       <md>
 	A = \left[\begin{array}{rrr}
 	-2 \amp 1 \amp k \\
 	2 \amp 3 \amp 0 \\
 	1 \amp 2 \amp 2 \\
 	\end{array}\right]
-	</md> where <m>k</m> is a parameter.
+	</md> dengan <m>k</m> sebagai parameter.
 	<ol marker="a.">
-	  <li><p> Find an expression for <m>\det(A)</m> in terms of the
-	  parameter <m>k</m>. </p></li>
+	  <li><p> Tentukan bentuk <m>\det(A)</m> dalam parameter
+	  <m>k</m>. </p></li>
 
-	  <li><p> Use your expression for <m>\det(A)</m> to determine
-	  the values of <m>k</m> for which the vectors 
+	  <li><p> Gunakan bentuk <m>\det(A)</m> yang Anda peroleh untuk
+	  menentukan nilai-nilai <m>k</m> yang membuat vektor-vektor
 	  <md>
 	    \threevec{-2}{2}{1},
 	    \threevec{1}{3}{2},
 	    \threevec{k}{0}{2}
 	  </md>
-	  are linearly independent. </p></li>
+	  bebas linear. </p></li>
 	</ol>
       </p>
     </statement>
@@ -194,11 +190,11 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We see that <m>\det(A) = k-16</m>. </p></li>
+	<li><p> Kita melihat bahwa <m>\det(A) = k-16</m>. </p></li>
 
-	<li><p> The vectors are linearly independent when the matrix
-	<m>A</m> is invertible, which means that <m>\det(A)\neq 0</m>.
-	Therefore, the vectors are linearly independent when <m>k\neq
+	<li><p> Vektor-vektor tersebut bebas linear ketika matriks <m>A</m>
+	invertibel, yang berarti bahwa <m>\det(A)\neq 0</m>. Oleh karena itu,
+	vektor-vektor tersebut bebas linear ketika <m>k\neq
 	16</m>. </p></li>
 	</ol></p>
     </solution>
@@ -208,60 +204,60 @@
   <exercise>
     <statement>
       <p>
-	Determine whether the following statements are true or false
-	and explain your response.
+	Tentukan apakah pernyataan-pernyataan berikut benar atau salah, lalu
+	jelaskan jawaban Anda.
 	<ol marker="a.">
-	  <li><p> If we have a square matrix <m>A</m> and multiply the
-	  first row by <m>5</m> and add it to the third row to obtain
-	  <m>A'</m>, then <m>\det(A') = 5\det(A)</m>. </p></li>
+	  <li><p> Jika kita memiliki matriks persegi <m>A</m>, mengalikan
+	  baris pertama dengan <m>5</m>, lalu menambahkannya ke baris ketiga
+	  untuk memperoleh <m>A'</m>, maka
+	  <m>\det(A') = 5\det(A)</m>. </p></li>
 
-	  <li><p> If we interchange two rows of a matrix, then the
-	  determinant is unchanged.  </p></li>
+	  <li><p> Jika kita mempertukarkan dua baris suatu matriks,
+	  determinannya tidak berubah. </p></li>
 
-	  <li><p> If we scale a row of the matrix <m>A</m> by
-	  <m>17</m> to obtain <m>A'</m>, then <m>\det(A') =
+	  <li><p> Jika kita menskalakan suatu baris matriks <m>A</m> dengan
+	  <m>17</m> untuk memperoleh <m>A'</m>, maka <m>\det(A') =
 	  17\det(A)</m>.  </p></li> 
 
-	  <li><p> If <m>A</m> and <m>A'</m> are row equivalent and
-	  <m>\det(A') = 0</m>, then <m>\det(A) = 0</m> also. </p></li>
+	  <li><p> Jika <m>A</m> dan <m>A'</m> ekuivalen baris dan
+	  <m>\det(A') = 0</m>, maka <m>\det(A) = 0</m> juga. </p></li>
 
-	  <li><p> If <m>A</m> is row equivalent to the identity
-	  matrix, then <m>\det(A) = \det(I) = 1</m>. </p></li>
+	  <li><p> Jika <m>A</m> ekuivalen baris dengan matriks identitas,
+	  maka <m>\det(A) = \det(I) = 1</m>. </p></li>
 	</ol>
       </p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> False </p></li>
-	<li><p> False </p></li>
-	<li><p> True </p></li>
-	<li><p> True </p></li>
-	<li><p> False </p></li>
+	<li><p> Salah </p></li>
+	<li><p> Salah </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Salah </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> False.  This is a row replacement operation, which
-	leaves the determinant unchanged. </p></li>
+	<li><p> Salah. Ini adalah operasi penggantian baris, yang tidak
+	mengubah determinan. </p></li>
 
-	<li><p> False.  Applying an interchange operation changes the
-	sign of the determinant. </p></li>
+	<li><p> Salah. Penerapan operasi pertukaran mengubah tanda
+	determinan. </p></li>
 
-	<li><p> True.  Scaling a row of <m>A</m> by <m>r</m>
-	multiplies the determinant by <m>r</m>. </p></li>
+	<li><p> Benar. Menskalakan suatu baris <m>A</m> dengan <m>r</m>
+	mengalikan determinan dengan <m>r</m>. </p></li>
 
-	<li><p> True.  Row operations either leave the determinant
-	unchanged, change its sign, or multiply it by a nonzero
-	number.  Therefore, if <m>\det(A')=0</m> and <m>A</m> and
-	<m>A'</m> are related through a sequence of row operations,
-	then <m>\det(A) = 0</m>. </p></li>
+	<li><p> Benar. Operasi baris membiarkan determinan tetap, mengubah
+	tandanya, atau mengalikannya dengan bilangan tak nol. Oleh karena itu,
+	jika <m>\det(A')=0</m> dan <m>A</m> serta <m>A'</m> terhubung melalui
+	serangkaian operasi baris, maka <m>\det(A) = 0</m>. </p></li>
 
-	<li><p> False.  It is true that <m>\det(I) = 1</m>, but a
-	sequence of row operations that cause <m>A</m> and <m>I</m> to
-	be row equivalent may multiply the determinant by a nonzero
-	number or change its sign.  We do know, however, that
-	<m>\det(A)\neq 0</m> and so <m>A</m> is invertible. </p></li> 
+	<li><p> Salah. Memang benar bahwa <m>\det(I) = 1</m>, tetapi
+	serangkaian operasi baris yang membuat <m>A</m> dan <m>I</m> ekuivalen
+	baris dapat mengalikan determinan dengan bilangan tak nol atau mengubah
+	tandanya. Namun, kita mengetahui bahwa <m>\det(A)\neq 0</m>, sehingga
+	<m>A</m> invertibel. </p></li>
       </ol></p>
     </solution>
 
@@ -269,9 +265,9 @@
 
   <exercise>
     <statement>
-      <p> Suppose that <m>A</m> and <m>B</m> are <m>5\times5</m>
-      matrices such that <m>\det(A) = -2</m> and <m>\det(B) = 5</m>.
-      Find the following determinants:
+      <p> Misalkan <m>A</m> dan <m>B</m> adalah matriks <m>5\times5</m>
+      sedemikian sehingga <m>\det(A) = -2</m> dan <m>\det(B) = 5</m>.
+      Tentukan determinan-determinan berikut:
       <ol marker="a.">
 	<li><p> <m>\det(2A)</m>. </p></li>
 
@@ -301,17 +297,17 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Multiplying the entire matrix by <m>2</m> scales each
-	row by <m>2</m>.  Therefore, <m>\det(2A) = 2^5\det(A) =
+	<li><p> Mengalikan seluruh matriks dengan <m>2</m> menskalakan setiap
+	baris dengan <m>2</m>. Oleh karena itu, <m>\det(2A) = 2^5\det(A) =
 	-64</m>. </p></li>
 
-	<li><p> We have <m>\det(A^3) = (\det(A))^3 = -8</m>. </p></li>
+	<li><p> Kita memiliki <m>\det(A^3) = (\det(A))^3 = -8</m>. </p></li>
 
-	<li><p> We know that <m>\det(AB) = \det(A) \det(B) =
+	<li><p> Kita mengetahui bahwa <m>\det(AB) = \det(A) \det(B) =
 	-10</m>. </p></li>
 
-	<li><p> Multiplying the matrix by <m>-1</m> scales each row by
-	<m>-1</m> so we have <m>\det(-A) = (-1)^5\det(A) =
+	<li><p> Mengalikan matriks dengan <m>-1</m> menskalakan setiap baris
+	dengan <m>-1</m>, sehingga kita memperoleh <m>\det(-A) = (-1)^5\det(A) =
 	2</m>. </p></li>
 
 	<li><p> <m>\det(AB^{-1}) = \det(A) \det(B^{-1}) = \det(A)/\det(B)
@@ -323,42 +319,41 @@
 
   <exercise>
     <statement>
-      <p> Suppose that <m>A</m> and <m>B</m> are <m>n\times n</m>
-      matrices.
+      <p> Misalkan <m>A</m> dan <m>B</m> adalah matriks
+      <m>n\times n</m>.
       <ol marker="a.">
-	<li><p> If <m>A</m> and <m>B</m> are both invertible, use
-	determinants to explain why <m>AB</m> is invertible. </p></li>
+	<li><p> Jika <m>A</m> dan <m>B</m> keduanya invertibel, gunakan
+	determinan untuk menjelaskan mengapa <m>AB</m> invertibel. </p></li>
 
-	<li><p> If <m>AB</m> is invertible, use determinants to
-	explain why both <m>A</m> and <m>B</m> are
-	invertible. </p></li>
+	<li><p> Jika <m>AB</m> invertibel, gunakan determinan untuk menjelaskan
+	mengapa <m>A</m> dan <m>B</m> keduanya invertibel. </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> If <m>A</m> and <m>B</m> are invertible, then
-	<m>\det(A) \neq 0</m> and <m>\det(B) \neq 0</m>.  Therefore,
-	<m>\det(AB) = \det(A)\det(B) \neq 0</m>, which shows that <m>AB</m> is
-	invertible. </p></li>
+	<li><p> Jika <m>A</m> dan <m>B</m> invertibel, maka
+	<m>\det(A) \neq 0</m> dan <m>\det(B) \neq 0</m>. Oleh karena itu,
+	<m>\det(AB) = \det(A)\det(B) \neq 0</m>, yang menunjukkan bahwa
+	<m>AB</m> invertibel. </p></li>
 
-	<li><p> If <m>AB</m> is invertible, then <m>\det (AB) = \det(A)
-	\det(B) \neq 0</m>.  This implies that <m>\det(A)\neq0</m> and
-	<m>\det(B) \neq 0</m>, from which we conclude that both
-	<m>A</m> and <m>B</m> are invertible. </p></li>
+	<li><p> Jika <m>AB</m> invertibel, maka <m>\det (AB) = \det(A)
+	\det(B) \neq 0</m>. Hal ini menyiratkan bahwa <m>\det(A)\neq0</m> dan
+	<m>\det(B) \neq 0</m>, sehingga kita menyimpulkan bahwa <m>A</m> dan
+	<m>B</m> keduanya invertibel. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> If <m>A</m> and <m>B</m> are invertible, then
-	<m>\det(A) \neq 0</m> and <m>\det(B) \neq 0</m>.  Therefore,
-	<m>\det(AB) = \det(A)\det(B) \neq 0</m>, which shows that <m>AB</m> is
-	invertible. </p></li>
+	<li><p> Jika <m>A</m> dan <m>B</m> invertibel, maka
+	<m>\det(A) \neq 0</m> dan <m>\det(B) \neq 0</m>. Oleh karena itu,
+	<m>\det(AB) = \det(A)\det(B) \neq 0</m>, yang menunjukkan bahwa
+	<m>AB</m> invertibel. </p></li>
 
-	<li><p> If <m>AB</m> is invertible, then <m>\det (AB) = \det(A)
-	\det(B) \neq 0</m>.  This implies that <m>\det(A)\neq0</m> and
-	<m>\det(B) \neq 0</m>, from which we conclude that both
-	<m>A</m> and <m>B</m> are invertible. </p></li>
+	<li><p> Jika <m>AB</m> invertibel, maka <m>\det (AB) = \det(A)
+	\det(B) \neq 0</m>. Hal ini menyiratkan bahwa <m>\det(A)\neq0</m> dan
+	<m>\det(B) \neq 0</m>, sehingga kita menyimpulkan bahwa <m>A</m> dan
+	<m>B</m> keduanya invertibel. </p></li>
       </ol></p>
     </solution>
 
@@ -367,51 +362,49 @@
 
   <exercise>
     <statement>
-      <p> Provide a justification for your responses to the following
-      questions. 
+      <p> Berikan alasan bagi jawaban Anda atas pertanyaan-pertanyaan
+      berikut.
       <ol marker="a.">
-	<li><p> If every entry in one row of a matrix is zero, what
-	can you say about the determinant? </p></li>
+	<li><p> Jika setiap entri dalam suatu baris matriks adalah nol, apa
+	yang dapat Anda simpulkan tentang determinannya? </p></li>
 	
-	<li><p> If two rows of a square matrix are identical, what can
-	you say about the determinant? </p></li>
+	<li><p> Jika dua baris sebuah matriks persegi identik, apa yang dapat
+	Anda simpulkan tentang determinannya? </p></li>
 
-	<li><p> If two columns of a square matrix are identical, what
-	can you say about the determinant? </p></li>
+	<li><p> Jika dua kolom sebuah matriks persegi identik, apa yang dapat
+	Anda simpulkan tentang determinannya? </p></li>
 
-	<li><p> If one column of a matrix is a linear combination of
-	the others, what can you say about the determinant? </p></li>
+	<li><p> Jika suatu kolom matriks merupakan kombinasi linear dari
+	kolom-kolom lainnya, apa yang dapat Anda simpulkan tentang
+	determinannya? </p></li>
       </ol>
       </p>
     </statement>
 
     <answer>
-      <p> In all four cases, the determinant must be zero.
+      <p> Dalam keempat kasus, determinannya harus nol.
       </p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The determinant must be zero.  This is because the
-	matrix cannot be invertible since there is a row without a
-	pivot.  Also, applying a cofactor expansion along that row
-	will produce zero for the determinant. </p></li>
+	<li><p> Determinannya harus nol. Matriks tersebut tidak dapat
+	invertibel karena terdapat baris tanpa pivot. Selain itu, penerapan
+	ekspansi kofaktor sepanjang baris tersebut akan menghasilkan
+	determinan nol. </p></li>
 
-	<li><p> The determinant is zero again.  If we multiply one of
-	the rows by <m>-1</m> and add it to the other row, we obtain a
-	row whose entries are all zero.  This operation does not
-	change the determinant, but we know that the determinant of
-	the new matrix is zero by the previous part of this
-	problem. </p></li>
+	<li><p> Determinannya kembali nol. Jika salah satu baris dikalikan
+	dengan <m>-1</m> lalu ditambahkan ke baris lainnya, kita memperoleh
+	baris yang seluruh entrinya nol. Operasi ini tidak mengubah determinan,
+	tetapi dari bagian sebelumnya kita mengetahui bahwa determinan matriks
+	baru tersebut nol. </p></li>
 
-	<li><p> The determinant must be zero.  This is because the
-	columns are not linearly independent, which means that the
-	matrix cannot be invertible.  Hence, the determinant is
-	zero. </p></li>
+	<li><p> Determinannya harus nol. Kolom-kolom tersebut tidak bebas
+	linear, yang berarti matriksnya tidak dapat invertibel. Karena itu,
+	determinannya nol. </p></li>
 
-	<li><p> The determinant must be zero.  This is because the
-	columns are not linearly independent, which means that the
-	matrix cannot be invertible.  Hence, the determinant is
-	zero. </p></li>
+	<li><p> Determinannya harus nol. Kolom-kolom tersebut tidak bebas
+	linear, yang berarti matriksnya tidak dapat invertibel. Karena itu,
+	determinannya nol. </p></li>
       </ol></p>
     </solution>
 
@@ -420,7 +413,7 @@
 
   <exercise>
     <statement>
-      <p> Consider the matrix
+      <p> Perhatikan matriks
       <md>
 	A = \left[\begin{array}{rrr}
 	0 \amp 1 \amp x \\
@@ -429,15 +422,15 @@
 	\end{array}\right]
       </md>.
       <ol marker="a.">
-	<li><p> Assuming that <m>\det(A) = 0</m>, rewrite the equation
-	in terms of <m>x</m>, <m>y</m>, and <m>z</m>. </p></li>
+	<li><p> Dengan mengasumsikan bahwa <m>\det(A) = 0</m>, tuliskan ulang
+	persamaan tersebut dalam <m>x</m>, <m>y</m>, dan <m>z</m>. </p></li>
 
-	<li><p> Explain why <m>\vvec_1</m> and <m>\vvec_2</m>, the
-	first two columns of <m>A</m>, satisfy the equation you found
-	in the previous part. </p></li>
+	<li><p> Jelaskan mengapa <m>\vvec_1</m> dan <m>\vvec_2</m>, yaitu
+	dua kolom pertama <m>A</m>, memenuhi persamaan yang Anda peroleh pada
+	bagian sebelumnya. </p></li>
 
-	<li><p> Explain why the solution space of this equation is the
-	plane spanned by <m>\vvec_1</m> and <m>\vvec_2</m>.
+	<li><p> Jelaskan mengapa ruang solusi persamaan ini adalah bidang yang
+	direntang oleh <m>\vvec_1</m> dan <m>\vvec_2</m>.
 	</p></li>
 
       </ol></p>
@@ -448,47 +441,46 @@
 	<li><p> <m>\det(A) =
 	2x-y-2z = 0</m>. </p></li>
 
-	<li><p> If we replace the third column by either
-	<m>\vvec_1</m> or <m>\vvec_2</m>, we obtain a matrix whose
-	columns are linearly dependent.
+	<li><p> Jika kolom ketiga diganti dengan <m>\vvec_1</m> atau
+	<m>\vvec_2</m>, kita memperoleh matriks yang kolom-kolomnya bergantung
+	linear.
 	</p></li>
 
-	<li><p> If <m>\det(A)=0</m> for a vector <m>\threevec xyz</m>,
-	then <m>\threevec xyz</m> is a linear combination of
-	<m>\vvec_1</m> and <m>\vvec_2</m>.</p></li>
+	<li><p> Jika <m>\det(A)=0</m> untuk suatu vektor <m>\threevec xyz</m>,
+	maka <m>\threevec xyz</m> merupakan kombinasi linear dari
+	<m>\vvec_1</m> dan <m>\vvec_2</m>.</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Using a cofactor expansion, we have <m>\det(A) =
+	<li><p> Dengan menggunakan ekspansi kofaktor, kita memperoleh <m>\det(A) =
 	2x-y-2z = 0</m>. </p></li>
 
-	<li><p> If we replace the third column by either
-	<m>\vvec_1</m> or <m>\vvec_2</m>, we obtain a matrix whose
-	columns are linearly dependent.  Therefore, the determinant of
-	the matrix must be zero.
+	<li><p> Jika kolom ketiga diganti dengan <m>\vvec_1</m> atau
+	<m>\vvec_2</m>, kita memperoleh matriks yang kolom-kolomnya bergantung
+	linear. Oleh karena itu, determinan matriks tersebut harus nol.
 	</p></li>
 
-	<li><p> If <m>\det(A) = 0</m> for some vector <m>\threevec
-	xyz</m>, then the columns of <m>A</m> must be linear
-	dependent.  Therefore, <m>\threevec xyz</m> is a linear
-	combination of <m>\vvec_1</m> and <m>\vvec_2</m> and lies in
-	the plane that is their span.</p></li>
+	<li><p> Jika <m>\det(A) = 0</m> untuk suatu vektor <m>\threevec
+	xyz</m>, maka kolom-kolom <m>A</m> harus bergantung linear. Oleh karena
+	itu, <m>\threevec xyz</m> merupakan kombinasi linear dari
+	<m>\vvec_1</m> dan <m>\vvec_2</m> serta terletak pada bidang yang
+	direntang oleh keduanya.</p></li>
       </ol></p>
     </solution>
   </exercise>
 
   <exercise>
     <statement>
-      <p> In this section, we studied the effect of row operations on
-      the matrix <m>A</m>.  In this exercise, we will study the effect
-      of analogous <em>column</em> operations.
+      <p> Dalam bagian ini, kita mempelajari pengaruh operasi baris pada
+      matriks <m>A</m>. Dalam latihan ini, kita akan mempelajari pengaruh
+      operasi <em>kolom</em> yang analog.
       </p>
 
       <p>
-      Suppose that <m>A</m> is the <m>3\times3</m> matrix
+      Misalkan <m>A</m> adalah matriks <m>3\times3</m>
       <m>A= \left[\begin{array}{rrr} \vvec_1 \amp \vvec_2 \amp \vvec_3
-      \end{array}\right]</m>.  Also consider elementary matrices
+      \end{array}\right]</m>. Perhatikan pula matriks elementer
       <md>
 	R = \left[\begin{array}{rrr}
 	1 \amp 0 \amp 0 \\
@@ -507,24 +499,22 @@
 	\end{array}\right]
       </md>.
       <ol marker="a.">
-	<li><p> Explain why the matrix <m>AR</m> is obtained from
-	<m>A</m> by replacing the first column <m>\vvec_1</m> by
-	<m>\vvec_1 - 3\vvec_3</m>.  We call this a column
-	replacement operation.  Explain why column replacement
-	operations do not change the determinant.
+	<li><p> Jelaskan mengapa matriks <m>AR</m> diperoleh dari <m>A</m>
+	dengan mengganti kolom pertama <m>\vvec_1</m> dengan
+	<m>\vvec_1 - 3\vvec_3</m>. Kita menyebutnya operasi penggantian kolom.
+	Jelaskan mengapa operasi penggantian kolom tidak mengubah determinan.
 	</p></li>
 
-	<li><p> Explain why the matrix <m>AS</m> is obtained from
-	<m>A</m> by multiplying the second column by <m>3</m>.
-	Explain the effect that scaling a column has on the
-	determinant of a matrix. </p></li>
+	<li><p> Jelaskan mengapa matriks <m>AS</m> diperoleh dari <m>A</m>
+	dengan mengalikan kolom kedua dengan <m>3</m>. Jelaskan pengaruh
+	penskalaan suatu kolom terhadap determinan matriks. </p></li>
 
-	<li><p> Explain why the matrix <m>AP</m> is obtained from
-	<m>A</m> by interchanging the first and third columns.  What
-	is the effect of this operation on the determinant?
+	<li><p> Jelaskan mengapa matriks <m>AP</m> diperoleh dari <m>A</m>
+	dengan mempertukarkan kolom pertama dan ketiga. Apa pengaruh operasi
+	ini terhadap determinan?
 	</p></li>
 
-	<li><p> Use column operations to compute the determinant of
+	<li><p> Gunakan operasi kolom untuk menghitung determinan
 	<md>
 	  A=\left[\begin{array}{rrr}
 	  0 \amp -3 \amp 1 \\
@@ -539,38 +529,36 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> Column replacements do not change the determinant
-	because <m>\det(R)=1</m>. </p></li>
-	<li><p> Scaling a column by <m>r</m> multiplies the
-	determinant by <m>r</m>
-	because <m>\det(S)=r</m>. </p></li>
-	<li><p> Interchanges change the sign of the determinant
-	because <m>\det(P)=-1</m>. </p></li>
+	<li><p> Penggantian kolom tidak mengubah determinan karena
+	<m>\det(R)=1</m>. </p></li>
+	<li><p> Menskalakan suatu kolom dengan <m>r</m> mengalikan determinan
+	dengan <m>r</m> karena <m>\det(S)=r</m>. </p></li>
+	<li><p> Pertukaran mengubah tanda determinan karena
+	<m>\det(P)=-1</m>. </p></li>
 	<li><p> <m>\det(A) = -12</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The columns of <m>AR</m> are found by multiplying the
-	columns of <m>R</m> by <m>A</m>.  If we remember that a vector
-	multiplied by a matrix forms a linear combination of the
-	columns of <m>A</m>, we see that the first column of <m>AR</m>
-	is <m>\vvec_1-3\vvec_2</m> and that the other two columns are
-	unchanged. </p>
+	<li><p> Kolom-kolom <m>AR</m> diperoleh dengan mengalikan kolom-kolom
+	<m>R</m> dengan <m>A</m>. Jika kita mengingat bahwa vektor yang
+	dikalikan oleh matriks membentuk kombinasi linear kolom-kolom
+	<m>A</m>, kita melihat bahwa kolom pertama <m>AR</m> adalah
+	<m>\vvec_1-3\vvec_3</m> dan kedua kolom lainnya tidak berubah. </p>
 
-	<p> Since <m>\det(R) = 1</m>, we have <m>\det(AR) = \det(A)</m>,
-	which says that this operation does not change the
-	determinant. </p></li>
+	<p> Karena <m>\det(R) = 1</m>, kita memperoleh
+	<m>\det(AR) = \det(A)</m>, yang menunjukkan bahwa operasi ini tidak
+	mengubah determinan. </p></li>
 
-	<li><p> Multiplying by <m>S</m>
-	multiplies the determinant by <m>3</m> since <m>\det(S)=3</m>.
+	<li><p> Mengalikan dengan <m>S</m> mengalikan determinan dengan
+	<m>3</m> karena <m>\det(S)=3</m>.
 	</p></li>
 
-	<li><p> Multiplying by <m>P</m> changes the sign of the
-	determinant since <m>\det(P) = -1</m>. </p></li>
+	<li><p> Mengalikan dengan <m>P</m> mengubah tanda determinan karena
+	<m>\det(P) = -1</m>. </p></li>
 
-	<li><p> If we interchange the first and third columns of
-	<m>A</m>, we have 
+	<li><p> Jika kita mempertukarkan kolom pertama dan ketiga <m>A</m>,
+	kita memperoleh
 	<md>
 	  A_1=\left[\begin{array}{rrr}
 	  1 \amp -3 \amp 0 \\
@@ -578,8 +566,8 @@
 	  0 \amp 1 \amp 1 \\
 	  \end{array}\right]
 	</md>
-	and <m>\det(A) = -\det(A_1)</m>.  Now we will multiply the first
-	column by <m>3</m> and add to the second column to obtain
+	dan <m>\det(A) = -\det(A_1)</m>. Sekarang kita mengalikan kolom pertama
+	dengan <m>3</m> lalu menambahkannya ke kolom kedua untuk memperoleh
 	<md>
 	  A_2=\left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
@@ -587,8 +575,8 @@
 	  0 \amp 1 \amp 1 \\
 	  \end{array}\right]
 	</md>
-	and <m>\det(A) = -\det(A_2)</m>.  Let's interchange the second
-	and third columns so that
+	dan <m>\det(A) = -\det(A_2)</m>. Mari pertukarkan kolom kedua dan
+	ketiga sehingga
 	<md>
 	  A_3=\left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
@@ -596,8 +584,8 @@
 	  0 \amp 1 \amp 1 \\
 	  \end{array}\right]
 	</md>
-	so that <m>\det(A) = \det(A_3)</m> and then multiply the second
-	column by <m>-13</m> and add to the third column so that
+	sehingga <m>\det(A) = \det(A_3)</m>, lalu kalikan kolom kedua dengan
+	<m>-13</m> dan tambahkan hasilnya ke kolom ketiga sehingga
 	<md>
 	  A_4=\left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
@@ -605,7 +593,7 @@
 	  0 \amp 1 \amp -12 \\
 	  \end{array}\right]\text{.}
 	</md>
-	This gives <m>\det(A) = \det(A_4) = -12</m>.
+	Hasilnya adalah <m>\det(A) = \det(A_4) = -12</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -614,7 +602,7 @@
 
   <exercise>
     <statement>
-      <p> Consider the matrices
+      <p> Perhatikan matriks
       <md>
 	A = \left[\begin{array}{rrrr}
 	0 \amp 1 \amp 0 \amp 0 \\
@@ -635,22 +623,22 @@
 	d \amp 0 \amp 0 \amp 0 \\
 	\end{array}\right]
       </md>.
-      Use row operations to find the determinants of these matrices.
+      Gunakan operasi baris untuk menentukan determinan matriks-matriks ini.
       </p>
     </statement>
 
     <answer>
-      <p> <m>\det(A) = -1</m>, <m>\det(B) = 1</m>, and <m>\det(C) =
+      <p> <m>\det(A) = -1</m>, <m>\det(B) = 1</m>, dan <m>\det(C) =
       abcd</m>. </p>
     </answer>
     <solution>
-      <p> It takes three interchanges to see that <m>A\sim
-      I</m>, which implies that <m>\det(A) = -1</m>. </p>
+      <p> Diperlukan tiga pertukaran untuk melihat bahwa <m>A\sim
+      I</m>, yang menyiratkan bahwa <m>\det(A) = -1</m>. </p>
 
-      <p> Two interchanges show us that <m>A\sim I</m> and hence
+      <p> Dua pertukaran menunjukkan bahwa <m>B\sim I</m>, sehingga
       <m>\det(B) = 1</m>. </p>
 
-      <p> Two interchanges produce a diagonal matrix so that
+      <p> Dua pertukaran menghasilkan matriks diagonal, sehingga
       <m>\det(C) = abcd</m>. </p>
     </solution>
 
@@ -658,7 +646,7 @@
 
   <exercise>
     <statement>
-      <p> Consider the matrices
+      <p> Perhatikan matriks
       <md>
 	\begin{aligned}
 	A = \left[\begin{array}{rr}
@@ -692,33 +680,33 @@
 	\end{aligned}
       </md>
       <ol marker="a.">
-	<li><p> Use row (and/or column) operations to find the
-	determinants of these matrices. </p></li>
+	<li><p> Gunakan operasi baris (dan/atau kolom) untuk menentukan
+	determinan matriks-matriks ini. </p></li>
 
-	<li><p> Write the <m>6\times6</m> and <m>7\times7</m> matrices
-	that follow in this pattern and state their determinants based
-	on what you have seen. </p></li>
+	<li><p> Tuliskan matriks <m>6\times6</m> dan <m>7\times7</m> yang
+	mengikuti pola ini, lalu nyatakan determinannya berdasarkan apa yang
+	telah Anda lihat. </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
 	<li><p> <m>\det(A) = -1</m>, <m>\det(B) = 0</m>, <m>\det(C) =
-	1</m>, and <m>\det(D) = 0</m>. </p></li>
+	1</m>, dan <m>\det(D) = 0</m>. </p></li>
 
-	<li><p> If <m>E</m> and <m>F</m> are the <m>6\times6</m> and
-	<m>7\times7</m> matrices, respectively, we expect that
-	<m>\det(E) = -1</m> and <m>\det(F) = 0</m>. </p></li>
+	<li><p> Jika <m>E</m> dan <m>F</m> masing-masing adalah matriks
+	<m>6\times6</m> dan <m>7\times7</m>, kita memperkirakan bahwa
+	<m>\det(E) = -1</m> dan <m>\det(F) = 0</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
 	<li><p> <m>\det(A) = -1</m>, <m>\det(B) = 0</m>, <m>\det(C) =
-	1</m>, and <m>\det(D) = 0</m>. </p></li>
+	1</m>, dan <m>\det(D) = 0</m>. </p></li>
 
-	<li><p> If <m>E</m> and <m>F</m> are the <m>6\times6</m> and
-	<m>7\times7</m> matrices, respectively, we expect that
-	<m>\det(E) = -1</m> and <m>\det(F) = 0</m>. </p></li> 
+	<li><p> Jika <m>E</m> dan <m>F</m> masing-masing adalah matriks
+	<m>6\times6</m> dan <m>7\times7</m>, kita memperkirakan bahwa
+	<m>\det(E) = -1</m> dan <m>\det(F) = 0</m>. </p></li>
       </ol></p>
     </solution>
 
@@ -727,7 +715,7 @@
       
   <exercise>
     <statement>
-      <p> The following matrix is called a <em>Vandermond</em> matrix:
+      <p> Matriks berikut disebut matriks <em>Vandermonde</em>:
       <md>
 	V = \left[\begin{array}{rrr}
 	1 \amp a \amp a^2 \\
@@ -736,45 +724,45 @@
 	\end{array}\right]
       </md>.
       <ol marker="a.">
-	<li><p> Use row operations to explain why <m>\det(V) =
+	<li><p> Gunakan operasi baris untuk menjelaskan mengapa <m>\det(V) =
 	(b-a)(c-a)(c-b)</m>.  </p></li>
 
-	<li><p> Explain why <m>V</m> is invertible if and only if
+	<li><p> Jelaskan mengapa <m>V</m> invertibel jika dan hanya jika
 	<m>a</m>, 
-	<m>b</m>, and <m>c</m> are all distinct real
-	numbers. </p></li>
+	<m>b</m>, dan <m>c</m> semuanya merupakan bilangan real yang berbeda.
+	</p></li>
 
-	<li><p> There is a natural way to generalize this to a
-	<m>4\times4</m> matrix with parameters <m>a</m>, <m>b</m>,
-	<m>c</m>, and <m>d</m>.  Write this matrix and state its
-	determinant based on your previous work. </p></li>
+	<li><p> Terdapat cara alami untuk menggeneralisasi hal ini menjadi
+	matriks <m>4\times4</m> dengan parameter <m>a</m>, <m>b</m>,
+	<m>c</m>, dan <m>d</m>. Tuliskan matriks tersebut dan nyatakan
+	determinannya berdasarkan pekerjaan Anda sebelumnya. </p></li>
       </ol>
       </p>
-      <p> This matrix appeared in <xref ref="exercise-poly-fit" />
-      when we were found a polynomial that passed through a given
-      set of points.
+      <p> Matriks ini muncul dalam <xref ref="exercise-poly-fit" />
+      ketika kita mencari polinom yang melalui suatu himpunan titik yang
+      diberikan.
       </p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> Perform a sequence of row operations to form an upper
-	triangular matrix. </p></li>
+	<li><p> Lakukan serangkaian operasi baris untuk membentuk matriks
+	segitiga atas. </p></li>
 
-	<li><p> If <m>a</m>, <m>b</m>, and <m>c</m> are distinct, then
+	<li><p> Jika <m>a</m>, <m>b</m>, dan <m>c</m> berbeda, maka
 	<m>\det(V) \neq 0</m>.
 	</p></li>
 
-	<li><p> The determinant is
+	<li><p> Determinannya adalah
 	<m>(d-a)(d-b)(d-c)(c-a)(c-b)(b-a)</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> If <m>a</m>, <m>b</m>, and <m>c</m> are not distinct,
-	we see that <m>\det(V)=0</m> because two of the rows are identical.
-	Therefore, we apply the following row operations, assuming
-	<m>a</m>, <m>b</m>, and <m>c</m> are distinct:
+	<li><p> Jika <m>a</m>, <m>b</m>, dan <m>c</m> tidak semuanya berbeda,
+	kita melihat bahwa <m>\det(V)=0</m> karena dua barisnya identik. Oleh
+	karena itu, dengan mengasumsikan <m>a</m>, <m>b</m>, dan <m>c</m>
+	berbeda, kita menerapkan operasi baris berikut:
 	<md>
 	  \begin{array}{rl}
 	  V = \amp
@@ -803,15 +791,15 @@
 	  \end{array}\right]\text{.}
 	  \end{array}
 	</md>
-	Because of the scalings by <m>b-a</m> and <m>c-a</m>, we have
+	Karena penskalaan dengan <m>b-a</m> dan <m>c-a</m>, kita memperoleh
 	<m>\det(V) = (b-a)(c-a)(c-b)</m>.
 	</p></li>
 
-	<li><p> If <m>a</m>, <m>b</m>, and <m>c</m> are distinct, then
-	<m>\det(V) \neq 0</m>, which implies that <m>V</m> is
-	invertible. </p></li>
+	<li><p> Jika <m>a</m>, <m>b</m>, dan <m>c</m> berbeda, maka
+	<m>\det(V) \neq 0</m>, yang menyiratkan bahwa <m>V</m> invertibel.
+	</p></li>
 
-	<li><p> In the <m>4\times4</m> case, we have
+	<li><p> Dalam kasus <m>4\times4</m>, kita memperoleh
 	<md>
 	  \det\left[\begin{array}{rrrr}
 	  1 \amp a \amp a^2 \amp a^3 \\

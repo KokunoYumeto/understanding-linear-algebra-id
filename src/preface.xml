@@ -3,204 +3,178 @@
 <frontmatter xml:id="preface" xmlns:xi="http://www.w3.org/2001/XInclude">
 -->
   <preface>
-    <title>Our goals</title>
- 
-  <p> This is a textbook for a first-year course in linear algebra.
-  Of course, there are already many fine linear algebra textbooks
-  available.  Even if you are reading this one online for free, you
-  should know that there are other free linear algebra textbooks
-  available online.  You have choices!  So why would you choose this
-  one?
-  </p> 
+    <title>Tujuan kita</title>
 
-  <p> This book arises from my belief that linear algebra, as
-  presented in a traditional undergraduate curriculum, has for too
-  long lived in the shadow of calculus.  Many mathematics programs
-  currently require their students to complete at least three
-  semesters of calculus, but only one semester of linear algebra,
-  which often has two semesters of calculus as a prerequisite.
+  <p> Buku ini merupakan buku teks untuk mata kuliah aljabar linear tahun
+  pertama. Tentu saja, sudah tersedia banyak buku teks aljabar linear yang
+  baik. Sekalipun Anda membaca buku ini secara daring dan gratis, perlu Anda
+  ketahui bahwa ada pula buku teks aljabar linear gratis lainnya yang tersedia
+  secara daring. Anda memiliki pilihan! Jadi, mengapa memilih buku ini?
+  </p>
+  <p> Buku ini lahir dari keyakinan saya bahwa aljabar linear, sebagaimana
+  disajikan dalam kurikulum sarjana tradisional, sudah terlalu lama hidup di
+  bawah bayang-bayang kalkulus. Banyak program studi matematika saat ini
+  mewajibkan mahasiswanya menempuh sedikitnya tiga semester kalkulus, tetapi
+  hanya satu semester aljabar linear, yang sering kali mensyaratkan dua
+  semester kalkulus sebagai prasyarat.
+  </p>
+  <p> Selain itu, materi yang dijumpai mahasiswa aljabar linear kerap disajikan
+  dengan cara yang terlalu formal sehingga tidak sepenuhnya mencerminkan
+  ragam pemikiran aljabar linear. Bahkan, banyak program menggunakan mata
+  kuliah pertama aljabar linear sebagai mata kuliah <q>pengantar pembuktian</q>.
+  Meskipun aljabar linear merupakan pengantar yang sangat baik bagi penalaran
+  matematis, menekankan aspek ini saja mengabaikan beberapa kebutuhan penting
+  mahasiswa.
+  </p>
+  <p> Tentu saja, aljabar linear berlandaskan sekumpulan prinsip abstrak.
+  Namun, prinsip-prinsip ini mendasari rentang teknologi yang luar biasa luas
+  dan membentuk masyarakat kita secara mendalam. Interaksi antara prinsip
+  tersebut dan penerapannya memberikan kesempatan unik untuk bekerja bersama
+  mahasiswa. Pertama, pembahasan masalah dunia nyata yang penting memberi
+  pijakan bagi pemikiran matematis abstrak dengan cara yang memperdalam
+  pemahaman mahasiswa. Pada saat yang sama, beragam cara untuk menerapkan
+  prinsip-prinsip abstrak tersebut memperlihatkan dengan jelas kepada
+  mahasiswa kekuatan abstraksi matematis. Aljabar linear memungkinkan
+  mahasiswa mengalami apa yang oleh fisikawan Eugene Wigner disebut
+  <q>keefektifan matematika yang tak masuk akal dalam ilmu-ilmu alam,</q>
+  suatu aspek matematika yang sekaligus mendasar dan misterius.
+  </p>
+  <p> Mengabaikan pengalaman ini tidaklah menguntungkan mahasiswa kita.
+  Misalnya, hanya sekitar 15% mahasiswa jurusan matematika saat ini yang akan
+  melanjutkan ke program pascasarjana. Selebihnya menuju karier yang menuntut
+  mereka menggunakan pendidikan matematikanya dalam bisnis, industri, dan
+  pemerintahan. Seperti apa karier tersebut saat ini? Di antaranya analitika
+  data dan penambangan data, grafika komputer, pengembangan perangkat lunak,
+  keuangan, dan riset operasi. Karier-karier ini jauh lebih bergantung pada
+  aljabar linear daripada pada kalkulus. Selain membantu mahasiswa menghargai
+  perubahan mendalam yang dibawa matematika bagi masyarakat kita, pelatihan
+  aljabar linear yang lebih banyak akan membantu mereka turut berperan dalam
+  perkembangan yang niscaya akan datang.
   </p>
 
-  <p> In addition, what linear algebra students encounter is
-  frequently presented in an overly formal way that does not fully
-  represent the range of linear algebraic thinking.  Indeed, many
-  programs use a first course in linear algebra as an <q> introduction
-  to proofs</q> course.  While linear algebra provides an excellent
-  introduction to mathematical reasoning, to only emphasize this
-  aspect of the subject neglects some important student needs.
-  </p>
-
-  <p> Of course, linear algebra is based on a set of abstract
-  principles.  However, these principles underlie an astonishingly wide
-  range of technology that shapes our society in profound ways.  The
-  interplay between these principles and their applications provides a
-  unique opportunity for working with students.  First, the
-  consideration of significant real-world problems grounds abstract
-  mathematical thinking in a way that deepens students' understanding.
-  At the same time, the variety of ways in which these abstract
-  principles may be applied
-  clearly demonstrates for students the power of mathematical
-  abstraction.  Linear algebra empowers students to experience what
-  the physicist Eugene Wigner called <q>the unreasonable effectiveness
-  of mathematics in the natural sciences,</q> an aspect of
-  mathematics that is both fundamental and
-  mysterious.
-  </p>
-
-  <p> Neglecting this experience does not serve our students well.
-  For instance, only about 15% of current mathematics majors will go
-  on to attend graduate school.  The remainder are headed for careers
-  that will ask them to use their mathematical training in business,
-  industry, and government.  What do these careers look like?  Right
-  now, data analytics and data mining, computer graphics, software
-  development, finance, and operations research.  These careers depend
-  much more on linear algebra than calculus.  In addition to helping
-  students appreciate the profound changes that mathematics has
-  brought to our society, more training in linear algebra will help
-  our students participate in the inevitable developments yet to come.
-  </p> 
-    
-  <p> These thoughts are not uniquely mine nor are they particularly
-  new.  The Linear Algebra Curriculum Study Group, a broadly-based
-  group of mathematicians and mathematics educators funded by the
-  National Science Foundation, formed to improve the teaching of
-  linear algebra. In their final report, they wrote </p>
-
+  <p> Gagasan-gagasan ini bukan hanya milik saya dan juga tidak terlalu baru.
+  Linear Algebra Curriculum Study Group, kelompok yang beranggotakan beragam
+  matematikawan dan pendidik matematika serta didanai National Science
+  Foundation, dibentuk untuk memperbaiki pengajaran aljabar linear. Dalam
+  laporan akhirnya, mereka menulis </p>
   <blockquote>
     <p>
-    There is a growing concern that the linear algebra
-    curriculum at many schools does not adequately address the needs
-    of the students it attempts to serve. In recent years, demand for
-    linear algebra training has risen in client disciplines such as
-    engineering, computer science, operations research, economics, and
-    statistics. At the same time, hardware and software improvements
-    in computer science have raised the power of linear algebra to
-    solve problems that are orders of magnitude greater than dreamed
-    possible a few decades ago. Yet in many courses, the importance of
-    linear algebra in applied fields is not communicated to students,
-    and the influence of the computer is not felt in the classroom, in
-    the selection of topics covered or in the mode of
-    presentation. Furthermore, an overemphasis on abstraction may
-    overwhelm beginning students to the point where they leave the
-    course with little understanding or mastery of the basic concepts
-    they may need in later courses and their careers.
+    Semakin banyak pihak merasa khawatir bahwa kurikulum aljabar linear di
+    banyak perguruan tinggi tidak memadai dalam memenuhi kebutuhan mahasiswa
+    yang hendak dilayaninya. Dalam beberapa tahun terakhir, permintaan akan
+    pelatihan aljabar linear meningkat dalam bidang-bidang pengguna seperti
+    teknik, ilmu komputer, riset operasi, ekonomi, dan statistika. Pada saat
+    yang sama, peningkatan perangkat keras dan perangkat lunak dalam ilmu
+    komputer telah memperbesar kemampuan aljabar linear untuk menyelesaikan
+    masalah yang ukurannya beberapa orde magnitudo lebih besar daripada yang
+    dapat dibayangkan beberapa dasawarsa lalu. Namun, dalam banyak mata kuliah,
+    pentingnya aljabar linear bagi bidang terapan tidak disampaikan kepada
+    mahasiswa, dan pengaruh komputer tidak terasa di ruang kelas, baik dalam
+    pemilihan topik maupun cara penyajiannya. Selain itu, penekanan yang
+    berlebihan pada abstraksi dapat membuat mahasiswa pemula kewalahan hingga
+    mereka menyelesaikan mata kuliah dengan sedikit pemahaman atau penguasaan
+    atas konsep-konsep dasar yang mungkin diperlukan dalam mata kuliah
+    berikutnya dan dalam karier mereka.
     </p>
   </blockquote>
-
-  <p> Furthermore, among their recommendations is this:</p>
+  <p> Selain itu, salah satu rekomendasi mereka adalah sebagai berikut:</p>
   <blockquote>
     <p>
-    We believe that a first course in linear algebra should be taught in
-    a way that reflects its new role as a scientific tool. This implies
-    less emphasis on abstraction and more emphasis on problem solving
-    and motivating applications.
+    Kami percaya bahwa mata kuliah pertama aljabar linear seharusnya diajarkan
+    dengan cara yang mencerminkan peran barunya sebagai alat ilmiah. Hal ini
+    berarti mengurangi penekanan pada abstraksi dan lebih menekankan pemecahan
+    masalah serta penerapan yang memotivasi.
     </p>
   </blockquote>
+  <p> Yang mungkin mengejutkan adalah bahwa pernyataan ini ditulis pada 1993;
+  yakni sebelum diperkenalkannya algoritma PageRank Google, sebelum
+  <em>Toy Story</em> karya Pixar, dan sebelum bangkitnya apa yang sering
+  disebut sains data atau pembelajaran mesin membuat pernyataan tersebut
+  semakin relevan. </p>
 
-  <p> What may be surprising is that this was written in 1993;  that
-  is, before the introduction of Google's PageRank algorithm, before
-  Pixar's <em>Toy Story</em>, and before the ascendence of what is
-  often called data science or machine learning
-  made these statements only more relevant. </p>
-
-  <p> With these thoughts in mind, the aim of this book is to facilitate
-  a fuller, richer experience of linear algebra for all students, which
-  informs the following decisions.
-
+  <p> Dengan mempertimbangkan gagasan-gagasan tersebut, buku ini bertujuan
+  memfasilitasi pengalaman aljabar linear yang lebih utuh dan kaya bagi semua
+  mahasiswa. Tujuan itu mendasari keputusan-keputusan berikut.
   <ul>
-    <li><p> <em> This book is written without the assumption that
-    students have taken a calculus course.</em> In making this
-    decision, I hope that students will gain a more authentic
-    experience of mathematics through linear algebra at an earlier
-    stage of their academic careers. </p>
-
-    <p> Indeed, a common barrier to student success in calculus is its
-    relatively high prerequisite tower culminating in a course often
-    called <q>Precalculus</q>.  By contrast, linear algebra begins
-    with much simpler assumptions about our students' preparation:
-    the expressions studied are linear and may be evaluated
-    using only the four basic arithmetic operations.
+    <li><p> <em> Buku ini ditulis tanpa mengasumsikan bahwa mahasiswa telah
+    menempuh mata kuliah kalkulus.</em> Dengan keputusan ini, saya berharap
+    mahasiswa memperoleh pengalaman matematika yang lebih autentik melalui
+    aljabar linear pada tahap yang lebih awal dalam perjalanan akademiknya.
     </p>
-
-    <p> The most common explanation I hear for requiring calculus as a
-    prerequisite for linear algebra is that calculus develops in
-    students a
-    beneficial <q>mathematical maturity.</q>  Given persistent student
-    struggles with calculus, however, it seems just as reasonable to
-    develop students' abilities to reason mathematically through
-    linear algebra.
+    <p> Prasyarat bertingkat yang relatif tinggi dan berpuncak pada mata kuliah
+    yang sering disebut <q>Prakalkulus</q> merupakan salah satu penghalang umum
+    bagi keberhasilan mahasiswa dalam kalkulus. Sebaliknya, aljabar linear
+    berawal dari asumsi yang jauh lebih sederhana mengenai bekal mahasiswa:
+    ekspresi yang dipelajari bersifat linear dan dapat dievaluasi hanya
+    dengan empat operasi aritmetika dasar.
+    </p>
+    <p> Penjelasan yang paling sering saya dengar untuk mensyaratkan kalkulus
+    sebelum aljabar linear adalah bahwa kalkulus menumbuhkan <q>kematangan
+    matematis</q> yang bermanfaat pada diri mahasiswa. Namun, mengingat
+    kesulitan mahasiswa dalam kalkulus yang terus berlangsung, sama masuk
+    akalnya untuk mengembangkan kemampuan mereka bernalar secara matematis
+    melalui aljabar linear.
     </p></li>
-
-    <li><p> <em> The text includes a number of significant applications of
-    important linear algebraic concepts,</em> such as computer
-    animation, the JPEG compression algorithm, and Google's PageRank
-    algorithm.  In my experience, students find these applications
-    more authentic and compelling than typical applications presented
-    in a calculus class.  These applications also provide a strong
-    justification for mathematical abstraction, which can seem
-    unnecessary to beginning students, and demonstrate how mathematics is
-    currently shaping our world. 
+    <li><p> <em> Teks ini memuat sejumlah penerapan penting dari konsep-konsep
+    utama aljabar linear,</em> seperti animasi komputer, algoritma kompresi
+    JPEG, dan algoritma PageRank Google. Berdasarkan pengalaman saya,
+    mahasiswa menganggap penerapan-penerapan ini lebih autentik dan menarik
+    daripada penerapan yang lazim disajikan dalam mata kuliah kalkulus.
+    Penerapan tersebut juga memberikan alasan yang kuat bagi abstraksi
+    matematis, yang dapat terasa tidak perlu bagi mahasiswa pemula, serta
+    memperlihatkan bagaimana matematika membentuk dunia kita saat ini.
     </p> </li>
-
-    <li><p> <em> Each section begins with a preview activity and
-    includes a number of activities that can be used to facilitate
-    active learning in a classroom. </em> By now, active learning's
-    effectiveness in helping students develop a deep understanding of
-    important mathematical concepts is beyond dispute.  The activities
-    here are designed to reinforce ideas already encountered, motivate
-    the need for upcoming ideas, and help students recognize various
-    manifestations of simple underlying themes.  As much as possible,
-    students are asked to develop new ideas and take ownership of
-    them. 
+    <li><p> <em> Setiap bagian diawali dengan aktivitas pratinjau dan memuat
+    sejumlah aktivitas yang dapat digunakan untuk memfasilitasi pembelajaran
+    aktif di ruang kelas. </em> Kini, efektivitas pembelajaran aktif dalam
+    membantu mahasiswa mengembangkan pemahaman mendalam atas konsep-konsep
+    matematis penting tidak lagi diragukan. Aktivitas-aktivitas di sini
+    dirancang untuk memperkuat gagasan yang sudah dijumpai, menunjukkan
+    mengapa gagasan berikutnya diperlukan, dan membantu mahasiswa mengenali
+    berbagai perwujudan dari tema-tema sederhana yang mendasarinya. Sedapat
+    mungkin, mahasiswa diminta mengembangkan gagasan baru dan menjadikannya
+    milik mereka sendiri.
     </p></li>
-
-    <li><p> <em> The activities emphasize a broad range of
-    mathematical thinking. </em> Rather than providing the traditional
-    cycle of Definition-Theorem-Proof, <em>Understanding Linear
-    Algebra</em> aims to develop an appreciation of ideas as arising
-    in response to a need that students perceive.  Working much as
-    research mathematicians do, students are asked to consider
-    examples that illustrate the importance of key concepts so that
-    definitions arise as natural labels used to identify these
-    concepts.  Again using examples as motivation, students are
-    asked to reason mathematically and explain general phenomena they
-    observe, which are then recorded as theorems and propositions.  It
-    is not, however, the intention of this book to develop students'
-    formal 
-    proof-writing abilities. </p></li>
-
-    <li><p> <em> There are frequent embedded Sage cells that help
-    develop students' computational proficiency. </em>  The impact
-    that linear algebra is having on our society is inextricably
-    tied to the phenomenal increase in computing power witnessed in
-    the last half-century.  Indeed, Carl Cowen, former president of
-    the Mathematical Association of America, has said, <q>No serious
-    application of linear algebra happens without a computer.</q>
-    This means that an understanding of linear algebra is
-    not complete without an understanding of how linear algebraic
-    ideas are deployed in a computational environment. </p></li>
-
-    <li><p> <em> The text aims to leverage geometric intuition to
-    enhance algebraic thinking. </em> In spite of the fact that it may
-    be difficult to visualize phenomena in thousands of dimensions,
-    many linear algebraic concepts may be effectively illustrated in
-    two or three dimensions and the resulting intuition
-    applied more generally.  Indeed, this useful interplay between
-    geometry and algebra illustrates another mysterious mathematical
-    connection between seemingly disparate areas. </p></li>
+    <li><p> <em> Aktivitas-aktivitas tersebut menekankan rentang pemikiran
+    matematis yang luas. </em> Alih-alih menyajikan siklus tradisional
+    Definisi–Teorema–Bukti, <em>Memahami Aljabar Linear</em> bertujuan
+    menumbuhkan apresiasi terhadap gagasan yang muncul sebagai tanggapan atas
+    kebutuhan yang dirasakan mahasiswa. Dengan meniru cara kerja matematikawan
+    peneliti, mahasiswa diminta menelaah contoh-contoh
+    yang memperlihatkan pentingnya konsep kunci sehingga definisi muncul
+    sebagai label alami untuk mengenali konsep-konsep tersebut. Kembali
+    menggunakan contoh sebagai motivasi, mahasiswa diminta bernalar secara
+    matematis dan menjelaskan gejala umum yang mereka amati, yang kemudian
+    dicatat sebagai teorema dan proposisi. Namun, buku ini tidak dimaksudkan
+    untuk mengembangkan kemampuan mahasiswa menulis bukti formal. </p></li>
+    <li><p> <em> Terdapat banyak sel Sage tertanam yang membantu mengembangkan
+    kecakapan komputasi mahasiswa. </em> Dampak aljabar linear terhadap
+    masyarakat kita terikat erat dengan peningkatan luar biasa pada daya
+    komputasi selama setengah abad terakhir. Bahkan, Carl Cowen, mantan
+    presiden Mathematical Association of America, mengatakan, <q>Tidak ada
+    penerapan aljabar linear yang serius tanpa komputer.</q> Artinya,
+    pemahaman aljabar linear belum lengkap tanpa memahami bagaimana
+    gagasan-gagasan aljabar linear diterapkan dalam lingkungan komputasi.
+    </p></li>
+    <li><p> <em> Teks ini bertujuan memanfaatkan intuisi geometris untuk
+    memperkuat cara berpikir aljabar. </em> Meskipun gejala dalam ribuan dimensi
+    mungkin sulit divisualisasikan, banyak konsep aljabar linear dapat
+    digambarkan secara efektif dalam dua atau tiga dimensi, lalu intuisi yang
+    dihasilkan diterapkan secara lebih umum. Bahkan, interaksi yang berguna
+    antara geometri dan aljabar ini menggambarkan satu lagi hubungan
+    matematis misterius di antara bidang-bidang yang tampak terpisah. </p></li>
   </ul>
-</p>
+  </p>
+  <p> Saya berharap <em>Memahami Aljabar Linear</em> berguna bagi Anda, baik
+  sebagai mahasiswa yang sedang mengikuti mata kuliah aljabar linear,
+  seseorang yang sekadar tertarik belajar mandiri, maupun pengajar yang
+  mencari gagasan untuk digunakan bersama mahasiswa. Saya akan sangat senang
+  menerima masukan Anda.
+  </p>
 
-<p> I hope that <em>Understanding Linear Algebra</em> is useful for
-you, whether you are a student taking a linear algebra class, someone
-just interested in self-study, or an instructor seeking out some ideas
-to use with your students.  I would be more than happy to hear your
-feedback.
-</p>
 
-    
   </preface>
 
-<!--  
+<!--
 </frontmatter>
 -->

@@ -4,8 +4,8 @@
     <grid at="grid"/>
     <axes at="axes" decorations="no"/>
   </coordinates>
-  <annotations text="An empty coordinate grid and axes for plotting">
-    <annotation ref="grid" text="A one by one coordinate grid"/>
-    <annotation ref="axes" text="A set of axes"/>
+  <annotations text="Kisi koordinat kosong beserta sumbu-sumbunya untuk menggambar grafik">
+    <annotation ref="grid" text="Kisi koordinat satu kali satu"/>
+    <annotation ref="axes" text="Sepasang sumbu koordinat"/>
   </annotations>
 </diagram>

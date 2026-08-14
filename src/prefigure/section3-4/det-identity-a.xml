@@ -15,14 +15,14 @@
     </vector>
   </coordinates>
 
-  <annotations text="The parallelogram formed by the columns of the identity matrix">
+  <annotations text="Jajar genjang yang dibentuk oleh kolom-kolom matriks identitas">
     <annotation ref="grid"
-                text="A one by one grid"/>
+                text="Kisi satu kali satu"/>
     <annotation ref="v1"
-                text="The vector v one, which is the first column of the identity matrix"/>
+                text="Vektor v satu, yaitu kolom pertama matriks identitas"/>
     <annotation ref="v2"
-                text="The vector v two, which is the second column of the identity matrix"/>
+                text="Vektor v dua, yaitu kolom kedua matriks identitas"/>
     <annotation ref="poly"
-                text="The parallelogram formed by these vectors is a one by one square"/>
+                text="Jajar genjang yang dibentuk oleh vektor-vektor ini adalah persegi satu kali satu"/>
   </annotations>
 </diagram>

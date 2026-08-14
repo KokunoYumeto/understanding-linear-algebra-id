@@ -24,25 +24,25 @@
            alignment="nw" offset="(-2,2)"><m>r</m></label>
   </coordinates>
 
-  <annotations text="Representing a point in polar coordinates">
-    <annotation ref="axes" text="The standard set of axes"/>
-    <annotation ref="p" text="The point a b"/>
+  <annotations text="Representasi sebuah titik dalam koordinat polar">
+    <annotation ref="axes" text="Sepasang sumbu koordinat standar"/>
+    <annotation ref="p" text="Titik dengan koordinat a dan b"/>
     <annotation ref="group"
-                text="The point defines a right triangle">
+                text="Titik tersebut membentuk sebuah segitiga siku-siku">
       <annotation ref="horiz"
-                  text="The horizontal side has length a">
+                  text="Sisi horizontal memiliki panjang a">
         <annotation ref="horiz-label"/>
       </annotation>
       <annotation ref="vert"
-                  text="The vertical side has length b">
+                  text="Sisi vertikal memiliki panjang b">
         <annotation ref="vert-label"/>
       </annotation>
       <annotation ref="hyp"
-                  text="The hypotenus has length r">
+                  text="Hipotenusa memiliki panjang r">
         <annotation ref="hyp-label"/>
       </annotation>
       <annotation ref="angle"
-                  text="The angle with the horizontal axis is theta"/>
+                  text="Sudut terhadap sumbu horizontal adalah teta"/>
     </annotation>
   </annotations>
 </diagram>

@@ -5,4 +5,9 @@
     <definition>__a(x) = x**2</definition>
     <graph at="graph" function="__a"/>
   </coordinates>
+
+  <annotations text="Grafik fungsi y sama dengan x kuadrat pada bidang koordinat">
+    <annotation ref="graph"
+                text="Parabola y sama dengan x kuadrat berpuncak di titik asal dan membuka ke atas"/>
+  </annotations>
 </diagram>

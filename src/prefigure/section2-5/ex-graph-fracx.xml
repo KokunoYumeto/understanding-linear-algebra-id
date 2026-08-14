@@ -3,6 +3,11 @@
   <coordinates bbox="(-4,-4,4,4)">
     <grid-axes xlabel="x" ylabel="y"/>
     <definition>__a(x) = -x/3.0</definition>
-    <graph function="__a"/>
+    <graph at="graph" function="__a"/>
   </coordinates>
+
+  <annotations text="Grafik fungsi y sama dengan negatif sepertiga x pada bidang koordinat">
+    <annotation ref="graph"
+                text="Garis y sama dengan negatif sepertiga x melalui titik asal dan memiliki gradien negatif sepertiga"/>
+  </annotations>
 </diagram>

@@ -17,8 +17,8 @@
     </transform>
   </coordinates>
 
-  <annotations text="We apply a shear to the character">
+  <annotations text="Transformasi geser diterapkan pada karakter">
     <annotation ref="char"
-                text="The sheared character"/>
+                text="Karakter hasil transformasi geser"/>
   </annotations>
 </diagram>

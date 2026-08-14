@@ -5,7 +5,7 @@
     <vector at="v" v="(-2,2)" stroke="blue"/>
   </coordinates>
 
-  <annotations text="We will next rotate the vector by 90 degrees">
-    <annotation ref="v" text="The rotated vector"/>
+  <annotations text="Vektor dua dua yang berpangkal di titik asal kemudian dirotasikan 90 derajat berlawanan arah jarum jam menjadi vektor negatif dua dua">
+    <annotation ref="v" text="Vektor hasil rotasi dari titik asal ke titik negatif dua dua"/>
   </annotations>
 </diagram>    

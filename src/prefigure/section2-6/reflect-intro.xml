@@ -10,10 +10,10 @@
     </vector>
   </coordinates>
 
-  <annotations text="A two dimensional vector x and its reflection in the horizontal axis">
+  <annotations text="Sebuah vektor dua dimensi x dan pencerminannya terhadap sumbu horizontal">
     <annotation ref="v"
-                text="The vector x"/>
+                text="Vektor x"/>
     <annotation ref="Tv"
-                text="The vector T of x, which is obtained by reflecting x in the horizontal axis."/>
+                text="Vektor T dari x, yang diperoleh dengan mencerminkan x terhadap sumbu horizontal."/>
   </annotations>
 </diagram>

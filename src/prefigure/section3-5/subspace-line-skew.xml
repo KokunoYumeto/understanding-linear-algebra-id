@@ -6,9 +6,9 @@
           stroke="blue" infinite="yes"/>
   </coordinates>
 
-  <annotations text="A line passing through zero one and two two">
+  <annotations text="Garis yang melalui titik dengan koordinat x sama dengan nol dan y sama dengan satu serta titik dengan koordinat x sama dengan dua dan y sama dengan dua">
     <annotation ref="line"
-                text="The line"/>
+                text="Garis tersebut"/>
   </annotations>
 </diagram>
                

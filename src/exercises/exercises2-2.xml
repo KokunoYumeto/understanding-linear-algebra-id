@@ -3,7 +3,7 @@
 <exercises xmlns:xi="http://www.w3.org/2001/XInclude">
   <exercise>
     <statement>
-      <p> Consider the system of linear equations
+      <p> Perhatikan sistem persamaan linear
       <md>
 	\begin{alignedat}{4}
 	x \amp {}+{} \amp 2y \amp {}-{} \amp z \amp {}={} \amp 1 \\
@@ -13,12 +13,12 @@
       </md>.
       <ol marker="a.">
 	<li><p>
-	  Find the matrix <m>A</m> and vector <m>\bvec</m> that expresses
-	  this linear system in the form <m>A\xvec=\bvec</m>.
+	  Tentukan matriks <m>A</m> dan vektor <m>\bvec</m> yang menyatakan
+	  sistem linear ini dalam bentuk <m>A\xvec=\bvec</m>.
 	</p></li>
 
 	<li><p>
-	  Give a description of the solution space to the equation
+	  Berikan deskripsi ruang solusi persamaan
 	  <m>A\xvec = \bvec</m>.</p>
 	  <sage>
 	    <input>
@@ -36,11 +36,11 @@
 	  3 \amp 2 \amp 2 \\
 	  -1 \amp 0 \amp 4 \\
 	  \end{array}\right]</m>
-	  and <m>\bvec=\threevec{1}{7}{-3}</m>.
+	  dan <m>\bvec=\threevec{1}{7}{-3}</m>.
 	</p></li>
 
 	<li><p>
-	  There is a unique solution <m>\xvec=\threevec{3}{-1}{0}</m>.
+	  Terdapat solusi tunggal <m>\xvec=\threevec{3}{-1}{0}</m>.
 	</p></li>
       </ol>
       </p>
@@ -53,11 +53,11 @@
 	  3 \amp 2 \amp 2 \\
 	  -1 \amp 0 \amp 4 \\
 	  \end{array}\right]</m>
-	  and <m>\bvec=\threevec{1}{7}{-3}</m>.
+	  dan <m>\bvec=\threevec{1}{7}{-3}</m>.
 	</p></li>
 
 	<li><p>
-	  We have
+	  Kita memperoleh
 	  <md>
 	    \left[\begin{array}{rrr|r}
 	    1 \amp 2 \amp -1 \amp 1 \\
@@ -71,7 +71,7 @@
 	    0 \amp 0 \amp 1 \amp 0
 	    \end{array}\right]
 	  </md>
-	  so there is a unique solution <m>\xvec=\threevec{3}{-1}{0}</m>. 
+	  sehingga terdapat solusi tunggal <m>\xvec=\threevec{3}{-1}{0}</m>.
 	</p></li>
       </ol>
       </p>
@@ -82,21 +82,21 @@
 
   <exercise>
     <statement>
-      <p> Suppose that <m>A</m> is a <m>135\times2201</m> matrix,
-      and that <m>\xvec</m> is a vector.  If
-      <m>A\xvec</m> is defined, what is the dimension of <m>\xvec</m>?
-      What is the dimension of <m>A\xvec</m>?
+      <p> Misalkan <m>A</m> adalah matriks <m>135\times2201</m>,
+	  dan <m>\xvec</m> adalah sebuah vektor. Jika
+	  <m>A\xvec</m> terdefinisi, berapakah dimensi <m>\xvec</m>?
+	  Berapakah dimensi <m>A\xvec</m>?
       </p>
     </statement>
 
     <answer>
       <p>
-      <m>\xvec\in\real^{2201}</m> and <m>A\xvec\in\real^{135}</m>.
+      <m>\xvec\in\real^{2201}</m> dan <m>A\xvec\in\real^{135}</m>.
       </p>
     </answer>
     <solution>
-      <p> If <m>A\xvec</m> is defined, then
-      <m>\xvec\in\real^{2201}</m> and <m>A\xvec\in\real^{135}</m>.
+      <p> Jika <m>A\xvec</m> terdefinisi, maka
+      <m>\xvec\in\real^{2201}</m> dan <m>A\xvec\in\real^{135}</m>.
       </p>
     </solution>
 
@@ -105,28 +105,28 @@
 
   <exercise>
     <statement>
-      <p>Suppose that <m> A </m> is a <m>3\times2</m> matrix
-      whose columns are <m>\vvec_1</m> and <m>\vvec_2</m>;  that is,
+      <p>Misalkan <m> A </m> adalah matriks <m>3\times2</m>
+	  yang kolom-kolomnya adalah <m>\vvec_1</m> dan <m>\vvec_2</m>; yaitu,
       <md> A = \left[\begin{array}{rr} \vvec_1 \amp \vvec_2
       \end{array}
       \right]
       </md>.
       <ol marker="a.">
-	<li> <p> What is the dimension of the vectors <m>\vvec_1</m>
-	and <m>\vvec_2</m>? </p></li>
+	<li> <p> Berapakah dimensi vektor <m>\vvec_1</m>
+	dan <m>\vvec_2</m>? </p></li>
 
-	<li> <p> What is the product <m>A\twovec{1}{0}</m> in terms of
-	<m>\vvec_1</m> and <m>\vvec_2</m>?  What is
-	the product <m>A\twovec{0}{1}</m>? What is
-	the product <m>A\twovec{2}{3}</m>? </p></li>
+	<li> <p> Nyatakan hasil kali <m>A\twovec{1}{0}</m> sebagai
+	kombinasi linear dari <m>\vvec_1</m> dan <m>\vvec_2</m>. Berapakah
+	hasil kali <m>A\twovec{0}{1}</m>? Berapakah
+	hasil kali <m>A\twovec{2}{3}</m>? </p></li>
 
-	<li> <p> If we know that
+	<li> <p> Jika diketahui bahwa
 	<md>
 	  A\twovec{1}{0} = \threevec{3}{-2}{1},~~~
 	  A\twovec{0}{1} =
 	  \threevec{0}{3}{2},
 	  </md>
-	  what is the matrix <m>A</m>?
+	  tentukan matriks <m>A</m>.
 	</p></li>
       </ol>
       </p>
@@ -134,14 +134,14 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> Both <m>\vvec_1</m> and <m>\vvec_2</m> are
-	three-dimensional.
+	<li><p> <m>\vvec_1</m> dan <m>\vvec_2</m> keduanya
+	berdimensi tiga.
 	</p></li>
 
 	<li><p>
-	  <m>A\twovec{1}{0} = \vvec_1</m> and
-	  <m>A\twovec{0}{1} = \vvec_2</m>.  Also,
-	  <m>A\twovec{2}{3} = 2\vvec_1+3\vvec_3</m>.
+	  <m>A\twovec{1}{0} = \vvec_1</m> dan
+	  <m>A\twovec{0}{1} = \vvec_2</m>. Selain itu,
+	  <m>A\twovec{2}{3} = 2\vvec_1+3\vvec_2</m>.
 	</p></li>
 
 	<li><p>
@@ -156,14 +156,14 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Both <m>\vvec_1</m> and <m>\vvec_2</m> are
-	three-dimensional.
+	<li><p> <m>\vvec_1</m> dan <m>\vvec_2</m> keduanya
+	berdimensi tiga.
 	</p></li>
 
 	<li><p>
-	  <m>A\twovec{1}{0} = \vvec_1</m> and 
-	  <m>A\twovec{0}{1} = \vvec_2</m>.  Also,
-	  <m>A\twovec{2}{3} = 2\vvec_1+3\vvec_3</m>.
+	  <m>A\twovec{1}{0} = \vvec_1</m> dan
+	  <m>A\twovec{0}{1} = \vvec_2</m>. Selain itu,
+	  <m>A\twovec{2}{3} = 2\vvec_1+3\vvec_2</m>.
 	</p></li>
 
 	<li><p>
@@ -182,24 +182,24 @@
   
   <exercise>
     <statement>
-      <p> Suppose that the matrix <m>A = \left[\begin{array}{rr}
+      <p> Misalkan matriks <m>A = \left[\begin{array}{rr}
 	\vvec_1 \amp \vvec_2
 	\end{array}\right]
       </m>
-      where <m>\vvec_1</m> and <m>\vvec_2</m> are shown in <xref
+      dengan <m>\vvec_1</m> dan <m>\vvec_2</m> ditampilkan pada <xref
       ref="ex-eq-graphical"/>.  
       </p>
 
       <figure xml:id="ex-eq-graphical">
-	<caption> Two vectors <m>\vvec_1</m> and <m>\vvec_2</m> that
-	form the columns of the matrix <m>A</m>. 
+	<caption> Dua vektor <m>\vvec_1</m> dan <m>\vvec_2</m> yang
+	membentuk kolom-kolom matriks <m>A</m>.
 	</caption>
 	<image width="60%">
-          <shortdescription>Two vectors v one and v two and their linear combinations</shortdescription>
+          <shortdescription>Dua vektor v satu dan v dua beserta kombinasi linearnya</shortdescription>
           <description>
-            <p>Two vectors <m>\vvec_1</m> and <m>\vvec_2</m> that
-	    form the columns of the matrix <m>A</m> along with a grid
-            representing their linear combinations and a third vector
+            <p>Dua vektor <m>\vvec_1</m> dan <m>\vvec_2</m> yang
+	    membentuk kolom-kolom matriks <m>A</m>, beserta kisi yang
+            merepresentasikan kombinasi linearnya dan sebuah vektor ketiga
             <m>\bvec</m>.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
@@ -211,17 +211,17 @@
 
       <p>
       <ol marker="a.">
-	<li><p> What is the shape of the matrix <m>A</m>? </p></li>
-	<li><p> On <xref ref="ex-eq-graphical"/>, indicate the vectors
+	<li><p> Berapakah ukuran matriks <m>A</m>? </p></li>
+	<li><p> Pada <xref ref="ex-eq-graphical"/>, tunjukkan vektor-vektor
 	<md>
 	  A\twovec{1}{0}, ~~~A\twovec{2}{3}, ~~~A\twovec{0}{-3}
 	</md>.
 	</p> </li>
 
-	<li> <p> Find all vectors <m>\xvec</m> such that
+	<li> <p> Tentukan semua vektor <m>\xvec</m> sedemikian sehingga
 	<m>A\xvec=\bvec</m>. </p></li>
 
-	<li> <p> Find all vectors <m>\xvec</m> such that <m>A\xvec =
+	<li> <p> Tentukan semua vektor <m>\xvec</m> sedemikian sehingga <m>A\xvec =
 	\zerovec</m>. </p></li>
       </ol> 
       </p>
@@ -229,13 +229,22 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> <m>A</m> is a <m>2\times2</m> matrix.
+	<li><p> <m>A</m> adalah matriks <m>2\times2</m>.
 	</p></li>
 
-	<li><p> We have</p>
+	<li><p> Kita memperoleh</p>
 	<figure>
-          <caption>The matrix-vector products</caption>
+          <caption>Hasil kali matriks-vektor</caption>
 	  <image width="50%">
+            <shortdescription>Hasil kali matriks-vektor pada kisi kombinasi linear</shortdescription>
+            <description>
+              <p>Kisi kombinasi linear yang dibentuk oleh kolom-kolom
+              <m>\vvec_1</m> dan <m>\vvec_2</m> dari <m>A</m>, dengan
+              vektor-vektor <m>A\twovec{1}{0}=\vvec_1</m>,
+              <m>A\twovec{2}{3}=2\vvec_1+3\vvec_2</m>,
+              <m>A\twovec{0}{-3}=-3\vvec_2</m>, dan
+              <m>\bvec=-3\vvec_1-3\vvec_2</m>.</p>
+            </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-matrix-cols-sol-2-2-b">
               <xi:include href="prefigure/ex-matrix-cols-sol-2-2.xml"/>
@@ -245,23 +254,32 @@
 	</li>
 
 	<li><p>
-	  There is a unique vector <m>\xvec=\twovec{-3}{-3}</m>.
+	  Terdapat tepat satu vektor <m>\xvec=\twovec{-3}{-3}</m>.
 	</p></li>
 
 	<li><p>
-	  There is a unique vector <m>\xvec=\twovec{0}{0}</m>.
+	  Terdapat tepat satu vektor <m>\xvec=\twovec{0}{0}</m>.
 	</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> <m>A</m> is a <m>2\times2</m> matrix.
+	<li><p> <m>A</m> adalah matriks <m>2\times2</m>.
 	</p></li>
 	
-	<li><p> We have</p>
+	<li><p> Kita memperoleh</p>
 	<figure>
-          <caption>The matrix-vector products</caption>
+          <caption>Hasil kali matriks-vektor</caption>
 	  <image width="50%">
+            <shortdescription>Hasil kali matriks-vektor pada kisi kombinasi linear</shortdescription>
+            <description>
+              <p>Kisi kombinasi linear yang dibentuk oleh kolom-kolom
+              <m>\vvec_1</m> dan <m>\vvec_2</m> dari <m>A</m>, dengan
+              vektor-vektor <m>A\twovec{1}{0}=\vvec_1</m>,
+              <m>A\twovec{2}{3}=2\vvec_1+3\vvec_2</m>,
+              <m>A\twovec{0}{-3}=-3\vvec_2</m>, dan
+              <m>\bvec=-3\vvec_1-3\vvec_2</m>.</p>
+            </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-ex-matrix-cols-sol-2-2-a">
               <xi:include href="prefigure/ex-matrix-cols-sol-2-2.xml"/>
@@ -271,11 +289,11 @@
 	</li>
 
 	<li><p>
-	  There is a unique vector <m>\xvec=\twovec{-3}{-3}</m>.
+	  Terdapat tepat satu vektor <m>\xvec=\twovec{-3}{-3}</m>.
 	</p></li>
 
 	<li><p>
-	  There is a unique vector <m>\xvec=\twovec{0}{0}</m>.
+	  Terdapat tepat satu vektor <m>\xvec=\twovec{0}{0}</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -285,7 +303,7 @@
 
   <exercise>
     <statement>
-      <p> Suppose that
+      <p> Misalkan
       <md> A=\left[\begin{array}{rrr}
       1 \amp 0 \amp 2 \\
       2 \amp 2 \amp 2 \\
@@ -293,11 +311,11 @@
       \end{array}\right]
       </md>.
       <ol marker="a.">
-	<li><p> Describe the solution space to the equation <m>A\xvec
+	<li><p> Deskripsikan ruang solusi persamaan <m>A\xvec
 	= \zerovec</m>.</p></li>
 
-	<li><p> Find a <m>3\times2</m> matrix <m>B</m> with no zero
-	entries such that <m>AB = 0</m>. </p></li>
+	<li><p> Tentukan matriks <m>3\times2</m> <m>B</m> yang tidak memiliki
+	entri nol sedemikian sehingga <m>AB = 0</m>. </p></li>
       </ol>
       </p>
     </statement>
@@ -311,7 +329,7 @@
 	</p></li>
 
 	<li><p>
-	  There are many possibilities.  For instance,
+	  Terdapat banyak kemungkinan. Sebagai contoh,
 	  <m>
 	    B = \left[\begin{array}{rr}
 	    -2 \amp 2 \\
@@ -324,7 +342,7 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We construct the augmented matrix
+	<li><p> Kita membentuk matriks diperbesar
 	<md>
 	  \left[\begin{array}{rrr|r}
 	  1 \amp 0 \amp 2 \amp 0 \\
@@ -338,15 +356,15 @@
 	  0 \amp 0 \amp 0 \amp 0
 	  \end{array}\right]\text{,}
 	</md>
-	which shows that
+	yang menunjukkan bahwa
 	<md>
 	  \xvec=\threevec{-2x_3}{x_3}{x_3} = x_3\threevec{-2}{1}{1}\text{.}
 	</md>
 	</p></li>
 
 	<li><p>
-	  We form <m>B</m> by choosing two vectors in the solution
-	  space to <m>A\xvec=\zerovec</m>.  For instance,
+	  Kita membentuk <m>B</m> dengan memilih dua vektor dalam ruang
+	  solusi <m>A\xvec=\zerovec</m>. Sebagai contoh,
 	  <m>
 	    B = \left[\begin{array}{rr}
 	    -2 \amp 2 \\
@@ -363,7 +381,7 @@
 
   <exercise>
     <statement>
-      <p> Consider the matrix
+      <p> Perhatikan matriks
       <md>
 	A=\left[\begin{array}{rrrr}
 	1 \amp 2 \amp -4 \amp -4 \\
@@ -372,13 +390,13 @@
 	\end{array}\right]
       </md>.
       <ol marker="a.">
-	<li> <p> Find the product <m>A\xvec</m> where
+	<li> <p> Tentukan hasil kali <m>A\xvec</m> dengan
 	<md>
 	  \xvec = \fourvec{1}{-2}{0}{2}
 	</md>. </p></li>
 
-	<li> <p> Give a description of the vectors <m>\xvec</m> such
-	that
+	<li> <p> Berikan deskripsi vektor-vektor <m>\xvec</m> sedemikian
+	sehingga
 	<md>
 	  A\xvec = \threevec{-1}{15}{17}
 	</md>.</p>
@@ -388,14 +406,14 @@
 	</sage>
 	</li>
 
-	<li> <p> Find the reduced row echelon form of <m>A</m> and
-	identify the pivot positions. </p></li>
+	<li> <p> Tentukan bentuk eselon baris tereduksi dari <m>A</m> dan
+	identifikasi posisi-posisi pivotnya. </p></li>
 
-	<li> <p> Can you find a vector <m>\bvec</m> such that
-	<m>A\xvec=\bvec</m> is inconsistent? </p></li>
+	<li> <p> Dapatkah Anda menentukan vektor <m>\bvec</m> sedemikian sehingga
+	<m>A\xvec=\bvec</m> tidak konsisten? </p></li>
 
-	<li> <p> For a general 3-dimensional vector <m>\bvec</m>, what
-	can you say about the solution space of the equation
+	<li> <p> Untuk sembarang vektor berdimensi tiga <m>\bvec</m>, apa
+	yang dapat Anda katakan tentang ruang solusi persamaan
 	<m>A\xvec = \bvec</m>?
 	</p></li>
       </ol></p>
@@ -413,7 +431,7 @@
 	</p></li>
 
 	<li><p>
-	  We see that
+	  Kita melihat bahwa
 	  <m>A \sim \left[\begin{array}{rrrr}
 	    {\mathbf 1} \amp 0 \amp 0 \amp 2 \\
 	    0 \amp {\mathbf 1} \amp 0 \amp -1 \\
@@ -423,12 +441,12 @@
 	</p></li>
 
 	<li><p>
-	  No
+	  Tidak
 	</p></li>
 
 	<li><p>
-	  The solution space will form a line in
-	  <m>\real^4</m>, as in part b.
+	  Ruang solusinya akan membentuk garis dalam
+	  <m>\real^4</m>, seperti pada bagian b.
 	</p></li>
 
       </ol></p>
@@ -440,7 +458,7 @@
 	</p></li>
 
 	<li><p>
-	  We consider the augmented matrix
+	  Kita meninjau matriks diperbesar
 	  <md>
 	    \left[\begin{array}{rrrr|r}
 	    1 \amp 2 \amp -4 \amp -4 \amp -1 \\
@@ -454,13 +472,13 @@
 	    0 \amp 0 \amp 1 \amp 1 \amp 2
 	    \end{array}\right]
 	  </md>
-	  so that
+	  sehingga
 	  <m>\xvec=\fourvec{9-2x_4}{-1+x_4}{2-x_4}{x_4}
 	  =\fourvec{9}{-1}{2}{0}+x_4\fourvec{-2}{1}{-1}{1}</m>.
 	</p></li>
 
 	<li><p>
-	  We see that
+	  Kita melihat bahwa
 	  <m>A \sim \left[\begin{array}{rrrr}
 	    {\mathbf 1} \amp 0 \amp 0 \amp 2 \\
 	    0 \amp {\mathbf 1} \amp 0 \amp -1 \\
@@ -470,17 +488,17 @@
 	</p></li>
 
 	<li><p>
-	  There is no vector <m>\bvec</m> such that
-	  <m>A\xvec=\bvec</m> is inconsistent because the augmented
-	  matrix <m>\left[\begin{array}{r|r} A \amp \bvec
-	  \end{array}\right]</m> cannot have a pivot position in the
-	  rightmost column.
+	  Tidak terdapat vektor <m>\bvec</m> sedemikian sehingga
+	  <m>A\xvec=\bvec</m> tidak konsisten karena matriks diperbesar
+	  <m>\left[\begin{array}{r|r} A \amp \bvec
+	  \end{array}\right]</m> tidak mungkin memiliki posisi pivot pada
+	  kolom paling kanan.
 	</p></li>
 
-	<li><p> The coefficient matrix <m>\left[\begin{array}{r|r} A
-	\amp \bvec \end{array}\right]</m> will have exactly one column
-	without a pivot position.  Therefore, the solution space will
-	form a line in <m>\real^4</m>, as in part b.  </p></li>
+	<li><p> Matriks koefisien <m>A</m> memiliki tepat satu kolom
+	tanpa posisi pivot. Karena persamaan matriks tersebut konsisten untuk
+	setiap vektor ruas kanan berdimensi tiga, ruang solusinya membentuk garis dalam
+	<m>\real^4</m>, seperti pada bagian b. </p></li>
 
       </ol></p>
     </solution>
@@ -490,13 +508,13 @@
 
   <exercise>
     <statement>
-      <p> The operations that we perform in Gaussian elimination can
-      be accomplished using matrix multiplication.  This observation
-      is the basis of an important technique that we will investigate
-      in a subsequent chapter.
+      <p> Operasi-operasi yang kita lakukan dalam eliminasi Gauss dapat
+	  dilaksanakan dengan menggunakan perkalian matriks. Pengamatan ini
+	  menjadi dasar suatu teknik penting yang akan kita pelajari
+	  dalam bab berikutnya.
       </p>
 
-      <p> Let's consider the matrix
+      <p> Mari kita perhatikan matriks
       <md>
 	A = \left[\begin{array}{rrr}
 	1 \amp 2 \amp -1 \\
@@ -506,47 +524,47 @@
       </md>.
 
       <ol marker="a.">
-	<li><p> Suppose that
+	<li><p> Misalkan
 	<md>S = \left[\begin{array}{rrr}
 	1 \amp 0 \amp 0 \\
 	0 \amp 7 \amp 0 \\
 	0 \amp 0 \amp 1 \\
 	\end{array}\right]
 	</md>.
-	Verify that <m>SA</m> is the matrix that results when the
-	second row of <m>A</m> is scaled by a factor of 7.  What
-	matrix <m>S</m> would scale the third row by -3?</p></li>
+	Verifikasi bahwa <m>SA</m> adalah matriks yang dihasilkan ketika
+	baris kedua <m>A</m> diskalakan dengan faktor 7. Matriks
+	<m>S</m> manakah yang akan menskalakan baris ketiga dengan faktor -3?</p></li>
 
-	<li><p> Suppose that
+	<li><p> Misalkan
 	<md>P = \left[\begin{array}{rrr}
 	0 \amp 1 \amp 0 \\
 	1 \amp 0 \amp 0 \\
 	0 \amp 0 \amp 1 \\
 	\end{array}\right]
 	</md>.
-	Verify that <m>PA</m> is the matrix that results from
-	interchanging the first and second rows.  What matrix <m>P</m>
-	would interchange the first and third rows? </p></li>
+	Verifikasi bahwa <m>PA</m> adalah matriks yang dihasilkan dengan
+	mempertukarkan baris pertama dan kedua. Matriks <m>P</m> manakah yang
+	akan mempertukarkan baris pertama dan ketiga? </p></li>
 
-	<li><p> Suppose that
+	<li><p> Misalkan
 	<md>L_1 = \left[\begin{array}{rrr}
 	1 \amp 0 \amp 0 \\
 	-2 \amp 1 \amp 0 \\
 	0 \amp 0 \amp 1 \\
 	\end{array}\right]
 	</md>.
-	Verify that <m>L_1A</m> is the matrix that results from
-	multiplying the first row of <m>A</m> by <m>-2</m> and adding
-	it to the second row.  What matrix <m>L_2</m> would multiply
-	the first row by 3 and add it to the third row? </p></li>
+	Verifikasi bahwa <m>L_1A</m> adalah matriks yang dihasilkan dengan
+	mengalikan baris pertama <m>A</m> dengan <m>-2</m> dan menambahkannya
+	ke baris kedua. Matriks <m>L_2</m> manakah yang akan mengalikan
+	baris pertama dengan 3 dan menambahkannya ke baris ketiga? </p></li>
 
-	<li><p> When we performed Gaussian elimination, our first goal
-	was to perform row operations that brought the matrix into a
-	triangular form.  For our matrix <m>A</m>, find the row
-	operations needed to find a row equivalent matrix <m>U</m> in
-	triangular form.  By expressing these row operations in terms
-	of matrix multiplication, find a
-	matrix <m>L</m> such that <m>LA = U</m>.</p>
+	<li><p> Ketika melakukan eliminasi Gauss, tujuan pertama kita
+	adalah melakukan operasi baris yang membawa matriks ke bentuk
+	segitiga. Untuk matriks <m>A</m>, tentukan operasi-operasi baris
+	yang diperlukan untuk memperoleh matriks ekuivalen baris <m>U</m>
+	dalam bentuk segitiga. Dengan menyatakan
+	operasi-operasi baris ini dalam perkalian matriks, tentukan
+	matriks <m>L</m> sedemikian sehingga <m>LA = U</m>.</p>
 
 	<sage>
 	  <input>
@@ -560,7 +578,7 @@
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	  To scale the third row by <m>-3</m>, we would use the matrix
+	  Untuk menskalakan baris ketiga dengan faktor <m>-3</m>, kita menggunakan matriks
 	  <m>S=
 	  \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
@@ -571,7 +589,7 @@
 	</p></li>
 
 	<li><p>
-	  To interchange the first and third rows, we would use
+	  Untuk mempertukarkan baris pertama dan ketiga, kita menggunakan
 	  <m>P=
 	  \left[\begin{array}{rrr}
 	  0 \amp 0 \amp 1 \\
@@ -582,8 +600,8 @@
 	</p></li>
 
 	<li><p>
-	  To multiply the first row by 3 and add to the third row, we
-	  would use
+	  Untuk mengalikan baris pertama dengan 3 dan menambahkannya ke baris
+	  ketiga, kita menggunakan
 	  <m>L_2=
 	  \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
@@ -607,7 +625,7 @@
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  We compute that
+	  Kita menghitung bahwa
 	  <md>
 	    SA =
 	    \left[\begin{array}{rrr}
@@ -627,7 +645,7 @@
 	    -3 \amp 2 \amp 3 \\
 	    \end{array}\right]\text{.}
 	  </md>
-	  To scale the third row by <m>-3</m>, we would use the matrix
+	  Untuk menskalakan baris ketiga dengan faktor <m>-3</m>, kita menggunakan matriks
 	  <m>S=
 	  \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
@@ -638,7 +656,7 @@
 	</p></li>
 
 	<li><p>
-	  We compute that
+	  Kita menghitung bahwa
 	  <md>
 	    PA =
 	    \left[\begin{array}{rrr}
@@ -658,7 +676,7 @@
 	    -3 \amp 2 \amp 3 \\
 	    \end{array}\right]\text{.}
 	  </md>
-	  To interchange the first and third rows, we would use
+	  Untuk mempertukarkan baris pertama dan ketiga, kita menggunakan
 	  <m>P=
 	  \left[\begin{array}{rrr}
 	  0 \amp 0 \amp 1 \\
@@ -669,7 +687,7 @@
 	</p></li>
 
 	<li><p>
-	  We compute that
+	  Kita menghitung bahwa
 	  <md>L_1A =
 	  \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
@@ -688,8 +706,8 @@
 	  -3 \amp 2 \amp 3 \\
 	  \end{array}\right]\text{.}
 	  </md>
-	  To multiply the first row by 3 and add to the third row, we
-	  would use
+	  Untuk mengalikan baris pertama dengan 3 dan menambahkannya ke baris
+	  ketiga, kita menggunakan
 	  <m>L_2=
 	  \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
@@ -700,8 +718,8 @@
 	</p></li>
 
 	<li><p>
-	  Keeping track of the operations we perform in Gaussian
-	  elimination, we define
+	  Dengan mencatat operasi-operasi yang dilakukan dalam eliminasi
+	  Gauss, kita definisikan
 	  <md>
 	    \begin{array}{cc}
 	    L_1=
@@ -726,12 +744,12 @@
 	    \end{array}\right]\text{.}
 	    \end{array}
 	  </md>
-	  Then <m>L_3L_2L_1A = \left[\begin{array}{rrr}
+	  Selanjutnya, <m>L_3L_2L_1A = \left[\begin{array}{rrr}
 	  1 \amp 2 \amp -1 \\
 	  0 \amp -4 \amp 4 \\
 	  0 \amp 0 \amp 8 \\
 	  \end{array}\right]
-	  </m>.  So <m>L=L_3L_2L_1 =
+	  </m>. Jadi, <m>L=L_3L_2L_1 =
 	  \left[\begin{array}{rrr}
 	  1 \amp 0 \amp 0 \\
 	  -2 \amp 1 \amp 0 \\
@@ -747,10 +765,10 @@
 	
   <exercise>
     <statement>
-      <p> In this exercise, you will construct the <em>inverse</em> of a
-      matrix, a subject that we will investigate more fully in the
-      next chapter.
-      Suppose that <m>A</m> is the <m>2\times2</m> matrix:
+      <p> Dalam latihan ini, Anda akan membentuk <em>invers</em> suatu
+	  matriks, topik yang akan kita pelajari lebih mendalam dalam
+	  bab berikutnya.
+	  Misalkan <m>A</m> adalah matriks <m>2\times2</m>:
       <md>
 	A = \left[\begin{array}{rr}
 	3 \amp -2 \\
@@ -759,9 +777,9 @@
       </md>.
       <ol marker="a.">
 	<li><p> 
-	  Find the vectors <m>\bvec_1</m> and <m>\bvec_2</m> such that
-	  the matrix <m>B=\left[\begin{array}{rr} \bvec_1 \amp \bvec_2
-	  \end{array}\right]</m> satisfies
+	  Tentukan vektor <m>\bvec_1</m> dan <m>\bvec_2</m> sedemikian sehingga
+	  matriks <m>B=\left[\begin{array}{rr} \bvec_1 \amp \bvec_2
+	  \end{array}\right]</m> memenuhi
 	  <md>
 	    AB = I =
 	    \left[\begin{array}{rr}
@@ -775,21 +793,21 @@
 	  </sage>
 	</li>
 
-	<li><p> In general, it is not true that <m>AB = BA</m>.  Check
-	that it is true, however, for the specific <m>A</m> and
-	<m>B</m> that appear in this problem.</p>
+	<li><p> Secara umum, <m>AB = BA</m> tidak selalu berlaku. Namun,
+	periksalah bahwa kesamaan tersebut berlaku untuk <m>A</m> dan
+	<m>B</m> tertentu yang muncul dalam soal ini.</p>
 	  <sage>
 	    <input>
 	    </input>
 	  </sage>
 	</li>
 
-	<li><p> Suppose that <m>\xvec = \twovec{x_1}{x_2}</m>.  What
-	do you find when you evaluate <m>I\xvec</m>? </p></li>
+	<li><p> Misalkan <m>\xvec = \twovec{x_1}{x_2}</m>. Apa
+	yang Anda peroleh ketika menghitung <m>I\xvec</m>? </p></li>
 
-	<li><p> Suppose that we want to solve the equation <m>A\xvec =
-	\bvec</m>.  We know how to do this using Gaussian elimination;
-	let's use our matrix <m>B</m> to find a different way:
+	<li><p> Misalkan kita ingin menyelesaikan persamaan <m>A\xvec =
+	\bvec</m>. Kita sudah mengetahui cara menyelesaikannya dengan eliminasi
+	Gauss; sekarang mari gunakan matriks <m>B</m> untuk menemukan cara lain:
 	<md>
 	  \begin{aligned}
 	  A\xvec \amp {}={} \bvec \\
@@ -799,13 +817,13 @@
 	  \xvec \amp {}={} B\bvec \\
 	  \end{aligned}
 	</md>.
-	In other words, the solution to the equation
-	<m>A\xvec=\bvec</m> is <m>\xvec = B\bvec</m>. </p>
+	Dengan kata lain, solusi persamaan
+	<m>A\xvec=\bvec</m> adalah <m>\xvec = B\bvec</m>. </p>
 
-	<p> Consider the equation <m>A\xvec = \twovec{5}{-2}</m>.
-	Find the solution in two different ways, first using Gaussian
-	elimination and then as <m>\xvec = B\bvec</m>, and verify that
-	you have found the same result.</p>
+	<p> Perhatikan persamaan <m>A\xvec = \twovec{5}{-2}</m>.
+	Tentukan solusinya dengan dua cara berbeda, pertama menggunakan eliminasi
+	Gauss dan kemudian dengan menggunakan <m>\xvec = B\bvec</m>, lalu verifikasi bahwa
+	kedua cara tersebut memberikan hasil yang sama.</p>
 	<sage>
 	  <input>
 	  </input>
@@ -827,7 +845,7 @@
 	  </m>
 	</p></li>
 
-	<li><p> It is true, in this case, that <m>AB=BA=I</m>.
+	<li><p> Dalam kasus ini, memang berlaku <m>AB=BA=I</m>.
 	</p></li>
 
 	<li><p>
@@ -843,12 +861,12 @@
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  We find <m>\bvec_1</m> and <m>\bvec_2</m> by solving the
-	  equations
+	  Kita menentukan <m>\bvec_1</m> dan <m>\bvec_2</m> dengan menyelesaikan
+	  persamaan-persamaan
 	  <md>
 	    A\bvec_1=\twovec{1}{0}, A\bvec_2=\twovec{0}{1}\text{.}
 	  </md>
-	  This gives
+	  Hasilnya adalah
 	  <md>
 	    B = \left[
 	    \begin{array}{rr}
@@ -858,17 +876,17 @@
 	  </md>
 	</p></li>
 
-	<li><p> It is true, in this case, that <m>AB=BA=I</m>.
+	<li><p> Dalam kasus ini, memang berlaku <m>AB=BA=I</m>.
 	</p></li>
 
 	<li><p>
-	  We have seen that <m>I\xvec = \xvec</m>.
+	  Kita telah melihat bahwa <m>I\xvec = \xvec</m>.
 	</p></li>
 
 	<li><p>
-	  If <m>\bvec=\twovec{5}{-2}</m>, then
-	  <m>\xvec=B\bvec=\twovec{-1}{-4}</m> is the solution to the
-	  equation
+	  Jika <m>\bvec=\twovec{5}{-2}</m>, maka
+	  <m>\xvec=B\bvec=\twovec{-1}{-4}</m> adalah solusi
+	  persamaan
 	  <m>A\xvec=\bvec</m>.
 	</p></li>
 
@@ -880,83 +898,83 @@
   
   <exercise>
     <statement>
-      <p> Determine whether the following statements are true or false
-      and provide a justification for your response.
+      <p> Tentukan apakah pernyataan-pernyataan berikut benar atau salah,
+	  dan berikan alasan untuk jawaban Anda.
       <ol marker="a.">
 	<li><p>
-	  If <m>A\xvec</m> is defined, then the number of components
-	  of <m>\xvec</m> equals the number of rows of <m>A</m>.
+	  Jika <m>A\xvec</m> terdefinisi, maka jumlah komponen
+	  <m>\xvec</m> sama dengan jumlah baris <m>A</m>.
 	</p></li>
 
 	<li><p>
-	  The solution space to the equation <m>A\xvec = \bvec</m> is
-	  equivalent to the solution space to the linear system whose
-	  augmented matrix is <m>\left[\begin{array}{r|r} A \amp \bvec
+	  Ruang solusi persamaan <m>A\xvec = \bvec</m>
+	  ekuivalen dengan ruang solusi sistem linear yang matriks
+	  diperbesarnya adalah <m>\left[\begin{array}{r|r} A \amp \bvec
 	  \end{array}\right]</m>.
 	</p></li>
 
 	<li><p>
-	  If a linear system of equations has 8 equations and 5
-	  unknowns, then the shape of the matrix <m>A</m> in the
-	  corresponding equation <m>A\xvec = \bvec</m> is
+	  Jika suatu sistem persamaan linear memiliki 8 persamaan dan 5
+	  peubah tak diketahui, maka ukuran matriks <m>A</m> dalam persamaan
+	  <m>A\xvec = \bvec</m> yang bersesuaian adalah
 	  <m>5\times8</m>.
 	</p></li>
 
 	<li><p>
-	  If <m>A</m> has a pivot position in every row, then every equation
-	  <m>A\xvec = \bvec</m> is consistent.
+	  Jika <m>A</m> memiliki posisi pivot pada setiap baris, maka setiap persamaan
+	  <m>A\xvec = \bvec</m> konsisten.
 	</p></li>
 
 	<li><p>
-	  If <m>A</m> is a <m>9\times5</m> matrix, then <m>A\xvec=\bvec</m>
-	  is inconsistent for some vector <m>\bvec</m>.
+	  Jika <m>A</m> adalah matriks <m>9\times5</m>, maka <m>A\xvec=\bvec</m>
+	  tidak konsisten untuk beberapa vektor <m>\bvec</m>.
 	</p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> False</p></li>
-	<li><p> True </p></li>
-	<li><p> False</p></li>
-	<li><p> True</p></li>
-	<li><p> True</p></li>
+	<li><p> Salah</p></li>
+	<li><p> Benar </p></li>
+	<li><p> Salah</p></li>
+	<li><p> Benar</p></li>
+	<li><p> Benar</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
 	<li><p>
-	  False, the number of components of <m>\xvec</m> equals the
-	  number of columns of <m>A</m>.
+	  Salah, jumlah komponen <m>\xvec</m> sama dengan
+	  jumlah kolom <m>A</m>.
 	</p></li>
 
 	<li><p>
-	  True.  This is a result of <xref
+	  Benar. Ini merupakan akibat dari <xref
 	  ref="prop-matrix-eq-solution" />.
 	</p></li>
 
 	<li><p>
-	  False.  The shape of <m>A</m> is <m>8\times5</m>.
+	  Salah. Ukuran <m>A</m> adalah <m>8\times5</m>.
 	</p></li>
 
 	<li><p>
-	  True, because the augmented matrix
+	  Benar, karena matriks diperbesar
 	  <m>\left[\begin{array}{r|r}
 	  A \amp \bvec
 	  \end{array}\right]
 	  </m>
-	  cannot have a pivot position in the rightmost column.
+	  tidak mungkin memiliki posisi pivot pada kolom paling kanan.
 	</p></li>
 
 	<li><p>
-	  True.  Because there is not a pivot position in every row of
-	  <m>A</m>, the augmented matrix 
+	  Benar. Karena tidak terdapat posisi pivot pada setiap baris
+	  <m>A</m>, matriks diperbesar
 	  <m>\left[\begin{array}{r|r}
 	  A \amp \bvec
 	  \end{array}\right]
 	  </m>
-	  will have a pivot position in the rightmost column for some
-	  vectors <m>\bvec</m>.
+	  akan memiliki posisi pivot pada kolom paling kanan untuk beberapa
+	  vektor <m>\bvec</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -967,27 +985,27 @@
   <exercise>
     <statement>
       <p> 
-	Suppose that <m>A</m> is a <m>4\times4</m> matrix and that
-	the equation <m>A\xvec = \bvec</m> has a unique solution for
-	some vector <m>\bvec</m>.
+	Misalkan <m>A</m> adalah matriks <m>4\times4</m> dan
+	persamaan <m>A\xvec = \bvec</m> memiliki solusi tunggal untuk
+	suatu vektor <m>\bvec</m>.
 	<ol marker="a.">
-	<li><p>  What does this say about the pivot positions of the matrix
-	<m>A</m>?  Write the reduced row echelon form of <m>A</m>.
+	<li><p> Apa yang dapat disimpulkan tentang posisi-posisi pivot matriks
+	<m>A</m>? Tuliskan bentuk eselon baris tereduksi dari <m>A</m>.
 	</p></li>
 
-	<li><p> Can you find another vector <m>\cvec</m> such that
-	<m>A\xvec = \cvec</m> is inconsistent?
+	<li><p> Dapatkah Anda menentukan vektor lain <m>\cvec</m> sedemikian sehingga
+	<m>A\xvec = \cvec</m> tidak konsisten?
 	</p></li>
 
-	<li><p> What can you say about the solution space to the
-	equation <m>A\xvec = \zerovec</m>? </p></li>
+	<li><p> Apa yang dapat Anda katakan tentang ruang solusi
+	persamaan <m>A\xvec = \zerovec</m>? </p></li>
 
-	<li><p> Suppose <m>A=\left[\begin{array}{rrrr}
+	<li><p> Misalkan <m>A=\left[\begin{array}{rrrr}
 	\vvec_1 \amp \vvec_2 \amp \vvec_3 \amp \vvec_4
-	\end{array}\right]</m>.  Explain why every four-dimensional
-	vector can be written as a linear combination of the vectors
-	<m>\vvec_1</m>, <m>\vvec_2</m>, <m>\vvec_3</m>, and
-	<m>\vvec_4</m> in exactly one way.
+	\end{array}\right]</m>. Jelaskan mengapa setiap vektor berdimensi empat
+	dapat ditulis sebagai kombinasi linear dari vektor-vektor
+	<m>\vvec_1</m>, <m>\vvec_2</m>, <m>\vvec_3</m>, dan
+	<m>\vvec_4</m> dengan tepat satu cara.
 	</p></li>
 	</ol>
       </p>
@@ -1005,21 +1023,19 @@
 	  </m>.
 	</p></li>
 
-	<li><p> No </p></li>
+	<li><p> Tidak </p></li>
 
 	<li><p> <m>\xvec=\zerovec</m>. </p></li>
 
-	<li><p> Every equation <m>A\xvec=\bvec</m> has exactly one
-	solution. </p></li>
+	<li><p> Setiap persamaan <m>A\xvec=\bvec</m> memiliki tepat satu
+	solusi. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Since the solution is unique, there must be a pivot
-	position in 
-	every column of <m>A</m>.  This means that there are four
-	pivot positions so there is a pivot position in every row.  In
-	other words,
+	<li><p> Karena solusinya tunggal, harus terdapat posisi pivot pada
+	setiap kolom <m>A</m>. Ini berarti terdapat empat posisi pivot,
+	sehingga setiap baris memiliki posisi pivot. Dengan kata lain,
 	<m>A \sim \left[\begin{array}{rrrr}
 	1 \amp 0 \amp 0 \amp 0 \\
 	0 \amp 1 \amp 0 \amp 0 \\
@@ -1029,17 +1045,17 @@
 	</m>.
 	</p></li>
 
-	<li><p>No, because <m>A</m> has a pivot in every
-	row. </p></li>
+	<li><p>Tidak, karena <m>A</m> memiliki pivot pada setiap
+	baris. </p></li>
 
-	<li><p> There is only one solution, which is
+	<li><p> Hanya terdapat satu solusi, yaitu
 	<m>\xvec=\zerovec</m>. </p></li>
 
-	<li><p> If <m>\bvec</m> is a four-dimensional vector, then
-	<m>A\xvec=\bvec</m> has a unique solution since <m>A</m> has a
-	pivot position in every row and every column.  This means that
-	<m>\bvec</m> can be written as a linear combination of the
-	columns of <m>A</m> in exactly one way.
+	<li><p> Jika <m>\bvec</m> adalah vektor berdimensi empat, maka
+	<m>A\xvec=\bvec</m> memiliki solusi tunggal karena <m>A</m> mempunyai
+	posisi pivot pada setiap baris dan setiap kolom. Ini berarti
+	<m>\bvec</m> dapat ditulis sebagai kombinasi linear dari
+	kolom-kolom <m>A</m> dengan tepat satu cara.
 	</p></li>
       </ol></p>
     </solution>
@@ -1049,7 +1065,7 @@
 
   <exercise>
     <statement>
-      <p> Define the matrix
+      <p> Definisikan matriks
       <md>
 	A = \left[\begin{array}{rrr}
 	1 \amp 2 \amp 4 \\
@@ -1058,20 +1074,20 @@
 	\end{array}\right]
       </md>.
       <ol marker="a.">
-	<li><p> Describe the solution space to the homogeneous
-	equation <m>A\xvec = \zerovec</m> using a parametric
-	description, if appropriate.  What does this solution
-	space represent geometrically?</p>
+	<li><p> Deskripsikan ruang solusi persamaan homogen
+	<m>A\xvec = \zerovec</m> dengan deskripsi parametrik,
+	jika sesuai. Secara geometris, apa yang direpresentasikan oleh
+	ruang solusi ini?</p>
 	<sage>
 	  <input>
 	  </input>
 	</sage>
 	</li>
 
-	<li><p> Describe the solution space to the equation
-	<m>A\xvec=\bvec</m> where <m>\bvec = \threevec{-3}{-4}{1}</m>.
-	What does this solution space represent geometrically and how
-	does it compare to the previous solution space?</p>
+	<li><p> Deskripsikan ruang solusi persamaan
+	<m>A\xvec=\bvec</m> dengan <m>\bvec = \threevec{-3}{-4}{1}</m>.
+	Secara geometris, apa yang direpresentasikan oleh ruang solusi ini dan
+	bagaimana perbandingannya dengan ruang solusi sebelumnya?</p>
 	<sage>
 	  <input>
 	  </input>
@@ -1079,30 +1095,28 @@
 	</li>
 
 	<li><p>
-	  We will now explain the relationship between the previous
-	  two solution spaces.  Suppose that <m>\xvec_h</m> is a
-	  solution to the homogeneous equation;  that is
-	  <m>A\xvec_h=\zerovec</m>.  Suppose also that
-	  <m>\xvec_p</m> is a solution to the equation <m>A\xvec =
-	  \bvec</m>;  that is, <m>A\xvec_p=\bvec</m>.
+	  Sekarang kita akan menjelaskan hubungan antara dua ruang solusi
+	  sebelumnya. Misalkan <m>\xvec_h</m> adalah solusi persamaan
+	  homogen; yaitu <m>A\xvec_h=\zerovec</m>. Misalkan pula
+	  <m>\xvec_p</m> adalah solusi persamaan <m>A\xvec =
+	  \bvec</m>; yaitu, <m>A\xvec_p=\bvec</m>.
 	</p> 
 
-	<p> Use the Linearity Principle expressed in
-	<xref ref="prop-matrix-mult-prop" /> to explain why
-	<m>\xvec_h+\xvec_p</m> is a solution to the equation <m>A\xvec
-	= \bvec</m>.  You may do this by evaluating
+	<p> Gunakan Prinsip Linearitas yang dinyatakan dalam
+	<xref ref="prop-matrix-mult-prop" /> untuk menjelaskan mengapa
+	<m>\xvec_h+\xvec_p</m> merupakan solusi persamaan <m>A\xvec
+	= \bvec</m>. Anda dapat melakukannya dengan menghitung
 	<m>A(\xvec_h+\xvec_p)</m>.
 	</p>
 
-	<p> That is, if we find one solution <m>\xvec_p</m> to an
-	equation <m>A\xvec = \bvec</m>, we may add any solution to the
-	homogeneous equation 
-	to <m>\xvec_p</m> and still have a solution to the equation
-	<m>A\xvec = \bvec</m>.  In other words, the solution space to
-	the equation
+	<p> Artinya, jika kita menemukan satu solusi <m>\xvec_p</m> untuk
+	persamaan <m>A\xvec = \bvec</m>, kita dapat menjumlahkan sembarang
+	solusi persamaan homogen dengan <m>\xvec_p</m> dan tetap memperoleh
+	solusi persamaan <m>A\xvec = \bvec</m>. Dengan kata lain, ruang solusi
+	persamaan
 	<m>A\xvec = \bvec</m>
-	is given by translating the solution space to the homogeneous
-	equation by the vector <m>\xvec_p</m>.
+	diperoleh dengan mentranslasikan ruang solusi persamaan homogen
+	dengan vektor <m>\xvec_p</m>.
 	</p></li>
 
       </ol></p>
@@ -1119,7 +1133,7 @@
 	</p></li>
 
 	<li><p>
-	  Notice that
+	  Perhatikan bahwa
 	  <m>A(\xvec_h + \xvec_p) = A\xvec_h + A\xvec_p = \zerovec +
 	  \bvec = \bvec</m>.
 	</p></li>
@@ -1127,7 +1141,7 @@
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We have the augmented matrix
+	<li><p> Kita memiliki matriks diperbesar
 	<md>
 	 \left[\begin{array}{rrr|r}
 	 1 \amp 2 \amp 4 \amp 0 \\
@@ -1141,12 +1155,12 @@
 	 0 \amp 0 \amp 0 \amp 0 \\
 	 \end{array}\right]
 	</md>
-	so that <m>\xvec = x_3\threevec{-2}{-1}{1}</m>.  The solution
-	space is a line that passes through the origin.
+	sehingga <m>\xvec = x_3\threevec{-2}{-1}{1}</m>. Ruang solusinya
+	adalah garis yang melalui titik asal.
 	</p></li>
 
 	<li><p>
-	  Now we have
+	  Sekarang kita memiliki
 	  <md>
 	    \left[\begin{array}{rrr|r}
 	    1 \amp 2 \amp 4 \amp -3 \\
@@ -1160,20 +1174,20 @@
 	    0 \amp 0 \amp 0 \amp 0
 	    \end{array}\right]
 	  </md>
-	  so that
+	  sehingga
 	  <m>\xvec=\threevec{1}{-2}{0}+x_3\threevec{-2}{-1}{1}</m>.
-	  This is a line through <m>\threevec{1}{-2}{0}</m> parallel
-	  to <m>\threevec{-2}{-1}{1}</m>.  Notice that this line is
-	  parallel to the line in part a.
+	  Ini adalah garis yang melalui <m>\threevec{1}{-2}{0}</m> dan sejajar
+	  dengan <m>\threevec{-2}{-1}{1}</m>. Perhatikan bahwa garis ini
+	  sejajar dengan garis pada bagian a.
 	</p></li>
 
 	<li><p>
-	  Notice that
+	  Perhatikan bahwa
 	  <m>A(\xvec_h + \xvec_p) = A\xvec_h + A\xvec_p = \zerovec +
-	  \bvec = \bvec</m>.  This shows that if we add a vector from
-	  the solution space to <m>A\xvec=\zerovec</m> to a vector
-	  from the solution space to <m>A\xvec=\bvec</m>,  we obtain a
-	  vector in the solution space to <m>A\xvec=\bvec</m>.
+	  \bvec = \bvec</m>. Ini menunjukkan bahwa jika kita menjumlahkan
+	  vektor dari ruang solusi <m>A\xvec=\zerovec</m> dengan vektor
+	  dari ruang solusi <m>A\xvec=\bvec</m>, kita memperoleh vektor
+	  dalam ruang solusi <m>A\xvec=\bvec</m>.
 	</p></li>
       </ol></p>
     </solution>
@@ -1183,35 +1197,35 @@
       
   <exercise>
     <statement>
-      <p> Suppose that a city is starting a bicycle sharing program
-      with bicycles at locations <m>B</m> and <m>C</m>.  Bicycles that
-      are rented at one location may be returned to either location at
-      the end of the day.  Over time, the city finds that 80% of
-      bicycles rented at location <m>B</m> are returned to <m>B</m>
-      with the other 20% returned to <m>C</m>.  Similarly, 50% of
-      bicycles rented at location <m>C</m> are returned to <m>B</m>
-      and 50% to <m>C</m>.
+      <p> Misalkan sebuah kota memulai program berbagi sepeda dengan
+	  sepeda-sepeda yang ditempatkan di lokasi <m>B</m> dan <m>C</m>.
+	  Sepeda yang disewa di satu lokasi dapat dikembalikan ke salah satu
+	  lokasi tersebut pada akhir hari. Seiring waktu, kota itu mendapati
+	  bahwa 80% sepeda yang disewa di lokasi <m>B</m> dikembalikan ke
+	  <m>B</m>, sedangkan 20% lainnya dikembalikan ke <m>C</m>. Demikian
+	  pula, 50% sepeda yang disewa di lokasi <m>C</m> dikembalikan ke
+	  <m>B</m> dan 50% ke <m>C</m>.
       </p>
 
-      <p> To keep track of the bicycles, we form a vector
+      <p> Untuk mencatat jumlah sepeda, kita membentuk vektor
       <md>
 	\xvec_k = \twovec{B_k}{C_k}
       </md>
-      where <m>B_k</m> is the number of bicycles at location <m>B</m>
-      at the beginning of day <m>k</m> and <m>C_k</m> is the number of
-      bicycles at <m>C</m>.  The information above tells us how to
-      determine the distribution of bicycles the following day:
+      dengan <m>B_k</m> menyatakan jumlah sepeda di lokasi <m>B</m>
+	  pada awal hari ke-<m>k</m> dan <m>C_k</m> menyatakan jumlah
+	  sepeda di <m>C</m>. Informasi di atas memberi tahu kita cara
+	  menentukan distribusi sepeda pada hari berikutnya:
       <md>
 	\begin{alignedat}{3}
 	B_{k+1} \amp {}={} 0.8B_k \amp {}+{} \amp 0.5 C_k \\
 	C_{k+1} \amp {}={} 0.2B_k \amp {}+{} \amp 0.5 C_k. \\
 	\end{alignedat}
       </md>
-      Expressed in matrix-vector form, these expressions give
+      Dalam bentuk matriks-vektor, ungkapan-ungkapan ini menghasilkan
       <md>
 	\xvec_{k+1} = A\xvec_k
       </md>
-      where
+      dengan
       <md>
 	A = \left[\begin{array}{rr}
 	0.8 \amp 0.5 \\
@@ -1225,30 +1239,30 @@
       </sage>
       <p>
       <ol marker="a.">
-	<li><p> Let's check that this makes sense.
+	<li><p> Mari kita periksa apakah model ini masuk akal.
 	<ol marker="1.">
-	  <li><p> Suppose that there are 1000 bicycles at location
-	  <m>B</m> and none at <m>C</m> on day 1.  This means we have
-	  <m>\xvec_1 = \twovec{1000}{0}</m>.  Find the number of
-	  bicycles at both locations on day 2 by evaluating
+	  <li><p> Misalkan terdapat 1000 sepeda di lokasi
+	  <m>B</m> dan tidak ada sepeda di <m>C</m> pada hari pertama. Ini berarti
+	  <m>\xvec_1 = \twovec{1000}{0}</m>. Tentukan jumlah sepeda
+	  di kedua lokasi pada hari kedua dengan menghitung
 	  <m>\xvec_2 = A\xvec_1</m>. </p></li>
 
-	  <li><p> Suppose that there are 1000 bicycles at location
-	  <m>C</m> and none at <m>B</m> on day 1.  Form the vector
-	  <m>\xvec_1</m> and determine the number of bicycles at the
-	  two locations the next day by finding 
+	  <li><p> Misalkan terdapat 1000 sepeda di lokasi
+	  <m>C</m> dan tidak ada sepeda di <m>B</m> pada hari pertama. Bentuklah
+	  vektor <m>\xvec_1</m> dan tentukan jumlah sepeda di kedua lokasi
+	  pada hari berikutnya dengan menentukan
 	  <m>\xvec_2 = A\xvec_1</m>. </p></li>
 	</ol></p> </li>
 
-	<li> <p> Suppose that one day there are 1050 bicycles at
-	location <m>B</m> and 450 at location <m>C</m>.  How many
-	bicycles were there at each location the previous day?
+	<li> <p> Misalkan pada suatu hari terdapat 1050 sepeda di
+	lokasi <m>B</m> dan 450 sepeda di lokasi <m>C</m>. Berapa banyak
+	sepeda yang terdapat di setiap lokasi pada hari sebelumnya?
 	</p> </li> 
 
-	<li> <p> Suppose that there are 500 bicycles at location
-	<m>B</m> and 500 at location <m>C</m> on Monday.  How many
-	bicycles are there at the two locations on Tuesday?  on
-	Wednesday? on Thursday?
+	<li> <p> Misalkan terdapat 500 sepeda di lokasi
+	<m>B</m> dan 500 sepeda di lokasi <m>C</m> pada hari Senin. Berapa
+	banyak sepeda yang terdapat di kedua lokasi pada hari Selasa? Pada
+	hari Rabu? Pada hari Kamis?
 	</p></li>
 
 	
@@ -1257,10 +1271,10 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> We see that
+	<li><p> Kita memperoleh
 	<ol marker="1.">
-	  <li><p> <m>x_2 = \twovec{800}{200}</m>. </p></li>
-	  <li><p> <m>x_2 = \twovec{500}{500}</m>. </p></li>
+	  <li><p> <m>\xvec_2 = \twovec{800}{200}</m>. </p></li>
+	  <li><p> <m>\xvec_2 = \twovec{500}{500}</m>. </p></li>
 	</ol>
 	</p></li>
 
@@ -1269,33 +1283,33 @@
 	</p></li>
 
 	<li><p>
-	  <m>\twovec{650}{350}</m> represents the distribution of bicycles
-	on Tuesday, <m>\twovec{695}{305}</m>
-	represents the distribution of bicycles on Wednesday, and
-	<m>\twovec{708.5}{291.5}</m> on Thursday.
+	  <m>\twovec{650}{350}</m> merepresentasikan distribusi sepeda
+	pada hari Selasa, <m>\twovec{695}{305}</m>
+	merepresentasikan distribusi sepeda pada hari Rabu, dan
+	<m>\twovec{708.5}{291.5}</m> pada hari Kamis.
 	</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We see that
+	<li><p> Kita memperoleh
 	<ol marker="1.">
-	  <li><p> <m>x_2 = \twovec{800}{200}</m>. </p></li>
-	  <li><p> <m>x_2 = \twovec{500}{500}</m>. </p></li>
+	  <li><p> <m>\xvec_2 = \twovec{800}{200}</m>. </p></li>
+	  <li><p> <m>\xvec_2 = \twovec{500}{500}</m>. </p></li>
 	</ol>
 	</p></li>
 
-	<li><p> We solve the equation
-	<m>A\xvec = \twovec{1050}{450}</m> to obtain
+	<li><p> Kita menyelesaikan persamaan
+	<m>A\xvec = \twovec{1050}{450}</m> dan memperoleh
 	<m>\xvec = \twovec{1000}{500}</m>.
 	</p></li>
 
-	<li><p> If <m>\xvec_1 = \twovec{500}{500}</m> represents the
-	distribution of bicycles on Monday, then <m>\xvec_2=A\xvec_1 =
-	\twovec{650}{350}</m> represents the distribution of bicycles
-	on Tuesday, <m>\xvec_3=A\xvec_2=\twovec{695}{305}</m>
-	represents the distribution of bicycles on Wednesday, and
-	<m>\xvec_4=A\xvec_3=\twovec{708.5}{291.5}</m> on Thursday.
+	<li><p> Jika <m>\xvec_1 = \twovec{500}{500}</m> merepresentasikan
+	distribusi sepeda pada hari Senin, maka <m>\xvec_2=A\xvec_1 =
+	\twovec{650}{350}</m> merepresentasikan distribusi sepeda
+	pada hari Selasa, <m>\xvec_3=A\xvec_2=\twovec{695}{305}</m>
+	merepresentasikan distribusi sepeda pada hari Rabu, dan
+	<m>\xvec_4=A\xvec_3=\twovec{708.5}{291.5}</m> pada hari Kamis.
 	</p></li>
       </ol></p>
     </solution>
@@ -1305,30 +1319,30 @@
 
   <exercise>
     <statement>
-      <p> This problem is a continuation of the previous problem.
+      <p> Soal ini merupakan lanjutan dari soal sebelumnya.
       <ol marker="a.">
-	<li><p> Let us define vectors
+	<li><p> Definisikan vektor-vektor
 	<md> \vvec_1 = \twovec{5}{2}, ~~~
 	\vvec_2 = \twovec{-1}{1}
 	</md>.
-	Show that
+	Tunjukkan bahwa
 	<md>
 	  A\vvec_1 = \vvec_1, ~~~A\vvec_2 = 0.3\vvec_2
 	</md>.
 	</p></li>
 
 	<li><p>
-	  Suppose that <m>\xvec_1 = c_1 \vvec_1 + c_2 \vvec_2</m>
-	  where <m>c_1</m> and <m>c_2</m> are scalars.  Use the 
-	  Linearity Principle expressed in <xref
-	  ref="prop-matrix-mult-prop" /> to explain why
+	  Misalkan <m>\xvec_1 = c_1 \vvec_1 + c_2 \vvec_2</m>
+	  dengan <m>c_1</m> dan <m>c_2</m> skalar. Gunakan
+	  Prinsip Linearitas yang dinyatakan dalam <xref
+	  ref="prop-matrix-mult-prop" /> untuk menjelaskan mengapa
 	  <md>
 	    \xvec_{2} = A\xvec_1 = c_1\vvec_1 + 0.3c_2\vvec_2
 	  </md>.
 	</p></li>
 
 	<li><p>
-	  Continuing in this way, explain why
+	  Dengan melanjutkan cara ini, jelaskan mengapa
 	  <md>
 	    \begin{aligned}
 	    \xvec_{3} = A\xvec_2 \amp {}={} c_1\vvec_1 +0.3^2c_2\vvec_2 \\
@@ -1338,17 +1352,17 @@
 	    </md>.
 	</p></li>
 
-	<li> <p> Suppose that there are initially 500 bicycles at
-	location <m>B</m> and 500 at location <m>C</m>.  Write the
-	vector <m>\xvec_1</m> and find the scalars <m>c_1</m> and
-	<m>c_2</m> such that <m>\xvec_1=c_1\vvec_1 + c_2\vvec_2</m>.
+	<li> <p> Misalkan pada awalnya terdapat 500 sepeda di
+	lokasi <m>B</m> dan 500 sepeda di lokasi <m>C</m>. Tuliskan
+	vektor <m>\xvec_1</m> dan tentukan skalar <m>c_1</m> dan
+	<m>c_2</m> sedemikian sehingga <m>\xvec_1=c_1\vvec_1 + c_2\vvec_2</m>.
 	</p></li>
 
-	<li><p> Use the previous part of this problem to determine
-	<m>\xvec_2</m>, <m>\xvec_3</m> and <m>\xvec_4</m>. </p></li>
+	<li><p> Gunakan bagian sebelumnya dari soal ini untuk menentukan
+	<m>\xvec_2</m>, <m>\xvec_3</m>, dan <m>\xvec_4</m>. </p></li>
 
-	<li><p> After a very long time, how are all the bicycles
-	distributed? </p></li>
+	<li><p> Setelah waktu yang sangat lama, bagaimana seluruh sepeda
+	terdistribusi? </p></li>
       </ol></p>
 	    
     </statement>
@@ -1356,11 +1370,11 @@
   <answer>
     <p><ol marker="a.">
       <li><p>
-	<m>A\vvec_1 = \twovec{5}{2} = \vvec_1</m> and
+	<m>A\vvec_1 = \twovec{5}{2} = \vvec_1</m> dan
 	<m>A\vvec_2 = \twovec{-0.3}{0.3} = 0.3\vvec_2</m>.
       </p></li>
 
-      <li><p> We have
+      <li><p> Kita memperoleh
       <md>
 	\begin{array}{rl}
 	\xvec_2=A\xvec_1 = \amp A(c_1\vvec_1+c_2\vvec_2) \\
@@ -1378,33 +1392,34 @@
 	c_1\vvec_1 +0.3^2c_2\vvec_2\text{.}
 	\end{array}
 	</md>
-	and so on.
+	dan seterusnya.
       </p></li>
 
       <li><p>
-	We find that
+	Kita memperoleh
 	<md>\xvec_1=\twovec{500}{500} = \frac{1000}{7}\vvec_1 +
 	\frac{1500}{7}\vvec_2</md>.
       </p></li>
 
       <li><p>
-	Then
+	Dengan demikian,
 	<md>
 	  \begin{array}{l}
-	  \xvec_2=\frac{1000}{7}\vvec_1 + 0.3\frac{1500}{7}\vvec{2},
+	  \xvec_2=\frac{1000}{7}\vvec_1 + 0.3\frac{1500}{7}\vvec_2,
 	  \\
-	  \xvec_3=\frac{1000}{7}\vvec_1 + 0.3^2\frac{1500}{7}\vvec{2},
+	  \xvec_3=\frac{1000}{7}\vvec_1 + 0.3^2\frac{1500}{7}\vvec_2,
 	  \\
 	  \xvec_4=\frac{1000}{7}\vvec_1 +
-	  0.3^3\frac{1500}{7}\vvec{2}\text{.}
+	  0.3^3\frac{1500}{7}\vvec_2\text{.}
 	  \end{array}
 	  </md>
       </p></li>
 
-      <li><p> After a very long time, the second term becomes
-      increasingly close to zero and so
-      <md>\xvec\approx\frac{1000}{7}\vvec_1 = \twovec{5000/7}{2000/7}
-      = \twovec{714.3}{285.7}\text{.}
+      <li><p> Setelah waktu yang sangat lama, suku kedua semakin
+	  mendekati nol sehingga
+      <md>\lim_{k\to\infty}\xvec_k=\frac{1000}{7}\vvec_1
+      = \twovec{5000/7}{2000/7}
+      \approx \twovec{714.3}{285.7}\text{.}
       </md>
       </p></li>
     </ol></p>
@@ -1412,11 +1427,11 @@
   <solution>
     <p><ol marker="a.">
       <li><p>
-	<m>A\vvec_1 = \twovec{5}{2} = \vvec_1</m> and
+	<m>A\vvec_1 = \twovec{5}{2} = \vvec_1</m> dan
 	<m>A\vvec_2 = \twovec{-0.3}{0.3} = 0.3\vvec_2</m>.
       </p></li>
 
-      <li><p> We have
+      <li><p> Kita memperoleh
       <md>
 	\begin{array}{rl}
 	\xvec_2=A\xvec_1 = \amp A(c_1\vvec_1+c_2\vvec_2) \\
@@ -1430,37 +1445,38 @@
 	<md>
 	  \begin{array}{rl}
 	\xvec_3=A\xvec_2=\amp A(c_1\vvec_1+0.3c_2\vvec_2) \\
-	= \amp c_1A\vvec_1 -0.3c_2A\vvec_2 =
+	= \amp c_1A\vvec_1 +0.3c_2A\vvec_2 =
 	c_1\vvec_1 +0.3^2c_2\vvec_2\text{.}
 	\end{array}
 	</md>
-	and so on.
+	dan seterusnya.
       </p></li>
 
       <li><p>
-	We find that
+	Kita memperoleh
 	<md>\xvec_1=\twovec{500}{500} = \frac{1000}{7}\vvec_1 +
 	\frac{1500}{7}\vvec_2</md>.
       </p></li>
 
       <li><p>
-	Then
+	Dengan demikian,
 	<md>
 	  \begin{array}{l}
-	  \xvec_2=\frac{1000}{7}\vvec_1 + 0.3\frac{1500}{7}\vvec{2},
+	  \xvec_2=\frac{1000}{7}\vvec_1 + 0.3\frac{1500}{7}\vvec_2,
 	  \\
-	  \xvec_3=\frac{1000}{7}\vvec_1 + 0.3^2\frac{1500}{7}\vvec{2},
+	  \xvec_3=\frac{1000}{7}\vvec_1 + 0.3^2\frac{1500}{7}\vvec_2,
 	  \\
 	  \xvec_4=\frac{1000}{7}\vvec_1 +
-	  0.3^3\frac{1500}{7}\vvec{2}\text{.}
+	  0.3^3\frac{1500}{7}\vvec_2\text{.}
 	  \end{array}
 	  </md>
       </p></li>
 
-      <li><p> After a very long time, the second term becomes
-      increasingly close to zero and so
-      <md>\xvec\approx\frac{1000}{7}\vvec_1 = \twovec{5000/7}{2000/7}
-      = \twovec{714.3}{285.7}\text{.}
+      <li><p> Setelah waktu yang sangat lama, suku kedua semakin
+	  mendekati nol sehingga
+      <md>\lim_{k\to\infty}\xvec_k=\frac{1000}{7}\vvec_1
+      = \twovec{5000/7}{2000/7}
+      \approx \twovec{714.3}{285.7}\text{.}
       </md>
       </p></li>
     </ol></p>

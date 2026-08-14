@@ -12,13 +12,13 @@
     <axes at="axes"/>
   </coordinates>
 
-  <annotations text="In the coordinate system defined by the eigenvectors, the unit square is transformed into a rectangle whose width is three and height is one.">
-    <annotation ref="axes" text="The standard set of axes"/>
+  <annotations text="Dalam sistem koordinat yang ditentukan oleh vektor-vektor eigen, persegi satuan ditransformasikan menjadi persegi panjang dengan lebar tiga dan tinggi satu.">
+    <annotation ref="axes" text="Sepasang sumbu koordinat baku"/>
     <annotation ref="group"
-                text="In the coordinate system defined by the eigenvectors, multiplying by A stretches by three in the direction of one eigenvector and multiplies by negative one in the direction of the other">
-      <annotation ref="grid" text="The transformed grid of linear combinations of eigenvectors"/>
+                text="Dalam sistem koordinat yang ditentukan oleh vektor-vektor eigen, perkalian dengan A meregangkan sebesar faktor tiga searah salah satu vektor eigen dan mengalikan dengan negatif satu searah vektor eigen lainnya">
+      <annotation ref="grid" text="Kisi kombinasi linear vektor-vektor eigen yang telah ditransformasikan"/>
     </annotation>
     <annotation ref="square"
-                text="In this coordinate system, the unit square is stretched and flipped"/>
+                text="Dalam sistem koordinat ini, persegi satuan diregangkan dan dicerminkan"/>
   </annotations>
 </diagram>

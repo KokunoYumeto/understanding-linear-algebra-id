@@ -22,42 +22,42 @@
     </network>
   </coordinates>
 
-  <annotations text="A network of one way streets with the number of cars per hour traveling on each street.">
+  <annotations text="Jaringan jalan satu arah dengan banyaknya mobil per jam yang melintas di setiap jalan.">
     <annotation ref="node-2"
-                text="The first intersection">
+                text="Persimpangan kiri atas">
       <annotation ref="edge-1-2"
-                  text="The number of cars entering from the left is x"/>
+                  text="Banyaknya mobil yang masuk dari kiri adalah x"/>
       <annotation ref="edge-2-3"
-                  text="The number of cars leaving to the right is 100"/>
+                  text="Banyaknya mobil yang keluar ke kanan adalah 100"/>
       <annotation ref="edge-2-6"
-                  text="The number of cars leaving downward is y"/>
+                  text="Banyaknya mobil yang keluar ke bawah adalah y"/>
     </annotation>
     <annotation ref="node-6"
-                text="The second intersection">
+                text="Persimpangan kiri bawah">
       <annotation ref="edge-2-6"
-                  text="The number of cars entering from above is y"/>
+                  text="Banyaknya mobil yang masuk dari atas adalah y"/>
       <annotation ref="edge-5-6"
-                  text="The number of cars entering from the left is 250"/>
+                  text="Banyaknya mobil yang masuk dari kiri adalah 250"/>
       <annotation ref="edge-6-7"
-                  text="The number of cars leaving to the right is z"/>
+                  text="Banyaknya mobil yang keluar ke kanan adalah z"/>
     </annotation>
     <annotation ref="node-3"
-                text="The third intersection">
+                text="Persimpangan kanan atas">
       <annotation ref="edge-2-3"
-                  text="The number of cars entering from the left is 100"/>
+                  text="Banyaknya mobil yang masuk dari kiri adalah 100"/>
       <annotation ref="edge-7-3"
-                  text="The number of cars entering from below is w"/>
+                  text="Banyaknya mobil yang masuk dari bawah adalah w"/>
       <annotation ref="edge-3-4"
-                  text="The number of cars leaving to the right is 260"/>
+                  text="Banyaknya mobil yang keluar ke kanan adalah 260"/>
     </annotation>
     <annotation ref="node-7"
-                text="The fourth intersection">
+                text="Persimpangan kanan bawah">
       <annotation ref="edge-6-7"
-                  text="The number of cars entering from the left is z"/>
+                  text="Banyaknya mobil yang masuk dari kiri adalah z"/>
       <annotation ref="edge-7-3"
-                  text="The number of cars leaving upward is w"/>
+                  text="Banyaknya mobil yang keluar ke atas adalah w"/>
       <annotation ref="edge-7-8"
-                  text="The number of cars leaving to the right is 390"/>
+                  text="Banyaknya mobil yang keluar ke kanan adalah 390"/>
     </annotation>
   </annotations>
 </diagram>

@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<pretext xmlns:xi="http://www.w3.org/2001/XInclude">
+<pretext xmlns:xi="http://www.w3.org/2001/XInclude" xml:lang="id-ID">
 
   <xi:include href="bookinfo.xml" />
-  
-  <book xml:id="ula">
-    <title> Understanding Linear Algebra</title>
-    <subtitle component="proteus-subtitle">PROTEUS Version</subtitle>
-    <subtitle component="proteus-playground-subtitle">PROTEUS Playground</subtitle>
 
+  <book xml:id="ula">
+    <title>Memahami Aljabar Linear</title>
+    <subtitle component="proteus-subtitle">Versi PROTEUS</subtitle>
+    <subtitle component="proteus-playground-subtitle">Lingkungan Eksperimen PROTEUS</subtitle>
     <xi:include href="./frontmatter.xml" />
     <xi:include href="./chap1.xml" />
     <xi:include href="./chap2.xml" />

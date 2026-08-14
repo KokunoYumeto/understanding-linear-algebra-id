@@ -17,25 +17,25 @@
     </network>
   </coordinates>
 
-  <annotations text="An internet with five pages linked in a cyclic fashion">
+  <annotations text="Sebuah jejaring internet dengan lima halaman yang terhubung secara siklik">
     <annotation ref="node-1"
-                text="The first page links to page two">
+                text="Halaman satu menaut ke halaman dua">
       <annotation ref="edge-1-2"/>
     </annotation>
     <annotation ref="node-2"
-                text="The second page links to page three">
+                text="Halaman dua menaut ke halaman tiga">
       <annotation ref="edge-2-3"/>
     </annotation>
     <annotation ref="node-3"
-                text="The third page links to page four">
+                text="Halaman tiga menaut ke halaman empat">
       <annotation ref="edge-3-4"/>
     </annotation>
     <annotation ref="node-4"
-                text="The fourth page links to page five">
+                text="Halaman empat menaut ke halaman lima">
       <annotation ref="edge-4-5"/>
     </annotation>
     <annotation ref="node-5"
-                text="The fifth page links back to page one">
+                text="Halaman lima menaut kembali ke halaman satu">
       <annotation ref="edge-5-1"/>
     </annotation>
   </annotations>

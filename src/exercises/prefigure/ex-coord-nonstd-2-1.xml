@@ -19,14 +19,14 @@
     </vector>
   </coordinates>
 
-  <annotations text="Two vector v one and v two and the linear combination 2 times v one plus negative three times v two">
+  <annotations text="Dua vektor v satu dan v dua beserta kombinasi linear berupa dua kali v satu dikurangi tiga kali v dua">
     <annotation ref="grid"
-                text="The coordinate grid formed by v one and v two"/>
+                text="Kisi koordinat yang dibentuk oleh v satu dan v dua"/>
     <annotation ref="e1"
-                text="The vector v one"/>
+                text="Vektor v satu"/>
     <annotation ref="e2"
-                text="The vector v two"/>
+                text="Vektor v dua"/>
     <annotation ref="comb"
-                text="The linear combination of v one and v two"/>
+                text="Kombinasi linear dari v satu dan v dua"/>
   </annotations>
 </diagram>

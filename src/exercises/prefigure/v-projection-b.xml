@@ -7,7 +7,7 @@
     </vector>
   </coordinates>
 
-  <annotations text="The projected vector T of x">
-    <annotation ref="v" text="The projected vector"/>
+  <annotations text="Proyeksi vertikal vektor x sama dengan dua tiga pada sumbu horizontal adalah T dari x sama dengan dua nol">
+    <annotation ref="v" text="Vektor hasil proyeksi T dari x sama dengan dua nol, terletak pada sumbu horizontal positif"/>
   </annotations>
 </diagram>    

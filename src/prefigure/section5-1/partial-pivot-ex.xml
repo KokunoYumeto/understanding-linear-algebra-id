@@ -9,11 +9,11 @@
           stroke="blue"/>
   </coordinates>
 
-  <annotations text="Two lines, one horizontal and the other with slope negative one, intersect at the point one one">
+  <annotations text="Dua garis, yang satu horizontal dan yang lain bergradien negatif satu, berpotongan di titik dengan x sama dengan satu dan y sama dengan satu">
     <annotation ref="horizontal"
-                text="The horizontal line"/>
+                text="Garis horizontal"/>
     <annotation ref="slope"
-                text="The line with slope negative one"/>
+                text="Garis dengan gradien negatif satu"/>
   </annotations>
 </diagram>
     

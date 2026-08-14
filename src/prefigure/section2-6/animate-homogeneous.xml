@@ -41,16 +41,14 @@
 
       <transform>
         <scale3d by="(4,4,4)"/>
-        <clip shape="polygon">
-          <path at="axes-poly" start="proj_2d(0,0,0)" stroke="#808080"
-                thickness="1">
-            <lineto point="proj_2d(0,0,1.4)"/>
-            <moveto point="proj_2d(0,0,0)"/>
-            <lineto point="proj_2d(1.4,0,0)"/>
-            <moveto point="proj_2d(0,0,0)"/>
-            <lineto point="proj_2d(0,1.4,0)"/>
-          </path>
-        </clip>
+        <path at="axes-poly" start="proj_2d(0,0,0)" stroke="#808080"
+              thickness="1">
+          <lineto point="proj_2d(0,0,0.875)"/>
+          <moveto point="proj_2d(0,0,0)"/>
+          <lineto point="proj_2d(0.6,0,0)"/>
+          <moveto point="proj_2d(0,0,0)"/>
+          <lineto point="proj_2d(0,0.6409,0)"/>
+        </path>
 
       </transform>
 
@@ -81,9 +79,9 @@
     </transform>
   </transform>
 
-  <annotations text="The character is drawn in homogeneous coordinates so that it resides in the plane z equals one">
+  <annotations text="Karakter digambar dalam koordinat homogen sehingga terletak pada bidang z sama dengan satu">
     <annotation ref="axes-group"
-                text="A set of three dimensional coordinate axes">
+                text="Tiga sumbu koordinat dalam ruang tiga dimensi">
       <annotation ref="axes-1"/>
       <annotation ref="label-x"/>
       <annotation ref="label-y"/>
@@ -92,12 +90,12 @@
       <annotation ref="axes-poly"/>
     </annotation>
     <annotation ref="plane-group"
-                text="The plane z equals one">
+                text="Bidang z sama dengan satu">
       <annotation ref="plane-axis-x"/>
       <annotation ref="plane-axis-y"/>
       <annotation ref="grid"/>
     </annotation>
     <annotation ref="char"
-                text="The character drawn in the plane z equals one"/>
+                text="Karakter yang digambar pada bidang z sama dengan satu"/>
   </annotations>
 </diagram>

@@ -1,12 +1,17 @@
 <diagram xmlns="https://prefigure.org"
          dimensions="(250, 250)" margins="5">
   <coordinates bbox="(-4,-4,4,4)">
-    <grid-axes/>
-    <vector v="(1,-1)" stroke="blue" alignment="se">
+    <grid-axes at="axes"/>
+    <vector at="Av2" v="(1,-1)" stroke="blue" alignment="se">
       <m>A\vvec_2</m>
     </vector>
-    <vector v="(-1,1)" stroke="black" alignment="nw">
+    <vector at="v2" v="(-1,1)" stroke="black" alignment="nw">
       <m>\vvec_2</m>
     </vector>
   </coordinates>
+  <annotations text="Matriks A memetakan vektor eigen v dua ke negatif v dua">
+    <annotation ref="axes" text="Kisi dan sumbu koordinat"/>
+    <annotation ref="v2" text="Vektor v dua berkomponen negatif satu dan satu"/>
+    <annotation ref="Av2" text="Vektor A kali v dua berkomponen satu dan negatif satu"/>
+  </annotations>
 </diagram>

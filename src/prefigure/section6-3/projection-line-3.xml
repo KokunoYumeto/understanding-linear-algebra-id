@@ -32,17 +32,17 @@
     </group>
   </coordinates>
 
-  <annotations text="If b hat is the vector on the line L that is closest to the vector b, then b minus b hat should be perpendicular to L">
-    <annotation ref="grid" text="The coordinate grid and axes">
+  <annotations text="Jika b topi adalah vektor pada garis L yang paling dekat dengan vektor b, maka b dikurangi b topi harus tegak lurus terhadap L">
+    <annotation ref="grid" text="Kisi dan sumbu koordinat">
       <annotation ref="axes"/>
     </annotation>
-    <annotation ref="L" text="The line L"/>
-    <annotation ref="b" text="The vector b is not on the line"/>
-    <annotation ref="bhat" text="The vector b hat, which is the closest vector to b on the line"/>
-    <annotation ref="bperp" text="The vector b perp, which is the difference between b and b hat, is perpendicular to the line L"/>
-    <annotation ref="y" text="If y is another vector on L, then b minus y forms the hypotenuse of a right triangle with one leg being b minus b perp">
+    <annotation ref="L" text="Garis L"/>
+    <annotation ref="b" text="Vektor b tidak terletak pada garis"/>
+    <annotation ref="bhat" text="Vektor b topi, yaitu vektor pada garis yang paling dekat dengan b"/>
+    <annotation ref="bperp" text="Vektor b tegak lurus, yaitu selisih antara b dan b topi, tegak lurus terhadap garis L"/>
+    <annotation ref="y" text="Jika y adalah vektor lain pada L, maka b dikurangi y membentuk hipotenusa segitiga siku-siku yang salah satu sisinya adalah b dikurangi b topi">
       <annotation ref="diff"/>
-      <annotation ref="diff"/>
+      <annotation ref="bperp"/>
       <annotation ref="angle"/>
     </annotation>
   </annotations>

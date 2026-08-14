@@ -13,7 +13,7 @@
     <set-eye eye="(1,0.5,0.4)"/>
     <scale3d by="1.35*(40,40,40)"/>
     <repeat at="grid" parameter="k=-4..4"
-            annotate="yes" text="The plane formed by x one and x two">
+            annotate="yes" text="Bidang yang dibentuk oleh x satu dan x dua">
       <line endpoints="(proj_2d(-2,k/2,0),proj_2d(2,k/2,0))"
             stroke="lightgray" cliptobbox="yes"/>
       <line endpoints="(proj_2d(k/2,2,0),proj_2d(k/2,-2,0))"
@@ -44,23 +44,23 @@
     </group>
 
     <repeat at="trajectories" parameter="x in points"
-            annotate="yes" text="A set of trajectories that do not begin in the x one x two plane">
+            annotate="yes" text="Sekumpulan trajektori yang tidak bermula pada bidang x satu x dua">
       <definition>f(t)=proj_2d(g(t,x))</definition>
       <parametric-curve at="curve" function="f" domain="(-1.4,15)"
                         stroke="blue" arrows="1"
                         arrow-location="0.5"
                         annotate="yes"
-                        text="A trajectory"/>
+                        text="Sebuah trajektori"/>
     </repeat>
   </transform>
 
-  <annotations text="Some trajectories for the three-dimensional system">
+  <annotations text="Beberapa trajektori untuk sistem tiga dimensi">
     <annotation ref="axes"
-                text="A set of three dimensional coordinate axes">
+                text="Sekumpulan sumbu koordinat tiga dimensi">
       <annotation ref="axes-labels"/>
     </annotation>
     <annotation ref="grid"
-                text="The x one x two plane"/>
+                text="Bidang x satu x dua"/>
     <annotation ref="trajectories"/>
   </annotations>
 </diagram>

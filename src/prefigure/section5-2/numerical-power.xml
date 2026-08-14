@@ -21,23 +21,22 @@
       <m>\xvec_2</m>
     </vector>
     <definition>x=t(x)</definition>
-    <clip shape="border">
-      <vector at="x3" v="x" stroke="gray" cliptobbox="yes"/>
-    </clip>
+    <line at="x3" endpoints="((0,0),(8,52/7))" stroke="gray"
+          thickness="3"/>
   </coordinates>
 
-  <annotations text="The vector x naught and the results of multiplying it repeatedly by the matrix A">
+  <annotations text="Vektor x nol dan hasil perkalian berulangnya dengan matriks A">
     <annotation ref="grid"
-                text="The coordinate grid and axes">
+                text="Kisi dan sumbu koordinat">
       <annotation ref="axes"/>
     </annotation>
     <annotation ref="x0"
-                text="The vector x naught is one zero"/>
+                text="Vektor x nol berkomponen satu dan nol"/>
     <annotation ref="x1"
-                text="The vector x one obtained by multiplying x naught by A"/>
+                text="Vektor x satu diperoleh dengan mengalikan x nol dengan A"/>
     <annotation ref="x2"
-                text="The vector x two obtained by multiplying x one by A"/>
+                text="Vektor x dua diperoleh dengan mengalikan x satu dengan A"/>
     <annotation ref="x3"
-                text="The vector x three obtained by multiplying x two by A"/>
+                text="Vektor x tiga diperoleh dengan mengalikan x dua dengan A"/>
   </annotations>
 </diagram>

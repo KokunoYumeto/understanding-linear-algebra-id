@@ -1,0 +1,102 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-projection-line-3-figure" speech2="Jika b topi adalah vektor pada garis L yang paling dekat dengan vektor b, maka b dikurangi b topi harus tegak lurus terhadap L">
+      <grouped>pf-projection-line-3-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-projection-line-3-grid</active>
+        <active>pf-projection-line-3-L</active>
+        <active>pf-projection-line-3-b</active>
+        <active>pf-projection-line-3-bhat</active>
+        <active>pf-projection-line-3-bperp</active>
+        <active>pf-projection-line-3-y</active>
+      </children>
+      <components>
+        <active>pf-projection-line-3-grid</active>
+        <active>pf-projection-line-3-L</active>
+        <active>pf-projection-line-3-b</active>
+        <active>pf-projection-line-3-bhat</active>
+        <active>pf-projection-line-3-bperp</active>
+        <active>pf-projection-line-3-y</active>
+      </components>
+    </annotation>
+    <annotation id="pf-projection-line-3-grid" speech2="Kisi dan sumbu koordinat">
+      <grouped>pf-projection-line-3-grid</grouped>
+      <position>1</position>
+      <components>
+        <passive>pf-projection-line-3-axes</passive>
+      </components>
+      <parents>
+        <grouped>pf-projection-line-3-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-3-axes">
+      <passive>pf-projection-line-3-axes</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-projection-line-3-grid</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-3-L" speech2="Garis L">
+      <active>pf-projection-line-3-L</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-projection-line-3-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-3-b" speech2="Vektor b tidak terletak pada garis">
+      <active>pf-projection-line-3-b</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-projection-line-3-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-3-bhat" speech2="Vektor b topi, yaitu vektor pada garis yang paling dekat dengan b">
+      <active>pf-projection-line-3-bhat</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-projection-line-3-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-3-bperp" speech2="Vektor b tegak lurus, yaitu selisih antara b dan b topi, tegak lurus terhadap garis L">
+      <active>pf-projection-line-3-bperp</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-projection-line-3-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-3-y" speech2="Jika y adalah vektor lain pada L, maka b dikurangi y membentuk hipotenusa segitiga siku-siku yang salah satu sisinya adalah b dikurangi b topi">
+      <grouped>pf-projection-line-3-y</grouped>
+      <position>6</position>
+      <components>
+        <passive>pf-projection-line-3-diff</passive>
+        <passive>pf-projection-line-3-bperp</passive>
+        <passive>pf-projection-line-3-angle</passive>
+      </components>
+      <parents>
+        <grouped>pf-projection-line-3-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-3-diff">
+      <passive>pf-projection-line-3-diff</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-projection-line-3-y</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-3-bperp">
+      <passive>pf-projection-line-3-bperp</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-projection-line-3-y</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-3-angle">
+      <passive>pf-projection-line-3-angle</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-projection-line-3-y</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

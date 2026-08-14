@@ -9,7 +9,7 @@
             fill="#d9d9d9" stroke="#b3b3b3" closed="yes"/>
   </transform>
 
-  <annotations text="A plane in three dimensions">
+  <annotations text="Satu bidang dalam tiga dimensi">
     <annotation ref="plane"/>
   </annotations>
 </diagram>

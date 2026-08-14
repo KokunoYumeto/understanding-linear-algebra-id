@@ -13,12 +13,12 @@
     </vector>
   </coordinates>
 
-  <annotations text="A negatively oriented basis for R two">
+  <annotations text="Sebuah basis berorientasi negatif untuk R dua">
     <annotation ref="v"
-                text="The vector v one"/>
+                text="Vektor v satu"/>
     <annotation ref="w"
-                text="The vector v two"/>
+                text="Vektor v dua"/>
     <annotation ref="angle"
-                text="The angle obtained by rotating v one counterclockwise toward v two"/>
+                text="Sudut yang diperoleh dengan merotasikan v satu berlawanan arah jarum jam menuju v dua"/>
   </annotations>
 </diagram>

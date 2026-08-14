@@ -12,10 +12,10 @@
     <axes at="axes"/>
   </coordinates>
 
-  <annotations text="The unit square in the coordinate system defined by the eigenvectors.">
-    <annotation ref="axes" text="The standard set of axes"/>
-    <annotation ref="grid" text="The grid of linear combinations of v one and v two"/>
+  <annotations text="Persegi satuan dalam sistem koordinat yang ditentukan oleh vektor-vektor eigen.">
+    <annotation ref="axes" text="Sepasang sumbu koordinat baku"/>
+    <annotation ref="grid" text="Kisi kombinasi linear dari vektor v satu dan v dua"/>
     <annotation ref="square"
-                text="The unit square in this coordinate system"/>
+                text="Persegi satuan dalam sistem koordinat ini"/>
   </annotations>
 </diagram>

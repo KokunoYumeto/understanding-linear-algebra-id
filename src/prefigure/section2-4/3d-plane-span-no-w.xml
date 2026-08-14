@@ -48,17 +48,17 @@
   <rectangle lower-left="(0,0)" dimensions="(bbox[2],bbox[3])"
              stroke="black"/>
 
-  <annotations text="Two three dimensional vectors, the plane they span, and a third vector not in the plane">
+  <annotations text="Dua vektor berdimensi tiga, bidang yang direntang keduanya, dan vektor ketiga yang tidak berada dalam bidang tersebut">
     <annotation ref="v1"
-                text="The vector v one"/>
+                text="Vektor v satu"/>
     <annotation ref="v2"
-                text="The vector v two"/>
+                text="Vektor v dua"/>
     <annotation ref="plane"
-                text="This plane is the span of v one and v two">
+                text="Bidang ini merupakan rentang linear v satu dan v dua">
       <annotation ref="grid"/>
     </annotation>
     <annotation ref="v3"
-                text="A third vector v three, which is not in the plane"/>
+                text="Vektor ketiga v tiga, yang tidak berada dalam bidang tersebut"/>
   </annotations>
     
 </diagram>

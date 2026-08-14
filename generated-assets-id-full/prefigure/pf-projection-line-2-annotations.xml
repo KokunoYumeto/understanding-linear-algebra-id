@@ -1,0 +1,88 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-projection-line-2-figure" speech2="Garis L didefinisikan oleh vektor w. Vektor b topi adalah vektor pada garis yang paling dekat dengan vektor b, yang tidak terletak pada garis">
+      <grouped>pf-projection-line-2-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-projection-line-2-grid</active>
+        <active>pf-projection-line-2-L</active>
+        <active>pf-projection-line-2-b</active>
+        <active>pf-projection-line-2-bhat</active>
+        <active>pf-projection-line-2-bperp</active>
+      </children>
+      <components>
+        <active>pf-projection-line-2-grid</active>
+        <active>pf-projection-line-2-L</active>
+        <active>pf-projection-line-2-b</active>
+        <active>pf-projection-line-2-bhat</active>
+        <active>pf-projection-line-2-bperp</active>
+      </components>
+    </annotation>
+    <annotation id="pf-projection-line-2-grid" speech2="Kisi dan sumbu koordinat">
+      <grouped>pf-projection-line-2-grid</grouped>
+      <position>1</position>
+      <components>
+        <passive>pf-projection-line-2-axes</passive>
+      </components>
+      <parents>
+        <grouped>pf-projection-line-2-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-2-axes">
+      <passive>pf-projection-line-2-axes</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-projection-line-2-grid</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-2-L" speech2="Garis L terdiri atas semua kelipatan skalar w">
+      <grouped>pf-projection-line-2-L</grouped>
+      <position>2</position>
+      <children>
+        <active>pf-projection-line-2-v</active>
+      </children>
+      <components>
+        <active>pf-projection-line-2-v</active>
+        <passive>pf-projection-line-2-L-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-projection-line-2-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-2-v" speech2="Vektor w">
+      <active>pf-projection-line-2-v</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-projection-line-2-L</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-2-L-label">
+      <passive>pf-projection-line-2-L-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-projection-line-2-L</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-2-b" speech2="Vektor b tidak terletak pada garis">
+      <active>pf-projection-line-2-b</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-projection-line-2-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-2-bhat" speech2="Vektor b topi, yaitu vektor pada garis yang paling dekat dengan b, merupakan kelipatan skalar s kali w">
+      <active>pf-projection-line-2-bhat</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-projection-line-2-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-projection-line-2-bperp" speech2="Vektor b tegak lurus, yaitu selisih antara b dan s kali w, tegak lurus terhadap garis L">
+      <active>pf-projection-line-2-bperp</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-projection-line-2-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

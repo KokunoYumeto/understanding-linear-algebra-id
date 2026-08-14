@@ -12,4 +12,10 @@
       <m>-\vvec</m>
     </vector>
   </coordinates>
+
+  <annotations text="Tiga vektor segaris: negatif v, v, dan dua kali v">
+    <annotation ref="vminus" text="Vektor negatif v"/>
+    <annotation ref="v" text="Vektor v"/>
+    <annotation ref="v2" text="Vektor dua kali v"/>
+  </annotations>
 </diagram>

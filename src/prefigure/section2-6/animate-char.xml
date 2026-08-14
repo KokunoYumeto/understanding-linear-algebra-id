@@ -14,8 +14,8 @@
     </path>
   </coordinates>
 
-  <annotations text="A simple character to which we will apply matrix transformations">
+  <annotations text="Karakter sederhana yang akan dikenai transformasi matriks">
     <annotation ref="char"
-                text="The character"/>
+                text="Karakter tersebut"/>
   </annotations>
 </diagram>

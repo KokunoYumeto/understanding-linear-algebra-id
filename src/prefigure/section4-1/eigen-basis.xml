@@ -24,21 +24,21 @@
     </vector>
   </coordinates>
 
-  <annotations text="v one and v two are eigenvectors that form a basis for R two.  As a result, we can determine the result of multiplying a linear combination of v one and v two by A.">
-    <annotation ref="std-axes" text="The standard coordinate axes"/>
+  <annotations text="Vektor eigen v satu dan v dua membentuk basis untuk R dua. Karena itu, hasil perkalian suatu kombinasi linear v satu dan v dua dengan A dapat ditentukan.">
+    <annotation ref="std-axes" text="Sumbu koordinat standar"/>
     <annotation ref="grid-group"
-                text="The basis v one and v two define a new coordinate system">
-      <annotation ref="v1" text="The vector v one"/>
-      <annotation ref="v2" text="The vector v two"/>
+                text="Basis v satu dan v dua mendefinisikan sistem koordinat baru">
+      <annotation ref="v1" text="Vektor v satu"/>
+      <annotation ref="v2" text="Vektor v dua"/>
       <annotation ref="axes"
-                  text="A set of axes in the new coordinate system"/>
+                  text="Sepasang sumbu dalam sistem koordinat baru"/>
       <annotation ref="grid"
-                  text="A grid representing linear combinations of v one and v two"/>
+                  text="Kisi yang merepresentasikan kombinasi linear v satu dan v dua"/>
     </annotation>
     <annotation ref="x"
-                text="The vector x is v one minus two v two."/>
+                text="Vektor x sama dengan v satu dikurangi dua kali v dua"/>
     <annotation ref="Ax"
-                text="The vector A times x is three v one plus two v two"/>
+                text="Vektor A kali x sama dengan tiga kali v satu ditambah dua kali v dua"/>
   </annotations>
     
 </diagram>

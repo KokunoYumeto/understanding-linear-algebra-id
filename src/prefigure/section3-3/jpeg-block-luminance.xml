@@ -17,5 +17,6 @@
     </repeat>
   </coordinates>
 
-  <annotations text="The luminance values of the eight by eight block of pixels represented in grayscale.  The pixels are a medium gray with some small variance in brightness."/>
+  <annotations text="Nilai luminans blok piksel berukuran delapan kali delapan ditampilkan dalam skala abu-abu. Piksel-pikselnya berwarna abu-abu sedang dengan sedikit variasi kecerahan."/>
 </diagram>
+

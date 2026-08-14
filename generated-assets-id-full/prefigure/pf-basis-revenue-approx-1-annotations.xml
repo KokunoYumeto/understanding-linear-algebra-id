@@ -1,0 +1,79 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-basis-revenue-approx-1-figure" speech2="Representasi pendapatan perusahaan menurut triwulan">
+      <grouped>pf-basis-revenue-approx-1-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-basis-revenue-approx-1-axes</active>
+        <active>pf-basis-revenue-approx-1-approx</active>
+        <active>pf-basis-revenue-approx-1-group</active>
+      </children>
+      <components>
+        <active>pf-basis-revenue-approx-1-axes</active>
+        <active>pf-basis-revenue-approx-1-approx</active>
+        <active>pf-basis-revenue-approx-1-group</active>
+      </components>
+    </annotation>
+    <annotation id="pf-basis-revenue-approx-1-axes" speech2="Koordinat horizontal merepresentasikan triwulan dan koordinat vertikal merepresentasikan pendapatan">
+      <active>pf-basis-revenue-approx-1-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-basis-revenue-approx-1-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-basis-revenue-approx-1-approx" speech2="Dengan hanya menggunakan vektor basis pertama, kita menghampiri pendapatan setiap triwulan dengan 9,775">
+      <active>pf-basis-revenue-approx-1-approx</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-basis-revenue-approx-1-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-basis-revenue-approx-1-group" speech2="Pendapatan dalam empat triwulan">
+      <grouped>pf-basis-revenue-approx-1-group</grouped>
+      <position>3</position>
+      <children>
+        <active>pf-basis-revenue-approx-1-p1</active>
+        <active>pf-basis-revenue-approx-1-p2</active>
+        <active>pf-basis-revenue-approx-1-p3</active>
+        <active>pf-basis-revenue-approx-1-p4</active>
+      </children>
+      <components>
+        <active>pf-basis-revenue-approx-1-p1</active>
+        <active>pf-basis-revenue-approx-1-p2</active>
+        <active>pf-basis-revenue-approx-1-p3</active>
+        <active>pf-basis-revenue-approx-1-p4</active>
+      </components>
+      <parents>
+        <grouped>pf-basis-revenue-approx-1-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-basis-revenue-approx-1-p1" speech2="Pendapatan pada triwulan pertama adalah 10,3 juta dolar">
+      <active>pf-basis-revenue-approx-1-p1</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-basis-revenue-approx-1-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-basis-revenue-approx-1-p2" speech2="Pendapatan pada triwulan kedua adalah 13,1 juta dolar">
+      <active>pf-basis-revenue-approx-1-p2</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-basis-revenue-approx-1-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-basis-revenue-approx-1-p3" speech2="Pendapatan pada triwulan ketiga adalah 7,5 juta dolar">
+      <active>pf-basis-revenue-approx-1-p3</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-basis-revenue-approx-1-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-basis-revenue-approx-1-p4" speech2="Pendapatan pada triwulan keempat adalah 8,2 juta dolar">
+      <active>pf-basis-revenue-approx-1-p4</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-basis-revenue-approx-1-group</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

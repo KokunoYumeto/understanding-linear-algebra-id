@@ -66,16 +66,16 @@
   <rectangle lower-left="(0,0)" dimensions="(bbox[2],bbox[3])"
              stroke="black"/>
 
-  <annotations text="The projection of a data point x on W two is a three dimensional vector that is a linear combination of u one and u two">
-    <annotation ref="axes" text="The three dimensional coordinate axes"/>
-    <annotation ref="plane" text="The plane W two spanned by u one and u two">
-      <annotation ref="v1" text="The vector u one"/>
-      <annotation ref="v2" text="The vector u two"/>
-      <annotation ref="grid" text="A grid of linear combinations of u one and u two"/>
+  <annotations text="Proyeksi titik data x pada W dua adalah vektor tiga dimensi yang merupakan kombinasi linear u satu dan u dua">
+    <annotation ref="axes" text="Tiga sumbu koordinat tiga dimensi"/>
+    <annotation ref="plane" text="Bidang W dua yang direntang oleh u satu dan u dua">
+      <annotation ref="v1" text="Vektor u satu"/>
+      <annotation ref="v2" text="Vektor u dua"/>
+      <annotation ref="grid" text="Kisi kombinasi linear u satu dan u dua"/>
     </annotation>
-    <annotation ref="b" text="The vector x"/>
-    <annotation ref="bhat" text="The vector x hat, which is the orthogonal projection of x onto W two"/>
-    <annotation ref="bperp" text="The vector x minus x hat is perpendicular to the plane">
+    <annotation ref="b" text="Vektor x"/>
+    <annotation ref="bhat" text="Vektor x topi, yaitu proyeksi ortogonal x pada W dua"/>
+    <annotation ref="bperp" text="Vektor x dikurangi x topi tegak lurus terhadap bidang">
       <annotation ref="angle"/>
     </annotation>
   </annotations>

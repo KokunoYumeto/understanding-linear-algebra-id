@@ -104,3 +104,6 @@ codechat_config.yaml
 .github/workflows/test-build.yml
 
 .cache
+__pycache__/
+*.py[cod]
+tmp/

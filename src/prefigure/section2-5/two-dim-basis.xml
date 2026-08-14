@@ -16,13 +16,13 @@
     </vector>
   </coordinates>
 
-  <annotations text="This two dimensional diagram contains three vectors:  e one, e two, and v">
+  <annotations text="Diagram dua dimensi ini memuat tiga vektor: e satu, e dua, dan v">
     <annotation ref="e1"
-                text="The vector e one has components one zero"/>
+                text="Vektor e satu memiliki komponen satu dan nol"/>
     <annotation ref="e2"
-                text="The vector e two has components zero one"/>
+                text="Vektor e dua memiliki komponen nol dan satu"/>
     <annotation ref="v"
-                text="The vector v has components negative two negative one"/>
+                text="Vektor v memiliki komponen negatif dua dan negatif satu"/>
   </annotations>
 </diagram>
     

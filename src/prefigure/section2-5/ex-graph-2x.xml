@@ -3,6 +3,11 @@
   <coordinates bbox="(-4,-4,4,4)">
     <grid-axes xlabel="x" ylabel="y"/>
     <definition>__a(x) = 2*x</definition>
-    <graph function="__a" stroke="blue" cliptobbox="yes"/>
+    <graph at="graph" function="__a" stroke="blue" cliptobbox="yes"/>
   </coordinates>
+
+  <annotations text="Grafik fungsi y sama dengan dua x pada bidang koordinat">
+    <annotation ref="graph"
+                text="Garis y sama dengan dua x melalui titik asal dan memiliki gradien dua"/>
+  </annotations>
 </diagram>

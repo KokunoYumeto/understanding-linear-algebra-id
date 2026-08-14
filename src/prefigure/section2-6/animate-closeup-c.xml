@@ -18,8 +18,8 @@
     </transform>
   </coordinates>
 
-  <annotations text="Now we scale by a factor of two">
+  <annotations text="Kini karakter diperbesar dengan faktor skala dua">
     <annotation ref="char"
-                text="The translated and scaled character"/>
+                text="Karakter yang telah ditranslasikan dan diperbesar"/>
   </annotations>
 </diagram>

@@ -1,0 +1,77 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-numerical-power-line-figure" speech2="Garis bilangan yang menunjukkan kemungkinan letak nilai-nilai eigen">
+      <grouped>pf-numerical-power-line-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-numerical-power-line-axes</active>
+        <active>pf-numerical-power-line-l1</active>
+        <active>pf-numerical-power-line-l2</active>
+        <active>pf-numerical-power-line-right-rect</active>
+        <active>pf-numerical-power-line-left-rect</active>
+      </children>
+      <components>
+        <active>pf-numerical-power-line-axes</active>
+        <active>pf-numerical-power-line-l1</active>
+        <active>pf-numerical-power-line-l2</active>
+        <active>pf-numerical-power-line-right-rect</active>
+        <active>pf-numerical-power-line-left-rect</active>
+      </components>
+    </annotation>
+    <annotation id="pf-numerical-power-line-axes" speech2="Garis bilangan">
+      <active>pf-numerical-power-line-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-numerical-power-line-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-numerical-power-line-l1" speech2="Nilai eigen terbesar, lambda satu">
+      <grouped>pf-numerical-power-line-l1</grouped>
+      <position>2</position>
+      <components>
+        <passive>pf-numerical-power-line-l1-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-numerical-power-line-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-numerical-power-line-l1-label">
+      <passive>pf-numerical-power-line-l1-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-numerical-power-line-l1</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-numerical-power-line-l2" speech2="Nilai eigen terkecil, lambda dua">
+      <grouped>pf-numerical-power-line-l2</grouped>
+      <position>3</position>
+      <components>
+        <passive>pf-numerical-power-line-l2-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-numerical-power-line-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-numerical-power-line-l2-label">
+      <passive>pf-numerical-power-line-l2-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-numerical-power-line-l2</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-numerical-power-line-right-rect" speech2="Nilai-nilai eigen lainnya mungkin terletak di daerah ini, antara nilai eigen terkecil dan terbesar">
+      <active>pf-numerical-power-line-right-rect</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-numerical-power-line-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-numerical-power-line-left-rect" speech2="Kemungkinan lain, nilai-nilai eigen lainnya terletak di daerah antara negatif nilai eigen terbesar dan negatif nilai eigen terkecil">
+      <active>pf-numerical-power-line-left-rect</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-numerical-power-line-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

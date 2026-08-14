@@ -1,0 +1,57 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-reflection-def-figure" speech2="Garis L subskrip theta melalui titik asal, vektor x, dan vektor P subskrip theta dari x hasil pencerminan x terhadap garis tersebut">
+      <grouped>pf-ex-reflection-def-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-reflection-def-axes</active>
+        <active>pf-ex-reflection-def-line</active>
+        <active>pf-ex-reflection-def-angle</active>
+        <active>pf-ex-reflection-def-v</active>
+        <active>pf-ex-reflection-def-Rv</active>
+      </children>
+      <components>
+        <active>pf-ex-reflection-def-axes</active>
+        <active>pf-ex-reflection-def-line</active>
+        <active>pf-ex-reflection-def-angle</active>
+        <active>pf-ex-reflection-def-v</active>
+        <active>pf-ex-reflection-def-Rv</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-reflection-def-axes" speech2="Sumbu horizontal dan vertikal yang berpotongan di titik asal">
+      <active>pf-ex-reflection-def-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-reflection-def-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-def-line" speech2="Garis L subskrip theta melalui titik asal dengan arah satu koma satu koma dua lima">
+      <active>pf-ex-reflection-def-line</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-reflection-def-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-def-angle" speech2="Garis membentuk sudut theta berlawanan arah jarum jam terhadap sumbu horizontal positif">
+      <active>pf-ex-reflection-def-angle</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-reflection-def-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-def-v" speech2="Vektor x dari titik asal ke titik negatif nol koma tujuh lima, satu koma lima">
+      <active>pf-ex-reflection-def-v</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex-reflection-def-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-def-Rv" speech2="Vektor P subskrip theta dari x hasil pencerminan x terhadap garis, dari titik asal ke kira-kira satu koma enam dua delapan, negatif nol koma empat nol tiga">
+      <active>pf-ex-reflection-def-Rv</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-ex-reflection-def-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

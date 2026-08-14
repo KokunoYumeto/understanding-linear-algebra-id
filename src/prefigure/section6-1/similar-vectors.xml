@@ -16,12 +16,12 @@
     </vector>
   </coordinates>
 
-  <annotations text="Of the following three vectors, which are most similar?">
+  <annotations text="Di antara ketiga vektor berikut, manakah yang paling mirip?">
     <annotation ref="v"
-                text="The vector v"/>
+                text="Vektor v"/>
     <annotation ref="w"
-                text="The vector w"/>
+                text="Vektor w"/>
     <annotation ref="u"
-                text="The vector u"/>
+                text="Vektor u"/>
   </annotations>
 </diagram>

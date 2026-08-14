@@ -10,15 +10,23 @@
     -0.26],[-1.24, -0.99],[-0.33, 0.17],[2.32, 0.97],[-1.61, -0.97]]
   </definition>
   <coordinates bbox="(-5,-5,5,5)">
-    <grid-axes decorations="no"/>
-    <vector v="(2.635,1.434)" thickness="3" offset="(0,-5)">
+    <grid-axes at="axes" decorations="no"/>
+    <vector at="u1" v="(2.635,1.434)" thickness="3" offset="(0,-5)">
       <m>\uvec_1</m>
     </vector>
-    <vector v="(-1.434,2.635)" thickness="3">
+    <vector at="u2" v="(-1.434,2.635)" thickness="3">
       <m>\uvec_2</m>
     </vector>
-    <repeat parameter="p in data">
-      <point p="p" size="5"/>
+    <repeat at="data-points" parameter="p in data" annotate="yes"
+            text="Lima belas titik data">
+      <point at="data-point" p="p" size="5" annotate="yes"
+             text="Sebuah titik data"/>
     </repeat>
   </coordinates>
+  <annotations text="Sebaran lima belas titik data beserta dua arah komponen utama u satu dan u dua">
+    <annotation ref="axes" text="Kisi dan sumbu koordinat"/>
+    <annotation ref="u1" text="Arah komponen utama pertama, u satu"/>
+    <annotation ref="u2" text="Arah komponen utama kedua, u dua"/>
+    <annotation ref="data-points"/>
+  </annotations>
 </diagram>

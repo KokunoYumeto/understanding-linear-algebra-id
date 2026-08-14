@@ -2,45 +2,46 @@
 
 <section xml:id="sec-least-squares"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title> Orthogonal least squares </title>
+  <title> Kuadrat terkecil ortogonal </title>
 
   <introduction>
     <p>
-      Our work so far has developed a rich set of tools that allow us
-      to use orthogonality to simplify some problems.  As we
-      will see in this section, these tools lead naturally to several
-      important techniques for working with data, such as linear
-      regression.
+      Pembahasan kita sejauh ini telah menghasilkan seperangkat alat
+      yang kaya untuk memanfaatkan keortogonalan dalam menyederhanakan
+      berbagai persoalan. Seperti yang akan kita lihat dalam bagian ini,
+      alat-alat tersebut secara alami mengarah pada beberapa teknik penting
+      untuk mengolah data, seperti regresi linear.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
     <p>
-      Suppose we collect some data when performing an experiment and
-      plot it as shown on the left of <xref ref="lst-squares-intro"
-      />.  Notice that there is no line on which all the points lie;
-      in fact, it would be surprising if there were since we can
-      expect some uncertainty in the measurements recorded.  There
-      does, however, appear to be a line, as shown on the right, on which
-      the points <em> almost</em> lie.
+      Misalkan kita mengumpulkan sejumlah data ketika melakukan percobaan,
+      lalu memplotnya seperti yang tampak di sebelah kiri <xref
+      ref="lst-squares-intro" />. Perhatikan bahwa tidak ada satu garis
+      yang memuat semua titik; bahkan, keberadaan garis semacam itu akan
+      mengejutkan karena kita dapat mengharapkan adanya ketidakpastian dalam
+      pengukuran yang dicatat. Namun, tampaknya ada sebuah garis, seperti
+      yang diperlihatkan di sebelah kanan, yang <em>hampir</em> memuat
+      titik-titik tersebut.
     </p>
     
     <figure xml:id="lst-squares-intro">
       <caption>
-	A collection of points and a line approximating the
-	linear relationship implied by them.
+	Sekumpulan titik dan sebuah garis yang menghampiri hubungan
+	linear yang ditunjukkan oleh titik-titik tersebut.
       </caption>
       <sidebyside widths="45% 45%">
 	<image>
           <shortdescription>
-            A scatter plot of two dimensional data points that
-            approximately lie on a line.
+            Plot pencar titik-titik data dua dimensi yang kira-kira
+            terletak pada sebuah garis.
           </shortdescription>
           <description>
-            <p>A scatter plot of two dimensional data points that
-            approximately lie on a line.</p>
+            <p>Plot pencar titik-titik data dua dimensi yang kira-kira
+            terletak pada sebuah garis.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-lst-squares-1-1">
@@ -49,12 +50,12 @@
         </image>
 	<image>
           <shortdescription>
-            A scatter plot of two dimensional data points and a line
-            on which they approximately lie.
+            Plot pencar titik-titik data dua dimensi dan sebuah garis
+            yang kira-kira memuat titik-titik tersebut.
           </shortdescription>
           <description>
-            <p>A scatter plot of two dimensional data points and a line
-            on which they approximately lie.</p>
+            <p>Plot pencar titik-titik data dua dimensi dan sebuah garis
+            yang kira-kira memuat titik-titik tersebut.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-lst-squares-2-1">
@@ -65,23 +66,22 @@
     </figure>
 
     <p>
-      In this section, we'll explore how the techniques developed in
-      this chapter enable us to find the line that best approximates
-      the data.  More specifically, we'll see how the search for a
-      line passing through the data points leads to an inconsistent
-      system <m>A\xvec=\bvec</m>.  Since we are unable to find a
-      solution, we instead seek the vector <m>\xvec</m>
-      where <m>A\xvec</m> is as close as possible to <m>\bvec</m>.
-      Orthogonal projection gives us just the right tool for doing
-      this.
+      Dalam bagian ini, kita akan menelaah bagaimana teknik-teknik yang
+      dikembangkan dalam bab ini memungkinkan kita menentukan garis yang
+      paling baik menghampiri data. Secara lebih khusus, kita akan melihat
+      bahwa pencarian garis yang melalui titik-titik data menghasilkan
+      sistem tak konsisten <m>A\xvec=\bvec</m>. Karena kita tidak dapat
+      menemukan solusi, sebagai gantinya kita mencari vektor <m>\xvec</m>
+      sedemikian sehingga <m>A\xvec</m> sedekat mungkin dengan
+      <m>\bvec</m>. Proyeksi ortogonal menyediakan alat yang tepat untuk
+      melakukannya.
     </p>
     
     <exploration label="ula-preview-6-5">
       <task label="ula-preview-6-5-a">
         <statement>
-	  <p> Is there a solution to the equation
-	  <m>A\xvec=\bvec</m> where <m>A</m> and <m>\bvec</m> are such
-	  that
+	  <p> Apakah persamaan <m>A\xvec=\bvec</m> memiliki solusi jika
+	  <m>A</m> dan <m>\bvec</m> diberikan oleh
 	  <md>
 	    \begin{bmatrix}
 	    1 \amp 2 \\
@@ -98,7 +98,7 @@
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The reduced row echelon form
+	    Bentuk eselon baris tereduksi
 	    <md>
 	      \left[
 	      \begin{array}{cc|c}
@@ -116,7 +116,7 @@
 	      \end{array}
 	      \right]
 	    </md>
-	    shows that there is no solution.
+	    menunjukkan bahwa tidak ada solusi.
 	  </p>
         </solution>
       </task>
@@ -124,16 +124,16 @@
       <task label="ula-preview-6-5-b">
         <statement>
 	  <p>
-	    We know that <m>\threevec12{-1}</m> and
-	    <m>\threevec250</m> form a basis for <m>\col(A)</m>.  Find
-	    an orthogonal basis for <m>\col(A)</m>.
+	    Kita mengetahui bahwa <m>\threevec12{-1}</m> dan
+	    <m>\threevec250</m> membentuk basis bagi <m>\col(A)</m>.
+	    Tentukan sebuah basis ortogonal bagi <m>\col(A)</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    Applying Gram-Schmidt, we find an orthogonal basis
-	    consisting of <m>\wvec_1=\cthreevec12{-1}</m> and
+	    Dengan menerapkan Gram–Schmidt, kita memperoleh basis ortogonal
+	    yang terdiri atas <m>\wvec_1=\cthreevec12{-1}</m> dan
 	    <m>\wvec_2=\threevec012</m>.
 	  </p>
         </solution>
@@ -142,14 +142,14 @@
       <task label="ula-preview-6-5-c">
         <statement>
 	  <p>
-	    Find the orthogonal projection <m>\widehat\bvec</m>
-	    of <m>\bvec</m> onto <m>\col(A)</m>.
+	    Tentukan proyeksi ortogonal <m>\widehat\bvec</m> dari
+	    <m>\bvec</m> pada <m>\col(A)</m>.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The projection formula gives <m>\bhat =
+	    Rumus proyeksi memberikan <m>\bhat =
 	    \cthreevec0{-1}{-2}</m>.
 	  </p>
         </solution>
@@ -158,15 +158,15 @@
       <task label="ula-preview-6-5-d">
         <statement>
 	  <p>
-	    Explain why the equation <m>A\xvec=\widehat\bvec</m>
-	    must be consistent and then find its solution.
+	    Jelaskan mengapa persamaan <m>A\xvec=\widehat\bvec</m>
+	    pasti konsisten, lalu tentukan solusinya.
 	  </p>
         </statement>
         <response component="rs-preview"/>
         <solution>
 	  <p>
-	    The equation is consistent because <m>\bhat</m> is in
-	    <m>\col(A)</m>.  We find the solution
+	    Persamaan tersebut konsisten karena <m>\bhat</m> berada dalam
+	    <m>\col(A)</m>. Kita memperoleh solusi
 	    <m>\xvec=\twovec2{-1}</m>.
 	  </p>
         </solution>
@@ -175,14 +175,14 @@
       <task component="rs-preview">
         <query label="ula-preview-6-5-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -190,8 +190,8 @@
       <task component="rs-preview"
             label="ula-preview-6-5-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin
+          telah memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -199,43 +199,43 @@
   </subsection>
 
   <subsection>
-    <title> A first example </title>
+    <title> Contoh pertama </title>
 
     <p>
-      When we've encountered inconsistent systems in the past, we've
-      simply said there is no solution and moved on.  The preview
-      activity, however, shows how we can find approximate solutions
-      to an inconsistent system: if there are no solutions to
-      <m>A\xvec = \bvec</m>, we instead solve the consistent system
-      <m>A\xvec = \bhat</m>, the orthogonal projection of <m>\bvec</m>
-      onto <m>\col(A)</m>.  As we'll see, this solution is, in a
-      specific sense, the best possible.
+      Ketika sebelumnya menjumpai sistem tak konsisten, kita hanya
+      menyatakan bahwa tidak ada solusi, lalu beralih ke persoalan lain.
+      Namun, aktivitas pratinjau memperlihatkan cara mencari solusi
+      hampiran bagi sistem tak konsisten: jika <m>A\xvec = \bvec</m>
+      tidak memiliki solusi, sebagai gantinya kita menyelesaikan sistem
+      konsisten <m>A\xvec = \bhat</m>, dengan ruas kanannya merupakan
+      proyeksi ortogonal <m>\bvec</m> pada <m>\col(A)</m>. Seperti yang
+      akan kita lihat, dalam arti tertentu solusi ini adalah solusi
+      terbaik yang mungkin.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  Suppose we have three data points <m>(1,1)</m>,
-	  <m>(2,1)</m>, and <m>(3,3)</m> and that we would like to find a
-	  line passing through them.
+	  Misalkan kita mempunyai tiga titik data <m>(1,1)</m>,
+	  <m>(2,1)</m>, dan <m>(3,3)</m>, serta ingin menentukan sebuah
+	  garis yang melalui ketiganya.
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Plot these three points in <xref ref="fig-ls-empty"
-		/>.  Are you able to draw a line that passes through
-		all three points?
+		Plot ketiga titik ini pada <xref ref="fig-ls-empty" />.
+		Dapatkah Anda menggambar sebuah garis yang melalui
+		ketiga titik tersebut?
               </p>
 		<figure xml:id="fig-ls-empty">
-		  <caption> Plot the three data points here. </caption>
+		  <caption> Plot ketiga titik data di sini. </caption>
 		  <image width="50%">
                     <shortdescription>
-                      A two dimensional coordinate grid and set of
-                      axes.
+                      Kisi koordinat dua dimensi beserta sumbu-sumbunya.
                     </shortdescription>
                     <description>
-                      <p>A standard <m>1\times1</m> coordinate grid
-                      and set of axes.  The horizontal and vertical
-                      ranges run from <m>-1</m> to <m>4</m>.</p>
+                      <p>Kisi koordinat baku <m>1\times1</m> beserta
+                      sumbu-sumbunya. Rentang horizontal dan vertikal
+                      membentang dari <m>-1</m> hingga <m>4</m>.</p>
                     </description>
                     <prefigure xmlns="https://prefigure.org"
                                label="pf-empty-ls">
@@ -247,43 +247,42 @@
 	    
 	    <li>
 	      <p>
-		Remember that the equation of a line can be written
-		as <m>b + mx=y</m> where <m>m</m> is the slope and <m>b</m> is
-		the <m>y</m>-intercept.  We will try to find <m>b</m> and
-		<m>m</m> so that the three points lie on the line.
+		Ingat bahwa persamaan garis dapat ditulis sebagai
+		<m>b + mx=y</m>, dengan <m>m</m> sebagai gradien dan <m>b</m>
+		sebagai titik potong sumbu <m>y</m>. Kita akan mencari <m>b</m>
+		dan <m>m</m> sedemikian sehingga ketiga titik terletak pada garis itu.
 	      </p>
 	      
 	      <p>
-		The first data point <m>(1,1)</m> gives an equation
-		for <m>b</m> and <m>m</m>.  In particular, we know that when
-		<m>x=1</m>, then <m>y=1</m> so we have
-		<m>b + m(1) = 1</m> or <m>b + m = 1</m>.  Use the other two
-		data points to create a linear system describing <m>m</m> and
-		<m>b</m>.
+		Titik data pertama <m>(1,1)</m> memberikan sebuah persamaan
+		bagi <m>b</m> dan <m>m</m>. Secara khusus, kita mengetahui bahwa
+		ketika <m>x=1</m>, maka <m>y=1</m>, sehingga kita memperoleh
+		<m>b + m(1) = 1</m> atau <m>b + m = 1</m>. Gunakan dua titik
+		data lainnya untuk membentuk sistem linear yang memuat <m>m</m>
+		dan <m>b</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		We have obtained a linear system having three equations,
-		one from each data 
-		point, for the two unknowns <m>b</m> and <m>m</m>.
-		Identify a matrix <m>A</m> and vector <m>\bvec</m> so
-		that the system has the form <m>A\xvec=\bvec</m>, where
-		<m>\xvec=\ctwovec bm</m>.  
+		Kita telah memperoleh sistem linear dengan tiga persamaan,
+		masing-masing berasal dari satu titik data, untuk dua peubah
+		tak diketahui <m>b</m> dan <m>m</m>. Tentukan matriks <m>A</m>
+		dan vektor <m>\bvec</m> sehingga sistem tersebut berbentuk
+		<m>A\xvec=\bvec</m>, dengan <m>\xvec=\ctwovec bm</m>.
 	      </p>
 
 	      <p>
-		Notice that the unknown vector <m>\xvec=\ctwovec bm</m>
-		describes the line that we seek.
+		Perhatikan bahwa vektor tak diketahui
+		<m>\xvec=\ctwovec bm</m> menyatakan garis yang kita cari.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Is there a solution to this linear system?  How does
-		this question relate to your attempt to draw a line
-		through the three points above?
+		Apakah sistem linear ini memiliki solusi? Bagaimana pertanyaan
+		ini berkaitan dengan upaya Anda menggambar sebuah garis yang
+		melalui ketiga titik di atas?
               </p>
 		<sage>
 		  <input>
@@ -294,21 +293,21 @@
 
 	    <li>
 	      <p>
-		Since this system is inconsistent, we know that
-		<m>\bvec</m> is not in the column space <m>\col(A)</m>.
-		Find an orthogonal basis for <m>\col(A)</m> and use it
-		to find the orthogonal projection <m>\widehat\bvec</m>
-		of <m>\bvec</m> onto <m>\col(A)</m>.
+		Karena sistem ini tak konsisten, kita mengetahui bahwa
+		<m>\bvec</m> tidak berada dalam ruang kolom <m>\col(A)</m>.
+		Tentukan basis ortogonal bagi <m>\col(A)</m>, lalu gunakan basis
+		itu untuk menentukan proyeksi ortogonal <m>\widehat\bvec</m>
+		dari <m>\bvec</m> pada <m>\col(A)</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Since <m>\widehat\bvec</m> is in <m>\col(A)</m>, the
-		equation <m>A\xvec = \widehat\bvec</m> is consistent.  Find its
-		solution <m>\xvec = \ctwovec{b}{m}</m> and sketch the line
-		<m>y=b + mx</m> in <xref ref="fig-ls-empty" />.  We say that
-		this is the line of best fit.
+		Karena <m>\widehat\bvec</m> berada dalam <m>\col(A)</m>,
+		persamaan <m>A\xvec = \widehat\bvec</m> konsisten. Tentukan
+		solusinya, <m>\xvec = \ctwovec{b}{m}</m>, lalu sketsakan garis
+		<m>y=b + mx</m> pada <xref ref="fig-ls-empty" />. Garis ini
+		disebut garis kecocokan terbaik.
 	      </p>
 	    </li>
 	  </ol>
@@ -320,13 +319,12 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		It's not
-		possible to draw a line through all three points.
+		Tidak mungkin menggambar sebuah garis yang melalui ketiga titik.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have the equations
+		Kita memperoleh persamaan-persamaan
 		<md>
 		  <mrow>
 		    b + m \amp {}={} 1
@@ -342,16 +340,16 @@
 	    </li>
 	    <li>
 	      <p>
-		We have <m>A = \begin{bmatrix}
+		Kita mempunyai <m>A = \begin{bmatrix}
 		1 \amp 1 \\
 		1 \amp 2 \\
 		1 \amp 3 \\
-		\end{bmatrix}</m> and <m>\bvec=\threevec113</m>.
+		\end{bmatrix}</m> dan <m>\bvec=\threevec113</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		This linear system is inconsistent.
+		Sistem linear ini tak konsisten.
 	      </p>
 	    </li>
 	    <li>
@@ -362,13 +360,12 @@
 	    <li>
 	      <p>
 		<m>\xvec=\twovec{-1/3}1</m>.
-		This line is shown in <xref
+		Garis ini diperlihatkan pada <xref
 		ref="fig-best-fit-line-ans" />.
 	      </p>
 	      <figure xml:id="fig-best-fit-line-ans">
 		<caption>
-		  The line that best approximates the three data
-		  points.
+		  Garis yang paling baik menghampiri ketiga titik data.
 		</caption>
 		<image width="50%">
                   <prefigure xmlns="https://prefigure.org"
@@ -386,13 +383,13 @@
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		After plotting the points, we see that it's not
-		possible to draw a line through all three points.
+		Setelah memplot titik-titik tersebut, kita melihat bahwa tidak
+		mungkin menggambar sebuah garis yang melalui ketiganya.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We have the equations
+		Kita memperoleh persamaan-persamaan
 		<md>
 		  <mrow>
 		    b + m \amp {}={} 1
@@ -408,43 +405,41 @@
 	    </li>
 	    <li>
 	      <p>
-		We have <m>A = \begin{bmatrix}
+		Kita mempunyai <m>A = \begin{bmatrix}
 		1 \amp 1 \\
 		1 \amp 2 \\
 		1 \amp 3 \\
-		\end{bmatrix}</m> and <m>\bvec=\threevec113</m>.
+		\end{bmatrix}</m> dan <m>\bvec=\threevec113</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Finding the reduced row echelon form of the associated
-		augmented matrix tells us this is an inconsistent
-		system.  Since a solution would describe a line
-		passing through the three points, we should expect
-		this.
+		Bentuk eselon baris tereduksi dari matriks diperbesar yang
+		terkait menunjukkan bahwa sistem ini tak konsisten. Hal ini
+		sesuai dugaan, sebab sebuah solusi akan menyatakan garis yang
+		melalui ketiga titik tersebut.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Applying Gram-Schmidt gives us the orthogonal basis
-		<m>\wvec_1=\threevec111</m> and <m>\wvec_2 =
-		\threevec{-1}01</m>.  Projecting <m>\bvec</m> onto
-		<m>\col(A)</m> gives
+		Dengan menerapkan Gram–Schmidt, kita memperoleh basis ortogonal
+		<m>\wvec_1=\threevec111</m> dan <m>\wvec_2 =
+		\threevec{-1}01</m>. Memproyeksikan <m>\bvec</m> secara
+		ortogonal pada <m>\col(A)</m> menghasilkan
 		<m>\bhat=\threevec{2/3}{5/3}{8/3}</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Solving the equation <m>A\xvec = \bhat</m> gives
-		<m>\xvec=\ctwovec{-1/3}1</m>, which describes a line
-		having vertical intercept <m>b=-1/3</m> and the slope
-		<m>=1</m>.  This line is shown in <xref
+		Menyelesaikan persamaan <m>A\xvec = \bhat</m> menghasilkan
+		<m>\xvec=\ctwovec{-1/3}1</m>, yang menyatakan garis dengan
+		titik potong sumbu vertikal <m>b=-1/3</m> dan gradien
+		<m>m=1</m>. Garis ini diperlihatkan pada <xref
 		ref="fig-best-fit-line" />.
 	      </p>
 	      <figure xml:id="fig-best-fit-line">
 		<caption>
-		  The line that best approximates the three data
-		  points.
+		  Garis yang paling baik menghampiri ketiga titik data.
 		</caption>
 		<image width="50%">
                   <prefigure xmlns="https://prefigure.org"
@@ -462,11 +457,11 @@
     </activity>
 
     <p>
-      This activity illustrates the idea behind a technique known as
-      <em>orthogonal least squares</em>, which we have been working
-      toward throughout this chapter.  If the data points are denoted as
-      <m>(x_i, y_i)</m>, we construct the matrix <m>A</m> and vector
-      <m>\bvec</m> as
+      Aktivitas ini menggambarkan gagasan yang melandasi teknik bernama
+      <em>kuadrat terkecil ortogonal</em>, yang telah kita persiapkan
+      sepanjang bab ini. Jika titik-titik data dinyatakan sebagai
+      <m>(x_i, y_i)</m>, kita membentuk matriks <m>A</m> dan vektor
+      <m>\bvec</m> sebagai
       <md>
 	A =
 	\begin{bmatrix}
@@ -476,31 +471,29 @@
 	\end{bmatrix},\hspace{24pt}
 	\bvec = \threevec{y_1}{y_2}{y_3}\text{.}
       </md>
-      With the vector <m>\xvec=\ctwovec bm</m> representing the line
-      <m>b+mx = y</m>, we see that
-      the equation <m>A\xvec=\bvec</m> describes a line passing
-      through all the data points.  In our activity, it is visually
-      apparent that there is no such line, which agrees with
-      the fact that the equation <m>A\xvec=\bvec</m> is inconsistent.
+      Dengan vektor <m>\xvec=\ctwovec bm</m> menyatakan garis
+      <m>b+mx = y</m>, kita melihat bahwa persamaan
+      <m>A\xvec=\bvec</m> menyatakan garis yang melalui semua titik data.
+      Dalam aktivitas kita, secara visual tampak jelas bahwa tidak ada
+      garis semacam itu, selaras dengan fakta bahwa persamaan
+      <m>A\xvec=\bvec</m> tak konsisten.
     </p>
 
     <p>
-      Remember that <m>\bhat</m>, the orthogonal projection of
-      <m>\bvec</m> onto <m>\col(A)</m>, is the closest vector in
-      <m>\col(A)</m> to <m>\bvec</m>.  Therefore, when we solve the
-      equation <m>A\xvec=\bhat</m>, we are finding the vector
-      <m>\xvec</m> so that <m>A\xvec = 
-      \threevec{b+mx_1}{b+mx_2}{b+mx_3}</m> is as close to
-      <m>\bvec=\threevec{y_1}{y_2}{y_3}</m>
-      as possible.  Let's think about what this means within the
-      context of this problem.
+      Ingat bahwa <m>\bhat</m>, yaitu proyeksi ortogonal <m>\bvec</m>
+      pada <m>\col(A)</m>, merupakan vektor dalam <m>\col(A)</m> yang
+      paling dekat dengan <m>\bvec</m>. Oleh karena itu, ketika kita
+      menyelesaikan persamaan <m>A\xvec=\bhat</m>, kita mencari vektor
+      <m>\xvec</m> sedemikian sehingga <m>A\xvec =
+      \threevec{b+mx_1}{b+mx_2}{b+mx_3}</m> sedekat mungkin dengan
+      <m>\bvec=\threevec{y_1}{y_2}{y_3}</m>. Mari kita pikirkan makna
+      hal ini dalam konteks persoalan tersebut.
     </p>
 
     <p>
-      The difference <m>\bvec-A\xvec =
-      \threevec{y_1-(b+mx_1)}{y_2-(b+mx_2)}{y_3-(b+mx_3)}</m> so that
-      the square of the distance between <m> A\xvec</m> and
-      <m>\bvec</m> is
+      Selisihnya adalah <m>\bvec-A\xvec =
+      \threevec{y_1-(b+mx_1)}{y_2-(b+mx_2)}{y_3-(b+mx_3)}</m>, sehingga
+      kuadrat jarak antara <m>A\xvec</m> dan <m>\bvec</m> adalah
       <md>
 	<mrow>
 	  \len{\bvec - A\xvec}^2 \amp =
@@ -511,40 +504,39 @@
 	  \left(y_3-(b+mx_3)\right)^2\text{.}
 	</mrow>
       </md>
-      Our approach finds the values for <m>b</m> and <m>m</m> that
-      make this sum of squares as small as possible, which is
-      why we call this a <em>least-squares</em> problem.
+      Pendekatan kita menentukan nilai <m>b</m> dan <m>m</m> yang membuat
+      jumlah kuadrat ini sekecil mungkin; karena itulah persoalan ini
+      disebut persoalan <em>kuadrat terkecil</em>.
     </p>
 
     <p>
-      Drawing the line defined by the vector <m>\xvec=\ctwovec bm</m>,
-      the quantity <m>y_i - (b + mx_i)</m> reflects the vertical
-      distance between the line and the data point <m>(x_i, y_i)</m>,
-      as shown in <xref ref="fig-least-squares-def" />.  Seen in this
-      way, the square of the distance <m>\len{\bvec-A\xvec}^2</m> is a
-      measure of how much the line defined by the vector <m>\xvec</m>
-      misses the data points.  The solution to the least-squares
-      problem is the line that misses the data points by the smallest
-      amount possible.
+      Ketika garis yang ditentukan oleh vektor <m>\xvec=\ctwovec bm</m>
+      digambar, besaran <m>y_i - (b + mx_i)</m> menyatakan jarak vertikal
+      antara garis tersebut dan titik data <m>(x_i, y_i)</m>, seperti
+      diperlihatkan pada <xref ref="fig-least-squares-def" />. Dengan
+      sudut pandang ini, kuadrat jarak <m>\len{\bvec-A\xvec}^2</m>
+      mengukur seberapa jauh garis yang ditentukan oleh vektor
+      <m>\xvec</m> meleset dari titik-titik data. Solusi persoalan kuadrat
+      terkecil adalah garis yang meleset dari titik-titik data sekecil
+      mungkin.
     </p>
 
     <figure xml:id="fig-least-squares-def">
       <caption>
-	The solution of the least-squares problem and the vertical
-	distances between the line and the data points.
+	Solusi persoalan kuadrat terkecil dan jarak vertikal antara
+	garis dengan titik-titik data.
       </caption>
       <image width="50%">
         <shortdescription>
-          Three data points, the least squares line, and
-          vertical lines from the points to the line.
+          Tiga titik data, garis kuadrat terkecil, dan garis-garis
+          vertikal dari titik-titik tersebut menuju garis itu.
         </shortdescription>
         <description>
-          <p>Three data points from the last activity and
-          the line given as the solution to the least
-          squares problem.  There are vertical line
-          segments from each of the data points to the
-          least squares line that demonstrate the degree
-          to which the line misses the points.</p>
+          <p>Tiga titik data dari aktivitas sebelumnya dan garis yang
+          diberikan sebagai solusi persoalan kuadrat terkecil. Terdapat
+          ruas-ruas garis vertikal dari setiap titik data menuju garis
+          kuadrat terkecil yang menunjukkan seberapa jauh garis tersebut
+          meleset dari titik-titik itu.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-line-regress-1">
@@ -555,49 +547,44 @@
   </subsection>
 
   <subsection>
-    <title> Solving least-squares problems </title>
+    <title> Menyelesaikan persoalan kuadrat terkecil </title>
     
-    <p> Now that we've seen an example of what we're trying to
-    accomplish, let's put this technique into a more general
-    framework.
+    <p> Setelah melihat sebuah contoh mengenai tujuan yang hendak kita
+    capai, mari kita tempatkan teknik ini dalam kerangka yang lebih umum.
     </p>
 
-    <p> Given an inconsistent system <m>A\xvec = \bvec</m>, we seek
-    the vector <m>\xvec</m> that minimizes the distance from
-    <m>A\xvec</m> to <m>\bvec</m>.  In other words, <m>\xvec</m>
-    satisfies <m>A\xvec = \widehat\bvec</m>, where <m>\bhat</m> is the
-    orthogonal projection of <m>\bvec</m> onto the column space
-    <m>\col(A)</m>.  We know the equation <m>A\xvec=\bhat</m> is
-    consistent since <m>\bhat</m> is in <m>\col(A)</m>, and we know
-    there is only one solution if we assume that the columns of
-    <m>A</m> are linearly independent.
-    </p>
-
-    <p>
-    We will usually denote the solution of
-    <m>A\xvec = \bhat</m> by <m>\xhat</m> and call this vector the
-    <em>least-squares approximate solution</em> of <m>A\xvec=\bvec</m>
-    to distinguish it from a (possibly non-existent) solution of
-    <m>A\xvec=\bvec</m>.
+    <p> Untuk sistem tak konsisten <m>A\xvec = \bvec</m>, kita mencari
+    vektor <m>\xvec</m> yang meminimumkan jarak dari <m>A\xvec</m> ke
+    <m>\bvec</m>. Dengan kata lain, <m>\xvec</m> memenuhi
+    <m>A\xvec = \widehat\bvec</m>, dengan <m>\bhat</m> merupakan
+    proyeksi ortogonal <m>\bvec</m> pada ruang kolom <m>\col(A)</m>.
+    Kita mengetahui bahwa persamaan <m>A\xvec=\bhat</m> konsisten karena
+    <m>\bhat</m> berada dalam <m>\col(A)</m>, dan solusinya tunggal jika
+    kita mengasumsikan kolom-kolom <m>A</m> bebas linear.
     </p>
 
     <p>
-      There is an alternative method for finding <m>\xhat</m> that does
-      not involve first finding the orthogonal projection <m>\bhat</m>.
-      Remember that <m>\bhat</m> 
-      is defined by
-      the fact that <m>\widehat\bvec - \bvec</m> is orthogonal to
-      <m>\col(A)</m>.  In other words, <m>\bhat-\bvec</m> is in the
-      orthogonal complement <m>\col(A)^\perp</m>, which <xref
-      ref="prop-col-orthog" /> tells us is the same as
-      <m>\nul(A^T)</m>.  Since <m>\bhat-\bvec</m> is in
-      <m>\nul(A^T)</m>, it follows that
+      Biasanya kita menyatakan solusi <m>A\xvec = \bhat</m> dengan
+      <m>\xhat</m> dan menyebut vektor ini <em>solusi hampiran kuadrat
+      terkecil</em> dari <m>A\xvec=\bvec</m>, untuk membedakannya dari
+      solusi <m>A\xvec=\bvec</m> yang mungkin saja tidak ada.
+    </p>
+
+    <p>
+      Ada metode alternatif untuk menentukan <m>\xhat</m> tanpa terlebih
+      dahulu menentukan proyeksi ortogonal <m>\bhat</m>. Ingat bahwa
+      <m>\bhat</m> didefinisikan oleh fakta bahwa
+      <m>\widehat\bvec - \bvec</m> ortogonal terhadap <m>\col(A)</m>.
+      Dengan kata lain, <m>\bhat-\bvec</m> berada dalam komplemen
+      ortogonal <m>\col(A)^\perp</m>, yang menurut <xref
+      ref="prop-col-orthog" /> sama dengan <m>\nul(A^T)</m>. Karena
+      <m>\bhat-\bvec</m> berada dalam <m>\nul(A^T)</m>, diperoleh
       <md>
 	A^T(\widehat\bvec-\bvec) = \zerovec\text{.}
       </md>
-      Because the least-squares approximate
-      solution is the vector <m>\xhat</m> such that <m>A\xhat =
-      \bhat</m>, we can rearrange this equation to see that
+      Karena solusi hampiran kuadrat terkecil adalah vektor <m>\xhat</m>
+      sedemikian sehingga <m>A\xhat = \bhat</m>, kita dapat menata ulang
+      persamaan ini untuk memperoleh
       <md>
 	<mrow>
 	  A^T(A\xhat - \bvec) \amp = \zerovec
@@ -609,17 +596,16 @@
 	  A^TA\xhat \amp = A^T\bvec\text{.}
 	</mrow>
       </md>
-      <idx> normal equation </idx>
-      This equation is called the <em>normal equation</em>, and we
-      have the following proposition.
+      <idx> persamaan normal </idx>
+      Persamaan ini disebut <em>persamaan normal</em>, dan kita mempunyai
+      proposisi berikut.
     </p>
 
     <proposition>
       <statement>
-	<p> If the columns of <m>A</m> are linearly independent, then
-	there is a unique least-squares approximate solution
-	<m>\xhat</m> to the equation <m>A\xvec=\bvec</m> given by the
-	normal equation
+	<p> Jika kolom-kolom <m>A</m> bebas linear, maka terdapat solusi
+	hampiran kuadrat terkecil tunggal <m>\xhat</m> bagi persamaan
+	<m>A\xvec=\bvec</m>, yang diberikan oleh persamaan normal
 	<md>
 	  A^TA\xhat = A^T\bvec\text{.}
 	</md>
@@ -629,7 +615,7 @@
 
     <example>
       <p>
-	Consider the equation
+	Perhatikan persamaan
 	<md>
 	  \begin{bmatrix}
 	  2 \amp 1 \\
@@ -639,27 +625,26 @@
 	  \xvec
 	  = \threevec{16}{-1}7
 	</md>
-	with matrix <m>A</m> and vector <m>\bvec</m>.  
-	Since this equation is inconsistent, we will find the least-squares
-	approximate solution <m>\xhat</m> by solving the normal
-	equation <m>A^TA\xhat = A^T\bvec</m>, which has the form
+	dengan matriks <m>A</m> dan vektor <m>\bvec</m>. Karena persamaan ini
+	tak konsisten, kita akan menentukan solusi hampiran kuadrat terkecil
+	<m>\xhat</m> dengan menyelesaikan persamaan normal
+	<m>A^TA\xhat = A^T\bvec</m>, yang berbentuk
 	<md>
 	  A^TA\xhat = \begin{bmatrix} 9 \amp -1 \\ -1 \amp 10 \\
 	  \end{bmatrix} \xhat = \twovec{23}{37} = A^T\bvec 
 	</md>
-	and the solution <m>\xhat=\twovec34</m>.
+	dan memiliki solusi <m>\xhat=\twovec34</m>.
       </p>
     </example>
 
     <activity>
       <statement>
 	<p>
-	  The rate at which a cricket chirps is related to the outdoor
-	  temperature, as reflected in some experimental data that we'll
-	  study in this activity.  The
-	  chirp rate <m>C</m> is expressed in chirps per second while the
-	  temperature <m>T</m> is in degrees Fahrenheit.  Evaluate the
-	  following cell to load the data:
+	  Laju bunyi jangkrik berkaitan dengan suhu luar ruangan, sebagaimana
+	  tercermin dalam sejumlah data percobaan yang akan kita kaji dalam
+	  aktivitas ini. Laju bunyi <m>C</m> dinyatakan dalam bunyi per detik,
+	  sedangkan suhu <m>T</m> dinyatakan dalam derajat Fahrenheit.
+	  Evaluasi sel berikut untuk memuat data:
         </p>
 	  <sage>
 	    <input>
@@ -673,23 +658,23 @@ list_plot(data, color='blue', size=40, xmin=12, xmax=22, ymin=60, ymax=100)
 	    </input>
 	  </sage>
           <p>
-	  Evaluating this cell also provides:
+	  Evaluasi sel ini juga menyediakan:
 	  <ul>
 	    <li>
-	      <p> the vectors <c>chirps</c> and <c>temps</c> formed from
-	      the columns of the dataset.
+	      <p> vektor <c>chirps</c> dan <c>temps</c> yang dibentuk dari
+	      kolom-kolom himpunan data.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		the command <c>onesvec(n)</c>, which creates an
-		<m>n</m>-dimensional vector whose entries are all one.
+		perintah <c>onesvec(n)</c>, yang membentuk vektor
+		berdimensi <m>n</m> dengan semua entrinya bernilai satu.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Remember that you can form a matrix whose columns are
-		the vectors <c>v1</c> and <c>v2</c> with
+		Ingat bahwa Anda dapat membentuk matriks yang kolom-kolomnya
+		adalah vektor <c>v1</c> dan <c>v2</c> dengan
 		<c>matrix([v1, v2]).T</c>.
 	      </p>
 	    </li>
@@ -697,30 +682,26 @@ list_plot(data, color='blue', size=40, xmin=12, xmax=22, ymin=60, ymax=100)
 	</p>
 
 	<p>
-	  We would like to represent this relationship by a linear
-	  function
+	  Kita ingin menyatakan hubungan ini dengan fungsi linear
 	  <md>
 	    \beta_0 + \beta_1 C = T\text{.}
 	  </md>
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Use the first data point <m>(C_1,T_1)=(20.0,88.6)</m>
-		to write an equation involving <m>\beta_0</m> and
+		Gunakan titik data pertama <m>(C_1,T_1)=(20.0,88.6)</m>
+		untuk menulis persamaan yang memuat <m>\beta_0</m> dan
 		<m>\beta_1</m>.
 	      </p>
 	    </li>
 	    
 	    <li>
 	      <p>
-		Suppose that we represent the unknowns using a vector
-		<m>\xvec = \twovec{\beta_0}{\beta_1}</m>.  Use the 15
-		data points to
-		create the matrix
-		<m>A</m> and vector <m>\bvec</m> 
-		so that the linear system
-		<m>A\xvec= \bvec</m> describes the unknown vector
-		<m>\xvec</m>.
+		Misalkan peubah-peubah tak diketahui dinyatakan dengan vektor
+		<m>\xvec = \twovec{\beta_0}{\beta_1}</m>. Gunakan 15 titik
+		data untuk membentuk matriks <m>A</m> dan vektor <m>\bvec</m>
+		sedemikian sehingga sistem linear <m>A\xvec= \bvec</m>
+		menyatakan vektor tak diketahui <m>\xvec</m>.
               </p>
 		<sage>
 		  <input>
@@ -730,39 +711,36 @@ list_plot(data, color='blue', size=40, xmin=12, xmax=22, ymin=60, ymax=100)
 
 	    <li>
 	      <p>
-		Write the normal equations <m>A^TA\xhat =
-		A^T\bvec</m>; that is, find the matrix <m>A^TA</m> and the
-		vector <m>A^T\bvec</m>.
+		Tuliskan persamaan normal <m>A^TA\xhat = A^T\bvec</m>;
+		dengan kata lain, tentukan matriks <m>A^TA</m> dan vektor
+		<m>A^T\bvec</m>.
 	      </p>
 	    </li>
 
 	    <li>
-	      <p> Solve the normal equations to find <m>\xhat</m>, the
-	      least-squares approximate solution to the equation
-	      <m>A\xvec=\bvec</m>.  Call your solution <c>xhat</c>
-	      since <c>x</c>
-	      has another meaning in Sage.</p>
+	      <p> Selesaikan persamaan normal untuk menentukan <m>\xhat</m>,
+	      yaitu solusi hampiran kuadrat terkecil bagi persamaan
+	      <m>A\xvec=\bvec</m>. Namai solusi Anda <c>xhat</c> karena
+	      <c>x</c> memiliki arti lain dalam Sage.</p>
 	      <sage>
 		<input>
 		</input>
 	      </sage>
 
 	      <p>
-		What are the values of <m>\beta_0</m> and <m>\beta_1</m>
-		that you found?
+		Berapakah nilai <m>\beta_0</m> dan <m>\beta_1</m> yang Anda peroleh?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		If the chirp rate is 22 chirps per second, what is
-		your prediction for the temperature?
+		Jika laju bunyi jangkrik adalah 22 bunyi per detik, berapakah
+		prediksi Anda untuk suhunya?
 	      </p>
 
 	      <p>
-		You can plot the data and your line, assuming you called
-		the solution <c>xhat</c>, using the cell
-		below.
+		Dengan asumsi solusi Anda dinamai <c>xhat</c>, Anda dapat memplot
+		data dan garis tersebut menggunakan sel di bawah ini.
               </p>
 		<sage>
 		  <input>
@@ -786,10 +764,9 @@ plot_model(xhat, data, domain=(12, 22))
 	    </li>
 	    <li>
 	      <p>
-		<m>A</m> is the <m>15\times2</m> matrix whose first
-		column consists only of 1's and whose second column is
-		the vector of chirp rates.  The vector <m>\bvec</m> is
-		the vector of temperatures.
+		<m>A</m> adalah matriks <m>15\times2</m> yang kolom pertamanya
+		hanya berisi 1 dan kolom keduanya adalah vektor laju bunyi
+		jangkrik. Vektor <m>\bvec</m> adalah vektor suhu.
 	      </p>
 	    </li>
 	    <li>
@@ -797,7 +774,7 @@ plot_model(xhat, data, domain=(12, 22))
 		<m>A^TA=\begin{bmatrix}
 		15.0 \amp 248.5 \\
 		248.5 \amp 4157.9 \\
-		\end{bmatrix}</m> and <m>A^T\bvec =
+		\end{bmatrix}</m> dan <m>A^T\bvec =
 		\twovec{1190.2}{19857.7}</m>
 	      </p>
 	    </li>
@@ -809,7 +786,7 @@ plot_model(xhat, data, domain=(12, 22))
 	    </li>
 	    <li>
 	      <p>
-		<m>97.9</m> degrees.
+		<m>97.9</m> derajat.
 	      </p>
 	    </li>
 	  </ol>
@@ -820,16 +797,15 @@ plot_model(xhat, data, domain=(12, 22))
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		We have the equation <m>\beta_0 + 20.0\beta_1 =
+		Kita mempunyai persamaan <m>\beta_0 + 20.0\beta_1 =
 		88.6</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>A</m> is the <m>15\times2</m> matrix whose first
-		column consists only of 1's and whose second column is
-		the vector of chirp rates.  The vector <m>\bvec</m> is
-		the vector of temperatures.
+		<m>A</m> adalah matriks <m>15\times2</m> yang kolom pertamanya
+		hanya berisi 1 dan kolom keduanya adalah vektor laju bunyi
+		jangkrik. Vektor <m>\bvec</m> adalah vektor suhu.
 	      </p>
 	    </li>
 	    <li>
@@ -837,7 +813,7 @@ plot_model(xhat, data, domain=(12, 22))
 		<m>A^TA=\begin{bmatrix}
 		15.0 \amp 248.5 \\
 		248.5 \amp 4157.9 \\
-		\end{bmatrix}</m> and <m>A^T\bvec =
+		\end{bmatrix}</m> dan <m>A^T\bvec =
 		\twovec{1190.2}{19857.7}</m>
 	      </p>
 	    </li>
@@ -849,8 +825,8 @@ plot_model(xhat, data, domain=(12, 22))
 	    </li>
 	    <li>
 	      <p>
-		The predicted temperature is <m>\beta_0 + 22\beta_1 =
-		97.9</m> degrees.
+		Suhu yang diprediksi adalah <m>\beta_0 + 22\beta_1 =
+		97.9</m> derajat.
 	      </p>
 	    </li>
 	  </ol>
@@ -860,58 +836,52 @@ plot_model(xhat, data, domain=(12, 22))
     </activity>
 
     <p>
-      This example demonstrates an approach, called <em>linear
-      regression</em>, in which a collection of data is modeled using
-      a linear function found by solving a least-squares problem.
-      Once we have the linear function that best fits the data,
-      we can make predictions about situations that we haven't
-      encountered in the data.  
+      Contoh ini memperlihatkan pendekatan yang disebut <em>regresi
+      linear</em>, yaitu sekumpulan data dimodelkan menggunakan fungsi
+      linear yang diperoleh dengan menyelesaikan persoalan kuadrat terkecil.
+      Setelah memperoleh fungsi linear yang paling cocok dengan data, kita
+      dapat membuat prediksi untuk keadaan yang belum muncul dalam data.
     </p>
 
     <p>
-      If we're going to use our function to make predictions, it's
-      natural to ask how much confidence we have in these
-      predictions.  This is a statistical question that leads to a
-      rich and well-developed theory<fn>For example, see
-      Gareth James, Daniela Witten, Trevor Hastie, Robert
-      Tibshirani. <em>An Introduction to Statistical Learning: with
-      Applications in R.</em> Springer, 2013.
-      </fn>, which we won't explore in much
-      detail here.  However, there is one simple measure of how well our
-      linear function fits the data that is known as the coefficient
-      of determination and denoted by <m>R^2</m>.
+      Jika fungsi tersebut akan kita gunakan untuk membuat prediksi,
+      wajar untuk menanyakan seberapa besar keyakinan kita terhadap
+      prediksi itu. Pertanyaan statistis ini mengarah pada teori yang kaya
+      dan telah berkembang dengan baik<fn>Sebagai contoh, lihat Gareth
+      James, Daniela Witten, Trevor Hastie, Robert Tibshirani.
+      <em>An Introduction to Statistical Learning: with Applications in
+      R.</em> Springer, 2013.</fn>, yang tidak akan kita bahas secara
+      terperinci di sini. Namun, ada satu ukuran sederhana mengenai
+      seberapa baik fungsi linear kita cocok dengan data, yaitu koefisien
+      determinasi yang dinyatakan dengan <m>R^2</m>.
     </p>
 
     <p>
-      We have seen that the square of the distance
-      <m>\len{\bvec-A\xvec}^2</m> measures the amount by which the
-      line 
-      fails to pass through the data points.  When the line is close
-      to the data points, we expect this number to be small.  However,
-      the size of this measure depends on the scale of the data.  For
-      instance, the two lines shown in <xref
-      ref="fig-regression-scale" /> seem to fit the data equally well,
-      but <m>|\bvec-A\xhat|^2</m> is 100 times larger on
-      the right.
+      Kita telah melihat bahwa kuadrat jarak
+      <m>\len{\bvec-A\xvec}^2</m> mengukur besarnya kegagalan garis
+      melewati titik-titik data. Ketika garis dekat dengan titik-titik
+      data, kita mengharapkan bilangan ini kecil. Namun, besar ukuran ini
+      bergantung pada skala data. Sebagai contoh, dua garis pada <xref
+      ref="fig-regression-scale" /> tampak sama-sama cocok dengan data,
+      tetapi <m>|\bvec-A\xhat|^2</m> di sebelah kanan 100 kali lebih besar.
     </p>
 
     <figure xml:id="fig-regression-scale">
       <caption>
-	The lines appear to fit equally well in spite of the fact that
-	<m>\len{\bvec-A\xhat}^2</m> differs by a factor of 100.
+	Garis-garis tampak sama-sama cocok meskipun
+	<m>\len{\bvec-A\xhat}^2</m> berbeda dengan faktor 100.
       </caption>
       <sidebyside widths="45% 45%">
 	<image>
           <shortdescription>
-            Three data points, the least squares line, and
-            vertical line segments from the points to the
-            line.
+            Tiga titik data, garis kuadrat terkecil, dan ruas-ruas
+            garis vertikal dari titik-titik menuju garis tersebut.
           </shortdescription>
           <description>
-            <p>The three data points from the activity, the
-            least squares line, and vertical line segments
-            from the data points to the line indicating the
-            degree to which the line misses the points.</p>
+            <p>Tiga titik data dari aktivitas, garis kuadrat terkecil,
+            dan ruas-ruas garis vertikal dari titik-titik data menuju
+            garis yang menunjukkan seberapa jauh garis tersebut meleset
+            dari titik-titik itu.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-line-regress-1-2">
@@ -920,18 +890,17 @@ plot_model(xhat, data, domain=(12, 22))
         </image>
 	<image>
           <shortdescription>
-            A similar set of three data points whose coordinates have
-            been multiplied by a factor of 10.
+            Sekumpulan tiga titik data serupa yang koordinatnya telah
+            dikalikan dengan faktor 10.
           </shortdescription>
           <description>
-            <p>This diagram is similar to the previous one, except the
-            coordinates of the data points have been scaled by a
-            factor of <m>10</m>.  For example, the point <m>(1,1)</m>
-            in the original data set has been scaled to <m>(10,10)</m>
-            in this set.  The least squares line and vertical line
-            segments from the points to the line also appear.  The key
-            observation is that the two diagrams look exactly the same
-            except for the scale on the axes.</p>
+            <p>Diagram ini serupa dengan diagram sebelumnya, tetapi
+            koordinat titik-titik data telah diskalakan dengan faktor
+            <m>10</m>. Sebagai contoh, titik <m>(1,1)</m> dalam himpunan
+            data semula diskalakan menjadi <m>(10,10)</m> dalam himpunan
+            ini. Garis kuadrat terkecil dan ruas-ruas garis vertikal dari
+            titik menuju garis juga ditampilkan. Pengamatan utamanya ialah
+            kedua diagram tampak persis sama, kecuali skala pada sumbu.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-line-regress-10">
@@ -942,67 +911,64 @@ plot_model(xhat, data, domain=(12, 22))
     </figure>
 
     <p>
-      The coefficient of determination <m>R^2</m> is defined by
-      normalizing <m>|\bvec-A\xhat|^2</m> so that it is
-      independent of the scale.  Recall that we described how to
-      demean a vector in
-      <xref ref="sec-dot-product" />:  given a vector <m>\vvec</m>, we
-      obtain <m>\widetilde{\vvec}</m> by subtracting the average of the
-      components from each component.  
+      Koefisien determinasi <m>R^2</m> didefinisikan dengan menormalkan
+      <m>|\bvec-A\xhat|^2</m> agar tidak bergantung pada skala. Ingat
+      bahwa pada <xref ref="sec-dot-product" /> kita telah menjelaskan
+      cara memusatkan sebuah vektor: untuk vektor <m>\vvec</m>, kita
+      memperoleh <m>\widetilde{\vvec}</m> dengan mengurangkan rata-rata
+      komponennya dari setiap komponen.
     </p>
 
     <definition>
-      <title> Coefficient of determination </title>
+      <title> Koefisien determinasi </title>
       <statement>
 	<p>
-          <idx> coefficient of determination </idx>
-          <idx> R squared </idx>
-	  The coefficient of determination is
+          <idx> koefisien determinasi </idx>
+          <idx> R kuadrat </idx>
+	  Koefisien determinasi adalah
 	  <md>
 	    R^2 = 1 - \frac{|\bvec - A\xhat|^2}
 	    {|\widetilde{\bvec}|^2},
 	  </md>
-	  where <m>\widetilde{\bvec}</m> is the vector obtained by
-	  demeaning 
-	  <m>\bvec</m>.
+	  dengan <m>\widetilde{\bvec}</m> merupakan vektor yang diperoleh
+	  dengan memusatkan <m>\bvec</m>.
 	</p>
       </statement>
     </definition>
 
     <p>
-      A more complete explanation of this definition relies on the
-      concept of variance, which we explore in <xref
-      ref="ex-r2-meaning"/> and the next chapter.  For the time being,
-      it's enough to know that <m>0\leq R^2 \leq 1</m> and that the
-      closer <m>R^2</m> is to 1, the better the line fits the data.
-      In our original example, illustrated in <xref
-      ref="fig-regression-scale" />, we find that <m>R^2 = 0.75</m>,
-      and in our study of cricket chirp rates, we have
-      <m>R^2=0.69</m>.  However, assessing the confidence we have in
-      predictions made by solving a least-squares problem can require
-      considerable thought, and it would be naive to rely only on the
-      value of <m>R^2</m>.
+      Penjelasan yang lebih lengkap tentang definisi ini bergantung pada
+      konsep varians, yang kita telaah dalam <xref ref="ex-r2-meaning"/>
+      dan bab berikutnya. Untuk saat ini, cukup diketahui bahwa
+      <m>0\leq R^2 \leq 1</m>, dan semakin dekat <m>R^2</m> ke 1, semakin
+      baik garis tersebut cocok dengan data. Dalam contoh awal yang
+      digambarkan pada <xref ref="fig-regression-scale" />, kita memperoleh
+      <m>R^2 = 0.75</m>, sedangkan dalam kajian laju bunyi jangkrik kita
+      memperoleh <m>R^2=0.69</m>. Namun, menilai keyakinan terhadap prediksi
+      yang dibuat dengan menyelesaikan persoalan kuadrat terkecil dapat
+      memerlukan pertimbangan yang matang; mengandalkan nilai <m>R^2</m>
+      saja merupakan tindakan yang naif.
     </p>
 	
   </subsection>
 
   <subsection>
-    <title> Using <m>QR</m> factorizations </title>
+    <title> Menggunakan faktorisasi <m>QR</m> </title>
 
     <p>
-      As we've seen, the least-squares approximate solution
-      <m>\xhat</m> to <m>A\xvec=\bvec</m> may be found by solving the
-      normal equation <m>A^TA\xhat = A^T\bvec</m>, and this can be a
-      practical strategy for some problems.  However, this approach
-      can be problematic as small rounding errors can accumulate and
-      lead to inaccurate final results.
+      Seperti yang telah kita lihat, solusi hampiran kuadrat terkecil
+      <m>\xhat</m> bagi <m>A\xvec=\bvec</m> dapat ditentukan dengan
+      menyelesaikan persamaan normal <m>A^TA\xhat = A^T\bvec</m>.
+      Strategi ini praktis untuk beberapa persoalan. Namun, pendekatan
+      tersebut dapat bermasalah karena galat pembulatan kecil dapat
+      menumpuk dan menghasilkan hasil akhir yang tidak akurat.
     </p>
 
     <p>
-      As the next activity demonstrates, there is an alternate method
-      for finding the least-squares approximate solution <m>\xhat</m>
-      using a <m>QR</m> factorization of the matrix <m>A</m>, and this
-      method is preferable as it is numerically more reliable.
+      Seperti ditunjukkan oleh aktivitas berikutnya, terdapat metode lain
+      untuk menentukan solusi hampiran kuadrat terkecil <m>\xhat</m>
+      menggunakan faktorisasi <m>QR</m> dari matriks <m>A</m>. Metode ini
+      lebih disukai karena lebih andal secara numerik.
     </p>
 
     <activity xml:id="activity-BFI">
@@ -1011,11 +977,10 @@ plot_model(xhat, data, domain=(12, 22))
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Suppose we are interested in finding the least-squares
-		approximate solution to the equation <m>A\xvec =
-		\bvec</m> and that we have the <m>QR</m> factorization
-		<m>A=QR</m>.  Explain why the least-squares
-		approximate solution is given by solving
+		Misalkan kita ingin menentukan solusi hampiran kuadrat terkecil
+		bagi persamaan <m>A\xvec = \bvec</m> dan mempunyai faktorisasi
+		<m>QR</m>, yaitu <m>A=QR</m>. Jelaskan mengapa solusi hampiran
+		kuadrat terkecil diberikan dengan menyelesaikan
 		<md>
 		  <mrow>
 		    A\xhat \amp = QQ^T\bvec \\
@@ -1029,48 +994,46 @@ plot_model(xhat, data, domain=(12, 22))
 
 	    <li>
 	      <p>
-		Multiply both sides of the second expression by
-		<m>Q^T</m> and explain why
+		Kalikan kedua ruas persamaan kedua dengan <m>Q^T</m>, lalu
+		jelaskan mengapa
 		<md>
 		  R\xhat = Q^T\bvec.
 		</md>
 	      </p>
 
 	      <p>
-		Since <m>R</m> is upper triangular, this is a relatively
-		simple equation to solve using back substitution, as we
-		saw in <xref ref="sec-gaussian-revisited" />.  We will
-		therefore write the least-squares approximate solution as
+		Karena <m>R</m> berbentuk segitiga atas, persamaan ini relatif
+		mudah diselesaikan dengan substitusi mundur, seperti yang kita
+		lihat dalam <xref ref="sec-gaussian-revisited" />. Oleh karena itu,
+		kita menulis solusi hampiran kuadrat terkecil sebagai
 		<md>
 		  \xhat = R^{-1}Q^T\bvec,
 		</md>
-		and put this to use in the following context.
+		dan menerapkannya dalam konteks berikut.
 	      </p>
 	    </li>
 	    
 	    <li>
 	      <p>
-		Brozak’s formula, which is used to calculate a person's body fat
-		index <m>BFI</m>, is
+		Rumus Brozak, yang digunakan untuk menghitung indeks lemak tubuh
+		seseorang <m>BFI</m>, adalah
 		<md>BFI = 100 \left(\frac{4.57}{\rho} - 4.142\right)
 		</md>
-		where <m>\rho</m> denotes a person's body density in
-		grams per cubic centimeter.  Obtaining an accurate
-		measure of <m>\rho</m> is difficult, however, because it
-		requires submerging the person in water and measuring
-		the volume of water displaced.  Instead, we will gather
-		several other body measurements, which are more easily
-		obtained, and use it to predict <m>BFI</m>.
+		dengan <m>\rho</m> menyatakan kerapatan tubuh seseorang dalam
+		gram per sentimeter kubik. Namun, memperoleh pengukuran
+		<m>\rho</m> yang akurat sulit karena orang tersebut harus
+		dibenamkan ke dalam air dan volume air yang dipindahkan harus
+		diukur. Sebagai gantinya, kita akan mengumpulkan beberapa ukuran
+		tubuh lain yang lebih mudah diperoleh dan menggunakannya untuk
+		memprediksi <m>BFI</m>.
 	      </p>
 
 	      <p>
-		For
-		instance, suppose we take 10 patients and measure their
-		weight <m>w</m> in pounds, height <m>h</m> in inches,
-		abdomen <m>a</m> in centimeters, wrist circumference
-		<m>r</m> in centimeters, neck circumference <m>n</m> in
-		centimeters, and <m>BFI</m>.  Evaluating the following
-		cell loads and displays the data.
+		Sebagai contoh, misalkan kita mengambil 10 pasien dan mengukur
+		berat badan <m>w</m> dalam pon, tinggi badan <m>h</m> dalam inci,
+		lingkar perut <m>a</m> dalam sentimeter, lingkar pergelangan tangan
+		<m>r</m> dalam sentimeter, lingkar leher <m>n</m> dalam sentimeter,
+		dan <m>BFI</m>. Evaluasi sel berikut akan memuat dan menampilkan data.
               </p>
 		<sage>
 		  <input>
@@ -1086,68 +1049,65 @@ print(df)
 		  </input>
 		</sage>
                 <p>
-		  In addition, that cell provides:
+		  Selain itu, sel tersebut menyediakan:
 		<ol>
 		  <li>
 		    <p>
-		      vectors <c>weight</c>, <c>height</c>,
-		      <c>abdomen</c>, <c>wrist</c>, <c>neck</c>, and
+		      vektor <c>weight</c>, <c>height</c>,
+		      <c>abdomen</c>, <c>wrist</c>, <c>neck</c>, dan
 		      <c>BFI</c> 
-		      formed from the columns of the dataset.
+		      yang dibentuk dari kolom-kolom himpunan data.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      the command <c>onesvec(n)</c>, which returns an
-		      <m>n</m>-dimensional vector whose entries are all
-		      one.
+		      perintah <c>onesvec(n)</c>, yang mengembalikan vektor
+		      berdimensi <m>n</m> dengan semua entrinya bernilai satu.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      the command <c>QR(A)</c> that returns the
-		      <m>QR</m> factorization of <m>A</m> as
+		      perintah <c>QR(A)</c>, yang mengembalikan faktorisasi
+		      <m>QR</m> dari <m>A</m> sebagai
 		      <c>Q, R = QR(A)</c>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      the command <c>demean(v)</c>, which returns the
-		      demeaned vector <m>\widetilde{\vvec}</m>.
+		      perintah <c>demean(v)</c>, yang mengembalikan vektor
+		      terpusat <m>\widetilde{\vvec}</m>.
 		    </p>
 		  </li>
 		</ol>
 	      </p>
 
 	      <p>
-		We would like to find the linear function
+		Kita ingin menentukan fungsi linear
 		<md>
 		  \beta_0 + \beta_1w + \beta_2h + \beta_3a + \beta_4r +
 		  \beta_5n = BFI
 		</md>
-		that best fits the data.
+		yang paling cocok dengan data.
 	      </p>
 
 	      <p>
-		Use the first data point to write an equation for 
-		the parameters <m>\beta_0,\beta_1,\ldots,\beta_5</m>. 
-	      </p>
-	    </li>
-
-	    <li>
-	      <p>
-		Describe the linear system
-		<m>A\xvec = \bvec</m> for 
-		these parameters.  More specifically, describe how 
-		the matrix <m>A</m> and the vector <m>\bvec</m> are
-		formed. 
+		Gunakan titik data pertama untuk menulis persamaan bagi parameter
+		<m>\beta_0,\beta_1,\ldots,\beta_5</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Construct the matrix <m>A</m> and find its <m>QR</m>
-		factorization in the cell below.
+		Jelaskan sistem linear <m>A\xvec = \bvec</m> untuk parameter
+		tersebut. Secara lebih khusus, jelaskan bagaimana matriks <m>A</m>
+		dan vektor <m>\bvec</m> dibentuk.
+	      </p>
+	    </li>
+
+	    <li>
+	      <p>
+		Bentuk matriks <m>A</m> dan tentukan faktorisasi <m>QR</m>-nya
+		dalam sel di bawah ini.
               </p>
 		<sage>
 		  <input>
@@ -1157,21 +1117,18 @@ print(df)
 
 	    <li>
 	      <p>
-		Find the least-squares approximate solution
-		<m>\xhat</m> by solving the equation <m>R\xhat =
-		Q^T\bvec</m>.  You may want to use <c>N(xhat)</c> to
-		display a decimal approximation of the vector.
-		What are the parameters
-		<m>\beta_0,\beta_1,\ldots,\beta_5</m> that best fit the
-		data?
+		Tentukan solusi hampiran kuadrat terkecil <m>\xhat</m> dengan
+		menyelesaikan persamaan <m>R\xhat = Q^T\bvec</m>. Anda dapat
+		menggunakan <c>N(xhat)</c> untuk menampilkan hampiran desimal
+		vektor tersebut. Berapakah parameter
+		<m>\beta_0,\beta_1,\ldots,\beta_5</m> yang paling cocok dengan data?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Find the coefficient of determination <m>R^2</m> for
-		your parameters.  What does this imply about the quality
-		of the fit?
+		Tentukan koefisien determinasi <m>R^2</m> untuk parameter Anda.
+		Apa maknanya bagi kualitas kecocokan tersebut?
               </p>
 		<sage>
 		  <input>
@@ -1181,10 +1138,9 @@ print(df)
 
 	    <li>
 	      <p>
-		Suppose a person's measurements are: weight 190, height
-		70, abdomen 90, wrist 18, and neck 35.  Estimate this
-		person's
-		<m>BFI</m>.
+		Misalkan ukuran seseorang adalah: berat badan 190, tinggi badan
+		70, lingkar perut 90, lingkar pergelangan tangan 18, dan lingkar
+		leher 35. Perkirakan <m>BFI</m> orang tersebut.
 	      </p>
 	    </li>
 	  </ol>
@@ -1196,12 +1152,12 @@ print(df)
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Use the fact that <m>\bhat=QQ^T\bvec</m>.
+		Gunakan fakta bahwa <m>\bhat=QQ^T\bvec</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Use the fact that <m>Q^TQ=I</m>.
+		Gunakan fakta bahwa <m>Q^TQ=I</m>.
 	      </p>
 	    </li>
 	    <li>
@@ -1212,22 +1168,21 @@ print(df)
 	    </li>
 	    <li>
 	      <p>
-		<m>A</m> is the <m>10\times6</m> matrix whose columns
-		are a vector of all 1's followed by the vectors of
-		weights, heights, abdominal, wrist, and neck
-		measurements.  The vector <m>\bvec</m> is the vector
-		of BFI readings.
+		<m>A</m> adalah matriks <m>10\times6</m> yang kolom-kolomnya
+		terdiri atas vektor berisi semua 1, diikuti vektor pengukuran
+		berat badan, tinggi badan, lingkar perut, pergelangan tangan,
+		dan leher. Vektor <m>\bvec</m> adalah vektor hasil pengukuran BFI.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>Q</m> is a <m>10\times6</m> matrix and <m>R</m> is
-		a <m>6\times6</m> upper triangular matrix.
+		<m>Q</m> adalah matriks <m>10\times6</m> dan <m>R</m> adalah
+		matriks segitiga atas <m>6\times6</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We find that
+		Kita memperoleh
 		<md>
 		  \beta_0 = 54.08, \beta_1 = 0.19, \beta_2 =
 		    -2.62,
@@ -1243,7 +1198,7 @@ print(df)
 	    </li>
 	    <li>
 	      <p>
-		Evaluating <m>\beta_0 + 190\beta_1 + 70\beta_2 +
+		Menghitung <m>\beta_0 + 190\beta_1 + 70\beta_2 +
 		90\beta_3 + 18\beta_4 + 35\beta_5 = 22.9</m>
 	      </p>
 	    </li>
@@ -1255,17 +1210,16 @@ print(df)
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		The columns of <m>Q</m> form an orthonormal basis for
-		<m>\col(A)</m> so that <m>\bhat=QQ^T\bvec</m>.  The
-		equation <m>A\xhat=\bhat</m> then becomes
+		Kolom-kolom <m>Q</m> membentuk basis ortonormal bagi
+		<m>\col(A)</m>, sehingga <m>\bhat=QQ^T\bvec</m>. Persamaan
+		<m>A\xhat=\bhat</m> kemudian menjadi
 		<m>QR\xhat=QQ^T\bvec</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		Since <m>Q^TQ=I</m>, we have <m>Q^TQR\xhat =
-		Q^TQQ^T\bvec</m>, which gives <m>R\xhat =
-		Q^T\bvec</m>.
+		Karena <m>Q^TQ=I</m>, kita mempunyai <m>Q^TQR\xhat =
+		Q^TQQ^T\bvec</m>, yang menghasilkan <m>R\xhat = Q^T\bvec</m>.
 	      </p>
 	    </li>
 	    <li>
@@ -1276,22 +1230,21 @@ print(df)
 	    </li>
 	    <li>
 	      <p>
-		<m>A</m> is the <m>10\times6</m> matrix whose columns
-		are a vector of all 1's followed by the vectors of
-		weights, heights, abdominal, wrist, and neck
-		measurements.  The vector <m>\bvec</m> is the vector
-		of BFI readings.
+		<m>A</m> adalah matriks <m>10\times6</m> yang kolom-kolomnya
+		terdiri atas vektor berisi semua 1, diikuti vektor pengukuran
+		berat badan, tinggi badan, lingkar perut, pergelangan tangan,
+		dan leher. Vektor <m>\bvec</m> adalah vektor hasil pengukuran BFI.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>Q</m> is a <m>10\times6</m> matrix and <m>R</m> is
-		a <m>6\times6</m> upper triangular matrix.
+		<m>Q</m> adalah matriks <m>10\times6</m> dan <m>R</m> adalah
+		matriks segitiga atas <m>6\times6</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		We find that
+		Kita memperoleh
 		<md>
 		  \beta_0 = 54.08, \beta_1 = 0.19, \beta_2 =
 		    -2.62,
@@ -1307,7 +1260,7 @@ print(df)
 	    </li>
 	    <li>
 	      <p>
-		Evaluating <m>\beta_0 + 190\beta_1 + 70\beta_2 +
+		Menghitung <m>\beta_0 + 190\beta_1 + 70\beta_2 +
 		90\beta_3 + 18\beta_4 + 35\beta_5 = 22.9</m>
 	      </p>
 	    </li>
@@ -1319,16 +1272,16 @@ print(df)
     </activity>
 
     <p>
-      To summarize, we have seen that
+      Sebagai rangkuman, kita telah melihat bahwa
     </p>
 
     <proposition>
       <statement>
 	<p>
-	  If the columns of <m>A</m> are linearly independent and we
-	  have the <m>QR</m> factorization <m>A=QR</m>, then the
-	  least-squares approximate solution <m>\xhat</m> to the equation
-	  <m>A\xvec=\bvec</m> is given by
+	  Jika kolom-kolom <m>A</m> bebas linear dan kita mempunyai
+	  faktorisasi <m>QR</m>, yaitu <m>A=QR</m>, maka solusi hampiran
+	  kuadrat terkecil <m>\xhat</m> bagi persamaan
+	  <m>A\xvec=\bvec</m> diberikan oleh
 	  <md>
 	    \xhat = R^{-1}Q^T\bvec\text{.}
 	  </md>
@@ -1339,14 +1292,14 @@ print(df)
   </subsection>
 
   <subsection>
-    <title> Polynomial Regression </title>
+    <title> Regresi polinomial </title>
 
     <p>
-      In the examples we've seen so far, we have fit a linear function
-      to a dataset.  Sometimes, however, a polynomial, such as a
-      quadratic function, may be more appropriate.  It turns out that the
-      techniques we've developed in this section are still useful as
-      the next activity demonstrates.
+      Dalam contoh-contoh sejauh ini, kita telah mencocokkan fungsi linear
+      dengan suatu himpunan data. Namun, terkadang polinomial seperti fungsi
+      kuadrat lebih sesuai. Ternyata teknik-teknik yang kita kembangkan
+      dalam bagian ini tetap berguna, sebagaimana diperlihatkan oleh
+      aktivitas berikut.
     </p>
 
     <activity>
@@ -1355,10 +1308,9 @@ print(df)
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Suppose that we have a small dataset containing the
-		points <m>(0,2)</m>, <m>(1,1)</m>, <m>(2,3)</m>, and
-		<m>(3,3)</m>, such as appear when the following cell is
-		evaluated.
+		Misalkan kita mempunyai himpunan data kecil yang memuat titik-titik
+		<m>(0,2)</m>, <m>(1,1)</m>, <m>(2,3)</m>, dan <m>(3,3)</m>,
+		seperti yang tampil ketika sel berikut dievaluasi.
               </p>
 		<sage>
 		  <input>
@@ -1369,18 +1321,18 @@ list_plot(data, color='blue', size=40)
 		  </input>
 		</sage>
                 <p>
-		In addition to loading and plotting the data, evaluating
-		that cell provides the following commands:
+		Selain memuat dan memplot data, evaluasi sel tersebut menyediakan
+		perintah-perintah berikut:
 		<ul>
 		  <li>
 		    <p>
-		      <c>Q, R = QR(A)</c> returns the <m>QR</m>
-		      factorization of <m>A</m>.
+		      <c>Q, R = QR(A)</c> mengembalikan faktorisasi <m>QR</m>
+		      dari <m>A</m>.
 		    </p>
 		  </li>
 		  <li>
 		    <p>
-		      <c>demean(v)</c> returns the demeaned vector
+		      <c>demean(v)</c> mengembalikan vektor terpusat
 		      <m>\widetilde{\vvec}</m>.
 		    </p>
 		  </li>
@@ -1388,31 +1340,30 @@ list_plot(data, color='blue', size=40)
 	      </p>
 
 	      <p>
-		Let's fit a quadratic function of the form
+		Mari kita cocokkan fungsi kuadrat berbentuk
 		<md>
 		  \beta_0 + \beta_1 x + \beta_2 x^2 = y
 		</md>
-		to this dataset.
+		dengan himpunan data ini.
 	      </p>
 
 	      <p>
-		Write four equations, one for each data point, that
-		describe the 
-		coefficients <m>\beta_0</m>, <m>\beta_1</m>, and
+		Tuliskan empat persamaan, satu untuk setiap titik data, yang
+		menyatakan koefisien <m>\beta_0</m>, <m>\beta_1</m>, dan
 		<m>\beta_2</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Express these four equations as a linear system
-		<m>A\xvec = \bvec</m> where <m>\xvec =
-		\threevec{\beta_0}{\beta_1}{\beta_2}</m>.
+		Nyatakan keempat persamaan ini sebagai sistem linear
+		<m>A\xvec = \bvec</m>, dengan
+		<m>\xvec = \threevec{\beta_0}{\beta_1}{\beta_2}</m>.
 	      </p>
 
 	      <p>
-		Find the <m>QR</m> factorization of <m>A</m> and use it
-		to find the least-squares approximate solution
+		Tentukan faktorisasi <m>QR</m> dari <m>A</m>, lalu gunakan
+		faktorisasi itu untuk menentukan solusi hampiran kuadrat terkecil
 		<m>\xhat</m>.
               </p>
 		<sage>
@@ -1423,11 +1374,11 @@ list_plot(data, color='blue', size=40)
 
 	    <li>
 	      <p>
-		Use the parameters <m>\beta_0</m>,
-		<m>\beta_1</m>, and <m>\beta_2</m> that you found to
-		write the quadratic function that fits the data.  You
-		can plot this function, along with the data, by entering
-		your function in the place indicated below.
+		Gunakan parameter <m>\beta_0</m>, <m>\beta_1</m>, dan
+		<m>\beta_2</m> yang Anda peroleh untuk menulis fungsi kuadrat
+		yang cocok dengan data. Anda dapat memplot fungsi ini bersama
+		data dengan memasukkan fungsi Anda pada tempat yang ditunjukkan
+		di bawah ini.
               </p>
 		<sage>
 		  <input>
@@ -1439,26 +1390,24 @@ list_plot(data, color='blue', size=40) + plot( **your function here**,
 
 	    <li>
 	      <p>
-		What is your predicted <m>y</m> value when <m>x=1.5</m>?
+		Berapakah nilai <m>y</m> yang Anda prediksi ketika <m>x=1.5</m>?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Find the coefficient of determination <m>R^2</m> for the
-		quadratic 
-		function.  What does this say about the quality of the
-		fit?
+		Tentukan koefisien determinasi <m>R^2</m> untuk fungsi kuadrat.
+		Apa yang ditunjukkannya tentang kualitas kecocokan?
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Now fit a cubic polynomial of the form
+		Sekarang cocokkan polinomial kubik berbentuk
 		<md>
 		  \beta_0 + \beta_1x + \beta_2 x^2 + \beta_3x^3 = y
 		</md>
-		to this dataset.
+		dengan himpunan data ini.
               </p>
 		<sage>
 		  <input>
@@ -1468,17 +1417,16 @@ list_plot(data, color='blue', size=40) + plot( **your function here**,
 
 	    <li>
 	      <p>
-		Find the coefficient of determination <m>R^2</m> for the
-		cubic function.  What does this say about the quality of
-		the fit?
+		Tentukan koefisien determinasi <m>R^2</m> untuk fungsi kubik.
+		Apa yang ditunjukkannya tentang kualitas kecocokan?
 	      </p>
 	    </li>
 	    
 	    <li>
 	      <p>
-		What do you notice when you plot the cubic function
-		along with the data?  How does this reflect the value of
-		<m>R^2</m> that you found?
+		Apa yang Anda perhatikan ketika memplot fungsi kubik bersama
+		data? Bagaimana hal itu mencerminkan nilai <m>R^2</m> yang
+		Anda peroleh?
               </p>
 		<sage>
 		  <input>
@@ -1497,7 +1445,7 @@ list_plot(data, color='blue', size=40) + plot( **your function here**,
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		We have the equations
+		Kita mempunyai persamaan-persamaan
 		<md>
 		  <mrow>
 		    \beta_0 + 0\beta_1 + 0^2\beta_2 \amp {}={} 2
@@ -1547,8 +1495,7 @@ list_plot(data, color='blue', size=40) + plot( **your function here**,
 	    </li>
 	    <li>
 	      <p>
-		The graph of the cubic function passes through each
-		data point.
+		Grafik fungsi kubik melalui setiap titik data.
 	      </p>
 	    </li>
 	  </ol>
@@ -1559,7 +1506,7 @@ list_plot(data, color='blue', size=40) + plot( **your function here**,
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		We have the equations
+		Kita mempunyai persamaan-persamaan
 		<md>
 		  <mrow>
 		    \beta_0 + 0\beta_1 + 0^2\beta_2 \amp {}={} 2
@@ -1578,25 +1525,25 @@ list_plot(data, color='blue', size=40) + plot( **your function here**,
 	    </li>
 	    <li>
 	      <p>
-		With <m>A=\begin{bmatrix}
+		Dengan <m>A=\begin{bmatrix}
 		1 \amp 0 \amp 0 \\
 		1 \amp 1 \amp 1 \\
 		1 \amp 2 \amp 4 \\
 		1 \amp 3 \amp 9 \\
 		\end{bmatrix}
-		</m> and <m>\bvec=\fourvec2133</m>, we find
+		</m> dan <m>\bvec=\fourvec2133</m>, kita memperoleh
 		<m>\xhat = \threevec{7/4}{-1/4}{1/4}</m>
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The quadratic function is <m>\frac74 - \frac14 x +
+		Fungsi kuadratnya adalah <m>\frac74 - \frac14 x +
 		\frac14x^2 = y</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The predicted value is <m>y=\frac74 -
+		Nilai yang diprediksi adalah <m>y=\frac74 -
 		\frac14(1.5)+\frac14(1.5)^2 = 1.9375</m>.
 	      </p>
 	    </li>
@@ -1607,18 +1554,17 @@ list_plot(data, color='blue', size=40) + plot( **your function here**,
 	    </li>
 	    <li>
 	      <p>
-		We find <m>2-\frac{25}{6}x+4x^2-\frac56x^3 = y</m>.
+		Kita memperoleh <m>2-\frac{25}{6}x+4x^2-\frac56x^3 = y</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		<m>R^2=1</m>, which means that we have a perfect fit.
+		<m>R^2=1</m>, yang berarti kecocokannya sempurna.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		The graph of the cubic function passes through each
-		data point.
+		Grafik fungsi kubik melalui setiap titik data.
 	      </p>
 	    </li>
 	  </ol>
@@ -1628,10 +1574,10 @@ list_plot(data, color='blue', size=40) + plot( **your function here**,
     </activity>
 
     <p>
-      The matrices <m>A</m> that you created in the last activity when
-      fitting a quadratic and cubic function to a dataset have
-      a special form.  In particular, if the data points are labeled
-      <m>(x_i, y_i)</m> and we seek a degree <m>k</m> polynomial, then
+      Matriks <m>A</m> yang Anda bentuk dalam aktivitas sebelumnya ketika
+      mencocokkan fungsi kuadrat dan kubik dengan himpunan data mempunyai
+      bentuk khusus. Secara khusus, jika titik-titik data diberi label
+      <m>(x_i, y_i)</m> dan kita mencari polinomial berderajat <m>k</m>, maka
       <md>
 	A =
 	\begin{bmatrix}
@@ -1641,14 +1587,14 @@ list_plot(data, color='blue', size=40) + plot( **your function here**,
 	1 \amp x_m \amp x_m^2 \amp \ldots \amp x_m^k \\
 	\end{bmatrix}.
       </md>
-      This is called a <em>Vandermonde</em> matrix of degree <m>k</m>.   
+      Matriks ini disebut matriks <em>Vandermonde</em> berderajat <m>k</m>.
     </p>
 
     <activity>
       <statement>
 	<p>
-	  This activity explores a dataset describing 
-	  Arctic sea ice and that comes from
+	  Aktivitas ini menelaah himpunan data mengenai es laut Arktik yang
+	  berasal dari
 	  <url href="http://sustainabilitymath.org/"
 	       visual="sustainabilitymath.org">
 	    Sustainability Math.
@@ -1656,9 +1602,8 @@ list_plot(data, color='blue', size=40) + plot( **your function here**,
 	</p>
 	
 	<p>
-	  Evaluating the cell below will plot the extent of Arctic sea
-	  ice, in millions of square kilometers, during the twelve
-	  months of 2012.
+	  Evaluasi sel di bawah ini akan memplot luas es laut Arktik, dalam
+	  jutaan kilometer persegi, selama dua belas bulan pada tahun 2012.
         </p>
 	  <sage>
 	    <input>
@@ -1672,35 +1617,32 @@ list_plot(data, color='blue', size=40)
 	    </input>
 	  </sage>
           <p>
-	  In addition, you have access to a few special variables and
-	  commands: 
+	  Selain itu, Anda mempunyai akses ke beberapa variabel dan perintah
+	  khusus:
 	  <ul>
 	    <li>
 	      <p>
-		<c>month</c> is the vector of month values and
-		<c>ice</c> is the vector of sea ice values from the
-		table above.  
+		<c>month</c> adalah vektor nilai bulan dan <c>ice</c> adalah
+		vektor nilai es laut dari tabel di atas.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		<c>vandermonde(x, k)</c> constructs the Vandermonde
-		matrix of degree <m>k</m> using the points in the vector
-		<c>x</c>.
+		<c>vandermonde(x, k)</c> membentuk matriks Vandermonde
+		berderajat <m>k</m> menggunakan titik-titik dalam vektor <c>x</c>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		<c>Q, R = QR(A)</c> provides the <m>QR</m> factorization
-		of <m>A</m>.
+		<c>Q, R = QR(A)</c> memberikan faktorisasi <m>QR</m> dari <m>A</m>.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		<c>demean(v)</c> returns the demeaned vector
+		<c>demean(v)</c> mengembalikan vektor terpusat
 		<m>\widetilde{\vvec}</m>.
 	      </p>
 	    </li>
@@ -1711,9 +1653,9 @@ list_plot(data, color='blue', size=40)
 	  <ol marker="a.">
 	    <li>
 	      <p>
-		Find the vector <m>\xhat</m>, the least-squares
-		approximate solution to the linear system that results
-		from fitting a degree 5 polynomial to the data.
+		Tentukan vektor <m>\xhat</m>, yaitu solusi hampiran kuadrat
+		terkecil bagi sistem linear yang dihasilkan ketika polinomial
+		berderajat 5 dicocokkan dengan data.
               </p>
 		<sage>
 		  <input>
@@ -1724,9 +1666,8 @@ list_plot(data, color='blue', size=40)
 
 	    <li>
 	      <p>
-		If your result is stored in the variable <c>xhat</c>,
-		you may plot the polynomial and the data together using
-		the following cell.
+		Jika hasil Anda disimpan dalam variabel <c>xhat</c>, Anda dapat
+		memplot polinomial dan data bersama-sama menggunakan sel berikut.
               </p>
 		<sage>
 		  <input>
@@ -1737,15 +1678,15 @@ plot_model(xhat, data)
 
 	    <li>
 	      <p>
-		Find the coefficient of determination <m>R^2</m> for
-		this polynomial fit.
+		Tentukan koefisien determinasi <m>R^2</m> untuk kecocokan
+		polinomial ini.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Repeat these steps to fit a degree 8 polynomial to the
-		data, plot the polynomial with the data, and find
+		Ulangi langkah-langkah ini untuk mencocokkan polinomial berderajat
+		8 dengan data, memplot polinomial bersama data, dan menentukan
 		<m>R^2</m>.
               </p>
 		<sage>
@@ -1756,8 +1697,8 @@ plot_model(xhat, data)
 
 	    <li>
 	      <p>
-		Repeat one more time by fitting a degree 11 polynomial
-		to the data, creating a plot, and finding <m>R^2</m>.
+		Ulangi sekali lagi dengan mencocokkan polinomial berderajat 11
+		dengan data, membuat plot, dan menentukan <m>R^2</m>.
               </p>
 		<sage>
 		  <input>
@@ -1765,41 +1706,38 @@ plot_model(xhat, data)
 		</sage>
 
 	      <p>
-		It's certainly true that higher degree polynomials fit
-		the data better, as seen by the increasing values of
-		<m>R^2</m>, but that's not always a good thing. For
-		instance, when <m>k=11</m>, you may notice that the
-		graph of the polynomial wiggles a little more than we
-		would expect. In this case, the polynomial is trying too
-		hard to fit the data, which usually contains some
-		uncertainty, especially if it's obtained from
-		measurements.  The error built in to the data is called
-		<em>noise,</em> and its presence means that we shouldn't
-		expect our polynomial to fit the data perfectly.  When
-		we choose a polynomial whose degree is too high, we give
-		the noise too much weight in the model, which leads to
-		some undesirable behavior, like the wiggles in the
-		graph.
+		Memang benar bahwa polinomial berderajat lebih tinggi lebih cocok
+		dengan data, sebagaimana terlihat dari meningkatnya nilai
+		<m>R^2</m>, tetapi hal itu tidak selalu baik. Sebagai contoh,
+		ketika <m>k=11</m>, Anda mungkin memperhatikan bahwa grafik
+		polinomial berombak sedikit lebih banyak daripada yang kita
+		harapkan. Dalam hal ini, polinomial tersebut berusaha terlalu keras
+		mencocokkan data, yang biasanya mengandung ketidakpastian, terutama
+		jika diperoleh dari pengukuran. Galat yang terkandung dalam data
+		disebut <em>derau</em>, dan kehadirannya berarti kita tidak patut
+		mengharapkan polinomial cocok sempurna dengan data. Ketika kita
+		memilih polinomial yang derajatnya terlalu tinggi, derau diberi
+		bobot terlalu besar dalam model, sehingga menimbulkan perilaku
+		yang tidak diinginkan, seperti gelombang pada grafik.
 	      </p>
 
 	      <p>
-		Fitting the data with a polynomial whose degree is too
-		high is called <em>overfitting</em>, a phenomenon that
-		can appear in many machine learning applications.
-		Generally speaking, we would like to choose <m>k</m>
-		large enough to capture the essential features of the
-		data but not so large that we overfit and build the
-		noise into the model.  There are ways to determine the
-		optimal value of <m>k</m>, but we won't pursue that
-		here.
+		Mencocokkan data dengan polinomial yang derajatnya terlalu tinggi
+		disebut <em>pencocokan berlebih</em>, suatu fenomena yang dapat
+		muncul dalam banyak aplikasi pembelajaran mesin. Secara umum,
+		kita ingin memilih <m>k</m> yang cukup besar untuk menangkap ciri
+		penting data, tetapi tidak begitu besar sehingga terjadi pencocokan
+		berlebih dan derau terbangun ke dalam model. Ada berbagai cara
+		menentukan nilai optimal <m>k</m>, tetapi hal itu tidak akan kita
+		bahas di sini.
 	      </p>
 	    </li>
 
 	    <li>
 	      <p>
-		Choosing a reasonable value of <m>k</m>, estimate the
-		extent of Arctic sea ice at month 6.5, roughly at the
-		Summer Solstice.
+		Dengan memilih nilai <m>k</m> yang wajar, perkirakan luas es laut
+		Arktik pada bulan ke-6,5, kira-kira saat titik balik matahari musim
+		panas.
 	      </p>
 	    </li>
 	  </ol>
@@ -1819,7 +1757,7 @@ plot_model(xhat, data)
 	    </li>
 	    <li>
 	      <p>
-		The fifth degree polynomial fits the data fairly well.
+		Polinomial berderajat lima cukup cocok dengan data.
 	      </p>
 	    </li>
 	    <li>
@@ -1839,8 +1777,7 @@ plot_model(xhat, data)
 	    </li>
 	    <li>
 	      <p>
-		<m>8.7</m> million square kilometers
-		of sea ice.
+		<m>8.7</m> juta kilometer persegi es laut.
 	      </p>
 	    </li>
 	  </ol>
@@ -1859,7 +1796,7 @@ plot_model(xhat, data)
 	    </li>
 	    <li>
 	      <p>
-		The fifth degree polynomial fits the data fairly well.
+		Polinomial berderajat lima cukup cocok dengan data.
 	      </p>
 	    </li>
 	    <li>
@@ -1879,9 +1816,8 @@ plot_model(xhat, data)
 	    </li>
 	    <li>
 	      <p>
-		<m>k=5</m> seems like a good choice, and this gives
-		the prediction of <m>8.7</m> million square kilometers
-		of sea ice.
+		<m>k=5</m> tampaknya merupakan pilihan yang baik, dan memberikan
+		prediksi <m>8.7</m> juta kilometer persegi es laut.
 	      </p>
 	    </li>
 	  </ol>
@@ -1895,58 +1831,53 @@ plot_model(xhat, data)
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Rangkuman </title>
 
     <p>
-      This section introduced some types of least-squares problems and
-      a framework for working with them.
+      Bagian ini memperkenalkan beberapa jenis persoalan kuadrat terkecil
+      dan suatu kerangka untuk menanganinya.
       <ul>
 	<li>
 	  <p>
-	    Given an inconsistent system <m>A\xvec=\bvec</m>, we find
-	    <m>\xhat</m>, the least-squares approximate solution, by
-	    requiring that <m>A\xhat</m> be as 
-	    close to <m>\bvec</m> as possible.  In other words,
-	    <m>A\xhat = \bhat</m> where <m>\bhat</m> is the
-	    orthogonal projection of <m>\bvec</m> onto
-	    <m>\col(A)</m>.  
+	    Untuk sistem tak konsisten <m>A\xvec=\bvec</m>, kita menentukan
+	    solusi hampiran kuadrat terkecil <m>\xhat</m> dengan mensyaratkan
+	    agar <m>A\xhat</m> sedekat mungkin dengan <m>\bvec</m>. Dengan kata
+	    lain, <m>A\xhat = \bhat</m>, dengan <m>\bhat</m> merupakan proyeksi
+	    ortogonal <m>\bvec</m> pada <m>\col(A)</m>.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    One way to find <m>\xhat</m> is by solving the normal
-	    equations <m>A^TA\xhat = A^T\bvec.</m>  This is not our
-	    preferred method since numerical problems can arise.
+	    Salah satu cara menentukan <m>\xhat</m> adalah menyelesaikan
+	    persamaan normal <m>A^TA\xhat = A^T\bvec.</m> Metode ini tidak kita
+	    utamakan karena dapat menimbulkan masalah numerik.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    A second way to find <m>\xhat</m> uses a <m>QR</m>
-	    factorization of <m>A</m>.  If <m>A=QR</m>, then <m>\xhat
-	    = R^{-1}Q^T\bvec</m> and finding <m>R^{-1}</m> is
-	    computationally feasible since <m>R</m> is upper
-	    triangular. 
+	    Cara kedua menentukan <m>\xhat</m> menggunakan faktorisasi
+	    <m>QR</m> dari <m>A</m>. Jika <m>A=QR</m>, maka
+	    <m>\xhat = R^{-1}Q^T\bvec</m>, dan menentukan <m>R^{-1}</m>
+	    layak secara komputasional karena <m>R</m> berbentuk segitiga atas.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    This technique may be applied widely and is useful for
-	    modeling data.  We saw examples in
-	    this section where linear functions of several input
-	    variables and polynomials provided effective models
-	    for different datasets.
+	    Teknik ini dapat diterapkan secara luas dan berguna untuk memodelkan
+	    data. Dalam bagian ini kita melihat contoh ketika fungsi linear dari
+	    beberapa variabel masukan dan polinomial memberikan model yang
+	    efektif bagi himpunan data yang berbeda.
 	  </p>
 	</li>
 
 	<li>
 	  <p>
-	    A simple 
-	    measure of the quality of the fit is the coefficient of
-	    determination <m>R^2</m> though some additional thought
-	    should be given in real applications.
+	    Salah satu ukuran sederhana bagi kualitas kecocokan adalah
+	    koefisien determinasi <m>R^2</m>, meskipun penerapan nyata memerlukan
+	    pertimbangan tambahan.
 	  </p>
 	</li>
       </ul>
@@ -1954,16 +1885,16 @@ plot_model(xhat, data)
 
     <exercise component="proteus-playground"
               label="ula-proteus-6-5-finding-least-squares-approximate-solution-for-linear-system">
-      <title>Solving a least squares problem</title>
+      <title>Menyelesaikan persoalan kuadrat terkecil</title>
       <introduction>
         <p>
-          Consider the linear system of equations given by
+          Perhatikan sistem persamaan linear yang diberikan oleh
           <m>\left\{  \begin{array}{rcrcr}
           2x \amp - \amp 3y \amp=\amp 1 \\
           -2x \amp + \amp y \amp=\amp 3 \\
-          x \amp - \amp y \amp=\amp 1\end{array} \right.</m>.  The
-          Sage cell below loads many of the commands that we have used
-          in this section.
+          x \amp - \amp y \amp=\amp 1\end{array} \right.</m>.
+          Sel Sage di bawah ini memuat banyak perintah yang telah kita
+          gunakan dalam bagian ini.
         </p>
 	  <sage>
 	    <input>
@@ -1976,28 +1907,27 @@ sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/
       </introduction>
       <task label="ula-proteus-6-5-least-squares-solution-taskA">
         <statement>
-          <p> Find the reduced row echelon form of the augmented matrix
-          corresponding to this linear system and explain
-          why this shows that the system is inconsistent.
+          <p> Tentukan bentuk eselon baris tereduksi dari matriks diperbesar
+          yang bersesuaian dengan sistem linear ini, lalu jelaskan mengapa
+          bentuk tersebut menunjukkan bahwa sistem ini tak konsisten.
           </p>
         </statement>
         <response/>
       </task>
       <task  label="ula-proteus-6-5-least-squares-solution-taskB">
         <statement>
-          <p> This system can be written in the form <m>A\xvec =
-          \bvec</m>. What does the fact that the linear system is
-          inconsistent say about the relationship
-           between <m>\bvec</m> and <m>\col(A)</m>? Explain your
-           thinking.
+          <p> Sistem ini dapat ditulis dalam bentuk <m>A\xvec =
+          \bvec</m>. Apa yang dinyatakan oleh fakta bahwa sistem linear
+          ini tak konsisten mengenai hubungan antara <m>\bvec</m> dan
+          <m>\col(A)</m>? Jelaskan penalaran Anda.
           </p>
         </statement>
         <response/>
       </task>
       <task  label="ula-proteus-6-5-least-squares-solution-taskC">
         <statement>
-          <p>Determine a matrix <m>P</m> such that <m>P\bvec</m> is
-            the orthogonal projection of <m>\bvec</m> onto
+          <p>Tentukan matriks <m>P</m> sedemikian sehingga <m>P\bvec</m>
+            merupakan proyeksi ortogonal <m>\bvec</m> pada
             <m>\col(A)</m>.
           </p>
         </statement>
@@ -2005,22 +1935,20 @@ sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/
       </task>
       <task  label="ula-proteus-6-5-least-squares-solution-taskD">
         <statement>
-          <p> Use the matrix <m>P</m> found in  the previous part to find
-            the orthogonal projection <m>\widehat{\bvec}</m> of
-            <m>\bvec</m> onto <m>\col A</m>.
+          <p> Gunakan matriks <m>P</m> yang diperoleh pada bagian sebelumnya
+            untuk menentukan proyeksi ortogonal <m>\widehat{\bvec}</m>
+            dari <m>\bvec</m> pada <m>\col A</m>.
           </p>
         </statement>
         <response/>
       </task>
       <task  label="ula-proteus-6-5-least-squares-solution-taskE">
         <statement>
-          <p> With <m>A</m> and <m>\bhat</m> as in the
-          previous part,
-          find the solution <m>\xhat</m> to the linear system
-          <m>A\xvec = \bhat</m>. Explain the significance
-          of the solution <m>\xhat</m> as it relates to the
-          original linear
-          system <m>A\xvec = \bvec</m>.
+          <p> Dengan <m>A</m> dan <m>\bhat</m> seperti pada bagian
+          sebelumnya, tentukan solusi <m>\xhat</m> bagi sistem linear
+          <m>A\xvec = \bhat</m>. Jelaskan arti solusi <m>\xhat</m>
+          dalam kaitannya dengan sistem linear semula
+          <m>A\xvec = \bvec</m>.
           </p>
         </statement>
         <response/>
@@ -2032,4 +1960,3 @@ sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/
   <xi:include href="exercises/exercises6-5.xml" />
   
 </section>
-

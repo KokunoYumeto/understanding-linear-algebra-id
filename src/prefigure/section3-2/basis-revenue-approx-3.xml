@@ -2,8 +2,8 @@
          dimensions="(200,170)" margins="(30,30,5,10)">
   <coordinates bbox="(0,0,4.5,15)">
     <axes at="axes" hlabels="(0,1,4)" vlabels="(0,5,15)">
-      <xlabel alignment="nw">Quarter</xlabel>
-      <ylabel alignment="se">Revenue</ylabel>
+      <xlabel alignment="nw">Triwulan</xlabel>
+      <ylabel alignment="se">Pendapatan</ylabel>
     </axes>
     <line at="approx-1" endpoints="((0,11.7),(2.5,11.7))" infinite="no"
           stroke="gray"/>
@@ -23,18 +23,18 @@
     <point at="p4" p="(4,8.2)"/>
   </coordinates>
 
-  <annotations text="A representation of a company's revenue by quarter">
+  <annotations text="Representasi pendapatan perusahaan menurut triwulan">
     <annotation ref="axes"
-                text="The horizontal coordinate represents the quarter and the vertical coordinate represents the revenue"/>
+                text="Koordinat horizontal merepresentasikan triwulan dan koordinat vertikal merepresentasikan pendapatan"/>
     <annotation ref="approx-1-group"
-                text="Using the second basis vector, we obtain averages over the two halves of the year">
+                text="Dengan menggunakan vektor basis kedua, kita memperoleh rata-rata untuk kedua paruh tahun">
       <annotation ref="approx-1"
-                  text="During the first half of the year, the average revenue was 11.7 million dollars"/>
+                  text="Selama paruh pertama tahun, pendapatan rata-ratanya adalah 11,7 juta dolar"/>
       <annotation ref="approx-2"
-                  text="During the second half of the year, the average revenue was 7.85 million dollars"/>
+                  text="Selama paruh kedua tahun, pendapatan rata-ratanya adalah 7,85 juta dolar"/>
     </annotation>
     <annotation ref="approx-group"
-                text="With all four basis vectors, we obtain the exact revenue in each quarter">
+                text="Dengan keempat vektor basis, kita memperoleh pendapatan tepat pada setiap triwulan">
       <annotation ref="approx-3"/>
       <annotation ref="approx-4"/>
       <annotation ref="approx-5"/>

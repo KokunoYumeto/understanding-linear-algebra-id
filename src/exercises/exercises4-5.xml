@@ -4,26 +4,25 @@
 
   <exercise>
     <statement>
-      <p> Consider the following <m>2\times2</m> stochastic
-      matrices.</p>
+      <p> Perhatikan matriks-matriks stokastik <m>2\times2</m>
+      berikut.</p>
 
       <sidebyside widths="50% 45%">
-	<p> For each, make a copy of the diagram and label each edge 
-	to indicate the probability of that transition.  Then find all
-	the steady-state vectors and describe what happens to a Markov
-	chain defined by that matrix. </p>
+	<p> Untuk masing-masing matriks, buatlah salinan diagram dan beri label
+	setiap sisi untuk menunjukkan probabilitas transisi tersebut. Kemudian
+	tentukan semua vektor keadaan tunaknya dan deskripsikan apa yang terjadi
+	pada rantai Markov yang didefinisikan oleh matriks itu. </p>
 
 	<image>
           <shortdescription>
-            A representation of a two by two stochastic dynamical
-            system.
+            Representasi sistem dinamis stokastik dua kali dua.
           </shortdescription>
           <description>
-            <p>There are two boxes labelled P and Q.  There is an
-            arrow from P to Q and an arrow from Q to P.  There are
-            also loops from P back to itself and from Q back to
-            itself.  None of these is labelled since this exercise
-            will consider several possibilities.</p>
+            <p>Terdapat dua kotak berlabel P dan Q. Terdapat panah dari P
+            ke Q dan panah dari Q ke P. Terdapat pula gelung dari P kembali
+            ke dirinya sendiri dan dari Q kembali ke dirinya sendiri. Tidak
+            satu pun diberi label karena latihan ini akan menelaah beberapa
+            kemungkinan.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-ex-stoch">
@@ -71,44 +70,44 @@
 
     <answer>
       <p><ol marker="a.">
-	<li><p> Any Markov chain will converge to
+	<li><p> Setiap rantai Markov akan konvergen ke
 	<m>\qvec=\twovec10</m>.</p></li>
 
-	<li><p> Any Markov chain will converge to
+	<li><p> Setiap rantai Markov akan konvergen ke
 	<m>\qvec=\twovec{\frac56}{\frac16}</m>.
 	</p></li>
 
-	<li><p> The steady-state vectors are those for
-	which <m>\qvec=\twovec{p}{1-p}</m> for some <m>p</m>
-	satisfying <m>0\leq p\leq 1</m>.  </p></li>
+	<li><p> Vektor-vektor keadaan tunaknya adalah vektor dengan
+	<m>\qvec=\twovec{p}{1-p}</m> untuk suatu <m>p</m> yang memenuhi
+	<m>0\leq p\leq 1</m>. </p></li>
 
-	<li><p> Any Markov chain will converge to
+	<li><p> Setiap rantai Markov akan konvergen ke
 	<m>\qvec=\twovec{\frac23}{\frac13}</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The eigenvalues are <m>\lambda_1=1</m> and
-	<m>\lambda_2=0</m> so there is a unique steady-state vector
-	<m>\qvec=\twovec10</m> to which any Markov chain will
-	converge. </p></li>
+	<li><p> Nilai-nilai eigennya adalah <m>\lambda_1=1</m> dan
+	<m>\lambda_2=0</m>, sehingga terdapat tepat satu vektor keadaan tunak
+	<m>\qvec=\twovec10</m> yang menjadi tujuan konvergensi setiap rantai
+	Markov. </p></li>
 
-	<li><p> The eigenvalues are <m>\lambda_1=1</m> and
-	<m>\lambda_2=-0.2</m> so there is a unique steady-state vector
-	<m>\qvec=\twovec{\frac56}{\frac16}</m> to which any Markov
-	chain will converge. </p></li>
+	<li><p> Nilai-nilai eigennya adalah <m>\lambda_1=1</m> dan
+	<m>\lambda_2=-0.2</m>, sehingga terdapat tepat satu vektor keadaan tunak
+	<m>\qvec=\twovec{\frac56}{\frac16}</m> yang menjadi tujuan konvergensi
+	setiap rantai Markov. </p></li>
 
-	<li><p> Every two-dimensional vector is an eigenvector with
-	eigenvalue <m>\lambda=1</m> so that <m>A\xvec=\xvec</m> for
-	every <m>\xvec</m>.  This shows that any Markov chain will
-	remain constant.  The steady-state vectors are those for
-	which <m>\qvec=\twovec{p}{1-p}</m> for some <m>p</m> 
-	satisfying <m>0\leq p\leq 1</m>.  </p></li>
+	<li><p> Setiap vektor dua dimensi merupakan vektor eigen dengan nilai
+	eigen <m>\lambda=1</m>, sehingga <m>A\xvec=\xvec</m> untuk setiap
+	<m>\xvec</m>. Hal ini menunjukkan bahwa setiap rantai Markov akan tetap
+	konstan. Vektor-vektor keadaan tunaknya adalah vektor dengan
+	<m>\qvec=\twovec{p}{1-p}</m> untuk suatu <m>p</m> yang memenuhi
+	<m>0\leq p\leq 1</m>. </p></li>
 
-	<li><p> The eigenvalues are <m>\lambda_1=1</m> and
-	<m>\lambda_2=0.1</m> so there is a unique steady-state vector
-	<m>\qvec=\twovec{\frac23}{\frac13}</m> to which any Markov
-	chain will converge. </p></li>
+	<li><p> Nilai-nilai eigennya adalah <m>\lambda_1=1</m> dan
+	<m>\lambda_2=0.1</m>, sehingga terdapat tepat satu vektor keadaan tunak
+	<m>\qvec=\twovec{\frac23}{\frac13}</m> yang menjadi tujuan konvergensi
+	setiap rantai Markov. </p></li>
       </ol></p>
     </solution>
 
@@ -116,33 +115,31 @@
 
   <exercise>
     <statement>
-      <p> Every year, people move between urban (U), suburban (S),
-      and rural (R) populations with the probabilities given
-      in <xref ref="fig-stoch-pops" />. </p>
+      <p> Setiap tahun, orang berpindah di antara populasi perkotaan (U),
+      pinggiran kota (S), dan pedesaan (R) dengan probabilitas yang diberikan
+      dalam <xref ref="fig-stoch-pops" />. </p>
 
       <figure xml:id="fig-stoch-pops">
 	<caption>
-	  The flow between urban, suburban, and rural
-	  populations. 
+	  Arus di antara populasi perkotaan, pinggiran kota, dan pedesaan.
 	</caption>
 	<image width="50%">
           <shortdescription>
-            A description of how people move between urban, suburban,
-            and rural environments over time.
+            Deskripsi cara orang berpindah di antara lingkungan perkotaan,
+            pinggiran kota, dan pedesaan seiring waktu.
           </shortdescription>
           <description>
-            <p>Three boxes labelled U for <q>urban</q> , S for
-            <q>suburban</q>, and R for <q>rural</q>.</p>
-            <p>From the box labelled U, there is an arrow
-            pointing to S labelled with <m>0.07</m>, an arrow to R
-            labelled by <m>0.05</m>, and a loop pointing back to U
-            labelled <m>0.88</m>.</p>
-            <p>From S, there is an arrow pointing to U labelled
-            <m>0.08</m>, an arrow to R labelled <m>0.06</m>, and a loop
-            pointing back to S labelled <m>0.86</m>.</p>
-            <p>From R, there is an arrow pointing to U labelled
-            <m>0.08</m>, an arrow to S labelled <m>0.07</m>, and a loop
-            pointing back to R labelled <m>0.85</m>.</p>
+            <p>Tiga kotak berlabel U untuk <q>perkotaan</q>, S untuk
+            <q>pinggiran kota</q>, dan R untuk <q>pedesaan</q>.</p>
+            <p>Dari kotak berlabel U, terdapat panah menuju S berlabel
+            <m>0.07</m>, panah menuju R berlabel <m>0.05</m>, dan gelung
+            yang kembali ke U berlabel <m>0.88</m>.</p>
+            <p>Dari S, terdapat panah menuju U berlabel <m>0.08</m>, panah
+            menuju R berlabel <m>0.06</m>, dan gelung yang kembali ke S
+            berlabel <m>0.86</m>.</p>
+            <p>Dari R, terdapat panah menuju U berlabel <m>0.08</m>, panah
+            menuju S berlabel <m>0.07</m>, dan gelung yang kembali ke R
+            berlabel <m>0.85</m>.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-ex-stoch-pops">
@@ -153,22 +150,22 @@
 
       <p>
 	<ol marker="a.">
-	  <li><p> Construct the stochastic matrix <m>A</m> describing
-	  the movement of people. </p></li>
+	  <li><p> Bentuklah matriks stokastik <m>A</m> yang mendeskripsikan
+	  perpindahan orang. </p></li>
 
-	  <li><p> Explain what the Perron-Frobenius theorem tells us 
-	  about the existence of a steady-state vector <m>\qvec</m>
-	  and the behavior of a Markov chain. </p></li>
+	  <li><p> Jelaskan apa yang dinyatakan teorema Perron-Frobenius tentang
+	  keberadaan vektor keadaan tunak <m>\qvec</m> dan perilaku rantai
+	  Markov. </p></li>
 
-	  <li><p> Use the Sage cell below to find the some terms of a
-	  Markov chain.</p>
+	  <li><p> Gunakan sel Sage di bawah untuk menentukan beberapa suku
+	  rantai Markov.</p>
 	  <sage>
 	    <input>
 def markov_chain(A, x0, N):
     for i in range(N):
         x0 = A*x0
         print (x0.numerical_approx(digits=3))
-## define the matrix G and x0
+## definisikan matriks A dan x0
 A =
 x0 =
 markov_chain(A, x0, 20)		
@@ -176,8 +173,8 @@ markov_chain(A, x0, 20)
 	  </sage>
 	  </li>
 
-	  <li><p> Describe the long-term distribution of people among
-	  urban, suburban, and rural populations. </p></li>
+	  <li><p> Deskripsikan distribusi jangka panjang orang di antara
+	  populasi perkotaan, pinggiran kota, dan pedesaan. </p></li>
 	</ol>
       </p>
     </statement>
@@ -194,21 +191,20 @@ markov_chain(A, x0, 20)
 	</m>.
 	</p></li>
 
-	<li><p> There is a unique
-	steady-state vector <m>\qvec</m> and any Markov chain
-	will converge to <m>\qvec</m>.</p></li>
+	<li><p> Terdapat tepat satu vektor keadaan tunak <m>\qvec</m> dan
+	setiap rantai Markov akan konvergen ke <m>\qvec</m>.</p></li>
 
-	<li><p> Any Markov chain we create will converge to
+	<li><p> Setiap rantai Markov yang kita bentuk akan konvergen ke
 	<m>\qvec=\threevec{0.267}{0.333}{0.400}</m>.  </p></li>
 
-	<li><p> Eventually, about <m>26.7</m>% of the population
-	will be rural, <m>33.3</m>% will be suburban, and
-	<m>40.0</m>% will be urban.</p></li>
+	<li><p> Pada akhirnya, sekitar <m>26.7</m>% populasi akan berada di
+	pedesaan, <m>33.3</m>% di pinggiran kota, dan <m>40.0</m>% di
+	perkotaan.</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The diagram tells us that
+	<li><p> Diagram tersebut menunjukkan bahwa
 	<md>
 	  \begin{alignedat}{4}
 	  R_{k+1} \amp {}={} \amp 0.85R_k \amp {}+{} \amp 0.06S_k \amp
@@ -219,7 +215,7 @@ markov_chain(A, x0, 20)
 	  {}+{} \amp 0.88U_k \\
 	  \end{alignedat}
 	</md>
-	giving the stochastic matrix
+	yang menghasilkan matriks stokastik
 	<m>A=
 	\left[\begin{array}{rrr}
 	0.85 \amp 0.06 \amp 0.05 \\
@@ -229,18 +225,18 @@ markov_chain(A, x0, 20)
 	</m>.
 	</p></li>
 
-	<li><p> Since all the entries of <m>A</m> are positive, we
-	know that <m>A</m> is a positive matrix.  Therefore, the
-	Perron-Frobenius theorem tells us that there is a unique
-	steady-state vector <m>\qvec</m> and that any Markov chain
-	will converge to <m>\qvec</m>.</p></li>
+	<li><p> Karena semua entri <m>A</m> positif, kita mengetahui bahwa
+	<m>A</m> merupakan matriks positif. Oleh karena itu, teorema
+	Perron-Frobenius menyatakan bahwa terdapat tepat satu vektor keadaan
+	tunak <m>\qvec</m> dan bahwa setiap rantai Markov akan konvergen ke
+	<m>\qvec</m>.</p></li>
 
-	<li><p> Any Markov chain we create will converge to
+	<li><p> Setiap rantai Markov yang kita bentuk akan konvergen ke
 	<m>\qvec=\threevec{0.267}{0.333}{0.400}</m>.  </p></li>
 
-	<li><p> Eventually, about <m>26.7</m>% of the population
-	will be rural, <m>33.3</m>% will be suburban, and
-	<m>40.0</m>% will be urban.</p></li>
+	<li><p> Pada akhirnya, sekitar <m>26.7</m>% populasi akan berada di
+	pedesaan, <m>33.3</m>% di pinggiran kota, dan <m>40.0</m>% di
+	perkotaan.</p></li>
       </ol></p>
     </solution>
 
@@ -248,63 +244,59 @@ markov_chain(A, x0, 20)
 
   <exercise>
     <statement>
-      <p> Determine whether the following statements are true or false
-      and provide a justification of your response.
+      <p> Tentukan apakah pernyataan-pernyataan berikut benar atau salah
+      dan berikan alasan untuk jawaban Anda.
       <ol marker="a.">
-	<li><p> Every stochastic matrix has a steady-state
-	vector. </p></li>
+	<li><p> Setiap matriks stokastik memiliki vektor keadaan tunak. </p></li>
 
-	<li><p> If <m>A</m> is a stochastic matrix, then any Markov
-	chain defined by <m>A</m> converges to a steady-state
-	vector. </p></li>
+	<li><p> Jika <m>A</m> merupakan matriks stokastik, maka setiap rantai
+	Markov yang didefinisikan oleh <m>A</m> konvergen ke vektor keadaan
+	tunak. </p></li>
 
-	<li><p> If <m>A</m> is a stochastic matrix, then
-	<m>\lambda=1</m> is an eigenvalue and all the other
-	eigenvalues satisfy <m>|\lambda| \lt
+	<li><p> Jika <m>A</m> merupakan matriks stokastik, maka
+	<m>\lambda=1</m> merupakan nilai eigen dan semua nilai eigen lainnya
+	memenuhi <m>|\lambda| \lt
 	1</m>. </p></li>
 
-	<li><p> A positive stochastic matrix has a unique steady-state
-	vector. </p></li>
+	<li><p> Matriks stokastik positif memiliki satu-satunya vektor keadaan
+	tunak. </p></li>
 
-	<li><p> If <m>A</m> is an invertible stochastic matrix, then
-	so is <m>A^{-1}</m>. </p> </li>
+	<li><p> Jika <m>A</m> merupakan matriks stokastik invertibel, maka
+	<m>A^{-1}</m> juga demikian. </p> </li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> True </p></li>
-	<li><p> False </p></li>
-	<li><p> False </p></li>
-	<li><p> True </p></li>
-	<li><p> False </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Salah </p></li>
+	<li><p> Salah </p></li>
+	<li><p> Benar </p></li>
+	<li><p> Salah </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> True.  Every stochastic matrix has an eigenvalue
-	<m>\lambda_1=1</m>, and we can find a steady-state vector
-	inside the eigenspace <m>E_1</m>. </p></li>
+	<li><p> Benar. Setiap matriks stokastik memiliki nilai eigen
+	<m>\lambda_1=1</m>, dan kita dapat menemukan vektor keadaan tunak
+	di dalam ruang eigen <m>E_1</m>. </p></li>
 
-	<li><p> False. We have seen examples, such as
-	<m>A=\mattwo0110</m>, for which this is not true.  We need to
-	know that <m>A</m> is a positive matrix so that the
-	Perron-Frobenius theorem applies if we want to reach this
-	conclusion. </p> </li>
+	<li><p> Salah. Kita telah melihat contoh, seperti
+	<m>A=\mattwo0110</m>, yang tidak memenuhi pernyataan ini. Agar dapat
+	menarik kesimpulan tersebut, kita perlu mengetahui bahwa <m>A</m>
+	merupakan matriks positif sehingga teorema Perron-Frobenius berlaku. </p> </li>
 
-	<li><p> False.  Again, we can only guarantee this if the
-	matrix is positive so that the Perron-Frobenius theorem
-	applies. </p></li>
+	<li><p> Salah. Sekali lagi, kita hanya dapat menjamin hal ini jika
+	matriksnya positif sehingga teorema Perron-Frobenius berlaku. </p></li>
 
-	<li><p> True.  This follows from the Perron-Frobenius
-	theorem. </p></li>
+	<li><p> Benar. Hal ini mengikuti teorema Perron-Frobenius. </p></li>
 
-	<li><p> False.  If <m>A</m> is an invertible stochastic
-	matrix, the eigenvalues of <m>A</m> must satisfy <m>0\lt
-	|\lambda_j| \leq 1</m>.  The eigenvalues of <m>A^{-1}</m> are
-	<m>\frac1{\lambda_j}</m>, which satisfy
-	<m>1\leq \left|\frac1{\lambda_j}\right|</m> so <m>A^{-1}</m>
-	is most likely not stochastic.  </p></li>
+	<li><p> Salah. Jika <m>A</m> merupakan matriks stokastik invertibel,
+	nilai-nilai eigen <m>A</m> harus memenuhi <m>0\lt
+	|\lambda_j| \leq 1</m>. Nilai-nilai eigen <m>A^{-1}</m> adalah
+	<m>\frac1{\lambda_j}</m>, yang memenuhi
+	<m>1\leq \left|\frac1{\lambda_j}\right|</m>, sehingga <m>A^{-1}</m>
+	kemungkinan besar tidak stokastik. </p></li>
       </ol></p>
     </solution>
 
@@ -313,7 +305,7 @@ markov_chain(A, x0, 20)
 
   <exercise>
     <statement>
-      <p> Consider the stochastic matrix
+      <p> Perhatikan matriks stokastik
       <md>
 	A = \left[\begin{array}{rrr}
 	1 \amp 0.2 \amp 0.2 \\
@@ -322,62 +314,62 @@ markov_chain(A, x0, 20)
 	\end{array}\right]
       </md>.
       <ol marker="a.">
-	<li><p> Find the eigenvalues of <m>A</m>.</p>
+	<li><p> Tentukan nilai-nilai eigen <m>A</m>.</p>
 	<sage>
 	  <input>
 	  </input>
 	</sage>
 	</li>
 
-	<li><p> Do the conditions of the Perron-Frobenius theorem
-	apply to this matrix? </p></li>
+	<li><p> Apakah syarat-syarat teorema Perron-Frobenius berlaku untuk
+	matriks ini? </p></li>
 	
-	<li><p> Find the steady-state vectors of <m>A</m>. </p></li>
+	<li><p> Tentukan vektor-vektor keadaan tunak <m>A</m>. </p></li>
 
-	<li><p> What can we guarantee about the long-term behavior of
-	a Markov chain defined by the matrix <m>A</m>? </p></li>
+	<li><p> Apa yang dapat kita jamin tentang perilaku jangka panjang rantai
+	Markov yang didefinisikan oleh matriks <m>A</m>? </p></li>
 
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> The eigenvalues are <m>\lambda_1=1</m>,
-	<m>\lambda_2=0.8</m>, and <m>\lambda_3=0.4</m> with associated
-	eigenvectors <m>\vvec_1=\threevec100</m>,
-	<m>\vvec_2=\threevec{-2}11</m>, and
+	<li><p> Nilai-nilai eigennya adalah <m>\lambda_1=1</m>,
+	<m>\lambda_2=0.8</m>, dan <m>\lambda_3=0.4</m> dengan vektor eigen
+	terkait <m>\vvec_1=\threevec100</m>,
+	<m>\vvec_2=\threevec{-2}11</m>, dan
 	<m>\vvec_3=\threevec01{-1}</m>. </p></li>
 
-	<li><p> No
+	<li><p> Tidak
 	</p></li>
 
 	<li><p> <m>\qvec=\threevec100</m> </p></li>
 
-	<li><p> Any Markov chain will converge to
+	<li><p> Setiap rantai Markov akan konvergen ke
 	<m>\qvec</m>. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The eigenvalues are <m>\lambda_1=1</m>,
-	<m>\lambda_2=0.8</m>, and <m>\lambda_3=0.4</m> with associated
-	eigenvectors <m>\vvec_1=\threevec100</m>,
-	<m>\vvec_2=\threevec{-2}11</m>, and
+	<li><p> Nilai-nilai eigennya adalah <m>\lambda_1=1</m>,
+	<m>\lambda_2=0.8</m>, dan <m>\lambda_3=0.4</m> dengan vektor eigen
+	terkait <m>\vvec_1=\threevec100</m>,
+	<m>\vvec_2=\threevec{-2}11</m>, dan
 	<m>\vvec_3=\threevec01{-1}</m>. </p></li>
 
-	<li><p> The conditions of the Perron-Frobenius theorem do not
-	apply because the matrix is not positive.  The first column of
-	any power of <m>A</m> will be <m>\threevec100</m>.
+	<li><p> Syarat-syarat teorema Perron-Frobenius tidak berlaku karena
+	matriks tersebut tidak positif. Kolom pertama setiap pangkat <m>A</m>
+	akan berupa <m>\threevec100</m>.
 	</p></li>
 
-	<li><p> Since <m>\lambda_1=1</m> has multiplicity <m>1</m>, we
-	know that <m>E_1</m> is one-dimensional.  There is, therefore,
-	a unique steady-state vector
+	<li><p> Karena <m>\lambda_1=1</m> memiliki multiplisitas <m>1</m>, kita
+	mengetahui bahwa <m>E_1</m> berdimensi satu. Oleh karena itu, terdapat
+	tepat satu vektor keadaan tunak
 	<m>\qvec=\threevec100</m>. </p></li>
 
-	<li><p> Any Markov chain will converge to <m>\qvec</m> because
-	the eigenvalues <m>\lambda_2</m> and <m>\lambda_2</m> are less
-	than <m>1</m>. </p></li>
+	<li><p> Setiap rantai Markov akan konvergen ke <m>\qvec</m> karena
+	nilai eigen <m>\lambda_2</m> dan <m>\lambda_3</m> lebih kecil daripada
+	<m>1</m>. </p></li>
       </ol></p>
     </solution>
 
@@ -387,8 +379,8 @@ markov_chain(A, x0, 20)
   <!--
   <exercise>
     <statement>
-      <p> In the last section, we considered examples of interacting
-      species such as
+      <p> Dalam bagian sebelumnya, kita menelaah contoh spesies yang saling
+      berinteraksi seperti
       <md>
 	\begin{aligned}
 	R_{k+1} \amp {}={} 0.9R_k - 0.2S_k \\
@@ -396,16 +388,15 @@ markov_chain(A, x0, 20)
 	\end{aligned}
       </md>
       <ol marker="a.">
-	<li><p> If the vector <m>\xvec_k=\twovec{R_k}{S_k}</m>,
-	write the matrix <m>A</m> that describes the evolution of the
-	populations <m>\xvec_{k+1} = A\xvec_k</m>.</p></li>
+	<li><p> Jika vektornya <m>\xvec_k=\twovec{R_k}{S_k}</m>, tuliskan
+	matriks <m>A</m> yang mendeskripsikan perkembangan populasi
+	<m>\xvec_{k+1} = A\xvec_k</m>.</p></li>
 
-	<li><p> Explain whether the matrix <m>A</m> is stochastic or
-	not. </p></li> 
+	<li><p> Jelaskan apakah matriks <m>A</m> stokastik atau tidak. </p></li> 
 
-	<li><p> Find the eigenvalues of <m>A</m> and explain how your
-	result is consistent with what we have seen in this
-	section. </p></li> 
+	<li><p> Tentukan nilai-nilai eigen <m>A</m> dan jelaskan bagaimana
+	hasil Anda konsisten dengan apa yang telah kita lihat dalam bagian
+	ini. </p></li> 
       </ol>
       </p>
     </statement>
@@ -414,58 +405,56 @@ markov_chain(A, x0, 20)
 
   <exercise>
     <statement>
-      <p> Explain your responses to the following.
+      <p> Jelaskan jawaban Anda untuk pertanyaan-pertanyaan berikut.
       <ol marker="a.">
-	<li><p> Why does Google use a Markov chain to compute the
-	PageRank vector? </p></li>
+	<li><p> Mengapa Google menggunakan rantai Markov untuk menghitung
+	vektor PageRank? </p></li>
 
-	<li><p> Describe two problems that can happen when Google
-	constructs a Markov chain using the Google matrix
+	<li><p> Deskripsikan dua masalah yang dapat terjadi ketika Google
+	membentuk rantai Markov dengan menggunakan matriks Google
 	<m>G</m>. </p></li>
 
-	<li><p> Describe how these problems are consistent with the
-	Perron-Frobenius theorem. </p></li>
+	<li><p> Deskripsikan bagaimana masalah-masalah tersebut konsisten dengan
+	teorema Perron-Frobenius. </p></li>
 
-	<li><p> Describe why the Perron-Frobenius theorem suggests
-	creating a Markov chain using the modified Google matrix <m>G' =
+	<li><p> Deskripsikan mengapa teorema Perron-Frobenius menyarankan
+	pembentukan rantai Markov menggunakan matriks Google termodifikasi <m>G' =
 	\alpha G + (1-\alpha)H_n</m>. </p></li>
       </ol></p>
     </statement>
 
     <answer>
       <p><ol marker="a.">
-	<li><p> It is not computationally feasible. </p></li>
+	<li><p> Cara langsung tidak layak secara komputasional. </p></li>
 
-	<li><p> A Markov chain does not converge or it may converge to
-	a probability vector having some zero entries. </p></li>
+	<li><p> Rantai Markov tidak konvergen, atau dapat konvergen ke vektor
+	probabilitas yang memiliki beberapa entri nol. </p></li>
 
-	<li><p> In both of these situations, the Google matrix is not
-	positive. </p></li>
+	<li><p> Dalam kedua situasi ini, matriks Google tidak positif. </p></li>
 
-	<li><p> <m>G'</m> is guaranteed to be positive. </p></li>
+	<li><p> <m>G'</m> dijamin positif. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> The modified Google matrix <m>G'</m> is huge, roughly 30
-	trillion <m>\times</m> 30 trillion, so it is not
-	computationally feasible to compute the steady-state vector by
-	finding a basis for <m>\nul(G'-I)</m>. </p></li>
+	<li><p> Matriks Google termodifikasi <m>G'</m> sangat besar, kira-kira
+	30 triliun <m>\times</m> 30 triliun, sehingga menghitung vektor keadaan
+	tunak dengan mencari basis untuk <m>\nul(G'-I)</m> tidak layak secara
+	komputasional. </p></li>
 
-	<li><p> It may happen that a Markov chain does not converge.
-	We saw this with the cyclic web where a Markov chain just
-	moved PageRank from one page to the next around a loop.  Also,
-	it may happen that a Markov chain converges to a probability
-	vector with some zero entries.  This happens when PageRank
-	drains out of one part of the web.</p></li>
+	<li><p> Rantai Markov mungkin tidak konvergen. Kita melihat hal ini
+	pada web siklik, ketika rantai Markov hanya memindahkan PageRank dari
+	satu halaman ke halaman berikutnya mengelilingi sebuah gelung. Selain
+	itu, rantai Markov mungkin konvergen ke vektor probabilitas dengan
+	beberapa entri nol. Hal ini terjadi ketika PageRank mengalir keluar
+	dari satu bagian web.</p></li>
 
-	<li><p> In both of these situations, the Google matrix is not
-	positive so the Perron-Frobenius theorem does not
-	apply. </p></li>
+	<li><p> Dalam kedua situasi ini, matriks Google tidak positif sehingga
+	teorema Perron-Frobenius tidak berlaku. </p></li>
 
-	<li><p> When we create <m>G'</m> in this way, we are
-	guaranteed of having a positive stochastic matrix because all
-	the entries of <m>G'</m> are positive. </p></li>
+	<li><p> Ketika kita membentuk <m>G'</m> dengan cara ini, kita dijamin
+	memperoleh matriks stokastik positif karena semua entri <m>G'</m>
+	positif. </p></li>
       </ol></p>
     </solution>
 
@@ -473,29 +462,29 @@ markov_chain(A, x0, 20)
 
   <exercisegroup>
     <introduction>
-      <p> In the next few exercises, we will consider the <m>1\times n</m>
-      matrix <m>S = \left[\begin{array}{rrrr} 1 \amp 1 \amp \ldots \amp 1
-      \end{array}\right]</m>. </p>
+      <p> Dalam beberapa latihan berikut, kita akan menelaah matriks
+      <m>1\times n</m> <m>S = \left[\begin{array}{rrrr} 1 \amp 1 \amp
+      \ldots \amp 1 \end{array}\right]</m>. </p>
     </introduction>
 
   <exercise xml:id="exercise-stochastic-probability">
     <statement>
-      <p> Suppose that <m>A</m> is a stochastic matrix and that
-      <m>\xvec</m> is a probability vector.  We would like
-      to explain why the product <m>A\xvec</m> is a probability vector.
+      <p> Misalkan <m>A</m> merupakan matriks stokastik dan <m>\xvec</m>
+      merupakan vektor probabilitas. Kita ingin menjelaskan mengapa hasil
+      kali <m>A\xvec</m> merupakan vektor probabilitas.
       <ol marker="a.">
-	<li><p> Explain why <m>\xvec=\threevec{0.4}{0.5}{0.1}</m> is
-	a probability vector and then find the product
+	<li><p> Jelaskan mengapa <m>\xvec=\threevec{0.4}{0.5}{0.1}</m>
+	merupakan vektor probabilitas, kemudian tentukan hasil kali
 	<m>S\xvec</m>. </p></li>  
 	
-	<li><p> More generally, if <m>\xvec</m> is any probability
-	vector, what is the product <m>S\xvec</m>?  </p></li>
+	<li><p> Secara lebih umum, jika <m>\xvec</m> merupakan sembarang vektor
+	probabilitas, berapakah hasil kali <m>S\xvec</m>? </p></li>
 
-	<li><p> If <m>A</m> is a stochastic matrix, explain why
+	<li><p> Jika <m>A</m> merupakan matriks stokastik, jelaskan mengapa
 	<m>SA=S</m>. </p></li> 
 
-	<li><p> Explain why <m>A\xvec</m> is a probability vector by
-	considering the product <m>SA\xvec</m>. </p></li>
+	<li><p> Jelaskan mengapa <m>A\xvec</m> merupakan vektor probabilitas
+	dengan memperhatikan hasil kali <m>SA\xvec</m>. </p></li>
       </ol></p>
     </statement>
 
@@ -503,12 +492,12 @@ markov_chain(A, x0, 20)
       <p><ol marker="a.">
 	<li><p> <m>S\xvec=[1]</m>. </p></li>
 
-	<li><p> If <m>\xvec</m> is a
-	probability vector, <m>S\xvec=[1]</m>.
+	<li><p> Jika <m>\xvec</m> merupakan vektor probabilitas,
+	<m>S\xvec=[1]</m>.
 	</p></li>
 
-	<li><p> The entries in <m>SA</m> are the
-	sums of the columns of <m>A</m>, which are all <m>1</m>.
+	<li><p> Entri-entri dalam <m>SA</m> merupakan jumlah kolom-kolom
+	<m>A</m>, yang semuanya sama dengan <m>1</m>.
 	</p></li>
 
 	<li><p> <m>S(A\xvec)=(SA)\xvec = S\xvec = [1]</m></p></li>
@@ -516,29 +505,27 @@ markov_chain(A, x0, 20)
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Since the components of <m>\xvec</m> are nonnegative
-	and add to <m>1</m>, <m>\xvec</m> is a probability vector.  We
-	see that <m>S\xvec=[1]</m>. </p></li>
+	<li><p> Karena komponen-komponen <m>\xvec</m> taknegatif dan berjumlah
+	<m>1</m>, <m>\xvec</m> merupakan vektor probabilitas. Kita melihat bahwa
+	<m>S\xvec=[1]</m>. </p></li>
 
-	<li><p> Multiplying any vector <m>\xvec</m> by <m>S</m> just adds the
-	components of <m>\xvec</m>.  Therefore, if <m>\xvec</m> is a
-	probability vector, <m>S\xvec=[1]</m>.
+	<li><p> Mengalikan sembarang vektor <m>\xvec</m> dengan <m>S</m> hanya
+	menjumlahkan komponen-komponen <m>\xvec</m>. Oleh karena itu, jika
+	<m>\xvec</m> merupakan vektor probabilitas, <m>S\xvec=[1]</m>.
 	</p></li>
 
-	<li><p> Because the columns of <m>A</m> add to <m>1</m>, we
-	see that <m>S</m> multiplying any column of <m>A</m> gives
-	<m>1</m>.  Consequently, the entries in <m>SA</m> are the
-	sums of the columns of <m>A</m>, which are all <m>1</m>.  This
-	gives <m>SA=S</m>.
+	<li><p> Karena jumlah setiap kolom <m>A</m> adalah <m>1</m>, kita
+	melihat bahwa mengalikan <m>S</m> dengan sembarang kolom <m>A</m>
+	menghasilkan <m>1</m>. Akibatnya, entri-entri dalam <m>SA</m> merupakan
+	jumlah kolom-kolom <m>A</m>, yang semuanya sama dengan <m>1</m>. Hal ini
+	menghasilkan <m>SA=S</m>.
 	</p></li>
 
-	<li><p> Because all the entries in both <m>A</m> and
-	<m>\xvec</m> are 
-	nonnegative, it follows that the components of <m>A\xvec</m>
-	are nonnegative.  Then we have <m>S(A\xvec)=(SA)\xvec = S\xvec
-	= [1]</m>, which shows that the components of <m>\xvec</m> add
-	to <m>1</m>.  Therefore, <m>\xvec</m> is a probability
-	vector. </p></li>
+	<li><p> Karena semua entri dalam <m>A</m> maupun <m>\xvec</m>
+	taknegatif, komponen-komponen <m>A\xvec</m> juga taknegatif. Kemudian
+	kita mempunyai <m>S(A\xvec)=(SA)\xvec = S\xvec = [1]</m>, yang
+	menunjukkan bahwa jumlah komponen-komponen <m>A\xvec</m> adalah <m>1</m>.
+	Oleh karena itu, <m>A\xvec</m> merupakan vektor probabilitas. </p></li>
       </ol></p>
     </solution>
 
@@ -546,19 +533,17 @@ markov_chain(A, x0, 20)
 
   <exercise>
     <statement>
-      <p> Using the results of the previous exercise, we would like to
-      explain why <m>A^2</m> is a stochastic 
-      matrix if <m>A</m> is stochastic.
+      <p> Dengan menggunakan hasil latihan sebelumnya, kita ingin menjelaskan
+      mengapa <m>A^2</m> merupakan matriks stokastik jika <m>A</m> stokastik.
 	<ol marker="a.">
-	<li><p> Suppose that <m>A</m> and <m>B</m> are stochastic
-	matrices.  Explain why the product <m>AB</m> is a stochastic
-	matrix by considering the product <m>SAB</m>. </p></li>
+	<li><p> Misalkan <m>A</m> dan <m>B</m> merupakan matriks stokastik.
+	Jelaskan mengapa hasil kali <m>AB</m> merupakan matriks stokastik dengan
+	memperhatikan hasil kali <m>SAB</m>. </p></li>
 
-	<li><p> Explain why <m>A^2</m> is a stochastic
-	matrix. </p></li>
+	<li><p> Jelaskan mengapa <m>A^2</m> merupakan matriks stokastik. </p></li>
 
-	<li><p> How do the steady-state vectors of <m>A^2</m> compare
-	to the steady-state vectors of <m>A</m>? </p></li>
+	<li><p> Bagaimana perbandingan vektor-vektor keadaan tunak <m>A^2</m>
+	dengan vektor-vektor keadaan tunak <m>A</m>? </p></li>
       </ol></p>
     </statement>
 
@@ -566,41 +551,37 @@ markov_chain(A, x0, 20)
       <p><ol marker="a.">
 	<li><p> <m>S(AB) = (SA)B = SB = S</m></p></li>
 
-	<li><p> This follows from the previous part.</p></li>
+	<li><p> Hal ini mengikuti bagian sebelumnya.</p></li>
 
-	<li><p> A steady-state vector for <m>A</m> is a steady-state
-	vector for <m>A^2</m> but a steady-state vector for <m>A^2</m>
-	is not necessarily a steady-state vector for <m>A</m>.</p></li>
+	<li><p> Vektor keadaan tunak untuk <m>A</m> merupakan vektor keadaan
+	tunak untuk <m>A^2</m>, tetapi vektor keadaan tunak untuk <m>A^2</m>
+	belum tentu merupakan vektor keadaan tunak untuk <m>A</m>.</p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> If both <m>A</m> and <m>B</m> are stochastic, all the
-	entries of both <m>A</m> and <m>B</m> are nonnegative.
-	Therefore, the entries of <m>AB</m> are also nonnegative.  In
-	addition, 
-	we have
-	<m>S(AB) = (SA)B = SB = S</m>, which shows that <m>AB</m> is
-	stochastic. </p></li>
+	<li><p> Jika <m>A</m> dan <m>B</m> stokastik, semua entri <m>A</m>
+	dan <m>B</m> taknegatif. Oleh karena itu, entri-entri <m>AB</m> juga
+	taknegatif. Selain itu, kita mempunyai
+	<m>S(AB) = (SA)B = SB = S</m>, yang menunjukkan bahwa <m>AB</m>
+	stokastik. </p></li>
 
-	<li><p> This follows from the previous part, which shows that
-	the product of two stochastic matrices is
-	stochastic. </p></li>
+	<li><p> Hal ini mengikuti bagian sebelumnya, yang menunjukkan bahwa
+	hasil kali dua matriks stokastik juga stokastik. </p></li>
 
-	<li><p> If <m>\qvec</m> is a steady-state vector for <m>A</m>,
-	it will be a steady-state vector for <m>A^2</m> as well
-	because <m>A^2\qvec = A\qvec=\qvec</m>. </p>
+	<li><p> Jika <m>\qvec</m> merupakan vektor keadaan tunak untuk
+	<m>A</m>, vektor tersebut juga merupakan vektor keadaan tunak untuk
+	<m>A^2</m> karena <m>A^2\qvec = A\qvec=\qvec</m>. </p>
 
-	<p> However, it is possible that there are steady-state
-	vectors of <m>A^2</m> that are not steady-state vectors of
-	<m>A</m>.  If the eigenvalues of <m>A</m> are <m>\lambda_j</m>,
-	remember that the eigenvalues of <m>A^2</m> are
-	<m>\lambda_j^2</m>.  Therefore, <m>A^2</m> can have more
-	steady-state vectors if <m>\lambda_j=-1</m> is an eigenvalue of
-	<m>A</m>, which leads to <m>\lambda_j^2=1</m>.  For instance,
-	<m>A=\mattwo0110</m> has a unique steady-state vector
-	<m>\twovec{\frac12}{\frac12}</m> whereas every probability
-	vector <m>\twovec{p}{1-p}</m> is a steady-state vector for
+	<p> Namun, mungkin terdapat vektor keadaan tunak <m>A^2</m> yang bukan
+	vektor keadaan tunak <m>A</m>. Jika nilai-nilai eigen <m>A</m> adalah
+	<m>\lambda_j</m>, ingatlah bahwa nilai-nilai eigen <m>A^2</m> adalah
+	<m>\lambda_j^2</m>. Oleh karena itu, <m>A^2</m> dapat memiliki lebih
+	banyak vektor keadaan tunak jika <m>\lambda_j=-1</m> merupakan nilai
+	eigen <m>A</m>, yang menghasilkan <m>\lambda_j^2=1</m>. Sebagai contoh,
+	<m>A=\mattwo0110</m> memiliki satu-satunya vektor keadaan tunak
+	<m>\twovec{\frac12}{\frac12}</m>, sedangkan setiap vektor probabilitas
+	<m>\twovec{p}{1-p}</m> merupakan vektor keadaan tunak untuk
 	<m>A^2=\mattwo1001</m>.
 	</p></li>
       </ol></p>
@@ -610,24 +591,24 @@ markov_chain(A, x0, 20)
 
   <exercise xml:id="exercise-stochastic-eigenvalue">
     <statement>
-      <p> This exercise explains why <m>\lambda=1</m> is an eigenvalue
-      of a stochastic matrix <m>A</m>.  To conclude that
-      <m>\lambda=1</m> is an eigenvalue, we need to know that
-      <m>A-I</m> is not invertible.
+      <p> Latihan ini menjelaskan mengapa <m>\lambda=1</m> merupakan nilai
+      eigen matriks stokastik <m>A</m>. Untuk menyimpulkan bahwa
+      <m>\lambda=1</m> merupakan nilai eigen, kita perlu mengetahui bahwa
+      <m>A-I</m> tidak invertibel.
       <ol marker="a.">
-	<li><p> What is the product <m>S(A-I)</m>? </p></li>
+	<li><p> Berapakah hasil kali <m>S(A-I)</m>? </p></li>
 
-	<li><p> What is the product <m>S\evec_1</m>?</p></li>
+	<li><p> Berapakah hasil kali <m>S\evec_1</m>?</p></li>
 	
-	<li><p> Consider the equation <m>(A-I)\xvec = \evec_1</m>.
-	Explain why this equation cannot be consistent by multiplying
-	by <m>S</m> to obtain <m>S(A-I)\xvec = S\evec_1</m>.  </p></li>
+	<li><p> Perhatikan persamaan <m>(A-I)\xvec = \evec_1</m>. Jelaskan
+	mengapa persamaan ini tidak mungkin konsisten dengan mengalikannya
+	dengan <m>S</m> untuk memperoleh <m>S(A-I)\xvec = S\evec_1</m>. </p></li>
 
-	<li><p> What can you say about the span of the columns of
+	<li><p> Apa yang dapat Anda katakan tentang rentangan kolom-kolom
 	<m>A-I</m>? </p></li>
 
-	<li><p> Explain why we can conclude that <m>A-I</m> is not
-	invertible and that <m>\lambda=1</m> is an eigenvalue of
+	<li><p> Jelaskan mengapa kita dapat menyimpulkan bahwa <m>A-I</m>
+	tidak invertibel dan bahwa <m>\lambda=1</m> merupakan nilai eigen
 	<m>A</m>. </p></li>
       </ol></p>
     </statement>
@@ -645,25 +626,24 @@ markov_chain(A, x0, 20)
 	<li><p> <m>S(A-I)\xvec = [0]</m> while <m>S\evec_1=[1]</m>.
 	</p></li>
 
-	<li><p> The span of the columns of <m>A-I</m> is not
+	<li><p> Rentangan kolom-kolom <m>A-I</m> bukan
 	<m>\real^n</m>.</p></li>
 
-	<li><p> The span of the columns of <m>A-I</m> is not
-	<m>\real^n</m>, we know that <m>A-I</m> is not
-	invertible. </p></li>
+	<li><p> Karena rentangan kolom-kolom <m>A-I</m> bukan
+	<m>\real^n</m>, kita mengetahui bahwa <m>A-I</m> tidak invertibel. </p></li>
       </ol></p>
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> Notice that both <m>A</m> and <m>I</m> are stochastic.
-	Therefore, <m>S(A-I)=SA-SI = S-S =
+	<li><p> Perhatikan bahwa <m>A</m> dan <m>I</m> stokastik. Oleh karena
+	itu, <m>S(A-I)=SA-SI = S-S =
 	\left[\begin{array}{rrrr}0\amp0\amp\cdots\amp 0
 	\end{array}\right]</m>.  </p></li>
 
-	<li><p> <m>S\evec_1 = \begin{bmatrix} 0
+	<li><p> <m>S\evec_1 = \begin{bmatrix} 1
 	\end{bmatrix}</m>. </p></li> 
 
-	<li><p> We have
+	<li><p> Kita mempunyai
 	<md>
 	  \begin{aligned}
 	  (A-I)\xvec \amp = \evec_1 \\
@@ -672,17 +652,17 @@ markov_chain(A, x0, 20)
 	  \end{bmatrix}.
 	  \end{aligned}
 	</md>
-	This says that the original equation <m>(A-I)\xvec =
-	\evec_1</m> is not consistent. </p></li>
+	Hal ini menunjukkan bahwa persamaan semula <m>(A-I)\xvec =
+	\evec_1</m> tidak konsisten. </p></li>
 	
-	<li><p> The span of the columns of <m>A-I</m> is not
+	<li><p> Rentangan kolom-kolom <m>A-I</m> bukan
 	<m>\real^n</m>. </p></li>
 
-	<li><p> Because the span of the columns of <m>A-I</m> is not
-	<m>\real^n</m>, <m>A-I</m> has a row without a pivot position,
-	which says that <m>A-I</m> is not invertible.  Therefore,
-	<m>\det(A-I) = 0</m>, which says that <m>\lambda = 1</m> is an
-	eigenvalue of <m>A</m>.
+	<li><p> Karena rentangan kolom-kolom <m>A-I</m> bukan
+	<m>\real^n</m>, <m>A-I</m> memiliki baris tanpa posisi pivot, yang
+	menunjukkan bahwa <m>A-I</m> tidak invertibel. Oleh karena itu,
+	<m>\det(A-I) = 0</m>, yang menunjukkan bahwa <m>\lambda = 1</m>
+	merupakan nilai eigen <m>A</m>.
 	</p></li>
 
       </ol></p>
@@ -692,10 +672,10 @@ markov_chain(A, x0, 20)
 
   <exercise>
     <statement>
-      <p> We saw a couple of model Internets in which a Markov chain
-      defined by the Google matrix <m>G</m> did not converge to an
-      appropriate PageRank vector.  For this reason, Google defines
-      the matrix 
+      <p> Kita telah melihat beberapa model Internet yang rantai Markovnya,
+      yang didefinisikan oleh matriks Google <m>G</m>, tidak konvergen ke
+      vektor PageRank yang sesuai. Karena alasan ini, Google mendefinisikan
+      matriks
       <md>
 	H_n = \left[\begin{array}{rrrr}
 	\frac1n \amp \frac1n \amp \ldots \amp \frac1n \\
@@ -704,20 +684,18 @@ markov_chain(A, x0, 20)
 	\frac1n \amp \frac1n \amp \ldots \amp \frac1n \\
 	\end{array}\right]
       </md>,
-      where <m>n</m> is the number of web pages, and constructs a
-      Markov chain from the modified 
-      Google matrix 
+      dengan <m>n</m> menyatakan jumlah halaman web, dan membentuk rantai
+      Markov dari matriks Google termodifikasi
       <md>G' = \alpha G + (1-\alpha)H_n</md>.
-      Since <m>G'</m> is positive, the Markov chain is guaranteed to
-      converge to a unique steady-state vector. </p>
+      Karena <m>G'</m> positif, rantai Markov dijamin konvergen ke
+      vektor keadaan tunak yang unik. </p>
 
-      <p> We said that Google chooses <m>\alpha = 0.85</m> so we might
-      wonder why this is a good choice.  We will explore the role of 
-      <m>\alpha</m> in this exercise.  Let's consider the model
-      Internet described in <xref 
-      ref="fig-google-cyclic" /> and construct the Google matrix
-      <m>G</m>.  In the Sage cell below, you can enter the matrix
-      <m>G</m> and choose a value for <m>\alpha</m>.</p>
+      <p> Kita telah menyatakan bahwa Google memilih <m>\alpha = 0.85</m>,
+      sehingga kita mungkin bertanya-tanya mengapa pilihan ini baik. Kita
+      akan menelaah peran <m>\alpha</m> dalam latihan ini. Perhatikan model
+      Internet yang dideskripsikan dalam <xref ref="fig-google-cyclic" />
+      dan bentuklah matriks Google <m>G</m>. Dalam sel Sage di bawah, Anda
+      dapat memasukkan matriks <m>G</m> dan memilih nilai <m>\alpha</m>.</p>
       <sage>
 	<input>
 def modified_markov_chain(A, x0, N):
@@ -726,9 +704,9 @@ def modified_markov_chain(A, x0, N):
     for i in range(N):
         x0 = A*x0
         print (x0.numerical_approx(digits=3))
-## Define the matrix original Google matrix G and choose alpha.
-## The function above finds the modified Google matrix
-## and resulting Markov chain
+## Definisikan matriks Google asli G dan pilih alpha.
+## Fungsi di atas menentukan matriks Google termodifikasi
+## dan rantai Markov yang dihasilkan
 alpha = 0
 G =
 x0 = vector([1,0,0,0,0])
@@ -737,58 +715,53 @@ modified_markov_chain(G, x0, 20)
       </sage>
       <p>
       <ol marker="a.">
-	<li><p> Let's begin with <m>\alpha=0</m>.  With this choice,
-	what is the matrix <m>G'=\alpha G + (1-\alpha)H_n</m>?
-	Construct a Markov chain using the Sage cell above.  How
-	many steps are required for the Markov chain to converge to
-	the accuracy with which the vectors <m>\xvec_k</m> are
-	displayed? </p></li>
+	<li><p> Mari kita mulai dengan <m>\alpha=0</m>. Dengan pilihan ini,
+	menjadi apakah matriks <m>G'=\alpha G + (1-\alpha)H_n</m>? Bentuklah rantai
+	Markov menggunakan sel Sage di atas. Berapa banyak langkah yang diperlukan
+	agar rantai Markov konvergen hingga ketelitian yang digunakan untuk
+	menampilkan vektor-vektor <m>\xvec_k</m>? </p></li>
 	
-	<li><p> Now choose <m>\alpha=0.25</m>.  How
-	many steps are required for the Markov chain to converge to
-	the accuracy at which the vectors <m>\xvec_k</m> are
-	displayed? </p></li>
+	<li><p> Sekarang pilih <m>\alpha=0.25</m>. Berapa banyak langkah yang
+	diperlukan agar rantai Markov konvergen hingga ketelitian yang digunakan
+	untuk menampilkan vektor-vektor <m>\xvec_k</m>? </p></li>
 	
-	<li><p> Repeat this experiment with <m>\alpha = 0.5</m> and
+	<li><p> Ulangi eksperimen ini dengan <m>\alpha = 0.5</m> dan
 	<m>\alpha=0.75</m>.  </p></li>
 	
-	<li><p> What happens if <m>\alpha = 1</m>? </p></li>
+	<li><p> Apa yang terjadi jika <m>\alpha = 1</m>? </p></li>
       </ol></p>
       
-      <p> This experiment gives some insight into the choice of
-      <m>\alpha</m>.  The smaller <m>\alpha</m> is, the faster the
-      Markov chain converges.  This is important; since the matrix
-      <m>G'</m> that Google works with is so large, we would like to
-      minimize the number of terms in the Markov chain that we need to
-      compute.  On the other hand, as we lower <m>\alpha</m>, the
-      matrix <m>G' = \alpha G + (1-\alpha)H_n</m> begins to resemble
-      <m>H_n</m> more and <m>G</m> less.  The value
-      <m>\alpha=0.85</m> is chosen so that the matrix <m>G'</m> sufficiently
-      resembles <m>G</m> while having the Markov chain converge in a
-      reasonable amount of steps.</p>
+      <p> Eksperimen ini memberi kita sedikit wawasan tentang pemilihan
+      <m>\alpha</m>. Semakin kecil <m>\alpha</m>, semakin cepat rantai Markov
+      konvergen. Hal ini penting; karena matriks <m>G'</m> yang digunakan
+      Google sangat besar, kita ingin meminimalkan jumlah suku rantai Markov
+      yang perlu dihitung. Di sisi lain, ketika kita memperkecil
+      <m>\alpha</m>, matriks <m>G' = \alpha G + (1-\alpha)H_n</m> mulai
+      semakin menyerupai <m>H_n</m> dan semakin kurang menyerupai <m>G</m>.
+      Nilai <m>\alpha=0.85</m> dipilih agar matriks <m>G'</m> cukup menyerupai
+      <m>G</m>, sementara rantai Markovnya konvergen dalam jumlah langkah
+      yang wajar.</p>
     </statement>
 
     <answer>
       <p> <ol marker="a.">
-	<li><p> If <m>\alpha = 0</m>, then <m>G'=H_n</m> and we see
-	that any Markov chain converges to the steady-state vector
-	<m>\qvec</m> in one term.
-	That is, <m>\xvec_1=\qvec</m>. </p></li>
+	<li><p> Jika <m>\alpha = 0</m>, maka <m>G'=H_n</m> dan kita melihat
+	bahwa setiap rantai Markov konvergen ke vektor keadaan tunak <m>\qvec</m>
+	dalam satu suku. Artinya, <m>\xvec_1=\qvec</m>. </p></li>
 
-	<li><p> After six terms, we have <m>\xvec_6=\qvec</m> to
-	three digits. </p></li>
+	<li><p> Setelah enam suku, kita mempunyai <m>\xvec_6=\qvec</m> hingga
+	tiga digit. </p></li>
 
-	<li><p> With <m>\alpha = 0.5</m>, it is not until
-	<m>\xvec_{11}=\qvec</m> to three digits. With
-	<m>\alpha=0.75</m>, it is not until
-	<m>\xvec_{26}</m>. </p></li>
+	<li><p> Dengan <m>\alpha = 0.5</m>, baru pada
+	<m>\xvec_{11}=\qvec</m> hingga tiga digit. Dengan
+	<m>\alpha=0.75</m>, baru pada <m>\xvec_{26}</m>. </p></li>
 
-	<li><p> With <m>\alpha=1</m>, we have <m>G'=G</m> so the
-	Markov chain will never converge. </p></li>
+	<li><p> Dengan <m>\alpha=1</m>, kita mempunyai <m>G'=G</m>, sehingga
+	rantai Markov tidak akan pernah konvergen. </p></li>
       </ol></p>
     </answer>
     <solution>
-      <p> Remember that the steady-state vector for <m>G'</m> is
+      <p> Ingatlah bahwa vektor keadaan tunak untuk <m>G'</m> adalah
       <m>\qvec=\left[\begin{array}{c}
       \frac15  \\
       \frac15  \\
@@ -797,91 +770,86 @@ modified_markov_chain(G, x0, 20)
       \frac15  \\
       \end{array}\right]</m>.
       <ol marker="a.">
-	<li><p> If <m>\alpha = 0</m>, then <m>G'=H_n</m> and we see
-	that any Markov chain converges to <m>\qvec</m> in one term.
-	That is, <m>\xvec_1=\qvec</m>. </p></li>
+	<li><p> Jika <m>\alpha = 0</m>, maka <m>G'=H_n</m> dan kita melihat
+	bahwa setiap rantai Markov konvergen ke <m>\qvec</m> dalam satu suku.
+	Artinya, <m>\xvec_1=\qvec</m>. </p></li>
 
-	<li><p> After six terms, we have <m>\xvec_6=\qvec</m> to
-	three digits. </p></li>
+	<li><p> Setelah enam suku, kita mempunyai <m>\xvec_6=\qvec</m> hingga
+	tiga digit. </p></li>
 
-	<li><p> With <m>\alpha = 0.5</m>, it is not until
-	<m>\xvec_{11}=\qvec</m> to three digits. With
-	<m>\alpha=0.75</m>, it is not until
-	<m>\xvec_{26}</m>. </p></li>
+	<li><p> Dengan <m>\alpha = 0.5</m>, baru pada
+	<m>\xvec_{11}=\qvec</m> hingga tiga digit. Dengan
+	<m>\alpha=0.75</m>, baru pada <m>\xvec_{26}</m>. </p></li>
 
-	<li><p> With <m>\alpha=1</m>, we have <m>G'=G</m> so the
-	Markov chain will never converge. </p></li>
+	<li><p> Dengan <m>\alpha=1</m>, kita mempunyai <m>G'=G</m>, sehingga
+	rantai Markov tidak akan pernah konvergen. </p></li>
       </ol></p>
     </solution>
   </exercise>
 
   <exercise>
     <statement>
-      <p> This exercise will analyze the board game <em>Chutes and
-      Ladders</em>, or at least a simplified version of it. </p>
+      <p> Latihan ini akan menganalisis permainan papan <em>Chutes and
+      Ladders</em>, atau setidaknya versi sederhananya. </p>
 
       <sidebyside widths="45% 45%" margins="5% 5%">
-	<p> The board for this game consists of 100 squares arranged
-	in a <m>10\times10</m> grid and numbered 1 to 100.  There are
-	pairs of squares joined by a ladder and pairs joined by a
-	chute.  All players begin in square 1 and take turns rolling a
-	die.  On their turn, a player will move ahead the number of
-	squares indicated on the die.  If they arrive at a square at
-	the bottom of a ladder, they move to the square at the top of
-	the ladder.  If they arrive at a square at the top of a chute,
-	they move down to the square at the bottom of the chute.  The
-	winner is the first player to reach square 100.
+	<p> Papan permainan ini terdiri atas 100 petak yang disusun dalam kisi
+	<m>10\times10</m> dan diberi nomor 1 hingga 100. Terdapat pasangan petak
+	yang dihubungkan oleh tangga dan pasangan yang dihubungkan oleh perosotan.
+	Semua pemain mulai di petak 1 dan bergiliran melempar dadu. Pada
+	gilirannya, pemain bergerak maju sebanyak jumlah petak yang ditunjukkan
+	oleh dadu. Jika pemain tiba di petak pada dasar tangga, ia berpindah ke
+	petak di puncak tangga. Jika pemain tiba di petak pada puncak perosotan,
+	ia turun ke petak di dasar perosotan. Pemenangnya adalah pemain pertama
+	yang mencapai petak 100.
 	</p>
 
 	<image source="images/chutes.jpg">
           <shortdescription>
-            The game board from Chutes and Ladders.
+            Papan permainan Chutes and Ladders.
           </shortdescription>
           <description>
-            <p>The game board from <em>Chutes and Ladders.</em>  There
-            is a <m>10\times10</m> grid of squares labelled from
-            <m>1</m> to <m>100</m>.   The squares in the bottom row
-            are labelled <m>1</m> to <m>10</m> from left to right.
-            The squares in the second to the bottom row are labelled
-            <m>11</m> to <m>20</m> from right to left so that square
-            11 is directly above square 10.  In the third row from the
-            bottom, squares are labelled <m>21</m> to <m>30</m> from
-            left to right, and this pattern continues.</p>
-            <p>There are also a number of ladders that connect squares
-            labelled by smaller numbers to squares labelled by larger
-            numbers.  There are also chutes, or slides, that connect
-            squares labelled by larger numbers to squares labelled by
-            smaller numbers.</p>
+            <p>Papan permainan <em>Chutes and Ladders.</em> Terdapat kisi
+            petak <m>10\times10</m> yang diberi label <m>1</m> hingga
+            <m>100</m>. Petak-petak pada baris terbawah diberi label
+            <m>1</m> hingga <m>10</m> dari kiri ke kanan. Petak-petak pada
+            baris kedua dari bawah diberi label <m>11</m> hingga <m>20</m>
+            dari kanan ke kiri, sehingga petak 11 berada tepat di atas
+            petak 10. Pada baris ketiga dari bawah, petak-petak diberi label
+            <m>21</m> hingga <m>30</m> dari kiri ke kanan, dan pola ini
+            berlanjut.</p>
+            <p>Terdapat pula sejumlah tangga yang menghubungkan petak
+            berlabel bilangan lebih kecil ke petak berlabel bilangan lebih
+            besar. Terdapat pula perosotan yang menghubungkan petak berlabel
+            bilangan lebih besar ke petak berlabel bilangan lebih kecil.</p>
           </description>
         </image>
       </sidebyside>
 
       <p>
 	<ol marker="a.">
-	  <li><p> We begin by playing a simpler version of this game
-	  with only eight squares laid out in a row as shown in
-	  <xref ref="fig-chutes-plain" /> and containing neither
-	  chutes nor ladders.  Rather than a six-sided
-	  die, we will toss a coin and move ahead one or two squares
-	  depending on the result of the coin toss.  If
-	  we are on square 7, we move 
-	  ahead to square 8 regardless of the coin flip, and if we are
-	  on square 8, we will stay there forever.  </p>
+	  <li><p> Kita mulai dengan memainkan versi lebih sederhana dari
+	  permainan ini, yang hanya memiliki delapan petak tersusun dalam satu
+	  baris seperti ditunjukkan dalam <xref ref="fig-chutes-plain" /> dan
+	  tidak memiliki perosotan maupun tangga. Alih-alih menggunakan dadu
+	  bersisi enam, kita akan melempar koin dan bergerak maju satu atau dua
+	  petak, bergantung pada hasil lemparan koin. Jika berada di petak 7,
+	  kita bergerak maju ke petak 8 apa pun hasil lemparan koin, dan jika
+	  berada di petak 8, kita akan tetap di sana selamanya. </p>
 
 	  <figure xml:id="fig-chutes-plain">
 	    <caption>
-	      A simple version of Chutes and Ladders with neither chutes
-	      nor ladders.
+	      Versi sederhana Chutes and Ladders tanpa perosotan maupun tangga.
 	    </caption>
 	    <image width="50%">
               <shortdescription>
-                Eight squares in a row labelled from one to eight
-                from left to right.
+                Delapan petak dalam satu baris yang diberi label satu hingga
+                delapan dari kiri ke kanan.
               </shortdescription>
               <description>
-                <p>Eight squares are arranged in a row and labelled
-                from <m>1</m> to <m>8</m> moving from left to right
-                across the row.</p>
+                <p>Delapan petak disusun dalam satu baris dan diberi label
+                <m>1</m> hingga <m>8</m> dari kiri ke kanan sepanjang
+                baris tersebut.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-chutes-plain">
@@ -890,58 +858,55 @@ modified_markov_chain(G, x0, 20)
             </image>
 	  </figure>
 
-	  <p> Construct the <m>8\times8</m> matrix <m>A</m> that
-	  records the probability that a player moves from one square to
-	  another on one move.  For instance, if a player is on square
-	  2, there is a 50% chance they move to square 3 and a 50%
-	  chance they move to square 4 on the next
-	  move. </p>
+	  <p> Bentuklah matriks <m>8\times8</m> <m>A</m> yang mencatat
+	  probabilitas bahwa seorang pemain berpindah dari satu petak ke petak
+	  lain dalam satu giliran. Sebagai contoh, jika seorang pemain berada di
+	  petak 2, terdapat peluang 50% untuk berpindah ke petak 3 dan peluang
+	  50% untuk berpindah ke petak 4 pada giliran berikutnya. </p>
 
-	  <p> Since we begin the game on square 1, the initial vector
-	  <m>\xvec_0 = \evec_1</m>.  Generate a few terms of the
-	  Markov chain <m>\xvec_{k+1} = A\xvec_k</m>.</p>
+	  <p> Karena kita memulai permainan di petak 1, vektor awalnya adalah
+	  <m>\xvec_0 = \evec_1</m>. Bentuklah beberapa suku rantai Markov
+	  <m>\xvec_{k+1} = A\xvec_k</m>.</p>
 	  <sage>
 	    <input>
 def markov_chain(A, x0, N):
     for i in range(N):
         x0 = A*x0
         print (x0.numerical_approx(digits=3))
-## define the matrix A and x0
+## definisikan matriks A dan x0
 A =
 x0 =
 markov_chain(A, x0, 10)		
 	    </input>
 	  </sage>
 
-	  <p> What is the probability that we arrive at square 8 by
-	  the fourth move?  By the sixth move?  By the seventh
-	  move?</p> </li>
+	  <p> Berapakah probabilitas kita telah tiba di petak 8 pada giliran
+	  keempat? Pada giliran keenam? Pada giliran ketujuh?</p> </li>
 	  
-	  <li><p> We will now modify the game by adding one chute and
-	  one ladder as shown in <xref ref="fig-chutes-ladders" />.
+	  <li><p> Sekarang kita akan memodifikasi permainan dengan menambahkan
+	  satu perosotan dan satu tangga seperti ditunjukkan dalam <xref
+	  ref="fig-chutes-ladders" />.
 	  </p>
 
 	  <figure xml:id="fig-chutes-ladders">
 	    <caption>
-	      A version of Chutes and Ladders with one chute and one
-	      ladder. 
+	      Versi Chutes and Ladders dengan satu perosotan dan satu tangga.
 	    </caption>
 	    <image width="50%">
               <shortdescription>
-                A simple version of Chutes and Ladders.
+                Versi sederhana Chutes and Ladders.
               </shortdescription>
               <description>
-                <p>A simple version of <em>Chutes and Ladders</em>
-                with eight boxes arranged from left to right.  The
-                leftmost square is labelled <m>1</m> while the next
-                square is blank.  The next squares are labelled
-                <m>2</m>, <m>3</m>, <m>4</m>, and <m>5</m>.  Next is
-                a blank square and then a square labelled <m>6</m>.
-                There is an arrow from the leftmost blank square to
-                the square labelled <m>4</m> representing a ladder.
-                There is also an arrow from the rightmost blank
-                square to the square labelled <m>1</m> representing
-                a chute.</p>
+                <p>Versi sederhana <em>Chutes and Ladders</em> dengan
+                delapan kotak yang disusun dari kiri ke kanan. Petak paling
+                kiri diberi label <m>1</m>, sedangkan petak berikutnya kosong.
+                Petak-petak berikutnya diberi label <m>2</m>, <m>3</m>,
+                <m>4</m>, dan <m>5</m>. Berikutnya terdapat petak kosong,
+                lalu petak berlabel <m>6</m>. Terdapat panah dari petak
+                kosong paling kiri menuju petak berlabel <m>4</m> yang
+                menyatakan tangga. Terdapat pula panah dari petak kosong
+                paling kanan menuju petak berlabel <m>1</m> yang menyatakan
+                perosotan.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-chutes-ladders">
@@ -950,23 +915,22 @@ markov_chain(A, x0, 10)
             </image>
 	  </figure>
 
-	  <p> Even though there are eight squares, we only need to
-	  consider six of them.  For instance, if we arrive at the
-	  first blank square, we move up to square 4.
-	  Similarly, if we arrive at the second blank square, we move
-	  down to square 1.</p>
+	  <p> Meskipun terdapat delapan petak, kita hanya perlu menelaah enam
+	  di antaranya. Sebagai contoh, jika tiba di petak kosong pertama, kita
+	  naik ke petak 4. Demikian pula, jika tiba di petak kosong kedua, kita
+	  turun ke petak 1.</p>
 
-	  <p> Once again, construct the <m>6\times6</m> stochastic
-	  matrix that records the probability that we move from one
-	  square to another on a given turn and generate some terms in
-	  the Markov chain that begins with <m>\xvec_0=\evec_1</m>.</p>
+	  <p> Sekali lagi, bentuklah matriks stokastik <m>6\times6</m> yang
+	  mencatat probabilitas kita berpindah dari satu petak ke petak lain dalam
+	  suatu giliran, lalu bentuklah beberapa suku rantai Markov yang diawali
+	  dengan <m>\xvec_0=\evec_1</m>.</p>
 	  <sage>
 	    <input>
 def markov_chain(A, x0, N):
     for i in range(N):
         x0 = A*x0
         print (x0.numerical_approx(digits=3))
-## define the matrix A and x0
+## definisikan matriks A dan x0
 A =
 x0 =
 markov_chain(A, x0, 10)		
@@ -975,66 +939,61 @@ markov_chain(A, x0, 10)
 
 	  <p>
 	    <ol marker="1.">
-	      <li><p> What is the smallest number of moves we can make and
-	      arrive at square 6?  What is the probability that we
-	      arrive at square 6 using this number of moves?  </p></li>
+	      <li><p> Berapakah jumlah giliran paling sedikit agar kita dapat
+	      tiba di petak 6? Berapakah probabilitas kita tiba di petak 6
+	      dengan jumlah giliran tersebut? </p></li>
 
-	      <li><p> What is the probability that we arrive at square
-	      6 after five moves? </p></li>
+	      <li><p> Berapakah probabilitas kita tiba di petak 6 setelah lima
+	      giliran? </p></li>
 
-	      <li><p> What is the probability that we are still on
-	      square 1 after five moves?  After seven moves?  After
-	      nine moves? </p></li>
+	      <li><p> Berapakah probabilitas kita masih berada di petak 1 setelah
+	      lima giliran? Setelah tujuh giliran? Setelah sembilan giliran? </p></li>
 
-	      <li><p> After how many moves do we have a 90% chance of
-	      having arrived at square 6? </p></li>
+	      <li><p> Setelah berapa giliran kita memiliki peluang 90% telah tiba
+	      di petak 6? </p></li>
 
-	      <li><p> Find the steady-state vector and
-	      discuss what this vector implies about the game.
+	      <li><p> Tentukan vektor keadaan tunak dan bahas apa yang
+	      diimplikasikan vektor ini tentang permainan tersebut.
 	      </p></li> 
 	    </ol>
 	  </p> </li>
 	</ol>
       </p>
 
-      <p> One can analyze the full version of Chutes and Ladders
-      having 100 squares in
-      the same way.  Without any chutes or ladders, one finds that the
-      average number of moves required to reach square 100 is 
-      29.0.  Once we add the chutes and ladders back in, the average
-      number of moves required to reach square 100 is 27.1.  This
-      shows that the average number of moves does not change
-      significantly when we add the chutes and ladders.  There is,
-      however, much more variation in the possibilities because
-      it is possible to reach square 100 much more quickly and much
-      more slowly. </p>
+      <p> Versi lengkap Chutes and Ladders yang memiliki 100 petak dapat
+      dianalisis dengan cara yang sama. Tanpa perosotan atau tangga, jumlah
+      rata-rata giliran yang diperlukan untuk mencapai petak 100 adalah
+      29.0. Setelah perosotan dan tangga ditambahkan kembali, jumlah
+      rata-rata giliran yang diperlukan untuk mencapai petak 100 adalah
+      27.1. Hal ini menunjukkan bahwa jumlah rata-rata giliran tidak banyak
+      berubah ketika perosotan dan tangga ditambahkan. Namun, kemungkinan
+      hasilnya jauh lebih bervariasi karena petak 100 dapat dicapai jauh
+      lebih cepat maupun jauh lebih lambat. </p>
 
     </statement>
 
     <answer>
       <p><ol marker="a.">
 	<li><p>
-	The chances are <m>31.2</m>% that
-	we arrive at square <m>8</m> after four moves and
-	<m>98.4</m>% that we arrive after five moves.  We
-	are guaranteed to arrive after seven moves.
+	Peluangnya <m>31.2</m>% bahwa kita telah tiba di petak <m>8</m> setelah
+	empat giliran, dan peluang kita telah tiba setelah enam giliran adalah
+	<m>98.4</m>%. Kita dijamin tiba setelah tujuh giliran.
 	</p></li>
 
-	<li><p> We find that
+	<li><p> Kita memperoleh bahwa
 	<ol marker="1.">
-	  <li><p> We can first arrive at square <m>6</m> after three
-	  moves.  The chances of doing so are <m>12.5</m>%. </p></li>
+	  <li><p> Kita pertama kali dapat tiba di petak <m>6</m> setelah tiga
+	  giliran. Peluang untuk melakukannya adalah <m>12.5</m>%. </p></li>
 
-	  <li><p> After five moves, there is a <m>31.2</m>%
-	  chance that we have arrived at square <m>6</m>. </p></li>
+	  <li><p> Setelah lima giliran, terdapat peluang <m>31.2</m>% bahwa kita
+	  telah tiba di petak <m>6</m>. </p></li>
 
-	  <li><p> The chances of being on square <m>1</m> after five
-	  moves is <m>15.6</m>%.  After seven moves, it is
-	  still <m>15.6</m>%.  After nine moves, however, it
-	  is <m>11.9</m>%. </p></li>
+	  <li><p> Peluang berada di petak <m>1</m> setelah lima giliran adalah
+	  <m>15.6</m>%. Setelah tujuh giliran, peluangnya masih <m>15.6</m>%.
+	  Namun, setelah sembilan giliran, peluangnya <m>11.9</m>%. </p></li>
 
-	  <li><p> After 23 moves, there is a <m>90.2</m>%
-	  chance that we have arrived at square <m>6</m>. </p></li>
+	  <li><p> Setelah 23 giliran, terdapat peluang <m>90.2</m>% bahwa kita
+	  telah tiba di petak <m>6</m>. </p></li>
 
 	  <li><p> <m>\qvec=\evec_6</m> </p></li>
 	</ol>
@@ -1043,7 +1002,7 @@ markov_chain(A, x0, 10)
     </answer>
     <solution>
       <p><ol marker="a.">
-	<li><p> We have the matrix
+	<li><p> Kita mempunyai matriks
 	<md>
 	  A =
 	  \left[\begin{array}{rrrrrrrr}
@@ -1057,8 +1016,8 @@ markov_chain(A, x0, 10)
 	  0 \amp 0 \amp 0 \amp 0 \amp 0 \amp \frac{1}{2} \amp 1 \amp 1
 	  \end{array}\right]\text{.}
 	</md>
-	Starting a Markov chain with <m>\xvec_0 = \evec_1</m>, we find
-	that
+	Dengan memulai rantai Markov menggunakan <m>\xvec_0 = \evec_1</m>,
+	kita memperoleh bahwa
 	<md>
 	  \xvec_4=\left[\begin{array}{c}
 	  0.000\\ 0.000\\ 0.000\\ 0.000\\ 0.0625\\ 0.250\\ 0.375\\ 0.312
@@ -1070,13 +1029,13 @@ markov_chain(A, x0, 10)
 	  0.000\\ 0.000\\ 0.000\\ 0.000\\ 0.000\\ 0.000\\ 0.000\\ 1.00
 	  \end{array}\right]\text{.}
 	</md>
-	This says that the chances are <m>31.2</m>% that
-	we arrive at square <m>8</m> after four moves and
-	<m>98.4</m>% that we arrive after five moves.  We
-	are guaranteed to arrive after seven moves.
+	Hal ini menunjukkan bahwa peluangnya <m>31.2</m>% bahwa kita telah tiba
+	di petak <m>8</m> setelah empat giliran, dan peluang kita telah tiba
+	setelah enam giliran adalah <m>98.4</m>%. Kita dijamin tiba setelah
+	tujuh giliran.
 	</p></li>
 
-	<li><p> Now we have the matrix
+	<li><p> Sekarang kita mempunyai matriks
 	<m>
 	  A =
 	  \left[\begin{array}{rrrrrr}
@@ -1088,7 +1047,7 @@ markov_chain(A, x0, 10)
 	  0 \amp 0 \amp 0 \amp 0 \amp \frac{1}{2} \amp 1
 	  \end{array}\right]\text{,}
 	</m>
-	which leads to the Markov chain with terms
+	yang menghasilkan rantai Markov dengan suku-suku
 	<md>
 	  \begin{array}{rrr}
 	  \xvec_3=\left[\begin{array}{c}
@@ -1109,23 +1068,21 @@ markov_chain(A, x0, 10)
 	  \end{array}
 	</md>
 	<ol marker="1.">
-	  <li><p> We can first arrive at square <m>6</m> after three
-	  moves.  The chances of doing so are <m>12.5</m>%. </p></li>
+	  <li><p> Kita pertama kali dapat tiba di petak <m>6</m> setelah tiga
+	  giliran. Peluang untuk melakukannya adalah <m>12.5</m>%. </p></li>
 
-	  <li><p> After five moves, there is a <m>31.2</m>%
-	  chance that we have arrived at square <m>6</m>. </p></li>
+	  <li><p> Setelah lima giliran, terdapat peluang <m>31.2</m>% bahwa kita
+	  telah tiba di petak <m>6</m>. </p></li>
 
-	  <li><p> The chances of being on square <m>1</m> after five
-	  moves is <m>15.6</m>%.  After seven moves, it is
-	  still <m>15.6</m>%.  After nine moves, however, it
-	  is <m>11.9</m>%. </p></li>
+	  <li><p> Peluang berada di petak <m>1</m> setelah lima giliran adalah
+	  <m>15.6</m>%. Setelah tujuh giliran, peluangnya masih <m>15.6</m>%.
+	  Namun, setelah sembilan giliran, peluangnya <m>11.9</m>%. </p></li>
 
-	  <li><p> After 23 moves, there is a <m>90.2</m>%
-	  chance that we have arrived at square <m>6</m>. </p></li>
+	  <li><p> Setelah 23 giliran, terdapat peluang <m>90.2</m>% bahwa kita
+	  telah tiba di petak <m>6</m>. </p></li>
 
-	  <li><p> The steady-state vector is <m>\qvec=\evec_6</m>,
-	  which means that we will eventually arrive at square
-	  <m>6</m>. </p></li>
+	  <li><p> Vektor keadaan tunaknya adalah <m>\qvec=\evec_6</m>, yang
+	  berarti bahwa pada akhirnya kita akan tiba di petak <m>6</m>. </p></li>
 	</ol>
 	</p></li>
       </ol></p>

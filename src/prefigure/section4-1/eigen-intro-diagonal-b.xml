@@ -15,11 +15,11 @@
     </vector>
   </coordinates>
 
-  <annotations text="The result of multiplying the vectors e one and e two and the unit square by A">
-    <annotation ref="v1" text="The vector three times e one"/>
-    <annotation ref="v2" text="The vector negative one times e two"/>
+  <annotations text="Hasil perkalian vektor e satu dan e dua serta persegi satuan dengan A">
+    <annotation ref="v1" text="Vektor tiga kali e satu"/>
+    <annotation ref="v2" text="Vektor negatif e dua"/>
     <annotation ref="square"
-                  text="The result of mulitplying the unit square by A is a rectangle of width three and height one"/>
+                  text="Hasil perkalian persegi satuan dengan A adalah persegi panjang dengan lebar tiga dan tinggi satu"/>
   </annotations>
     
 </diagram>

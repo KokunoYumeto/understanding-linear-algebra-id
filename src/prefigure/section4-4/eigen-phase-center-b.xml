@@ -14,7 +14,7 @@
     <transform>
       <change-basis basis="(v1, v2)"/>
       <repeat at="curves" parameter="p in x"
-              annotate="yes" text="A set of trajectories">
+              annotate="yes" text="Sekumpulan trajektori">
         <repeat at="permute" parameter="k=0..0"
                 annotate="yes">
           <definition>l=length(p)</definition>
@@ -34,11 +34,11 @@
     </transform>
   </coordinates>
 
-  <annotations text="Trajectories for a center shown in the standard coordinate system">
+  <annotations text="Trajektori pusat dalam sistem koordinat standar">
     <annotation ref="std-axes"
-                text="The standard axes"/>
+                text="Sumbu-sumbu standar"/>
     <annotation ref="grid"
-                text="A coordinate grid defined by the eigenvectors"/>
+                text="Kisi koordinat yang didefinisikan oleh vektor-vektor eigen"/>
     <annotation ref="curves"/>
   </annotations>
   

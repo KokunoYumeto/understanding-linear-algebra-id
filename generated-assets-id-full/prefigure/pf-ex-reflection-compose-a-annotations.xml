@@ -1,0 +1,58 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-reflection-compose-a-figure" speech2="Pada bidang koordinat, garis L melalui titik asal dan membentuk sudut theta terhadap sumbu horizontal positif; vektor x juga berpangkal di titik asal">
+      <grouped>pf-ex-reflection-compose-a-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-reflection-compose-a-axes</active>
+        <active>pf-ex-reflection-compose-a-line</active>
+        <active>pf-ex-reflection-compose-a-angle</active>
+        <active>pf-ex-reflection-compose-a-v</active>
+      </children>
+      <components>
+        <active>pf-ex-reflection-compose-a-axes</active>
+        <active>pf-ex-reflection-compose-a-line</active>
+        <active>pf-ex-reflection-compose-a-angle</active>
+        <active>pf-ex-reflection-compose-a-v</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-a-axes" speech2="Sumbu horizontal dan vertikal yang berpotongan di titik asal">
+      <active>pf-ex-reflection-compose-a-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-a-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-a-line" speech2="Garis L melalui titik asal dengan arah satu koma satu koma dua lima">
+      <grouped>pf-ex-reflection-compose-a-line</grouped>
+      <position>2</position>
+      <components>
+        <passive>pf-ex-reflection-compose-a-line-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-ex-reflection-compose-a-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-a-line-label">
+      <passive>pf-ex-reflection-compose-a-line-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-a-line</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-a-angle" speech2="Garis L membentuk sudut theta berlawanan arah jarum jam terhadap sumbu horizontal positif">
+      <active>pf-ex-reflection-compose-a-angle</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-a-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-a-v" speech2="Vektor x dari titik asal ke titik negatif nol koma tujuh lima, satu koma lima">
+      <active>pf-ex-reflection-compose-a-v</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-a-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

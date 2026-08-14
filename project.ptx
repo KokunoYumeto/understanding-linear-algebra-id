@@ -32,6 +32,38 @@
         xsl="latex.xsl"
         />
     <target
+        name="html-id"
+        format="html"
+        source="ula.xml"
+        publication="publication-id-full.ptx"
+        output-dir="html-id"
+        xsl="html-id.xsl"
+        />
+    <target
+        name="pdf-id"
+        format="pdf"
+        source="ula.xml"
+        publication="publication-id-full-print.ptx"
+        output-dir="pdf-id"
+        xsl="latex-id.xsl"
+        />
+    <target
+        name="html-id-chapter1"
+        format="html"
+        source="ula-id-chapter1.xml"
+        publication="publication.ptx"
+        output-dir="html-id-chapter1"
+        xsl="html-id-chapter1.xsl"
+        />
+    <target
+        name="pdf-id-chapter1"
+        format="pdf"
+        source="ula-id-chapter1.xml"
+        publication="publication-print.ptx"
+        output-dir="pdf-id-chapter1"
+        xsl="latex-id-chapter1.xsl"
+        />
+    <target
         name="latex"
         format="latex"
         source="ula.xml"

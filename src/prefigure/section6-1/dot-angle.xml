@@ -20,19 +20,19 @@
     </angle-marker>
   </coordinates>
 
-  <annotations text="The angle between two vectors can be found from the dot product">
+  <annotations text="Sudut antara dua vektor dapat ditentukan dari hasil kali titik">
     <annotation ref="axes"
-                text="A set of horizontal and vertical axes"/>
+                text="Sepasang sumbu horizontal dan vertikal"/>
     <annotation ref="triangle"
-                text="The vectors v, w, and their difference form a triangle">
+                text="Vektor v, vektor w, dan selisihnya membentuk sebuah segitiga">
       <annotation ref="v"
-                  text="The vector v"/>
+                  text="Vektor v"/>
       <annotation ref="w"
-                  text="The vector w"/>
+                  text="Vektor w"/>
       <annotation ref="diff"
-                  text="The vector w minus v"/>
+                  text="Vektor w dikurangi v"/>
     </annotation>
     <annotation ref="angle"
-                text="The angle betwen v and w is an angle in this triangle"/>
+                text="Sudut antara v dan w merupakan salah satu sudut dalam segitiga ini"/>
   </annotations>
 </diagram>

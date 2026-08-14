@@ -1,0 +1,100 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-dot-length-figure" speech2="Panjang vektor dengan komponen tiga dan dua dapat ditentukan dari hasil kali titik">
+      <grouped>pf-dot-length-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-dot-length-grid-axes</active>
+        <active>pf-dot-length-v</active>
+        <active>pf-dot-length-horizontal</active>
+        <active>pf-dot-length-vertical</active>
+      </children>
+      <components>
+        <active>pf-dot-length-grid-axes</active>
+        <active>pf-dot-length-v</active>
+        <active>pf-dot-length-horizontal</active>
+        <active>pf-dot-length-vertical</active>
+      </components>
+    </annotation>
+    <annotation id="pf-dot-length-grid-axes" speech2="The coordinate grid and axes">
+      <grouped>pf-dot-length-grid-axes</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-dot-length-grid</active>
+        <active>pf-dot-length-axes</active>
+      </children>
+      <components>
+        <active>pf-dot-length-grid</active>
+        <active>pf-dot-length-axes</active>
+      </components>
+      <parents>
+        <grouped>pf-dot-length-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-dot-length-grid" speech2="The coordinate grid">
+      <active>pf-dot-length-grid</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-dot-length-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-dot-length-axes" speech2="The coordinate axes">
+      <active>pf-dot-length-axes</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-dot-length-grid-axes</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-dot-length-v" speech2="Panjang vektor dengan komponen tiga dan dua adalah panjang sisi miring sebuah segitiga siku-siku">
+      <grouped>pf-dot-length-v</grouped>
+      <position>2</position>
+      <components>
+        <passive>pf-dot-length-r-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-dot-length-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-dot-length-r-label">
+      <passive>pf-dot-length-r-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-dot-length-v</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-dot-length-horizontal" speech2="Panjang horizontalnya tiga">
+      <grouped>pf-dot-length-horizontal</grouped>
+      <position>3</position>
+      <components>
+        <passive>pf-dot-length-horizontal-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-dot-length-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-dot-length-horizontal-label">
+      <passive>pf-dot-length-horizontal-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-dot-length-horizontal</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-dot-length-vertical" speech2="Panjang vertikalnya dua">
+      <grouped>pf-dot-length-vertical</grouped>
+      <position>4</position>
+      <components>
+        <passive>pf-dot-length-vertical-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-dot-length-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-dot-length-vertical-label">
+      <passive>pf-dot-length-vertical-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-dot-length-vertical</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

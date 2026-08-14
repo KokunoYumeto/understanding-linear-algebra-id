@@ -17,16 +17,16 @@
     </label>
   </coordinates>
 
-  <annotations text="The length of the vector three two can be found from the dot product">
-    <annotation ref="v" text="The length of the vector three two is the length of the hypotenuse of a right triangle">
+  <annotations text="Panjang vektor dengan komponen tiga dan dua dapat ditentukan dari hasil kali titik">
+    <annotation ref="v" text="Panjang vektor dengan komponen tiga dan dua adalah panjang sisi miring sebuah segitiga siku-siku">
       <annotation ref="r-label"/>
     </annotation>
     <annotation ref="horizontal"
-                text="The horizontal length is three">
+                text="Panjang horizontalnya tiga">
       <annotation ref="horizontal-label"/>
     </annotation>
     <annotation ref="vertical"
-                text="The vertial length is two">
+                text="Panjang vertikalnya dua">
       <annotation ref="vertical-label"/>
     </annotation>
   </annotations>

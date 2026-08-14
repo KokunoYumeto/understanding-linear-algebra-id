@@ -1,0 +1,57 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-clusterin-elbow-plot-sol-figure" speech2="Grafik nilai fungsi objektif terhadap banyaknya klaster k, dari dua hingga sembilan klaster">
+      <grouped>pf-clusterin-elbow-plot-sol-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-clusterin-elbow-plot-sol-grid-1</active>
+        <active>pf-clusterin-elbow-plot-sol-grid-2</active>
+        <active>pf-clusterin-elbow-plot-sol-axes</active>
+        <active>pf-clusterin-elbow-plot-sol-curve</active>
+        <active>pf-clusterin-elbow-plot-sol-points</active>
+      </children>
+      <components>
+        <active>pf-clusterin-elbow-plot-sol-grid-1</active>
+        <active>pf-clusterin-elbow-plot-sol-grid-2</active>
+        <active>pf-clusterin-elbow-plot-sol-axes</active>
+        <active>pf-clusterin-elbow-plot-sol-curve</active>
+        <active>pf-clusterin-elbow-plot-sol-points</active>
+      </components>
+    </annotation>
+    <annotation id="pf-clusterin-elbow-plot-sol-grid-1" speech2="Kisi koordinat halus">
+      <active>pf-clusterin-elbow-plot-sol-grid-1</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-clusterin-elbow-plot-sol-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-clusterin-elbow-plot-sol-grid-2" speech2="Kisi koordinat utama">
+      <active>pf-clusterin-elbow-plot-sol-grid-2</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-clusterin-elbow-plot-sol-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-clusterin-elbow-plot-sol-axes" speech2="Sumbu horizontal k dan sumbu vertikal nilai objektif">
+      <active>pf-clusterin-elbow-plot-sol-axes</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-clusterin-elbow-plot-sol-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-clusterin-elbow-plot-sol-curve" speech2="Kurva yang menurun tajam lalu melandai setelah sekitar empat klaster">
+      <active>pf-clusterin-elbow-plot-sol-curve</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-clusterin-elbow-plot-sol-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-clusterin-elbow-plot-sol-points" speech2="Delapan nilai fungsi objektif untuk k dari dua hingga sembilan">
+      <active>pf-clusterin-elbow-plot-sol-points</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-clusterin-elbow-plot-sol-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

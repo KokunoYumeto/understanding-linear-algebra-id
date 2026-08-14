@@ -28,8 +28,8 @@
     </group>
   </coordinates>
 
-  <annotations text="A collection of two dimensional data points that lie relatively close to a line">
+  <annotations text="Sekumpulan titik data dua dimensi yang terletak relatif dekat dengan sebuah garis">
     <annotation ref="points"
-                text="The data points"/>
+                text="Titik-titik data"/>
   </annotations>
 </diagram>

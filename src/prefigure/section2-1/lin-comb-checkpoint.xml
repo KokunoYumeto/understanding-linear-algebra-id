@@ -38,28 +38,28 @@
     </point>
   </coordinates>
 
-  <annotations text="Two vectors and some linear combinations formed from them">
+  <annotations text="Dua vektor dan beberapa kombinasi linear yang dibentuk dari keduanya">
     <annotation ref="axes"
-                text="A standard set of axes"/>
+                text="Sepasang sumbu koordinat standar"/>
     <annotation ref="group"
-                text="The two vectors v and w">
-      <annotation ref="v1" text="The vector v"/>
-      <annotation ref="v2" text="The vector w"/>
+                text="Dua vektor v dan w">
+      <annotation ref="v1" text="Vektor v"/>
+      <annotation ref="v2" text="Vektor w"/>
     </annotation>
     <annotation ref="grid"
-                text="A grid representing linear combinations of v and w"/>
+                text="Kisi yang merepresentasikan kombinasi linear dari v dan w"/>
     <annotation ref="pt-group"
-                text="A set of linear combinations">
+                text="Sekumpulan kombinasi linear">
       <annotation ref="a"
-                  text="The linear combination labeled a"/>
+                  text="Kombinasi linear yang diberi label a"/>
       <annotation ref="b"
-                  text="The linear combination labeled b"/>
+                  text="Kombinasi linear yang diberi label b"/>
       <annotation ref="c"
-                  text="The linear combination labeled c"/>
+                  text="Kombinasi linear yang diberi label c"/>
       <annotation ref="d"
-                  text="The linear combination labeled d"/>
+                  text="Kombinasi linear yang diberi label d"/>
       <annotation ref="e"
-                  text="The linear combination labeled e"/>
+                  text="Kombinasi linear yang diberi label e"/>
     </annotation>
   </annotations>
 </diagram>

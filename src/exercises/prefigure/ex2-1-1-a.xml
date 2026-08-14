@@ -7,11 +7,17 @@
       <xlabel alignment="nw"><m>x</m></xlabel>
       <ylabel alignment="se"><m>y</m></ylabel>
     </grid-axes>
-    <vector v="v" stroke="blue">
+    <vector at="v" v="v" stroke="blue">
       <m>\vvec</m>
     </vector>
-    <vector v="w" stroke="blue">
+    <vector at="w" v="w" stroke="blue">
       <m>\wvec</m>
     </vector>    
   </coordinates>
+  <annotations text="Dua vektor pada kisi koordinat">
+    <annotation ref="v"
+                text="Vektor v, dengan komponen satu dan negatif satu"/>
+    <annotation ref="w"
+                text="Vektor w, dengan komponen tiga dan satu"/>
+  </annotations>
 </diagram>

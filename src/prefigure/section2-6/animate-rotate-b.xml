@@ -17,8 +17,8 @@
     </transform>
   </coordinates>
 
-  <annotations text="The character has been rotated by 90 degrees">
+  <annotations text="Karakter telah dirotasi sebesar 90 derajat">
     <annotation ref="char"
-                text="The rotated character"/>
+                text="Karakter hasil rotasi"/>
   </annotations>
 </diagram>

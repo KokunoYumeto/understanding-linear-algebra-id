@@ -1,0 +1,88 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-edges-grayscale-figure" speech2="Representasi grafis nilai skala abu-abu enam piksel">
+      <grouped>pf-edges-grayscale-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-edges-grayscale-axes</active>
+        <active>pf-edges-grayscale-group</active>
+      </children>
+      <components>
+        <active>pf-edges-grayscale-axes</active>
+        <active>pf-edges-grayscale-group</active>
+      </components>
+    </annotation>
+    <annotation id="pf-edges-grayscale-axes" speech2="Koordinat horizontal merepresentasikan piksel dan koordinat vertikal merepresentasikan nilai skala abu-abu piksel tersebut">
+      <active>pf-edges-grayscale-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-edges-grayscale-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-edges-grayscale-group" speech2="Nilai skala abu-abu keenam piksel">
+      <grouped>pf-edges-grayscale-group</grouped>
+      <position>2</position>
+      <children>
+        <active>pf-edges-grayscale-p1</active>
+        <active>pf-edges-grayscale-p2</active>
+        <active>pf-edges-grayscale-p3</active>
+        <active>pf-edges-grayscale-p4</active>
+        <active>pf-edges-grayscale-p5</active>
+        <active>pf-edges-grayscale-p6</active>
+      </children>
+      <components>
+        <active>pf-edges-grayscale-p1</active>
+        <active>pf-edges-grayscale-p2</active>
+        <active>pf-edges-grayscale-p3</active>
+        <active>pf-edges-grayscale-p4</active>
+        <active>pf-edges-grayscale-p5</active>
+        <active>pf-edges-grayscale-p6</active>
+      </components>
+      <parents>
+        <grouped>pf-edges-grayscale-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-edges-grayscale-p1" speech2="Nilai skala abu-abu piksel pertama adalah 25">
+      <active>pf-edges-grayscale-p1</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-edges-grayscale-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-edges-grayscale-p2" speech2="Nilai skala abu-abu piksel kedua adalah 34">
+      <active>pf-edges-grayscale-p2</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-edges-grayscale-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-edges-grayscale-p3" speech2="Nilai skala abu-abu piksel ketiga adalah 30">
+      <active>pf-edges-grayscale-p3</active>
+      <position>3</position>
+      <parents>
+        <grouped>pf-edges-grayscale-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-edges-grayscale-p4" speech2="Nilai skala abu-abu piksel keempat adalah 45">
+      <active>pf-edges-grayscale-p4</active>
+      <position>4</position>
+      <parents>
+        <grouped>pf-edges-grayscale-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-edges-grayscale-p5" speech2="Nilai skala abu-abu piksel kelima adalah 190">
+      <active>pf-edges-grayscale-p5</active>
+      <position>5</position>
+      <parents>
+        <grouped>pf-edges-grayscale-group</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-edges-grayscale-p6" speech2="Nilai skala abu-abu piksel keenam adalah 200">
+      <active>pf-edges-grayscale-p6</active>
+      <position>6</position>
+      <parents>
+        <grouped>pf-edges-grayscale-group</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

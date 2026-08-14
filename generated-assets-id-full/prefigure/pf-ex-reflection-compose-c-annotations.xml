@@ -1,0 +1,30 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-ex-reflection-compose-c-figure" speech2="Vektor R dari x selanjutnya dicerminkan terhadap sumbu horizontal untuk memperoleh S dari R dari x, yang mengarah ke kanan dan ke bawah">
+      <grouped>pf-ex-reflection-compose-c-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-ex-reflection-compose-c-axes</active>
+        <active>pf-ex-reflection-compose-c-v</active>
+      </children>
+      <components>
+        <active>pf-ex-reflection-compose-c-axes</active>
+        <active>pf-ex-reflection-compose-c-v</active>
+      </components>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-c-axes" speech2="Sumbu horizontal dan vertikal yang berpotongan di titik asal; garis hasil rotasi berimpit dengan sumbu horizontal">
+      <active>pf-ex-reflection-compose-c-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-c-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-ex-reflection-compose-c-v" speech2="Pencerminan R dari x terhadap sumbu horizontal menghasilkan S dari R dari x, dari titik asal ke kira-kira nol koma tujuh nol tiga, negatif satu koma lima dua tiga">
+      <active>pf-ex-reflection-compose-c-v</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-ex-reflection-compose-c-figure</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

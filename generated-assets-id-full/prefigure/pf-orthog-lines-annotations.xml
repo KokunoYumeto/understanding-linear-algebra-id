@@ -1,0 +1,68 @@
+<diagram>
+  <annotations>
+    <annotation id="pf-orthog-lines-figure" speech2="Garis L pada bidang dan komplemen ortogonalnya">
+      <grouped>pf-orthog-lines-figure</grouped>
+      <position>1</position>
+      <children>
+        <active>pf-orthog-lines-axes</active>
+        <active>pf-orthog-lines-v</active>
+        <active>pf-orthog-lines-line-1</active>
+        <active>pf-orthog-lines-line-2</active>
+      </children>
+      <components>
+        <active>pf-orthog-lines-axes</active>
+        <active>pf-orthog-lines-v</active>
+        <active>pf-orthog-lines-line-1</active>
+        <active>pf-orthog-lines-line-2</active>
+      </components>
+    </annotation>
+    <annotation id="pf-orthog-lines-axes" speech2="Sepasang sumbu koordinat">
+      <active>pf-orthog-lines-axes</active>
+      <position>1</position>
+      <parents>
+        <grouped>pf-orthog-lines-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-lines-v" speech2="Vektor v">
+      <active>pf-orthog-lines-v</active>
+      <position>2</position>
+      <parents>
+        <grouped>pf-orthog-lines-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-lines-line-1" speech2="Garis L yang didefinisikan oleh v">
+      <grouped>pf-orthog-lines-line-1</grouped>
+      <position>3</position>
+      <components>
+        <passive>pf-orthog-lines-line-1-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-orthog-lines-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-lines-line-1-label">
+      <passive>pf-orthog-lines-line-1-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-orthog-lines-line-1</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-lines-line-2" speech2="Komplemen ortogonal garis L">
+      <grouped>pf-orthog-lines-line-2</grouped>
+      <position>4</position>
+      <components>
+        <passive>pf-orthog-lines-line-2-label</passive>
+      </components>
+      <parents>
+        <grouped>pf-orthog-lines-figure</grouped>
+      </parents>
+    </annotation>
+    <annotation id="pf-orthog-lines-line-2-label">
+      <passive>pf-orthog-lines-line-2-label</passive>
+      <position>0</position>
+      <parents>
+        <grouped>pf-orthog-lines-line-2</grouped>
+      </parents>
+    </annotation>
+  </annotations>
+</diagram>

@@ -14,7 +14,7 @@
     </group>
   </coordinates>
 
-  <annotations text="A grid and axes defined by the eigenvectors">
+  <annotations text="Kisi dan sumbu yang didefinisikan oleh vektor-vektor eigen">
     <annotation ref="std-axes"/>
     <annotation ref="grid"/>
     <annotation ref="axes"/>

@@ -5,7 +5,7 @@
   <exercise>
     <statement>
       <p>
-	Suppose that
+	Misalkan
 	<md>
 	  Q = \begin{bmatrix}
 	  -1/\sqrt{2} \amp 1/\sqrt{2} \\
@@ -20,26 +20,26 @@
 	  0 \amp 1 
 	  \end{bmatrix}
 	</md>
-	and that we have two datasets, one whose covariance matrix is 
-	<m>C_1 = QD_1Q^T</m> and one whose covariance matrix is
-	<m>C_2 = QD_2Q^T</m>.
-	For each dataset, find
+	dan kita memiliki dua himpunan data: matriks kovarians himpunan pertama
+	adalah <m>C_1 = QD_1Q^T</m>, sedangkan matriks kovarians himpunan kedua
+	adalah <m>C_2 = QD_2Q^T</m>.
+	Untuk setiap himpunan data, tentukan
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      the total variance.
+	      varians totalnya.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      the fraction of variance represented by the first
-	      principal component.
+	      proporsi varians yang direpresentasikan oleh komponen
+	      utama pertama.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      a verbal description of how the demeaned data points
-	      appear when plotted in the plane.
+	      deskripsi verbal tentang tampilan titik-titik data yang telah
+	      dipusatkan ketika diplot pada bidang.
 	    </p>
 	  </li>
 	</ol>
@@ -51,19 +51,20 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      <m> 149</m> for the first dataset and <m>101</m> for the
-	      second
+	      <m>149</m> untuk himpunan data pertama dan <m>101</m> untuk
+	      himpunan kedua.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>50.3\%</m> and <m>99.0\%</m>
+	      <m>50.3\%</m> dan <m>99.0\%</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The points in the second set are clustered very close to
-	      a line.
+	      Titik-titik pada himpunan pertama tersebar hampir merata di sekitar
+	      titik asal, sedangkan titik-titik pada himpunan kedua mengelompok sangat
+	      dekat dengan sebuah garis.
 	    </p>
 	  </li>
 	</ol>
@@ -74,24 +75,24 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      For the first dataset, the total variance is <m>75+75 =
-	      149</m> while the second dataset has a total variance of
+	      Untuk himpunan data pertama, varians totalnya <m>75+74 =
+	      149</m>, sedangkan himpunan data kedua memiliki varians total
 	      <m>100+1=101</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      In the first dataset, the first principal component
-	      represents <m>75/149=50.3\%</m> of the variance compared
-	      to <m>100/101=99.0\%</m> in the second dataset.
+	      Pada himpunan data pertama, komponen utama pertama
+	      merepresentasikan <m>75/149=50.3\%</m> dari varians, dibandingkan
+	      dengan <m>100/101=99.0\%</m> pada himpunan data kedua.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The points in the first dataset are scattered almost
-	      uniformly around the origin.  In the second
-	      dataset, they are clustered very close to the line
-	      defined by the vector
+	      Titik-titik pada himpunan data pertama tersebar hampir
+	      merata di sekitar titik asal. Pada himpunan data kedua,
+	      titik-titik tersebut mengelompok sangat dekat dengan garis
+	      yang ditentukan oleh vektor
 	      <m>\twovec{-1/\sqrt{2}}{1/\sqrt{2}}</m>.
 	    </p>
 	  </li>
@@ -105,8 +106,8 @@
   <exercise>
     <statement>
       <p>
-	Suppose that a dataset has mean <m>\threevec{13}{5}{7}</m>
-	and that its associated covariance matrix is
+	Misalkan suatu himpunan data memiliki rata-rata <m>\threevec{13}{5}{7}</m>
+	dan matriks kovarians terkait
 	<m>C=\begin{bmatrix}
 	275 \amp -206 \amp 251 \\
 	-206 \amp 320 \amp -206 \\
@@ -123,23 +124,22 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      What fraction of the variance is represented by the
-	      first two principal components?
+	      Berapa proporsi varians yang direpresentasikan oleh dua
+	      komponen utama pertama?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If <m>\threevec{30}{-3}{26}</m> is one of the data
-	      points, find the coordinates when the demeaned point is
-	      projected into the plane defined by the first two
-	      principal components.
+	      Jika <m>\threevec{30}{-3}{26}</m> adalah salah satu titik data,
+	      tentukan koordinatnya ketika titik yang telah dipusatkan tersebut
+	      diproyeksikan ke bidang yang ditentukan oleh dua komponen
+	      utama pertama.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If a projected data point has coordinates
-	      <m>\twovec{12}{-25}</m>, find an estimate for the original
-	      data point.
+	      Jika suatu titik data hasil proyeksi memiliki koordinat
+	      <m>\twovec{12}{-25}</m>, tentukan taksiran titik data aslinya.
 	    </p>
 	  </li>
 	</ol>
@@ -172,24 +172,24 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The eigenvalues are <m>732</m>, <m>114</m>, and
-	      <m>24</m> so the fraction of variance represented by the
-	      first two principal components is
-	      <m>(732+114)/(732+114+24) = 97\%</m>
+	      Nilai-nilai eigennya adalah <m>732</m>, <m>114</m>, dan
+	      <m>24</m>, sehingga proporsi varians yang direpresentasikan oleh
+	      dua komponen utama pertama adalah
+	      <m>(732+114)/(732+114+24) = 97\%</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Suppose <m>\xvec</m> is this data point and <m>\mvec</m>
-	      the vector of means.
-	      If <m>Q</m> is the <m>2\times3</m> matrix whose columns
-	      are the first two principal components, then we find
-	      <m>Q.T(\xvec-\mvec) = \twovec{25.4}{8.16}</m>.
+	      Misalkan <m>\xvec</m> adalah titik data ini dan <m>\mvec</m>
+	      adalah vektor rata-ratanya.
+	      Jika <m>Q</m> adalah matriks <m>3\times2</m> yang kolom-kolomnya
+	      merupakan dua komponen utama pertama, maka kita memperoleh
+	      <m>Q^T(\xvec-\mvec) = \twovec{25.4}{8.16}</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      We find <m>Q\twovec{12}{-25} + \mvec =
+	      Kita memperoleh <m>Q\twovec{12}{-25} + \mvec =
 	      \threevec{9.7}{-22.3}{3.7}</m>.
 	    </p>
 	  </li>
@@ -204,8 +204,8 @@
   <exercise>
     <statement>
       <p>
-	Evaluating the following cell loads a <m>2\times100</m>
-	demeaned data matrix <c>A</c>.
+	Menjalankan sel berikut memuat matriks data terpusat berukuran
+	<m>2\times100</m> bernama <c>A</c>.
       </p>
       <sage>
 	<input>
@@ -218,19 +218,18 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find the principal components <m>\uvec_1</m> and
-	      <m>\uvec_2</m> and the variance in the direction of each
-	      principal component.
+	      Tentukan komponen-komponen utama <m>\uvec_1</m> dan
+	      <m>\uvec_2</m> serta varians searah setiap komponen utama.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      What is the total variance?
+	      Berapakah varians totalnya?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      What can you conclude about this dataset?
+	      Apa yang dapat Anda simpulkan tentang himpunan data ini?
 	    </p>
 	  </li>
 	</ol>
@@ -242,7 +241,7 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The variances are <m>V_{\uvec_1} = 1.62</m> and
+	      Variansnya adalah <m>V_{\uvec_1} = 1.62</m> dan
 	      <m>V_{\uvec_2} = 0</m>.
 	    </p>
 	  </li>
@@ -253,7 +252,7 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	  </li>
 	  <li>
 	    <p>
-	      All of the data lies on a line
+	      Semua data terletak pada sebuah garis.
 	    </p>
 	  </li>
 	</ol>
@@ -264,19 +263,19 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      We find that <m>\uvec_1 = \twovec{-0.45}{-0.89}</m> and
-	      <m>\uvec_2=\twovec{-0.89}{0.44}</m>.  The variances are
-	      <m>V_{\uvec_1} = 1.62</m> and <m>V_{\uvec_2} = 0</m>.
+	      Kita memperoleh <m>\uvec_1 = \twovec{-0.45}{-0.89}</m> dan
+	      <m>\uvec_2=\twovec{-0.89}{0.44}</m>. Variansnya adalah
+	      <m>V_{\uvec_1} = 1.62</m> dan <m>V_{\uvec_2} = 0</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The total variance is <m>1.62</m>.
+	      Varians totalnya adalah <m>1.62</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      All of the data lies on the line defined by
+	      Semua data terletak pada garis yang ditentukan oleh
 	      <m>\uvec_1</m>.
 	    </p>
 	  </li>
@@ -288,31 +287,30 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
   <exercise>
     <statement>
       <p>
-	Determine whether the following statements are true or false
-	and explain your thinking.
+	Tentukan apakah pernyataan-pernyataan berikut benar atau salah,
+	dan jelaskan alasan Anda.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      If the eigenvalues of the covariance matrix are
-	      <m>\lambda_1</m>, <m>\lambda_2</m>, and
-	      <m>\lambda_3</m>, then <m>\lambda_3</m> is the variance
-	      of the demeaned data points when projected on the third
-	      principal component <m>\uvec_3</m>.
+	      Jika nilai-nilai eigen matriks kovarians adalah
+	      <m>\lambda_1</m>, <m>\lambda_2</m>, dan
+	      <m>\lambda_3</m>, maka <m>\lambda_3</m> adalah varians
+	      titik-titik data terpusat ketika diproyeksikan ke komponen
+	      utama ketiga <m>\uvec_3</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Principal component analysis always allows us to
-	      construct 
-	      a smaller dimensional representation of a dataset
-	      without losing any information.
+	      Analisis komponen utama selalu memungkinkan kita membangun
+	      representasi berdimensi lebih rendah dari suatu himpunan data
+	      tanpa kehilangan informasi apa pun.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      If the eigenvalues of the covariance matrix are 56,
-	      32, and 0, then the demeaned data points all lie on a
-	      line in <m>\real^3</m>.
+	      Jika nilai-nilai eigen matriks kovarians adalah 56,
+	      32, dan 0, maka semua titik data terpusat terletak pada
+	      sebuah garis dalam <m>\real^3</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -324,17 +322,17 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      True
+	      Benar
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False
+	      Salah
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False
+	      Salah
 	    </p>
 	  </li>
 	</ol>
@@ -345,23 +343,23 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      True.  The variance of the projected data points is
+	      Benar. Varians titik-titik data hasil proyeksi adalah
 	      <m>V_{\uvec_3} = \uvec_3\cdot(C\uvec_3) =
 	      \lambda_3</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False. If we project onto a subspace that retains less
-	      than all the variance, then we are losing information
-	      about the data in the directions orthogonal to the
-	      subspace.
+	      Salah. Jika kita memproyeksikan ke subruang yang mempertahankan
+	      kurang dari seluruh varians, kita kehilangan informasi
+	      tentang data dalam arah-arah yang ortogonal terhadap
+	      subruang tersebut.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      False.  They will lie on the plane spanned by the first
-	      two principal components.
+	      Salah. Titik-titik tersebut akan terletak pada bidang yang direntang oleh
+	      dua komponen utama pertama.
 	    </p>
 	  </li>
 	</ol>
@@ -372,34 +370,32 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
   <exercise>
     <statement>
       <p>
-	In <xref ref="activity-pca-iris" />, we looked at a dataset
-	consisting of four measurements of 150 irises.  These
-	measurements are sepal length, sepal width, petal length, and
-	petal width.
+	Dalam <xref ref="activity-pca-iris" />, kita mengamati himpunan data
+	yang terdiri atas empat pengukuran terhadap 150 bunga iris.
+	Pengukuran tersebut adalah panjang sepal, lebar sepal, panjang petal, dan
+	lebar petal.
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find the first principal component <m>\uvec_1</m> and
-	      describe the meaning of its four components.  Which
-	      component is most significant? What can you say
-	      about the relative importance of the four
-	      measurements?
+	      Tentukan komponen utama pertama <m>\uvec_1</m> dan
+	      jelaskan arti keempat komponennya. Komponen manakah yang
+	      paling signifikan? Apa yang dapat Anda simpulkan
+	      tentang kepentingan relatif keempat pengukuran tersebut?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      When the dataset is plotted in the plane defined by
-	      <m>\uvec_1</m> and <m>\uvec_2</m>, the specimens from
-	      the species iris-setosa lie on the left side of the
-	      plot.  What does this tell us about how iris-setosa
-	      differs from the other two species in the four
-	      measurements? 
+	      Ketika himpunan data diplot pada bidang yang ditentukan oleh
+	      <m>\uvec_1</m> dan <m>\uvec_2</m>, spesimen dari
+	      spesies iris-setosa terletak di sisi kiri plot.
+	      Apa yang ditunjukkan hal ini tentang perbedaan iris-setosa
+	      dari dua spesies lainnya dalam keempat pengukuran tersebut? 
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      In general, which species is closest to the <q>average
-	      iris</q>? 
+	      Secara umum, spesies manakah yang paling dekat dengan <q>iris
+	      rata-rata</q>? 
 	    </p>
 	  </li>
 	</ol>
@@ -411,14 +407,14 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The petal length is the most signficant and the sepal
-	      width is the least.
+	      Panjang petal adalah yang paling signifikan, sedangkan lebar sepal
+	      adalah yang paling tidak signifikan.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Iris setosa has a below average petal length and appears
-	      overall smaller.
+	      Iris setosa memiliki panjang petal di bawah rata-rata dan secara
+	      keseluruhan tampak lebih kecil.
 	    </p>
 	  </li>
 	  <li>
@@ -434,33 +430,32 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The first principal component is <m>\uvec_1 =
-	      \fourvec{0.36}{-0.08}{0.85}{0.36}</m>.  If we move in
-	      the <m>\uvec_1</m> direction, each component describes
-	      how we move away from the mean of that measurement.  The
-	      most important component is the third one, which
-	      corresponds to petal length, while the second component,
-	      corresponding to sepal width, is least signficant.  Of
-	      the four measurements, there is the most variance in
-	      petal length.
+	      Komponen utama pertama adalah <m>\uvec_1 =
+	      \fourvec{0.36}{-0.08}{0.85}{0.36}</m>. Jika kita bergerak
+	      searah <m>\uvec_1</m>, setiap komponen menjelaskan bagaimana
+	      kita bergerak menjauhi rata-rata pengukuran tersebut. Komponen
+	      terpenting adalah komponen ketiga, yang bersesuaian dengan
+	      panjang petal, sedangkan komponen kedua, yang bersesuaian dengan
+	      lebar sepal, paling tidak signifikan. Di antara keempat
+	      pengukuran, panjang petal memiliki varians terbesar.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      To reach an Iris setosa sample, we multiply
-	      <m>\uvec_1</m> by a negative number.  This says that the
-	      petal length, the most signficant component of
-	      <m>\uvec_1</m> will be below the mean for Iris setosa.
-	      The sepal length and petal width will also be below the
-	      mean.  Basically, the Iris setosa would appear to be
-	      smaller overall.
+	      Untuk mencapai sampel Iris setosa, kita mengalikan
+	      <m>\uvec_1</m> dengan bilangan negatif. Ini menunjukkan bahwa
+	      panjang petal, komponen paling signifikan dari
+	      <m>\uvec_1</m>, berada di bawah rata-rata untuk Iris setosa.
+	      Panjang sepal dan lebar petalnya juga berada di bawah
+	      rata-rata. Pada dasarnya, Iris setosa tampak lebih kecil
+	      secara keseluruhan.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Iris versicolor would appear to be closest to average
-	      since the points are closest to the origin in the
-	      <m>\uvec_1</m>-<m>\uvec_2</m> plane.
+	      Iris versicolor tampaknya paling dekat dengan rata-rata
+	      karena titik-titiknya paling dekat dengan titik asal pada
+	      bidang <m>\uvec_1</m>-<m>\uvec_2</m>.
 	    </p>
 	  </li>
 	</ol>
@@ -473,15 +468,15 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
   <exercise>
     <statement>
       <p>
-	This problem explores a dataset describing 333 penguins.
-	There are three species, Adelie, Chinstrap, and Gentoo, as
-	illustrated on the left of <xref ref="fig-penguins" />, as
-	well as both male and female penguins in the dataset.
+	Soal ini mengeksplorasi himpunan data yang mendeskripsikan 333 penguin.
+	Terdapat tiga spesies, Adelie, Chinstrap, dan Gentoo, seperti
+	digambarkan di sebelah kiri <xref ref="fig-penguins" />, serta
+	penguin jantan dan betina dalam himpunan data tersebut.
       </p>
       
       <figure xml:id="fig-penguins">
 	<caption>
-	  Artwork by <url
+	  Karya seni oleh <url
 	  href="https://github.com/allisonhorst/palmerpenguins/blob/master/README.md"
 	  visual="gvsu.edu/s/21G">
 	  @allison_horst </url>
@@ -489,32 +484,31 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	<sidebyside widths="55% 35%">
 	  <image source="images/lter_penguins.png">
             <shortdescription>
-              Artwork depicting three species of penguins.
+              Ilustrasi tiga spesies penguin.
             </shortdescription>
             <description>
-              <p>Artwork depicting three species of penguins.</p>
+              <p>Ilustrasi tiga spesies penguin.</p>
             </description>
           </image>
 	  <image source="images/culmen_depth.png">
             <shortdescription>
-              A close up of a penguin's head defining the culmen and
-              its dimensions.
+              Tampak dekat kepala penguin yang mendefinisikan kulmen beserta
+              dimensinya.
             </shortdescription>
             <description>
-              <p>A close up of a penguin's head showing the culmen, which
-              is a ridge running along the top part of a penguin's
-              bill.  Also shown is the culmen length, which is a
-              horizontal measure, and the culmen depth, which is a
-              vertical measure.</p>
+              <p>Tampak dekat kepala penguin yang menunjukkan kulmen, yaitu
+              tonjolan memanjang di bagian atas paruh penguin. Gambar juga
+              menunjukkan panjang kulmen, yang diukur secara horizontal, dan
+              kedalaman kulmen, yang diukur secara vertikal.</p>
             </description>
           </image>
 	</sidebyside>
       </figure>
 
       <p>
-	Evaluating the next cell will load and display the data.  The
-	meaning of the culmen length and width is contained in the
-	illustration on the right of <xref ref="fig-penguins" />.
+	Menjalankan sel berikut akan memuat dan menampilkan data. Arti
+	panjang dan kedalaman kulmen ditunjukkan dalam ilustrasi di sebelah kanan
+	<xref ref="fig-penguins" />.
       </p>
       <sage>
 	<input>
@@ -525,14 +519,13 @@ df.T
 	</input>
       </sage>
       <p>
-	This dataset is a bit different from others that we've looked
-	at because the scale of the measurements is significantly
-	different.  For instance, the measurements for the body mass
-	are roughly 100 times as large as those for the culmen length.
-	For this reason, we will standardize the data by first
-	demeaning it, as usual, and then rescaling each measurement by
-	the reciprocal of its standard deviation.  The result is
-	stored in the <m>4\times333</m> matrix <c>A</c>.
+	Himpunan data ini agak berbeda dari himpunan lain yang telah kita amati
+	karena skala pengukurannya berbeda secara signifikan. Sebagai contoh,
+	nilai pengukuran massa tubuh kira-kira 100 kali lebih besar daripada
+	nilai panjang kulmen. Oleh karena itu, kita akan menstandarkan data dengan
+	terlebih dahulu memusatkannya seperti biasa, lalu menskalakan ulang setiap
+	pengukuran dengan kebalikan simpangan bakunya. Hasilnya disimpan dalam
+	matriks <m>4\times333</m> bernama <c>A</c>.
       </p>
       <sage>
 	<input>
@@ -543,22 +536,21 @@ df.T
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Find the covariance matrix and its eigenvalues.
+	      Tentukan matriks kovarians dan nilai-nilai eigennya.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      What fraction of the total variance is explained by the
-	      first two principal components?
+	      Berapa proporsi varians total yang dijelaskan oleh
+	      dua komponen utama pertama?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Construct the <m>2\times333</m> matrix <m>B</m> whose
-	      columns are 
-	      the coordinates of the demeaned data points projected
-	      onto the first two principal components.  
-	      The following cell will create the plot.
+	      Bentuk matriks <m>2\times333</m> bernama <m>B</m> yang
+	      kolom-kolomnya adalah koordinat titik-titik data terpusat
+	      setelah diproyeksikan ke dua komponen utama pertama.
+	      Sel berikut akan membuat plotnya.
             </p>
 	    <sage>
 	      <input>
@@ -571,23 +563,21 @@ pca_plot(B)
 	  </li>
 	  <li>
 	    <p>
-	      Examine the components of the first two principal
-	      component vectors. 
-	      How does the body mass of Gentoo penguins compare to
-	      that of the other two species?
+	      Periksa komponen-komponen dari dua vektor komponen utama pertama.
+	      Bagaimana massa tubuh penguin Gentoo dibandingkan dengan
+	      massa tubuh dua spesies lainnya?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      What seems to be generally true about the culmen
-	      measurements for a Chinstrap penguin compared to a
-	      Adelie?
+	      Apa yang tampaknya benar secara umum mengenai pengukuran kulmen
+	      penguin Chinstrap dibandingkan dengan penguin Adelie?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      You can plot just the males or females using the
-	      following cell.
+	      Anda dapat memplot hanya penguin jantan atau betina dengan
+	      menggunakan sel berikut.
             </p>
 	    <sage>
 	      <input>
@@ -597,9 +587,8 @@ pca_plot(B, sex='female')
 	      </input>
 	    </sage>
             <p>
-	      What seems to be generally true about the body mass
-	      measurements for a male Gentoo compared to a
-	      female Gentoo?
+	      Apa yang tampaknya benar secara umum mengenai pengukuran massa tubuh
+	      penguin Gentoo jantan dibandingkan dengan penguin Gentoo betina?
 	    </p>
 	  </li>
 	</ol>
@@ -623,24 +612,23 @@ pca_plot(B, sex='female')
 	  </li>
 	  <li>
 	    <p>
-	      <m>B=Q^TA</m> where the columns of <m>Q</m> are the
-	      first two principal components.
+	      <m>B=Q^TA</m>, dengan kolom-kolom <m>Q</m> berupa
+	      dua komponen utama pertama.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Gentoo penguins have a larger body mass.
+	      Penguin Gentoo memiliki massa tubuh yang lebih besar.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      These measurements seem larger for the Chinstrap
-	      penguins.
+	      Pengukuran tersebut tampaknya lebih besar pada penguin Chinstrap.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The male Gentoo have a higher body mass.
+	      Penguin Gentoo jantan memiliki massa tubuh yang lebih besar.
 	    </p>
 	  </li>
 	</ol>
@@ -651,42 +639,40 @@ pca_plot(B, sex='female')
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      The eigenvalues are <m>2.7</m>, <m>0.8</m>, <m>0.4</m>,
-	      and <m>0.1</m>.
+	      Nilai-nilai eigennya adalah <m>2.7</m>, <m>0.8</m>, <m>0.4</m>,
+	      dan <m>0.1</m>.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The first two principal components retain <m>88\%</m> of
-	      the total variance.
+	      Dua komponen utama pertama mempertahankan <m>88\%</m> dari
+	      varians total.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      <m>B=Q^TA</m> where the columns of <m>Q</m> are the
-	      first two principal components.
+	      <m>B=Q^TA</m>, dengan kolom-kolom <m>Q</m> berupa
+	      dua komponen utama pertama.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Gentoo penguins have a larger body mass because the
-	      fourth component, which corresponds to body mass, of
-	      <m>\uvec_1</m> is negative and the Gentoo penguins are
-	      represented by <m>c_1\uvec_1</m> where <m>c_1</m> is
-	      negative. 
+	      Penguin Gentoo memiliki massa tubuh yang lebih besar karena
+	      komponen keempat <m>\uvec_1</m>, yang bersesuaian dengan massa tubuh,
+	      bernilai negatif dan penguin Gentoo direpresentasikan oleh
+	      <m>c_1\uvec_1</m> dengan <m>c_1</m> negatif. 
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      These measurements seem larger for the Chinstrap
-	      penguins because the first two components of
-	      <m>\uvec_2</m> are positive.
+	      Pengukuran tersebut tampaknya lebih besar pada penguin Chinstrap
+	      karena dua komponen pertama <m>\uvec_2</m> bernilai positif.
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      The male Gentoo lie further to the left, which means
-	      they have a higher body mass.
+	      Penguin Gentoo jantan terletak lebih jauh ke kiri, yang berarti
+	      massa tubuhnya lebih besar.
 	    </p>
 	  </li>
 	</ol>
@@ -697,4 +683,3 @@ pca_plot(B, sex='female')
   </exercise>
 
 </exercises>
-

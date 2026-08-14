@@ -2,8 +2,8 @@
          dimensions="(200,170)" margins="(30,30,5,10)">
   <coordinates bbox="(0,0,4.5,15)">
     <axes at="axes" hlabels="(0,1,4)" vlabels="(0,5,15)">
-      <xlabel alignment="nw">Quarter</xlabel>
-      <ylabel alignment="se">Revenue</ylabel>
+      <xlabel alignment="nw">Triwulan</xlabel>
+      <ylabel alignment="se">Pendapatan</ylabel>
     </axes>
     <line at="approx" endpoints="((0,9.775),(2.5,9.775))" infinite="yes"
           stroke="gray"/>
@@ -17,28 +17,28 @@
     <point at="p4" p="(4,8.2)"/>
   </coordinates>
 
-  <annotations text="A representation of a company's revenue by quarter">
+  <annotations text="Representasi pendapatan perusahaan menurut triwulan">
     <annotation ref="axes"
-                text="The horizontal coordinate represents the quarter and the vertical coordinate represents the revenue"/>
+                text="Koordinat horizontal merepresentasikan triwulan dan koordinat vertikal merepresentasikan pendapatan"/>
     <annotation ref="approx"
-                text="Using just the first basis vector, we approximate the revenue in each quarter as 9.775"/>
+                text="Dengan hanya menggunakan vektor basis pertama, kita menghampiri pendapatan setiap triwulan dengan 9,775"/>
     <annotation ref="approx-group"
-                text="Using the second basis vector, we obtain averages over the two halves of the year">
+                text="Dengan menggunakan vektor basis kedua, kita memperoleh rata-rata untuk kedua paruh tahun">
       <annotation ref="approx-1"
-                  text="During the first half of the year, the average revenue was 11.7 million dollars"/>
+                  text="Selama paruh pertama tahun, pendapatan rata-ratanya adalah 11,7 juta dolar"/>
       <annotation ref="approx-2"
-                  text="During the second half of the year, the average revenue was 7.85 million dollars"/>
+                  text="Selama paruh kedua tahun, pendapatan rata-ratanya adalah 7,85 juta dolar"/>
     </annotation>
     <annotation ref="group"
-                text="The revenue in the four quarters">
+                text="Pendapatan dalam empat triwulan">
       <annotation ref="p1"
-                  text="The revenue in the first quarter was 10.3 million dollars"/>
+                  text="Pendapatan pada triwulan pertama adalah 10,3 juta dolar"/>
       <annotation ref="p2"
-                  text="The revenue in the second quarter was 13.1 million dollars"/>
+                  text="Pendapatan pada triwulan kedua adalah 13,1 juta dolar"/>
       <annotation ref="p3"
-                  text="The revenue in the third quarter was 7.5 million dollars"/>
+                  text="Pendapatan pada triwulan ketiga adalah 7,5 juta dolar"/>
       <annotation ref="p4"
-                  text="The revenue in the fourth quarter was 8.2 million dollars"/>
+                  text="Pendapatan pada triwulan keempat adalah 8,2 juta dolar"/>
     </annotation>
   </annotations>
                

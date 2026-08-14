@@ -9,7 +9,7 @@
     <grid at="grid" spacings="((-6,1,6),(-6,1,6))"/>
     <axes at="axes" decorations="no"/>
     <repeat at="curves" parameter="p in x"
-            annotate="yes" text="A set of trajectories">
+            annotate="yes" text="Sekumpulan trajektori">
       <repeat at="permute" parameter="k=0..3"
               annotate="yes">
         <definition>l=length(p)</definition>
@@ -28,9 +28,9 @@
     </repeat>
   </coordinates>
 
-  <annotations text="Trajectories for a spiral attractor shown in the coordinate system defined by the eigenvectors">
+  <annotations text="Trajektori atraktor spiral dalam sistem koordinat yang didefinisikan oleh vektor-vektor eigen">
     <annotation ref="grid"
-                text="The standard grid and axes">
+                text="Kisi dan sumbu standar">
       <annotation ref="axes"/>
     </annotation>
     <annotation ref="curves"/>

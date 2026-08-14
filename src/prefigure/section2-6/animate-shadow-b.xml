@@ -18,8 +18,8 @@
     </transform>
   </coordinates>
 
-  <annotations text="We apply a shear and a vertical scaling to the character">
+  <annotations text="Transformasi geser dan penskalaan vertikal diterapkan pada karakter">
     <annotation ref="char"
-                text="The sheared and scaled character"/>
+                text="Karakter hasil transformasi geser dan penskalaan vertikal"/>
   </annotations>
 </diagram>

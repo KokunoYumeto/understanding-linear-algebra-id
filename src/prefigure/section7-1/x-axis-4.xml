@@ -4,7 +4,7 @@
     <axes at="axes" axes="horizontal"
           hticks="(-4,1,4)" hlabels="(-4,2,4)"/>
   </coordinates>
-  <annotations text="A horizontal number line ranging from negative four to four">
-    <annotation ref="axes" text="The axis"/>
+  <annotations text="Garis bilangan horizontal yang berkisar dari negatif empat hingga empat">
+    <annotation ref="axes" text="Sumbu horizontal"/>
   </annotations>
 </diagram>

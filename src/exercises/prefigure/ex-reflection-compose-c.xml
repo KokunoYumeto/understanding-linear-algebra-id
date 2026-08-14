@@ -23,10 +23,10 @@
     </transform>
   </coordinates>
 
-  <annotations text="The vector R of x is next reflected in the horizontal axis">
+  <annotations text="Vektor R dari x selanjutnya dicerminkan terhadap sumbu horizontal untuk memperoleh S dari R dari x, yang mengarah ke kanan dan ke bawah">
     <annotation ref="axes"
-                text="The horizontal and vertical axes"/>
+                text="Sumbu horizontal dan vertikal yang berpotongan di titik asal; garis hasil rotasi berimpit dengan sumbu horizontal"/>
     <annotation ref="v"
-                text="The rotated vector R of x is reflected in the horizontal axis to obtain S of R of x"/>
+                text="Pencerminan R dari x terhadap sumbu horizontal menghasilkan S dari R dari x, dari titik asal ke kira-kira nol koma tujuh nol tiga, negatif satu koma lima dua tiga"/>
   </annotations>
 </diagram>

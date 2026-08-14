@@ -14,9 +14,7 @@
            stroke="black"/>
     <line at="W-perp" endpoints="(center+p,center-2*p)"
           infinite="yes" stroke="black"/>
-    <clip shape="plane-shape">
-      <line at="W-perp-2" endpoints="(center,center-p)" stroke="gray"/>
-    </clip>
+    <line at="W-perp-2" endpoints="(center,center-(5/34)*p)" stroke="gray"/>
     <path at="angle" start="(0.4,-0.9)" fill="none" stroke="black">
       <lineto point="(0.3,-0.5)"/>
       <lineto point="(-0.1,-0.6)"/>
@@ -31,13 +29,13 @@
     </label>
   </coordinates>
 
-  <annotations text="A plane W in three dimensions and its orthogonal complement">
+  <annotations text="Bidang W dalam tiga dimensi dan komplemen ortogonalnya">
     <annotation ref="plane"
-                text="The plane W">
+                text="Bidang W">
       <annotation ref="W-label"/>
     </annotation>
     <annotation ref="W-perp"
-                text="The orthogonal complement of the plane W">
+                text="Komplemen ortogonal bidang W">
       <annotation ref="W-perp-2"/>
       <annotation ref="W-perp-label"/>
       <annotation ref="angle"/>

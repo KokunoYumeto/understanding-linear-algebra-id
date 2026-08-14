@@ -10,13 +10,12 @@
     </repeat>
   </coordinates>
 
-  <annotations text="A collection of 177 two dimensional data points that form clusters">
+  <annotations text="Kumpulan 177 titik data dua dimensi yang membentuk beberapa klaster">
     <annotation ref="grid"
-                text="The coordinate grid and axes">
+                text="Kisi koordinat dan sepasang sumbu">
       <annotation ref="axes"/>
     </annotation>
-    <annotation ref="points" text="177 data points"/>
+    <annotation ref="points" text="Seratus tujuh puluh tujuh titik data"/>
   </annotations>
 </diagram>
     
-

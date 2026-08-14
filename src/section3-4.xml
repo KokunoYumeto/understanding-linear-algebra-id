@@ -3,42 +3,43 @@
 <section xml:id="sec-determinants"
 	 xmlns:xi="http://www.w3.org/2001/XInclude">
 
-  <title> Determinants </title>
+  <title> Determinan </title>
 
   <introduction>
-    <p> As invertibility plays a central role in this chapter, we need
-    a criterion that tells us when a matrix is invertible.  
-    We already know that a square matrix is invertible if and only if
-    it is row equivalent to the identity matrix.  In this section, we
-    will develop a second, numerical criterion that tells us when a
-    square matrix is invertible.
+    <p> Karena invertibilitas berperan penting dalam bab ini, kita
+    memerlukan suatu kriteria yang menunjukkan kapan sebuah matriks
+    invertibel. Kita telah mengetahui bahwa sebuah matriks persegi
+    invertibel jika dan hanya jika matriks tersebut ekuivalen baris
+    dengan matriks identitas. Dalam bagian ini, kita akan mengembangkan
+    kriteria kedua yang bersifat numerik untuk menentukan kapan sebuah
+    matriks persegi invertibel.
     </p>
   </introduction>
 
   <subsection>
-    <title>Introduction</title>
+    <title>Pendahuluan</title>
 
-    <p> To begin, let's consider a <m>2\times2</m> matrix <m>A</m>
-    whose columns are vectors <m>\vvec_1</m> and <m>\vvec_2</m>.  We
-    have frequently drawn the vectors and studied the linear
-    combinations they form using a figure such as <xref
-    ref="fig-intro-dets" />.
+    <p> Sebagai awal, perhatikan sebuah matriks <m>2\times2</m>
+    <m>A</m> yang kolom-kolomnya adalah vektor <m>\vvec_1</m> dan
+    <m>\vvec_2</m>. Kita telah sering menggambar vektor-vektor tersebut
+    dan mempelajari kombinasi linear yang dibentuknya dengan menggunakan
+    gambar seperti <xref ref="fig-intro-dets" />.
     </p>
 
     <figure xml:id="fig-intro-dets">
       <caption>
-	Linear combinations of two vectors <m>\vvec_1</m> and <m>\vvec_2</m> 
-	form a collection of congruent parallelograms.
+	Kombinasi linear dari dua vektor <m>\vvec_1</m> dan
+	<m>\vvec_2</m> membentuk sekumpulan jajar genjang yang kongruen.
       </caption>
       <image width="50%">
         <shortdescription>
-          Two vectors and the grid of linear combinations they define.
+          Dua vektor dan kisi kombinasi linear yang ditentukannya.
         </shortdescription>
         <description>
-          <p>The vectors <m>\vvec_1=\twovec21</m> and
-          <m>\vvec_2=\twovec12</m> and two sets of lines parallel to
-          these two vectors indicating the set of linear
-          combinations formed by them.</p>
+          <p>Vektor <m>\vvec_1=\twovec21</m> dan
+          <m>\vvec_2=\twovec12</m>, serta dua kelompok garis yang
+          sejajar dengan kedua vektor tersebut, menunjukkan himpunan
+          kombinasi linear yang dibentuk oleh keduanya.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-basis-1-3">
@@ -47,29 +48,28 @@
       </image>
     </figure>
 
-    <p> Notice how the linear combinations form a set of congruent
-    parallelograms in the plane.  In this section, we will use the
-    area of these parallelograms to define a numerical
-    quantity called the determinant that tells us whether the matrix
-    <m>A</m> is invertible.  
+    <p> Perhatikan bahwa kombinasi-kombinasi linear tersebut membentuk
+    sekumpulan jajar genjang yang kongruen pada bidang. Dalam bagian ini,
+    kita akan menggunakan luas jajar genjang tersebut untuk mendefinisikan
+    suatu besaran numerik yang disebut determinan, yang menunjukkan apakah
+    matriks <m>A</m> invertibel.
     </p>
 
     <sidebyside widths="60% 40%" valign="middle">
-      <p> To recall, the area of parallelogram
-      is found by multiplying the length of one side by the
-      perpendicular distance to its parallel side.  Using the notation
-      in the figure, the area of the
-      parallelogram is <m>bh</m>.
+      <p> Sebagai pengingat, luas jajar genjang diperoleh dengan
+      mengalikan panjang salah satu sisinya dengan jarak tegak lurus ke
+      sisi yang sejajar dengannya. Dengan notasi pada gambar, luas jajar
+      genjang tersebut adalah <m>bh</m>.
       </p>
       <image>
         <shortdescription>
-          Defining the base and height of a parallelogram.
+          Mendefinisikan alas dan tinggi sebuah jajar genjang.
         </shortdescription>
         <description>
-          <p>A parallelogram with two opposite sides.  The length of
-          the bottom side is defined to be <m>b</m>.  A vertical line
-          segment drawn from a vertex on the top side to the bottom
-          side has length <m>h</m>.</p>
+          <p>Sebuah jajar genjang dengan dua sisi yang berhadapan.
+          Panjang sisi bawah didefinisikan sebagai <m>b</m>. Ruas garis
+          vertikal yang ditarik dari sebuah titik sudut pada sisi atas
+          ke sisi bawah memiliki panjang <m>h</m>.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-parallelogram-area">
@@ -80,24 +80,25 @@
 
     <exploration label="ula-preview-3-4">
       <introduction>
-        <p> We will explore the area formula in this preview
-        activity.</p>
+        <p> Kita akan menyelidiki rumus luas dalam aktivitas pratinjau
+        ini.</p>
       </introduction>
 
       <task label="ula-preview-3-4-a">
         <statement>
-	  <p> Find the area of the following parallelograms. </p>
+	  <p> Tentukan luas jajar genjang berikut. </p>
 
 	  <sbsgroup widths="3% 30% 3% 30% 3% 30%">
             <sidebyside>
 	      <p> 1. </p>
 	      <image>
                 <shortdescription>
-                  A one by one square
+                  Sebuah persegi satu kali satu
                 </shortdescription>
                 <description>
-                  <p>A parallelogram with vertices at the origin,
-                  <m>(1,0)</m>, <m>(1,1)</m>, and <m>(0,1)</m>.</p>
+                  <p>Sebuah jajar genjang dengan titik-titik sudut di
+                  titik asal, <m>(1,0)</m>, <m>(1,1)</m>, dan
+                  <m>(0,1)</m>.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-parallelogram-a">
@@ -107,11 +108,12 @@
 	      <p> 2. </p>
 	      <image>
                 <shortdescription>
-                  A rectangle having sides of length two and three
+                  Sebuah persegi panjang dengan sisi-sisi sepanjang dua dan tiga
                 </shortdescription>
                 <description>
-                  <p>A parallelogram with vertices at the origin,
-                  <m>(2,0)</m>, <m>(2,3)</m>, and <m>(0,3)</m>.</p>
+                  <p>Sebuah jajar genjang dengan titik-titik sudut di
+                  titik asal, <m>(2,0)</m>, <m>(2,3)</m>, dan
+                  <m>(0,3)</m>.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-parallelogram-b">
@@ -121,12 +123,13 @@
 	      <p> 3. </p>
 	      <image>
                 <shortdescription>
-                  A square whose sides make 45 degree angles with the
-                  coordinate axes.
+                  Sebuah persegi yang sisi-sisinya membentuk sudut 45
+                  derajat dengan sumbu-sumbu koordinat.
                 </shortdescription>
                 <description>
-                  <p>A parallelogram with vertices at the origin,
-                  <m>(1,-1)</m>, <m>(2,0)</m>, and <m>(1,1)</m>.</p>
+                  <p>Sebuah jajar genjang dengan titik-titik sudut di
+                  titik asal, <m>(1,-1)</m>, <m>(2,0)</m>, dan
+                  <m>(1,1)</m>.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-parallelogram-c">
@@ -138,11 +141,12 @@
 	      <p> 4. </p>
 	      <image>
                 <shortdescription>
-                  A parallelogram with horizontal sides.
+                  Sebuah jajar genjang dengan sisi-sisi horizontal.
                 </shortdescription>
                 <description>
-                  <p>A parallelogram with vertices at the origin,
-                  <m>(2,0)</m>, <m>(3,2)</m>, and <m>(1,2)</m>.</p>
+                  <p>Sebuah jajar genjang dengan titik-titik sudut di
+                  titik asal, <m>(2,0)</m>, <m>(3,2)</m>, dan
+                  <m>(1,2)</m>.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-parallelogram-d">
@@ -152,11 +156,12 @@
 	      <p> 5. </p>
 	      <image>
                 <shortdescription>
-                  A parallelogram with horizontal sides.
+                  Sebuah jajar genjang dengan sisi-sisi horizontal.
                 </shortdescription>
                 <description>
-                  <p>A parallelogram with vertices at the origin,
-                  <m>(2,0)</m>, <m>(4,2)</m>, and <m>(0,2)</m>.</p>
+                  <p>Sebuah jajar genjang dengan titik-titik sudut di
+                  titik asal, <m>(2,0)</m>, <m>(4,2)</m>, dan
+                  <m>(0,2)</m>.</p>
                 </description>
                 <prefigure xmlns="https://prefigure.org"
                            label="pf-parallelogram-e">
@@ -172,16 +177,16 @@
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> We find the following areas.
+	  <p> Kita memperoleh luas-luas berikut.
 	  <ol marker="1.">
-	    <li><p> A <m>1\times1</m> square has area 1. </p></li>
-	    <li><p> A <m>2\times3</m> rectangle has area 6. </p></li>
-	    <li><p> The square has side length <m>\sqrt{2}</m> giving
-	    an area of 2. </p></li>
-	    <li><p> If we consider the horizontal length as the base,
-	    we see that <m>b=h=2</m> so that the area is 4. </p></li>
-	    <li><p> In the same way, we can consider both the base and
-	    height to be 2 so that the area is 4. </p></li>
+	    <li><p> Persegi <m>1\times1</m> memiliki luas 1. </p></li>
+	    <li><p> Persegi panjang <m>2\times3</m> memiliki luas 6. </p></li>
+	    <li><p> Persegi tersebut memiliki panjang sisi
+	    <m>\sqrt{2}</m>, sehingga luasnya 2. </p></li>
+	    <li><p> Jika panjang horizontal dianggap sebagai alas, kita
+	    melihat bahwa <m>b=h=2</m>, sehingga luasnya 4. </p></li>
+	    <li><p> Dengan cara yang sama, kita dapat menganggap alas dan
+	    tingginya sama-sama 2, sehingga luasnya 4. </p></li>
 	  </ol>
 	  </p>
         </solution>
@@ -190,18 +195,18 @@
       <task label="ula-preview-3-4-b">
         <statement>
 	  <sidebyside widths="50% 40%" valign="middle">
-	    <p> Explain why the area of the parallelogram formed by
-	      the vectors <m>\vvec</m> and <m>\wvec_1</m> is the same as
-	    that formed by <m>\vvec</m> and <m>\wvec_2</m>. </p>
+	    <p> Jelaskan mengapa luas jajar genjang yang dibentuk oleh
+	    vektor <m>\vvec</m> dan <m>\wvec_1</m> sama dengan luas jajar
+	    genjang yang dibentuk oleh <m>\vvec</m> dan <m>\wvec_2</m>. </p>
 	    <image>
               <shortdescription>
-                A horizontal vector with two vectors ending on the
-                same horizontal line.
+                Sebuah vektor horizontal bersama dua vektor yang
+                berujung pada garis horizontal yang sama.
               </shortdescription>
               <description>
-                <p>A horizontal vector <m>\vvec</m> and two vectors
-                <m>\wvec_1</m> and <m>\wvec_2</m> that end on the same
-                horizontal line.</p>
+                <p>Sebuah vektor horizontal <m>\vvec</m> dan dua vektor
+                <m>\wvec_1</m> serta <m>\wvec_2</m> yang berujung pada
+                garis horizontal yang sama.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-area-shear">
@@ -212,24 +217,23 @@
         </statement>
         <response component="rs-preview"/>
         <solution>
-	  <p> If we consider the base to be the length of
-	  <m>\vvec</m>, then the height, which is the perpendicular
-	  distance to its parallel side, is the same in both
-	  parallelograms. </p>
+	  <p> Jika panjang <m>\vvec</m> dianggap sebagai alas, maka
+	  tingginya, yaitu jarak tegak lurus ke sisi yang sejajar dengannya,
+	  sama pada kedua jajar genjang. </p>
         </solution>
       </task>
 
       <task component="rs-preview">
         <query label="ula-preview-3-4-poll" visibility="instructor">
           <statement>
-            <p>I feel confident with the material in this activity.</p>
+            <p>Saya merasa yakin telah memahami materi dalam aktivitas ini.</p>
           </statement>
           <choices>
-            <choice><p>Strongly Agree</p></choice>
-            <choice><p>Agree</p></choice>
-            <choice><p>Neutral</p></choice>
-            <choice><p>Disagree</p></choice>
-            <choice><p>Strongly Disagree</p></choice>
+            <choice><p>Sangat Setuju</p></choice>
+            <choice><p>Setuju</p></choice>
+            <choice><p>Netral</p></choice>
+            <choice><p>Tidak Setuju</p></choice>
+            <choice><p>Sangat Tidak Setuju</p></choice>
           </choices>
         </query>
       </task>
@@ -237,8 +241,8 @@
       <task component="rs-preview"
             label="ula-preview-3-4-what-else">
         <statement>
-          <p>What would you need to know to feel
-          more confident about this material?</p>
+          <p>Apa yang perlu Anda ketahui agar merasa lebih yakin dalam
+          memahami materi ini?</p>
         </statement>
         <response/>
       </task>
@@ -247,40 +251,39 @@
   </subsection>
 
   <subsection>
-    <title> Determinants of <m>2\times2</m> matrices </title>
+    <title> Determinan matriks <m>2\times2</m> </title>
 
-    <p> We will begin by defining
-    the determinant of a <m>2\times2</m> matrix <m>A =
+    <p> Kita akan mulai dengan mendefinisikan determinan dari matriks
+    <m>2\times2</m> <m>A =
     \left[\begin{array}{rr} \vvec_1 \amp \vvec_2
-    \end{array}\right]</m>.  First, however, we need to define the
-    orientation of an ordered pair of vectors.  As shown in <xref
-    ref="fig-det-orientation" />, an ordered pair of vectors
-    <m>\vvec_1</m> and <m>\vvec_2</m> is called <em>positively</em>
-    oriented if the angle, measured in the counterclockwise direction,
-    from <m>\vvec_1</m> to <m>\vvec_2</m> is less than
-    <m>180^\circ</m>; we say the pair is <em>negatively</em> oriented if
-    it is more than <m>180^\circ</m>.
+    \end{array}\right]</m>. Namun, terlebih dahulu kita perlu
+    mendefinisikan orientasi pasangan vektor terurut. Seperti ditunjukkan
+    dalam <xref ref="fig-det-orientation" />, pasangan vektor terurut
+    <m>\vvec_1</m> dan <m>\vvec_2</m> disebut berorientasi
+    <em>positif</em> jika sudut dari <m>\vvec_1</m> ke <m>\vvec_2</m>,
+    yang diukur berlawanan arah jarum jam, kurang dari
+    <m>180^\circ</m>; pasangan tersebut disebut berorientasi
+    <em>negatif</em> jika sudutnya lebih dari <m>180^\circ</m>.
     </p>
 
     <figure xml:id="fig-det-orientation">
       <caption>
-	The vectors on the left are positively oriented while the ones
-	on the right are negatively oriented.
+	Vektor-vektor di sebelah kiri berorientasi positif, sedangkan
+	vektor-vektor di sebelah kanan berorientasi negatif.
       </caption>
       <sidebyside widths="30% 30%">
 	<image>
           <shortdescription>
-            A positively oriented basis for R two
+            Sebuah basis berorientasi positif untuk R dua
           </shortdescription>
           <description>
-            <p>Two vectors <m>\vvec_1</m>
-            and <m>\vvec_2</m> both in the first quadrant.
-            The vector
-            <m>\vvec_1</m> makes a smaller angle with the positive
-            horizontal axis so that rotating <m>\vvec_1</m>
-            counterclockwise by an angle less than <m>180^\circ</m>
-            causes the two vectors to point in the same direction.
-            We say these vectors are positively oriented.</p>
+            <p>Dua vektor <m>\vvec_1</m> dan <m>\vvec_2</m> sama-sama
+            berada di kuadran pertama. Vektor <m>\vvec_1</m> membentuk
+            sudut yang lebih kecil terhadap sumbu horizontal positif,
+            sehingga merotasikan <m>\vvec_1</m> berlawanan arah jarum
+            jam dengan sudut kurang dari <m>180^\circ</m> membuat kedua
+            vektor menunjuk ke arah yang sama. Kita mengatakan bahwa
+            vektor-vektor ini berorientasi positif.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-det-orientation-a">
@@ -289,14 +292,14 @@
         </image>
 	<image>
           <shortdescription>
-            A negatively oriented basis for R two
+            Sebuah basis berorientasi negatif untuk R dua
           </shortdescription>
           <description>
-            <p>The two vectors have been interchanged so that
-            <m>\vvec_1</m> needs to be rotated
-            counterclockwise by an angle greater than <m>180^\circ</m>
-            to cause the vectors to point in the same direction.  This
-            pair of vectors is negatively oriented.</p>
+            <p>Kedua vektor telah dipertukarkan, sehingga
+            <m>\vvec_1</m> perlu dirotasikan berlawanan arah jarum jam
+            dengan sudut lebih dari <m>180^\circ</m> agar kedua vektor
+            menunjuk ke arah yang sama. Pasangan vektor ini berorientasi
+            negatif.</p>
           </description>
           <prefigure xmlns="https://prefigure.org"
                      label="pf-det-orientation-b">
@@ -309,14 +312,14 @@
     <definition>
       <statement>
         <p>
-	  <idx> determinant </idx>
-	  Suppose a <m>2\times2</m> matrix <m>A</m> has columns
-	  <m>\vvec_1</m> and <m>\vvec_2</m>.  If the pair of vectors is
-	  positively oriented, then the <em>determinant</em> of
-	  <m>A</m>, denoted <m>\det(A)</m>, is the area of the
-	  parallelogram formed by <m>\vvec_1</m> and <m>\vvec_2</m>.
-	  If the pair is negatively oriented, then <m>\det(A)</m> is
-	  -1 times the area of the parallelogram.
+	  <idx> determinan </idx>
+	  Misalkan matriks <m>2\times2</m> <m>A</m> memiliki kolom
+	  <m>\vvec_1</m> dan <m>\vvec_2</m>. Jika pasangan vektor tersebut
+	  berorientasi positif, maka <em>determinan</em> <m>A</m>, yang
+	  dinotasikan dengan <m>\det(A)</m>, adalah luas jajar genjang yang
+	  dibentuk oleh <m>\vvec_1</m> dan <m>\vvec_2</m>. Jika pasangan
+	  tersebut berorientasi negatif, maka <m>\det(A)</m> adalah -1 kali
+	  luas jajar genjang tersebut.
         </p>
       </statement>
     </definition>
@@ -324,7 +327,7 @@
     <example xml:id="example-det-identity">
       <statement>
 	<p>
-	  Consider the determinant of the identity matrix
+	  Perhatikan determinan matriks identitas
 	  <md>I =
 	  \left[\begin{array}{rr} 1\amp 0 \\ 0 \amp 1 \\
 	  \end{array}\right]
@@ -332,29 +335,29 @@
 	  \left[\begin{array}{rr} \evec_1 \amp \evec_2 \\
 	  \end{array}\right]
 	  </md>.
-	  As seen on the left of <xref ref="fig-det-identity" />,
-	  the vectors <m>\vvec_1 = \evec_1</m> 
-	  and <m>\vvec_2=\evec_2</m> form a positively oriented pair.
-	  Since the parallelogram they form is a <m>1\times1</m> square,
-	  we have <m>\det(I) = 1.</m>
+	  Seperti tampak di sebelah kiri <xref ref="fig-det-identity" />,
+	  vektor <m>\vvec_1 = \evec_1</m> dan <m>\vvec_2=\evec_2</m>
+	  membentuk pasangan berorientasi positif. Karena jajar genjang yang
+	  dibentuknya merupakan persegi <m>1\times1</m>, kita memperoleh
+	  <m>\det(I) = 1.</m>
 	</p>
 
 	<figure xml:id="fig-det-identity">
 	  <caption>
-	    The determinant <m>\det(I) = 1</m>, as seen on the left.
-	    On the right, we see that <m>\det(A) = -2</m>
-	    where <m>A</m> is the matrix whose columns are shown.
+	    Determinan <m>\det(I) = 1</m>, seperti tampak di sebelah kiri.
+	    Di sebelah kanan, kita melihat bahwa <m>\det(A) = -2</m>, dengan
+	    <m>A</m> adalah matriks yang kolom-kolomnya ditampilkan.
 	  </caption>
 	  <sidebyside widths="40% 40%">
 	    <image>
               <shortdescription>
-                The parallelogram that defines the determinant of the
-                identity matrix
+                Jajar genjang yang mendefinisikan determinan matriks
+                identitas
               </shortdescription>
               <description>
-                <p>This diagram shows the vectors
-                <m>\vvec_1=\twovec10</m> and <m>\vvec_2=\twovec01</m>
-                and the parallelogram they form, which is unit square.
+                <p>Diagram ini menunjukkan vektor
+                <m>\vvec_1=\twovec10</m> dan <m>\vvec_2=\twovec01</m>
+                dan jajar genjang yang dibentuknya, yaitu persegi satuan.
                 </p>
               </description>
               <prefigure xmlns="https://prefigure.org"
@@ -364,15 +367,14 @@
             </image>
 	    <image>
               <shortdescription>
-                The parallelogram that defines the determinant of the
-                matrix A
+                Jajar genjang yang mendefinisikan determinan matriks A
               </shortdescription>
               <description>
-                <p>This diagram shows the vectors
-                <m>\vvec_1=\twovec{-2}0</m> and
-                <m>\vvec_2=\twovec01</m> and the parallelogram that
-                they form, which is a rectangle having sides of length
-                two and one.</p>
+                <p>Diagram ini menunjukkan vektor
+                <m>\vvec_1=\twovec{-2}0</m> dan
+                <m>\vvec_2=\twovec01</m> dan jajar genjang yang
+                dibentuknya, yaitu persegi panjang dengan panjang sisi
+                dua dan satu.</p>
               </description>
               <prefigure xmlns="https://prefigure.org"
                          label="pf-det-identity-b">
@@ -382,7 +384,7 @@
 	  </sidebyside>
 	</figure>
 
-	<p> Now consider the matrix
+	<p> Sekarang perhatikan matriks
 	  <md>A = 
 	  \left[\begin{array}{rr} -2\amp 0 \\ 0 \amp 1 \\
 	  \end{array}\right]
@@ -390,24 +392,24 @@
 	  \left[\begin{array}{rr} \vvec_1 \amp \vvec_2 \\
 	  \end{array}\right]
 	  </md>.
-	  As seen on the right of <xref ref="fig-det-identity" />, the
-	  vectors <m>\vvec_1</m> and <m>\vvec_2</m> form a negatively
-	  oriented pair.  The parallelogram they define is a
-	  <m>2\times1</m> rectangle so we have <m>\det(A) = -2</m>.
+	  Seperti tampak di sebelah kanan <xref ref="fig-det-identity" />,
+	  vektor <m>\vvec_1</m> dan <m>\vvec_2</m> membentuk pasangan
+	  berorientasi negatif. Jajar genjang yang dibentuknya adalah persegi
+	  panjang <m>2\times1</m>, sehingga <m>\det(A) = -2</m>.
 	  </p>
       </statement>
     </example>
 
     <activity>
       <statement>
-      <p> In this activity, we will find the determinant of some
-      simple <m>2\times2</m> matrices and discover some important
-      properties of determinants.
+      <p> Dalam aktivitas ini, kita akan menentukan determinan beberapa
+      matriks <m>2\times2</m> sederhana dan menemukan beberapa sifat
+      penting determinan.
       </p>
 
       <figure xml:id="js-det">
 	<caption>
-	  The geometric meaning of the determinant of a matrix.
+	  Makna geometris determinan sebuah matriks.
 	</caption>
 
 	<interactive xml:id="interactive-det"
@@ -417,21 +419,20 @@
 			     jslibrary/det.js"
 		     preview="preview/det-preview.png">
           <shortdescription>
-            An interactive diagram for exploring the determinant.
+            Diagram interaktif untuk menyelidiki determinan.
           </shortdescription>
           <description>
-            <p>An interactive diagram for exploring the determinant of
-            <m>2\times2</m> matrices.  Across the top,
-            there is a <m>2\times2</m> array of sliders that enable the
-            reader to define a
-            <m>2\times2</m> matrix.</p>
-            <p>Below the array of sliders is a set of coordinate axes and
-            the two vectors defined as the columns of the matrix.
-            The parallelogram formed by this pair of vectors is also
-            shaded blue if the vectors are positively oriented and red
-            if negative oriented.  The grid of parallel lines formed
-            by the linear combinations of the vectors is also
-            shown.</p>
+            <p>Diagram interaktif untuk menyelidiki determinan matriks
+            <m>2\times2</m>. Di bagian atas terdapat susunan
+            <m>2\times2</m> penggeser yang memungkinkan pembaca
+            mendefinisikan sebuah matriks <m>2\times2</m>.</p>
+            <p>Di bawah susunan penggeser terdapat sepasang sumbu
+            koordinat dan dua vektor yang didefinisikan sebagai kolom
+            matriks. Jajar genjang yang dibentuk oleh pasangan vektor
+            ini diberi arsiran biru jika vektor-vektornya berorientasi
+            positif dan merah jika berorientasi negatif. Kisi garis
+            sejajar yang dibentuk oleh kombinasi linear kedua vektor
+            juga ditampilkan.</p>
           </description>
 	  <sbsgroup>
 	    <sidebyside width="60%">
@@ -445,21 +446,21 @@
 	  </sbsgroup>
 	  <instructions>
 	    <p>
-	      The sliders in the diagram below allow you to choose a
-	      matrix <m>A=\begin{bmatrix}a \amp b \\
+	      Penggeser pada diagram di bawah memungkinkan Anda memilih
+	      matriks <m>A=\begin{bmatrix}a \amp b \\
 	      c \amp d \\
-	      \end{bmatrix}</m>.  The two vectors representing the columns
-	      of the matrix, along with the parallelograms they define,
-	      are shown below.
+	      \end{bmatrix}</m>. Dua vektor yang merepresentasikan kolom
+	      matriks, beserta jajar genjang yang dibentuknya, ditampilkan
+	      di bawah.
 	    </p>
 	  </instructions>
 	  <static>
 	    <sidebyside width="100%">
 	      <p>
-		There is an interactive diagram at
+		Terdapat diagram interaktif di
 		<url href="http://gvsu.edu/s/0J9"
 		     visual="gvsu.edu/s/0J9"/>
-		that accompanies this activity.
+		yang menyertai aktivitas ini.
 	      </p>
 	    </sidebyside>
 	    <sidebyside width="50%">
@@ -471,51 +472,48 @@
 
       <p> <ol marker="a.">
 	<li><p>
-	  Use the diagram to find the determinant of the matrix
+	  Gunakan diagram untuk menentukan determinan matriks
 	  <m>\left[\begin{array}{rr} -\frac12 \amp 0 \\ 0 \amp 2
 	  \end{array}\right]</m>.
-	  Along with <xref ref="example-det-identity"/>, what
-	  does this lead you to believe is generally true about 
-	  the determinant of a diagonal matrix?
+	  Bersama <xref ref="example-det-identity"/>, hasil ini membuat Anda
+	  menduga sifat umum apa mengenai determinan matriks diagonal?
 	</p></li>
 
-	<li><p> Use the diagram to find the determinant of the matrix
+	<li><p> Gunakan diagram untuk menentukan determinan matriks
 	<m>\left[\begin{array}{rr} 0 \amp 1 \\
 	1 \amp 0 \\
-	\end{array}\right]</m>.  What is the geometric effect of the
-	matrix transformation defined by this matrix?
+	\end{array}\right]</m>. Apa pengaruh geometris transformasi matriks
+	yang didefinisikan oleh matriks ini?
 	</p></li>
 
-	<li><p> Use the diagram to find the determinant of the matrix
+	<li><p> Gunakan diagram untuk menentukan determinan matriks
 	<m>\left[\begin{array}{rr} 2 \amp 1 \\
 	0 \amp 1 \\
 	\end{array}\right]</m>.  
-	More generally, what do you notice about the determinant of any matrix
-	of the form
+	Secara lebih umum, apa yang Anda perhatikan tentang determinan setiap
+	matriks berbentuk
 	<m>\left[\begin{array}{rr} 2 \amp k \\
 	0 \amp 1 \\
-	\end{array}\right]</m>?  What does this say about the
-	determinant of an upper triangular matrix?
+	\end{array}\right]</m>? Apa implikasinya bagi determinan matriks
+	segitiga atas?
 	</p></li>
 
-	<li><p> Use the diagram to find the determinant of any matrix
-	of the form
+	<li><p> Gunakan diagram untuk menentukan determinan setiap matriks
+	berbentuk
 	<m>\left[\begin{array}{rr} 2 \amp 0 \\
 	k \amp 1 \\
-	\end{array}\right]</m>.  What does this say about the
-	determinant of a 
-	lower triangular matrix?
+	\end{array}\right]</m>. Apa implikasinya bagi determinan matriks
+	segitiga bawah?
 	</p></li>
 
-	<li><p> Use the diagram to find the determinant of the matrix
+	<li><p> Gunakan diagram untuk menentukan determinan matriks
 	<m>\left[\begin{array}{rr} 1 \amp -1 \\
 	-2 \amp 2 \\
-	\end{array}\right]</m>.   In general,
-	what is the determinant of a matrix whose columns are linearly
-	dependent? 
+	\end{array}\right]</m>. Secara umum, berapakah determinan matriks
+	yang kolom-kolomnya bergantung linear?
 	</p></li>
 
-	<li><p> Consider the matrices
+	<li><p> Perhatikan matriks
 	<md>
 	  A = \left[\begin{array}{rr}
 	  2 \amp 1 \\
@@ -526,47 +524,43 @@
 	  0 \amp 2 \\
 	  \end{array}\right]
 	  </md>.
-	  Use the diagram to find the determinants of <m>A</m>,
-	  <m>B</m>, and <m>AB</m>.  What does this suggest is
-	  generally true about the 
-	  relationship of <m>\det(AB)</m> to <m>\det(A)</m> and
-	  <m>\det(B)</m>?
+	  Gunakan diagram untuk menentukan determinan <m>A</m>, <m>B</m>,
+	  dan <m>AB</m>. Hubungan umum apa antara <m>\det(AB)</m> dengan
+	  <m>\det(A)</m> dan <m>\det(B)</m> yang disiratkan oleh hasil ini?
 	</p></li>
       </ol></p>
       </statement>
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> The determinant is <m>-1</m> because the vectors are
-	  negatively oriented and the rectangle has sides of length
-	  <m>\frac12</m> and <m>2</m>.  
-	  The determinant of a diagonal matrix seems to be
-	  the product of the diagonal entries.
+	  <li><p> Determinannya adalah <m>-1</m> karena vektor-vektornya
+	  berorientasi negatif dan persegi panjang tersebut memiliki sisi
+	  sepanjang <m>\frac12</m> dan <m>2</m>. Determinan matriks diagonal
+	  tampaknya merupakan hasil kali entri-entri diagonalnya.
 	  </p></li>
 
-	  <li><p> The matrix transformation is a reflection over the
-	  line <m>y=x</m> and we see that the determinant is
+	  <li><p> Transformasi matriks tersebut merupakan pencerminan terhadap
+	  garis <m>y=x</m>, dan kita melihat bahwa determinannya adalah
 	  <m>-1</m>.
 	  </p></li>
 
-	  <li><p> The determinant will continue to be <m>2</m> for any
-	  value of <m>k</m>.  This illustrates the fact that the
-	  determinant of an upper triangular matrix equals the product
-	  of its diagonal entries.
+	  <li><p> Determinannya tetap <m>2</m> untuk setiap nilai <m>k</m>.
+	  Hal ini menggambarkan fakta bahwa determinan matriks segitiga atas
+	  sama dengan hasil kali entri-entri diagonalnya.
 	  </p></li>
 
-	  <li><p> The same reasoning tells us that this determinant is
-	  <m>2</m> and, in fact, the determinant of a lower triangular
-	  matrix equals the product of its diagonal entries.
+	  <li><p> Penalaran yang sama menunjukkan bahwa determinan ini adalah
+	  <m>2</m> dan, pada kenyataannya, determinan matriks segitiga bawah
+	  sama dengan hasil kali entri-entri diagonalnya.
 	  </p></li>
 
-	  <li><p> The determinant of this matrix is <m>0</m> because
-	  the parallelogram formed by the vector has no area.  This
-	  suggests that the determinant of a matrix whose columns are
-	  linearly dependent is <m>0</m>.  </p></li>
+	  <li><p> Determinan matriks ini adalah <m>0</m> karena jajar genjang
+	  yang dibentuk oleh vektor-vektornya tidak memiliki luas. Hal ini
+	  menunjukkan bahwa determinan matriks yang kolom-kolomnya bergantung
+	  linear adalah <m>0</m>. </p></li>
 
-	  <li><p> We find that <m>\det(A) = -4</m>, <m>\det(B) = 2</m>,
-	  and <m>\det(AB) = -8</m>.  This suggests that
+	  <li><p> Kita memperoleh <m>\det(A) = -4</m>, <m>\det(B) = 2</m>,
+	  dan <m>\det(AB) = -8</m>. Hal ini menunjukkan bahwa
 	  <m>\det(AB) = \det(A) \det(B)</m>.
 	  </p></li>
 	</ol></p>
@@ -574,32 +568,33 @@
 	  
     </activity>
 
-    <p> Later in this section, we will learn an algebraic
-    technique for computing determinants.  In the meantime, 
-    we will simply note that we can define determinants for <m>n\times
-    n</m> matrices by measuring the volume of a box defined by the columns
-    of the matrix, even if this box resides in <m>\real^n</m> for
-    some very large <m>n</m>.  
+    <p> Pada bagian selanjutnya, kita akan mempelajari teknik aljabar
+    untuk menghitung determinan. Untuk sementara, cukup kita perhatikan
+    bahwa determinan matriks <m>n\times
+    n</m> dapat didefinisikan dengan
+    mengukur volume kotak yang ditentukan oleh kolom-kolom matriks,
+    meskipun kotak ini berada di <m>\real^n</m> untuk suatu <m>n</m>
+    yang sangat besar.
     </p>
 
     <sidebyside widths="60% 40%">
-      <p> For example, the columns of a <m>3\times3</m> matrix
-      <m>A</m> will form a parallelpiped, like the one shown here, and
-      there is a means by which we can classify sets of such vectors
-      as either positively or negatively oriented.  Therefore, we can
-      define the determinant <m>\det(A)</m> in terms of the volume of
-      the parallelpiped, but we will not worry about the details here.
+      <p> Sebagai contoh, kolom-kolom matriks <m>3\times3</m> <m>A</m>
+      membentuk sebuah paralelepiped seperti yang ditampilkan di sini,
+      dan terdapat cara untuk menggolongkan himpunan vektor semacam ini
+      sebagai berorientasi positif atau negatif. Karena itu, determinan
+      <m>\det(A)</m> dapat didefinisikan berdasarkan volume paralelepiped
+      tersebut, tetapi kita tidak akan membahas rinciannya di sini.
       </p>
       <image>
         <shortdescription>
-          A set of three vectors in three dimensions and the
-          parallelpiped they define.
+          Himpunan tiga vektor dalam tiga dimensi dan paralelepiped yang
+          ditentukannya.
         </shortdescription>
         <description>
-          <p>A three dimensional diagram showing three vectors
-          labelled <m>\vvec_1</m>, <m>\vvec_2</m>, and <m>\vvec_3</m>.
-          The parallelpiped, which closely resembled a rectangular
-          box, they define is also shown.</p>
+          <p>Diagram tiga dimensi yang menunjukkan tiga vektor berlabel
+          <m>\vvec_1</m>, <m>\vvec_2</m>, dan <m>\vvec_3</m>.
+          Paralelepiped yang ditentukannya, yang bentuknya menyerupai
+          kotak persegi panjang, juga ditampilkan.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-det-3d">
@@ -608,31 +603,31 @@
       </image>
     </sidebyside>
 
-    <p> Though the previous activity deals with determinants of
-    <m>2\times2</m> matrices, it illustrates some important properties of
-    determinants that are true more generally.  
+    <p> Meskipun aktivitas sebelumnya membahas determinan matriks
+    <m>2\times2</m>, aktivitas tersebut menggambarkan beberapa sifat
+    penting determinan yang berlaku secara lebih umum.
     <ul>
-      <li><p> If <m>A</m> is a triangular matrix, then <m>\det(A)</m>
-      equals the product of the entries on the diagonal.  For example,
+      <li><p> Jika <m>A</m> adalah matriks segitiga, maka <m>\det(A)</m>
+      sama dengan hasil kali entri-entri pada diagonal. Sebagai contoh,
       <md>
 	\det\left[\begin{array}{rr} 2 \amp 2 \\
 	0 \amp 3 \\ \end{array}\right] = 2\cdot 3 = 6
-	</md>, since the two parallelograms in <xref
-	ref="fig-parallelogram-f" /> have equal area.
+	</md>, karena kedua jajar genjang dalam <xref
+    ref="fig-parallelogram-f" /> memiliki luas yang sama.
       </p>
 
       <figure xml:id="fig-parallelogram-f">
-	<caption> The determinant of a triangular matrix equals the
-	product of its diagonal entries.
+	<caption> Determinan matriks segitiga sama dengan hasil kali
+	entri-entri diagonalnya.
 	</caption>
 	<sidebyside widths="30% 30%">
 	  <image>
             <shortdescription>
-              A parallelogram formed by the columns of a two by two matrix.
+              Jajar genjang yang dibentuk oleh kolom-kolom matriks dua kali dua.
             </shortdescription>
             <description>
-              <p>The parallelogram whose vertices are at the origin,
-              <m>(2,0)</m>, <m>(4,3)</m>, and <m>(2,3)</m>.</p>
+              <p>Jajar genjang dengan titik-titik sudut di titik asal,
+              <m>(2,0)</m>, <m>(4,3)</m>, dan <m>(2,3)</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-parallelogram-f">
@@ -642,11 +637,11 @@
           </image>
 	  <image>
             <shortdescription>
-              A rectangle whose sides have lengths two and three.
+              Persegi panjang dengan panjang sisi dua dan tiga.
             </shortdescription>
             <description>
-              <p>A rectangle whose vertices are at the origin,
-              <m>(2,0)</m>, <m>(2,3)</m>, and <m>(0,3)</m>.</p>
+              <p>Persegi panjang dengan titik-titik sudut di titik asal,
+              <m>(2,0)</m>, <m>(2,3)</m>, dan <m>(0,3)</m>.</p>
             </description>
             <prefigure xmlns="https://prefigure.org"
                        label="pf-parallelogram-g">
@@ -658,34 +653,33 @@
       </figure>
       </li>
 
-      <li><p> We also saw that
+      <li><p> Kita juga telah melihat bahwa
       <md>
 	\det \left[\begin{array}{rr}
 	0 \amp 1 \\
 	1 \amp 0 \\
 	\end{array}\right] = -1
       </md>
-      because the columns form a negatively oriented pair.
-      You may remember from <xref ref="subsec-triangular-invertible"/>
-      that a matrix such as this is obtained by interchanging two rows
-      of the identity matrix.  
+      karena kolom-kolomnya membentuk pasangan berorientasi negatif.
+      Anda mungkin ingat dari <xref ref="subsec-triangular-invertible"/>
+      bahwa matriks seperti ini diperoleh dengan mempertukarkan dua baris
+      matriks identitas.
       </p></li>
 
-      <li><p> The determinant satisfies a multiplicative property,
-      which says that
+      <li><p> Determinan memenuhi sifat perkalian, yaitu
       <md>
 	\det(AB) = \det(A)\det(B).
       </md>
-      Rather than simply thinking of the
-      determinant as the area of a parallelogram, we may also think
-      of it as a factor by which areas are scaled under the matrix
-      transformation defined by the matrix.  Applying the matrix
-      transformation defined by <m>B</m> will scale area by
-      <m>\det(B)</m>.  If we then compose <m>B</m> with the matrix
-      transformation defined by <m>A</m>, area will scale a second
-      time by the factor <m>\det(A)</m>.  The net effect is that the
-      matrix transformation defined by <m>AB</m> scales area by
-      <m>\det(A)\det(B)</m> so that <m>\det(AB)=\det(A)\det(B)</m>.
+      Determinan tidak hanya dapat dipandang sebagai luas jajar genjang,
+      tetapi juga sebagai faktor skala luas di bawah transformasi matriks
+      yang didefinisikan oleh matriks tersebut. Penerapan transformasi
+      matriks yang didefinisikan oleh <m>B</m> menskalakan luas dengan
+      faktor <m>\det(B)</m>. Jika kemudian <m>B</m> dikomposisikan dengan
+      transformasi matriks yang didefinisikan oleh <m>A</m>, luas kembali
+      diskalakan dengan faktor <m>\det(A)</m>. Hasil akhirnya, transformasi
+      matriks yang didefinisikan oleh <m>AB</m> menskalakan luas dengan
+      faktor <m>\det(A)\det(B)</m>, sehingga
+      <m>\det(AB)=\det(A)\det(B)</m>.
       </p></li>
     </ul>
     </p>
@@ -693,18 +687,18 @@
     <proposition xml:id="proposition-det-properties">
       <statement>
 	<p>
-	  The determinant satisfies these properties:
+	  Determinan memenuhi sifat-sifat berikut:
 	  <ul>
 	    <li>
 	      <p>
-		The determinant of a triangular matrix equals the
-		product of its diagonal entries.
+		Determinan matriks segitiga sama dengan hasil kali
+		entri-entri diagonalnya.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		If <m>P</m> is obtained by interchanging two rows of
-		the identity matrix, then <m>\det(P) = -1</m>.
+		Jika <m>P</m> diperoleh dengan mempertukarkan dua baris
+		matriks identitas, maka <m>\det(P) = -1</m>.
 	      </p>
 	    </li>
 	    <li>
@@ -720,33 +714,32 @@
   </subsection>
 
   <subsection>
-    <title> Determinants and invertibility </title>
+    <title> Determinan dan invertibilitas </title>
 
     <p>
-      Perhaps the most important property of determinants also
-      appeared in the previous activity.  We saw that when the columns
-      of the matrix <m>A</m> are linearly dependent, the
-      parallelogram formed by those vectors folds down onto a line.
-      For instance, if <m>A=\begin{bmatrix} 1 \amp -1 \\ 2 \amp -2 \\
-      \end{bmatrix}</m>, then the resulting parallelogram, as shown
-      in
-      <xref ref="figure-linear-dep-det"/>, has zero area, which means
-      that <m>\det(A)=0</m>. 
+      Barangkali sifat determinan yang paling penting juga muncul dalam
+      aktivitas sebelumnya. Kita melihat bahwa ketika kolom-kolom matriks
+      <m>A</m> bergantung linear, jajar genjang yang dibentuk oleh
+      vektor-vektor tersebut runtuh menjadi sebuah garis. Sebagai contoh,
+      jika <m>A=\begin{bmatrix} 1 \amp -1 \\ 2 \amp -2 \\
+      \end{bmatrix}</m>, maka jajar genjang yang dihasilkan, seperti
+      ditunjukkan dalam <xref ref="figure-linear-dep-det"/>, memiliki
+      luas nol, yang berarti bahwa <m>\det(A)=0</m>.
     </p>
 
     <figure xml:id="figure-linear-dep-det">
       <caption>
-	When the columns of <m>A</m> are linearly dependent, we find
-	that <m>\det(A) = 0</m>.
+	Ketika kolom-kolom <m>A</m> bergantung linear, kita memperoleh
+	<m>\det(A) = 0</m>.
       </caption>
       <image width="40%">
         <shortdescription>
-          A line segment in the two dimensional coordinate plane.
+          Sebuah ruas garis pada bidang koordinat dua dimensi.
         </shortdescription>
         <description>
-          <p>A parallelogram that is collapsed onto a line segment.
-          The vertices of the parallelogram are at the origin,
-          <m>(1,2)</m>, <m>(0,0)</m>, and <m>(-1,-2)</m>.</p>
+          <p>Sebuah jajar genjang yang runtuh menjadi ruas garis.
+          Titik-titik sudut jajar genjang berada di titik asal,
+          <m>(1,2)</m>, <m>(0,0)</m>, dan <m>(-1,-2)</m>.</p>
         </description>
         <prefigure xmlns="https://prefigure.org"
                    label="pf-parallelogram-h">
@@ -756,40 +749,37 @@
     </figure>
 
     <p>
-      The condition that the columns of <m>A</m> are linearly
-      dependent is precisely the same as the condition that <m>A</m>
-      is not invertible.  This leads us to believe that <m>A</m> is
-      not invertible if and only if its determinant is zero.  
-      The following proposition expresses this thought.
+      Syarat bahwa kolom-kolom <m>A</m> bergantung linear tepat sama
+      dengan syarat bahwa <m>A</m> tidak invertibel. Hal ini membuat kita
+      menduga bahwa <m>A</m> tidak invertibel jika dan hanya jika
+      determinannya nol. Proposisi berikut menyatakan gagasan tersebut.
     </p>
 
     <proposition xml:id="prop-invertible-det">
       <statement>
-	<p> The matrix <m>A</m> is invertible if and only if <m>\det(A)
+	<p> Matriks <m>A</m> invertibel jika dan hanya jika <m>\det(A)
 	\neq 0</m>.
 	</p>
       </statement>
     </proposition>
 
-    <p> To understand this proposition more fully, let's remember that the
-    matrix <m>A</m> is invertible if and only if it is row equivalent
-    to the identity matrix <m>I</m>.  We will therefore consider how
-    the determinant changes when we perform row operations on a matrix.
-    Along the way, we will discover an effective means to compute the
-    determinant.
+    <p> Untuk memahami proposisi ini secara lebih utuh, ingat bahwa
+    matriks <m>A</m> invertibel jika dan hanya jika matriks tersebut
+    ekuivalen baris dengan matriks identitas <m>I</m>. Karena itu, kita
+    akan melihat bagaimana determinan berubah ketika operasi baris
+    dilakukan pada sebuah matriks. Dalam prosesnya, kita akan menemukan
+    cara yang efektif untuk menghitung determinan.
     </p>
 
-    <p> In <xref ref="subsec-triangular-invertible" />, we saw how to
-    describe the three row operations, scaling, interchange, and 
-    replacement, using matrix multiplication.  If we perform a row
-    operation on the matrix <m>A</m> to obtain the matrix <m>A'</m>,
-    we would like to relate <m>\det(A)</m> and <m>\det(A')</m>.  To do
-    so, 
-    remember that
+    <p> Dalam <xref ref="subsec-triangular-invertible" />, kita telah
+    melihat cara menyatakan tiga operasi baris—penskalaan, pertukaran,
+    dan penggantian—dengan menggunakan perkalian matriks. Jika kita
+    melakukan operasi baris pada matriks <m>A</m> untuk memperoleh
+    matriks <m>A'</m>, kita ingin menghubungkan <m>\det(A)</m> dengan
+    <m>\det(A')</m>. Untuk itu, ingat bahwa
     <ul>
-      <li> <p> Scalings are performed by multiplying a matrix <m>A</m>
-      by a diagonal
-      matrix, such as 
+      <li> <p> Penskalaan dilakukan dengan mengalikan matriks <m>A</m>
+      dengan matriks diagonal, seperti
       <md>
 	S = \left[\begin{array}{rrr}
 	1 \amp 0 \amp 0 \\
@@ -797,18 +787,16 @@
 	0 \amp 0 \amp 1 \\
 	\end{array}\right],
       </md>
-      which has the effect of multiplying the second row of <m>A</m>
-      by <m>3</m> to obtain <m>A'</m>.  Since <m>S</m> is diagonal, we
-      know that its determinant is the product of its diagonal entries
-      so that <m>\det(S) = 3</m>.  
-      This means that <m>A'=SA</m> and therefore
-      <md>\det(A')=\det(S)\det(A) = 3\det(A).</md> In general, if we
-      scale a row of <m>A</m> by 
-      <m>k</m>, we have <m>\det(A') =
+      yang mengalikan baris kedua <m>A</m> dengan <m>3</m> untuk
+      memperoleh <m>A'</m>. Karena <m>S</m> diagonal, determinannya
+      adalah hasil kali entri-entri diagonalnya, sehingga
+      <m>\det(S) = 3</m>. Ini berarti <m>A'=SA</m> dan oleh karena itu
+      <md>\det(A')=\det(S)\det(A) = 3\det(A).</md> Secara umum, jika
+      suatu baris <m>A</m> diskalakan dengan <m>k</m>, kita memperoleh
+      <m>\det(A') =
       k\det(A)</m>.  </p></li>
 
-      <li><p> Interchanges are performed by matrices such
-      as
+      <li><p> Pertukaran dilakukan dengan matriks seperti
       <md>
 	P = \left[\begin{array}{rrr}
 	0 \amp 1 \amp 0 \\
@@ -816,15 +804,15 @@
 	0 \amp 0 \amp 1 \\
 	\end{array}\right],
       </md>
-      which has the effect of interchanging the first and second rows
-      of <m>A</m>.  As we saw in <xref
-      ref="proposition-det-properties"/>, <m>\det(P) = -1</m>.
-      Therefore, when <m>PA=A'</m>, we have <md>\det(A')=\det(P)
-      \det(A) = -\det(A).</md> In other words, <m>\det(A') =
-      -\det(A)</m> when we perform an interchange.  </p></li>
+      yang mempertukarkan baris pertama dan kedua <m>A</m>. Seperti
+      telah kita lihat dalam <xref ref="proposition-det-properties"/>,
+      <m>\det(P) = -1</m>. Karena itu, ketika <m>PA=A'</m>, kita
+      memperoleh <md>\det(A')=\det(P)
+      \det(A) = -\det(A).</md> Dengan kata lain, <m>\det(A') =
+      -\det(A)</m> ketika kita melakukan
+      pertukaran. </p></li>
 
-      <li><p> Row replacement operations are performed by matrices
-      such as
+      <li><p> Operasi penggantian baris dilakukan dengan matriks seperti
       <md>
 	R = \left[\begin{array}{rrr}
 	1 \amp 0 \amp 0 \\
@@ -832,39 +820,39 @@
 	-2 \amp 0 \amp 1 \\
 	\end{array}\right],
       </md>
-      which multiplies the first row by <m>-2</m> and adds the result
-      to the third row.  Since this is a lower triangular matrix, we
-      know that the determinant is the product of the diagonal entries,
-      which says that <m>\det(R) = 1</m>.  This means that when
-      <m>RA = A'</m>,
-      we have <m>\det(A')=\det(R)\det(A) = \det(A)</m>.  In
-      other words, a row replacement does not change the determinant.
+      yang mengalikan baris pertama dengan <m>-2</m> lalu menambahkan
+      hasilnya ke baris ketiga. Karena matriks ini segitiga bawah,
+      determinannya adalah hasil kali entri-entri diagonal, sehingga
+      <m>\det(R) = 1</m>. Ini berarti bahwa ketika <m>RA = A'</m>, kita
+      memperoleh <m>\det(A')=\det(R)\det(A) = \det(A)</m>. Dengan kata
+      lain, penggantian baris tidak mengubah determinan.
       </p></li>
     </ul>
     </p>
 
     <proposition xml:id="proposition-det-row-operations">
-      <title> The effect of row operations on the determinant </title>
+      <title> Pengaruh operasi baris terhadap determinan </title>
       <statement>
 	<p>
 	  <ul>
 	    <li>
 	      <p>
-		If <m>A'</m> is obtained from <m>A</m> by scaling a
-		row by <m>k</m>, then <m>\det(A') = k\det(A)</m>.
+		Jika <m>A'</m> diperoleh dari <m>A</m> dengan menskalakan
+		suatu baris dengan <m>k</m>, maka
+		<m>\det(A') = k\det(A)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		If <m>A'</m> is obtained from <m>A</m> by
-		interchanging two rows, then <m>\det(A') =
+		Jika <m>A'</m> diperoleh dari <m>A</m> dengan
+		mempertukarkan dua baris, maka <m>\det(A') =
 		-\det(A)</m>.
 	      </p>
 	    </li>
 	    <li>
 	      <p>
-		If <m>A'</m> is obtained from <m>A</m> by performing a
-		row replacement operation, then <m>\det(A') = \det(A)</m>.
+		Jika <m>A'</m> diperoleh dari <m>A</m> dengan melakukan
+		operasi penggantian baris, maka <m>\det(A') = \det(A)</m>.
 	      </p>
 	    </li>
 	  </ul>
@@ -874,10 +862,10 @@
     
     <activity>
       <statement>
-      <p> We will investigate the connection between the determinant
-      of a matrix and its invertibility using Gaussian elimination.
+      <p> Kita akan menyelidiki hubungan antara determinan suatu matriks
+      dan invertibilitasnya dengan menggunakan eliminasi Gauss.
       <ol marker="a.">
-	<li><p> Consider the two upper triangular matrices
+	<li><p> Perhatikan dua matriks segitiga atas
 	<md>
 	  U_1 =
 	  \left[\begin{array}{rrr}
@@ -892,19 +880,17 @@
 	  0 \amp 0 \amp 0 \\
 	  \end{array}\right].
 	</md>
-	Remembering <xref
-	ref="proposition-triangular-invertibility"/>, 
-	which of the matrices <m>U_1</m> and <m>U_2</m> are
-	invertible?  What are the determinants <m>\det(U_1)</m> and
-	<m>\det(U_2)</m>? 
+	Dengan mengingat <xref ref="proposition-triangular-invertibility"/>,
+	manakah di antara matriks <m>U_1</m> dan <m>U_2</m> yang invertibel?
+	Berapakah determinan <m>\det(U_1)</m> dan <m>\det(U_2)</m>?
 	</p></li>
 
-	<li><p> Explain why an upper triangular matrix is invertible
-	if and only if its determinant is not zero.
+	<li><p> Jelaskan mengapa matriks segitiga atas invertibel jika dan
+	hanya jika determinannya tidak nol.
 	</p></li>
 
 	<li><p> 
-	  Let's now consider the matrix
+	  Sekarang perhatikan matriks
 	  <md>
 	    A = 
 	    \left[\begin{array}{rrr}
@@ -912,8 +898,8 @@
 	    -2 \amp 2 \amp -6 \\
 	    3 \amp -1 \amp 10 \\
 	    \end{array}\right]
-	  </md> and begin the Gaussian elimination process
-	  with a row replacement operation
+	  </md> dan mulailah proses eliminasi Gauss dengan operasi
+	  penggantian baris
 	  <md>
 	    A = 
 	    \left[\begin{array}{rrr}
@@ -929,11 +915,10 @@
 	    \end{array}\right]
 	    = A_1
 	    </md>.
-	    What is the relationship between <m>\det(A)</m> and
-	    <m>\det(A_1)</m>?
+	    Apa hubungan antara <m>\det(A)</m> dan <m>\det(A_1)</m>?
 	</p></li>
 
-	<li><p> Next we perform another row replacement operation:
+	<li><p> Selanjutnya, kita melakukan operasi penggantian baris lagi:
 	<md>
 	  A_1=
 	\left[\begin{array}{rrr}
@@ -949,11 +934,10 @@
 	\end{array}\right]
 	= A_2
 	</md>.
-	What is the relationship between <m>\det(A)</m> and
-	<m>\det(A_2)</m>? 
+	Apa hubungan antara <m>\det(A)</m> dan <m>\det(A_2)</m>?
 	</p></li>
 
-	<li><p> Finally, we perform an interchange:
+	<li><p> Terakhir, kita melakukan pertukaran:
 	<md>
 	  A_2 =
 	  \left[\begin{array}{rrr}
@@ -969,17 +953,16 @@
 	  \end{array}\right]
 	  = U
 	</md>
-	to arrive at an upper triangular matrix <m>U</m>.  What is the
-	relationship between <m>\det(A)</m> and <m>\det(U)</m>?
+	untuk memperoleh matriks segitiga atas <m>U</m>. Apa hubungan antara
+	<m>\det(A)</m> dan <m>\det(U)</m>?
 	</p></li>
 
-	<li><p> Since <m>U</m> is upper
-	triangular, we can compute its determinant, which allows us to
-	find <m>\det(A)</m>.  What is <m>\det(A)</m>?  Is <m>A</m>
-	invertible?
+	<li><p> Karena <m>U</m> segitiga atas, kita dapat menghitung
+	determinannya, yang selanjutnya memungkinkan kita menentukan
+	<m>\det(A)</m>. Berapakah <m>\det(A)</m>? Apakah <m>A</m> invertibel?
 	</p></li>
 
-	<li><p> Now consider the matrix
+	<li><p> Sekarang perhatikan matriks
 	<md>
 	  A = 
 	  \left[\begin{array}{rrr}
@@ -988,19 +971,18 @@
 	  2 \amp 1 \amp 3 \\
 	  \end{array}\right].
 	</md>
-	Perform a sequence of row operations to find an upper
-	triangular matrix <m>U</m> that is row equivalent to
-	<m>A</m>.  Use this to determine <m>\det(A)</m> and whether
-	<m>A</m> is invertible.
+	Lakukan serangkaian operasi baris untuk memperoleh matriks segitiga
+	atas <m>U</m> yang ekuivalen baris dengan <m>A</m>. Gunakan hasil ini
+	untuk menentukan <m>\det(A)</m> dan apakah <m>A</m> invertibel.
 	</p></li>
 
-	<li><p> Suppose we apply a sequence of row operations on a
-	matrix <m>A</m> to obtain <m>A'</m>.  Explain why <m>\det(A)
-	\neq 0</m> if and only if <m>\det(A') \neq 0</m>.
+	<li><p> Misalkan kita menerapkan serangkaian operasi baris pada
+	matriks <m>A</m> untuk memperoleh <m>A'</m>. Jelaskan mengapa <m>\det(A)
+	\neq 0</m> jika dan hanya jika <m>\det(A') \neq 0</m>.
 	</p></li>
 
-	<li><p> Explain why an <m>n\times n</m> matrix
-	<m>A</m> is invertible if and only if <m>\det(A) \neq 0</m>.
+	<li><p> Jelaskan mengapa matriks <m>n\times n</m> <m>A</m>
+	invertibel jika dan hanya jika <m>\det(A) \neq 0</m>.
 	</p></li>
 
       </ol></p>
@@ -1008,127 +990,122 @@
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> The matrix <m>U_1</m> is invertible because we see
-	  there is a pivot position in every row and column.  The
-	  matrix <m>U_2</m>, however, is not invertible because there
-	  is not a pivot position in the third row. Also, <m>\det(U_1)=-4</m>
-	  and <m>\det(U_2)=0</m>.
+	  <li><p> Matriks <m>U_1</m> invertibel karena terdapat posisi
+	  pivot di setiap baris dan kolom. Sebaliknya, matriks <m>U_2</m>
+	  tidak invertibel karena tidak terdapat posisi pivot di baris
+	  ketiga. Selain itu, <m>\det(U_1)=-4</m> dan <m>\det(U_2)=0</m>.
 	  </p></li>
 
-	  <li><p> The determinant of an upper triangular matrix equals
-	  the product of its diagonal entries.  Consequently, if the
-	  determinant of an upper triangular matrix is not zero, then
-	  each of its diagonal entries must be nonzero.  In this case,
-	  there is a pivot position in every row and every column so
-	  that the matrix is invertible.  </p></li>
+	  <li><p> Determinan matriks segitiga atas sama dengan hasil kali
+	  entri-entri diagonalnya. Oleh karena itu, jika determinan matriks
+	  segitiga atas tidak nol, setiap entri diagonalnya harus tak nol.
+	  Dalam hal ini terdapat posisi pivot pada setiap baris dan setiap
+	  kolom, sehingga matriks tersebut invertibel. </p></li>
 
-	  <li><p> Row replacement operations do not change the
-	  determinant so <m>\det(A) = \det(A_1)</m>.
+	  <li><p> Operasi penggantian baris tidak mengubah determinan,
+	  sehingga <m>\det(A) = \det(A_1)</m>.
 	  </p></li>
 
-	  <li><p> In the same way, <m>\det(A) =
+	  <li><p> Dengan cara yang sama, <m>\det(A) =
 	  \det(A_2)</m>. </p></li> 
 
-	  <li><p> Interchanges change the sign of the determinant so
+	  <li><p> Pertukaran mengubah tanda determinan, sehingga
 	  <m>\det(A) = -\det(U)</m>.
 	  </p></li>
 
-	  <li><p> The determinant <m>\det(U) = -4</m> since it is the
-	  product of the diagonal entries of <m>U</m>.  This means
-	  that <m>\det(A) = 4</m>.  We see that <m>A</m> is invertible
-	  because <m>U</m>, which has a pivot position in every row
-	  and every column, is invertible.
+	  <li><p> Determinan <m>\det(U) = -4</m> karena merupakan hasil kali
+	  entri-entri diagonal <m>U</m>. Ini berarti <m>\det(A) = 4</m>.
+	  Kita melihat bahwa <m>A</m> invertibel karena <m>U</m>, yang
+	  memiliki posisi pivot di setiap baris dan setiap kolom, invertibel.
 	  </p></li>
 
-	  <li><p> Beginning with a row replacement operation, we
-	  arrive at
+	  <li><p> Dengan memulai dari operasi penggantian baris, kita
+	  memperoleh
 	  <md>A_1=\left[\begin{array}{rrr}
 	  1 \amp - 1 \amp 3 \\
 	  0 \amp 2 \amp -2 \\
 	  0 \amp -3 \amp 3 \\
-	  \end{array}\right]</md>.  We next scale the second row by
-	  <m>\frac12</m> to obtain
+	  \end{array}\right]</md>. Selanjutnya, kita menskalakan baris kedua
+	  dengan <m>\frac12</m> untuk memperoleh
 	  <md>A_2=\left[\begin{array}{rrr}
 	  1 \amp - 1 \amp 3 \\
 	  0 \amp 1 \amp -1 \\
 	  0 \amp -3 \amp 3 \\
-	  \end{array}\right]</md>.  Another row replacement operation
-	  gives
+	  \end{array}\right]</md>. Operasi penggantian baris berikutnya
+	  menghasilkan
 	  <md>A_3=\left[\begin{array}{rrr}
 	  1 \amp - 1 \amp 3 \\
 	  0 \amp 1 \amp -1 \\
 	  0 \amp 0 \amp 0 \\
-	  \end{array}\right]</md>.  Putting these operations together,
-	  we see that <m>\det(A) = 2\det(U) = 0</m>.  In this case,
-	  <m>A</m> is not invertible because <m>U</m>, which has a row
-	  without a pivot position, is not invertible.
+	  \end{array}\right]</md>. Dengan menggabungkan operasi-operasi ini,
+	  kita melihat bahwa <m>\det(A) = 2\det(U) = 0</m>. Dalam hal ini,
+	  <m>A</m> tidak invertibel karena <m>U</m>, yang memiliki baris tanpa
+	  posisi pivot, tidak invertibel.
 	  </p></li>
 
-	  <li><p> Performing one of the three row operations either
-	  leaves the determinant unchanged (row replacement), changes
-	  its sign (interchange), or multiplies it by a nonzero number
-	  (scaling).  Therefore, if we begin with a matrix whose
-	  determinant is not zero, the determinant remains nonzero
-	  after any row operation is applied.
+	  <li><p> Melakukan salah satu dari tiga operasi baris akan membiarkan
+	  determinan tetap (penggantian baris), mengubah tandanya (pertukaran),
+	  atau mengalikannya dengan bilangan tak nol (penskalaan). Karena itu,
+	  jika kita mulai dengan matriks yang determinannya tidak nol,
+	  determinannya tetap tak nol setelah operasi baris apa pun diterapkan.
 	  </p></li>
 
-	  <li><p> If we apply a sequence of row operations to <m>A</m>
-	  to find a
-	  row equivalent matrix <m>U</m> that is upper triangular, we
-	  know that <m>\det(A)\neq0</m> if and only if <m>\det(U) \neq 0</m>.
-	  We also know that <m>A</m> is invertible if and only if
-	  <m>U</m> is invertible.  Putting these facts together, we
-	  conclude that <m>\det(A)\neq 0</m> if and only if <m>A</m> is
-	  invertible. </p></li>
+	  <li><p> Jika kita menerapkan serangkaian operasi baris pada
+	  <m>A</m> untuk memperoleh matriks segitiga atas <m>U</m> yang
+	  ekuivalen baris, kita mengetahui bahwa <m>\det(A)\neq0</m> jika
+	  dan hanya jika <m>\det(U) \neq 0</m>. Kita juga mengetahui bahwa
+	  <m>A</m> invertibel jika dan hanya jika <m>U</m> invertibel. Dengan
+	  menggabungkan fakta-fakta ini, kita menyimpulkan bahwa
+	  <m>\det(A)\neq 0</m> jika dan hanya jika <m>A</m> invertibel. </p></li>
 
 	</ol></p>
       </solution>
 	    
     </activity>
 
-    <p> As seen in this activity, row operations can be used to
-    compute the determinant of a matrix.  More specifically, 
-    applying the forward substitution phase of Gaussian
-    elimination to the matrix <m>A</m> leads us to an upper triangular
-    matrix <m>U</m> so that <m>A\sim U</m>.
+    <p> Seperti terlihat dalam aktivitas ini, operasi baris dapat
+    digunakan untuk menghitung determinan sebuah matriks. Lebih khusus,
+    penerapan tahap substitusi maju dari eliminasi Gauss pada matriks
+    <m>A</m> menghasilkan matriks segitiga atas <m>U</m> sehingga
+    <m>A\sim U</m>.
     </p>
 
     <p>
-      We know that <m>U</m> is
-      invertible when all of its diagonal entries are nonzero.  We also
-      know that <m>\det(U)\neq 0</m> under the same condition.  This
-      tells us <m>U</m> is invertible if and only if <m>\det(U) \neq 0</m>.
+      Kita mengetahui bahwa <m>U</m> invertibel ketika semua entri
+      diagonalnya tak nol. Kita juga mengetahui bahwa
+      <m>\det(U)\neq 0</m> di bawah syarat yang sama. Hal ini menunjukkan
+      bahwa <m>U</m> invertibel jika dan hanya jika
+      <m>\det(U) \neq 0</m>.
     </p>
 
     <p>
-      Now if <m>\det(A)\neq 0</m>, we also have <m>\det(U)\neq 0</m>
-      since applying a sequence of row operations to <m>A</m> only
-      multiplies the determinant by a nonzero number.  It then follows
-      that <m>U</m> is invertible so <m>U\sim I</m>.  Therefore, we
-      also know that <m>A\sim I</m> and so <m>A</m> must also be
-      invertible.
+      Jika <m>\det(A)\neq 0</m>, maka <m>\det(U)\neq 0</m> juga, sebab
+      penerapan serangkaian operasi baris pada <m>A</m> hanya mengalikan
+      determinan dengan bilangan tak nol. Akibatnya, <m>U</m> invertibel,
+      sehingga <m>U\sim I</m>. Karena itu, kita juga mengetahui bahwa
+      <m>A\sim I</m>, sehingga <m>A</m> harus invertibel.
     </p>
 
     <p>
-      This explains <xref ref="prop-invertible-det"/> and so we know
-      that <m>A</m> is invertible
-      if and only if <m>\det(A)\neq 0</m>.
+      Hal ini menjelaskan <xref ref="prop-invertible-det"/>, sehingga
+      kita mengetahui bahwa <m>A</m> invertibel jika dan hanya jika
+      <m>\det(A)\neq 0</m>.
     </p>
 
     <p>
-      Finally, notice that if <m>A</m> is invertible, we have
+      Terakhir, perhatikan bahwa jika <m>A</m> invertibel, maka
       <m>A^{-1}A = I</m>, 
-      which tells us that
+      yang menunjukkan bahwa
       <md>
 	\det(A^{-1}A) = \det(A^{-1})\det(A) = 1.
       </md>
-      Therefore, <m>\det(A^{-1}) = 1/\det(A)</m>.
+      Oleh karena itu, <m>\det(A^{-1}) = 1/\det(A)</m>.
     </p>
 
     <proposition xml:id="prop-det-inverse-reciprocal">
       <statement>
 	<p>
-	  If <m>A</m> is an invertible matrix, then
+	  Jika <m>A</m> adalah matriks invertibel, maka
 	  <m>\det(A^{-1}) = 1/\det(A)</m>.
 	</p>
       </statement>
@@ -1137,16 +1114,16 @@
   </subsection>
 
   <subsection>
-    <title> Cofactor expansions </title>
+    <title> Ekspansi kofaktor </title>
 
-    <p> We now have a technique for computing the determinant of a
-    matrix using row operations.  There is another way to compute
-    determinants, using what are called <em>cofactor expansions</em>,
-    that will be important for us in the next chapter. 
-    We will describe this method here.
+    <p> Sekarang kita memiliki teknik untuk menghitung determinan sebuah
+    matriks dengan menggunakan operasi baris. Terdapat cara lain untuk
+    menghitung determinan, yaitu dengan menggunakan apa yang disebut
+    <em>ekspansi kofaktor</em>, yang akan penting bagi kita dalam bab
+    berikutnya. Kita akan menjelaskan metode tersebut di sini.
     </p>
 
-    <p> To begin, the determinant of a <m>2\times2</m> matrix is
+    <p> Sebagai awal, determinan matriks <m>2\times2</m> adalah
     <md>
       \det\left[\begin{array}{rr}
       a \amp b \\
@@ -1154,20 +1131,20 @@
       \end{array}\right]
       =
       ad-bc
-    </md>.  With a little bit of work, it can be shown that this
-    number is the same as the signed area of the parallelogram we
-    introduced earlier.
+    </md>. Dengan sedikit perhitungan, dapat ditunjukkan bahwa bilangan
+    ini sama dengan luas bertanda jajar genjang yang telah diperkenalkan
+    sebelumnya.
     </p>
 
-    <p> Using a cofactor expansion to find the determinant of a more
-    general <m>n\times n</m> matrix is a little more work so we will
-    demonstrate it with an example.
+    <p> Menentukan determinan matriks <m>n\times n</m> yang lebih umum
+    dengan ekspansi kofaktor memerlukan lebih banyak perhitungan, sehingga
+    kita akan memperagakannya melalui sebuah contoh.
     </p>
 
     <example>
       <statement>
-	<p> We illustrate how to use a cofactor expansion to find the
-	determinant of <m>A</m> where
+	<p> Kita memperagakan cara menggunakan ekspansi kofaktor untuk
+	menentukan determinan <m>A</m>, dengan
 	<md>
 	  A = 
 	  \left[\begin{array}{rrr}
@@ -1178,9 +1155,9 @@
 	</md>
 	</p>
 
-	<p> To begin, we choose one row or column.  It doesn't matter
-	which we choose because the result will be the same in any
-	case.  Here, we choose the second row
+	<p> Mula-mula, kita memilih satu baris atau kolom. Pilihan mana pun
+	tidak menjadi masalah karena hasilnya akan sama. Di sini, kita memilih
+	baris kedua
 	<md>
 	  \left[\begin{array}{rrr}
 	  \lgray{1} \amp \lgray{-1} \amp \lgray{2} \\
@@ -1190,22 +1167,19 @@
 	</md>.
 	</p>
 
-	<p> The determinant will be found by creating a sum of terms,
-	one for each entry in the row we have chosen.  For each entry
-	in the row, we form its term by
-	multiplying
+	<p> Determinan akan diperoleh dengan membentuk jumlah beberapa suku,
+	satu suku untuk setiap entri pada baris yang telah dipilih. Untuk setiap
+	entri pada baris tersebut, kita membentuk sukunya dengan mengalikan
 	<ul>
-	  <li><p> <m>(-1)^{i+j}</m> where <m>i</m> and <m>j</m> are
-	  the row and column numbers, respectively, of the
-	  entry, </p></li>
-	  <li><p> the entry itself, and </p></li>
-	  <li><p> the determinant of the entries left over when we
-	  have crossed out the row and column containing the
-	  entry. </p> </li>
+	  <li><p> <m>(-1)^{i+j}</m>, dengan <m>i</m> dan <m>j</m>
+	  masing-masing adalah nomor baris dan nomor kolom entri tersebut,</p></li>
+	  <li><p> entri itu sendiri, dan </p></li>
+	  <li><p> determinan entri-entri yang tersisa setelah baris dan kolom
+	  yang memuat entri tersebut dicoret. </p> </li>
 	</ul>
 	</p>
 
-	<p> Since we are computing the determinant of this matrix
+	<p> Karena kita menghitung determinan matriks ini
 	<md>
 	  \left[\begin{array}{rrr}
 	  \gray{1} \amp \gray{-1} \amp \gray{2} \\
@@ -1213,13 +1187,12 @@
 	  \gray{3} \amp \gray{-1} \amp \gray{10} \\
 	  \end{array}\right]
 	</md>
-	using the second row, the entry in the first column of this
-	row is <m>-2</m>.  Let's see 
-	how to form the term from this entry.
+	dengan menggunakan baris kedua, entri pada kolom pertama baris ini
+	adalah <m>-2</m>. Mari kita lihat cara membentuk suku dari entri ini.
 	</p>
 
-	<p> The term itself is <m>-2</m>, and the matrix that is left
-	over when we cross out the second row and first column is
+	<p> Entrinya sendiri adalah <m>-2</m>, dan matriks yang tersisa
+	setelah kita mencoret baris kedua dan kolom pertama adalah
 	<md>
 	  \left[\begin{array}{rrr}
 	  \gray{1} \amp {-1} \amp {2} \\
@@ -1227,7 +1200,7 @@
 	  \gray{3} \amp {-1} \amp {10} \\
 	  \end{array}\right]
 	</md>
-	whose determinant is
+	yang determinannya adalah
 	<md>
 	  \det\left[\begin{array}{rr}
 	  -1 \amp 2 \\
@@ -1235,16 +1208,16 @@
 	  \end{array}\right] =
 	  -1(10) - 2 (-1) = -8
 	</md>.
-	Since this entry is in the second row and first column, the
-	term we construct is
+	Karena entri ini berada pada baris kedua dan kolom pertama, suku yang
+	kita bentuk adalah
 	<m> (-1)^{2+1}(-2)(-8) = -16
 	</m>.
 	</p>
 
-	<p> Putting this together, we find the determinant to be
+	<p> Dengan menggabungkan semuanya, kita memperoleh determinan
 	<md>
 	  \begin{aligned}
-	  \left[\begin{array}{rrr}
+	  \det\left[\begin{array}{rrr}
 	  {1} \amp {-1} \amp {2} \\
 	  -2 \amp {2} \amp {-6} \\
 	  {3} \amp {-1} \amp {10} \\
@@ -1282,8 +1255,9 @@
 
 	  \end{aligned}
 	</md>.
-	Notice that this agrees with the determinant that we found for
-	this matrix using row operations in the last activity.
+	Perhatikan bahwa hasil ini sesuai dengan determinan yang kita peroleh
+	untuk matriks ini dengan menggunakan operasi baris pada aktivitas
+	sebelumnya.
 	</p>	  
 	  
       </statement>
@@ -1291,24 +1265,22 @@
 
     <activity>
       <statement>
-      <p> We will explore cofactor expansions through some
-      examples.
+      <p> Kita akan menyelidiki ekspansi kofaktor melalui beberapa contoh.
       <ol marker="a.">
-	<li><p> Using a cofactor expansion, show that the determinant
-	of the following matrix 
+	<li><p> Dengan menggunakan ekspansi kofaktor, tunjukkan bahwa
+	determinan matriks berikut
 	<md> \det
 	  \left[\begin{array}{rrr}
 	  2 \amp 0 \amp -1 \\
 	  3 \amp 1 \amp 2 \\
 	  -2 \amp 4 \amp -3 \\
 	  \end{array}\right] = -36
-	</md>.  Remember that you can choose any row or column to
-	create the expansion, but the choice of a particular row or
-	column may simplify 
-	the computation.
+	</md>. Ingat bahwa Anda dapat memilih baris atau kolom mana pun untuk
+	membentuk ekspansi, tetapi pemilihan baris atau kolom tertentu dapat
+	menyederhanakan perhitungan.
 	</p></li>
 
-	<li><p> Use a cofactor expansion to find the determinant of
+	<li><p> Gunakan ekspansi kofaktor untuk menentukan determinan
 	<md>
 	  \left[\begin{array}{rrrr}
 	  -3 \amp 0 \amp 0 \amp 0 \\
@@ -1316,13 +1288,13 @@
 	  -1 \amp 4 \amp -4 \amp 0\\
 	  0 \amp 3 \amp 2 \amp 3 \\
 	  \end{array}\right]
-	</md>.  Explain how the cofactor expansion technique shows
-	that the determinant of a triangular matrix is equal to the
-	product of its diagonal entries.
+	</md>. Jelaskan bagaimana teknik ekspansi kofaktor menunjukkan bahwa
+	determinan matriks segitiga sama dengan hasil kali entri-entri
+	diagonalnya.
 	</p></li>
 
-	<li><p> Use a cofactor expansion to determine whether the
-	following vectors form a basis of <m>\real^3</m>:
+	<li><p> Gunakan ekspansi kofaktor untuk menentukan apakah
+	vektor-vektor berikut membentuk basis bagi <m>\real^3</m>:
 	<md>
 	  \threevec{2}{-1}{-2},
 	  \threevec{1}{-1}{2},
@@ -1330,9 +1302,9 @@
 	</md>.
 	</p></li>
 	
-	<li><p> Sage will compute the determinant of a matrix <c>A</c>
-	with the command <c>A.det()</c>.  Use Sage to find the
-	determinant of the matrix
+	<li><p> Sage akan menghitung determinan matriks <c>A</c> dengan
+	perintah <c>A.det()</c>. Gunakan Sage untuk menentukan determinan
+	matriks
 	<md>
 	  \left[\begin{array}{rrrr}
 	  2 \amp 1 \amp -2 \amp -3 \\
@@ -1354,8 +1326,8 @@
 
       <solution>
 	<p><ol marker="a.">
-	  <li><p> We will using a cofactor expanion along the first
-	  row so that
+	  <li><p> Kita menggunakan ekspansi kofaktor sepanjang baris pertama,
+	  sehingga
 	  <md>
 	    \begin{array}{rl}
 	    \det\left[\begin{array}{rrr}
@@ -1379,7 +1351,7 @@
 	  </md>
 	  </p></li>
 
-	  <li><p> Expanding along the first row gives
+	  <li><p> Ekspansi sepanjang baris pertama menghasilkan
 	  <md>
 	    \begin{array}{rl}
 	    \det
@@ -1389,7 +1361,7 @@
 	    -1 \amp 4 \amp -4 \amp 0\\
 	    0 \amp 3 \amp 2 \amp 3 \\
 	    \end{array}\right] \amp
-	    = 3\det
+	    = -3\det
 	    \left[\begin{array}{rrr}
 	    1 \amp 0  \amp 0 \\
 	    4 \amp -4 \amp 0\\
@@ -1407,15 +1379,15 @@
 	  </md>
 	  </p></li>
 
-	  <li><p> We form the matrix <m>A</m> whose columns are the
-	  three given vectors.  Expanding along either the second row or third
-	  column to take advantage of the zero in the <m>(2,3)</m>
-	  entry, we see that <m>\det(A) = 0</m>, which means that
-	  <m>A</m> is not invertible.  Therefore, the vectors do not
-	  form a basis for <m>\real^3</m>.
+	  <li><p> Kita membentuk matriks <m>A</m> yang kolom-kolomnya adalah
+	  ketiga vektor yang diberikan. Dengan melakukan ekspansi sepanjang
+	  baris kedua atau kolom ketiga untuk memanfaatkan nol pada entri
+	  <m>(2,3)</m>, kita melihat bahwa <m>\det(A) = 0</m>, yang berarti
+	  bahwa <m>A</m> tidak invertibel. Karena itu, vektor-vektor tersebut
+	  tidak membentuk basis bagi <m>\real^3</m>.
 	  </p></li>
 
-	  <li><p> Sage tells us that <m>\det(A) = 72</m>.
+	  <li><p> Sage menunjukkan bahwa <m>\det(A) = 72</m>.
 	  </p></li>
 	</ol></p>
       </solution>
@@ -1425,91 +1397,91 @@
   </subsection>
 
   <subsection>
-    <title> Summary </title>
+    <title> Ringkasan </title>
 
-    <p> In this section, we associated a numerical quantity, the
-    determinant, to a square matrix and showed how it tells us whether
-    the matrix is invertible.
+    <p> Dalam bagian ini, kita mengaitkan suatu besaran numerik, yaitu
+    determinan, dengan sebuah matriks persegi dan menunjukkan bagaimana
+    determinan memberi tahu kita apakah matriks tersebut invertibel.
 
     <ul>
-      <li><p> The determinant of a matrix has a geometric
-      interpretation.  In particular, when
-      <m>n=2</m>, the determinant is the signed area of
-      the parallelogram formed by the two columns of the matrix.
+      <li><p> Determinan suatu matriks memiliki interpretasi geometris.
+      Khususnya, ketika <m>n=2</m>, determinan merupakan luas bertanda
+      jajar genjang yang dibentuk oleh kedua kolom matriks.
       </p></li>
 
-      <li><p> The determinant satisfies many properties.  For instance, 
-      <m>\det(AB) = \det(A) \det(B)</m> and
-      the determinant of a triangular matrix is equal to the
-      product of its diagonal entries. </p></li>
+      <li><p> Determinan memenuhi banyak sifat. Sebagai contoh,
+      <m>\det(AB) = \det(A) \det(B)</m> dan
+      determinan matriks segitiga sama dengan hasil kali entri-entri
+      diagonalnya. </p></li>
 
-      <li><p> These properties helped us compute the determinant of a
-      matrix using row operations.  This also led to the important
-      observation that the determinant of a matrix is nonzero if and
-      only if the matrix is invertible. </p></li>
+      <li><p> Sifat-sifat ini membantu kita menghitung determinan matriks
+      dengan menggunakan operasi baris. Hal ini juga membawa kita pada
+      pengamatan penting bahwa determinan suatu matriks tidak nol jika
+      dan hanya jika matriks tersebut invertibel. </p></li>
 
-      <li><p> Finally, we learned how to compute the determinant of a
-      matrix using cofactor expansions, which will be
-      a valuable tool
-      for us in the next chapter. </p></li>
+      <li><p> Terakhir, kita mempelajari cara menghitung determinan
+      matriks dengan menggunakan ekspansi kofaktor, yang akan menjadi
+      alat berharga bagi kita dalam bab berikutnya. </p></li>
     </ul></p>
 
-    <p> We have seen three ways to compute the
-    determinant: by interpreting the determinant as a signed area or
-    volume; by applying appropriate row operations; and by using a
-    cofactor expansion.  It's worth spending a moment to think about
-    the relative merits of these approaches.
+    <p> Kita telah melihat tiga cara menghitung determinan: dengan
+    menafsirkan determinan sebagai luas atau volume bertanda; dengan
+    menerapkan operasi baris yang sesuai; dan dengan menggunakan ekspansi
+    kofaktor. Ada baiknya kita meluangkan waktu sejenak untuk memikirkan
+    keunggulan relatif masing-masing pendekatan ini.
     </p>
 
-    <p> The geometric definition of the determinant tells us that the
-    determinant is measuring a natural geometric quantity, an insight
-    that does not easily come through the other two approaches.  The
-    intuition we gain by thinking about the determinant geometrically
-    makes it seem reasonable that the determinant should be zero for
-    matrices that are not invertible: if the columns are linearly
-    dependent, the vectors cannot create a positive volume.
+    <p> Definisi geometris determinan menunjukkan bahwa determinan
+    mengukur suatu besaran geometris alami, suatu wawasan yang tidak
+    mudah diperoleh melalui dua pendekatan lainnya. Intuisi yang kita
+    peroleh dengan memikirkan determinan secara geometris membuatnya
+    masuk akal bahwa determinan harus nol bagi matriks yang tidak
+    invertibel: jika kolom-kolomnya bergantung linear, vektor-vektornya
+    tidak dapat membentuk volume positif.
     </p>
 
-    <p> Approaching the determinant through row operations provides an
-    effective means of computing the determinant.  In fact, this is
-    what most computer programs do behind the scenes when they
-    compute a determinant.  This approach is also a useful theoretical
-    tool for explaining why the determinant tells us whether a matrix
-    is invertible.
+    <p> Pendekatan terhadap determinan melalui operasi baris menyediakan
+    cara yang efektif untuk menghitung determinan. Pada kenyataannya,
+    inilah yang dilakukan kebanyakan program komputer di balik layar
+    ketika menghitung determinan. Pendekatan ini juga merupakan alat
+    teoretis yang berguna untuk menjelaskan mengapa determinan menunjukkan
+    apakah suatu matriks invertibel.
     </p>
 
-    <p> The cofactor expansion method will be useful to us in the next
-    chapter when we look at eigenvalues and eigenvectors.  It is not,
-    however, a practical way to compute a determinant.  To see why,
-    consider the fact that the determinant of a <m>2\times2</m>
-    matrix, written as <m>ad-bc</m>,
-    requires us to compute two terms, <m>ad</m> and <m>bc</m>.  To
-    compute the determinant of a <m>3\times3</m> matrix, we need to
-    compute three <m>2\times2</m> determinants, which involves
-    <m>3\cdot 2 = 6</m> terms.  For a <m>4\times4</m> matrix, we need
-    to compute four <m>3\times3</m> determinants, which produces
-    <m>4\cdot3\cdot2 = 24</m> terms.  Continuing in this way, we see
-    that the cofactor expansion of a <m>10\times10</m> matrix would
-    involve <m>10\cdot9\cdot8\ldots3\cdot2 = 10! = 3628800</m> terms.
+    <p> Metode ekspansi kofaktor akan berguna dalam bab berikutnya ketika
+    kita membahas nilai eigen dan vektor eigen. Namun, metode ini bukan
+    cara praktis untuk menghitung determinan. Untuk melihat alasannya,
+    perhatikan bahwa determinan matriks <m>2\times2</m>, yang dituliskan
+    sebagai <m>ad-bc</m>, mengharuskan kita menghitung dua suku,
+    <m>ad</m> dan <m>bc</m>. Untuk menghitung determinan matriks
+    <m>3\times3</m>, kita perlu menghitung tiga determinan
+    <m>2\times2</m>, yang melibatkan <m>3\cdot 2 = 6</m> suku. Untuk
+    matriks <m>4\times4</m>, kita perlu menghitung empat determinan
+    <m>3\times3</m>, yang menghasilkan <m>4\cdot3\cdot2 = 24</m> suku.
+    Dengan melanjutkan pola ini, kita melihat bahwa ekspansi kofaktor
+    matriks <m>10\times10</m> akan melibatkan
+    <m>10\cdot9\cdot8\ldots3\cdot2 = 10! = 3628800</m> suku.
     </p>
 
-    <p> By contrast, we have seen that the number of steps required to
-    perform Gaussian elimination on an <m>n\times n</m> matrix is
-    proportional to <m>n^3</m>.  When <m>n=10</m>, we have <m>n^3 =
-    1000</m>, which points to the fact that finding the determinant
-    using Gaussian elimination is considerably less work.
+    <p> Sebagai perbandingan, kita telah melihat bahwa banyaknya langkah
+    yang diperlukan untuk melakukan eliminasi Gauss pada matriks
+    <m>n\times n</m> sebanding dengan <m>n^3</m>. Ketika <m>n=10</m>,
+    kita memperoleh <m>n^3 =
+    1000</m>, yang menunjukkan bahwa menentukan
+    determinan dengan eliminasi Gauss memerlukan jauh lebih sedikit
+    perhitungan.
     </p>
 
     <exercise component="proteus-playground"
               label="ula-proteus-3-4-detfillin-v1">
       <title>
-        Finding determinants of products, inverses, and powers
+        Menentukan determinan hasil kali, invers, dan pangkat
       </title>
       <statement>
         <p>
-        Let <m>A</m> and <m>B</m> be <m>3\times 3</m> matrices. If
-        <m>\det(A)=5</m> and <m>\det(B)=-2</m>, find each of the
-        following. Enter your answer in decimal form.
+        Misalkan <m>A</m> dan <m>B</m> adalah matriks <m>3\times 3</m>.
+        Jika <m>\det(A)=5</m> dan <m>\det(B)=-2</m>, tentukan setiap
+        nilai berikut. Masukkan jawaban Anda dalam bentuk desimal.
         <ul>
           <li>
             <p><m>\det(2A)=</m>
@@ -1571,11 +1543,11 @@
     <exercise component="proteus-playground"
               label="ula-proteus-3-4-cofactor-fillin-v1">
       <title>
-        Evaluating a determinant with a cofactor expansion
+        Menghitung determinan dengan ekspansi kofaktor
       </title>
       <statement>
         <p>
-          We will compute the determinant of the matrix
+          Kita akan menghitung determinan matriks
           <m>
             A = \begin{bmatrix}
             2 \amp 3 \amp -1 \\
@@ -1583,9 +1555,9 @@
             5 \amp -2 \amp 2\\
             \end{bmatrix}
           </m>
-          using a cofactor expansion based on the second column.  Fill
-          in the blanks below giving the numerical value that appears
-          before each of the determinants.
+          dengan menggunakan ekspansi kofaktor berdasarkan kolom kedua.
+          Isilah bagian kosong di bawah dengan nilai numerik yang muncul
+          di depan setiap determinan.
         </p>
 
         <p>
@@ -1628,11 +1600,11 @@
 
    <exercise component="proteus-playground"
             label="ula-proteus-3-4-dets-triangular-matrices-v1">
-    <title>Determinants of triangular matrices</title>
+    <title>Determinan matriks segitiga</title>
       <statement>
         <p>
-          In each part below, find the determinant of the given matrix
-          using the first part of
+          Pada setiap bagian di bawah, tentukan determinan matriks yang
+          diberikan dengan menggunakan bagian pertama dari
           <xref ref="proposition-det-properties"/>.
           <ul>
             <li>
@@ -1689,25 +1661,25 @@
 
     <exercise component="proteus-playground"
               label="ula-proteus-3-4-det-row-operations-v1">
-      <title>The effect of row operations on the determinant</title>
+      <title>Pengaruh operasi baris terhadap determinan</title>
       <statement>
-        <p>Suppose we begin with a <m>3\times3</m> matrix <m>A</m> and
-        perform the following row operations:
+        <p>Misalkan kita mulai dengan matriks <m>3\times3</m> <m>A</m>
+        dan melakukan operasi baris berikut:
         <ul>
           <li>
-            <p>Interchange rows two and three of <m>A</m> to obtain
+            <p>Pertukarkan baris kedua dan ketiga <m>A</m> untuk memperoleh
             <m>A_1</m>.</p>
           </li>
           <li>
-            <p>Add 3 times row one to row two of <m>A_1</m> to
-            obtain <m>A_2</m>.</p>
+            <p>Tambahkan 3 kali baris pertama ke baris kedua <m>A_1</m>
+            untuk memperoleh <m>A_2</m>.</p>
           </li>
           <li>
-            <p>Multiply row two of <m>A_2</m> by <m>1/2</m> to obtain
+            <p>Kalikan baris kedua <m>A_2</m> dengan <m>1/2</m> untuk memperoleh
             <m>A_3</m>.</p>
           </li>
           <li>
-            <p>Add row two to row three of <m>A_3</m> to obtain
+            <p>Tambahkan baris kedua ke baris ketiga <m>A_3</m> untuk memperoleh
             <m>U=\begin{bmatrix}
             2 \amp 1 \amp -3 \\
             0 \amp -1 \amp 2 \\
@@ -1717,7 +1689,7 @@
         </ul>
         </p>
 
-        <p>Work backwards to find <m>\det(A)</m>:
+        <p>Kerjakan secara mundur untuk menentukan <m>\det(A)</m>:
         <ul>
           <li>
             <p><m>\det(U)=</m> <fillin answer="-8" width="3" mode="math"/></p>
@@ -1745,8 +1717,8 @@
           <test>
             <strcmp>.*</strcmp>
             <feedback>
-              <p>What is a simple way to find the determinant of a
-              triangular matrix?</p>
+              <p>Apa cara sederhana untuk menentukan determinan matriks
+              segitiga?</p>
             </feedback>
           </test>
         </evaluate>
@@ -1757,8 +1729,8 @@
           <test>
             <strcmp>.*</strcmp>
             <feedback>
-              <p>What is the effect of a row replacement operation on
-              the determinant?</p>
+              <p>Apa pengaruh operasi penggantian baris terhadap
+              determinan?</p>
             </feedback>
           </test>
         </evaluate>
@@ -1769,8 +1741,7 @@
           <test>
             <strcmp>.*</strcmp>
             <feedback>
-              <p>What is the effect of a scaling operation on the
-              determinant?</p>
+              <p>Apa pengaruh operasi penskalaan terhadap determinan?</p>
             </feedback>
           </test>
         </evaluate>
@@ -1781,8 +1752,8 @@
           <test>
             <strcmp>.*</strcmp>
             <feedback>
-              <p>What is the effect of a row replacement operation on the
-              determinant?</p>
+              <p>Apa pengaruh operasi penggantian baris terhadap
+              determinan?</p>
             </feedback>
           </test>
         </evaluate>
@@ -1793,8 +1764,7 @@
           <test>
             <strcmp>.*</strcmp>
             <feedback>
-              <p>What is the effect of an interchange operation on the
-              determinant?</p>
+              <p>Apa pengaruh operasi pertukaran terhadap determinan?</p>
             </feedback>
           </test>
         </evaluate>
@@ -1803,16 +1773,17 @@
 
     <exercise component="proteus-playground"
               label="ula-proteus-3-4-det-parsons-v1">
-      <title>Evaluate a determinant</title>
+      <title>Menghitung determinan</title>
 
       <statement>
-        <p>We will find the determinant of the matrix
+        <p>Kita akan menentukan determinan matriks
         <m>A=\begin{bmatrix}
         0 \amp 2 \amp -3 \\
         3 \amp -1 \amp 1 \\
         1 \amp -2 \amp 4 \\
-        \end{bmatrix}</m> using a cofactor expansion along the third
-        column.  Drag the blocks below into the correct order to do.</p>
+        \end{bmatrix}</m> dengan menggunakan ekspansi kofaktor sepanjang
+        kolom ketiga. Seret blok-blok di bawah ke urutan yang benar untuk
+        melakukan perhitungan tersebut.</p>
       </statement>
 
       <blocks>
@@ -1903,11 +1874,11 @@
 
     <exercise component="proteus-playground"
               label="ula-proteus-3-4-linear-combinations2-v1">
-      <title>Explaining an incorrect computation of a determinant</title>
+      <title>Menjelaskan perhitungan determinan yang keliru</title>
       <statement>
-        <p>Suppose that a student incorrectly uses the first part of
+        <p>Misalkan seorang mahasiswa secara keliru menggunakan bagian pertama dari
         <xref ref="proposition-det-properties"/>
-           To conclude that
+           untuk menyimpulkan bahwa
            <md>
             \det \begin{bmatrix}
 	    1 \amp -2 \amp -6  \\
@@ -1915,8 +1886,8 @@
 	    0 \amp -8 \amp -2  \\
 	    \end{bmatrix} = 1\cdot 3 \cdot (-2)=-6.
            </md>
-           Explain why this is an incorrect use of the proposition.
-           Also, give the correct determinant of the matrix.
+           Jelaskan mengapa ini merupakan penggunaan proposisi yang keliru.
+           Berikan juga determinan matriks yang benar.
         </p>
         </statement>
       <response/>
@@ -1924,17 +1895,17 @@
 
     <exercise component="proteus-playground"
               label="ula-proteus-3-4-detfalse-v1">
-      <title>Disproving determinant statements</title>
+      <title>Menyangkal pernyataan tentang determinan</title>
       <introduction>
         <p>
-        Show that the following properties are not true in general by
-        finding examples where the equation is false.
+        Tunjukkan bahwa sifat-sifat berikut tidak berlaku secara umum
+        dengan menemukan contoh yang membuat persamaan tersebut salah.
         </p>
       </introduction>
       <task label="ula-proteus-3-4-detfalse-scalar">
         <statement>
-          <p>Find a <m>2 \times 2</m> matrix <m>A</m> that
-          demonstrates that the following equality is not always true.
+          <p>Temukan matriks <m>2 \times 2</m> <m>A</m> yang menunjukkan
+          bahwa persamaan berikut tidak selalu benar.
           <md>\det(4A)=4\det(A)</md>.
           </p>
         </statement>
@@ -1942,17 +1913,16 @@
       </task>
       <task label="ula-proteus-3-4-scalarconj">
         <statement>
-        <p>Let <m>A</m> be a <m>2\times 2</m> matrix. Write a
-        conjecture for how <m>\det(4A)</m> relates to
+        <p>Misalkan <m>A</m> adalah matriks <m>2\times 2</m>. Tuliskan
+        dugaan mengenai hubungan <m>\det(4A)</m> dengan
         <m>4\det(A)</m>.</p>
         </statement>
         <response />
       </task>
       <task label="ula-proteus-3-4-detfalse-sum">
         <statement>
-          <p>Find <m>2 \times 2</m> matrices <m>A</m> and <m>B</m>
-          that demonstrate that the following equality is not always
-          true.
+          <p>Temukan matriks <m>2 \times 2</m> <m>A</m> dan <m>B</m>
+          yang menunjukkan bahwa persamaan berikut tidak selalu benar.
           <md>\det(A+B)=\det(A)+\det(B)</md></p>
         </statement>
         <response />
@@ -1962,52 +1932,52 @@
     <exercise component="proteus-playground"
               label="ula-proteus-3-4-invertible-nonzero-det-v1">
       <title>
-        Proving that an invertible matrix has nonzero
-        determinant
+        Membuktikan bahwa matriks invertibel memiliki determinan tak nol
       </title>
       <statement>
         <p>
-          Organize the steps given below to show that, if <m>A</m>
-          is an invertible <m>n\times n</m> matrix, then
-          <m>\det(A)\neq 0</m>. Not every step given will be used.
+          Susun langkah-langkah yang diberikan di bawah untuk menunjukkan
+          bahwa jika <m>A</m> adalah matriks <m>n\times n</m> yang
+          invertibel, maka <m>\det(A)\neq 0</m>. Tidak semua langkah yang
+          diberikan akan digunakan.
         </p>
       </statement>
 
       <blocks>
         <block>
-          <p>Suppose that <m>A</m> is an invertible <m>n\times n</m>
-          matrix.</p>
+          <p>Misalkan <m>A</m> adalah matriks <m>n\times n</m> yang
+          invertibel.</p>
         </block>
         <block>
-          <p>Then <m>A^{-1}</m> exists, and <m>A A^{-1} = I_n</m>.</p>
+          <p>Maka <m>A^{-1}</m> ada dan <m>A A^{-1} = I_n</m>.</p>
         </block>
         <block>
-          <p>Therefore  <m>\det(A A^{-1}) = \det(I_n)</m>.</p>
+          <p>Oleh karena itu, <m>\det(A A^{-1}) = \det(I_n)</m>.</p>
         </block>
         <block>
           <p><xref ref="proposition-det-properties"/>
-           implies that <m>\det(A A^{-1}) =\det(A)\det(A^{-1})</m> and
+           menyiratkan bahwa <m>\det(A A^{-1}) =\det(A)\det(A^{-1})</m> dan
            <m>\det(I_n)=1</m>. </p>
         </block>
         <block>
-          <p>Therefore  <m>\det(A)\det(A^{-1}) = 1</m>. </p>
+          <p>Oleh karena itu, <m>\det(A)\det(A^{-1}) = 1</m>. </p>
         </block>
         <block>
           <p>
-            This shows that <m>\det(A)\neq 0</m>. </p>
+            Hal ini menunjukkan bahwa <m>\det(A)\neq 0</m>. </p>
         </block>
         <block correct="no">
-          <p>Suppose <m>\det(A) \neq 0</m>.</p>
+          <p>Misalkan <m>\det(A) \neq 0</m>.</p>
         </block>
         <block correct="no">
-          <p>Since <m>\det(I_n)=1</m>, we conclude that
+          <p>Karena <m>\det(I_n)=1</m>, kita menyimpulkan bahwa
           <m>\det(A) = 1</m>.</p>
         </block>
       </blocks>
       <hint>
         <p>
-          Make sure each step follows directly from the previous
-          one. There are two blocks that won’t be used.
+          Pastikan setiap langkah mengikuti secara langsung dari langkah
+          sebelumnya. Terdapat dua blok yang tidak akan digunakan.
         </p>
       </hint>
     </exercise>
@@ -2015,68 +1985,68 @@
     <exercise component="proteus-playground"
               label="ula-proteus-3-4-nonzero-det-implies-invertible-v1">
       <title>
-        Proving that a matrix with nonzero determinant is
-        invertible
+        Membuktikan bahwa matriks dengan determinan tak nol bersifat invertibel
       </title>
       <statement>
         <p>
-          Organize the steps given below to show that, if <m>A</m> is
-          an <m>n\times n</m> matrix with <m>\det(A)\neq 0</m>, then
-          <m>A</m> is invertible.  Not every step given will be used.
+          Susun langkah-langkah yang diberikan di bawah untuk menunjukkan
+          bahwa jika <m>A</m> adalah matriks <m>n\times n</m> dengan
+          <m>\det(A)\neq 0</m>, maka <m>A</m> invertibel. Tidak semua
+          langkah yang diberikan akan digunakan.
         </p>
         <p>
-          The reduced row echelon form of <m>A</m> will be denoted by
+          Bentuk eselon baris tereduksi dari <m>A</m> dinotasikan dengan
           <m>A'</m>.
         </p>
       </statement>
 
       <blocks>
         <block>
-          <p>Suppose that <m>A</m> is an <m>n\times n</m>
-            matrix with <m>\det(A)\neq 0</m>. </p>
+          <p>Misalkan <m>A</m> adalah matriks <m>n\times n</m>
+            dengan <m>\det(A)\neq 0</m>. </p>
         </block>
         <block>
-          <p>There is a sequence of row operations that will convert
-          <m>A</m> to its reduced row echelon form <m>A'</m>.  By
-          <xref ref="proposition-det-row-operations"/>, applying any row
-          operation to a matrix changes the determinant of the matrix
-          only by multiplying by a nonzero real number. Therefore,
-          <m>k\det(A) = \det(A') </m> for some nonzero
-          real number <m>k</m>. </p>
+          <p>Terdapat serangkaian operasi baris yang mengubah <m>A</m>
+          menjadi bentuk eselon baris tereduksinya <m>A'</m>. Menurut
+          <xref ref="proposition-det-row-operations"/>, penerapan operasi
+          baris apa pun pada suatu matriks hanya mengubah determinannya
+          dengan mengalikannya dengan bilangan real tak nol. Oleh karena
+          itu, <m>k\det(A) = \det(A') </m> untuk suatu bilangan real tak
+          nol <m>k</m>. </p>
         </block>
         <block>
           <p>
-            Since <m>\det(A)</m> and <m>k</m> are nonzero and
-            <m>k\det(A) = \det(A') </m>, we conclude that
+            Karena <m>\det(A)</m> dan <m>k</m> tak nol serta
+            <m>k\det(A) = \det(A') </m>, kita menyimpulkan bahwa
             <m>\det(A')\neq 0</m>. </p>
         </block>
         <block>
           <p>
-            An <m>n\times n</m> reduced row echelon form <m>B</m> that
-            is not equal to <m>I_n</m> must have an entire row of
-            zeros, and therefore, <m>\det(B) = 0</m>.  The fact that
-            <m>\det(A')\neq 0</m> now shows that
-            <m>A=I_n</m>.</p>
+            Bentuk eselon baris tereduksi <m>n\times n</m> <m>B</m> yang
+            tidak sama dengan <m>I_n</m> harus memiliki satu baris nol
+            seluruhnya, sehingga <m>\det(B) = 0</m>. Fakta bahwa
+            <m>\det(A')\neq 0</m> kini menunjukkan bahwa
+            <m>A'=I_n</m>.</p>
         </block>
         <block>
           <p>
-            Since <m>A'=I_n</m>, we have shown that
-            <m>A</m> is invertible by
+            Karena <m>A'=I_n</m>, kita telah menunjukkan bahwa
+            <m>A</m> invertibel menurut
             <xref ref="proposition-invertible-rref"/>.
           </p>
         </block>
         <block correct="no">
-          <p>Suppose <m>A</m> is invertible.</p>
+          <p>Misalkan <m>A</m> invertibel.</p>
         </block>
         <block correct="no">
           <p><xref ref="prop-det-inverse-reciprocal"/>
-            implies that <m>\det(A^{-1}) = 1/\det(A)</m>.</p>
+            menyiratkan bahwa <m>\det(A^{-1}) = 1/\det(A)</m>.</p>
         </block>
       </blocks>
       <hint>
         <p>
-          Make sure each step follows directly from the previous
-          one. There are two blocks that won’t be used.
+          Pastikan setiap langkah mengikuti secara langsung dari langkah
+          sebelumnya. Terdapat dua blok yang tidak akan digunakan.
         </p>
       </hint>
     </exercise>

@@ -18,5 +18,6 @@
     </repeat>
   </coordinates>
 
-  <annotations text="The numerical values of the luminance of each pixel in the  the eight by eight block are given.  Values range from roughly 130 to 180"/>
+  <annotations text="Nilai numerik luminans setiap piksel dalam blok berukuran delapan kali delapan ditampilkan. Nilainya berkisar dari sekitar 130 hingga 180."/>
 </diagram>
+

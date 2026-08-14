@@ -43,13 +43,13 @@
   <rectangle lower-left="(0,0)" dimensions="(bbox[2],bbox[3])"
              stroke="black"/>
 
-  <annotations text="The span of these two three dimensional vectors is a plane">
+  <annotations text="Rentang linear kedua vektor berdimensi tiga ini merupakan sebuah bidang">
     <annotation ref="v1"
-                text="The vector v one"/>
+                text="Vektor v satu"/>
     <annotation ref="v2"
-                text="The vector v two"/>
+                text="Vektor v dua"/>
     <annotation ref="plane"
-                text="The span of v one and v two is this plane">
+                text="Bidang ini merupakan rentang linear v satu dan v dua">
       <annotation ref="grid"/>
     </annotation>
   </annotations>

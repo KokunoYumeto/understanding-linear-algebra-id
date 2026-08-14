@@ -31,45 +31,45 @@
     </network>
   </coordinates>
 
-  <annotations text="The same internet as before with a box drawn around pages five, six,, seven, and eight">
+  <annotations text="Jejaring internet yang sama seperti sebelumnya, dengan kotak mengelilingi halaman lima, enam, tujuh, dan delapan">
     <annotation ref="box"
-                text="Four pages are contained in this box.  There are links going into the box but none coming out"/>
+                text="Kotak ini memuat empat halaman. Terdapat tautan yang masuk ke dalam kotak, tetapi tidak ada yang keluar"/>
     <annotation ref="node-1"
-                text="The first page links to pages two and three">
+                text="Halaman satu menaut ke halaman dua dan tiga">
       <annotation ref="edge-1-2"/>
       <annotation ref="edge-1-3"/>
     </annotation>
     <annotation ref="node-2"
-                text="The second page links to page four">
+                text="Halaman dua menaut ke halaman empat">
       <annotation ref="edge-2-4"/>
     </annotation>
     <annotation ref="node-3"
-                text="The third page links to pages two and five">
+                text="Halaman tiga menaut ke halaman dua dan lima">
       <annotation ref="edge-3-2"/>
       <annotation ref="edge-3-5"/>
     </annotation>
     <annotation ref="node-4"
-                text="The fourth page links to pages two and six">
+                text="Halaman empat menaut ke halaman dua dan enam">
       <annotation ref="edge-4-2"/>
       <annotation ref="edge-4-6"/>
     </annotation>
     <annotation ref="node-5"
-                text="The fifth page links to pages six, seven and eight">
+                text="Halaman lima menaut ke halaman enam, tujuh, dan delapan">
       <annotation ref="edge-5-6"/>
       <annotation ref="edge-5-7"/>
       <annotation ref="edge-5-8"/>
     </annotation>
     <annotation ref="node-6"
-                text="The sixth page links to page eight">
+                text="Halaman enam menaut ke halaman delapan">
       <annotation ref="edge-6-8"/>
     </annotation>
     <annotation ref="node-7"
-                text="The seventh page links to pages one, five and eight">
+                text="Halaman tujuh menaut ke halaman lima dan delapan">
       <annotation ref="edge-7-5"/>
       <annotation ref="edge-7-8"/>
     </annotation>
     <annotation ref="node-8"
-                text="The eighth page links to pages six and seven">
+                text="Halaman delapan menaut ke halaman enam dan tujuh">
       <annotation ref="edge-8-6"/>
       <annotation ref="edge-8-7"/>
     </annotation>

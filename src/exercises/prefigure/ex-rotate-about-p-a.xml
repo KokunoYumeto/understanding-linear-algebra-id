@@ -6,8 +6,8 @@
     <point at="p" p="(1,2)" fill="gray" size="2"/>
   </coordinates>
 
-  <annotations text="We will rotate this vector v about the point p where it is based using a sequence of matrix transformations">
-    <annotation ref="p" text="The point p"/>
-    <annotation ref="v" text="The vector v has its tail at the point p"/>
+  <annotations text="Pada bidang koordinat, vektor v sama dengan dua dua bertitik pangkal di p sama dengan satu dua; vektor akan dirotasikan terhadap p melalui serangkaian transformasi matriks">
+    <annotation ref="p" text="Titik p sama dengan satu dua"/>
+    <annotation ref="v" text="Vektor v sama dengan dua dua, dengan pangkal di p dan ujung di tiga empat"/>
   </annotations>
 </diagram>

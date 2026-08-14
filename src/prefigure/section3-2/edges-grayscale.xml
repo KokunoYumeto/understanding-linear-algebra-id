@@ -11,23 +11,23 @@
     <point at="p6" p="(6,200)" fill="#c8c8c8"/>
   </coordinates>
 
-  <annotations text="A graphical representation of the grayscale value of six pixels">
+  <annotations text="Representasi grafis nilai skala abu-abu enam piksel">
     <annotation ref="axes"
-                text="The horizontal coordinate represents the pixesl and the vertical coordinate represents the grayscale value of that pixel"/>
+                text="Koordinat horizontal merepresentasikan piksel dan koordinat vertikal merepresentasikan nilai skala abu-abu piksel tersebut"/>
     <annotation ref="group"
-                text="The grayscale values of the six pixels">
+                text="Nilai skala abu-abu keenam piksel">
       <annotation ref="p1"
-                  text="The grayscale value of the first pixel is 25"/>
+                  text="Nilai skala abu-abu piksel pertama adalah 25"/>
       <annotation ref="p2"
-                  text="The grayscale value of the second pixel is 34"/>
+                  text="Nilai skala abu-abu piksel kedua adalah 34"/>
       <annotation ref="p3"
-                  text="The grayscale value of the third pixel is 30"/>
+                  text="Nilai skala abu-abu piksel ketiga adalah 30"/>
       <annotation ref="p4"
-                  text="The grayscale value of the fourth pixel is 45"/>
+                  text="Nilai skala abu-abu piksel keempat adalah 45"/>
       <annotation ref="p5"
-                  text="The grayscale value of the fifth pixel is 190"/>
+                  text="Nilai skala abu-abu piksel kelima adalah 190"/>
       <annotation ref="p6"
-                  text="The grayscale value of the sixth pixel is 200"/>
+                  text="Nilai skala abu-abu piksel keenam adalah 200"/>
     </annotation>
   </annotations>
                

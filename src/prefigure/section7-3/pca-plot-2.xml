@@ -5,7 +5,7 @@
                spacings="((-500,100,500),(-300,100,300))"
                annotate="no"/>
   </coordinates>
-  <annotations text="A coordinate grid and axes.  The horizontal coordinate runs from negative 500 to 500, and the vertical coordinate runs from negative 300 to 300">
+  <annotations text="Kisi dan sumbu koordinat. Koordinat horizontal membentang dari negatif lima ratus hingga lima ratus, dan koordinat vertikal dari negatif tiga ratus hingga tiga ratus">
     <annotation ref="axes"/>
   </annotations>
 </diagram>

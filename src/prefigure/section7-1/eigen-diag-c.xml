@@ -12,10 +12,10 @@
     <axes at="axes"/>
   </coordinates>
 
-  <annotations text="Multiplying by D stretches horizontally by a factor of 3 and flips in the horizontal axis">
-    <annotation ref="axes" text="The standard set of axes"/>
-    <annotation ref="grid" text="The transformed coordinate grid"/>
+  <annotations text="Perkalian dengan D meregangkan secara horizontal dengan faktor tiga dan mencerminkan terhadap sumbu horizontal">
+    <annotation ref="axes" text="Sepasang sumbu koordinat baku"/>
+    <annotation ref="grid" text="Kisi koordinat yang telah ditransformasikan"/>
     <annotation ref="square"
-                text="The unit square has been transformed into a rectangle of width three and height one"/>
+                text="Persegi satuan telah ditransformasikan menjadi persegi panjang dengan lebar tiga dan tinggi satu"/>
   </annotations>
 </diagram>

@@ -5,7 +5,7 @@
     <vector at="v" v="(2,2)" stroke="blue"/>
   </coordinates>
 
-  <annotations text="We will first translate the vector so that it's tail is at the origin.">
-    <annotation ref="v" text="The translated vector"/>
+  <annotations text="Vektor v sama dengan dua dua telah ditranslasikan sehingga pangkalnya berada di titik asal dan ujungnya di dua dua">
+    <annotation ref="v" text="Vektor hasil translasi dari titik asal ke titik dua dua"/>
   </annotations>
 </diagram>

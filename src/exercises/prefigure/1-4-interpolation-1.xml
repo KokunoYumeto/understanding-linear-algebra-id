@@ -1,5 +1,5 @@
 <diagram xmlns="https://prefigure.org"
-         dimensions="(250,250)" margins="5">
+         dimensions="(250,250)" margins="7">
   <definition>f(x)=2 + (17/3)*x - 6*x**2 + (4/3)*x**3</definition>
   <coordinates bbox="(-1,-1,4,4)">
     <grid at="grid" spacings="((-1,1,4),(-1,1,4))"/>
@@ -11,20 +11,20 @@
     <point at="point-4" p="(3,1)" fill="blue"/>
   </coordinates>
 
-  <annotations text="Four points in the coordinate plane and the graph of the cubic polynomial that passes through them.">
+  <annotations text="Empat titik pada bidang koordinat dan grafik polinom kubik yang melalui titik-titik tersebut.">
     <annotation ref="grid-axes"
-                text="A coordinate grid and set of axes">
+                text="Sebuah kisi koordinat dan sepasang sumbu">
       <annotation ref="grid"/>
       <annotation ref="axes"/>
     </annotation>
     <annotation ref="points"
-                text="Four points in the plane">
+                text="Empat titik pada bidang">
       <annotation ref="point-1"/>
       <annotation ref="point-2"/>
       <annotation ref="point-3"/>
       <annotation ref="point-4"/>
     </annotation>
     <annotation ref="graph"
-                text="The graph of the cubic polynomial that pass through all four points."/>
+                text="Grafik polinom kubik yang melalui keempat titik."/>
   </annotations>
 </diagram>
