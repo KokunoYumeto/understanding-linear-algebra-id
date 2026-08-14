@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-quad-variance-data-figure" speech2="Himpunan data dua dimensi dengan tiga titik">
       <grouped>pf-quad-variance-data-figure</grouped>
@@ -12,7 +12,7 @@
         <active>pf-quad-variance-data-data</active>
       </components>
     </annotation>
-    <annotation id="pf-quad-variance-data-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="pf-quad-variance-data-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>pf-quad-variance-data-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -27,14 +27,14 @@
         <grouped>pf-quad-variance-data-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-quad-variance-data-grid" speech2="The coordinate grid">
+    <annotation id="pf-quad-variance-data-grid" speech2="Kisi koordinat">
       <active>pf-quad-variance-data-grid</active>
       <position>1</position>
       <parents>
         <grouped>pf-quad-variance-data-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-quad-variance-data-axes" speech2="The coordinate axes">
+    <annotation id="pf-quad-variance-data-axes" speech2="Sepasang sumbu koordinat">
       <active>pf-quad-variance-data-axes</active>
       <position>2</position>
       <parents>

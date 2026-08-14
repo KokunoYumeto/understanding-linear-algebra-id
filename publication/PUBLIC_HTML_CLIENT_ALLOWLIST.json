@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "classification": "public-browser-client-identifier",
+  "relative_path": "_static/717.4170ab50625a6753.js",
+  "raw_file_sha256": "cac2d40d91a7a5015e65935397e754f19bcfbdd6d4cb6fe40d5e53e8df3e0953",
+  "final_file_sha256": "24d7bb2739c098c6ad16b18f8fa6adc89d99ab4f62da9d297f1e5ea959cae2ec",
+  "assignment_occurrences": 1,
+  "assignment_match_sha256": "a3752186522e8b76104bfa7cebeab9fb204a1b6f66d36cd247386cf186779aee",
+  "value_length": 32,
+  "value_sha256": "5fd73f00d919cd57f962d0d09726420b10b1639a1ecf308b69b72ea4dfe7a8f6",
+  "rationale": "Runestone ships this identifier in browser-side Jobe client code. It is not a project-owner credential. Public admission is limited to one exact assignment in one exact generated file; the literal value is intentionally absent from this receipt.",
+  "release_rule": "Any changed file hash, match hash, value hash, path, length, or occurrence count fails closed and requires a new exact review."
+}

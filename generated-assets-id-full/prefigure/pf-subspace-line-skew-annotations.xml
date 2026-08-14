@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-subspace-line-skew-figure" speech2="Garis yang melalui titik dengan koordinat x sama dengan nol dan y sama dengan satu serta titik dengan koordinat x sama dengan dua dan y sama dengan dua">
       <grouped>pf-subspace-line-skew-figure</grouped>
@@ -12,7 +12,7 @@
         <active>pf-subspace-line-skew-line</active>
       </components>
     </annotation>
-    <annotation id="pf-subspace-line-skew-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="pf-subspace-line-skew-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>pf-subspace-line-skew-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -27,14 +27,14 @@
         <grouped>pf-subspace-line-skew-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-subspace-line-skew-grid" speech2="The coordinate grid">
+    <annotation id="pf-subspace-line-skew-grid" speech2="Kisi koordinat">
       <active>pf-subspace-line-skew-grid</active>
       <position>1</position>
       <parents>
         <grouped>pf-subspace-line-skew-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-subspace-line-skew-axes" speech2="The coordinate axes">
+    <annotation id="pf-subspace-line-skew-axes" speech2="Sepasang sumbu koordinat">
       <active>pf-subspace-line-skew-axes</active>
       <position>2</position>
       <parents>

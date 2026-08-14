@@ -130,8 +130,9 @@
     <xsl:text>boxrule=0pt,borderline west={3pt}{0pt}{ActivityBar}, &#xa;</xsl:text>
     <!-- PreTeXt already supplies terminal title punctuation.  Do not add a
          second period, and do not begin a breakable activity unless at least
-         eight body lines fit on the current page. -->
-    <xsl:text>runintitlestyle, blockspacingstyle, after title={\space}, lines before break=8, &#xa;</xsl:text>
+         five body lines fit on the current page.  This preserves a useful
+         activity opening without marooning the enclosing subsection title. -->
+    <xsl:text>runintitlestyle, blockspacingstyle, after title={\space}, lines before break=5, &#xa;</xsl:text>
     <xsl:text>colback=white,&#xa;</xsl:text>
     <xsl:text>coltitle=black,</xsl:text>
 </xsl:template>

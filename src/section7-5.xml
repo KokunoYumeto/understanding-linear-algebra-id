@@ -199,7 +199,7 @@
     <sage>
       <input>
 A = matrix(RDF, 3, 2, [1,0,-1,1,1,1])
-U, Sigma, V = A.SVD()	  
+U, Sigma, V = A.SVD()
 print(U)
 print('---------')
 print(Sigma)
@@ -565,7 +565,7 @@ print(V)
 	<sage>
 	  <input>
 h = 1/2
-U = matrix(4,4,[h,h,h,h,  h,h,-h,-h,  h,-h,h,-h,  h,-h,-h,h])	    
+U = matrix(4,4,[h,h,h,h,  h,h,-h,-h,  h,-h,h,-h,  h,-h,-h,h])
 V = matrix(4,4,[h,h,h,h,  h,-h,-h,h,  -h,-h,h,h,  -h,h,-h,h])
 Sigma = diagonal_matrix([500, 100, 20, 4])
 	  </input>
@@ -945,7 +945,11 @@ Sigma = diagonal_matrix([500, 100, 20, 4])
         </p>
 	<sage>
 	  <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/pca_iris.py', globals())
+from urllib.request import urlopen
+module_source = urlopen('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/pca_iris.py').read().decode('utf-8')
+mutable_ref = '/ula_modules/' + 'master/'
+assert module_source.count(mutable_ref) == 1
+exec(module_source.replace(mutable_ref, '/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/'), globals())
 df.T
 
 	  </input>
@@ -1023,7 +1027,7 @@ df.T
 		<input>
 # Form the SVD of A and use it to form Gamma2
 
-		    
+
 Gamma2 = 
 
 # The following will plot the projected demeaned data points
@@ -1178,7 +1182,11 @@ data = Gamma2.columns()
         </p>
 	<sage>
 	  <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/svd_compress.py', globals())
+from urllib.request import urlopen
+module_source = urlopen('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/svd_compress.py').read().decode('utf-8')
+mutable_ref = '/ula_modules/' + 'master/'
+assert module_source.count(mutable_ref) == 4
+exec(module_source.replace(mutable_ref, '/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/'), globals())
 print(A)
 
 
@@ -1333,7 +1341,7 @@ display_image(approximate(A, k))
               </p>
 	      <sage>
 		<input>
-A = matrix(RDF, noise.values)		    
+A = matrix(RDF, noise.values)
 display_matrix(A)		
 		</input>
 	      </sage>
@@ -1609,7 +1617,11 @@ display_matrix(approximate(A, k))
 	</p>
 	<sage>
 	  <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/svd_supreme.py', globals())
+from urllib.request import urlopen
+module_source = urlopen('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/svd_supreme.py').read().decode('utf-8')
+mutable_ref = '/ula_modules/' + 'master/'
+assert module_source.count(mutable_ref) == 3
+exec(module_source.replace(mutable_ref, '/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/'), globals())
 A = matrix(RDF, cases.values)
 cases
 

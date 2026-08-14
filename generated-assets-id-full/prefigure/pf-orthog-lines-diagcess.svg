@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="pf-orthog-lines-figure" viewBox="0 0 260 260">
+<svg xmlns="http://www.w3.org/2000/svg" id="pf-orthog-lines-figure" viewBox="0 0 260 260" lang="id-ID" xml:lang="id-ID">
   <defs>
     <clipPath id="pf-orthog-lines-__clipPath-0">
       <rect x="5.0" y="5.0" width="250.0" height="250.0"/>
@@ -40,7 +40,7 @@
             <g data-mml-node="math">
               <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold v">
+                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="v tebal">
                     <use data-c="1D42F" xlink:href="#pf-orthog-lines-MJX-2-TEX-B-1D42F"/>
                   </g>
                 </g>
@@ -60,7 +60,7 @@
         </defs>
         <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
           <g data-mml-node="math">
-            <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-speech="upper L">
+            <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-speech="L kapital">
               <use data-c="1D43F" xlink:href="#pf-orthog-lines-MJX-3-TEX-I-1D43F"/>
             </g>
           </g>
@@ -77,11 +77,11 @@
         </defs>
         <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
           <g data-mml-node="math">
-            <g data-mml-node="msup" data-semantic-type="superscript" data-semantic-role="latinletter" data-semantic-id="2" data-semantic-children="0,1" data-semantic-speech="upper L Superscript up tack">
-              <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-parent="2" data-semantic-speech="upper L" data-semantic-prefix="Base">
+            <g data-mml-node="msup" data-semantic-type="superscript" data-semantic-role="latinletter" data-semantic-id="2" data-semantic-children="0,1" data-semantic-speech="L kapital pangkat tegak lurus">
+              <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-parent="2" data-semantic-speech="L kapital" data-semantic-prefix="Basis">
                 <use data-c="1D43F" xlink:href="#pf-orthog-lines-MJX-4-TEX-I-1D43F"/>
               </g>
-              <g data-mml-node="mo" transform="translate(714,363) scale(0.707)" data-semantic-type="operator" data-semantic-role="addition" data-semantic-id="1" data-semantic-parent="2" data-semantic-speech="up tack" data-semantic-prefix="Exponent">
+              <g data-mml-node="mo" transform="translate(714,363) scale(0.707)" data-semantic-type="operator" data-semantic-role="addition" data-semantic-id="1" data-semantic-parent="2" data-semantic-speech="tegak lurus" data-semantic-prefix="Eksponen">
                 <use data-c="22A5" xlink:href="#pf-orthog-lines-MJX-4-TEX-N-22A5"/>
               </g>
             </g>

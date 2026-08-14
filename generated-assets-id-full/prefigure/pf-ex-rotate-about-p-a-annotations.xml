@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-ex-rotate-about-p-a-figure" speech2="Pada bidang koordinat, vektor v sama dengan dua dua bertitik pangkal di p sama dengan satu dua; vektor akan dirotasikan terhadap p melalui serangkaian transformasi matriks">
       <grouped>pf-ex-rotate-about-p-a-figure</grouped>
@@ -14,7 +14,7 @@
         <active>pf-ex-rotate-about-p-a-v</active>
       </components>
     </annotation>
-    <annotation id="pf-ex-rotate-about-p-a-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="pf-ex-rotate-about-p-a-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>pf-ex-rotate-about-p-a-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -29,14 +29,14 @@
         <grouped>pf-ex-rotate-about-p-a-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-ex-rotate-about-p-a-grid" speech2="The coordinate grid">
+    <annotation id="pf-ex-rotate-about-p-a-grid" speech2="Kisi koordinat">
       <active>pf-ex-rotate-about-p-a-grid</active>
       <position>1</position>
       <parents>
         <grouped>pf-ex-rotate-about-p-a-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-ex-rotate-about-p-a-axes" speech2="The coordinate axes">
+    <annotation id="pf-ex-rotate-about-p-a-axes" speech2="Sepasang sumbu koordinat">
       <active>pf-ex-rotate-about-p-a-axes</active>
       <position>2</position>
       <parents>

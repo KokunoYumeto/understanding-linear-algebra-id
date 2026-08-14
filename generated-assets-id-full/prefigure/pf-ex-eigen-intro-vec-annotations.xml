@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-ex-eigen-intro-vec-figure" speech2="Tiga vektor segaris: negatif v, v, dan dua kali v">
       <grouped>pf-ex-eigen-intro-vec-figure</grouped>
@@ -16,7 +16,7 @@
         <active>pf-ex-eigen-intro-vec-v2</active>
       </components>
     </annotation>
-    <annotation id="pf-ex-eigen-intro-vec-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="pf-ex-eigen-intro-vec-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>pf-ex-eigen-intro-vec-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -31,14 +31,14 @@
         <grouped>pf-ex-eigen-intro-vec-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-ex-eigen-intro-vec-grid" speech2="The coordinate grid">
+    <annotation id="pf-ex-eigen-intro-vec-grid" speech2="Kisi koordinat">
       <active>pf-ex-eigen-intro-vec-grid</active>
       <position>1</position>
       <parents>
         <grouped>pf-ex-eigen-intro-vec-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-ex-eigen-intro-vec-axes" speech2="The coordinate axes">
+    <annotation id="pf-ex-eigen-intro-vec-axes" speech2="Sepasang sumbu koordinat">
       <active>pf-ex-eigen-intro-vec-axes</active>
       <position>2</position>
       <parents>

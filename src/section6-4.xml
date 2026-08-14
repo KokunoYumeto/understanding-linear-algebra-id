@@ -605,7 +605,7 @@
         </p>
 	  <sage>
 	    <input>
-sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py", globals())
+sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py", globals())
 	    </input>
 	  </sage>
           <p>
@@ -1203,7 +1203,7 @@ sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/
         </p>
 	<sage>
 	  <input>
-sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py", globals())
+sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py", globals())
 	  </input>
 	</sage>
 	

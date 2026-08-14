@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="pf-projection-line-4-figure" viewBox="0 0 260 260">
+<svg xmlns="http://www.w3.org/2000/svg" id="pf-projection-line-4-figure" viewBox="0 0 260 260" lang="id-ID" xml:lang="id-ID">
   <defs>
     <clipPath id="pf-projection-line-4-__clipPath-0">
       <rect x="5.0" y="5.0" width="250.0" height="250.0"/>
@@ -156,7 +156,7 @@
         </defs>
         <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
           <g data-mml-node="math">
-            <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-speech="upper L">
+            <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-speech="L kapital">
               <use data-c="1D43F" xlink:href="#pf-projection-line-4-MJX-6-TEX-I-1D43F"/>
             </g>
           </g>
@@ -175,15 +175,15 @@
             </defs>
             <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
               <g data-mml-node="math">
-                <g data-mml-node="msup" data-semantic-type="superscript" data-semantic-role="latinletter" data-semantic-id="2" data-semantic-children="0,1" data-semantic-speech="bold b Superscript up tack">
+                <g data-mml-node="msup" data-semantic-type="superscript" data-semantic-role="latinletter" data-semantic-id="2" data-semantic-children="0,1" data-semantic-speech="b tebal pangkat tegak lurus">
                   <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
                     <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                      <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-parent="2" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold b" data-semantic-prefix="Base">
+                      <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-parent="2" data-semantic-attributes="texclass:ORD" data-semantic-speech="b tebal" data-semantic-prefix="Basis">
                         <use data-c="1D41B" xlink:href="#pf-projection-line-4-MJX-7-TEX-B-1D41B"/>
                       </g>
                     </g>
                   </g>
-                  <g data-mml-node="mo" transform="translate(672,363) scale(0.707)" data-semantic-type="operator" data-semantic-role="addition" data-semantic-id="1" data-semantic-parent="2" data-semantic-speech="up tack" data-semantic-prefix="Exponent">
+                  <g data-mml-node="mo" transform="translate(672,363) scale(0.707)" data-semantic-type="operator" data-semantic-role="addition" data-semantic-id="1" data-semantic-parent="2" data-semantic-speech="tegak lurus" data-semantic-prefix="Eksponen">
                     <use data-c="22A5" xlink:href="#pf-projection-line-4-MJX-7-TEX-N-22A5"/>
                   </g>
                 </g>
@@ -205,15 +205,15 @@
             <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
               <g data-mml-node="math">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                  <g data-mml-node="mover" data-semantic-type="overscore" data-semantic-role="latinletter" data-semantic-id="2" data-semantic-children="0,1" data-semantic-attributes="texclass:ORD" data-semantic-speech="ModifyingAbove bold b With caret">
+                  <g data-mml-node="mover" data-semantic-type="overscore" data-semantic-role="latinletter" data-semantic-id="2" data-semantic-children="0,1" data-semantic-attributes="texclass:ORD" data-semantic-speech="b tebal dengan topi">
                     <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
                       <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                        <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-parent="2" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold b" data-semantic-prefix="Base">
+                        <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-parent="2" data-semantic-attributes="texclass:ORD" data-semantic-speech="b tebal" data-semantic-prefix="Basis">
                           <use data-c="1D41B" xlink:href="#pf-projection-line-4-MJX-8-TEX-B-1D41B"/>
                         </g>
                       </g>
                     </g>
-                    <g data-mml-node="mo" data-semantic-type="operator" data-semantic-role="overaccent" data-semantic-annotation="accent:unknown" data-semantic-id="1" data-semantic-parent="2" data-semantic-speech="caret" data-semantic-prefix="Overscript" transform="translate(319.5,248) translate(-278 0)">
+                    <g data-mml-node="mo" data-semantic-type="operator" data-semantic-role="overaccent" data-semantic-annotation="accent:unknown" data-semantic-id="1" data-semantic-parent="2" data-semantic-speech="topi" data-semantic-prefix="Aksen atas" transform="translate(319.5,248) translate(-278 0)">
                       <use data-c="2C6" xlink:href="#pf-projection-line-4-MJX-8-TEX-SO-2C6"/>
                     </g>
                   </g>
@@ -236,7 +236,7 @@
               <g data-mml-node="math">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
                   <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                    <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold w">
+                    <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="w tebal">
                       <use data-c="1D430" xlink:href="#pf-projection-line-4-MJX-9-TEX-B-1D430"/>
                     </g>
                   </g>
@@ -259,7 +259,7 @@
               <g data-mml-node="math">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
                   <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                    <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold b">
+                    <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="b tebal">
                       <use data-c="1D41B" xlink:href="#pf-projection-line-4-MJX-10-TEX-B-1D41B"/>
                     </g>
                   </g>

@@ -178,6 +178,40 @@
     </xsl:if>
   </xsl:template>
 
+  <!-- PreTeXt 2.39 emits A through Z jump links even when the localized index has no
+       entry for a letter.  Bind the navigation to the exact nonempty groups
+       in this frozen Indonesian edition so every reader-facing fragment
+       target exists. -->
+  <xsl:template match="*" mode="index-jump-nav">
+    <div class="indexnav">
+      <span class="mininav">
+        <xsl:apply-templates select="." mode="type-name">
+          <xsl:with-param name="string-id" select="'jump-to'"/>
+        </xsl:apply-templates>
+      </span>
+      <span class="indexjump">
+        <a href="#indexletter-b">B </a>
+        <a href="#indexletter-d">D </a>
+        <a href="#indexletter-e">E </a>
+        <a href="#indexletter-f">F </a>
+        <a href="#indexletter-g">G </a>
+        <a href="#indexletter-h">H </a>
+        <a href="#indexletter-i">I </a>
+        <a href="#indexletter-k">K </a>
+        <a href="#indexletter-l">L </a>
+        <a href="#indexletter-m">M </a>
+        <br/>
+        <a href="#indexletter-n">N </a>
+        <a href="#indexletter-o">O </a>
+        <a href="#indexletter-p">P </a>
+        <a href="#indexletter-r">R </a>
+        <a href="#indexletter-s">S </a>
+        <a href="#indexletter-t">T </a>
+        <a href="#indexletter-v">V </a>
+      </span>
+    </div>
+  </xsl:template>
+
   <xsl:template name="brand-logo">
     <xsl:if test="$docinfo/brandlogo">
       <xsl:variable name="location">

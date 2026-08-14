@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-line-param-figure" speech2="Dua vektor v dan w serta dua garis sejajar: garis pertama dibentuk oleh kelipatan skalar v, dan garis kedua oleh kelipatan skalar v yang dijumlahkan dengan w">
       <grouped>pf-line-param-figure</grouped>
@@ -14,7 +14,7 @@
         <active>pf-line-param-v-trans-data</active>
       </components>
     </annotation>
-    <annotation id="pf-line-param-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="pf-line-param-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>pf-line-param-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -29,14 +29,14 @@
         <grouped>pf-line-param-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-line-param-grid" speech2="The coordinate grid">
+    <annotation id="pf-line-param-grid" speech2="Kisi koordinat">
       <active>pf-line-param-grid</active>
       <position>1</position>
       <parents>
         <grouped>pf-line-param-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-line-param-axes" speech2="The coordinate axes">
+    <annotation id="pf-line-param-axes" speech2="Sepasang sumbu koordinat">
       <active>pf-line-param-axes</active>
       <position>2</position>
       <parents>
@@ -128,13 +128,6 @@
         <grouped>pf-line-param-v-2</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-line-param-w">
-      <passive>pf-line-param-w</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-line-param-v-2</grouped>
-      </parents>
-    </annotation>
     <annotation id="pf-line-param-v-1" speech2="Vektor negatif satu kali v ditambah w">
       <grouped>pf-line-param-v-1</grouped>
       <position>3</position>
@@ -156,13 +149,6 @@
     </annotation>
     <annotation id="pf-line-param-sum-1">
       <passive>pf-line-param-sum-1</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-line-param-v-1</grouped>
-      </parents>
-    </annotation>
-    <annotation id="pf-line-param-w">
-      <passive>pf-line-param-w</passive>
       <position>0</position>
       <parents>
         <grouped>pf-line-param-v-1</grouped>
@@ -194,13 +180,6 @@
         <grouped>pf-line-param-v1</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-line-param-w">
-      <passive>pf-line-param-w</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-line-param-v1</grouped>
-      </parents>
-    </annotation>
     <annotation id="pf-line-param-v2" speech2="Vektor dua kali v ditambah w">
       <grouped>pf-line-param-v2</grouped>
       <position>5</position>
@@ -222,13 +201,6 @@
     </annotation>
     <annotation id="pf-line-param-sum2">
       <passive>pf-line-param-sum2</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-line-param-v2</grouped>
-      </parents>
-    </annotation>
-    <annotation id="pf-line-param-w">
-      <passive>pf-line-param-w</passive>
       <position>0</position>
       <parents>
         <grouped>pf-line-param-v2</grouped>

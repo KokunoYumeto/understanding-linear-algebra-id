@@ -2,13 +2,12 @@ cff-version: 1.2.0
 message: >-
   Silakan kutip versi Bahasa Indonesia ini menggunakan metadata berikut.
 title: "Memahami Aljabar Linear — Edisi Bahasa Indonesia"
-type: book
 authors:
   - family-names: Austin
     given-names: David
-version: 2026.08.14
-date-released: 2026-08-14
-doi: 10.5281/zenodo.21934141
+version: 2026.08.14.1
+date-released: "2026-08-14"
+doi: 10.5281/zenodo.21935111
 url: "https://github.com/KokunoYumeto/understanding-linear-algebra-id"
 repository-code: "https://github.com/KokunoYumeto/understanding-linear-algebra-id"
 license: CC-BY-4.0
@@ -28,8 +27,8 @@ keywords:
   - AI translation
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.21934141
-    description: DOI versi 2026.08.14
+    value: 10.5281/zenodo.21935111
+    description: DOI versi 2026.08.14.1
   - type: doi
     value: 10.5281/zenodo.21934140
     description: DOI konsep untuk seluruh versi Bahasa Indonesia
@@ -43,5 +42,5 @@ preferred-citation:
     - family-names: Austin
       given-names: David
   year: 2026
-  version: 2026.08.14
-  doi: 10.5281/zenodo.21934141
+  version: 2026.08.14.1
+  doi: 10.5281/zenodo.21935111

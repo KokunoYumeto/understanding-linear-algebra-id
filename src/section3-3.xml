@@ -1217,7 +1217,7 @@
 	  <input>
 mat = [[cos((2*i+1)*j*pi/16) for j in range(8)] for i in range(8)]
 P = matrix(mat).numerical_approx()
-Pinv = P.inverse()	
+Pinv = P.inverse()
 print (Pinv.numerical_approx(digits=3))
 	  </input>
 	</sage>
@@ -1306,7 +1306,7 @@ print (F.numerical_approx(digits=3))
 	tentukan koefisien Fourier yang bersesuaian.</p>
 	<sage>
 	  <input>
-# definisikan vektor y sebagai entri-entri pada baris pertama F	    
+# definisikan vektor y sebagai entri-entri pada baris pertama F
 y = 
 y_fourier =
 print (y_fourier.numerical_approx(digits=3))

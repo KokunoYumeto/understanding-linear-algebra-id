@@ -17,7 +17,7 @@
 	  <input>
 mat = [[cos((2*i+1)*j*pi/16) for j in range(8)] for i in range(8)]
 P = matrix(mat).numerical_approx()
-Pinv = P.inverse()	
+Pinv = P.inverse()
 print (Pinv.numerical_approx(digits=3))	    
 	  </input>
 	</sage>

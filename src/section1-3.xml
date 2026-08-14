@@ -96,8 +96,8 @@
 	  <ol marker="a.">
 	    <li>
 	      <p> Sage menggunakan operator standar +, -, *, /, dan ^ untuk
-	      operasi aritmetika biasa. Dengan memasukkan teks ke dalam sel
-	      di bawah ini, mintalah Sage mengevaluasi
+	      operasi aritmetika biasa. Masukkan ekspresi berikut ke sel di
+	      bawah ini dan mintalah Sage menghitung nilainya
 	      <md>
 		3 + 4(2^4 - 1)
 	      </md>.

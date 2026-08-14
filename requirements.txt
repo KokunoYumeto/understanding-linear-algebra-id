@@ -4,3 +4,6 @@ pretext == 2.39.0
 # 2.39.0's optional-extra metadata still caps PreFigure below 0.6 and therefore
 # cannot reproduce this source; bind the compatible runtime explicitly.
 prefig[text] == 0.7.2
+# Release QA parses the final PDF with this exact runtime and fails closed on
+# any page-count or catalog-language drift.
+pypdf == 6.12.2

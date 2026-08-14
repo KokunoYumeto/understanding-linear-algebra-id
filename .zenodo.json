@@ -17,7 +17,8 @@
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "ind",
-  "version": "2026.08.14",
+  "publication_date": "2026-08-14",
+  "version": "2026.08.14.1",
   "keywords": [
     "Bahasa Indonesia",
     "id-ID",
@@ -36,8 +37,12 @@
     },
     {
       "identifier": "https://doi.org/10.5281/zenodo.21934141",
-      "relation": "isIdenticalTo",
+      "relation": "obsoletes",
       "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://github.com/KokunoYumeto/understanding-linear-algebra-id/releases/tag/v2026.08.14.1",
+      "relation": "isSupplementedBy"
     }
   ]
 }

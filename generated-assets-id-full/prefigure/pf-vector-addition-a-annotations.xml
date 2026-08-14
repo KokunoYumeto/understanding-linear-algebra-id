@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-vector-addition-a-figure" speech2="Dua vektor v dan w beserta jumlah keduanya">
       <grouped>pf-vector-addition-a-figure</grouped>
@@ -16,7 +16,7 @@
         <active>pf-vector-addition-a-sum</active>
       </components>
     </annotation>
-    <annotation id="pf-vector-addition-a-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="pf-vector-addition-a-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>pf-vector-addition-a-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -31,14 +31,14 @@
         <grouped>pf-vector-addition-a-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-vector-addition-a-grid" speech2="The coordinate grid">
+    <annotation id="pf-vector-addition-a-grid" speech2="Kisi koordinat">
       <active>pf-vector-addition-a-grid</active>
       <position>1</position>
       <parents>
         <grouped>pf-vector-addition-a-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-vector-addition-a-axes" speech2="The coordinate axes">
+    <annotation id="pf-vector-addition-a-axes" speech2="Sepasang sumbu koordinat">
       <active>pf-vector-addition-a-axes</active>
       <position>2</position>
       <parents>

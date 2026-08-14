@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-vector-u-figure" speech2="Representasi grafis vektor v yang berdimensi dua">
       <grouped>pf-vector-u-figure</grouped>
@@ -12,7 +12,7 @@
         <active>pf-vector-u-vector</active>
       </components>
     </annotation>
-    <annotation id="pf-vector-u-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="pf-vector-u-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>pf-vector-u-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -27,14 +27,14 @@
         <grouped>pf-vector-u-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-vector-u-grid" speech2="The coordinate grid">
+    <annotation id="pf-vector-u-grid" speech2="Kisi koordinat">
       <active>pf-vector-u-grid</active>
       <position>1</position>
       <parents>
         <grouped>pf-vector-u-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-vector-u-axes" speech2="The coordinate axes">
+    <annotation id="pf-vector-u-axes" speech2="Sepasang sumbu koordinat">
       <active>pf-vector-u-axes</active>
       <position>2</position>
       <parents>

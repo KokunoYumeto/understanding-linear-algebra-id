@@ -21,6 +21,9 @@ node_modules
 # don't track error logs
 .error_schema.log
 logs
+cli.log
+*.bak
+*~
 
 # don't track OS related files (windows/macos/linux)
 .DS_Store
@@ -104,6 +107,7 @@ codechat_config.yaml
 .github/workflows/test-build.yml
 
 .cache
+.venv/
 __pycache__/
 *.py[cod]
 tmp/

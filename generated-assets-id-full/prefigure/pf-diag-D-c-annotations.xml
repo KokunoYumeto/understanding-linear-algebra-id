@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-diag-D-c-figure" speech2="Matriks diagonal D memetakan e satu ditambah dua e dua ke vektor berkomponen tiga dan negatif dua">
       <grouped>pf-diag-D-c-figure</grouped>
@@ -16,7 +16,7 @@
         <active>pf-diag-D-c-Dx</active>
       </components>
     </annotation>
-    <annotation id="pf-diag-D-c-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="pf-diag-D-c-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>pf-diag-D-c-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -31,21 +31,21 @@
         <grouped>pf-diag-D-c-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-diag-D-c-grid" speech2="The coordinate grid">
+    <annotation id="pf-diag-D-c-grid" speech2="Kisi koordinat">
       <active>pf-diag-D-c-grid</active>
       <position>1</position>
       <parents>
         <grouped>pf-diag-D-c-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-diag-D-c-axes" speech2="The coordinate axes">
+    <annotation id="pf-diag-D-c-axes" speech2="Sepasang sumbu koordinat">
       <active>pf-diag-D-c-axes</active>
       <position>2</position>
       <parents>
         <grouped>pf-diag-D-c-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-diag-D-c-axes" speech2="Kisi dan sumbu koordinat">
+    <annotation id="pf-diag-D-c-axes--ctx--pf-diag-D-c-figure" speech2="Kisi dan sumbu koordinat">
       <active>pf-diag-D-c-axes</active>
       <position>2</position>
       <parents>

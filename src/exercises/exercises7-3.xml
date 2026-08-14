@@ -209,7 +209,7 @@
       </p>
       <sage>
 	<input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/pca_ex.py', globals())
+sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/pca_ex.py', globals())
 
 
 	</input>
@@ -512,7 +512,11 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
       </p>
       <sage>
 	<input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/pca_penguins.py', globals())
+from urllib.request import urlopen
+module_source = urlopen('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/pca_penguins.py').read().decode('utf-8')
+mutable_ref = '/ula_modules/' + 'master/'
+assert module_source.count(mutable_ref) == 2
+exec(module_source.replace(mutable_ref, '/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/'), globals())
 df.T
 
 

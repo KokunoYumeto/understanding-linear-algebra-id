@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-projection-line-3-figure" speech2="Jika b topi adalah vektor pada garis L yang paling dekat dengan vektor b, maka b dikurangi b topi harus tegak lurus terhadap L">
       <grouped>pf-projection-line-3-figure</grouped>
@@ -84,7 +84,7 @@
         <grouped>pf-projection-line-3-y</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-projection-line-3-bperp">
+    <annotation id="pf-projection-line-3-bperp--ctx--pf-projection-line-3-y">
       <passive>pf-projection-line-3-bperp</passive>
       <position>0</position>
       <parents>

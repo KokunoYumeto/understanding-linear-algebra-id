@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-empty-5-k-figure" speech2="Kisi dan sepasang sumbu dengan koordinat horizontal dan vertikal yang berkisar dari negatif satu hingga lima.">
       <grouped>pf-empty-5-k-figure</grouped>
@@ -10,7 +10,7 @@
         <active>pf-empty-5-k-grid-axes</active>
       </components>
     </annotation>
-    <annotation id="pf-empty-5-k-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="pf-empty-5-k-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>pf-empty-5-k-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -25,14 +25,14 @@
         <grouped>pf-empty-5-k-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-empty-5-k-grid" speech2="The coordinate grid">
+    <annotation id="pf-empty-5-k-grid" speech2="Kisi koordinat">
       <active>pf-empty-5-k-grid</active>
       <position>1</position>
       <parents>
         <grouped>pf-empty-5-k-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-empty-5-k-axes" speech2="The coordinate axes">
+    <annotation id="pf-empty-5-k-axes" speech2="Sepasang sumbu koordinat">
       <active>pf-empty-5-k-axes</active>
       <position>2</position>
       <parents>

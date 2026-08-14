@@ -690,7 +690,11 @@
 
 	      <sage>
 		<input>
-sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/master/dot_similarity.py", globals())
+from urllib.request import urlopen
+module_source = urlopen('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/dot_similarity.py').read().decode('utf-8')
+mutable_ref = '/ula_modules/' + 'master/'
+assert module_source.count(mutable_ref) == 2
+exec(module_source.replace(mutable_ref, '/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/'), globals())
 events.head(int(10))
 		</input>
 	      </sage>
@@ -1589,7 +1593,11 @@ series_plot(s1, 'blue') + series_plot(s4, 'orange')
               </p>
 		<sage>
 		  <input>
-sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/master/k_means.py", globals())
+from urllib.request import urlopen
+module_source = urlopen('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/k_means.py').read().decode('utf-8')
+mutable_ref = '/ula_modules/' + 'master/'
+assert module_source.count(mutable_ref) == 1
+exec(module_source.replace(mutable_ref, '/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/'), globals())
 list_plot(data, color='blue', size=20, aspect_ratio=1)
 		  </input>
 		</sage>

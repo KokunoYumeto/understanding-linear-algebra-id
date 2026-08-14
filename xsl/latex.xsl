@@ -49,13 +49,23 @@
     <!-- PreTeXt 2.39 only breaks Sage listings at whitespace.  Long URLs
          therefore run past the print margin.  Append (rather than replace)
          the one listings option so every original Sage option is retained. -->
-    <xsl:text>\tcbset{sagestyle/.append style={listing options app={breaklines=true,breakatwhitespace=false}}}&#xa;</xsl:text>
+    <xsl:text>\tcbset{sagestyle/.append style={listing options app={breaklines=true,breakatwhitespace=false,showstringspaces=false}}}&#xa;</xsl:text>
 </xsl:param>
 
 <xsl:param name="latex.preamble.late">
     <xsl:value-of select="$latex.preamble.late.common" />
     <xsl:value-of select="$latex.preamble.late.main" />
 </xsl:param>
+
+<!-- These two opening explorations are each taller than the space remaining
+     after their section introductions.  Keep the subsection heading with its
+     exploration instead of stranding the heading at the foot of a page. -->
+<xsl:template match="section[@xml:id='sec-linear-dep']/subsection[1] |
+                     section[@xml:id='sec-quadratic-forms']/subsection[1]"
+              mode="latex-division-heading">
+    <xsl:text>\clearpage&#xa;</xsl:text>
+    <xsl:apply-imports />
+</xsl:template>
 
 <!-- Put a WeBWorK icon in the margin next to WeBWorK exercises -->
 <xsl:template match="exercise/webwork-reps/static/statement">

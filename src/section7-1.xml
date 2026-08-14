@@ -2015,7 +2015,7 @@
 		<sage>
 		  <input>
 import pandas as pd
-df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/data/variance-data.csv', header=None)
+df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/data/variance-data.csv', header=None)
 data = [vector(row) for row in df.values]
 A = matrix(data).T
 list_plot(data, size=20, color='blue', aspect_ratio=1)

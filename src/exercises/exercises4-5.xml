@@ -700,7 +700,7 @@ markov_chain(A, x0, 20)
 	<input>
 def modified_markov_chain(A, x0, N):
     r = A.nrows()
-    A = alpha*A + (1-alpha)*matrix(r,r,[1.0/r]*(r*r))	      
+    A = alpha*A + (1-alpha)*matrix(r,r,[1.0/r]*(r*r))
     for i in range(N):
         x0 = A*x0
         print (x0.numerical_approx(digits=3))
@@ -792,7 +792,6 @@ modified_markov_chain(G, x0, 20)
       <p> Latihan ini akan menganalisis permainan papan <em>Chutes and
       Ladders</em>, atau setidaknya versi sederhananya. </p>
 
-      <sidebyside widths="45% 45%" margins="5% 5%">
 	<p> Papan permainan ini terdiri atas 100 petak yang disusun dalam kisi
 	<m>10\times10</m> dan diberi nomor 1 hingga 100. Terdapat pasangan petak
 	yang dihubungkan oleh tangga dan pasangan yang dihubungkan oleh perosotan.
@@ -803,28 +802,6 @@ modified_markov_chain(G, x0, 20)
 	ia turun ke petak di dasar perosotan. Pemenangnya adalah pemain pertama
 	yang mencapai petak 100.
 	</p>
-
-	<image source="images/chutes.jpg">
-          <shortdescription>
-            Papan permainan Chutes and Ladders.
-          </shortdescription>
-          <description>
-            <p>Papan permainan <em>Chutes and Ladders.</em> Terdapat kisi
-            petak <m>10\times10</m> yang diberi label <m>1</m> hingga
-            <m>100</m>. Petak-petak pada baris terbawah diberi label
-            <m>1</m> hingga <m>10</m> dari kiri ke kanan. Petak-petak pada
-            baris kedua dari bawah diberi label <m>11</m> hingga <m>20</m>
-            dari kanan ke kiri, sehingga petak 11 berada tepat di atas
-            petak 10. Pada baris ketiga dari bawah, petak-petak diberi label
-            <m>21</m> hingga <m>30</m> dari kiri ke kanan, dan pola ini
-            berlanjut.</p>
-            <p>Terdapat pula sejumlah tangga yang menghubungkan petak
-            berlabel bilangan lebih kecil ke petak berlabel bilangan lebih
-            besar. Terdapat pula perosotan yang menghubungkan petak berlabel
-            bilangan lebih besar ke petak berlabel bilangan lebih kecil.</p>
-          </description>
-        </image>
-      </sidebyside>
 
       <p>
 	<ol marker="a.">

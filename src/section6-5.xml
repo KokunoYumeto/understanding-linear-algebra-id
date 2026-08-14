@@ -648,8 +648,8 @@
         </p>
 	  <sage>
 	    <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py', globals())
-df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/data/crickets.csv')
+sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py', globals())
+df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/data/crickets.csv')
 data = [vector(row) for row in df.values]
 chirps = vector(df['Chirps'])
 temps = vector(df['Temperature'])
@@ -1037,8 +1037,8 @@ plot_model(xhat, data, domain=(12, 22))
               </p>
 		<sage>
 		  <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py', globals())
-df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/data/bfi.csv')
+sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py', globals())
+df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/data/bfi.csv')
 weight = vector(df['Weight'])
 height = vector(df['Height'])
 abdomen = vector(df['Abdomen'])
@@ -1314,7 +1314,7 @@ print(df)
               </p>
 		<sage>
 		  <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py',
+sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py',
 globals())
 data = [[0, 2], [1, 1], [2, 3], [3, 3]]
 list_plot(data, color='blue', size=40)		  
@@ -1607,8 +1607,8 @@ list_plot(data, color='blue', size=40) + plot( **your function here**,
         </p>
 	  <sage>
 	    <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py', globals())
-df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/data/sea_ice.csv')
+sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py', globals())
+df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/data/sea_ice.csv')
 data = [vector([row[0], row[2]]) for row in df.values]
 month = vector(df['Month'])
 ice = vector(df['2012'])
@@ -1898,7 +1898,7 @@ plot_model(xhat, data)
         </p>
 	  <sage>
 	    <input>
-sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py", globals())
+sage.repl.load.load("https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py", globals())
     
     
     

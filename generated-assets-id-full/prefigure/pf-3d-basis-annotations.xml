@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-3d-basis-figure" speech2="Vektor e satu, e dua, dan e tiga digambar pada sistem koordinat tiga dimensi.">
       <grouped>pf-3d-basis-figure</grouped>
@@ -32,24 +32,24 @@
       <passive>pf-3d-basis-x-axis</passive>
       <position>0</position>
       <parents>
-        <grouped>pf-3d-basis-axes</grouped>
+        <grouped>pf-3d-basis-e1</grouped>
       </parents>
     </annotation>
     <annotation id="pf-3d-basis-y-axis">
       <passive>pf-3d-basis-y-axis</passive>
       <position>0</position>
       <parents>
-        <grouped>pf-3d-basis-axes</grouped>
+        <grouped>pf-3d-basis-e2</grouped>
       </parents>
     </annotation>
     <annotation id="pf-3d-basis-z-axis">
       <passive>pf-3d-basis-z-axis</passive>
       <position>0</position>
       <parents>
-        <grouped>pf-3d-basis-axes</grouped>
+        <grouped>pf-3d-basis-e3</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-3d-basis-e1" speech2="Vektor e satu sama dengan satu nol nol, panjangnya satu, dan searah sumbu x positif">
+  <annotation id="pf-3d-basis-e1" speech2="Vektor e satu sama dengan satu nol nol, panjangnya satu, dan searah sumbu x positif">
       <grouped>pf-3d-basis-e1</grouped>
       <position>2</position>
       <components>
@@ -57,13 +57,6 @@
       </components>
       <parents>
         <grouped>pf-3d-basis-figure</grouped>
-      </parents>
-    </annotation>
-    <annotation id="pf-3d-basis-x-axis">
-      <passive>pf-3d-basis-x-axis</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-3d-basis-e1</grouped>
       </parents>
     </annotation>
     <annotation id="pf-3d-basis-e2" speech2="Vektor e dua sama dengan nol satu nol, panjangnya satu, dan searah sumbu y positif">
@@ -76,13 +69,6 @@
         <grouped>pf-3d-basis-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-3d-basis-y-axis">
-      <passive>pf-3d-basis-y-axis</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-3d-basis-e2</grouped>
-      </parents>
-    </annotation>
     <annotation id="pf-3d-basis-e3" speech2="Vektor e tiga sama dengan nol nol satu, panjangnya satu, dan searah sumbu z positif">
       <grouped>pf-3d-basis-e3</grouped>
       <position>4</position>
@@ -93,12 +79,5 @@
         <grouped>pf-3d-basis-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-3d-basis-z-axis">
-      <passive>pf-3d-basis-z-axis</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-3d-basis-e3</grouped>
-      </parents>
-    </annotation>
-  </annotations>
+    </annotations>
 </diagram>

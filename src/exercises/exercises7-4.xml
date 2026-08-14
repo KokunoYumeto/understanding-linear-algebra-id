@@ -1359,22 +1359,20 @@
 	<ol marker="a.">
 	  <li>
 	    <p>
-	      Jika diketahui bahwa kolom-kolom <m>A</m> bebas linear, apa lagi
-	      yang dapat dinyatakan tentang bentuk <m>\Sigma</m>?
-	    </p>
-	  </li>
-	  <li>
-	    <p>
-	      Jika diketahui bahwa kolom-kolom <m>A</m> merentang
-	      <m>\real^m</m>, apa lagi yang dapat dinyatakan tentang bentuk
+	      Jika kolom-kolom <m>A</m> bebas linear, bagaimana bentuk
 	      <m>\Sigma</m>?
 	    </p>
 	  </li>
 	  <li>
 	    <p>
-	      Jika diketahui bahwa kolom-kolom <m>A</m> bebas linear dan
-	      merentang <m>\real^m</m>, apa lagi yang dapat dinyatakan tentang
+	      Jika kolom-kolom <m>A</m> merentang <m>\real^m</m>, bagaimana
 	      bentuk <m>\Sigma</m>?
+	    </p>
+	  </li>
+	  <li>
+	    <p>
+	      Jika kedua kondisi tersebut berlaku, bagaimana bentuk
+	      <m>\Sigma</m>?
 	    </p>
 	  </li>
 	</ol>
@@ -1436,4 +1434,3 @@
   </exercise>
   
 </exercises>
-

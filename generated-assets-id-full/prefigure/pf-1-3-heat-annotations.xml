@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-1-3-heat-figure" speech2="Pelat logam berbentuk persegi panjang dengan suhu yang diketahui di sepanjang sisi-sisinya.">
       <grouped>pf-1-3-heat-figure</grouped>
@@ -45,7 +45,7 @@
       <passive>pf-1-3-heat-edge-10-11</passive>
       <position>0</position>
       <parents>
-        <grouped>pf-1-3-heat-node-10</grouped>
+        <grouped>pf-1-3-heat-node-11</grouped>
       </parents>
     </annotation>
     <annotation id="pf-1-3-heat-edge-10-14">
@@ -59,7 +59,7 @@
       <passive>pf-1-3-heat-edge-5-10</passive>
       <position>0</position>
       <parents>
-        <grouped>pf-1-3-heat-node-10</grouped>
+        <grouped>pf-1-3-heat-node-5</grouped>
       </parents>
     </annotation>
     <annotation id="pf-1-3-heat-node-11" speech2="Suhu pada simpul interior T dua ini adalah rata-rata empat suhu yang bersebelahan, yaitu 20, T satu, T tiga, dan T lima.">
@@ -82,25 +82,18 @@
         <grouped>pf-1-3-heat-node-11</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-1-3-heat-edge-10-11">
-      <passive>pf-1-3-heat-edge-10-11</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-1-3-heat-node-11</grouped>
-      </parents>
-    </annotation>
     <annotation id="pf-1-3-heat-edge-6-11">
       <passive>pf-1-3-heat-edge-6-11</passive>
       <position>0</position>
       <parents>
-        <grouped>pf-1-3-heat-node-11</grouped>
+        <grouped>pf-1-3-heat-node-6</grouped>
       </parents>
     </annotation>
     <annotation id="pf-1-3-heat-edge-11-12">
       <passive>pf-1-3-heat-edge-11-12</passive>
       <position>0</position>
       <parents>
-        <grouped>pf-1-3-heat-node-11</grouped>
+        <grouped>pf-1-3-heat-node-12</grouped>
       </parents>
     </annotation>
     <annotation id="pf-1-3-heat-node-12" speech2="Suhu pada simpul interior T tiga ini adalah rata-rata empat suhu yang bersebelahan, yaitu 25, 30, T dua, dan T enam.">
@@ -114,13 +107,6 @@
       </components>
       <parents>
         <grouped>pf-1-3-heat-figure</grouped>
-      </parents>
-    </annotation>
-    <annotation id="pf-1-3-heat-edge-11-12">
-      <passive>pf-1-3-heat-edge-11-12</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-1-3-heat-node-12</grouped>
       </parents>
     </annotation>
     <annotation id="pf-1-3-heat-edge-12-16">
@@ -141,7 +127,7 @@
       <passive>pf-1-3-heat-edge-7-12</passive>
       <position>0</position>
       <parents>
-        <grouped>pf-1-3-heat-node-12</grouped>
+        <grouped>pf-1-3-heat-node-7</grouped>
       </parents>
     </annotation>
     <annotation id="pf-1-3-heat-node-5" speech2="Suhu pada simpul interior T empat ini adalah rata-rata empat suhu yang bersebelahan, yaitu 10, 10, T satu, dan T lima.">
@@ -161,14 +147,7 @@
       <passive>pf-1-3-heat-edge-5-6</passive>
       <position>0</position>
       <parents>
-        <grouped>pf-1-3-heat-node-5</grouped>
-      </parents>
-    </annotation>
-    <annotation id="pf-1-3-heat-edge-5-10">
-      <passive>pf-1-3-heat-edge-5-10</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-1-3-heat-node-5</grouped>
+        <grouped>pf-1-3-heat-node-6</grouped>
       </parents>
     </annotation>
     <annotation id="pf-1-3-heat-edge-5-1">
@@ -198,29 +177,15 @@
         <grouped>pf-1-3-heat-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-1-3-heat-edge-5-6">
-      <passive>pf-1-3-heat-edge-5-6</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-1-3-heat-node-6</grouped>
-      </parents>
-    </annotation>
     <annotation id="pf-1-3-heat-edge-6-7">
       <passive>pf-1-3-heat-edge-6-7</passive>
       <position>0</position>
       <parents>
-        <grouped>pf-1-3-heat-node-6</grouped>
+        <grouped>pf-1-3-heat-node-7</grouped>
       </parents>
     </annotation>
     <annotation id="pf-1-3-heat-edge-6-2">
       <passive>pf-1-3-heat-edge-6-2</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-1-3-heat-node-6</grouped>
-      </parents>
-    </annotation>
-    <annotation id="pf-1-3-heat-edge-6-11">
-      <passive>pf-1-3-heat-edge-6-11</passive>
       <position>0</position>
       <parents>
         <grouped>pf-1-3-heat-node-6</grouped>
@@ -239,13 +204,6 @@
         <grouped>pf-1-3-heat-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-1-3-heat-edge-6-7">
-      <passive>pf-1-3-heat-edge-6-7</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-1-3-heat-node-7</grouped>
-      </parents>
-    </annotation>
     <annotation id="pf-1-3-heat-edge-7-8">
       <passive>pf-1-3-heat-edge-7-8</passive>
       <position>0</position>
@@ -255,13 +213,6 @@
     </annotation>
     <annotation id="pf-1-3-heat-edge-7-3">
       <passive>pf-1-3-heat-edge-7-3</passive>
-      <position>0</position>
-      <parents>
-        <grouped>pf-1-3-heat-node-7</grouped>
-      </parents>
-    </annotation>
-    <annotation id="pf-1-3-heat-edge-7-12">
-      <passive>pf-1-3-heat-edge-7-12</passive>
       <position>0</position>
       <parents>
         <grouped>pf-1-3-heat-node-7</grouped>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="pf-dot-angle-figure" viewBox="0 0 260 260">
+<svg xmlns="http://www.w3.org/2000/svg" id="pf-dot-angle-figure" viewBox="0 0 260 260" lang="id-ID" xml:lang="id-ID">
   <defs>
     <clipPath id="pf-dot-angle-__clipPath-0">
       <rect x="5.0" y="5.0" width="250.0" height="250.0"/>
@@ -38,7 +38,7 @@
             <g data-mml-node="math">
               <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold v">
+                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="v tebal">
                     <use data-c="1D42F" xlink:href="#pf-dot-angle-MJX-2-TEX-B-1D42F"/>
                   </g>
                 </g>
@@ -61,7 +61,7 @@
             <g data-mml-node="math">
               <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold w">
+                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="w tebal">
                     <use data-c="1D430" xlink:href="#pf-dot-angle-MJX-3-TEX-B-1D430"/>
                   </g>
                 </g>
@@ -83,10 +83,10 @@
             <path id="pf-dot-angle-MJX-4-TEX-B-1D42F" d="M401 444Q413 441 495 441Q568 441 574 444H580V382H510L409 156Q348 18 339 6Q331 -4 320 -4Q318 -4 313 -4T303 -3H288Q273 -3 264 12T221 102Q206 135 197 156L96 382H26V444H34Q49 441 145 441Q252 441 270 444H279V382H231L284 264Q335 149 338 149Q338 150 389 264T442 381Q442 382 418 382H394V444H401Z"/>
           </defs>
           <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
-            <g data-mml-node="math" data-semantic-type="infixop" data-semantic-role="subtraction" data-semantic-id="3" data-semantic-children="0,2" data-semantic-content="1" data-semantic-speech="bold w minus bold v">
+            <g data-mml-node="math" data-semantic-type="infixop" data-semantic-role="subtraction" data-semantic-id="3" data-semantic-children="0,2" data-semantic-content="1" data-semantic-speech="w tebal minus v tebal">
               <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-parent="3" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold w">
+                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-parent="3" data-semantic-attributes="texclass:ORD" data-semantic-speech="w tebal">
                     <use data-c="1D430" xlink:href="#pf-dot-angle-MJX-4-TEX-B-1D430"/>
                   </g>
                 </g>
@@ -96,7 +96,7 @@
               </g>
               <g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(2053.4,0)">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="2" data-semantic-parent="3" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold v">
+                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="2" data-semantic-parent="3" data-semantic-attributes="texclass:ORD" data-semantic-speech="v tebal">
                     <use data-c="1D42F" xlink:href="#pf-dot-angle-MJX-4-TEX-B-1D42F"/>
                   </g>
                 </g>
@@ -117,7 +117,7 @@
           </defs>
           <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
             <g data-mml-node="math">
-              <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="greekletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-speech="theta">
+              <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="greekletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-speech="teta">
                 <use data-c="1D703" xlink:href="#pf-dot-angle-MJX-5-TEX-I-1D703"/>
               </g>
             </g>

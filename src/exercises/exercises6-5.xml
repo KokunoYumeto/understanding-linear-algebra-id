@@ -40,7 +40,7 @@
   </p>
     <sage>
       <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py', globals())
+sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py', globals())
       </input>
     </sage>
   </introduction>
@@ -696,8 +696,8 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
       </p>
 	<sage>
 	  <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py', globals())
-df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/data/bangladesh.csv')
+sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py', globals())
+df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/data/bangladesh.csv')
 data = [vector(row) for row in df.values]
 year = vector(df['Year'])
 people = vector(df['People'])
@@ -848,9 +848,9 @@ list_plot(data, size=40, color='blue')
       </p>
 	<sage>
 	  <input>
-import numpy as np	    
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py', globals())
-df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/data/planets.csv',index_col=0)
+import numpy as np
+sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py', globals())
+df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/data/planets.csv',index_col=0)
 logaxis = vector(np.log(df['Semi-major axis']))
 logperiod = vector(np.log(df['Period']))
 print(df)
@@ -979,8 +979,8 @@ print(df)
       </p>
 	<sage>
 	  <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py', globals())
-df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/data/altitude-temps.csv')
+sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py', globals())
+df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/data/altitude-temps.csv')
 data = [vector(row) for row in df.values]
 altitude = vector(df['Altitude'])
 temperature = vector(df['Temperature'])
@@ -1129,8 +1129,8 @@ list_plot(data, size=40, color='blue')
       </p>
 	<sage>
 	  <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/orthogonality.py', globals())
-df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/data/housing.csv',index_col=0)
+sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/orthogonality.py', globals())
+df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/data/housing.csv',index_col=0)
 df = df.fillna(df.mean())
 area = vector(df['Living.Area'])
 size = vector(df['Lot.Size'])

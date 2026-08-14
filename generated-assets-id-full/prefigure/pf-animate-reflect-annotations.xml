@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-animate-reflect-figure" speech2="Karakter telah dicerminkan terhadap sumbu vertikal.">
       <grouped>pf-animate-reflect-figure</grouped>
@@ -12,7 +12,7 @@
         <active>pf-animate-reflect-char</active>
       </components>
     </annotation>
-    <annotation id="pf-animate-reflect-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="pf-animate-reflect-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>pf-animate-reflect-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -27,14 +27,14 @@
         <grouped>pf-animate-reflect-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-animate-reflect-grid" speech2="The coordinate grid">
+    <annotation id="pf-animate-reflect-grid" speech2="Kisi koordinat">
       <active>pf-animate-reflect-grid</active>
       <position>1</position>
       <parents>
         <grouped>pf-animate-reflect-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-animate-reflect-axes" speech2="The coordinate axes">
+    <annotation id="pf-animate-reflect-axes" speech2="Sepasang sumbu koordinat">
       <active>pf-animate-reflect-axes</active>
       <position>2</position>
       <parents>

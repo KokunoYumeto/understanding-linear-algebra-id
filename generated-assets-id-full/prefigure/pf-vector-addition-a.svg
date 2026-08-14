@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="pf-vector-addition-a-figure" width="260" height="260" viewBox="0 0 260 260">
+<svg xmlns="http://www.w3.org/2000/svg" id="pf-vector-addition-a-figure" width="260" height="260" viewBox="0 0 260 260" lang="id-ID" xml:lang="id-ID">
   <defs>
     <clipPath id="pf-vector-addition-a-__clipPath-0">
       <rect x="5.0" y="5.0" width="250.0" height="250.0"/>
@@ -86,7 +86,7 @@
             <g data-mml-node="math">
               <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold v">
+                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="v tebal">
                     <use data-c="1D42F" xlink:href="#pf-vector-addition-a-MJX-4-TEX-B-1D42F"/>
                   </g>
                 </g>
@@ -109,7 +109,7 @@
             <g data-mml-node="math">
               <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold w">
+                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-attributes="texclass:ORD" data-semantic-speech="w tebal">
                     <use data-c="1D430" xlink:href="#pf-vector-addition-a-MJX-5-TEX-B-1D430"/>
                   </g>
                 </g>
@@ -131,20 +131,20 @@
             <path id="pf-vector-addition-a-MJX-6-TEX-B-1D430" d="M624 444Q636 441 722 441Q797 441 800 444H805V382H741L593 11Q592 10 590 8T586 4T584 2T581 0T579 -2T575 -3T571 -3T567 -4T561 -4T553 -4H542Q525 -4 518 6T490 70Q474 110 463 137L415 257L367 137Q357 111 341 72Q320 17 313 7T289 -4H277Q259 -4 253 -2T238 11L90 382H25V444H32Q47 441 140 441Q243 441 261 444H270V382H222L310 164L382 342L366 382H303V444H310Q322 441 407 441Q508 441 523 444H531V382H506Q481 382 481 380Q482 376 529 259T577 142L674 382H617V444H624Z"/>
           </defs>
           <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
-            <g data-mml-node="math" data-semantic-type="infixop" data-semantic-role="addition" data-semantic-id="3" data-semantic-children="0,2" data-semantic-content="1" data-semantic-speech="bold v plus bold w">
+            <g data-mml-node="math" data-semantic-type="infixop" data-semantic-role="addition" data-semantic-id="3" data-semantic-children="0,2" data-semantic-content="1" data-semantic-speech="v tebal tambah w tebal">
               <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-parent="3" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold v">
+                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="0" data-semantic-parent="3" data-semantic-attributes="texclass:ORD" data-semantic-speech="v tebal">
                     <use data-c="1D42F" xlink:href="#pf-vector-addition-a-MJX-6-TEX-B-1D42F"/>
                   </g>
                 </g>
               </g>
-              <g data-mml-node="mo" data-semantic-type="operator" data-semantic-role="addition" data-semantic-id="1" data-semantic-parent="3" data-semantic-operator="infixop,+" data-semantic-speech="plus" transform="translate(829.2,0)">
+              <g data-mml-node="mo" data-semantic-type="operator" data-semantic-role="addition" data-semantic-id="1" data-semantic-parent="3" data-semantic-operator="infixop,+" data-semantic-speech="tambah" transform="translate(829.2,0)">
                 <use data-c="2B" xlink:href="#pf-vector-addition-a-MJX-6-TEX-N-2B"/>
               </g>
               <g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(1829.4,0)">
                 <g data-mml-node="TeXAtom" data-mjx-texclass="ORD">
-                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="2" data-semantic-parent="3" data-semantic-attributes="texclass:ORD" data-semantic-speech="bold w">
+                  <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="bold" data-semantic-annotation="clearspeak:simple" data-semantic-id="2" data-semantic-parent="3" data-semantic-attributes="texclass:ORD" data-semantic-speech="w tebal">
                     <use data-c="1D430" xlink:href="#pf-vector-addition-a-MJX-6-TEX-B-1D430"/>
                   </g>
                 </g>

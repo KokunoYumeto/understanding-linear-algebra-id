@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="two-dim-basis-figure" speech2="Diagram dua dimensi ini memuat tiga vektor: e satu, e dua, dan v">
       <grouped>two-dim-basis-figure</grouped>
@@ -16,7 +16,7 @@
         <active>two-dim-basis-v</active>
       </components>
     </annotation>
-    <annotation id="two-dim-basis-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="two-dim-basis-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>two-dim-basis-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -31,14 +31,14 @@
         <grouped>two-dim-basis-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="two-dim-basis-grid" speech2="The coordinate grid">
+    <annotation id="two-dim-basis-grid" speech2="Kisi koordinat">
       <active>two-dim-basis-grid</active>
       <position>1</position>
       <parents>
         <grouped>two-dim-basis-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="two-dim-basis-axes" speech2="The coordinate axes">
+    <annotation id="two-dim-basis-axes" speech2="Sepasang sumbu koordinat">
       <active>two-dim-basis-axes</active>
       <position>2</position>
       <parents>

@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-partial-pivot-ex-figure" speech2="Dua garis, yang satu horizontal dan yang lain bergradien negatif satu, berpotongan di titik dengan x sama dengan satu dan y sama dengan satu">
       <grouped>pf-partial-pivot-ex-figure</grouped>
@@ -14,7 +14,7 @@
         <active>pf-partial-pivot-ex-slope</active>
       </components>
     </annotation>
-    <annotation id="pf-partial-pivot-ex-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="pf-partial-pivot-ex-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>pf-partial-pivot-ex-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -29,14 +29,14 @@
         <grouped>pf-partial-pivot-ex-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-partial-pivot-ex-grid" speech2="The coordinate grid">
+    <annotation id="pf-partial-pivot-ex-grid" speech2="Kisi koordinat">
       <active>pf-partial-pivot-ex-grid</active>
       <position>1</position>
       <parents>
         <grouped>pf-partial-pivot-ex-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-partial-pivot-ex-axes" speech2="The coordinate axes">
+    <annotation id="pf-partial-pivot-ex-axes" speech2="Sepasang sumbu koordinat">
       <active>pf-partial-pivot-ex-axes</active>
       <position>2</position>
       <parents>

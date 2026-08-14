@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-eigen-3d-species-figure" speech2="Diagram ini merepresentasikan tiga kelompok populasi bison dan persentase yang berpindah dari satu kelompok populasi ke kelompok lainnya dalam satu tahun">
       <grouped>pf-eigen-3d-species-figure</grouped>
@@ -94,14 +94,14 @@
       <grouped>pf-eigen-3d-species-yp-ap</grouped>
       <position>5</position>
       <components>
-        <passive>pf-eigen-3d-species-yp-jp-label</passive>
+        <passive>pf-eigen-3d-species-yp-ap-label</passive>
       </components>
       <parents>
         <grouped>pf-eigen-3d-species-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-eigen-3d-species-yp-jp-label">
-      <passive>pf-eigen-3d-species-yp-jp-label</passive>
+    <annotation id="pf-eigen-3d-species-yp-ap-label">
+      <passive>pf-eigen-3d-species-yp-ap-label</passive>
       <position>0</position>
       <parents>
         <grouped>pf-eigen-3d-species-yp-ap</grouped>

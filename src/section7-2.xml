@@ -481,7 +481,7 @@ graph = plot3d(q(x,y), (x,-1.2,1.2), (y,-1.2,1.2), color='orange', opacity=0.9, 
 curve = parametric_plot3d([cos(t), sin(t), q(cos(t), sin(t))], (t,0,2*pi), thickness=3)   
 graph + curve
 		    -->
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/quad_plot.py', globals())
+sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/quad_plot.py', globals())
 
 ## We define our matrix here
 A = matrix(2, 2, [3, 0, 0, -1])
@@ -1428,7 +1428,7 @@ quad_plot(A)
               </p>
 		<sage>
 		  <input>
-x, y = var('x', 'y')		    
+x, y = var('x', 'y')
 plot3d(2*x^3 - 6*x*y + 3*y^2, (x, 0.75,1.25), (y,0.75,1.25))
 		  </input>
 		</sage>

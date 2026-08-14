@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="pf-traffic-a-figure" speech2="Jaringan jalan satu arah dengan banyaknya mobil per jam yang melintas di setiap jalan.">
       <grouped>pf-traffic-a-figure</grouped>
@@ -71,7 +71,7 @@
         <grouped>pf-traffic-a-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-traffic-a-edge-2-6" speech2="Banyaknya mobil yang masuk dari atas adalah x">
+    <annotation id="pf-traffic-a-edge-2-6--ctx--pf-traffic-a-node-6" speech2="Banyaknya mobil yang masuk dari atas adalah x">
       <active>pf-traffic-a-edge-2-6</active>
       <position>1</position>
       <parents>
@@ -109,7 +109,7 @@
         <grouped>pf-traffic-a-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-traffic-a-edge-2-3" speech2="Banyaknya mobil yang masuk dari kiri adalah y">
+    <annotation id="pf-traffic-a-edge-2-3--ctx--pf-traffic-a-node-3" speech2="Banyaknya mobil yang masuk dari kiri adalah y">
       <active>pf-traffic-a-edge-2-3</active>
       <position>1</position>
       <parents>
@@ -147,14 +147,14 @@
         <grouped>pf-traffic-a-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-traffic-a-edge-6-7" speech2="Banyaknya mobil yang masuk dari kiri adalah z">
+    <annotation id="pf-traffic-a-edge-6-7--ctx--pf-traffic-a-node-7" speech2="Banyaknya mobil yang masuk dari kiri adalah z">
       <active>pf-traffic-a-edge-6-7</active>
       <position>1</position>
       <parents>
         <grouped>pf-traffic-a-node-7</grouped>
       </parents>
     </annotation>
-    <annotation id="pf-traffic-a-edge-7-3" speech2="Banyaknya mobil yang keluar ke atas adalah w">
+    <annotation id="pf-traffic-a-edge-7-3--ctx--pf-traffic-a-node-7" speech2="Banyaknya mobil yang keluar ke atas adalah w">
       <active>pf-traffic-a-edge-7-3</active>
       <position>2</position>
       <parents>

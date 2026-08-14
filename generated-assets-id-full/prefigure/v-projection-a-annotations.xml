@@ -1,4 +1,4 @@
-<diagram>
+<diagram lang="id-ID" xml:lang="id-ID">
   <annotations>
     <annotation id="v-projection-a-figure" speech2="Pada bidang koordinat, vektor x sama dengan dua tiga digambar dari titik asal ke titik dua tiga">
       <grouped>v-projection-a-figure</grouped>
@@ -12,7 +12,7 @@
         <active>v-projection-a-v</active>
       </components>
     </annotation>
-    <annotation id="v-projection-a-grid-axes" speech2="The coordinate grid and axes">
+    <annotation id="v-projection-a-grid-axes" speech2="Kisi koordinat dan sepasang sumbu koordinat">
       <grouped>v-projection-a-grid-axes</grouped>
       <position>1</position>
       <children>
@@ -27,14 +27,14 @@
         <grouped>v-projection-a-figure</grouped>
       </parents>
     </annotation>
-    <annotation id="v-projection-a-grid" speech2="The coordinate grid">
+    <annotation id="v-projection-a-grid" speech2="Kisi koordinat">
       <active>v-projection-a-grid</active>
       <position>1</position>
       <parents>
         <grouped>v-projection-a-grid-axes</grouped>
       </parents>
     </annotation>
-    <annotation id="v-projection-a-axes" speech2="The coordinate axes">
+    <annotation id="v-projection-a-axes" speech2="Sepasang sumbu koordinat">
       <active>v-projection-a-axes</active>
       <position>2</position>
       <parents>

@@ -459,7 +459,11 @@
         </p>
 	<sage>
 	  <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/pca_demo.py', globals())
+from urllib.request import urlopen
+module_source = urlopen('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/pca_demo.py').read().decode('utf-8')
+mutable_ref = '/ula_modules/' + 'master/'
+assert module_source.count(mutable_ref) == 1
+exec(module_source.replace(mutable_ref, '/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/'), globals())
 	  </input>
 	</sage>
         <p>
@@ -782,7 +786,7 @@ sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/
 	<sage>
 	  <input>
 import pandas as pd
-df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/data/uk-diet.csv', index_col=0)
+df = pd.read_csv('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/data/uk-diet.csv', index_col=0)
 data_mean = vector(df.T.mean())
 A = matrix([vector(row) for row in (df.T-df.T.mean()).values]).T
 df
@@ -1197,33 +1201,11 @@ df
 	  dan lebar petalnya, semuanya dalam sentimeter.
 	</p>
 
-	<figure xml:id="fig-iris">
-	  <caption>
-	    Salah satu dari ketiga spesies, iris versicolor, yang tercakup
-	    dalam himpunan data, dengan tiga petal yang lebih pendek dan
-	    tiga sepal yang lebih panjang.
-	    (Sumber:
-	    <url
-		href="https://commons.wikimedia.org/wiki/File:Iris_versicolor_3.jpg"
-		visual="gvsu.edu/s/21D">
-	      Wikipedia
-	      </url>,
-	      Lisensi:
-	      <url
-		  href="https://commons.wikimedia.org/wiki/Commons:GNU_Free_Documentation_License,_version_1.2"
-		  visual="gvsu.edu/s/21E">
-		Lisensi Dokumentasi Bebas GNU</url>)
-	  </caption>
-	  <image source="images/Iris_versicolor.jpg" width="70%">
-            <shortdescription>
-              Foto bunga iris versicolor.
-            </shortdescription>
-            <description>
-              <p>Foto bunga iris versicolor yang memperlihatkan tiga
-              petal yang lebih pendek dan tiga sepal yang lebih panjang.</p>
-            </description>
-          </image>
-	</figure>
+	<p>
+	  Salah satu dari ketiga spesies dalam himpunan data adalah
+	  <em>Iris versicolor</em>, yang memiliki tiga petal lebih pendek dan
+	  tiga sepal lebih panjang.
+	</p>
 
 	<p>
 	  Menjalankan sel berikut akan memuat himpunan data yang terdiri atas
@@ -1234,7 +1216,11 @@ df
         </p>
 	<sage>
 	  <input>
-sage.repl.load.load('https://raw.githubusercontent.com/davidaustinm/ula_modules/master/pca_iris.py', globals())
+from urllib.request import urlopen
+module_source = urlopen('https://raw.githubusercontent.com/davidaustinm/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/pca_iris.py').read().decode('utf-8')
+mutable_ref = '/ula_modules/' + 'master/'
+assert module_source.count(mutable_ref) == 1
+exec(module_source.replace(mutable_ref, '/ula_modules/e2e51bc15a1e3173eb93c8561bee5ae0ec8eef46/'), globals())
 df.T
 
 
