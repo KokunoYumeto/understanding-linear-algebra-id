@@ -5,7 +5,15 @@ dari buku David Austin, *Understanding Linear Algebra*.
 
 ## Baca dan unduh
 
-Rilis repositori menempatkan berkas berikut sebagai artefak utama:
+1. **[Baca pembaca PDF Bahasa Indonesia](https://zenodo.org/records/21934141/files/00_UNDERSTANDING_LINEAR_ALGEBRA_BAHASA_INDONESIA_READER_2026.08.14.pdf)**
+   (545 halaman).
+2. **[Kutip versi persis ini](https://doi.org/10.5281/zenodo.21934141)**;
+   DOI konsep untuk seluruh versi adalah
+   **[10.5281/zenodo.21934140](https://doi.org/10.5281/zenodo.21934140)**.
+3. **[Unduh pembaca HTML dan sumber yang dapat disunting](https://zenodo.org/records/21934141)**.
+4. **[Audit keputusan terjemahan, provenance, pemeriksaan, dan hash](https://zenodo.org/records/21934141/files/UNDERSTANDING_LINEAR_ALGEBRA_BAHASA_INDONESIA_PROVENANCE_2026.08.14.zip)**.
+
+Rilis GitHub `v2026.08.14` menempatkan berkas berikut sebagai artefak utama:
 
 1. `00_UNDERSTANDING_LINEAR_ALGEBRA_BAHASA_INDONESIA_READER_2026.08.14.pdf`;
 2. paket pembaca HTML yang dapat diakses;
@@ -15,7 +23,7 @@ Rilis repositori menempatkan berkas berikut sebagai artefak utama:
 
 Versi pembaca ini mencakup seluruh 41 unit buku. Sumber target terdiri atas
 373 berkas XML yang semuanya terurai dan mempunyai salinan pasangan identik.
-Pembaca HTML terdiri atas 373 halaman HTML. Pembaca PDF terdiri atas 543
+Pembaca HTML terdiri atas 373 halaman HTML. Pembaca PDF terdiri atas 545
 halaman dan telah diperiksa dengan perenderan seluruh halaman.
 
 ## Sumber, atribusi, dan lisensi
