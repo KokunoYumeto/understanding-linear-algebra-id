@@ -1,0 +1,141 @@
+name: Deploy released Indonesian HTML reader
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: v2026.08.14.1
+  HTML_ASSET: UNDERSTANDING_LINEAR_ALGEBRA_BAHASA_INDONESIA_HTML_2026.08.14.1.zip
+  HTML_SHA256: 9b73c9e54c0ab0d74a52583618691d50698a0f923d7f82a2963b893dc1ac2311
+  HTML_ROOT: understanding-linear-algebra-id-html
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Download the immutable release asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/${HTML_ASSET}"
+          curl --fail --location --retry 3 --retry-all-errors \
+            --output "${RUNNER_TEMP}/reader.zip" "${asset_url}"
+          printf '%s  %s\n' "${HTML_SHA256}" "${RUNNER_TEMP}/reader.zip" \
+            | sha256sum --check --strict
+
+      - name: Verify and extract every released HTML file
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import csv
+          import hashlib
+          import os
+          import stat
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+
+          archive = Path(os.environ["RUNNER_TEMP"]) / "reader.zip"
+          expected_root = os.environ["HTML_ROOT"]
+          extract_root = Path(os.environ["RUNNER_TEMP"]) / "extracted"
+
+          with ZipFile(archive) as bundle:
+              members = bundle.infolist()
+              names = [member.filename for member in members]
+              if len(names) != len(set(names)):
+                  raise SystemExit("duplicate ZIP member")
+              for member in members:
+                  path = PurePosixPath(member.filename)
+                  if (
+                      not path.parts
+                      or path.is_absolute()
+                      or ".." in path.parts
+                      or path.parts[0] != expected_root
+                      or "\\" in member.filename
+                  ):
+                      raise SystemExit(f"unsafe or unexpected ZIP member: {member.filename}")
+                  kind = (member.external_attr >> 16) & 0o170000
+                  if kind not in (0, stat.S_IFREG, stat.S_IFDIR):
+                      raise SystemExit(f"non-regular ZIP member: {member.filename}")
+              bundle.extractall(extract_root)
+
+          site = extract_root / expected_root
+          manifest = site / "HTML_PACKAGE_MANIFEST.csv"
+          expected = {}
+          with manifest.open("r", encoding="utf-8", newline="") as stream:
+              for row in csv.DictReader(stream):
+                  rel = row["relative_path"]
+                  path = PurePosixPath(rel)
+                  if path.is_absolute() or ".." in path.parts or "\\" in rel:
+                      raise SystemExit(f"unsafe manifest path: {rel}")
+                  if rel in expected:
+                      raise SystemExit(f"duplicate manifest path: {rel}")
+                  expected[rel] = (int(row["bytes"]), row["sha256"].lower())
+
+          actual = {
+              path.relative_to(site).as_posix(): path
+              for path in site.rglob("*")
+              if path.is_file() and path != manifest
+          }
+          if set(actual) != set(expected):
+              missing = sorted(set(expected) - set(actual))
+              extra = sorted(set(actual) - set(expected))
+              raise SystemExit(f"manifest membership mismatch; missing={missing}, extra={extra}")
+
+          total_bytes = 0
+          for rel, path in sorted(actual.items()):
+              data = path.read_bytes()
+              size, digest = expected[rel]
+              actual_digest = hashlib.sha256(data).hexdigest()
+              if len(data) != size or actual_digest != digest:
+                  raise SystemExit(f"manifest byte mismatch: {rel}")
+              total_bytes += len(data)
+
+          if not (site / "index.html").is_file():
+              raise SystemExit("reader index.html is absent")
+          print(f"verified {len(actual)} released files / {total_bytes} bytes")
+          PY
+          mv "${RUNNER_TEMP}/extracted/${HTML_ROOT}" site
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Create an exact Pages artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find site -type l -print -quit | grep -q .; then
+            echo "Refusing to package a symbolic link" >&2
+            exit 1
+          fi
+          tar --directory site --create --file "${RUNNER_TEMP}/artifact.tar" .
+          test -s "${RUNNER_TEMP}/artifact.tar"
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
