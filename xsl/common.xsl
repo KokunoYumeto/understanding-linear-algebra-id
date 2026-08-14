@@ -128,7 +128,10 @@
 <xsl:template match="&PROJECT-LIKE;" mode="tcb-style">
     <xsl:text>enhanced,frame hidden,interior hidden, sharp corners,&#xa;</xsl:text>
     <xsl:text>boxrule=0pt,borderline west={3pt}{0pt}{ActivityBar}, &#xa;</xsl:text>
-    <xsl:text>runintitlestyle, blockspacingstyle, after title={.\space}, &#xa;</xsl:text>
+    <!-- PreTeXt already supplies terminal title punctuation.  Do not add a
+         second period, and do not begin a breakable activity unless at least
+         eight body lines fit on the current page. -->
+    <xsl:text>runintitlestyle, blockspacingstyle, after title={\space}, lines before break=8, &#xa;</xsl:text>
     <xsl:text>colback=white,&#xa;</xsl:text>
     <xsl:text>coltitle=black,</xsl:text>
 </xsl:template>
