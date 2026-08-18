@@ -17,9 +17,11 @@ dari buku David Austin, *Understanding Linear Algebra*.
 4. **[Unduh paket HTML persis dan sumber yang dapat disunting](https://zenodo.org/records/21935111)**.
 5. **[Audit keputusan terjemahan, provenance, pemeriksaan, dan hash](https://zenodo.org/records/21935111/files/UNDERSTANDING_LINEAR_ALGEBRA_BAHASA_INDONESIA_PROVENANCE_2026.08.14.1.zip)**.
 
-Situs interaktif diterbitkan langsung dari paket HTML rilis
-`v2026.08.14.1` setelah SHA-256 paket dan setiap berkas internal diverifikasi;
-situs tersebut bukan build terpisah yang menyimpang dari versi DOI.
+Situs interaktif diterbitkan dari paket HTML rilis `v2026.08.14.1` setelah
+SHA-256 paket dan setiap berkas internal diverifikasi. Workflow Pages lalu
+menambahkan satu lapisan CSS tata letak yang hanya melebarkan dan memusatkan
+permukaan baca desktop; isi, matematika, interaktivitas, dan berkas rilis DOI
+tetap tidak berubah.
 
 Versi 2026.08.14.1 ini menggantikan
 [versi 2026.08.14](https://doi.org/10.5281/zenodo.21934141) sambil tetap

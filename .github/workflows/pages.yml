@@ -12,6 +12,16 @@ env:
   HTML_ASSET: UNDERSTANDING_LINEAR_ALGEBRA_BAHASA_INDONESIA_HTML_2026.08.14.1.zip
   HTML_SHA256: 9b73c9e54c0ab0d74a52583618691d50698a0f923d7f82a2963b893dc1ac2311
   HTML_ROOT: understanding-linear-algebra-id-html
+  POSTPROCESS_SHA256: c857a44dda09b8087fff30c6f5f8a2d008d159c539571dc0d1c951d177083029
+  LAYOUT_CSS_BYTES: "567"
+  LAYOUT_CSS_SHA256: ee04e677a1bdf0627750cae6b1b63b4cd56105067409689c1769015e07bc7eb5
+  BASE_THEME_BYTES: "100823"
+  BASE_THEME_SHA256: 8d42e6260024502eba367d0f925905c22a309656ca74a081b2302e880b399cd9
+  FINAL_THEME_BYTES: "101390"
+  FINAL_THEME_SHA256: 37a6f43ff05395435f651ba7e96e78de726cf6cc849f8365f0f9950bc5e58f02
+  FINAL_MANIFEST_SHA256: ed47d7ec0dcd48b64a8bf3de0f948f7a7d0c848cb7e7dab30d63b7d823802f44
+  FINAL_FILES: "2943"
+  FINAL_BYTES: "125599677"
 
 jobs:
   prepare:
@@ -29,6 +39,11 @@ jobs:
             --output "${RUNNER_TEMP}/reader.zip" "${asset_url}"
           printf '%s  %s\n' "${HTML_SHA256}" "${RUNNER_TEMP}/reader.zip" \
             | sha256sum --check --strict
+          curl --fail --location --retry 3 --retry-all-errors \
+            --output "${RUNNER_TEMP}/postprocess_html_accessibility_id.py" \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/scripts/postprocess_html_accessibility_id.py"
+          printf '%s  %s\n' "${POSTPROCESS_SHA256}" "${RUNNER_TEMP}/postprocess_html_accessibility_id.py" \
+            | sha256sum --check --strict
 
       - name: Verify and extract every released HTML file
         shell: bash
@@ -36,6 +51,7 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import csv
+          import ast
           import hashlib
           import os
           import stat
@@ -101,6 +117,78 @@ jobs:
           if not (site / "index.html").is_file():
               raise SystemExit("reader index.html is absent")
           print(f"verified {len(actual)} released files / {total_bytes} bytes")
+
+          script = Path(os.environ["RUNNER_TEMP"]) / "postprocess_html_accessibility_id.py"
+          assignments = []
+          for node in ast.parse(script.read_text(encoding="utf-8")).body:
+              if not isinstance(node, ast.Assign):
+                  continue
+              if any(isinstance(target, ast.Name) and target.id == "LAYOUT_CSS" for target in node.targets):
+                  assignments.append(ast.literal_eval(node.value))
+          if len(assignments) != 1 or not isinstance(assignments[0], bytes):
+              raise SystemExit("LAYOUT_CSS source assignment is missing or ambiguous")
+          layout = assignments[0]
+          if len(layout) != int(os.environ["LAYOUT_CSS_BYTES"]):
+              raise SystemExit("layout CSS byte-count mismatch")
+          if hashlib.sha256(layout).hexdigest() != os.environ["LAYOUT_CSS_SHA256"]:
+              raise SystemExit("layout CSS checksum mismatch")
+
+          theme = site / "_static" / "pretext" / "css" / "theme.css"
+          base_theme = theme.read_bytes()
+          if len(base_theme) != int(os.environ["BASE_THEME_BYTES"]):
+              raise SystemExit("released theme byte-count mismatch")
+          if hashlib.sha256(base_theme).hexdigest() != os.environ["BASE_THEME_SHA256"]:
+              raise SystemExit("released theme checksum mismatch")
+          if layout in base_theme:
+              raise SystemExit("layout CSS is already present in released theme")
+          theme.write_bytes(base_theme + layout)
+          final_theme = theme.read_bytes()
+          if len(final_theme) != int(os.environ["FINAL_THEME_BYTES"]):
+              raise SystemExit("reflowed theme byte-count mismatch")
+          if hashlib.sha256(final_theme).hexdigest() != os.environ["FINAL_THEME_SHA256"]:
+              raise SystemExit("reflowed theme checksum mismatch")
+
+          manifest_data = manifest.read_bytes()
+          old_row = (
+              b"_static/pretext/css/theme.css,100823,"
+              b"8d42e6260024502eba367d0f925905c22a309656ca74a081b2302e880b399cd9"
+          )
+          new_row = (
+              b"_static/pretext/css/theme.css,101390,"
+              b"37a6f43ff05395435f651ba7e96e78de726cf6cc849f8365f0f9950bc5e58f02"
+          )
+          if manifest_data.count(old_row) != 1 or new_row in manifest_data:
+              raise SystemExit("released theme manifest row is missing or ambiguous")
+          manifest.write_bytes(manifest_data.replace(old_row, new_row))
+          if hashlib.sha256(manifest.read_bytes()).hexdigest() != os.environ["FINAL_MANIFEST_SHA256"]:
+              raise SystemExit("reflowed package manifest checksum mismatch")
+
+          final_expected = {}
+          with manifest.open("r", encoding="utf-8", newline="") as stream:
+              for row in csv.DictReader(stream):
+                  rel = row["relative_path"]
+                  if rel in final_expected:
+                      raise SystemExit(f"duplicate final manifest path: {rel}")
+                  final_expected[rel] = (int(row["bytes"]), row["sha256"].lower())
+          final_actual = {
+              path.relative_to(site).as_posix(): path
+              for path in site.rglob("*")
+              if path.is_file() and path != manifest
+          }
+          if set(final_actual) != set(final_expected):
+              raise SystemExit("reflowed manifest membership mismatch")
+          final_bytes = 0
+          for rel, path in sorted(final_actual.items()):
+              data = path.read_bytes()
+              size, digest = final_expected[rel]
+              if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
+                  raise SystemExit(f"reflowed manifest byte mismatch: {rel}")
+              final_bytes += len(data)
+          if len(final_actual) != int(os.environ["FINAL_FILES"]):
+              raise SystemExit("reflowed reader file-count mismatch")
+          if final_bytes != int(os.environ["FINAL_BYTES"]):
+              raise SystemExit("reflowed reader byte-count mismatch")
+          print(f"verified reflowed {len(final_actual)} files / {final_bytes} bytes")
           PY
           mv "${RUNNER_TEMP}/extracted/${HTML_ROOT}" site
 

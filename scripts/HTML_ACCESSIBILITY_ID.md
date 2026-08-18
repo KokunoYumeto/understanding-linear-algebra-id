@@ -16,11 +16,16 @@ The shipped frozen full asset tree already contains the 22 exact Chapter 1
 Diagcess SVGs omitted by the original PreTeXt 2.39.0 full-copy path. The first
 command validates that tracked closure, repairs the bounded generated graph
 defects, localizes PreFigure/SRE speech and prefixes, applies `id-ID` language
-metadata, and changes Diagcess 1.3.3's voice/active-language defaults to
-`id-ID`. The second command replays the same reference, graph, language,
-count, exact asset-set, runtime, and geometry gates without writing. Both
-commands fail closed if the shipped generated profile differs; no ignored or
-machine-local Chapter 1 fixture is required.
+metadata, changes Diagcess 1.3.3's voice/active-language defaults to `id-ID`,
+and appends the exact `ula-id-readable-layout-v1` block to the generated theme.
+That responsive block expands the desktop shell from 1,200 to 1,440 pixels and
+the padded reading surface from 696 to at most 960 pixels, balancing the
+240-pixel sidebar with equal space on the right; it leaves PreTeXt's sub-1,200
+pixel and mobile rules unchanged. The second command replays the same
+reference, graph, language, count, exact asset-set, runtime, geometry, and
+layout gates without writing. Both commands fail closed if the shipped
+generated profile differs; no ignored or machine-local Chapter 1 fixture is
+required.
 
 The finalizer removes development source maps and AppleDouble sidecars, strips
 only the matching terminal `sourceMappingURL` comments, scans every remaining
@@ -49,3 +54,11 @@ These commands do not regenerate diagrams and do not edit translated PreTeXt
 source. Run both check-only commands again immediately before packaging the
 HTML reader. Accessibility-widget QA is DOM/text-only; do not trigger audible
 speech output.
+
+The Pages workflow keeps the DOI-bearing HTML ZIP immutable. It first verifies
+all 2,943 released reader files (125,599,110 bytes), extracts this script's
+exact 567-byte layout block from the workflow's own `GITHUB_SHA`, appends only
+that block to the released theme, and rewrites the one corresponding manifest
+row. It then verifies 2,943 reader files / 125,599,677 bytes plus the updated
+335,504-byte `HTML_PACKAGE_MANIFEST.csv`: 2,944 uploaded files and 125,935,181
+bytes in total. No translated source, release asset, tag, or DOI record changes.

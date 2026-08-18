@@ -2,10 +2,12 @@
 
 This postprocessor is deliberately separate from translation source.  It acts
 only on the shipped frozen PreFigure XML/SVG asset tree, the corresponding
-HTML copy, and the copied Diagcess runtime after a full ``html-id`` build.  The
-22 Chapter 1 Diagcess SVGs omitted by the original PreTeXt 2.39.0 full-copy
-path are now part of that tracked frozen tree, so replay has no ignored or
-machine-local fixture dependency.
+HTML copy, the copied Diagcess runtime, and the generated reader theme after a
+full ``html-id`` build.  The theme receives one exact responsive layout block
+that widens and centers the desktop reader without changing the upstream
+mobile breakpoints.  The 22 Chapter 1 Diagcess SVGs omitted by the original
+PreTeXt 2.39.0 full-copy path are now part of that tracked frozen tree, so
+replay has no ignored or machine-local fixture dependency.
 
 The mutating mode assembles and validates the complete final state in memory
 before replacing any file.  Unknown graph structures, unresolved HTML asset
@@ -43,6 +45,31 @@ HTML_ASSETS = HTML_ROOT / "generated" / "prefigure"
 DIAGCESS_RUNTIME = (
     HTML_ROOT / "_static" / "pretext" / "js" / "diagcess" / "diagcess.js"
 )
+THEME_CSS = HTML_ROOT / "_static" / "pretext" / "css" / "theme.css"
+
+LAYOUT_CSS_MARKER = b"/* ula-id-readable-layout-v1 */"
+LAYOUT_CSS = b"""
+/* ula-id-readable-layout-v1 */
+@media screen and (min-width: 1200px) {
+  body.pretext.book .ptx-page,
+  body.pretext.book .ptx-masthead .ptx-banner,
+  body.pretext.book .ptx-navbar .ptx-navbar-contents {
+    max-width: 1440px;
+  }
+
+  body.pretext.book .ptx-main .ptx-content,
+  body.pretext.book .ptx-content-footer {
+    width: calc(100% - 240px);
+    max-width: 960px;
+  }
+
+  body.pretext.book .ptx-sidebar.hidden + .ptx-main .ptx-content,
+  body.pretext.book .ptx-sidebar.hidden + .ptx-main .ptx-content-footer {
+    width: 960px;
+    margin-inline: auto;
+  }
+}
+"""
 
 EXPECTED_FULL_ANNOTATIONS = 337
 EXPECTED_FULL_SVGS_FINAL = 1063
@@ -1149,7 +1176,25 @@ def atomic_apply(changes: dict[Path, bytes]) -> None:
         raise
 
 
-def live_changes(staged: dict[str, bytes], runtime: bytes) -> dict[Path, bytes]:
+def final_theme_css() -> bytes:
+    if not THEME_CSS.is_file():
+        raise AccessibilityError(f"Missing generated reader theme: {THEME_CSS}")
+    payload = THEME_CSS.read_bytes()
+    marker_count = payload.count(LAYOUT_CSS_MARKER)
+    if marker_count > 1:
+        raise AccessibilityError(
+            f"Reader layout marker occurs {marker_count} times in {THEME_CSS.name}"
+        )
+    if marker_count == 1:
+        if not payload.endswith(LAYOUT_CSS):
+            raise AccessibilityError("Reader layout marker has an unknown payload")
+        return payload
+    return payload.rstrip(b"\r\n") + LAYOUT_CSS
+
+
+def live_changes(
+    staged: dict[str, bytes], runtime: bytes, theme_css: bytes
+) -> dict[Path, bytes]:
     changes: dict[Path, bytes] = {}
     for name, payload in staged.items():
         for directory in (FULL_ASSETS, HTML_ASSETS):
@@ -1158,10 +1203,12 @@ def live_changes(staged: dict[str, bytes], runtime: bytes) -> dict[Path, bytes]:
                 changes[path] = payload
     if DIAGCESS_RUNTIME.read_bytes() != runtime:
         changes[DIAGCESS_RUNTIME] = runtime
+    if THEME_CSS.read_bytes() != theme_css:
+        changes[THEME_CSS] = theme_css
     return changes
 
 
-def verify_live(staged: dict[str, bytes], runtime: bytes) -> None:
+def verify_live(staged: dict[str, bytes], runtime: bytes, theme_css: bytes) -> None:
     generated = load_svg_xml(FULL_ASSETS, "full generated asset tree")
     output = load_svg_xml(HTML_ASSETS, "HTML generated asset tree")
     if generated != staged:
@@ -1170,6 +1217,8 @@ def verify_live(staged: dict[str, bytes], runtime: bytes) -> None:
         raise AccessibilityError("Live HTML assets differ from final state")
     if DIAGCESS_RUNTIME.read_bytes() != runtime:
         raise AccessibilityError("Live Diagcess runtime differs from final state")
+    if THEME_CSS.read_bytes() != theme_css:
+        raise AccessibilityError("Live reader theme differs from final layout state")
     validate_graphs(generated)
     validate_language_and_counts(generated)
     sources, cml = html_references()
@@ -1186,8 +1235,12 @@ def main() -> int:
     )
     args = parser.parse_args()
     staged, runtime, evidence = build_final_state()
-    changes = live_changes(staged, runtime)
+    theme_css = final_theme_css()
+    changes = live_changes(staged, runtime, theme_css)
     evidence["changed_files"] = len(changes)
+    evidence["layout_css_bytes"] = len(LAYOUT_CSS)
+    evidence["layout_css_sha256"] = sha256(LAYOUT_CSS)
+    evidence["theme_css_sha256"] = sha256(theme_css)
     evidence["mode"] = "check-only" if args.check_only else "apply"
     if args.check_only:
         if changes:
@@ -1196,7 +1249,7 @@ def main() -> int:
             )
     else:
         atomic_apply(changes)
-        verify_live(staged, runtime)
+        verify_live(staged, runtime, theme_css)
     evidence["status"] = "pass"
     print(json.dumps(evidence, ensure_ascii=False, indent=2, sort_keys=True))
     return 0
