@@ -7,7 +7,6 @@ authors:
     given-names: David
 version: 2026.08.14.1
 date-released: "2026-08-14"
-doi: 10.5281/zenodo.21935111
 url: "https://github.com/KokunoYumeto/understanding-linear-algebra-id"
 repository-code: "https://github.com/KokunoYumeto/understanding-linear-algebra-id"
 license: CC-BY-4.0
@@ -26,12 +25,6 @@ keywords:
   - PreTeXt
   - AI translation
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.21935111
-    description: DOI versi 2026.08.14.1
-  - type: doi
-    value: 10.5281/zenodo.21934140
-    description: DOI konsep untuk seluruh versi Bahasa Indonesia
   - type: url
     value: "https://github.com/davidaustinm/ula/tree/d60f8a2e7c78c1397b9690847e5a4f0d460c6bd3"
     description: Sumber bahasa Inggris yang dibekukan
@@ -43,4 +36,3 @@ preferred-citation:
       given-names: David
   year: 2026
   version: 2026.08.14.1
-  doi: 10.5281/zenodo.21935111
