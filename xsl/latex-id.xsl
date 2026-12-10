@@ -13,7 +13,7 @@
   <xsl:param name="latex.preamble.late">
     <xsl:value-of select="$latex.preamble.late.common" />
     <xsl:value-of select="$latex.preamble.late.main" />
-    <xsl:text>\hypersetup{pdflang={id-ID},pdftitle={Memahami Aljabar Linear - Edisi Bahasa Indonesia},pdfauthor={David Austin},pdfsubject={Edisi Bahasa Indonesia independen, versi 2026.08.14.1, DOI 10.5281/zenodo.21935111},pdfkeywords={Bahasa Indonesia, id-ID, aljabar linear, buku teks terbuka, PreTeXt},pdfdisplaydoctitle=true}&#xa;</xsl:text>
+    <xsl:text>\hypersetup{pdflang={id-ID},pdftitle={Memahami Aljabar Linear - Edisi Bahasa Indonesia},pdfauthor={David Austin},pdfsubject={Edisi Bahasa Indonesia independen, versi 2026.08.14.1},pdfkeywords={Bahasa Indonesia, id-ID, aljabar linear, buku teks terbuka, PreTeXt},pdfdisplaydoctitle=true}&#xa;</xsl:text>
   </xsl:param>
 
 </xsl:stylesheet>
