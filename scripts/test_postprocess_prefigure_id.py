@@ -184,6 +184,12 @@ def require_final(asset_dir: Path) -> None:
 
 
 def create_junction(link: Path, target: Path) -> None:
+    if os.name != "nt":
+        # Outside Windows a directory symlink stands in for the junction; the
+        # postprocessor refuses both as linked/reparse paths.
+        os.symlink(target, link, target_is_directory=True)
+        require(os.path.lexists(link) and is_reparse(link), f"Not a reparse point: {link}")
+        return
     result = subprocess.run(
         ["cmd.exe", "/d", "/c", "mklink", "/J", str(link), str(target)],
         capture_output=True,
@@ -196,7 +202,10 @@ def create_junction(link: Path, target: Path) -> None:
 
 def remove_junction(path: Path) -> None:
     if os.path.lexists(path):
-        os.rmdir(path)
+        if os.path.islink(path):
+            os.unlink(path)
+        else:
+            os.rmdir(path)
 
 
 def make_final(raw: dict[str, bytes]) -> dict[str, bytes]:

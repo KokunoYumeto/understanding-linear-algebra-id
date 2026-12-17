@@ -54,7 +54,12 @@
         publication="publication.ptx"
         output-dir="html-id-chapter1"
         xsl="html-id-chapter1.xsl"
-        />
+        >
+      <!-- Runestone Services as at the 18 August 2026 release (8.2.4). The
+           "latest" services file now opens with an encoding declaration,
+           which the parser of PreTeXt 2.39.0 rejects. -->
+      <stringparams debug.rs.version="8.2.4"/>
+    </target>
     <target
         name="pdf-id-chapter1"
         format="pdf"

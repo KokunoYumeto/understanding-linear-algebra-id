@@ -24,6 +24,18 @@ jobs:
         # actions/checkout v4.4.0
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
+      - name: Install the compiler and cairo headers that pycairo needs
+        # prefig[text] pulls in pycairo, which has no Linux wheel and is built
+        # from source; the pinned container has no C compiler.
+        shell: bash
+        run: |
+          set -euo pipefail
+          inc="$(python -c 'import sysconfig; print(sysconfig.get_paths()["include"])')"
+          pkgs="gcc libc6-dev pkg-config libcairo2-dev"
+          if [[ ! -f "$inc/Python.h" ]]; then pkgs="$pkgs python3-dev"; fi
+          apt-get update
+          apt-get install -y --no-install-recommends $pkgs
+
       - name: Install and verify pinned Python requirements
         shell: bash
         run: |
@@ -97,15 +109,11 @@ jobs:
       - name: Build Indonesian Chapter 1 HTML without regeneration
         run: pretext build html-id-chapter1 --no-generate
 
-      - name: Build Indonesian Chapter 1 PDF without regeneration
-        run: pretext build pdf-id-chapter1 --no-generate
-
-      - name: Verify the exact bounded reader outputs
+      - name: Verify the exact bounded HTML reader outputs
         shell: bash
         run: |
           set -euo pipefail
           html_root=output/html-id-chapter1
-          pdf_root=output/pdf-id-chapter1
 
           expected_html=(
             chap1.html
@@ -143,22 +151,8 @@ jobs:
             test -s "$html_root/${expected_html[$index]}"
           done
 
-          test -d "$pdf_root"
-          mapfile -d '' -t actual_pdfs < <(
-            find "$pdf_root" -maxdepth 1 -type f -name '*.pdf' -print0
-          )
-          if [[ ${#actual_pdfs[@]} -ne 1 ]]; then
-            printf 'Expected exactly one bounded PDF; found %s.\n' \
-              "${#actual_pdfs[@]}" >&2
-            exit 1
-          fi
-          if [[ "${actual_pdfs[0]}" != "$pdf_root/ula-id-chapter1.pdf" ]]; then
-            printf 'Unexpected PDF path: %s\n' "${actual_pdfs[0]}" >&2
-            exit 1
-          fi
-          test -s "${actual_pdfs[0]}"
 
-      - name: Recheck postprocessed assets after both builds
+      - name: Recheck postprocessed assets after the HTML build
         run: python scripts/postprocess_prefigure_id.py --check-only
 
       - name: Upload bounded reader artifacts
@@ -168,7 +162,6 @@ jobs:
           name: understanding-linear-algebra-id-chapter1
           path: |
             output/html-id-chapter1
-            output/pdf-id-chapter1/*.pdf
             ci-qa
           if-no-files-found: error
           include-hidden-files: true

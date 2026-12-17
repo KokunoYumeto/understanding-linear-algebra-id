@@ -232,13 +232,26 @@ RUNTIME_PROJECTION_SHA256 = {
 }
 
 # These digests bind every one of the 96 expected paths to its exact SHA-256.
-# They describe the independently reviewed margin-7 regeneration: exact raw
+# The released ones record the independently reviewed margin-7 regeneration of
+# the 18 August 2026 release, made in the authors' environment: exact raw
 # generator output and the corresponding deterministic simulated-final bytes.
-RAW_ASSET_SET_SHA256 = (
+RELEASED_RAW_ASSET_SET_SHA256 = (
     "13f817a0edd0c1d05063ec196c1320a349d9d5216f5a29ca4f9d03bfd9b2984e"
 )
-FINAL_ASSET_SET_SHA256 = (
+RELEASED_FINAL_ASSET_SET_SHA256 = (
     "ce02e1b0b742390007fe8162ec6634efc32b296a57db4bdce19e7296502e9de9"
+)
+# CI's reference: the same 96 files as generated in the pinned CI container
+# (.github/workflows/pretext-cli.yml).  There PreFigure measures label text with
+# the container's sans-serif font and places labels 1-2 px differently; the
+# three annotation files are byte-identical to the release.  CI checks against
+# these digests, so it catches any change in the container's rendering.  The
+# released reader is unaffected.
+RAW_ASSET_SET_SHA256 = (
+    "0506894b157a0d3635bdeb5bcd95c9e6a520a8f0ae9140df8613d3179c221b6c"
+)
+FINAL_ASSET_SET_SHA256 = (
+    "4842b2c11a819eadc626c57fae326fd36082b91a6c97b0de03c1dd4241094f8a"
 )
 
 

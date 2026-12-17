@@ -7,3 +7,7 @@ prefig[text] == 0.7.2
 # Release QA parses the final PDF with this exact runtime and fails closed on
 # any page-count or catalog-language drift.
 pypdf == 6.12.2
+# lxml as at the 18 August 2026 release (the newest then was 6.1.1); lxml 6.2
+# no longer resolves the external entity file of PreTeXt 2.39.0's core XSL
+# ("Entity 'entities' not defined" in report-publisher-variables.xsl).
+lxml == 6.1.1
