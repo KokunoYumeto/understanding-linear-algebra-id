@@ -165,3 +165,113 @@ jobs:
             ci-qa
           if-no-files-found: error
           include-hidden-files: true
+
+  validate-id-chapter1-pdf:
+    name: Generate figures and build the id-ID Chapter 1 PDF
+    # A job of its own: it generates the PDF figures in its own checkout, so the
+    # HTML job's generated assets and their exact 96-file checks are untouched.
+    runs-on: ubuntu-latest
+    container: oscarlevin/pretext@sha256:a7302e7211cf91e25ae5bebf9f7c64b250aab5cffd6df7c14a563f0070c3b309
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout source
+        # actions/checkout v4.4.0
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Install the compiler and cairo headers that pycairo needs
+        # prefig[text] pulls in pycairo, which has no Linux wheel and is built
+        # from source; the pinned container has no C compiler.
+        shell: bash
+        run: |
+          set -euo pipefail
+          inc="$(python -c 'import sysconfig; print(sysconfig.get_paths()["include"])')"
+          pkgs="gcc libc6-dev pkg-config libcairo2-dev"
+          if [[ ! -f "$inc/Python.h" ]]; then pkgs="$pkgs python3-dev"; fi
+          apt-get update
+          apt-get install -y --no-install-recommends $pkgs
+
+      - name: Install and verify pinned Python requirements
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip --version
+          python -m pip install --disable-pip-version-check --requirement requirements.txt
+          python -m pip check
+          python - <<'PY'
+          import importlib.metadata
+
+          expected = {"pretext": "2.39.0", "prefig": "0.7.2"}
+          actual = {name: importlib.metadata.version(name) for name in expected}
+          if actual != expected:
+              raise SystemExit(f"Pinned runtime mismatch: expected {expected}, found {actual}")
+          print(f"Pinned runtime verified: {actual}")
+          PY
+          test "$(pretext --version)" = "2.39.0"
+
+      - name: Bootstrap and verify the id-ID locale
+        run: python scripts/bootstrap_pretext_id_locale.py
+
+      - name: Bootstrap and verify PreFigure 0.7.2
+        run: python scripts/bootstrap_prefigure_072.py
+
+      - name: Install the LaTeX packages the release's TeX had
+        # From TeX Live 2025's frozen final repository, which matches the
+        # container's TinyTeX (TeX Live 2025). Each package is one the book's
+        # preamble (xsl/common.xsl) asks for: present in the release's TeX; it is
+        # installed only where TinyTeX lacks its file.
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2025/tlnet-final
+          # tlmgr must first be brought to the frozen repository's own revision
+          # (TeX Live 2025's infrastructure only; no TeX package changes).
+          tlmgr --repository "$repo" update --self
+          need() {  # FILE PACKAGE
+            if kpsewhich "$1" >/dev/null; then echo "present: $1"
+            else echo "missing: $1 -> installing $2"; tlmgr --repository "$repo" install "$2"; fi
+          }
+          need beramono.sty bera            # \usepackage[scaled=.85]{beramono}
+          need cabin.sty cabin              # \usepackage[type1]{cabin}
+          need newpxmath.sty newpx          # \usepackage{newpxmath}, \rmdefault zpltlf, TeXGyrePagellaX
+          need mathalfa.sty mathalfa        # \usepackage[scr=rsfso]{mathalfa}
+          need rsfso.sty rsfso              # the scr=rsfso alphabet
+          need marginnote.sty marginnote    # \usepackage{marginnote}
+
+      - name: Generate the Chapter 1 PreFigure figures for the PDF
+        run: pretext generate --target pdf-id-chapter1 --force prefigure
+
+      - name: Build Indonesian Chapter 1 PDF without regeneration
+        run: pretext build pdf-id-chapter1 --no-generate
+
+      - name: Check that the PDF holds Chapter 1
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pypdf import PdfReader
+          pdf = "output/pdf-id-chapter1/ula-id-chapter1.pdf"
+          pages = [" ".join((p.extract_text() or "").split()) for p in PdfReader(pdf).pages]
+          opening = "Pada intinya, aljabar linear membahas persamaan linear"
+          start = next((i for i, text in enumerate(pages) if opening in text), None)
+          if start is None:
+              raise SystemExit(f"Chapter 1's opening sentence is not in the PDF ({len(pages)} pages)")
+          body = " ".join(pages[start:])
+          titles = ["Sistem persamaan", "Apa yang dapat kita harapkan", "Menemukan solusi sistem linear",
+                    "Komputasi dengan Sage", "Pivot dan pengaruhnya terhadap ruang solusi"]
+          missing = [title for title in titles if title not in body]
+          if missing:
+              raise SystemExit(f"Missing from the chapter: {missing}")
+          n = len(pages) - start
+          # The 18 Aug 2026 release's reader has Chapter 1 on 48 pages (pp. 21-68).
+          if not 40 <= n <= 60:
+              raise SystemExit(f"Chapter 1 runs to {n} pages; the release has 48")
+          print(f"Chapter 1: pages {start + 1}-{len(pages)} of {len(pages)} ({n} pages; the release has 48)")
+          PY
+
+      - name: Upload the Chapter 1 PDF
+        # actions/upload-artifact v4.6.2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: understanding-linear-algebra-id-chapter1-pdf
+          path: output/pdf-id-chapter1/*.pdf
+          if-no-files-found: error
